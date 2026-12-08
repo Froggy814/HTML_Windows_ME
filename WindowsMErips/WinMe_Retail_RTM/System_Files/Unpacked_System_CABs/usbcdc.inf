@@ -1,0 +1,230 @@
+[Version]
+Signature=$CHICAGO$
+Class=WDM MODEM
+ClassGuid={5740B2FA-6888-445b-8820-1845CEA717B2}
+Provider=%MS1%
+LayoutFile=layout.inf,layout1.inf,layout2.inf
+DriverVer=06/08/2000
+[ClassInstall]
+AddReg=WDMClassInstall
+[WDMClassInstall]
+HKR,,Installer,,"modem.cpl, WdmEnum_ClassInstall"
+HKR,,,,%Enumerator%
+HKR,,Icon,,-25
+[Manufacturer]
+%MS1%=Microsoft
+%USR%=USR
+%Lucent%=Lucent
+%MultiTech%=MultiTech
+%Compaq%=Compaq
+%Metricom%=Metricom
+%Lasat%=Lasat
+%Elsa% = Elsa
+[ControlFlags]
+ExcludeFromSelect = USB\VID_04C1&PID_007E
+ExcludeFromSelect = USB\VID_04C1&PID_00A9
+ExcludeFromSelect = USB\VID_04C1&PID_00B9
+ExcludeFromSelect = USB\VID_04C1&PID_008F
+ExcludeFromSelect = USB\VID_04C1&PID_0082
+ExcludeFromSelect = USB\VID_1183&PID_4008
+ExcludeFromSelect = USB\VID_04C1&PID_0097
+ExcludeFromSelect = USB\VID_04C9&PID_F101
+ExcludeFromSelect = USB\VID_047E&PID_BAD1
+ExcludeFromSelect = USB\VID_04C1&PID_3021
+ExcludeFromSelect = USB\VID_0870&PID_0001
+ExcludeFromSelect = USB\VID_06E0&PID_F104
+ExcludeFromSelect = USB\VID_0734&PID_0002&REV_0100
+ExcludeFromSelect = USB\VID_05CC&PID_2265&REV_0100
+[Compaq]
+%Compaq1%=CompaqUSB,USB\VID_1183&PID_4008
+[USR]
+%StringUSR0097% = 3COMUSB, USB\VID_04C1&PID_0097
+%StringUSB007E% = USB007E, USB\VID_04C1&PID_007E  
+%StringUSB00A9% = USB00A9, USB\VID_04C1&PID_00A9  
+%StringUSB00B9% = USB00B9, USB\VID_04C1&PID_00B9  
+%StringUSB008F% = USB008F, USB\VID_04C1&PID_008F  
+%StringUSB0082% = USB0082, USB\VID_04C1&PID_0082  
+%StringUSB3021% = USB3021, USB\VID_04C1&PID_3021
+[Lucent]
+%Lucent1%=LucentUSB,USB\VID_04C9&PID_F101
+%Lucent1%=LucentUSB,USB\VID_047E&PID_BAD1
+%Lucent2%=LucentUSB1,USB\VID_045a&Pid_07da
+[MultiTech]
+%Multitech1%=MultiUSB,USB\VID_06E0&PID_F104  
+[Metricom]
+%Metricom1%= MetricomUSB,USB\VID_0870&PID_0001
+[Lasat]
+%Lasat1%= LasatUSB, USB\VID_0734&PID_0002&REV_0100
+[Elsa]
+%Elsa1%= ElsaUSB, USB\VID_05CC&PID_2265&REV_0100
+[Strings]
+MS1="Microsoft Corporation"
+Enumerator="WDM Modem Enumerator"
+USR="3Com Corporation"
+StringUSR0097 = "USB Interface for 3Com-USR USB Modem"
+StringUSB007E = "USB Interface for 3Com-USR ISDN TA"
+StringUSB00A9 = "USB Interface for 3Com-USR ISDN Pro TA-U"
+StringUSB00B9 = "USB Interface for 3Com HomeConnect IDSL Modem"
+StringUSB008F = "USB Interface for 3Com-USR ISDN Pro TA-S"
+StringUSB0082 = "USB Interface for 3Com OfficeConnect 56k Modem"
+StringUSB3021 = "USB Interface for 3Com-USR 56K Voice Pro"
+Elsa = "ELSA GmbH"
+Lasat ="Lasat"
+Lasat1="USB interface for Lasat 560V USB Modem"
+Elsa1= "USB interface for Elsa Microlink 56K USB Modem"
+Lucent="Lucent Corporation"
+Lucent1="USB Interface for Lucent USB Modem"
+Lucent2="USB Interface for Diamond USB Modem"
+MultiTech="MultiTech Systems, Inc."
+MultiTech1="USB Interface for MultiTech USB modem"
+Compaq="Compaq"
+Compaq1="USB Interface for Compaq USB Modem"
+Metricom="Metricom Corporation"
+Metricom1="USB Interface for Ricochet USB Modem"
+[MetricomUSB]
+DriverVer=06/08/2000
+CopyFiles=USB.Drvrs,USB.VxD
+AddReg=MetricomUSB.AddReg
+[USB3021]
+DriverVer=06/08/2000
+CopyFiles=USB.Drvrs,USB.VxD
+AddReg = 3Com.Addreg
+[CompaqUSB]
+DriverVer=06/08/2000
+CopyFiles=USB.Drvrs,USB.VxD
+AddReg=CompaqUSB.AddReg
+[3COMUSB]
+DriverVer=06/08/2000
+CopyFiles=USB.Drvrs,USB.VxD
+AddReg=3COMUSB.AddReg
+[LucentUSB]
+DriverVer=06/08/2000
+CopyFiles=USB.Drvrs,USB.VxD
+AddReg=LucentUSB.AddReg
+[LucentUSB1]
+DriverVer=06/08/2000
+CopyFiles=USB.Drvrs,USB.VxD
+AddReg=LucentUSB.AddReg
+[MultiUSB]
+DriverVer=06/08/2000
+CopyFiles=USB.Drvrs,USB.VxD
+AddReg=MultiUSB.AddReg
+[USB007E]
+DriverVer=06/08/2000
+CopyFiles = USB.Drvrs,USB.VxD
+AddReg = 3Com.Addreg
+[USB00A9]
+DriverVer=06/08/2000
+CopyFiles = USB.Drvrs,USB.VxD
+AddReg = 3Com.Addreg
+[USB00B9]
+DriverVer=06/08/2000
+CopyFiles = USB.Drvrs,USB.VxD
+AddReg = 3Com.Addreg
+[USB008F]
+DriverVer=06/08/2000
+CopyFiles = USB.Drvrs,USB.VxD
+AddReg = 3Com.Addreg
+[USB0082]
+DriverVer=06/08/2000
+CopyFiles = USB.Drvrs,USB.VxD
+AddReg = 3Com.Addreg
+[LasatUSB]
+DriverVer=06/08/2000
+CopyFiles=USB.Drvrs,USB.VxD
+AddReg=LasatUSB.AddReg
+[ElsaUSB]
+DriverVer=06/08/2000
+CopyFiles=USB.Drvrs,USB.VxD
+AddReg=ElsaUSB.AddReg
+[MetricomUSB.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"usbser.sys,ccport.sys"
+[3COMUSB.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"usbser.sys,ccport.sys"
+[CompaqUSB.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"usbser.sys,ccport.sys"
+[LucentUSB.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"usbser.sys,ccport.sys"
+[MultiUSB.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"usbser.sys,ccport.sys"
+[3Com.Addreg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,"usbser.sys,ccport.sys"
+[LasatUSB.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"usbser.sys,ccport.sys"
+[ElsaUSB.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"usbser.sys,ccport.sys"
+[MetricomUSB.HW]
+AddReg=MetricomUSBAddReg.HW
+[3COMUSB.HW]
+AddReg=3COMAddReg.HW
+[CompaqUSB.HW]
+AddReg=CompaqAddReg.HW
+[LucentUSB.HW]
+AddReg=LucentUSBAddReg.HW
+[LucentUSB1.HW]
+AddReg=LucentUSB1AddReg.HW
+[MultiUSB.HW]
+AddReg=MultiUSBAddReg.HW
+[USR3021.HW]
+AddReg= USR3021.AddReg.HW
+[USB007E.HW]
+AddReg = USR007E.AddReg.HW
+[USB00A9.HW]
+AddReg = USR00A9.AddReg.HW
+[USB00B9.HW]
+AddReg = USR00B9.AddReg.HW
+[USB008F.HW]
+AddReg = USR008F.AddReg.HW
+[USB0082.HW]
+AddReg = USR0082.AddReg.HW
+[LasatUSB.HW]
+AddReg=LasatUSBAddReg.HW
+[ElsaUSB.HW]
+AddReg=ElsaUSBAddReg.HW
+[MetricomUSBAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\MET0001"
+[USR3021.AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\USR3021"
+[LucentUSBAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\LUCENTUSB"
+[LucentUSB1AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\LUCENTUSB1"
+[MultiUSBAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\MultiUSB"
+[CompaqAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\CPQ0011"
+[3COMAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\USR0021"
+[USR007E.AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\USR007E"
+[USR00A9.AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\USR00A9"
+[USR00B9.AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\USR00B9"
+[USR008F.AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\USR008F"
+[USR0082.AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\USR0082"
+[LasatUSBAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\LAS0002"
+[ElsaUSBAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\ELS0002"
+[USB.Drvrs]
+usbser.sys
+ccport.sys
+[USB.VxD]
+wdmmdmld.vxd
+[PreCopySection]
+HKR,,NoSetupUI,,1
+[DestinationDirs]
+DefaultDestDir=10
+USB.Drvrs=10,SYSTEM32\DRIVERS
+USB.VxD=11

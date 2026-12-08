@@ -1,0 +1,51 @@
+[Version]
+Signature="$Chicago$"
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+[BaseWinOptions]
+InstallWMDM
+[InstallWMDM] 
+RequiredEngine=setupapi
+CopyFiles   =WMPCopy.System, CopyINF
+AddReg=DelayReg.OCX
+[DelayReg.OCX]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMDM_Install_1",, "%11%\regsvr32 /s """%11%\mswmdm.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMDM_Install_2",, "%11%\regsvr32 /s """%11%\msscp.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMDM_Install_3",, "%11%\regsvr32 /s """%11%\mspmsp.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMDM_Install_4",, "%11%\regsvr32 /s """%11%\wmdmps.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMDM_Install_5",, "%11%\regsvr32 /s """%11%\wmdmlog.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMDM_Install_6",, "%11%\regsvr32 /s """%11%\pdbrowse.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMDM_Install_7",, "%11%\regsvr32 /s """%11%\cewmdm.dll""""
+[DefaultInstall.NT]
+CopyFiles   =WMPCopy.System, CopyINF
+RegisterOCXs=WMPOCX.Register
+AddReg=AddReg.Uninst
+[Uninstall]
+RequiredEngine=setupapi
+DelFiles   =WMPCopy.System
+UnRegisterOCXs=WMPOCX.Register
+[AddReg.Uninst]
+[DestinationDirs]
+WMPCopy.System=11
+CopyINF=17
+[CopyINF]
+wmdm.inf
+[WMPCopy.System] 
+mswmdm.dll,,,97
+msscp.dll,,,97
+mspmsp.dll,,,97
+wmdmps.dll,,,97
+wmdmlog.dll,,,97
+pdbrowse.dll,,,97
+pdbrowse.bmp,,,97
+CEWMDM.dll,,,97
+[WMPOCX.Register]
+"%11%\mswmdm.dll"
+"%11%\msscp.dll"
+"%11%\mspmsp.dll"
+"%11%\wmdmps.dll"
+"%11%\wmdmlog.dll"
+"%11%\pdbrowse.dll"
+"%11%\CEWMDM.dll"
+[Strings]
+LANGUAGE="EN"

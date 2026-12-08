@@ -1,0 +1,288 @@
+*PPD-Adobe: "4.0"
+*% OK801PF1.spd: Simplified form of OK801PF1.ppd
+*PCFileName: "OK801PF1.PPD"
+*Product: "(ML801PS+F)"
+*PSVersion: "(52.3) 0"
+*ModelName: "OKI MICROLINE 801PS+F"
+*NickName: "OKI MICROLINE 801PS+F v52.3"
+*ShortNickName: "OKI MICROLINE 801PS+F v52.3"
+*FreeVM: "3932216"
+*LanguageLevel: "1"
+*ColorDevice: False
+*Password: "0"
+*ExitServer: "
+  count 0 eq {  % is the password on the stack?
+    true 
+  }{
+    dup	% potential password
+    statusdict /checkpassword get exec not 
+  } ifelse 
+  {  %  if no password or not valid 
+    (WARNING : Cannot perform the exitserver command.) = 
+    (Password supplied is not valid.) = 
+    (Please contact the author of this software.) = flush
+    quit 
+  } if 
+  serverdict /exitserver get exec
+"
+*End
+*DefaultResolution: 400dpi
+*?Resolution: "
+save
+  initgraphics
+  0 0 moveto currentpoint matrix defaultmatrix transform
+  0 72 lineto currentpoint matrix defaultmatrix transform
+  3 -1 roll sub dup mul
+  3 1 roll exch sub dup mul
+  add sqrt round cvi
+  (          ) cvs print (dpi) = flush
+restore
+"
+*End
+*ScreenFreq: "60.0"
+*ScreenAngle: "45.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: A4
+*PageSize A4: "statusdict /a4tray get exec"
+*PageSize A5: "statusdict /a5tray get exec"
+*PageSize B4: "statusdict /b4tray get exec"
+*PageSize B5: "statusdict /b5tray get exec"
+*PageSize Postcard: "statusdict /postcardtray get exec"
+*PageSize Envelope1: "statusdict /env1tray get exec"
+*PageSize Envelope2: "statusdict /env2tray get exec"
+*PageSize Envelope3: "statusdict /env3tray get exec"
+*PageSize Envelope4: "statusdict /env4tray get exec"
+*?PageSize: "
+save 
+9 dict 
+  dup /a4 (A4) put
+  dup /a5 (A5) put
+  dup /b4 (B4) put
+  dup /b5 (B5) put
+  dup /postcard (Postcard) put
+  dup /env1 (Envelope1) put
+  dup /env2 (Envelope2) put
+  dup /env3 (Envelope3) put
+  dup /env4 (Envelope4) put
+  statusdict /papersize get exec
+  3 1 roll  {get} stopped {(Unknown)}if
+  exch  not { print (.Transverse) }if
+  = flush
+restore 
+"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: A4
+*PageRegion A4: "a4"
+*PageRegion A5: "a5"
+*PageRegion B4: "b4"
+*PageRegion B5: "b5"
+*PageRegion Postcard: "postcard"
+*PageRegion Envelope1: "env1"
+*PageRegion Envelope2: "env2"
+*PageRegion Envelope3: "env3"
+*PageRegion Envelope4: "env4"
+*CloseUI: *PageRegion
+*DefaultImageableArea: A4
+*ImageableArea A4: "7.2001 7.2001 588.78 828.9"
+*ImageableArea A5: "8 8 415 582 "
+*ImageableArea B4: "8 8 721 1018 "
+*ImageableArea B5: "13 8 508 721 "
+*ImageableArea Postcard: "8 8 271 406 "
+*ImageableArea Envelope1: "13 8 653 335 "
+*ImageableArea Envelope2: "13 8 569 248 "
+*ImageableArea Envelope3: "13 8 653 289 "
+*ImageableArea Envelope4: "13 8 828 588 "
+*?ImageableArea: "
+save
+  /cvp {(                ) cvs print ( ) print } bind def
+  /upperright {10000 mul floor 10000 div} bind def
+  /lowerleft {10000 mul ceiling 10000 div} bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {lowerleft cvp} repeat
+  exch 2 {upperright cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: A4
+*PaperDimension A4: "595 842"
+*PaperDimension A5: "420 595"
+*PaperDimension B4: "729 1032"
+*PaperDimension B5: "516 729"
+*PaperDimension Postcard: "283 420"
+*PaperDimension Envelope1: "666 340"
+*PaperDimension Envelope2: "581 255"
+*PaperDimension Envelope3: "666 298"
+*PaperDimension Envelope4: "842 595"
+*DefaultOutputBin: Upper
+*RequiresPageRegion All: True
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Upper
+*InputSlot Upper: "1 statusdict /setpapertray get exec"
+*InputSlot Lower: "2 statusdict /setpapertray get exec"
+*?InputSlot: "
+save
+  [ (Upper) (Lower) ]
+  statusdict /papertray get exec
+  {get exec} stopped { pop pop (Unknown)} if = flush
+restore 
+"
+*End
+*CloseUI: *InputSlot
+*OpenUI *ManualFeed: Boolean
+*OrderDependency: 20 AnySetup *ManualFeed
+*ManualFeed True: "statusdict /manualfeed true put"
+*ManualFeed False: "statusdict /manualfeed false put"
+*DefaultManualFeed: False
+*?ManualFeed: "
+  statusdict /manualfeed get
+  {(True)}{(False)}ifelse = flush
+"
+*End
+*CloseUI: *ManualFeed
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.005)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.006)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.006)" Standard ROM
+*Font Bookman-Light: Standard "(001.003)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.003)" Standard ROM
+*Font Bookman-Demi: Standard "(001.003)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.003)" Standard ROM
+*Font Courier: Standard "(002.002)" Standard ROM
+*Font Courier-Bold: Standard "(002.002)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002.002)" Standard ROM
+*Font Courier-Oblique: Standard "(002.002)" Standard ROM
+*Font Helvetica: Standard "(001.002)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.002)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.002)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.002)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.002)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.002)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.002)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.002)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.006)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.005)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.008)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.006)" Standard ROM
+*Font Palatino-Roman: Standard "(001.005)" Standard ROM
+*Font Palatino-Italic: Standard "(001.005)" Standard ROM
+*Font Palatino-Bold: Standard "(001.005)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.005)" Standard ROM
+*Font Symbol: Special "(001.003)" Special ROM
+*Font Times-Bold: Standard "(001.002)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.004)" Standard ROM
+*Font Times-Italic: Standard "(001.002)" Standard ROM
+*Font Times-Roman: Standard "(001.002)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.007)" Standard ROM
+*Font ZapfDingbats: Special "(001.004)" Special ROM
+*Font FutoGoB101-Bold-83pv-RKSJ-H: RKSJ "(001.001)" 83pv Disk
+*Font FutoGoB101-Bold-Add-H: JIS "(001.001)" Add Disk
+*Font FutoGoB101-Bold-Add-RKSJ-H: RKSJ "(001.001)" Add Disk
+*Font FutoGoB101-Bold-Add-RKSJ-V: RKSJ "(001.001)" Add Disk
+*Font FutoGoB101-Bold-Add-V: JIS "(001.001)" Add Disk
+*Font FutoGoB101-Bold-EUC-H: EUC "(001.001)" JIS-83 Disk
+*Font FutoGoB101-Bold-EUC-V: EUC "(001.001)" JIS-83 Disk
+*Font FutoGoB101-Bold-Ext-H: JIS "(001.001)" Ext Disk
+*Font FutoGoB101-Bold-Ext-RKSJ-H: RKSJ "(001.001)" Ext Disk
+*Font FutoGoB101-Bold-Ext-RKSJ-V: RKSJ "(001.001)" Ext Disk
+*Font FutoGoB101-Bold-Ext-V: JIS "(001.001)" Ext Disk
+*Font FutoGoB101-Bold-H: JIS "(001.001)" JIS-83 Disk
+*Font FutoGoB101-Bold-NWP-H: JIS "(001.001)" NWP Disk
+*Font FutoGoB101-Bold-NWP-V: JIS "(001.001)" NWP Disk
+*Font FutoGoB101-Bold-RKSJ-H: RKSJ "(001.001)" JIS-83 Disk
+*Font FutoGoB101-Bold-RKSJ-UserGaiji: Special "(001.001)" Special Disk
+*Font FutoGoB101-Bold-RKSJ-V: RKSJ "(001.001)" JIS-83 Disk
+*Font FutoGoB101-Bold-V: JIS "(001.001)" JIS-83 Disk
+*Font FutoGoB101-Bold.Oubun: Special "(001.001)" Special Disk
+*Font FutoGoB101-Bold.Roman: Special "(001.001)" Special Disk
+*Font FutoGoB101-Bold.WP-Symbol: Special "(001.001)" Special Disk
+*Font FutoMinA101-Bold-83pv-RKSJ-H: RKSJ "(001.001)" 83pv Disk
+*Font FutoMinA101-Bold-Add-H: JIS "(001.001)" Add Disk
+*Font FutoMinA101-Bold-Add-RKSJ-H: RKSJ "(001.001)" Add Disk
+*Font FutoMinA101-Bold-Add-RKSJ-V: RKSJ "(001.001)" Add Disk
+*Font FutoMinA101-Bold-Add-V: JIS "(001.001)" Add Disk
+*Font FutoMinA101-Bold-EUC-H: EUC "(001.001)" JIS-83 Disk
+*Font FutoMinA101-Bold-EUC-V: EUC "(001.001)" JIS-83 Disk
+*Font FutoMinA101-Bold-Ext-H: JIS "(001.001)" Ext Disk
+*Font FutoMinA101-Bold-Ext-RKSJ-H: RKSJ "(001.001)" Ext Disk
+*Font FutoMinA101-Bold-Ext-RKSJ-V: RKSJ "(001.001)" Ext Disk
+*Font FutoMinA101-Bold-Ext-V: JIS "(001.001)" Ext Disk
+*Font FutoMinA101-Bold-H: JIS "(001.001)" JIS-83 Disk
+*Font FutoMinA101-Bold-NWP-H: JIS "(001.001)" NWP Disk
+*Font FutoMinA101-Bold-NWP-V: JIS "(001.001)" NWP Disk
+*Font FutoMinA101-Bold-RKSJ-H: RKSJ "(001.001)" JIS-83 Disk
+*Font FutoMinA101-Bold-RKSJ-UserGaiji: Special "(001.001)" Special Disk
+*Font FutoMinA101-Bold-RKSJ-V: RKSJ "(001.001)" JIS-83 Disk
+*Font FutoMinA101-Bold-V: JIS "(001.001)" JIS-83 Disk
+*Font FutoMinA101-Bold.Oubun: Special "(001.001)" Special Disk
+*Font FutoMinA101-Bold.Roman: Special "(001.001)" Special Disk
+*Font FutoMinA101-Bold.WP-Symbol: Special "(001.001)" Special Disk
+*Font GothicBBB-Medium-83pv-RKSJ-H: RKSJ "(001.001)" 83pv Disk
+*Font GothicBBB-Medium-Add-H: JIS "(001.001)" Add Disk
+*Font GothicBBB-Medium-Add-RKSJ-H: RKSJ "(001.001)" Add Disk
+*Font GothicBBB-Medium-Add-RKSJ-V: RKSJ "(001.001)" Add Disk
+*Font GothicBBB-Medium-Add-V: JIS "(001.001)" Add Disk
+*Font GothicBBB-Medium-EUC-H: EUC "(001.001)" JIS-83 Disk
+*Font GothicBBB-Medium-EUC-V: EUC "(001.001)" JIS-83 Disk
+*Font GothicBBB-Medium-Ext-H: JIS "(001.001)" Ext Disk
+*Font GothicBBB-Medium-Ext-RKSJ-H: RKSJ "(001.001)" Ext Disk
+*Font GothicBBB-Medium-Ext-RKSJ-V: RKSJ "(001.001)" Ext Disk
+*Font GothicBBB-Medium-Ext-V: JIS "(001.001)" Ext Disk
+*Font GothicBBB-Medium-H: JIS "(001.001)" JIS-83 Disk
+*Font GothicBBB-Medium-NWP-H: JIS "(001.001)" NWP Disk
+*Font GothicBBB-Medium-NWP-V: JIS "(001.001)" NWP Disk
+*Font GothicBBB-Medium-RKSJ-H: RKSJ "(001.001)" JIS-83 Disk
+*Font GothicBBB-Medium-RKSJ-UserGaiji: Special "(001.001)" Special Disk
+*Font GothicBBB-Medium-RKSJ-V: RKSJ "(001.001)" JIS-83 Disk
+*Font GothicBBB-Medium-V: JIS "(001.001)" JIS-83 Disk
+*Font GothicBBB-Medium.Oubun: Special "(001.001)" Special Disk
+*Font GothicBBB-Medium.Roman: Special "(001.001)" Special Disk
+*Font GothicBBB-Medium.WP-Symbol: Special "(001.001)" Special Disk
+*Font Jun101-Light-83pv-RKSJ-H: RKSJ "(001.001)" 83pv Disk
+*Font Jun101-Light-Add-H: JIS "(001.001)" Add Disk
+*Font Jun101-Light-Add-RKSJ-H: RKSJ "(001.001)" Add Disk
+*Font Jun101-Light-Add-RKSJ-V: RKSJ "(001.001)" Add Disk
+*Font Jun101-Light-Add-V: JIS "(001.001)" Add Disk
+*Font Jun101-Light-EUC-H: EUC "(001.001)" JIS-83 Disk
+*Font Jun101-Light-EUC-V: EUC "(001.001)" JIS-83 Disk
+*Font Jun101-Light-Ext-H: JIS "(001.001)" Ext Disk
+*Font Jun101-Light-Ext-RKSJ-H: RKSJ "(001.001)" Ext Disk
+*Font Jun101-Light-Ext-RKSJ-V: RKSJ "(001.001)" Ext Disk
+*Font Jun101-Light-Ext-V: JIS "(001.001)" Ext Disk
+*Font Jun101-Light-H: JIS "(001.001)" JIS-83 Disk
+*Font Jun101-Light-NWP-H: JIS "(001.001)" NWP Disk
+*Font Jun101-Light-NWP-V: JIS "(001.001)" NWP Disk
+*Font Jun101-Light-RKSJ-H: RKSJ "(001.001)" JIS-83 Disk
+*Font Jun101-Light-RKSJ-UserGaiji: Special "(001.001)" Special Disk
+*Font Jun101-Light-RKSJ-V: RKSJ "(001.001)" JIS-83 Disk
+*Font Jun101-Light-V: JIS "(001.001)" JIS-83 Disk
+*Font Jun101-Light.Oubun: Special "(001.001)" Special Disk
+*Font Jun101-Light.Roman: Special "(001.001)" Special Disk
+*Font Jun101-Light.WP-Symbol: Special "(001.001)" Special Disk
+*Font PCJun101-Light: Special "(001.001)" Special Disk
+*Font Ryumin-Light-83pv-RKSJ-H: RKSJ "(001.001)" 83pv Disk
+*Font Ryumin-Light-Add-H: JIS "(001.001)" Add Disk
+*Font Ryumin-Light-Add-RKSJ-H: RKSJ "(001.001)" Add Disk
+*Font Ryumin-Light-Add-RKSJ-V: RKSJ "(001.001)" Add Disk
+*Font Ryumin-Light-Add-V: JIS "(001.001)" Add Disk
+*Font Ryumin-Light-EUC-H: EUC "(001.001)" JIS-83 Disk
+*Font Ryumin-Light-EUC-V: EUC "(001.001)" JIS-83 Disk
+*Font Ryumin-Light-Ext-H: JIS "(001.001)" Ext Disk
+*Font Ryumin-Light-Ext-RKSJ-H: RKSJ "(001.001)" Ext Disk
+*Font Ryumin-Light-Ext-RKSJ-V: RKSJ "(001.001)" Ext Disk
+*Font Ryumin-Light-Ext-V: JIS "(001.001)" Ext Disk
+*Font Ryumin-Light-H: JIS "(001.001)" JIS-83 Disk
+*Font Ryumin-Light-NWP-H: JIS "(001.001)" NWP Disk
+*Font Ryumin-Light-NWP-V: JIS "(001.001)" NWP Disk
+*Font Ryumin-Light-RKSJ-H: RKSJ "(001.001)" JIS-83 Disk
+*Font Ryumin-Light-RKSJ-UserGaiji: Special "(001.001)" Special Disk
+*Font Ryumin-Light-RKSJ-V: RKSJ "(001.001)" JIS-83 Disk
+*Font Ryumin-Light-V: JIS "(001.001)" JIS-83 Disk
+*Font Ryumin-Light.Oubun: Special "(001.001)" Special Disk
+*Font Ryumin-Light.Roman: Special "(001.001)" Special Disk
+*Font Ryumin-Light.WP-Symbol: Special "(001.001)" Special Disk

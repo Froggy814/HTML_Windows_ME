@@ -1,0 +1,588 @@
+[Version]
+Signature="$CHICAGO$"
+SetupClass BASE
+AdvancedINF=2.0
+
+[SourceDisksNames]
+1="MSN Quick View Setup",,1
+
+[SourceDisksFiles]
+msnrcen.dll=1
+msnsmenu.dll=1
+metro.inf=1
+msnvuext.dll=1
+Mailcom.dll=1
+msnlogo.avi=1
+msnlogo.bmp=1
+msndc.exe=1
+wakeup.exe=1
+msnviadc.ocx=1
+folcom.dll=1
+folui.exe=1
+vercom.dll=1
+Menutick.wav=1
+Menufly.wav=1
+Menufly2.wav=1
+msnnotif.wav=1
+Select1.wav=1
+folmsg.wav=1
+msnuinst.exe=1
+msnlg256.avi=1
+msnlg256.bmp=1
+ldaplogo.bmp=1
+folstart.wav=1
+folnwmsg.wav=1
+msndlcn.exe=1
+message.htm=1
+msnmail.ins=1
+rfrshdt.exe=1
+delmail.ins=1
+onoffmsn.inf=1
+lgstatic.bmp=1
+smstatic.bmp=1
+
+; install:
+;
+; copy coreui files, national feed files
+; create real desktop icon, find
+; remove old MSN icon on desktop, on start/programs menu
+; remove old MSN find links on find
+;
+[DefaultInstall.NT]
+cleanup=1
+RunPreSetupCommands=PreInstallExe
+RunPostSetupCommands=PostInstallExe
+Copyfiles	 =Install.CopyFiles,Install.CopyFiles.INF,Install.CopyFiles.OCX,Install.CopyFiles.SERV,Install.CopySounds,Connectoid.CopyFile
+AddReg		 =Install.Rename.Files,Install.AddReg,Install.AddReg.Icon
+DelReg	 	 =Install.DelReg.Old
+UpdateInis	 =Install.AddIni
+CustomDestination=MyCustomDestination
+RegisterOCXs =RegisterOCXSection
+
+[Remove]
+RunPreSetupCommands=PreRemoveExe
+RunPostSetupCommands=PostRemoveExe
+BeginPrompt=Remove.BeginPrompt
+EndPrompt=Remove.EndPrompt
+CustomDestination=UnCustomDestination
+UnRegisterOCXs=RegisterOCXSection
+DelReg=Remove.DelReg,Remove.DelReg.Icon
+AddReg=Remove.Optional.Comp
+UpdateInis=Remove.DelIni
+DelFiles=Rmv.DelFiles,Rmv.DelFiles.OCX,Install.CopySounds,Rmv.DelFiles.SERV,StartMenu_Programs_Online,Rmv.DelFiles.Windows,Signup.msn
+DelDirs=Remove.DelDirs
+
+[PreInstallExe]
+%MSNDCEXE% -k
+
+[PostInstallExe]
+
+[PreRemoveExe]
+msnuinst.exe
+%25%\msndlcn.exe
+%24%\%PROGRAMF%\%ONMSN%\%MSNDCEXE% -k
+RunDll32 advpack.dll,LaunchINFSection %24%\%PROGRAMF%\%ONMSN%\ocx\controls.inf,Remove
+
+[PostRemoveExe]
+cmstp.exe /s /u "%49002%\msn\msn.inf"
+%25%\msncreat.exe Remove Metro.inf Remove
+
+[RegisterOCXSection]
+%24%\%PROGRAMF%\%ONMSN%\mailcom.dll
+%24%\%PROGRAMF%\%ONMSN%\%OCX%\msnviadc.ocx
+%24%\%PROGRAMF%\%ONMSN%\folcom.dll
+%24%\%PROGRAMF%\%ONMSN%\vercom.dll
+
+[Connectoid.CopyFile]
+msndlcn.exe,,,32
+
+[Remove.Optional.Comp]
+;---Zero The optional components for online services MSN
+HKLM,%KEY_RUNONCE%,"msncreat",,"%25%\MSNCreat.exe remove Metro.inf Remove"
+HKLM,%KEY_OPTIONAL%\MSN,Installed,,"0"
+
+[Install.CopyFiles]
+msnrcen.dll,,,32	; 32 means supress version conflict dialog and only copy if newer.
+msnsmenu.dll,,,32
+msnvuext.dll,,,32
+mailcom.dll,,,32
+msnlogo.avi,,,32
+msnlogo.bmp,,,32
+msndc.exe,,,32
+wakeup.exe,,,32
+folcom.dll,,,32
+folui.exe,,,32
+vercom.dll,,,32
+msnuinst.exe,,,32
+msnlg256.avi,,,32
+msnlg256.bmp,,,32
+msnbrand.bmp,,,32
+smmbrand.bmp,,,32
+ldaplogo.bmp,,,32
+rfrshdt.exe,,,32
+onoffmsn.inf,,,32
+delmail.ins,,,32
+lgstatic.bmp,,,32
+smstatic.bmp,,,32
+
+[Install.CopySounds]
+Menutick.wav
+Menufly.wav
+msnnotif.wav
+Select1.wav
+folmsg.wav
+folnwmsg.wav
+folstart.wav
+menufly2.wav
+
+[Remove.BeginPrompt]
+Prompt="%REMOVE_CONFIRMATION_PROMPT%"
+ButtonType=YESNO
+TITLE="%FRIENDLYNAME%"
+
+[Remove.EndPrompt]
+Prompt="%REMOVE_COMPLETION_PROMPT%"
+
+
+[Signup.msn]
+signup~1.url
+
+
+[Rmv.DelFiles]
+vtframe.htm
+pwdhelp.htm
+pwdreset.ins
+msnrcen.dll
+msnsmenu.dll
+msnvuext.dll
+mailcom.dll
+msnlogo.avi
+msnlogo.bmp
+msndc.exe
+wakeup.exe
+folcom.dll
+folui.exe
+vercom.dll
+pwdreset.exe
+msnlg256.avi
+msnlg256.bmp
+msnbrand.bmp
+smmbrand.bmp
+msnuinst.exe
+readme.txt
+message.htm
+ldaplogo.bmp
+msnmail.ins
+rfrshdt.exe
+onoffmsn.inf
+delmail.ins
+lgstatic.bmp
+smstatic.bmp
+;metro.inf,,,1
+
+[Remove.DelDirs]
+%24%\%PROGRAMF%\%ONMSN%\Sounds
+%24%\%PROGRAMF%\%ONMSN%\OCX
+%24%\%PROGRAMF%\%ONMSN%\Extract
+%24%\%PROGRAMF%\%ONMSN%
+
+[Rmv.DelFiles.OCX]
+msnviadc.ocx
+msn.ins
+controls.inf
+msndial.ocx
+msnrbt.exe
+capreld.ocx
+ieanbtn.ocx
+ielabel.ocx
+iepreld.ocx
+ietimer.ocx
+mschat.ocx
+msninst.ocx
+msnreg.ocx
+msnver.ocx
+postman.exe
+ratoc.ocx
+swflash.ocx
+
+[Rmv.DelFiles.Windows]
+Msn.txt
+Msndlcn.exe
+msnmig.inf
+migrtmsn.dll
+
+
+[Install.CopyFiles.INF]
+metro.inf
+
+[Install.CopyFiles.OCX]
+msnviadc.ocx,,,32
+
+[Install.CopyFiles.SERV]
+;ldaplogo.bmp
+
+[Rmv.DelFiles.SERV]
+ldaplogo.bmp
+
+
+[Install.AddIni]
+setup.ini, progman.groups,, "start=..\"
+setup.ini, progman.groups,,"programs="
+setup.ini, start,,"""%APPTITLE%"",""""""%49000%\%MSNDCEXE%"""""" -c,"%49000%\%MSNICON%",,,%49000%"
+setup.ini, progman.groups,, "MSN="
+setup.ini, MSN,, """%APPTITLE%"", ""%49000%\%MSNLAUNCHCMD%"""
+setup.ini, MSN,, """%APPTITLE%"", """"""%49000%\%MSNDCEXE%"""""" -c,"%49000%\%MSNICON%""
+                                                           ;,,,,%49000%"
+setup.ini, progman.groups,,"programs=%StartupGroupName%"
+setup.ini, programs,, """%MSNDCFRIENDLY%"", """"""%49000%\%MSNDCEXE%"""""","%49000%\%MSNDCEXE%",,,%49000%"
+
+;-- remove old "Desktop Client Startup group entry
+setup.ini, progman.groups,,"programs=%StartupGroupName%"
+setup.ini, programs,,"%MSNDCOLDFRIENDLY%"
+
+
+[Remove.DelIni]
+setup.ini, progman.groups,, "start=..\"
+setup.ini, progman.groups,,"programs="
+setup.ini, start,,"%APPTITLE%"
+setup.ini, programs,,"%APPTITLE%"
+setup.ini, progman.groups,,"programs=%StartupGroupName%"
+setup.ini, programs,,"%MSNDCFRIENDLY%"
+;--	Start menu, Programs, PV entry ---
+setup.ini, progman.groups,, "MSN="
+setup.ini, MSN,,"""%APPTITLE%""
+
+;--     Remove 'MSN E-Mail Icon'       ---
+setup.ini, progman.groups,, "desktop=""..\..\%Shared_Desktop%"""
+setup.ini, desktop,,"""%MSNEMAILICON%"""
+
+;--     Remove 'short cuts to msn'   --
+setup.ini, progman.groups,, "desktoponline=""..\..\%Shared_Desktop%\%ONLINESERVICES%"""
+setup.ini, desktoponline,,"""%THE_MICROSOFT_NETWORK%""" 
+
+
+[StartMenu_Programs_Online]
+THEMIC~1.lnk	
+
+[Install.DelReg.Old]
+HKLM,"%EXPLORER_NAMESPACE%\%SETUPICON_CLSID%"
+HKCR,"CLSID\%SETUPICON_CLSID%"
+HKCU,%MSNKEY%,InstallDir,,%49000%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace\{00028B00-0000-0000-C000-000000000046}"
+HKLM,"%EXPLORER_NAMESPACE%\%HARTFORD_CLSID%"
+;-- remove old user specified start URL, must go through config page on setup.
+HKCU,%MSNKEY%,StartURL
+;-- remove old Notification type regkey, legal values have changed.
+HKCU,%MSNKEY%\Settings,NotifyType
+;-- remove URL now in msn.ini file
+HKLM,%MSNKEY%\FOL,"IIS Server"
+
+;-- remove config show completed key, must start over after reinstall
+HKCU,%MSNKEY%,"ConfigValid"
+
+;-- remove old uninstall keys for Controls and 
+;-- ICM Profile (NOT Connection Manager!)
+;-- Controls
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\MSN Controls"
+;-- ICM Profile
+
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\MSN Program Viewer Controls"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\msn"
+;-- Between Beta (TR77) and Release, the entry for imtmmctl changed from
+;-- "IMT Metro" to "Interactive Music".  Let's try to remove the old one.
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\IMT Metro"
+
+;-- [DARRENAN 07/23/97] Find, TOOLSHED and PwdReset keys are obsolete.
+HKLM,%MSNKEY%\TOOLSHED
+HKLM,%MSNKEY%\Find
+HKLM,%MSNKEY%\Pwdreset
+
+;***************************************************************************************
+;
+; end legacy stuff
+;
+;***************************************************************************************
+
+[Install.AddReg]
+;---make one The optional components for online services MSN
+HKLM,%MSNKEY%,InstallDir,,%49000%
+HKLM,%MSNKEY%,PwdLURL,,%49002%\msn\vtframe.htm
+HKCU,%MSNKEY%\TypedURLs,"url01",2,%ONSTAGE_MSN_COM%   ; 2 = only if value doesn't exist
+HKCU,%IEBRANDING%,BrandBitmap,,%49000%\%BRAND_BMP%
+HKCU,%IEBRANDING%,SmBrandBitmap,,%49000%\%SMALL_BRAND_BMP%
+HKLM,%IE_MAIN_KEY%,SmallBitmap,,%49000%\%SMALL_STATIC_BMP%
+HKLM,%IE_MAIN_KEY%,BigBitmap,,%49000%\%BIG_STATIC_BMP%
+;--------MSN Mail Key for Mailcom object ---------
+
+HKCU,%MSNKEY%,"IgnorePV",0x00010001,0x00000001
+HKCU,%MSNKEY%,"ConfigValid",0x00010001,0x00000001
+
+HKCU,%MSNMAILKEY%,"Client",2,%OUTLOOKEXPRESS%
+HKCU,%MSNMAILKEY%,"Type",2,"Pop3"
+
+;-----------poptimization reg keys------
+HKLM, "Software\Microsoft\MSN\Poptimization", "POPUpdateUrl",,%POPTIMIZATION_URL%
+
+HKCU,AppEvents\Schemes\Apps\MSN,,,"%APPTITLE%"
+
+;== next line puts a binary value of 1 into the Active key (lack of DWORD regkey in IExpress)
+HKCU,AppEvents\Schemes\Apps\MSN\QuickViewNotif\.Default,Active,1,0x00000001
+
+;--------- Quick View Notification
+HKCU,AppEvents\EventLabels\QuickViewNotif,,,"%QUICKVIEWNOTIFICATION%"
+HKCU,AppEvents\Schemes\Apps\MSN\QuickViewNotif,,,"%QUICKVIEWNOTIFICATION%"
+HKCU,AppEvents\Schemes\Apps\MSN\QuickViewNotif\.Current,,,
+HKCU,AppEvents\Schemes\Apps\MSN\QuickViewNotif\.Current,,,"%49000%\Sounds\msnnotif.wav"
+HKCU,AppEvents\Schemes\Apps\MSN\QuickViewNotif\.Default,,,
+HKCU,AppEvents\Schemes\Apps\MSN\QuickViewNotif\.Default,,,"%49000%\Sounds\msnnotif.wav"
+
+;==========register DC + COM objects it uses =====================
+HKCR,CLSID\{E3A846E0-867B-11D0-A22F-00AA00BF9457},,,"MSN Desktop Client"
+HKCR,CLSID\{E3A846E0-867B-11D0-A22F-00AA00BF9457}\LocalServer32,,,"%49000%\%MSNDCEXE%"
+HKLM,%MSNKEY%\MSNDC\Extensions,,,
+HKLM,%MSNKEY%\MSNDC\Extensions\{0655C27D-8394-11D0-84AE-00C04FD83AF7},,,"MSN Friends Online COM"     ; FOLCOM
+HKLM,%MSNKEY%\MSNDC\Extensions\{24008290-8E91-11d0-9A18-00A0C908F2DE},,,"MSN Mail Notification COM"  ; MAILCOM 
+HKLM,%MSNKEY%\MSNDC\Extensions\{716DCDA2-A56F-11D0-B7AC-00C04FC99FB2},,,"MSN Versioning COM"         ; VERCOM 
+HKLM,%MSNKEY%\MSNDC\Extensions\{0655C27D-8394-11D0-84AE-00C04FD83AF7},Wait,1,0xC8, 0xAF
+HKLM,%MSNKEY%\MSNDC\Extensions\{24008290-8E91-11D0-9A18-00A0C908F2DE},Wait,1,0x20, 0x4E
+HKLM,%MSNKEY%\MSNDC\Extensions\{716DCDA2-A56F-11D0-B7AC-00C04FC99FB2},Wait,1,0xC4, 0x09 
+;------- Friends online keys
+HKLM,%MSNKEY%\FOL,,,
+HKLM,%MSNKEY%\FOL,"PrivMsg Port",1,83,16,00,00     ; 0x1683 = 5763
+HKLM,%MSNKEY%\FOL,"PMSize",1,0x0000000c
+HKLM,%MSNKEY%\FOL,"SleepIntv",1,0x00000064
+;
+HKCU,AppEvents\EventLabels\FriendsOnLineNewMsg,,,"%FOLNEWMESSAGE%"
+HKCU,AppEvents\Schemes\Apps\MSN\FriendsOnLineNewMsg,,,"%FOLNEWMESSAGE%"
+HKCU,AppEvents\Schemes\Apps\MSN\FriendsOnLineNewMsg\.Current,,,
+HKCU,AppEvents\Schemes\Apps\MSN\FriendsOnLineNewMsg\.Current,,,"%49000%\Sounds\folmsg.wav"
+HKCU,AppEvents\Schemes\Apps\MSN\FriendsOnLineNewMsg\.Default,,,
+HKCU,AppEvents\Schemes\Apps\MSN\FriendsOnLineNewMsg\.Default,,,"%49000%\Sounds\folmsg.wav"
+;== next line puts a binary value of 1 into the Active key (lack of DWORD regkey in IExpress)
+HKCU,AppEvents\Schemes\Apps\MSN\FriendsOnLineNewMsg\.Default,Active,1,0x00000001
+;-------- SoftwareInstalled subkey
+HKLM,%MSNKEY%\SoftwareInstalled,,,  
+
+;-------- IE Desktop ICON: change from ICW to IEXPLORE.EXE path
+HKCR,"CLSID\%IE_DESKTOP_CLSID%\Shell\Open\Command",,,"%49300%"
+
+;-- don't show these Favorites folders in DC menu
+HKCU,Software\Microsoft\MSN\Settings,SkipInFavorites,,"%EXCLUDE_FAVORITES%"
+
+;---To make IE Default Connection as CM
+HKCU,"RemoteAccess","InternetProfile",,"MSN"
+;---To set autodial ---
+HKCU,"Software\Microsoft\Windows\CurrentVersion\Internet Settings","EnableAutoDial",1,01,00,00,00
+
+[Install.Rename.Files]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RenameFiles\HartPV,MAILCOM.DLL,,"MetroMail.dll" 
+HKLM,Software\Microsoft\Windows\CurrentVersion\RenameFiles\MSN,,,"%49000%\Sounds"
+;HKLM,Software\Microsoft\Windows\CurrentVersion\RenameFiles\MSN,FOLNWMSG.WAV,,"folnewmsg.wav"
+
+[Remove.LFN.Files.Sounds]
+HKLM,Software\Microsoft\Windows\CurrentVersion\DeleteFiles\MSN,,,%49000%\Sounds
+;HKLM,Software\Microsoft\Windows\CurrentVersion\DeleteFiles\MSN,FOLNWMSG.WAV,,"folnewmsg.wav"
+
+[Install.AddReg.Icon]
+HKLM,"%EXPLORER_NAMESPACE%\%HARTFORD_CLSID%",,,"%DESKTOPICON%"
+HKCR,"CLSID\%HARTFORD_CLSID%",,,"%DESKTOPICON%"
+HKCR,"CLSID\%HARTFORD_CLSID%",InfoTip,,"MSN Internet Access"
+HKCR,"CLSID\%HARTFORD_CLSID%\DefaultIcon",,,"%49000%\%MSNICON%"
+HKCR,"CLSID\%HARTFORD_CLSID%\Shell",,,,
+HKCR,"CLSID\%HARTFORD_CLSID%\Shell\Open",,,,
+HKCR,"CLSID\%HARTFORD_CLSID%\Shell\Open\Command",,,"%49000%\%MSNLAUNCHCMD%"
+HKCR,"CLSID\%HARTFORD_CLSID%\ShellFolder",Attributes,1,50,00,00,00
+HKCR,"CLSID\%HARTFORD_CLSID%\ShellEx\ContextMenuHandlers\%HARTFORD_VUE_CLSID%}",,,""
+HKCR,"CLSID\%HARTFORD_CLSID%\ShellEx\PropertySheetHandlers\%HARTFORD_PROPERTY_CLSID%}",,,""
+HKCR,"CLSID\%HARTFORD_VUE_CLSID%\InProcServer32",,,%49000%\msnvuext.dll
+HKCR,"CLSID\%HARTFORD_VUE_CLSID%\InProcServer32",ThreadingModel,,"Apartment"
+HKCR,"CLSID\%HARTFORD_PROPERTY_CLSID%\InProcServer32",,,%49000%\msnvuext.dll
+HKCR,"CLSID\%HARTFORD_PROPERTY_CLSID%\InProcServer32",ThreadingModel,,"Apartment"
+
+[Remove.DelReg.Icon]
+HKLM,"%EXPLORER_NAMESPACE%\%HARTFORD_CLSID%"
+HKCR,"CLSID\%HARTFORD_CLSID%"
+HKCR,"CLSID\%HARTFORD_VUE_CLSID%"
+HKCR,"CLSID\%HARTFORD_PROPERTY_CLSID%"
+
+[Remove.DelReg]
+HKLM,%MSNKEY%,InstallDir
+HKLM,%MSNKEY%,RunCommand
+HKLM,%MSNKEY%,RunParameters
+HKCU,%MSNKEY%,StartURL
+HKLM,%MSNKEY%,PwdLURL
+HKLM,%MSNKEY%\Settings
+HKLM,%MSNKEY%,Settings
+HKLM,%MSNKEY%\CIF
+HKCU,AppEvents\EventLabels\QuickViewNotif
+HKCU,AppEvents\Schemes\Apps\MSN
+HKCU,AppEvents\EventLabels\FriendsOnLineNewMsg
+;Also, remove old beta sound entries:
+HKCU,AppEvents\EventLabels\MSNNotification
+HKCU,AppEvents\Schemes\Apps\.Default\MSNNotification
+;Remove IE brandings
+HKCU, %IEBRANDING%,BrandBitmap
+HKCU, %IEBRANDING%,SmBrandBitmap
+HKLM, %IE_MAIN_KEY%,SmallBitmap
+HKLM, %IE_MAIN_KEY%,BigBitmap
+;;;take out the msnmigration dll things
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\Migration\900
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\Migration\msninfs
+HKLM,%MSNKEY%\TOOLSHED
+HKLM,%MSNKEY%\MSNDC
+HKLM,%MSNKEY%\FOL
+HKLM,%MSNKEY%\Pwdreset
+HKLM,%MSNKEY%\SoftwareInstalled,Major
+HKLM,%MSNKEY%\SoftwareInstalled,Minor
+HKLM,%MSNKEY%\SoftwareInstalled,Build  
+HKLM,%MSNKEY%\OCX
+HKLM,%MSNKEY%\Find
+HKLM,%MSNKEY%\RunOnce
+HKLM,%MSNKEY%
+HKCU,%MSNKEY%
+
+;-------removes the reg key for mail ----------
+HKCU,%MSNMAILKEY%,"Client",2,%OUTLOOKEXPRESS%
+
+
+HKLM,%UninstallPath%
+HKLM,%UninstallPath%
+
+HKCU,"Software\Microsoft\Internet Account Manager\Accounts\MSN","LDAP Logo"
+
+;-------delteing old MSN keys
+HKCR,"InstallEngine.MSN Install Engine"
+HKCR,"InstallEngine.MSN Install Engine.1"
+HKCR,"MSN_MsnVer.MSN Versioning Control"
+HKCR,"MSN_MsnVer.MSN Versioning Control.1"
+HKCR,"MSN_Registry.Registry"
+HKCR,"MSN_Registry.Registry.1"
+HKCR,"ratings.MSNRatings"
+HKCR,"ratings.MSNRatings.1"
+HKCR,"MSN_SetupBBS.MSN Setup BBS"
+HKCR,"MSN_SetupBBS.MSN Setup BBS.1"
+
+[DestinationDirs]
+Install.CopyFiles	=49000
+Install.CopyFiles.INF	=49000
+Install.CopyFiles.OCX	=49000,OCX
+Install.CopyFiles.SERV  =49005,Services
+Rmv.DelDirs  		=24,%PROGRAMF%\%OnMSN%
+Rmv.DelFiles  		=24,%PROGRAMF%\%OnMSN%
+Rmv.DelFiles.OCX  	=24,%PROGRAMF%\%OnMSN%\%OCX%
+Rmv.DelFiles.SERV    	=24,%PROGRAMF%\%COMMONF%\Services
+Rmv.DelFiles.Windows 	=25
+Install.CopySounds	=49000,Sounds
+Connectoid.CopyFile 	= 25
+StartMenu_Programs_Online  = 25,%STARTMENUE%\%PROGRAMS%\%ONLINESERVICES%
+Signup.msn		= 25,%Shared_Desktop%
+
+[MyCustomDestination]
+49003=ProgramFilesDir49003,5
+49000=PackageDestination49000,1
+49004=StartupPath49004,17
+49300=IExplorePath49300,21
+49005=CommonFilesDir49005,5
+49002=XConnMgr49002,5
+
+[UnCustomDestination]
+49003=ProgramFilesDir49003,5
+49000=PackageDestination49000,5
+49001=OcxDestination49001,5
+49004=StartupPath49004,5
+49005=CommonFilesDir49005,5
+49002=XConnMgr49002,5
+
+[ProgramFilesDir49003]
+HKLM,"Software\Microsoft\Windows\CurrentVersion",'ProgramFilesDir',,"%24%\%PROGRAMF%"
+"","","","","%24%\%PROGRAMF%"
+
+
+[XConnMgr49002]
+"HKLM", "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\msn","UninstallDir","","%25%\ALLUSE~1\APPLIC~1\MICROS~1\NETWORK\CONNEC~1\CM\"
+
+[CommonFilesDir49005]
+;HKLM,"Software\Microsoft\Windows\CurrentVersion",'CommonFilesDir',,"%24%\%PROGRAMF%\%COMMONF%"
+"","","",,"%24%\%PROGRAMF%\%COMMONF%"
+
+[PackageDestination49000]
+"","","","%DirPrompt%","%49003%\%ONMSN%"
+
+[StartupPath49004]
+HKCU,"Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Startup",,
+
+[IExplorePath49300]
+HKCR,"CLSID\{0002DF01-0000-0000-C000-000000000046}\LocalServer32",,%IEXPLORE_PROMPT%,"%24%\%PROGRAMF%\%IEXPLORE%"
+
+[OcxDestination49001]
+HKLM,%MSNOCXKEY%,InstallDir,"",""
+"","","",%DirPrompt%,"%49000%\OCX"
+
+[Strings]
+KEY_RUNONCE       = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+
+KEY_OPTIONAL      = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+Shared_Desktop  	= "Desktop"
+MSNKEY			= "Software\Microsoft\MSN"
+MSNDCEXE        	= "msndc.exe"
+MSNICON         	= "msndc.exe,2"
+MSNLAUNCHCMD    	= "msndc.exe -c"
+MSNOCXKEY    		= "Software\Microsoft\MSN\OCX"
+MSNMAILKEY		= "Software\Microsoft\MSN\Mail"
+OUTLOOKEXPRESS		= "OutLook Express"
+UninstallPath 		= "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\MSN 5.0"
+FONT_PATH    		= "SOFTWARE\Microsoft\Windows\CurrentVersion\Fonts"
+EXPLORER_NAMESPACE 	= "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Desktop\Namespace"
+IEBRANDING		= "Software\Microsoft\Internet Explorer\Toolbar"
+IE_MAIN_KEY             =   "Software\Microsoft\Internet Explorer\Main"
+SETUPICON_CLSID 	= "{4B876A40-4EE8-11D1-811E-00C04FB98EEC}"
+HARTFORD_CLSID  	= "{88667D10-10F0-11D0-8150-00AA00BF8457}"
+HARTFORD_VUE_CLSID 	= "{7c96d850-11ca-11d0-8152-00aa00bf9457}"
+HARTFORD_PROPERTY_CLSID = "{71c5f890-11ca-11d0-8152-00aa00bf9457}"; msnvuext.dll
+IE_DESKTOP_CLSID 	= "{FBF23B42-E3F0-101B-8488-00AA003E56F8}"
+
+; ************************************************************************
+; LOCALIZATION BORDER
+;
+; No strings above this line should be localized.
+; All strings below this line should be localized.
+; ************************************************************************
+	
+PROGRAMF         	= "Progra~1" ; first 6 chars of Program_Files, + "~1"
+COMMONF          	= "Common~1" ; first 6 of Program Files\Common Files
+THEMICRO         	= "TheMic~1"          ; first 6 chars of The Microsoft Network, + "~1"
+IEXPLORE	 	= "Intern~1\iexplore.exe"
+OLDAPPTITLE	 	= "MSN"
+MSNDCOLDFRIENDLY 	= "MSN Desktop Client"
+APPTITLE	 	= "MSN Internet Access"
+DESKTOPICON  	 	= "MSN Internet Access"
+MSNDCFRIENDLY    	= "MSN Quick View"
+FRIENDLYNAME     	= "MSN v5.0"
+IEXPLORE_PROMPT  	= "Where is Internet Explorer installed?"
+DirPrompt 	 	= "Where do you want to install the MSN Quick View?"
+REMOVE_CONFIRMATION_PROMPT = "This will remove MSN 5.0 and all prior versions of MSN.  Do you wish to continue?"
+REMOVE_COMPLETION_PROMPT= "MSN v5.0 has been removed successfully."
+StartupGroupName 	= "Startup"
+QUICKVIEWNOTIFICATION   = "Quick View Notification"
+FOLNEWMESSAGE    	= "Friends Online New Message"
+MSNEMAILICON     	= "MSN E-Mail"
+ONSTAGE_MSN_COM  	= "http://onstage.msn.com"
+EXCLUDE_FAVORITES 	= "Channels, Software Updates"
+URL_STARTURL	 	= "http://msnmember.msn.com"
+BRAND_BMP	 	= "msnbrand.bmp"
+SMALL_BRAND_BMP	 	= "smmbrand.bmp"
+SMALL_STATIC_BMP        = "smstatic.bmp"
+BIG_STATIC_BMP          = "lgstatic.bmp"
+ONLINESERVICES   	= "Online~1"
+THE_MICROSOFT_NETWORK 	= "The Microsoft Network"
+STARTMENUE 	   	= "startm~1"	;start menue
+ONMSN              	= "Online~1\MSN50"
+OCX                	= "ocx"
+PROGRAMS 	   	= "programs"
+INTERNETEXPLORER   	= "intern~1"
+CONNECTIONMANAGER  	= "connec~1"
+INTERNETEXPLORER2  	= "intern~2"
+CONNECTIONMANAGER2 	= "connec~2"
+Sounds             	= "Sounds"
+msn                	= "MSN50"
+POPTIMIZATION_URL	= "http://poptimize.msn.com/popupdateserver.dll?X&Data="

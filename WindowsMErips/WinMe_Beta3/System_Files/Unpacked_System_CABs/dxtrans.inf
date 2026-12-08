@@ -1,0 +1,30 @@
+[version]
+Signature="$CHICAGO$"
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+SetupClass = BASE
+[DestinationDirs]
+CopyFile.System=11
+[BaseWinOptions]
+DXTRAN
+[DXTRAN]
+AddReg=Register.System
+CopyFiles=CopyFile.System
+[DefaultInstall]
+AddReg=Register.System
+CopyFiles=CopyFile.System
+[Install.Update]
+AddReg=Register.System
+CopyFiles=CopyFile.System
+[Install.OSR]
+AddReg=Register.System
+CopyFiles=CopyFile.System
+[CopyFile.System]
+dxtmsft3.dll,,,35
+[Register.System]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXT.3",,"regsvr32.exe /s %11%\dxtmsft3.dll"
+[Undo.Uninstall]
+regsvr32.exe /u /s %11%\dxtmsft3.dll
+[Uninstall.Update]
+AddReg=Register.DX.DLL
+[Register.DX.DLL]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXT.3",,"regsvr32.exe /s %11%\dxtmsft3.dll"

@@ -1,0 +1,139 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=NetTrans
+ClassGUID={4d36e975-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_MS%=MS
+[MS]
+%IRDA.DeviceDesc%=   IRDA.ndi,   IRDA      
+[ControlFlags]
+ExcludeFromSelect=IRDA
+[IRDA.ndi]
+AddReg=IRDA.ndi.reg
+DeviceID=IRDA
+MaxInstance=8
+[IRDA.ndi.reg]
+HKR,Ndi,MaxInstance,,8
+HKR,Ndi,DeviceID,,IRDA
+HKR,Ndi,NetType,,1
+HKR,NDIS,LogDriverName,,"IRDA"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"tdi"
+HKR,Ndi\Interfaces,DefLower,,"ndisirda"
+HKR,Ndi\Interfaces,UpperRange,,"tdi"
+HKR,Ndi\Interfaces,LowerRange,,"ndisirda"
+HKR,Ndi\Install,,,"IRDA.Install"
+HKR,Ndi\Remove,,,"IRDA.Remove"
+HKR,Ndi,HelpText,,%IRDA_HELP%
+[IRDA.ndi.Copy]
+[IRDA.Install]
+AddReg=IRDA.AddReg, IRDA_Reg
+CopyFiles=Drivers.Copy, IRDA.Copy.Help, System32.Copy, System.Copy, Media.Copy
+DelReg=IRDA_9X_CLEANUP_DelReg
+DelFiles=IRDA_9X_CLEANUP_SYS_DelFiles, IRDA_9X_CLEANUP_HLP_DelFiles, IRDA_9X_CLEANUP_INF_DelFiles
+UpdateInis=IRDA_Inis
+[IRDA.Install.WSock2]
+AddReg=IRDA.WS2Inst.AddReg
+[IRDA.Remove]
+DelReg=IRDA.DelReg
+DelFiles=IRDA.DelFiles
+[IRDA.Remove.WSock2]
+AddReg=IRDA.WS2Rmv.Addreg
+[IRDA.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,IRDA.SYS
+HKLM,System\CurrentControlSet\Services\WspIrda,DisplayName,,"Winsock2 Service Provider for IrDA"
+HKLM,System\CurrentControlSet\Services\WspIrda,ImagePath,,"\SystemRoot\system32\drivers\wspirdak.sys"
+HKLM,System\CurrentControlSet\Services\WspIrda,Start,1,03,00,00,00
+HKLM,System\CurrentControlSet\Services\WspIrda,Type,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\WspIrda,ErrorControl,1,01,00,00,00
+HKLM,Software\Microsoft\Windows\CurrentVersion\Run,IrMon,,"irmon.exe"
+[IRDA.WS2Inst.AddReg]
+HKR,Ndi\ExecuteAPI\IrDAInstall,,,WSCInstallProvider
+HKR,Ndi\ExecuteAPI\IrDAInstall,GUID,1,39,72,52,3d,2a,f1,11,d1,b6,55,00,80,5f,36,42,cc
+HKR,Ndi\ExecuteAPI\IrDAInstall,Provider,,"%10%\system32\wspirda.dll"
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,ServiceFlags1,	1,06,00,02,00 
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,ServiceFlags2,	1,00,00,00,00
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,ServiceFlags3,	1,00,00,00,00
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,ServiceFlags4,	1,00,00,00,00
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,ProviderFlags,	1,08,00,00,00 
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,ChainLen,     	1,01,00,00,00
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,Version,      	1,02,00,00,00
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,AddressFamily,	1,1a,00,00,00 
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,MaxSockAddr,  	1,1f,00,00,00 
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,MinSockAddr,  	1,08,00,00,00
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,SocketType,   	1,01,00,00,00 
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,Protocol,     	1,01,00,00,00 
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,ProtocolMaxOffset,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,NetworkByteOrder,	1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,SecurityScheme,	1,00,00,00,00
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,MessageSize,   	1,00,00,00,00
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,ProviderReserved, 1,00,00,00,00
+HKR,Ndi\ExecuteAPI\IrDAInstall\ProtocolInfo\1,ProtocolString,	,"IrDA"
+[IRDA.WS2Rmv.AddReg]
+HKR,Ndi\ExecuteAPI\IrDARemove,,,WSCDeinstallProvider
+HKR,Ndi\ExecuteAPI\IrDARemove,GUID,1,39,72,52,3d,2a,f1,11,d1,b6,55,00,80,5f,36,42,cc
+[IRDA.DelReg]
+HKLM,Software\Microsoft\Windows\CurrentVersion\Run,IrMon
+HKLM,System\CurrentControlSet\Services\WspIrda
+[IRDA.DelFiles]
+irprops.cpl
+[Drivers.Copy]
+IRDA.SYS
+TDI.SYS
+WSPIRDAK.SYS
+[System32.Copy]
+WSPIRDA.DLL
+[System.Copy]
+IRMON.EXE
+IRFTP.EXE
+IRPROPS.CPL
+[Media.Copy]
+ir_begin.wav
+ir_end.wav
+ir_inter.wav
+[IRDA.Copy.Help]
+[IRDA_Inis]
+[IRDA_DelInis]
+[IRDA_Reg]
+[IRDA_9X_CLEANUP_SYS_DelFiles]
+fastir.vxd
+irshell.dll
+irxfer.exe
+irlapfrm.vxd
+wsirda.vxd
+irlamp.vxd
+infrared.cpl
+[IRDA_9X_CLEANUP_HLP_DelFiles]
+irxfer.cnt
+irxfer.hlp
+[IRDA_9X_CLEANUP_INF_DelFiles]
+fastir.inf
+irdalan.inf
+irxfer.inf
+ibm4mir.inf
+wbfirpio.inf
+[IRDA_9X_CLEANUP_DelReg]
+HKCR,CLSID\{00435ae0-bffb-11cf-a9d8-00aa00423596}
+HKLM,SOFTWARE\MICROSOFT\WINDOWS\CurrentVersion\Explorer\MyComputer\NameSpace\{00435ae0-bffb-11cf-a9d8-00aa00423596}
+HKLM,System\CurrentControlSet\Services\VxD\Winsock,IrSockets,0,wsirda.vxd
+[DestinationDirs]
+ Drivers.Copy            = 10,system32\drivers
+ System32.Copy           = 10,system32
+ System.Copy             = 10,system
+ Media.Copy              = 10,media
+ IRDA.DelFiles           = 10,system 
+ IRDA.ndi.Copy           = 11 
+ IRDA.Copy.Help          = 18 
+ IRDA_9X_CLEANUP_BASE_DelFiles   = 25    
+ IRDA_9X_CLEANUP_HLP_DelFiles    = 18    
+ IRDA_9X_CLEANUP_INF_DelFiles    = 17    
+ IRDA_9X_CLEANUP_SYS_DelFiles    = 11    
+[strings]
+V_MS="Microsoft"
+IRDA.DeviceDesc="IrDA Protocol"
+IRDA_HELP = "IrDA is used for Infrared devices"

@@ -1,0 +1,95 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+Signature="$CHICAGO$"
+Class=Net
+ClassGUID={4d36e972-e325-11ce-bfc1-08002be10318}
+Provider=%V_MS%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_MS%=PPTP
+[PPTP]
+%*PNP8386.DeviceDesc%=*PNP8386.ndi, *PNP8386 
+[ControlFlags]
+ExcludeFromSelect=*PNP8386
+[*PNP8386.ndi]
+AddReg=*PNP8386.ndi.reg,PPTP.ndi.reg,PPTP.Gen.Params
+DeviceID=*PNP8386
+MaxInstance=1
+[*PNP8386.ndi.reg]
+HKR,Ndi,DeviceID,,"*PNP8386"  
+HKR,Ndi,NetType,,1
+[PPTP.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,, netpptp.sys
+HKR,NDIS,LogDriverName,,"pptp"
+HKR,NDIS,MajorNdisVersion,HEX,03
+HKR,NDIS,MinorNdisVersion,HEX,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndiswan"
+HKR,Ndi\Interfaces,DefLower,,"pptp"
+HKR,Ndi\Interfaces,UpperRange,,"ndiswan"
+HKR,Ndi\Interfaces,LowerRange,,"pptp"
+HKR,Ndi\Compatibility,RequireAll,,"NDISWAN"
+HKR,Ndi\Install,ndiswan,,"PPTP.ndiswan"
+HKR,Ndi,HelpText,,%PPTP_HELP%
+HKR,Ndi\Remove,ndiswan,,"PPTP.ndiswan.uninstall"
+HKR,Ndi\params\Logging,ParamDesc,,%PPTP_PARAM_LOGGING%
+HKR,Ndi\params\Logging,default,,0
+HKR,Ndi\params\Logging,type,,enum
+HKR,Ndi\params\Logging\enum,"0",,%PARM_NO%
+HKR,Ndi\params\Logging\enum,"1",,%PARM_YES%
+HKR,Ndi\params\Logging\enum,"2",,%PARM_ADVANCED%
+HKR,Ndi\params\ConnectReplyTimeout,ParamDesc,,%PPTP_PARAM_CONNECT_REPLY_TIMEOUT%
+HKR,Ndi\params\ConnectReplyTimeout,default,,30
+HKR,Ndi\params\ConnectReplyTimeout,type,,int
+HKR,Ndi\params\ConnectReplyTimeout,min,,30
+HKR,Ndi\params\ConnectReplyTimeout,max,,120
+HKR,Ndi\params\DisconnectReplyTimeout,ParamDesc,,%PPTP_PARAM_DISCONNECT_REPLY_TIMEOUT%
+HKR,Ndi\params\DisconnectReplyTimeout,default,,5
+HKR,Ndi\params\DisconnectReplyTimeout,type,,int
+HKR,Ndi\params\DisconnectReplyTimeout,min,,5
+HKR,Ndi\params\DisconnectReplyTimeout,max,,30
+HKR,TAPI,ConfigFlags,1,00,00,00,00
+HKR,TAPI,DeviceType,1,01,00,00,00
+HKR,TAPI,DeviceCaps,1,14,00,00,00, 00,00,00,00, 02,00,00,00, 01,00,00,00, 01,00,00,00
+HKR,TAPI\Line0,ConfigFlags,1,00,00,00,00
+HKR,TAPI\Line0,LineCaps,1,1c,00,00,00, 00,00,00,00, 03,00,00,00, ff,00,00,00, 03,00,00,00, 02,00,00,00, 02,00,00,00
+HKR,TAPI\Line0,Properties,1,00,00,00,00, 00,00,00,00, 00,00,00,00
+HKR,TAPI\Line0\Channel0,ConfigFlags,1,00,00,00,00
+HKR,TAPI\Line0\Channel0,Properties,1,00,00,00,00, 00,00,00,00, 00,00,00,00
+HKR,TAPI\Line0\Channel0,SPID,,""
+HKR,TAPI\Line0\Channel0,Phone,,""
+HKR,TAPI\Line0\Channel1,ConfigFlags,1,00,00,00,00
+HKR,TAPI\Line0\Channel1,Properties,1,00,00,00,00, 00,00,00,00, 00,00,00,00
+HKR,TAPI\Line0\Channel1,SPID,,""
+HKR,TAPI\Line0\Channel1,Phone,,""
+[PPTP.Gen.Params]
+HKR,,BoardType,,%MS_VPNA%
+HKR,,BoardName,,%MS_VPNA%
+HKR,,DeviceName,,%PPTP_VPN%
+HKR,,ProviderInfo,,%V_MS%
+HKR,,DeviceType,,"PPTP"
+HKR,,TunnelGreOverUdp,,0
+[PPTP.ndiswan]
+CopyFiles=PPTP.ndiswan.CopyFiles
+AddReg=PPTP.Install
+[PPTP.Install]
+HKLM, SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\VPN,Installed,,"1"
+[PPTP.ndiswan.uninstall]
+AddReg=PPTP.Uninstall
+[PPTP.Uninstall]
+HKLM, SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\VPN,Installed,,"0"
+[PPTP.ndiswan.CopyFiles]
+[DestinationDirs]
+PPTP.ndiswan.CopyFiles  =11 
+[strings]
+V_MS="Microsoft"
+PPTP_PARAM_LOGGING="Record a log file"
+PPTP_PARAM_CONNECT_REPLY_TIMEOUT="Connection reply timeout"
+PPTP_PARAM_DISCONNECT_REPLY_TIMEOUT="Disconnect reply timeout"
+PPTP_VPN="Microsoft VPN Adapter"
+MS_VPNA ="Microsoft Virtual Private Networking Adapter"
+PARM_YES="Yes"
+PARM_NO="No"
+PARM_ADVANCED="Advanced"
+*PNP8386.DeviceDesc="Microsoft Virtual Private Networking Adapter"
+PPTP_HELP="The Microsoft Virtual Private Networking Adapter enables your computer to establish private network connections across a public network such as the Internet."

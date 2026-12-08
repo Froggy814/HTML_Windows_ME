@@ -1,0 +1,217 @@
+*PPD-Adobe: "4.0"
+*% ESCRIPT2.spd: Simplified form of ESCRIPT2.ppd
+*Product: "(ActionLaser 1000)"
+*Product: "(ActionLaser 1500)"
+*PSVersion: "(130.05) 2834"
+*ModelName: "EPSON AL-1000/1500 EpsonScript"
+*NickName: "EPSON AL-1000/1500 EpsonScript"
+*PCFileName: "ESCRIPT2.PPD"
+*LanguageLevel: "2"
+*ColorDevice: False
+*Protocols: TBCP
+*FreeVM: "913568"
+*VMOption None/Minimum PS2 Standard 1.5 MB RAM: "913568"
+*VMOption 2.0MB: "1395693"
+*VMOption 2.5MB: "1877818"
+*VMOption 3.0MB: "2359943"
+*VMOption 3.5MB: "2842068"
+*VMOption 4.0MB: "3324193"
+*VMOption 4.5MB: "3806318"
+*VMOption 5.0MB: "4288448"
+*VMOption 5.5MB: "4770568"
+*VMOption 6.0MB: "5252693"
+*VMOption 6.5MB: "5734818"
+*Password: "()"
+*ExitServer: " count 0 eq % Is password on stack?
+   { false } { true exch startjob } ifelse
+     not { (WARNING: Cannot modify initial VM.) =
+	   (Missing or invalid password.) =
+	   (Please contact author of this software.) = flush quit
+         } if"
+*End
+*DefaultResolution: 300dpi
+*?Resolution: "save currentpagedevice /HWResolution get 0 get
+ (          ) cvs print (dpi) = flush restore"
+*End
+*OpenUI *Smoothing/Resolution Improve: PickOne
+*OrderDependency: 40 AnySetup *Smoothing
+*DefaultSmoothing: Default
+*Smoothing Default/Printer's default: ""
+*Smoothing Off: "<</REValue 0>> setsystemparams"
+*Smoothing Light: "<</REValue 1>> setsystemparams"
+*Smoothing Medium: "<</REValue 2>> setsystemparams"
+*Smoothing Heavy: "<</REValue 3>> setsystemparams"
+*?Smoothing: "save [(Off)(Off)(Light)(Medium)(Heavy)]
+  currentsystemparams /REValue get  1 add  get
+  = flush restore"
+*End
+*CloseUI: *Smoothing
+*OpenUI *PrefScreen/Dot Screen: PickOne
+*OrderDependency: 45 AnySetup *PrefScreen
+*DefaultPrefScreen: Default
+*PrefScreen Default/Printer's default: ""
+*PrefScreen Dot/Standard (60 lpi 45 deg):"
+  <</PrefScreenValue 0>> setuserparams currentscreen setscreen"
+*End
+*PrefScreen MultiGray: "
+  <</PrefScreenValue 1>> setuserparams currentscreen setscreen"
+*End
+*?PrefScreen: "save [(Dot)(MultiGray)]
+  currentuserparams /PrefScreenValue get get
+  = flush restore"
+*End
+*CloseUI: *PrefScreen
+*ScreenFreq: "60"
+*ScreenAngle: "45"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 20 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize A4: "statusdict /a4tray get exec"
+*PageSize A5: "statusdict /a5tray get exec"
+*PageSize B5: "statusdict /b5tray get exec"
+*PageSize Letter: "statusdict /lettertray get exec"
+*PageSize Legal: "statusdict /legaltray get exec"
+*PageSize HalfLetter/Half Letter: "statusdict /halflettertray get exec"
+*PageSize Executive: "statusdict /executivetray get exec"
+*PageSize Govlgl/Government Legal: "statusdict /glgtray get exec"
+*PageSize Govltr/Government Letter: "statusdict /glttray get exec"
+*PageSize F4: "statusdict /f4tray get exec"
+*PageSize Monarch: "statusdict /monarchtray get exec"
+*PageSize Comm10/Commercial-10: "statusdict /com10tray get exec"
+*PageSize DL: "statusdict /dltray get exec"
+*PageSize C5: "statusdict /c5tray get exec"
+*?PageSize: "save
+ 17 dict
+   dup /a4 (A4) put
+   dup /a5 (A5) put
+   dup /b5 (B5) put
+   dup /letter (Letter) put
+   dup /legal (Legal) put
+   dup /halfletter (HalfLetter) put
+   dup /executivepage (Executive) put
+   dup /glg (Govlgl) put
+   dup /glt (Govltr) put
+   dup /f4 (F4) put
+   dup /monarch (Monarch) put
+   dup /com10 (Comm10) put
+   dup /dl (DL) put
+   dup /c5 (C5) put
+   paperdict {
+     /pindex get 
+     currentsystemparams /PaperSize get  eq
+     { exit } { pop} ifelse
+   } forall
+  count 0 eq { (Unknown) }{ get } ifelse =
+  flush restore"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 14 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion A4: "a4"
+*PageRegion A5: "a5"
+*PageRegion B5: "b5"
+*PageRegion Letter: "letter"
+*PageRegion Legal: "legal"
+*PageRegion HalfLetter/Half Letter: "halfletter"
+*PageRegion Executive: "executivepage"
+*PageRegion Govlgl/Government Legal: "glg"
+*PageRegion Govltr/Government Letter: "glt"
+*PageRegion F4: "f4"
+*PageRegion Monarch: "monarch"
+*PageRegion Comm10/Commercial-10: "com10"
+*PageRegion DL: "dl"
+*PageRegion C5: "c5"
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea A4: "12 10 582 833"
+*ImageableArea A5: "12 13 407 582"
+*ImageableArea B5: "12 10 504 716"
+*ImageableArea Letter: "12 9 599 784"
+*ImageableArea Legal: "12 8 599 1000"
+*ImageableArea HalfLetter/Half Letter: "12 13 383 599"
+*ImageableArea Executive: "12 13 509 744"
+*ImageableArea Govlgl/Government Legal: "12 13 599 923"
+*ImageableArea Govltr/Government Letter: "12 13 563 743"
+*ImageableArea F4: "12 13 582 923"
+*ImageableArea Monarch: "12 13 266 527"
+*ImageableArea Comm10/Commercial-10: "12 13 284 671"
+*ImageableArea DL: "12 13 299 611"
+*ImageableArea C5: "12 13 446 636"
+*?ImageableArea: "save
+  /cvp {(                ) cvs print ( ) print } bind def
+  /upperright {10000 mul floor 10000 div} bind def
+  /lowerleft {10000 mul ceiling 10000 div} bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {lowerleft cvp} repeat
+  exch 2 {upperright cvp} repeat flush
+restore"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension A4: "595 841"
+*PaperDimension A5: "419 595"
+*PaperDimension B5: "516 728"
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension HalfLetter/Half Letter: "396 612"
+*PaperDimension Executive: "522 756"
+*PaperDimension Govlgl/Government Legal: "612 936"
+*PaperDimension Govltr/Government Letter: "576 756"
+*PaperDimension F4: "595 935"
+*PaperDimension Monarch: "278 540"
+*PaperDimension Comm10/Commercial-10: "296 684"
+*PaperDimension DL: "311 623"
+*PaperDimension C5: "459 648"
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 15 AnySetup *InputSlot
+*DefaultInputSlot: EpsonAuto
+*InputSlot Upper/Standard Bin: "0 statusdict /setpapertray get exec"
+*InputSlot Lower/Optional Lower Cassette: "1 statusdict /setpapertray get exec"
+*InputSlot EpsonAuto/Like SelecType's INPUT AUTO: "3 statusdict /setpapertray get exec"
+*?InputSlot: "
+ save
+  3 dict
+   dup /3 (EpsonAuto) put
+   dup /0 (Upper) put
+   dup /1 (Lower) put
+   statusdict /papertray get exec
+   {get} stopped {pop pop (Unknown)} if = flush
+ restore"
+*End
+*CloseUI: *InputSlot
+*DefaultFont: Courier
+*Font AvantGarde-Book:		      Standard "(002)" Standard ROM
+*Font AvantGarde-BookOblique:	      Standard "(002)" Standard ROM
+*Font AvantGarde-Demi:		      Standard "(002)" Standard ROM
+*Font AvantGarde-DemiOblique:	      Standard "(002)" Standard ROM
+*Font Bookman-Demi:		      Standard "(002)" Standard ROM
+*Font Bookman-DemiItalic:	      Standard "(002)" Standard ROM
+*Font Bookman-Light:		      Standard "(002)" Standard ROM
+*Font Bookman-LightItalic:	      Standard "(002)" Standard ROM
+*Font Courier:			      Standard "(002)" Standard ROM
+*Font Courier-Bold:		      Standard "(002)" Standard ROM
+*Font Courier-BoldOblique:	      Standard "(002)" Standard ROM
+*Font Courier-Oblique:		      Standard "(002)" Standard ROM
+*Font Helvetica:		      Standard "(002)" Standard ROM
+*Font Helvetica-Bold:		      Standard "(002)" Standard ROM
+*Font Helvetica-BoldOblique:	      Standard "(002)" Standard ROM
+*Font Helvetica-Narrow:		      Standard "(002)" Standard ROM
+*Font Helvetica-Narrow-Bold:	      Standard "(002)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique:   Standard "(002)" Standard ROM
+*Font Helvetica-Narrow-Oblique:	      Standard "(002)" Standard ROM
+*Font Helvetica-Oblique:	      Standard "(002)" Standard ROM
+*Font NewCenturySchlbk-Bold:	      Standard "(002)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic:    Standard "(002)" Standard ROM
+*Font NewCenturySchlbk-Italic:	      Standard "(002)" Standard ROM
+*Font NewCenturySchlbk-Roman:	      Standard "(002)" Standard ROM
+*Font Palatino-Bold:		      Standard "(002)" Standard ROM
+*Font Palatino-BoldItalic:	      Standard "(002)" Standard ROM
+*Font Palatino-Italic:		      Standard "(002)" Standard ROM
+*Font Palatino-Roman:		      Standard "(002)" Standard ROM
+*Font Symbol:			      Standard "(002)" Standard ROM
+*Font Times-Bold:		      Standard "(002)" Standard ROM
+*Font Times-BoldItalic:		      Standard "(002)" Standard ROM
+*Font Times-Italic:		      Standard "(002)" Standard ROM
+*Font Times-Roman:		      Standard "(002)" Standard ROM
+*Font ZapfChancery-MediumItalic:      Standard "(002)" Standard ROM
+*Font ZapfDingbats:		      Standard "(002)" Standard ROM

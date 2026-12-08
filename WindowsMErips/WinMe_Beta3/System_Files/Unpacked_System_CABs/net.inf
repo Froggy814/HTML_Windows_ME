@@ -1,0 +1,905 @@
+
+; NET.INF
+;
+; This is the Setup information file for network types
+; supported in the Windows product.
+;
+; Copyright 1993-1999, Microsoft Corporation
+
+[version]
+LayoutFile=Layout.inf,Layout1.inf,Layout2.inf
+signature="$CHICAGO$"
+Class=Net
+ClassGUID={4d36e972-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+SetupClass=BASE
+DriverVer=03/29/2000
+
+;
+;   Information for installing the Network class
+[ClassInstall]
+AddReg=ClassAddReg
+ClassOrder=CLASS_ORDER_NET
+
+[ClassAddReg]
+HKR,,,,%V_CLASSNAME%
+HKR,,Installer,,netdi.dll
+HKR,,Icon,,-5
+HKR,,EnumDriverStack,,"enumfile.dll,EnumNetDriverStack"
+
+;[ClassUpdNetworkSect]
+;Update Computername/Workgroup/Comment
+;system.ini,network,ComputerName,HKLM,"System\CurrentControlSet\Control\ComputerName\ComputerName"
+;system.ini,network,ComputerName,HKLM,"System\CurrentControlSet\Services\VxD\VNETSUP"
+;system.ini,network,Workgroup,HKLM,"System\CurrentControlSet\Services\VxD\VNETSUP"
+;system.ini,network,Comment,HKLM,"System\CurrentControlSet\Services\VxD\VNETSUP"
+
+;
+;   Base Network Installation
+;
+[BaseWinOptions]
+NET_BASE
+NET_BASE_EXTENDED
+FILESYNC.Maintenance
+FILESYNC.Cleanup
+
+; Warning: Do not change the name FILESYNC below -- there are code
+; dependencies on it!
+;
+[Optional Components]
+FILESYNC
+
+[NET_BASE]
+CopyFiles=NET_BASE.sys, NET_BASE.win, NET_BASE.inf, FILESYNC.sys
+DelFiles=NET_BASE.del.sys,NET_BASE.del.inf
+AddReg=NET_BASE.AddReg, SCRSAVE.AddReg 
+DelReg=NET_BASE.DelReg
+UpdateInis=NET_BASE.Inis
+UpdateCfgSys=NET_BASE.Upd_cfg.sys
+
+[NET_BASE_EXTENDED]
+CopyFiles=NET_BASE_EXT.sys, NET_BASE_EXT.win, NET_BASE_EXT.inf
+
+[FILESYNC.Maintenance]
+CopyFiles=FILESYNC.inf
+AddReg=FILESYNC.MaintenanceAddReg
+
+[FILESYNC.Cleanup]
+DelReg=FILESYNC.UninstallDelReg
+DelFiles=FILESYNC.sys
+
+[FILESYNC]
+OptionDesc=%FS_Desc%
+Tip=%FS_Tip%
+Parent = AccessTop     ;Accessories
+AddReg=FILESYNC.AddReg
+DelReg=FILESYNC.Install.DelReg
+InstallType = 4                 ;Portable
+IconIndex= 23                    ;BriefCase mini-icon
+
+[FILESYNC.Activate]
+AddReg=FILESYNC.AddReg
+DelReg=FILESYNC.Install.DelReg
+
+[NET_BASE.Upd_cfg.sys]
+DevDelete=workgrp.sys
+
+
+[NET_BASE.sys]
+mpr.dll
+mprexe.exe
+mprserv.dll
+netapi.dll
+netapi32.dll
+mspwl32.dll
+winnet16.dll
+netbios.dll
+netdi.dll
+netos.dll
+mstcp.dll
+pppndi.dll
+netcpl.cpl
+password.cpl
+synceng.dll
+rasapi32.dll
+rnasetup.dll
+dlcndi.dll
+nwnds.dll
+cfgwiz.dll
+cfgwiz32.exe
+ndswan16.dll
+ndswan32.dll
+wan.tsp
+dindi.dll
+ienpstub.dll
+
+[NET_BASE_EXT.sys]
+ndis.vxd
+ndiswmi.sys
+secur32.dll
+svrapi.dll
+vnetbios.vxd
+;
+; legacy ndis2/odi
+;
+protman.dos
+protman.exe
+ndishlp.sys
+
+[NET_BASE.del.sys]
+el90x.vxd
+
+[NET_BASE.del.inf]
+w95el90x.inf
+netmon.inf
+regsrv.inf
+rpcpp.inf
+
+[FILESYNC.sys]
+syncui.dll
+
+[NET_BASE.win]
+netdet.ini
+;netdde services
+netdde.exe
+nddenb.dll
+nddeapi.dll
+
+[NET_BASE_EXT.win]
+
+[NET_BASE.inf]
+; Base has to copy main infs
+netother.inf
+atmuni.inf
+cxpdfgo.inf
+cxpdfpci.inf
+didiva.inf
+digiisdn.inf
+diwan.inf
+easyisdn.inf
+fetnd5.inf
+infoisdn.inf
+mfdfgo.inf
+mfdfpci.inf
+ncplatfm.inf
+ncwandis.inf
+bcm42xx.inf
+ndscli.inf
+netcmdr.inf
+net575nt.inf
+netdfgo.inf
+netdfpci.inf
+netdlc32.inf
+nettsbnt.inf
+netste10.inf
+netibmtb.inf
+netpnic.inf
+fa510nd5.inf
+neteni25.inf
+netlane.inf
+net.inf
+netfjvi.inf
+netdl660.inf
+netfar.inf
+netfa410.inf
+netvencb.inf
+netxirc.inf
+Netel5x9.inf
+;netel59x.inf
+net3c562.inf
+net3comt.inf
+netcpqi.inf
+net557.inf
+netfake.inf
+nettrans.inf
+ibmeimp.inf
+netfam.inf
+netcli.inf
+netservr.inf
+; Base has to copy stuff from ClassInstall.Inf too
+netdef.inf
+netcrc.inf
+netcli3.inf
+netcem28.inf
+netcem33.inf
+netel90x.inf
+netsilc.inf
+;netcable.inf
+neta351.inf
+netfore.inf
+netoca1p.inf
+net100i.inf
+;netfl32.inf
+netpro10.inf
+netsock.inf
+netamd.inf
+netex10.inf
+netrtsnt.inf
+netrtpnt.inf
+netrtf.inf
+nete10p.inf
+nete100i.inf
+;netatki.inf
+neto100.inf
+netoce3x.inf
+ethpcmdm.inf
+ethpcmf.inf
+ethpcnet.inf
+netejet.inf
+netfjvj.inf
+nettdkp.inf
+netm32a.inf
+net2xnet.inf
+oce2xmf.inf
+netcbe.inf
+netce2.inf
+;neticard.inf
+netnf3.inf
+netnice.inf
+netnovel.inf
+netppp.inf
+netpptp.inf
+netxir16.inf
+nethppci.inf
+netsmc.inf
+netxir.inf
+;netibm.inf
+netsnip.inf
+;netcpq.inf
+net21x4.inf
+netsnip.inf
+netcem.inf
+cemmf.inf
+mfosi.inf
+netosi.inf
+netbw.inf
+winpopup.inf
+;netblue.inf
+nethpind.inf
+nethppnd.inf
+netibm1.inf
+netnepls.inf
+netoce4m.inf
+net3c589.inf
+netrptip.inf
+netmhz.inf
+netsmc.inf
+netsmc2.inf
+mf8020m.inf
+net8020m.inf
+smcmodem.inf
+netpwr2.inf
+netsmc.inf
+netce3.inf
+netrnsf.inf
+netcbdec.inf
+mfcem28.inf
+mfcem33.inf
+mfxir56.inf
+mfmhz.inf
+irda.inf
+nic1394w.inf
+enum1394.inf
+
+[NET_BASE_EXT.inf]
+
+     
+[FILESYNC.inf]
+; Base has to copy main infs
+net.inf
+
+; this section is installed by the class installer to avoid conflicts
+; with 3rd party nets.
+[NET_NDIS2.add]
+CopyFiles=NET_NDIS2.add.copy
+[NET_NDIS2.add.copy]
+;protman.dos
+;protman.exe
+;ndishlp.sys
+
+[NET_BASE.AddReg]
+; netdde winchat
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CHAT$","Additional item count",1,00,00,00,00
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CHAT$","Application",,"winchat"
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CHAT$","Item",,""
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CHAT$","Password1",,""
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CHAT$","Password2",,""
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CHAT$","Permissions1",1,1F,00,00,00
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CHAT$","Permissions2",1,00,00,00,00
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CHAT$","Topic",,"chat"
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\SCHAT$","Additional item count",1,00,00,00,00
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\SCHAT$","Application",,"winchat"
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\SCHAT$","Item",,""
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\SCHAT$","Password1",,""
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\SCHAT$","Password2",,""
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\SCHAT$","Permissions1",1,1F,00,00,00
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\SCHAT$","Permissions2",1,00,00,00,00
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\SCHAT$","Topic",,"chat"
+; netdde clipbook
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CLPBK$","Additional item count",1,00,00,00,00
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CLPBK$","Application",,"clipsrv"
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CLPBK$","Item",,""
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CLPBK$","Password1",,""
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CLPBK$","Password2",,""
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CLPBK$","Permissions1",1,1F,00,00,00
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CLPBK$","Permissions2",1,00,00,00,00
+HKLM,"SOFTWARE\Microsoft\NetDDE\DDE Shares\CLPBK$","Topic",,"system"
+; Service policy table
+HKLM, "Software\Microsoft\Windows\CurrentVersion\Setup\NetSetup\Policies\PerUser",VSERVER,, "NoFileSharingControl"
+HKLM, "Software\Microsoft\Windows\CurrentVersion\Setup\NetSetup\Policies\Global",VSERVER,, "NoFileSharing"
+HKLM, "Software\Microsoft\Windows\CurrentVersion\Setup\NetSetup\Policies\PerUser",NWSERVER,, "NoFileSharingControl"
+HKLM, "Software\Microsoft\Windows\CurrentVersion\Setup\NetSetup\Policies\Global",NWSERVER,, "NoFileSharing"
+HKLM, "Software\Microsoft\Windows\CurrentVersion\Setup\NetSetup\Policies\PerUser",MSWEBSVR,, "NoFileSharingControl"
+HKLM, "Software\Microsoft\Windows\CurrentVersion\Setup\NetSetup\Policies\Global",MSWEBSVR,, "NoFileSharing"
+
+
+[FILESYNC.AddReg]
+; RunOnce 
+HKLM, Software\Microsoft\Windows\CurrentVersion\RunOnce,"%FSSetup_Desc%",,"rundll32.exe syncui.dll,Briefcase_Create"
+
+; Briefcase Inproc server
+HKCR,CLSID\{85BBD920-42A0-1069-A2E4-08002B30309D},,,%Briefcase_Desc%
+HKCR,CLSID\{85BBD920-42A0-1069-A2E4-08002B30309D}\InProcServer32,,,"syncui.dll"
+HKCR,CLSID\{85BBD920-42A0-1069-A2E4-08002B30309D}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,CLSID\{85BBD920-42A0-1069-A2E4-08002B30309D}\ShellFolder,Attributes,65537,0x70000136
+
+; Briefcase shell folder binding
+HKCR,CLSID\{85BBD920-42A0-1069-A2E4-08002B30309D}\DefaultIcon,,,"%11%\syncui.dll,0"
+
+; Add New Menu entry
+HKCR,.bfc,,,Briefcase
+HKCR,.bfc\ShellNew,Command,,"%25%\rundll32.exe syncui.dll,Briefcase_Create %%1!d! %%2"
+HKCR,.bfc\ShellNew\Config,NoExtension,,""
+HKCR,Briefcase,,,%Briefcase_Desc%
+HKCR,Briefcase\shell\open\command,,,"explorer.exe %%1"
+HKCR,Briefcase\DefaultIcon,,,"%11%\syncui.dll,0"
+HKCR,Briefcase\CLSID,,,{85BBD920-42A0-1069-A2E4-08002B30309D}
+
+[FILESYNC.Install.DelReg]
+; Since BriefCase can't be uninstalled, once it is installed, we remove it as an Optional Component:
+HKLM, SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents,"Briefcase"
+HKLM, SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\Briefcase
+
+[FILESYNC.MaintenanceAddReg]
+;
+;File Sync Maintenance Mode Setup
+;
+HKLM, SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents,"Briefcase",,"Briefcase"
+HKLM, SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\Briefcase,INF,,"net.inf"
+HKLM, SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\Briefcase,Section,,"FILESYNC"
+HKLM, SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\Briefcase,Installed,,"0"
+
+
+[SCRSAVE.AddReg]
+;Makes registry entries for password protection w/ screensavers
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\SCRSAVE,Description,,%ScrSaver_Desc%
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\SCRSAVE,ProviderPath,,"password.cpl"
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\SCRSAVE,ChangePassword,,"PPChangePassword"
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\SCRSAVE,GetPasswordStatus,,"PPGetPasswordStatus"
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\MSNP32,Description,,%WNT_Desc%
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\MSNP32,ProviderPath,,"msnp32.dll"
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\MSNP32,ChangePassword,,"PPChangePassword"
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\MSNP32,ChangeOrder,1,80,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\MSNP32,GetPasswordStatus,,"PPGetPasswordStatus"
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\MSNP32,NetworkProvider,1,01,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\NWNP32,Description,,%NW_Desc%
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\NWNP32,ProviderPath,,"nwnp32.dll"
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\NWNP32,ChangePasswordHwnd,,"PPChangePasswordHwnd"
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\NWNP32,GetPasswordStatus,,"PPGetPasswordStatus"
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\NWNP32,NetworkProvider,1,01,00,00,00
+
+
+[NET_BASE.DelReg]
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\WSock"
+HKLM,"SYSTEM\CurrentControlSet\Services\VXD\MSTCP",staticvxd
+HKLM,"SYSTEM\CurrentControlSet\Services\VXD\MSTCP",start
+;clean up because of msodinsup split
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NDIS",StaticVxD
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Setup",detectedlastdrive
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run", "LocProxy"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings", "DisableProxyServerAutoLocate"
+
+; non primary install section
+[NET_NOTPRIMARY.add]
+AddReg=NET_NDIS386.add.reg
+CopyFiles=NET_NDIS386.add.copy,SECDLL.add.copy
+
+[NET_NDIS386.add.reg]
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\NDIS,StaticVxD,,"ndis.vxd"
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\NDIS,Start,1,00
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\NDIS,NetClean,1,1
+HKLM,Software\Microsoft\RPC\SecurityService,10,,"SECUR32.DLL"
+HKLM,Software\Microsoft\RPC\SecurityService,DefaultProvider,,"SECUR32.DLL"
+HKLM,Software\Microsoft\RPC\SecurityService,DefaultAuthLevel,1,00,00,00,00
+
+[NET_NOTPRIMARY.rmv]
+DelReg=NET_NDIS386.rmv.reg
+[NET_NDIS386.rmv.reg]
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\NDIS,StaticVxD
+
+; install for any network
+[NET_ANYNET.Add]
+AddReg=NET_VNETBIOS.add.reg,NET_ANYNET.add.reg
+CopyFiles=NET_VNETBIOS.add.copy
+[NET_VNETBIOS.add.reg]
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VNETBIOS,StaticVxD,,"vnetbios.vxd"
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VNETBIOS,Start,1,00
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VNETBIOS,NetClean,1,1
+[NET_ANYNET.add.reg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Network,Installed,,"1"
+[NET_VNETBIOS.add.copy]
+;vnetbios.vxd
+
+[NET_ANYNET.Rmv]
+DelReg=NET_VNETBIOS.Rmv.reg,NET_ANYNET.rmv.reg
+UpdateInis=NET_ANYNET.rmv.inis
+[NET_VNETBIOS.Rmv.reg]
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VNETBIOS,StaticVxD
+[NET_ANYNET.rmv.reg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Network,Installed
+[NET_ANYNET.rmv.inis]
+%31%\msdos.sys,Options,,"Network=0"
+
+[NET_BASE.Inis]
+system.ini,386Enh,"Network="
+system.ini,386Enh,"Secondnet="
+system.ini,386Enh,"Netmisc="
+system.ini,386Enh,"Transport="
+system.ini,386Enh,"Netcard="
+system.ini,386Enh,"Netcard3="
+
+[MSDOSSYS_BOOTGUI_0]
+UpdateInis = MSDOSSYS.0
+
+[MSDOSSYS_BOOTGUI_1]
+UpdateInis = MSDOSSYS.1
+
+[MSDOSSYS.0]
+%31%\msdos.sys,Options,,"BootGUI=0"
+
+[MSDOSSYS.1]
+%31%\msdos.sys,Options,,"BootGUI=1"
+
+
+[FILESYNC.UninstallDelReg]
+; Briefcase Inproc server
+HKCR,CLSID\{85BBD920-42A0-1069-A2E4-08002B30309D}
+
+; New Menu entry
+HKCR,.bfc
+HKCR,Briefcase
+
+; Executed first time setting up over Winsock 1.X
+[WSock.Backup]
+RenFiles=WSock.Backup.ren.sys, WSock.Backup.ren.win
+
+
+
+; netware.drv remove using wininit.ini
+[NET_NETWAREDRV_RMV]
+UpdateInis = WININIT.NETWAREDRV.RMV
+[WININIT.NETWAREDRV.RMV]
+wininit.ini, Rename,,"NUL=%11%\netware.drv",1
+wininit.ini, Rename,,"NUL=%10%\netware.drv",1
+
+; netware.drv rename using wininit.ini
+[NET_NETWAREDRV_RENAME]
+UpdateInis = WININIT.NETWAREDRV.RENAME
+[WININIT.NETWAREDRV.RENAME]
+wininit.ini, Rename,,"%11%\netware.drv=%11%\netware.tmp"
+
+
+[NET_NETWAREDRV_SBSRMV]
+UpdateInis = WININIT.NETWAREDRV.SBSRMV
+[WININIT.NETWAREDRV.SBSRMV]
+wininit.ini, Rename,,"NUL=%10%\netware.drv",1
+
+; netware.drv rename using wininit.ini
+[NET_NETWAREDRV_SBSRENAME]
+UpdateInis = WININIT.NETWAREDRV.SBSRENAME
+[WININIT.NETWAREDRV.SBSRENAME]
+wininit.ini, Rename,,"%10%\netware.drv=%10%\netware.tmp"
+
+; net odi install section
+[NET_ODI.add]
+AddReg=NET_ODI.add.reg
+CopyFiles=NET_ODI.add.copy.sys,NET_ODI.add.copy.boot
+[NET_ODI.add.reg]
+;msodisup vxd install
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\MSODISUP,StaticVxD,,"msodisup.vxd"
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\MSODISUP,Start,1,00
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\MSODISUP,NetClean,1,1
+[NET_ODI.add.copy.sys]
+msodisup.vxd
+[NET_ODI.add.copy.boot]
+odihlp.exe
+
+[NET_ODI.rmv]
+DelReg=NET_ODI.rmv.reg
+[NET_ODI.rmv.reg]
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\MSODISUP,StaticVxD
+
+; Server-based Setup
+
+; SBS section executes for all SBS environments.  SBS.msnet for systems using Microsoft clients, SBS.thirdpartynet
+; for all non-Microsoft clients.
+
+; *.hd executes for both local and remote home directories.  *.hd.localHome and *.hd.remoteHome
+; run for local and remote home directories.
+
+[SBS]
+AddReg=SBS.add.reg, SBS.add.reg.hkcu
+CopyFiles=SBS.copy.winboot 
+PerUserInstall = net.add.pui
+
+[SBS.msnet]
+AddReg=SBS.msnet.add.reg
+CopyFiles=SBS.msnet.copy.winboot
+
+[SBS.msnet.hd]
+CopyFiles=SBS.msnet.hd.copy.winboot
+
+[SBS.msnet.hd.localHome]
+
+[SBS.msnet.hd.remoteHome]
+
+[SBS.msnet.floppydisk]
+
+[SBS.msnet.rpl]
+CopyFiles=SBS.msnet.rpl.copy.winboot
+
+
+[SBS.thirdpartynet]
+AddReg=SBS.thirdpartynet.add.reg
+
+[SBS.thirdpartynet.hd]
+
+[SBS.thirdpartynet.hd.localHome]
+
+[SBS.thirdpartynet.hd.remoteHome]
+
+[SBS.thirdpartynet.floppydisk]
+
+[SBS.thirdpartynet.rpl]
+
+
+[SBS.hd]
+CopyFiles=SBS.hd.copy.winboot
+
+[SBS.hd.localHome]
+
+[SBS.hd.remoteHome]
+
+
+[SBS.floppydisk]
+CopyFiles=SBS.rplAndFd.copy.winboot
+AddReg=SBS.rplAndFd.addreg
+
+[SBS.rpl]
+CopyFiles=SBS.rplAndFd.copy.winboot,SBS.rpl.copy.winboot
+AddReg=SBS.rplAndFd.addreg
+PerUserInstall = rplAndFd.pui
+
+[SBS.add.reg]
+HKU,.Default\Software\Microsoft\Windows\CurrentVersion\Policies\WinOldApp,NoRealMode,1,1
+
+[SBS.add.reg.hkcu]
+HKCU,"\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders",Fonts,,"%25%\%FontDir%"
+HKCU,"\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders",Fonts,,"%25%\%FontDir%"
+
+[NetAddPerUser]
+AddReg = SBS.add.reg.hkcu
+
+[net.add.pui]
+GUID = "NetAddPerUser"
+DisplayName = %PUI_DESC_NET%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection NetAddPerUser 64 %17%\net.inf"
+
+[SBS.msnet.add.reg]
+HKLM,System\CurrentControlSet\Services\VxD\SNAPSHOT,StaticVxD,,"snapshot.vxd"
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\SNAPSHOT,Start,1,00
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\SNAPSHOT,NetClean,1,1
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Network\Real Mode Net",Transition,1,1
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Network\Real Mode Net",SetupN,1,1
+
+[SBS.thirdpartynet.add.reg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Network\Real Mode Net",SetupN,1,1
+
+[SBS.rplAndFd.addreg]
+HKCU,Software\Microsoft\Windows\CurrentVersion\Policies\System,NoConfigPage,1,1
+
+[NetRplandfdPerUser]
+AddReg = SBS.rplAndFd.addreg
+
+[rplAndFd.pui]
+GUID = "NetRplandfdPerUser"
+DisplayName = %PUI_DESC_NET%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection NetRplandfdPerUser 64 %17%\net.inf"
+
+[SBS.copy.winboot]
+
+[SBS.msnet.copy.winboot]
+ndishlp.sys
+net.exe
+net.msg
+protman.dos
+protman.exe
+snapshot.exe
+
+[SBS.msnet.hd.copy.winboot]
+neth.msg
+
+[SBS.msnet.rpl.copy.winboot]
+nwrpltrm.com
+
+[SBS.hd.copy.winboot]
+LOGOS.SYS
+
+[SBS.rpl.copy.winboot]
+ramdrive.sys
+rplboot.sys
+
+[SBS.rplAndFd.copy.winboot]
+setmdir.exe
+
+; Backup agent included with Win95
+[BackupAgent_Remove]
+DelFiles=BackupAgent_Remove.del.inf
+
+[BackupAgent_Remove.del.inf]
+bkupagnt.inf
+cheyenne.inf
+
+[MSWebSvr_Inf_Remove]
+DelFiles=MSWebSvr_Inf_Remove.del.inf
+
+[MSWebSvr_Inf_Remove.del.inf]
+mswebsvr.inf
+
+[NETINF_PATCH_NETWARE32]
+CopyFiles=PatchNetware32.copysys, PatchNetware32.copynw
+
+[PatchNetware32.copysys]
+odiload.vxd
+
+[PatchNetware32.copynw]
+vmlid.nlm
+
+[OldWinVer.runonce]
+AddReg=OldWinVer.addreg
+
+[OldWinVer.addreg]
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion",OldWinVer,1,00,04
+
+
+[DEFAULT.Upgrade]
+Delfiles=DFSVREDIR.DelFiles,SNMP.DelFiles,MSDLC32.DelFiles
+
+[SNMP.DelFiles]
+snmp.inf
+
+[DFSVREDIR.Remove]
+Delfiles=DFSVREDIR.DelFiles
+
+[DFSVREDIR.DelFiles]
+dfs.inf
+
+[MSDLC.Block]
+Delfiles=MSDLC32.DelFiles
+
+[MSDLC32.Block]
+Delfiles=MSDLC32.DelFiles
+
+[MSDLC32.DelFiles]
+netdlc32.inf
+netdlc.inf
+
+[FASTIR.Replace]
+
+[TCAATDI.Remove]
+
+[DTA.Remove]
+
+[RNVRNI.Block]
+
+[PARTY3.Remove]
+
+[E100B.Upgrade]
+AddReg=NDIS.AddReg
+
+[NDIS.AddReg]
+HKR,,NoReservedResourceKeyword,,"1"
+
+[Manufacturer]
+
+[DestinationDirs]
+ClassInstall.sys           =   11 ; LDID_SYS
+ClassInstall.inf           =   17 ; LDID_INF
+NET_BASE.win               =   25 ; LDID_SHARED
+NET_BASE.sys               =   11 ; LDID_SYS
+NET_BASE.del.sys           =   11 ; LDID_SYS
+NET_BASE.ren.sys           =   11 ; LDID_SYS
+NET_BASE.inf               =   17 ; LDID_INF
+NET_BASE.del.inf           =   17 ; LDID_INF
+NET_BASE.old.sys           =   11 ; LDID_SYS
+NET_BASE_EXT.win           =   25 ; LDID_SHARED
+NET_BASE_EXT.sys           =   11 ; LDID_SYS
+NET_BASE_EXT.inf           =   17 ; LDID_INF
+NET_ODI.add.copy.sys       =   11 ; LDID_SYS
+NET_ODI.add.copy.boot      =   26 ; LDID_WINBOOT
+NET_NDIS2.add.copy         =   26 ; LDID_SHARED
+NET_NDIS386.add.copy       =   11 ; LDID_SYS
+NET_VNETBIOS.add.copy      =   11 ; LDID_SYS
+SECDLL.add.copy            =   11 ; LDID_SYS
+
+SBS.copy.winboot           =   26 ; LDID_WINBOOT
+SBS.msnet.copy.winboot     =   26 ; LDID_WINBOOT
+SBS.msnet.rpl.copy.winboot =   26 ; LDID_WINBOOT
+SBS.rpl.copy.winboot       =   26 ; LDID_WINBOOT
+SBS.hd.copy.winboot        =   26 ; LDID_WINBOOT
+SBS.rplAndFd.copy.winboot  =   26 ; LDID_WINBOOT
+SBS.msnet.hd.copy.winboot  =   26 ; LDID_WINBOOT
+FILESYNC.sys               =   11 ; LDID_SYS
+FILESYNC.inf               =   17 ; LDID_INF
+
+BackupAgent_Remove.del.inf =   17 ; LDID_INF
+MSWebSvr_Inf_Remove.del.inf=   17
+
+PatchNetware32.copysys     =   11 ; LDID_SYS
+PatchNetware32.copynw      =   30100 ; Netware32 install directory
+
+SNMP.DelFiles              =   17 ; LDID_INF
+DFSVREDIR.DelFiles         =   17 ; LDID_INF
+MSDLC32.DelFiles           =   17 ; LDID_INF
+
+
+[strings]
+; Class Info
+V_MS="Microsoft"
+V_CLASSNAME="Network adapters"
+FS_Desc         = "Briefcase"
+Briefcase_Desc  = "Briefcase"
+CreateBrief_Desc= "Create a Briefcase"
+Apps_Desc       = "Accessories"
+ScrSaver_Desc   = "Windows Screen Saver"
+WNT_Desc        = "Microsoft Networking"
+NW_Desc         = "NetWare server(s)"
+FS_Tip          = "Synchronizes files between computers."
+FSSetup_Desc    = "Briefcase Setup"
+FontDir         = "Fonts"
+PUI_VERSION     = "4,90,1,1"
+PUI_DESC_NET    = "Windows Setup - Net"
+
+; Detectable device ids
+; Note: These devices are referenced here so that the detection module
+; can find them. They actual drivers are in separate inf files.
+mca_0700.DeviceDesc="Proteon ProNET -4/16 (P1892)"
+*pnp8081.DeviceDesc="Pure Data Ethernet"
+*pnp807f.DeviceDesc="Racal NI9210"
+*pnp821d.DeviceDesc="RadiSys EXM-10"
+*pnp824f.DeviceDesc="RCE 10Base-T 16 Bit"
+*pnp8250.DeviceDesc="RCE 10Base-T 8 Bit"
+*pnp81a5.DeviceDesc="Research Machines Ethernet"
+*pnp81b9.DeviceDesc="ToshibaLAN Internal"
+
+[Det.DevINFs]
+*pnp80f7=netel5x9.inf
+mca_627D=netel5x9.inf
+mca_627C=netel5x9.inf
+*pnp80f4=net3comt.inf
+*TCM5090=netel5x9.inf
+*TCM5091=netel5x9.inf
+*TCM5092=netel5x9.inf
+*TCM5093=netel5x9.inf
+*TCM5094=netel5x9.inf
+*TCM5095=netel5x9.inf
+*TCM619B=net3comt.inf
+;*TCM5970=netel59x.inf
+;*TCM5920=netel59x.inf
+*PNP80F4=net3comt.inf
+*pnp8231=netamd.inf
+*pnp8277=netamd.inf
+*pnp828c=netamd.inf
+*pnp80d7=netamd.inf
+*pnp80d8=netamd.inf
+*ADV55AA=netamd.inf
+*BRI1001=netamd.inf
+*TCI00D0=netamd.inf
+*SVE0001=netamd.inf
+*ATK1500=netamd.inf
+*SKD8000=netamd.inf
+;*pnp81ff=netcable.inf
+;*pnp8200=netcable.inf
+;*pnp8201=netcable.inf
+;MCA_5600=netcable.inf
+;MCA_5601=netcable.inf
+;MCA_5602=netcable.inf
+;MCA_5603=netcable.inf
+;MCA_5604=netcable.inf
+;MCA_5605=netcable.inf
+;MCA_5606=netcable.inf
+;MCA_5607=netcable.inf
+;MCA_5608=netcable.inf
+;MCA_5609=netcable.inf
+;MCA_0050=netcable.inf
+;*CSI2203=netcable.inf
+;*CSI2201=netcable.inf
+;*CSI2202=netcable.inf
+*pnp8132=netpro10.inf
+*pnp828A=netpro10.inf
+*INT1030=netpro10.inf
+;*pnp8133=netcpq.inf
+;*CPQA060=netcpq.inf
+;*CPQA0E3=netcpq.inf
+;*pnp82BD=netibm.inf
+;*pnp80cd=netibm.inf
+;*pnp80ce=netibm.inf
+;*pnp8075=netibm.inf
+;MCA_EFEF=netibm.inf
+;*IBM0001=netibm.inf
+*pnp82c0=netnice.inf
+*NVL0701=netnovel.inf
+*NVL0702=netnovel.inf
+*pnp80d3=netnovel.inf
+*pnp80d4=netnovel.inf
+mca_7154=netnovel.inf
+*pnp80d6=netnovel.inf
+*pnp80d9=netnovel.inf
+*pnp80d5=netnovel.inf
+*pnp8137=netnovel.inf
+mca_67b0=netnovel.inf
+*pnp8138=netnovel.inf
+*pnp8142=netnovel.inf
+*pnp8141=netnovel.inf
+*pnp8160=netnovel.inf
+*pnp815f=netnovel.inf
+*pnp820a=netnovel.inf
+*ACC1660=netnovel.inf
+*RTL8019=netnovel.inf
+*DEC4250=net21x4.inf
+*pnp8387=netppp.inf
+*pnp8324=netsmc.inf
+*pnp81e6=netsmc.inf
+*pnp81e7=netsmc.inf
+*pnp81c3=netsmc.inf
+*pnp81c4=netsmc.inf
+*pnp81c5=netsmc.inf
+*pnp81c6=netsmc.inf
+*pnp81c7=netsmc.inf
+*pnp8127=netsmc.inf
+mca_6fc0=netsmc.inf
+mca_6fc1=netsmc.inf
+mca_6fc2=netsmc.inf
+*pnp8123=netsmc.inf
+*pnp8124=netsmc.inf
+*pnp8125=netsmc.inf
+*pnp8126=netsmc.inf
+*pnp8128=netsmc.inf
+*pnp80dd=netsmc.inf
+*pnp80de=netsmc.inf
+*pnp80df=netsmc.inf
+*pnp812a=netsmc.inf
+mca_61c8=netsmc.inf
+mca_61c9=netsmc.inf
+*pnp8323=netsmc.inf
+*pnp80e0=netsmc.inf
+*pnp80e2=netsmc.inf
+mca_6014=netsmc.inf
+*pnp80e1=netsmc.inf
+*pnp80e5=netsmc.inf
+*pnp81c8=netsmc.inf
+*pnp81c9=netsmc.inf
+*pnp81ca=netsmc.inf
+*SMC8416=netsmc.inf
+*pnp8228=netsmc.inf
+*pnp8215=netxir.inf
+*pnp82c2=netxir.inf
+*pnp82c3=netxir.inf
+*pnp82c4=netxir.inf
+*pnp8227=netsmc.inf
+*pnp8214=netxir.inf
+*pnp8213=netxir.inf

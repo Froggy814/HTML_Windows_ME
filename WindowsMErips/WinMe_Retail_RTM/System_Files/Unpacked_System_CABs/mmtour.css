@@ -1,0 +1,237 @@
+A:link
+{
+	text-align: left;
+   	font-family: Tahoma; 
+   	font-size: 10pt;
+	font-weight: bold; 
+   	color: #336699; 
+	text-decoration: none;
+}
+
+A:visited
+{
+	color: #4169e1;
+	text-decoration: none;
+}
+
+.txtlink
+{
+	color: #0000FF;
+	cursor: hand;
+	text-decoration: underline;
+}
+
+A:active
+{
+	font-family: tahoma;
+	font-weight: bold;
+	color: #708090;
+	text-decoration: none;
+}
+
+A:hover
+{
+	color: red;
+	text-decoration: none;
+}
+
+BODY
+{
+	font-family: Tahoma;
+	font-size: 8pt;
+	color: black;
+	background-color: white;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	margin-left: 0px;
+	margin-right: 0px;
+}
+
+.logo   
+{ 
+	text-align: left;
+	background-color: #336699;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	margin-left: 0px;
+	margin-right: 0px;
+	text-align: left;
+}
+
+.title1    
+{ 
+	text-align: right;
+	background-color: #336699;
+   	font-family: Tahoma; 
+   	font-size: 50pt; 
+   	color: #6699CC; 
+}
+	
+.title1txt    
+{ 
+	text-align: right;
+   	font-family: Tahoma; 
+   	font-size: 50pt; 
+   	color: #6699CC; 
+	padding-right: 12px;
+	padding-top: 18px;
+}
+
+.title2    
+{ 
+	text-align: left;
+   	font-family: Tahoma; 
+   	font-size: 10pt;
+	font-weight: bold; 
+   	color: #336699; 
+}
+
+.title2link
+{ 
+	cursor: hand;
+	text-align: left;
+   	font-family: Tahoma; 
+   	font-size: 10pt;
+	font-weight: bold; 
+   	color: #336699; 
+}
+
+.showme
+{
+	text-align: left;
+   	font-family: Tahoma; 
+   	font-size: 8pt;
+	font-weight: normal; 
+   	color: #FF0000;
+	text-decoration: underline; 
+}
+
+.title3    
+{ 
+	text-align: left;
+   	font-family: Tahoma; 
+   	font-size: 9pt;
+	font-weight: bold; 
+   	color: #336699; 
+}
+
+.txtleft
+{
+	font-family: tahoma;
+	font-size: 8pt;
+	color: black;
+}
+
+.txtright
+{
+	text-align: right;
+	font-family: tahoma;
+	font-size: 8pt;
+	color: black;
+}
+
+.copyright
+{
+	padding-left: 10;
+	text-align: left;
+	font-family: arial;
+	font-weight: bold;
+	font-size: 7pt;
+	color: #949494;
+	background-color: white;
+}
+
+.button
+{	
+	padding-top: 2;
+	cursor: hand;
+	background-color: white;
+	text-align: center;
+	vertical-align: middle;
+	border: 1 solid #949494;
+	font-family: tahoma;
+	font-weight: bold;
+	font-size: 10pt;
+	color: #949494;
+}
+
+.showmebutton
+{	
+	padding-top: 2;
+	cursor: hand;
+	background-color: white;
+	text-align: center;
+	vertical-align: middle;
+	border: 1 solid #FF0000;
+	font-family: tahoma;
+	font-weight: bold;
+	font-size: 10pt;
+	color: #FF0000;
+}
+
+.tooltip
+{
+	background-color: #FFFFE1;
+	color: black;
+	border: 1 solid #000000;
+	font-family: tahoma;
+	font-size: 8pt;
+}
+	
+.alpha
+{
+	filter: alpha(opacity=50, style=0)
+	font-family: tahoma;
+	font-weight: bold;
+	font-size: 8pt;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	margin-left: 0px;
+	margin-right: 0px;
+}
+
+TD
+{
+	font-family: tahoma;
+	font-size: 8.5pt;
+}
+
+.sidebar    
+{ 
+   	font-family: Tahoma; 
+   	font-size: 9pt;
+	font-weight: bold; 
+   	color: #000000; 
+}
+
+.sidebarlink
+{
+   	font-family: Tahoma; 
+   	font-size: 9pt;
+	font-weight: bold; 
+   	color: #000000; 
+	cursor: hand;
+}
+	
+HR
+{
+	size: 1;
+	color: black;
+	noshade: true;
+}
+
+.mmLabelText
+{
+	font-family: Trebuchet MS, tahoma;
+	font-weight: bold;
+	color: #708090;
+}
+
+.mmStatusText
+{
+	font-family: tahoma;
+	font-size: 7pt;
+	font-weight: bold;
+	color: white;
+	margin-top: 2px;
+}

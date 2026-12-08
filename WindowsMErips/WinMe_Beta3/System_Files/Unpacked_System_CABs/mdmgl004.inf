@@ -1,0 +1,547 @@
+[Version]
+Signature="$CHICAGO$"
+ClassGUID={00000000-0000-0000-0000-000000000000}
+Provider=%MS%
+DriverVer=03/29/2000
+[Strings]
+MS = "Microsoft"
+Author = "Microsoft"   
+ServiceName = "Winacpci"
+Winacpci_root   = "SYSTEM\CurrentControlSet\Services\Winacpci"
+Mfg 		= "Conexant"
+HCFModem 	= "HCF 56K PCI Modem"
+OEM_STRING 	= "HCF 56K PCI Modem"	
+GMI_Value	= "Rockwell"				
+GMM_Value	= "HCF V.90/56K Data,Fax PCI Modem" 	
+GMR_Value	= "1.0"					
+GOI_Value	= ""					
+GSN_Value	= ""					
+FMI_Value	= "Rockwell"				
+FMM_Value	= "HCF V.90/56K Data,Fax PCI Modem"	
+FMR_Value	= "1.0"					
+CIS      	= "CIS"
+CISModem	= "CIS 5614 International series V.90 Modem"
+AZT      	= "Aztech Systems"
+SUP     	= "Diamond Multimedia"
+SupModem	= "SupraExpress 56i PRO"
+GVC		= "GVC"
+GVCModem	= "GVC 1156IV+ International series V.90 Modem"
+[MDMGL004.ExtraCID]  
+HKR,, CallerIDOutside,,O
+HKR,, CallerIDPrivate,,P
+HKR,, VariableTerminator,,<cr><lf>
+HKR,Responses,"<cr><lf>DATE = ",1,93,00,00,00,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>MESG = ",1,97,00,00,00,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>NAME = ",1,96,00,00,00,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>NMBR = ",1,95,00,00,00,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>TIME = ",1,94,00,00,00,00,00,00,00,00,00
+HKR,Responses,"DATE = ",1,93,00,00,00,00,00,00,00,00,00
+HKR,Responses,"MESG = ",1,97,00,00,00,00,00,00,00,00,00
+HKR,Responses,"NAME = ",1,96,00,00,00,00,00,00,00,00,00
+HKR,Responses,"NMBR = ",1,95,00,00,00,00,00,00,00,00,00
+HKR,Responses,"TIME = ",1,94,00,00,00,00,00,00,00,00,00
+[MDMGL004.3Com.Voice]  
+HKR,, VoiceProfile,    1,00,00,66,00
+HKR,, CallerIDOutSide,,O
+HKR,, CallerIDPrivate,,P
+HKR, EnableCallerID,1,,"AT#CID=1<cr>"
+HKR, EnableDistinctiveRing, 1,, "ATS41=1<cr>"
+HKR,, VariableTerminator,,<cr><lf>
+HKR, Responses,"RING A<cr><lf>",1,18,00,00,00,00,00,00,00,00,00
+HKR, Responses,"RING B<cr><lf>",1,19,00,00,00,00,00,00,00,00,00
+HKR, Responses,"RING C<cr><lf>",1,1a,00,00,00,00,00,00,00,00,00
+HKR, Responses,"DATE = ",1,93,00,00,00,00,00,00,00,00,00
+HKR, Responses,"TIME = ",1,94,00,00,00,00,00,00,00,00,00
+HKR, Responses,"NMBR = ",1,95,00,00,00,00,00,00,00,00,00
+HKR, Responses,"NAME = ",1,96,00,00,00,00,00,00,00,00,00
+HKR, Responses,"MESG = ",1,97,00,00,00,00,00,00,00,00,00
+[MDMGL004.3Com.Data]  
+HKR,Responses,"<cr><lf>CONNECT 56000/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/ARQ/x2/MNP<cr><lf>",1,2,2,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/ARQ/x2/LAPM<cr><lf>",1,2,2,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/x2/NONE<cr><lf>",1,2,0,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/ARQ<cr><lf>",1,2,2,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/ARQ/x2<cr><lf>",1,2,2,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 54666/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,8A,D5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 54666/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,8A,D5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 54666/ARQ/x2/MNP<cr><lf>",1,2,2,8A,D5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 54666/ARQ/x2/LAPM<cr><lf>",1,2,2,8A,D5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 54666/x2/NONE<cr><lf>",1,2,0,8A,D5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 54666/ARQ<cr><lf>",1,2,2,8A,D5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 54666/ARQ/x2<cr><lf>",1,2,2,8A,D5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 53333/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,55,D0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 53333/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,55,D0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 53333/ARQ/x2/MNP<cr><lf>",1,2,2,55,D0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 53333/ARQ/x2/LAPM<cr><lf>",1,2,2,55,D0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 53333/x2/NONE<cr><lf>",1,2,0,55,D0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 53333/ARQ<cr><lf>",1,2,2,55,D0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 53333/ARQ/x2<cr><lf>",1,2,2,55,D0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 52000/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,20,CB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 52000/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,20,CB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 52000/ARQ/x2/MNP<cr><lf>",1,2,2,20,CB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 52000/ARQ/x2/LAPM<cr><lf>",1,2,2,20,CB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 52000/x2/NONE<cr><lf>",1,2,0,20,CB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 52000/ARQ<cr><lf>",1,2,2,20,CB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 52000/ARQ/x2<cr><lf>",1,2,2,20,CB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 50666/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,EA,C5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 50666/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,EA,C5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 50666/ARQ/x2/MNP<cr><lf>",1,2,2,EA,C5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 50666/ARQ/x2/LAPM<cr><lf>",1,2,2,EA,C5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 50666/x2/NONE<cr><lf>",1,2,0,EA,C5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 50666/ARQ<cr><lf>",1,2,2,EA,C5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 50666/ARQ/x2<cr><lf>",1,2,2,EA,C5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 49333/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,B5,C0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 49333/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,B5,C0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 49333/ARQ/x2/MNP<cr><lf>",1,2,2,B5,C0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 49333/ARQ/x2/LAPM<cr><lf>",1,2,2,B5,C0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 49333/x2/NONE<cr><lf>",1,2,0,B5,C0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 49333/ARQ<cr><lf>",1,2,2,B5,C0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 49333/ARQ/x2<cr><lf>",1,2,2,B5,C0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 48000/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,80,BB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 48000/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,80,BB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 48000/ARQ/x2/MNP<cr><lf>",1,2,2,80,BB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 48000/ARQ/x2/LAPM<cr><lf>",1,2,2,80,BB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 48000/x2/NONE<cr><lf>",1,2,0,80,BB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 48000/ARQ<cr><lf>",1,2,2,80,BB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 48000/ARQ/x2<cr><lf>",1,2,2,80,BB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 46666/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,4A,B6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 46666/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,4A,B6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 46666/ARQ/x2/MNP<cr><lf>",1,2,2,4A,B6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 46666/ARQ/x2/LAPM<cr><lf>",1,2,2,4A,B6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 46666/x2/NONE<cr><lf>",1,2,0,4A,B6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 46666/ARQ<cr><lf>",1,2,2,4A,B6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 46666/ARQ/x2<cr><lf>",1,2,2,4A,B6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 45333/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,15,B1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 45333/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,15,B1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 45333/ARQ/x2/MNP<cr><lf>",1,2,2,15,B1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 45333/ARQ/x2/LAPM<cr><lf>",1,2,2,15,B1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 45333/x2/NONE<cr><lf>",1,2,0,15,B1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 45333/ARQ<cr><lf>",1,2,2,15,B1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 45333/ARQ/x2<cr><lf>",1,2,2,15,B1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 44000/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,E0,AB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 44000/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,E0,AB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 44000/ARQ/x2/MNP<cr><lf>",1,2,2,E0,AB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 44000/ARQ/x2/LAPM<cr><lf>",1,2,2,E0,AB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 44000/x2/NONE<cr><lf>",1,2,0,E0,AB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 44000/ARQ<cr><lf>",1,2,2,E0,AB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 44000/ARQ/x2<cr><lf>",1,2,2,E0,AB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 42666/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,AA,A6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 42666/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,AA,A6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 42666/ARQ/x2/MNP<cr><lf>",1,2,2,AA,A6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 42666/ARQ/x2/LAPM<cr><lf>",1,2,2,AA,A6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 42666/x2/NONE<cr><lf>",1,2,0,AA,A6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 42666/ARQ<cr><lf>",1,2,2,AA,A6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 42666/ARQ/x2<cr><lf>",1,2,2,AA,A6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 41333/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,75,A1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 41333/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,75,A1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 41333/ARQ/x2/MNP<cr><lf>",1,2,2,75,A1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 41333/ARQ/x2/LAPM<cr><lf>",1,2,2,75,A1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 41333/x2/NONE<cr><lf>",1,2,0,75,A1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 41333/ARQ<cr><lf>",1,2,2,75,A1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 41333/ARQ/x2<cr><lf>",1,2,2,75,A1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 40000/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,40,9C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 40000/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,40,9C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 40000/ARQ/x2/MNP<cr><lf>",1,2,2,40,9C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 40000/ARQ/x2/LAPM<cr><lf>",1,2,2,40,9C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 40000/x2/NONE<cr><lf>",1,2,0,40,9C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 40000/ARQ/x2<cr><lf>",1,2,2,40,9C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 37333/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,D5,91,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 37333/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,D5,91,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 37333/ARQ/x2/MNP<cr><lf>",1,2,2,D5,91,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 37333/ARQ/x2/LAPM<cr><lf>",1,2,2,D5,91,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 37333/x2/NONE<cr><lf>",1,2,0,D5,91,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 37333/ARQ<cr><lf>",1,2,2,D5,91,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 37333/ARQ/x2<cr><lf>",1,2,2,D5,91,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 36000/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,A0,8C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 36000/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,A0,8C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 36000/ARQ/x2/MNP<cr><lf>",1,2,2,A0,8C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 36000/ARQ/x2/LAPM<cr><lf>",1,2,2,A0,8C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 36000/x2/NONE<cr><lf>",1,2,0,A0,8C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 36000/ARQ/x2<cr><lf>",1,2,2,A0,8C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 33333/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,35,82,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 33333/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,35,82,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 33333/ARQ/x2/MNP<cr><lf>",1,2,2,35,82,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 33333/ARQ/x2/LAPM<cr><lf>",1,2,2,35,82,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 33333/x2/NONE<cr><lf>",1,2,0,35,82,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 33333/ARQ<cr><lf>",1,2,2,35,82,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 33333/ARQ/x2<cr><lf>",1,2,2,35,82,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 32000/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,00,7D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 32000/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,00,7D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 32000/ARQ/x2/MNP<cr><lf>",1,2,2,00,7D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 32000/ARQ/x2/LAPM<cr><lf>",1,2,2,00,7D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 32000/x2/NONE<cr><lf>",1,2,0,00,7D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 32000/ARQ/x2<cr><lf>",1,2,2,00,7D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 30666/ARQ/x2/MNP/MNP5<cr><lf>",1,2,3,CA,77,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 30666/ARQ/x2/LAPM/V42BIS<cr><lf>",1,2,3,CA,77,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 30666/ARQ/x2/MNP<cr><lf>",1,2,2,CA,77,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 30666/ARQ/x2/LAPM<cr><lf>",1,2,2,CA,77,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 30666/x2/NONE<cr><lf>",1,2,0,CA,77,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 30666/ARQ/x2<cr><lf>",1,2,2,CA,77,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/ARQ/V90/MNP<cr><lf>",1,2,2,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/ARQ/V90/LAPM<cr><lf>",1,2,2,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/V90/NONE<cr><lf>",1,2,0,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/ARQ/V90<cr><lf>",1,2,2,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 54666/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,8A,D5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 54666/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,8A,D5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 54666/ARQ/V90/MNP<cr><lf>",1,2,2,8A,D5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 54666/ARQ/V90/LAPM<cr><lf>",1,2,2,8A,D5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 54666/V90/NONE<cr><lf>",1,2,0,8A,D5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 54666/ARQ/V90<cr><lf>",1,2,2,8A,D5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 53333/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,55,D0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 53333/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,55,D0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 53333/ARQ/V90/MNP<cr><lf>",1,2,2,55,D0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 53333/ARQ/V90/LAPM<cr><lf>",1,2,2,55,D0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 53333/V90/NONE<cr><lf>",1,2,0,55,D0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 53333/ARQ/V90<cr><lf>",1,2,2,55,D0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 52000/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,20,CB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 52000/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,20,CB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 52000/ARQ/V90/MNP<cr><lf>",1,2,2,20,CB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 52000/ARQ/V90/LAPM<cr><lf>",1,2,2,20,CB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 52000/V90/NONE<cr><lf>",1,2,0,20,CB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 52000/ARQ/V90<cr><lf>",1,2,2,20,CB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 50666/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,EA,C5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 50666/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,EA,C5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 50666/ARQ/V90/MNP<cr><lf>",1,2,2,EA,C5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 50666/ARQ/V90/LAPM<cr><lf>",1,2,2,EA,C5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 50666/V90/NONE<cr><lf>",1,2,0,EA,C5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 50666/ARQ/V90<cr><lf>",1,2,2,EA,C5,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 49333/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,B5,C0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 49333/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,B5,C0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 49333/ARQ/V90/MNP<cr><lf>",1,2,2,B5,C0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 49333/ARQ/V90/LAPM<cr><lf>",1,2,2,B5,C0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 49333/V90/NONE<cr><lf>",1,2,0,B5,C0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 49333/ARQ/V90<cr><lf>",1,2,2,B5,C0,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 48000/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,80,BB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 48000/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,80,BB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 48000/ARQ/V90/MNP<cr><lf>",1,2,2,80,BB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 48000/ARQ/V90/LAPM<cr><lf>",1,2,2,80,BB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 48000/V90/NONE<cr><lf>",1,2,0,80,BB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 48000/ARQ/V90<cr><lf>",1,2,2,80,BB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 46666/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,4A,B6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 46666/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,4A,B6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 46666/ARQ/V90/MNP<cr><lf>",1,2,2,4A,B6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 46666/ARQ/V90/LAPM<cr><lf>",1,2,2,4A,B6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 46666/V90/NONE<cr><lf>",1,2,0,4A,B6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 46666/ARQ/V90<cr><lf>",1,2,2,4A,B6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 45333/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,15,B1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 45333/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,15,B1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 45333/ARQ/V90/MNP<cr><lf>",1,2,2,15,B1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 45333/ARQ/V90/LAPM<cr><lf>",1,2,2,15,B1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 45333/V90/NONE<cr><lf>",1,2,0,15,B1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 45333/ARQ/V90<cr><lf>",1,2,2,15,B1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 44000/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,E0,AB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 44000/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,E0,AB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 44000/ARQ/V90/MNP<cr><lf>",1,2,2,E0,AB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 44000/ARQ/V90/LAPM<cr><lf>",1,2,2,E0,AB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 44000/V90/NONE<cr><lf>",1,2,0,E0,AB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 44000/ARQ/V90<cr><lf>",1,2,2,E0,AB,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 42666/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,AA,A6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 42666/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,AA,A6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 42666/ARQ/V90/MNP<cr><lf>",1,2,2,AA,A6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 42666/ARQ/V90/LAPM<cr><lf>",1,2,2,AA,A6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 42666/V90/NONE<cr><lf>",1,2,0,AA,A6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 42666/ARQ/V90<cr><lf>",1,2,2,AA,A6,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 41333/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,75,A1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 41333/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,75,A1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 41333/ARQ/V90/MNP<cr><lf>",1,2,2,75,A1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 41333/ARQ/V90/LAPM<cr><lf>",1,2,2,75,A1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 41333/V90/NONE<cr><lf>",1,2,0,75,A1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 41333/ARQ/V90<cr><lf>",1,2,2,75,A1,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 40000/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,40,9C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 40000/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,40,9C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 40000/ARQ/V90/MNP<cr><lf>",1,2,2,40,9C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 40000/ARQ/V90/LAPM<cr><lf>",1,2,2,40,9C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 40000/V90/NONE<cr><lf>",1,2,0,40,9C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 40000/ARQ<cr><lf>",1,2,2,40,9C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 40000/ARQ/V90<cr><lf>",1,2,2,40,9C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 38666/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,0A,97,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 38666/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,0A,97,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 38666/ARQ/V90/MNP<cr><lf>",1,2,2,0A,97,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 38666/ARQ/V90/LAPM<cr><lf>",1,2,2,0A,97,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 38666/V90/NONE<cr><lf>",1,2,0,0A,97,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 38666/ARQ<cr><lf>",1,2,2,0A,97,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 38666/ARQ/V90<cr><lf>",1,2,2,0A,97,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 37333/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,D5,91,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 37333/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,D5,91,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 37333/ARQ/V90/MNP<cr><lf>",1,2,2,D5,91,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 37333/ARQ/V90/LAPM<cr><lf>",1,2,2,D5,91,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 37333/V90/NONE<cr><lf>",1,2,0,D5,91,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 37333/ARQ/V90<cr><lf>",1,2,2,D5,91,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 36000/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,A0,8C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 36000/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,A0,8C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 36000/ARQ/V90/MNP<cr><lf>",1,2,2,A0,8C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 36000/ARQ/V90/LAPM<cr><lf>",1,2,2,A0,8C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 36000/V90/NONE<cr><lf>",1,2,0,A0,8C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 36000/ARQ<cr><lf>",1,2,2,A0,8C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 36000/ARQ/V90<cr><lf>",1,2,2,A0,8C,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 34666/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,6A,87,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 34666/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,6A,87,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 34666/ARQ/V90/MNP<cr><lf>",1,2,2,6A,87,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 34666/ARQ/V90/LAPM<cr><lf>",1,2,2,6A,87,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 34666/V90/NONE<cr><lf>",1,2,0,6A,87,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 34666/ARQ<cr><lf>",1,2,2,6A,87,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 34666/ARQ/V90<cr><lf>",1,2,2,6A,87,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 33333/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,35,82,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 33333/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,35,82,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 33333/ARQ/V90/MNP<cr><lf>",1,2,2,35,82,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 33333/ARQ/V90/LAPM<cr><lf>",1,2,2,35,82,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 33333/V90/NONE<cr><lf>",1,2,0,35,82,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 33333/ARQ/V90<cr><lf>",1,2,2,35,82,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 32000/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,00,7D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 32000/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,00,7D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 32000/ARQ/V90/MNP<cr><lf>",1,2,2,00,7D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 32000/ARQ/V90/LAPM<cr><lf>",1,2,2,00,7D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 32000/V90/NONE<cr><lf>",1,2,0,00,7D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 32000/ARQ<cr><lf>",1,2,2,00,7D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 32000/ARQ/V90<cr><lf>",1,2,2,00,7D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 30666/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,CA,77,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 30666/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,CA,77,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 30666/ARQ/V90/MNP<cr><lf>",1,2,2,CA,77,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 30666/ARQ/V90/LAPM<cr><lf>",1,2,2,CA,77,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 30666/V90/NONE<cr><lf>",1,2,0,CA,77,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 30666/ARQ<cr><lf>",1,2,2,CA,77,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 30666/ARQ/V90<cr><lf>",1,2,2,CA,77,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 29333/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,95,72,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 29333/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,95,72,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 29333/ARQ/V90/MNP<cr><lf>",1,2,2,95,72,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 29333/ARQ/V90/LAPM<cr><lf>",1,2,2,95,72,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 29333/V90/NONE<cr><lf>",1,2,0,95,72,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 29333/ARQ<cr><lf>",1,2,2,95,72,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 29333/ARQ/V90<cr><lf>",1,2,2,95,72,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 28000/ARQ/V90/MNP/MNP5<cr><lf>",1,2,3,60,6D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 28000/ARQ/V90/LAPM/V42BIS<cr><lf>",1,2,3,60,6D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 28000/ARQ/V90/MNP<cr><lf>",1,2,2,60,6D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 28000/ARQ/V90/LAPM<cr><lf>",1,2,2,60,6D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 28000/V90/NONE<cr><lf>",1,2,0,60,6D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 28000/ARQ<cr><lf>",1,2,2,60,6D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 28000/ARQ/V90<cr><lf>",1,2,2,60,6D,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 62666<cr><lf>",1,2,0,CA,F4,00,00,00,00,00,00	
+HKR,Responses,"<cr><lf>CONNECT 64000<cr><lf>",1,2,0,00,FA,00,00,00,00,00,00	
+[MDMGL004.ROKCAR]
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 300<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 1200<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 2400<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 4800<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 7200<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 9600<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 12000<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 14400<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 16800<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 19200<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 21600<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 24000<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 26400<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 28800<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 31200<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 2400 Receive: 33600<cr><lf>",   1, 01, 00, 60,09,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 300<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 1200<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 2400<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 4800<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 7200<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 9600<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 12000<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 14400<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 16800<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 19200<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 21600<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 24000<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 26400<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 28800<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 31200<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 4800 Receive: 33600<cr><lf>",   1, 01, 00, C0,12,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 300<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 1200<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 2400<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 4800<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 7200<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 9600<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 12000<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 14400<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 16800<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 19200<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 21600<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 24000<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 26400<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 28800<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 31200<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 7200 Receive: 33600<cr><lf>",   1, 01, 00, 20,1C,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 300<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 1200<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 2400<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 4800<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 7200<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 9600<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 12000<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 14400<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 16800<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 19200<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 21600<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 24000<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 26400<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 28800<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 31200<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 9600 Receive: 33600<cr><lf>",   1, 01, 00, 80,25,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 300<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 1200<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 2400<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 4800<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 7200<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 9600<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 12000<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 14400<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 16800<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 19200<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 21600<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 24000<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 26400<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 28800<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 31200<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 12000 Receive: 33600<cr><lf>",   1, 01, 00, E0,2E,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 300<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 1200<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 2400<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 4800<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 7200<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 9600<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 12000<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 14400<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 16800<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 19200<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 21600<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 24000<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 26400<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 28800<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 31200<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 14400 Receive: 33600<cr><lf>",   1, 01, 00, 40,38,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 300<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 1200<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 2400<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 4800<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 7200<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 9600<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 12000<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 14400<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 16800<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 19200<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 21600<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 24000<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 26400<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 28800<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 31200<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 16800 Receive: 33600<cr><lf>",   1, 01, 00, A0,41,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 300<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 1200<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 2400<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 4800<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 7200<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 9600<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 12000<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 14400<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 16800<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 19200<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 21600<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 24000<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 26400<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 28800<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 31200<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 19200 Receive: 33600<cr><lf>",   1, 01, 00, 00,4B,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 300<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 1200<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 2400<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 4800<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 7200<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 9600<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 12000<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 14400<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 16800<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 19200<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 21600<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 24000<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 26400<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 28800<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 31200<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 21600 Receive: 33600<cr><lf>",   1, 01, 00, 60,54,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 300<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 1200<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 2400<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 4800<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 7200<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 9600<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 12000<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 14400<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 16800<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 19200<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 21600<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 24000<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 26400<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 28800<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 31200<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 24000 Receive: 33600<cr><lf>",   1, 01, 00, C0,5D,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 300<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 1200<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 2400<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 4800<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 7200<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 9600<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 12000<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 14400<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 16800<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 19200<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 21600<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 24000<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 26400<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 28800<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 31200<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 26400 Receive: 33600<cr><lf>",   1, 01, 00, 20,67,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 300<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 1200<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 2400<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 4800<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 7200<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 9600<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 12000<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 14400<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 16800<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 19200<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 21600<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 24000<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 26400<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 28800<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 31200<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 28800 Receive: 33600<cr><lf>",   1, 01, 00, 80,70,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 300<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 1200<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 2400<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 4800<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 7200<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 9600<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 12000<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 14400<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 16800<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 19200<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 21600<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 24000<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 26400<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 28800<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 31200<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 31200 Receive: 33600<cr><lf>",   1, 01, 00, E0,79,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 300<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 1200<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 2400<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 4800<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 7200<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 9600<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 12000<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 14400<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 16800<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 19200<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 21600<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 24000<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 26400<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 28800<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 31200<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00
+HKR, Responses, "<cr><lf>CARRIER  Transmit: 33600 Receive: 33600<cr><lf>",   1, 01, 00, 40,83,00,00, 00,00,00,00

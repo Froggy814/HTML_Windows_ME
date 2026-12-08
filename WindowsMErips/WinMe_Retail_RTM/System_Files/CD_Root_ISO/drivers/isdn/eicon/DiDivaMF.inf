@@ -1,0 +1,1195 @@
+;---------------------------------------------------------------------------
+; didivamf.inf
+; ------------
+;
+; DIVA for Windows 95 & 98 - DIVA Mobile ISDN-V.34 multifunction adapter
+;                            DIVA Mobile ISDN-V.90 multifunction adapter
+;
+; Copyright 1995-99, Eicon Technology
+;---------------------------------------------------------------------------
+
+
+;---------------------------------------------------------------------------
+; Windows 95 file version
+;---------------------------------------------------------------------------
+
+[Version]
+DriverVer=<<DRIVER_VER>>
+Signature="$CHICAGO$"
+Class=MultiFunction
+ClassGUID={4d36e971-e325-11ce-bfc1-08002be10318}
+Provider=%V_MANUFACTURER%
+CatalogFile = didivamf.cat
+
+[FileIdentification]
+OriginalFilename=didivamf.inf
+
+[Manufacturer]
+%V_MANUFACTURER%=MOBILE_MANUFACTURER
+
+[MOBILE_MANUFACTURER]
+;***CIS***; The plug and play ID as derived from the CIS
+%V_MobileV34DeviceDesc%= MOBILEV34.mf, "PCMCIA\EICON-DIVA_MOBILE-9D7E"
+%V_MobileV90DeviceDesc%= MOBILEV90.mf, "PCMCIA\EICON-DIVA_MOBILE_V.90-1158"
+%V_MobileV90DeviceDesc%= MOBILEV90.mf, "PCMCIA\EICON-DIVA_MOBILE_V90-4E1B"
+
+; ----------------------------------------------------------
+; Eicon DIVA 2.0 / TDK V.34 Modem - TDK V.90 Modem  (PCMCIA)
+; ----------------------------------------------------------
+
+[MOBILEV34.mf]
+DelFiles=DelInf
+CopyFiles=CopyInf
+AddReg=StandardMF.reg,OverrideMF.reg,CardInfo.reg,MOBILEV34.reg
+
+[MOBILEV34.mf.HW]
+AddReg=MOBILE.mf.regHW,MOBILEV34.mf.regHW
+
+[MOBILEV90.mf]
+DelFiles=DelInf
+CopyFiles=CopyInf
+AddReg=StandardMF.reg,OverrideMF.reg,CardInfo.reg,MOBILEV90.reg
+
+[MOBILEV90.mf.HW]
+AddReg=MOBILE.mf.regHW,MOBILEV90.mf.regHW
+
+[MOBILE.mf.regHW]
+; Resource distribution:
+; the modem portion gets the UART port (00) only but the netcard portion gets
+; all resources, i.e. ISDN port (01) + UART port (00) + irq (02) + mem (03)
+;
+HKR,Child0000,ResourceMap,1, 00
+HKR,Child0001,ResourceMap,1, 01, 00, 02, 03
+;FALLBACK - disable previous line, enable next to skip memory resource
+;HKR,Child0001,ResourceMap,1, 01, 00, 02        ; ISDN port + UART port + irq
+
+[MOBILEV34.mf.regHW]
+HKR,Child0000,HardwareID,,%V_MobileV34DEV0% ; The modem portion
+HKR,Child0001,HardwareID,,%V_MobileV34DEV1% ; The netcard portion
+
+[MOBILEV90.mf.regHW]
+HKR,Child0000,HardwareID,,%V_MobileV90DEV0% ; The modem portion
+HKR,Child0001,HardwareID,,%V_MobileV90DEV1% ; The netcard portion
+
+[StandardMF.reg]
+HKR,,DevLoader,,*CONFIGMG
+HKR,,Enumerator,,*CONFIGMG
+HKR,,CMDrivFlags,01,03,00,00,00
+
+[CardInfo.reg]
+HKLM,%S_VxD_diport%,MobileID,,%V_MobileID%
+;FALLBACK - enable next line to force use of card and socket services
+;HKLM,%S_VxD_didiva%,ModemEnabler,,"CS"
+
+[MOBILEV34.reg]
+HKLM,%S_VxD_diport%,MobileFLG,,%V_MobileV34FLG%
+
+[MOBILEV90.reg]
+HKLM,%S_VxD_diport%,MobileFLG,,%V_MobileV90FLG%
+
+;-----------------------------------------
+; This section overrides the CIS from card
+;-----------------------------------------
+
+[OverrideMF.reg]
+;FALLBACK - disable previous line, enable next to skip memory resource
+;[MemRes.OverrideMF.reg]
+;
+; Basic Configuration 0  -  COM=COM4  ISDN=any  IRQ=any  MEM=any
+;
+HKR,Override,0000,1, \
+;
+00,04,00,00, \         ; CONFIGMG_VERSION
+00,00,00,00, \         ; PRIORITY
+;
+; I/O Resource Descriptor 0 = Modem     (ResourceMap Index 0x00)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+; COM4
+F8,FF, \               ;   IOR_Align           // 8 byte align
+08,00, \               ;   IOR_nPorts          // 8 ports
+E8,02, \               ;   IOR_Min
+EF,02, \               ;   IOR_Max
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+;
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; I/O Resource Descriptor 1 = ISDN      (ResourceMap Index 0x01)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+F0,FF, \               ;   IOR_Align           // 16 byte align
+10,00, \               ;   IOR_nPorts          // 16 ports
+20,01, \               ;   IOR_Min             // starting at  0x0120
+ff,ff, \               ;   IOR_Max             // ending whith 0xffff
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; IRQ Resource Descriptor 0 = ISDN/MODEM (ResourceMap Index 0x02)
+;
+14,00,00,00, \         ; Total length of IRQ Resource Descriptor
+04,00,00,00, \         ; ResType_IRQ = 0x00000004
+00,00, \               ; IRQD_Flags
+00,00, \               ; IRQD_Alloc_Num
+FF,FF, \               ; IRQD_Req_Mask
+00,00, \               ; IRQD_Reserved
+20,00,00,00, \         ; PCCARD flags, 0x20 = Level mode int's
+;
+; MEM Resource Descriptor 0 = CIS (ResourceMap Index 0x03)
+;
+34,00,00,00, \         ; Total length of Memory Resource Descriptor
+01,00,00,00, \         ; ResType_Mem = 0x00000001
+01,00, \               ; MD_Count
+14,00, \               ; MD_Type = 0x0014 (MType_Range)
+00,00,00,00, \         ; MD_Alloc_Base
+00,00,00,00, \         ; MD_Alloc_End
+00,00, \               ; MD_Flags
+00,00, \               ; MD_Reserved
+00,F0,FF,FF, \         ; MR_Align = 0xFFFFF000 (Mask for base alignment)
+00,10,00,00, \         ; MR_nBytes = 0x1000 (Count of bytes)
+00,00,00,00, \         ; MR_Min (Min acceptable Address)
+FF,FF,FF,FF, \         ; MR_Max (Max acceptable Address)
+00,00, \                   ; MR_Flags
+00,00, \               ; MR_Reserved;
+02,00,00,00, \         ; PCCARD flags, 0x02 = attribute mem
+00,00,00,00, \         ; Memory card address
+;
+; REQUEST_CONFIG_PKT for Card Services
+;
+19,00,00,00, \         ; Length of REQUEST_CONFIG_PKT Descriptor
+7C,89,00,00, \         ; ResType_Ignored_Bit + PCCARD_DEVICE Vxd Id 0x897C
+00,00, \               ;   Socket       // set by Configuration manager
+02,00, \               ;   Attributes   // CFGA_ENABLE_IRQ
+32, \                  ;   Vcc          // 5 V
+32, \                  ;   Vpp1         // 5 V
+32, \                  ;   Vpp2         // 5 V
+02, \                  ;   IntType;     // CFGI_MEMORY_AND_IO
+00,08,00,00, \         ;   ConfigBase   // 0x0800 -> ISDN function
+09, \                  ;   Status       // Status reg   : enable speaker
+00, \                  ;   Pin          // Pin reg      : not present
+00, \                  ;   Copy         // Copy reg     : not present
+05, \                  ;   Option       // 0x05 enable function & IREQ# routing
+03, \                  ;   Present      // CNFG_(OPTION_VALID | STATUS_VALID)
+;
+00,00,00,00            ; TERMINATOR
+;
+; Basic Configuration 1  -  COM=COM3  ISDN=any  IRQ=any  MEM=any
+;
+HKR,Override,0001,1, \
+;
+00,04,00,00, \         ; CONFIGMG_VERSION
+00,00,00,00, \         ; PRIORITY
+;
+; I/O Resource Descriptor 0 = Modem     (ResourceMap Index 0x00)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+; COM3
+F8,FF, \               ;   IOR_Align           // 8 byte align
+08,00, \               ;   IOR_nPorts          // 8 ports
+E8,03, \               ;   IOR_Min
+EF,03, \               ;   IOR_Max
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+;
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; I/O Resource Descriptor 1 = ISDN      (ResourceMap Index 0x01)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+F0,FF, \               ;   IOR_Align           // 16 byte align
+10,00, \               ;   IOR_nPorts          // 16 ports
+20,01, \               ;   IOR_Min             // starting at  0x0120
+ff,ff, \               ;   IOR_Max             // ending whith 0xffff
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; IRQ Resource Descriptor 0 = ISDN/MODEM (ResourceMap Index 0x02)
+;
+14,00,00,00, \         ; Total length of IRQ Resource Descriptor
+04,00,00,00, \         ; ResType_IRQ = 0x00000004
+00,00, \               ; IRQD_Flags
+00,00, \               ; IRQD_Alloc_Num
+FF,FF, \               ; IRQD_Req_Mask
+00,00, \               ; IRQD_Reserved
+20,00,00,00, \         ; PCCARD flags, 0x20 = Level mode int's
+;
+; MEM Resource Descriptor 0 = CIS (ResourceMap Index 0x03)
+;
+34,00,00,00, \         ; Total length of Memory Resource Descriptor
+01,00,00,00, \         ; ResType_Mem = 0x00000001
+01,00, \               ; MD_Count
+14,00, \               ; MD_Type = 0x0014 (MType_Range)
+00,00,00,00, \         ; MD_Alloc_Base
+00,00,00,00, \         ; MD_Alloc_End
+00,00, \               ; MD_Flags
+00,00, \               ; MD_Reserved
+00,F0,FF,FF, \         ; MR_Align = 0xFFFFF000 (Mask for base alignment)
+00,10,00,00, \         ; MR_nBytes = 0x1000 (Count of bytes)
+00,00,00,00, \         ; MR_Min (Min acceptable Address)
+FF,FF,FF,FF, \         ; MR_Max (Max acceptable Address)
+00,00, \                   ; MR_Flags
+00,00, \               ; MR_Reserved;
+02,00,00,00, \         ; PCCARD flags, 0x02 = attribute mem
+00,00,00,00, \         ; Memory card address
+;
+; REQUEST_CONFIG_PKT for Card Services
+;
+19,00,00,00, \         ; Length of REQUEST_CONFIG_PKT Descriptor
+7C,89,00,00, \         ; ResType_Ignored_Bit + PCCARD_DEVICE Vxd Id 0x897C
+00,00, \               ;   Socket       // set by Configuration manager
+02,00, \               ;   Attributes   // CFGA_ENABLE_IRQ
+32, \                  ;   Vcc          // 5 V
+32, \                  ;   Vpp1         // 5 V
+32, \                  ;   Vpp2         // 5 V
+02, \                  ;   IntType;     // CFGI_MEMORY_AND_IO
+00,08,00,00, \         ;   ConfigBase   // 0x0800 -> ISDN function
+09, \                  ;   Status       // Status reg   : enable speaker
+00, \                  ;   Pin          // Pin reg      : not present
+00, \                  ;   Copy         // Copy reg     : not present
+05, \                  ;   Option       // 0x05 enable function & IREQ# routing
+03, \                  ;   Present      // CNFG_(OPTION_VALID | STATUS_VALID)
+;
+00,00,00,00            ; TERMINATOR
+;
+; Basic Configuration 2  -  COM=COM2  ISDN=any  IRQ=any  MEM=any
+;
+HKR,Override,0002,1, \
+;
+00,04,00,00, \         ; CONFIGMG_VERSION
+00,00,00,00, \         ; PRIORITY
+;
+; I/O Resource Descriptor 0 = Modem     (ResourceMap Index 0x00)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+; COM2
+F8,FF, \               ;   IOR_Align           // 8 byte align
+08,00, \               ;   IOR_nPorts          // 8 ports
+F8,02, \               ;   IOR_Min
+FF,02, \               ;   IOR_Max
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+;
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; I/O Resource Descriptor 1 = ISDN      (ResourceMap Index 0x01)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+F0,FF, \               ;   IOR_Align           // 16 byte align
+10,00, \               ;   IOR_nPorts          // 16 ports
+20,01, \               ;   IOR_Min             // starting at  0x0120
+ff,ff, \               ;   IOR_Max             // ending whith 0xffff
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; IRQ Resource Descriptor 0 = ISDN/MODEM (ResourceMap Index 0x02)
+;
+14,00,00,00, \         ; Total length of IRQ Resource Descriptor
+04,00,00,00, \         ; ResType_IRQ = 0x00000004
+00,00, \               ; IRQD_Flags
+00,00, \               ; IRQD_Alloc_Num
+FF,FF, \               ; IRQD_Req_Mask
+00,00, \               ; IRQD_Reserved
+20,00,00,00, \         ; PCCARD flags, 0x20 = Level mode int's
+;
+; MEM Resource Descriptor 0 = CIS (ResourceMap Index 0x03)
+;
+34,00,00,00, \         ; Total length of Memory Resource Descriptor
+01,00,00,00, \         ; ResType_Mem = 0x00000001
+01,00, \               ; MD_Count
+14,00, \               ; MD_Type = 0x0014 (MType_Range)
+00,00,00,00, \         ; MD_Alloc_Base
+00,00,00,00, \         ; MD_Alloc_End
+00,00, \               ; MD_Flags
+00,00, \               ; MD_Reserved
+00,F0,FF,FF, \         ; MR_Align = 0xFFFFF000 (Mask for base alignment)
+00,10,00,00, \         ; MR_nBytes = 0x1000 (Count of bytes)
+00,00,00,00, \         ; MR_Min (Min acceptable Address)
+FF,FF,FF,FF, \         ; MR_Max (Max acceptable Address)
+00,00, \                   ; MR_Flags
+00,00, \               ; MR_Reserved;
+02,00,00,00, \         ; PCCARD flags, 0x02 = attribute mem
+00,00,00,00, \         ; Memory card address
+;
+; REQUEST_CONFIG_PKT for Card Services
+;
+19,00,00,00, \         ; Length of REQUEST_CONFIG_PKT Descriptor
+7C,89,00,00, \         ; ResType_Ignored_Bit + PCCARD_DEVICE Vxd Id 0x897C
+00,00, \               ;   Socket       // set by Configuration manager
+02,00, \               ;   Attributes   // CFGA_ENABLE_IRQ
+32, \                  ;   Vcc          // 5 V
+32, \                  ;   Vpp1         // 5 V
+32, \                  ;   Vpp2         // 5 V
+02, \                  ;   IntType;     // CFGI_MEMORY_AND_IO
+00,08,00,00, \         ;   ConfigBase   // 0x0800 -> ISDN function
+09, \                  ;   Status       // Status reg   : enable speaker
+00, \                  ;   Pin          // Pin reg      : not present
+00, \                  ;   Copy         // Copy reg     : not present
+05, \                  ;   Option       // 0x05 enable function & IREQ# routing
+03, \                  ;   Present      // CNFG_(OPTION_VALID | STATUS_VALID)
+;
+00,00,00,00            ; TERMINATOR
+;
+; Basic Configuration 3  -  COM=COM1  ISDN=any  IRQ=any  MEM=any
+;
+HKR,Override,0003,1, \
+;
+00,04,00,00, \         ; CONFIGMG_VERSION
+00,00,00,00, \         ; PRIORITY
+;
+; I/O Resource Descriptor 0 = Modem     (ResourceMap Index 0x00)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+; COM1
+F8,FF, \               ;   IOR_Align           // 8 byte align
+08,00, \               ;   IOR_nPorts          // 8 ports
+F8,03, \               ;   IOR_Min
+FF,03, \               ;   IOR_Max
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+;
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; I/O Resource Descriptor 1 = ISDN      (ResourceMap Index 0x01)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+F0,FF, \               ;   IOR_Align           // 16 byte align
+10,00, \               ;   IOR_nPorts          // 16 ports
+20,01, \               ;   IOR_Min             // starting at  0x0120
+ff,ff, \               ;   IOR_Max             // ending whith 0xffff
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; IRQ Resource Descriptor 0 = ISDN/MODEM (ResourceMap Index 0x02)
+;
+14,00,00,00, \         ; Total length of IRQ Resource Descriptor
+04,00,00,00, \         ; ResType_IRQ = 0x00000004
+00,00, \               ; IRQD_Flags
+00,00, \               ; IRQD_Alloc_Num
+FF,FF, \               ; IRQD_Req_Mask
+00,00, \               ; IRQD_Reserved
+20,00,00,00, \         ; PCCARD flags, 0x20 = Level mode int's
+;
+; MEM Resource Descriptor 0 = CIS (ResourceMap Index 0x03)
+;
+34,00,00,00, \         ; Total length of Memory Resource Descriptor
+01,00,00,00, \         ; ResType_Mem = 0x00000001
+01,00, \               ; MD_Count
+14,00, \               ; MD_Type = 0x0014 (MType_Range)
+00,00,00,00, \         ; MD_Alloc_Base
+00,00,00,00, \         ; MD_Alloc_End
+00,00, \               ; MD_Flags
+00,00, \               ; MD_Reserved
+00,F0,FF,FF, \         ; MR_Align = 0xFFFFF000 (Mask for base alignment)
+00,10,00,00, \         ; MR_nBytes = 0x1000 (Count of bytes)
+00,00,00,00, \         ; MR_Min (Min acceptable Address)
+FF,FF,FF,FF, \         ; MR_Max (Max acceptable Address)
+00,00, \                   ; MR_Flags
+00,00, \               ; MR_Reserved;
+02,00,00,00, \         ; PCCARD flags, 0x02 = attribute mem
+00,00,00,00, \         ; Memory card address
+;
+; REQUEST_CONFIG_PKT for Card Services
+;
+19,00,00,00, \         ; Length of REQUEST_CONFIG_PKT Descriptor
+7C,89,00,00, \         ; ResType_Ignored_Bit + PCCARD_DEVICE Vxd Id 0x897C
+00,00, \               ;   Socket       // set by Configuration manager
+02,00, \               ;   Attributes   // CFGA_ENABLE_IRQ
+32, \                  ;   Vcc          // 5 V
+32, \                  ;   Vpp1         // 5 V
+32, \                  ;   Vpp2         // 5 V
+02, \                  ;   IntType;     // CFGI_MEMORY_AND_IO
+00,08,00,00, \         ;   ConfigBase   // 0x0800 -> ISDN function
+09, \                  ;   Status       // Status reg   : enable speaker
+00, \                  ;   Pin          // Pin reg      : not present
+00, \                  ;   Copy         // Copy reg     : not present
+05, \                  ;   Option       // 0x05 enable function & IREQ# routing
+03, \                  ;   Present      // CNFG_(OPTION_VALID | STATUS_VALID)
+;
+00,00,00,00            ; TERMINATOR
+;
+; Basic Configuration 4  -  COM=any  ISDN=any  IRQ=any  MEM=any
+;
+HKR,Override,0004,1, \
+;
+00,04,00,00, \         ; CONFIGMG_VERSION
+00,00,00,00, \         ; PRIORITY
+;
+; I/O Resource Descriptor 0 = Modem     (ResourceMap Index 0x00)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+; COMx
+F8,FF, \               ;   IOR_Align           // 8 byte align
+08,00, \               ;   IOR_nPorts          // 8 ports
+20,01, \               ;   IOR_Min
+ff,ff, \               ;   IOR_Max
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+;
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; I/O Resource Descriptor 1 = ISDN      (ResourceMap Index 0x01)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+F0,FF, \               ;   IOR_Align           // 16 byte align
+10,00, \               ;   IOR_nPorts          // 16 ports
+20,01, \               ;   IOR_Min             // starting at  0x0120
+ff,ff, \               ;   IOR_Max             // ending whith 0xffff
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; IRQ Resource Descriptor 0 = ISDN/MODEM (ResourceMap Index 0x02)
+;
+14,00,00,00, \         ; Total length of IRQ Resource Descriptor
+04,00,00,00, \         ; ResType_IRQ = 0x00000004
+00,00, \               ; IRQD_Flags
+00,00, \               ; IRQD_Alloc_Num
+FF,FF, \               ; IRQD_Req_Mask
+00,00, \               ; IRQD_Reserved
+20,00,00,00, \         ; PCCARD flags, 0x20 = Level mode int's
+;
+; MEM Resource Descriptor 0 = CIS (ResourceMap Index 0x03)
+;
+34,00,00,00, \         ; Total length of Memory Resource Descriptor
+01,00,00,00, \         ; ResType_Mem = 0x00000001
+01,00, \               ; MD_Count
+14,00, \               ; MD_Type = 0x0014 (MType_Range)
+00,00,00,00, \         ; MD_Alloc_Base
+00,00,00,00, \         ; MD_Alloc_End
+00,00, \               ; MD_Flags
+00,00, \               ; MD_Reserved
+00,F0,FF,FF, \         ; MR_Align = 0xFFFFF000 (Mask for base alignment)
+00,10,00,00, \         ; MR_nBytes = 0x1000 (Count of bytes)
+00,00,00,00, \         ; MR_Min (Min acceptable Address)
+FF,FF,FF,FF, \         ; MR_Max (Max acceptable Address)
+00,00, \                   ; MR_Flags
+00,00, \               ; MR_Reserved;
+02,00,00,00, \         ; PCCARD flags, 0x02 = attribute mem
+00,00,00,00, \         ; Memory card address
+;
+; REQUEST_CONFIG_PKT for Card Services
+;
+19,00,00,00, \         ; Length of REQUEST_CONFIG_PKT Descriptor
+7C,89,00,00, \         ; ResType_Ignored_Bit + PCCARD_DEVICE Vxd Id 0x897C
+00,00, \               ;   Socket       // set by Configuration manager
+02,00, \               ;   Attributes   // CFGA_ENABLE_IRQ
+32, \                  ;   Vcc          // 5 V
+32, \                  ;   Vpp1         // 5 V
+32, \                  ;   Vpp2         // 5 V
+02, \                  ;   IntType;     // CFGI_MEMORY_AND_IO
+00,08,00,00, \         ;   ConfigBase   // 0x0800 -> ISDN function
+09, \                  ;   Status       // Status reg   : enable speaker
+00, \                  ;   Pin          // Pin reg      : not present
+00, \                  ;   Copy         // Copy reg     : not present
+05, \                  ;   Option       // 0x05 enable function & IREQ# routing
+03, \                  ;   Present      // CNFG_(OPTION_VALID | STATUS_VALID)
+;
+00,00,00,00            ; TERMINATOR
+
+;------------------------------------------------------------------------------
+; The following section can be used as a fallback if there are problems with
+; the allocation of the memory resource or the direct activation of the card
+; via the card memory.
+; In this case look for all ;FALLBACK lines and do as requested.
+;------------------------------------------------------------------------------
+
+[CardAndSocket.OverrideMF.reg]
+;FALLBACK - disable previous line, enable next to skip memory resource
+;[OverrideMF.reg]
+;
+; Basic Configuration 0  -  COM=COM4  ISDN=any  IRQ=any
+;
+HKR,Override,0000,1, \
+;
+00,04,00,00, \         ; CONFIGMG_VERSION
+00,00,00,00, \         ; PRIORITY
+;
+; I/O Resource Descriptor 0 = Modem     (ResourceMap Index 0x00)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+; COM4
+F8,FF, \               ;   IOR_Align           // 8 byte align
+08,00, \               ;   IOR_nPorts          // 8 ports
+E8,02, \               ;   IOR_Min
+EF,02, \               ;   IOR_Max
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+;
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; I/O Resource Descriptor 1 = ISDN      (ResourceMap Index 0x01)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+F0,FF, \               ;   IOR_Align           // 16 byte align
+10,00, \               ;   IOR_nPorts          // 16 ports
+20,01, \               ;   IOR_Min             // starting at  0x0120
+ff,ff, \               ;   IOR_Max             // ending whith 0xffff
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; IRQ Resource Descriptor 0 = ISDN/MODEM (ResourceMap Index 0x02)
+;
+14,00,00,00, \         ; Total length of IRQ Resource Descriptor
+04,00,00,00, \         ; ResType_IRQ = 0x00000004
+00,00, \               ; IRQD_Flags
+00,00, \               ; IRQD_Alloc_Num
+FF,FF, \               ; IRQD_Req_Mask
+00,00, \               ; IRQD_Reserved
+20,00,00,00, \         ; PCCARD flags, 0x20 = Level mode int's
+;
+; REQUEST_CONFIG_PKT for Card Services
+;
+19,00,00,00, \         ; Length of REQUEST_CONFIG_PKT Descriptor
+7C,89,00,00, \         ; ResType_Ignored_Bit + PCCARD_DEVICE Vxd Id 0x897C
+00,00, \               ;   Socket       // set by Configuration manager
+02,00, \               ;   Attributes   // CFGA_ENABLE_IRQ
+32, \                  ;   Vcc          // 5 V
+32, \                  ;   Vpp1         // 5 V
+32, \                  ;   Vpp2         // 5 V
+02, \                  ;   IntType;     // CFGI_MEMORY_AND_IO
+00,08,00,00, \         ;   ConfigBase   // 0x0800 -> ISDN function
+09, \                  ;   Status       // Status reg   : enable speaker
+00, \                  ;   Pin          // Pin reg      : not present
+00, \                  ;   Copy         // Copy reg     : not present
+05, \                  ;   Option       // 0x05 enable function & IREQ# routing
+03, \                  ;   Present      // CNFG_(OPTION_VALID | STATUS_VALID)
+;
+00,00,00,00            ; TERMINATOR
+;
+; Basic Configuration 1  -  COM=COM3  ISDN=any  IRQ=any
+;
+HKR,Override,0001,1, \
+;
+00,04,00,00, \         ; CONFIGMG_VERSION
+00,00,00,00, \         ; PRIORITY
+;
+; I/O Resource Descriptor 0 = Modem     (ResourceMap Index 0x00)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+; COM3
+F8,FF, \               ;   IOR_Align           // 8 byte align
+08,00, \               ;   IOR_nPorts          // 8 ports
+E8,03, \               ;   IOR_Min
+EF,03, \               ;   IOR_Max
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+;
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; I/O Resource Descriptor 1 = ISDN      (ResourceMap Index 0x01)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+F0,FF, \               ;   IOR_Align           // 16 byte align
+10,00, \               ;   IOR_nPorts          // 16 ports
+20,01, \               ;   IOR_Min             // starting at  0x0120
+ff,ff, \               ;   IOR_Max             // ending whith 0xffff
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; IRQ Resource Descriptor 0 = ISDN/MODEM (ResourceMap Index 0x02)
+;
+14,00,00,00, \         ; Total length of IRQ Resource Descriptor
+04,00,00,00, \         ; ResType_IRQ = 0x00000004
+00,00, \               ; IRQD_Flags
+00,00, \               ; IRQD_Alloc_Num
+FF,FF, \               ; IRQD_Req_Mask
+00,00, \               ; IRQD_Reserved
+20,00,00,00, \         ; PCCARD flags, 0x20 = Level mode int's
+;
+; REQUEST_CONFIG_PKT for Card Services
+;
+19,00,00,00, \         ; Length of REQUEST_CONFIG_PKT Descriptor
+7C,89,00,00, \         ; ResType_Ignored_Bit + PCCARD_DEVICE Vxd Id 0x897C
+00,00, \               ;   Socket       // set by Configuration manager
+02,00, \               ;   Attributes   // CFGA_ENABLE_IRQ
+32, \                  ;   Vcc          // 5 V
+32, \                  ;   Vpp1         // 5 V
+32, \                  ;   Vpp2         // 5 V
+02, \                  ;   IntType;     // CFGI_MEMORY_AND_IO
+00,08,00,00, \         ;   ConfigBase   // 0x0800 -> ISDN function
+09, \                  ;   Status       // Status reg   : enable speaker
+00, \                  ;   Pin          // Pin reg      : not present
+00, \                  ;   Copy         // Copy reg     : not present
+05, \                  ;   Option       // 0x05 enable function & IREQ# routing
+03, \                  ;   Present      // CNFG_(OPTION_VALID | STATUS_VALID)
+;
+00,00,00,00            ; TERMINATOR
+;
+; Basic Configuration 2  -  COM=COM2  ISDN=any  IRQ=any
+;
+HKR,Override,0002,1, \
+;
+00,04,00,00, \         ; CONFIGMG_VERSION
+00,00,00,00, \         ; PRIORITY
+;
+; I/O Resource Descriptor 0 = Modem     (ResourceMap Index 0x00)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+; COM2
+F8,FF, \               ;   IOR_Align           // 8 byte align
+08,00, \               ;   IOR_nPorts          // 8 ports
+F8,02, \               ;   IOR_Min
+FF,02, \               ;   IOR_Max
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+;
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; I/O Resource Descriptor 1 = ISDN      (ResourceMap Index 0x01)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+F0,FF, \               ;   IOR_Align           // 16 byte align
+10,00, \               ;   IOR_nPorts          // 16 ports
+20,01, \               ;   IOR_Min             // starting at  0x0120
+ff,ff, \               ;   IOR_Max             // ending whith 0xffff
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; IRQ Resource Descriptor 0 = ISDN/MODEM (ResourceMap Index 0x02)
+;
+14,00,00,00, \         ; Total length of IRQ Resource Descriptor
+04,00,00,00, \         ; ResType_IRQ = 0x00000004
+00,00, \               ; IRQD_Flags
+00,00, \               ; IRQD_Alloc_Num
+FF,FF, \               ; IRQD_Req_Mask
+00,00, \               ; IRQD_Reserved
+20,00,00,00, \         ; PCCARD flags, 0x20 = Level mode int's
+;
+; REQUEST_CONFIG_PKT for Card Services
+;
+19,00,00,00, \         ; Length of REQUEST_CONFIG_PKT Descriptor
+7C,89,00,00, \         ; ResType_Ignored_Bit + PCCARD_DEVICE Vxd Id 0x897C
+00,00, \               ;   Socket       // set by Configuration manager
+02,00, \               ;   Attributes   // CFGA_ENABLE_IRQ
+32, \                  ;   Vcc          // 5 V
+32, \                  ;   Vpp1         // 5 V
+32, \                  ;   Vpp2         // 5 V
+02, \                  ;   IntType;     // CFGI_MEMORY_AND_IO
+00,08,00,00, \         ;   ConfigBase   // 0x0800 -> ISDN function
+09, \                  ;   Status       // Status reg   : enable speaker
+00, \                  ;   Pin          // Pin reg      : not present
+00, \                  ;   Copy         // Copy reg     : not present
+05, \                  ;   Option       // 0x05 enable function & IREQ# routing
+03, \                  ;   Present      // CNFG_(OPTION_VALID | STATUS_VALID)
+;
+00,00,00,00            ; TERMINATOR
+;
+; Basic Configuration 3  -  COM=COM1  ISDN=any  IRQ=any
+;
+HKR,Override,0003,1, \
+;
+00,04,00,00, \         ; CONFIGMG_VERSION
+00,00,00,00, \         ; PRIORITY
+;
+; I/O Resource Descriptor 0 = Modem     (ResourceMap Index 0x00)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+; COM1
+F8,FF, \               ;   IOR_Align           // 8 byte align
+08,00, \               ;   IOR_nPorts          // 8 ports
+F8,03, \               ;   IOR_Min
+FF,03, \               ;   IOR_Max
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+;
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; I/O Resource Descriptor 1 = ISDN      (ResourceMap Index 0x01)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+F0,FF, \               ;   IOR_Align           // 16 byte align
+10,00, \               ;   IOR_nPorts          // 16 ports
+20,01, \               ;   IOR_Min             // starting at  0x0120
+ff,ff, \               ;   IOR_Max             // ending whith 0xffff
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; IRQ Resource Descriptor 0 = ISDN/MODEM (ResourceMap Index 0x02)
+;
+14,00,00,00, \         ; Total length of IRQ Resource Descriptor
+04,00,00,00, \         ; ResType_IRQ = 0x00000004
+00,00, \               ; IRQD_Flags
+00,00, \               ; IRQD_Alloc_Num
+FF,FF, \               ; IRQD_Req_Mask
+00,00, \               ; IRQD_Reserved
+20,00,00,00, \         ; PCCARD flags, 0x20 = Level mode int's
+;
+; REQUEST_CONFIG_PKT for Card Services
+;
+19,00,00,00, \         ; Length of REQUEST_CONFIG_PKT Descriptor
+7C,89,00,00, \         ; ResType_Ignored_Bit + PCCARD_DEVICE Vxd Id 0x897C
+00,00, \               ;   Socket       // set by Configuration manager
+02,00, \               ;   Attributes   // CFGA_ENABLE_IRQ
+32, \                  ;   Vcc          // 5 V
+32, \                  ;   Vpp1         // 5 V
+32, \                  ;   Vpp2         // 5 V
+02, \                  ;   IntType;     // CFGI_MEMORY_AND_IO
+00,08,00,00, \         ;   ConfigBase   // 0x0800 -> ISDN function
+09, \                  ;   Status       // Status reg   : enable speaker
+00, \                  ;   Pin          // Pin reg      : not present
+00, \                  ;   Copy         // Copy reg     : not present
+05, \                  ;   Option       // 0x05 enable function & IREQ# routing
+03, \                  ;   Present      // CNFG_(OPTION_VALID | STATUS_VALID)
+;
+00,00,00,00            ; TERMINATOR
+;
+; Basic Configuration 4  -  COM=any  ISDN=any  IRQ=any
+;
+HKR,Override,0004,1, \
+;
+00,04,00,00, \         ; CONFIGMG_VERSION
+00,00,00,00, \         ; PRIORITY
+;
+; I/O Resource Descriptor 0 = Modem     (ResourceMap Index 0x00)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+; COMx
+F8,FF, \               ;   IOR_Align           // 8 byte align
+08,00, \               ;   IOR_nPorts          // 8 ports
+20,01, \               ;   IOR_Min
+ff,ff, \               ;   IOR_Max
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+;
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; I/O Resource Descriptor 1 = ISDN      (ResourceMap Index 0x01)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+F0,FF, \               ;   IOR_Align           // 16 byte align
+10,00, \               ;   IOR_nPorts          // 16 ports
+20,01, \               ;   IOR_Min             // starting at  0x0120
+ff,ff, \               ;   IOR_Max             // ending whith 0xffff
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; IRQ Resource Descriptor 0 = ISDN/MODEM (ResourceMap Index 0x02)
+;
+14,00,00,00, \         ; Total length of IRQ Resource Descriptor
+04,00,00,00, \         ; ResType_IRQ = 0x00000004
+00,00, \               ; IRQD_Flags
+00,00, \               ; IRQD_Alloc_Num
+FF,FF, \               ; IRQD_Req_Mask
+00,00, \               ; IRQD_Reserved
+20,00,00,00, \         ; PCCARD flags, 0x20 = Level mode int's
+;
+; REQUEST_CONFIG_PKT for Card Services
+;
+19,00,00,00, \         ; Length of REQUEST_CONFIG_PKT Descriptor
+7C,89,00,00, \         ; ResType_Ignored_Bit + PCCARD_DEVICE Vxd Id 0x897C
+00,00, \               ;   Socket       // set by Configuration manager
+02,00, \               ;   Attributes   // CFGA_ENABLE_IRQ
+32, \                  ;   Vcc          // 5 V
+32, \                  ;   Vpp1         // 5 V
+32, \                  ;   Vpp2         // 5 V
+02, \                  ;   IntType;     // CFGI_MEMORY_AND_IO
+00,08,00,00, \         ;   ConfigBase   // 0x0800 -> ISDN function
+09, \                  ;   Status       // Status reg   : enable speaker
+00, \                  ;   Pin          // Pin reg      : not present
+00, \                  ;   Copy         // Copy reg     : not present
+05, \                  ;   Option       // 0x05 enable function & IREQ# routing
+03, \                  ;   Present      // CNFG_(OPTION_VALID | STATUS_VALID)
+;
+00,00,00,00            ; TERMINATOR
+
+;------------------------------------------------------------------------------
+; The following section is currently not used. This kind of override looks much
+; more logical than the one above but it seems to confuse the PnP software.
+; It may be used in case of problems with the definitions above.
+;------------------------------------------------------------------------------
+
+[Another.OverrideMF.reg]
+HKR,Override,0000,1, \
+;
+00,04,00,00, \         ; CONFIGMG_VERSION
+00,00,00,00, \         ; PRIORITY
+;
+; I/O Resource Descriptor 0 = Modem     (ResourceMap Index 0x00)
+;
+48,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+04,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+; COM4
+F8,FF, \               ;   IOR_Align           // 8 byte align
+08,00, \               ;   IOR_nPorts          // 8 ports
+E8,02, \               ;   IOR_Min
+EF,02, \               ;   IOR_Max
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+; COM3
+F8,FF, \               ;   IOR_Align           // 8 byte align
+08,00, \               ;   IOR_nPorts          // 8 ports
+E8,03, \               ;   IOR_Min
+EF,03, \               ;   IOR_Max
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+; COM2
+F8,FF, \               ;   IOR_Align           // 8 byte align
+08,00, \               ;   IOR_nPorts          // 8 ports
+F8,02, \               ;   IOR_Min
+FF,02, \               ;   IOR_Max
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+; COM1
+F8,FF, \               ;   IOR_Align           // 8 byte align
+08,00, \               ;   IOR_nPorts          // 8 ports
+F8,03, \               ;   IOR_Min
+FF,03, \               ;   IOR_Max
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+;
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; I/O Resource Descriptor 1 = ISDN      (ResourceMap Index 0x01)
+;
+24,00,00,00, \         ; Total length of this I/O Resource Descriptor
+02,00,00,00, \         ; ResType_IO = 0x00000002
+01,00, \               ; IOD_Count
+0C,00, \               ; IOD_Type      IOType_Range = 0x000C
+00,00, \               ; IOD_Alloc_Base
+00,00, \               ; IOD_Alloc_End
+00,00, \               ; IOD_DesFlags
+00, \                  ; IOD_Alloc_Alias
+00, \                  ; IOD_Alloc_Decode
+F0,FF, \               ;   IOR_Align           // 16 byte align
+10,00, \               ;   IOR_nPorts          // 16 ports
+20,01, \               ;   IOR_Min             // starting at  0x0120
+ff,ff, \               ;   IOR_Max             // ending whith 0xffff
+00,00, \               ;   IOR_RangeFlags
+00, \                  ;   IOR_Alias
+00, \                  ;   IOR_Decode
+00,00,00,00, \         ; PCCARD flags, 0x40 = 16-bit port
+;
+; IRQ Resource Descriptor 0 = ISDN/MODEM (ResourceMap Index 0x02)
+;
+14,00,00,00, \         ; Total length of IRQ Resource Descriptor
+04,00,00,00, \         ; ResType_IRQ = 0x00000004
+00,00, \               ; IRQD_Flags
+00,00, \               ; IRQD_Alloc_Num
+FF,FF, \               ; IRQD_Req_Mask
+00,00, \               ; IRQD_Reserved
+20,00,00,00, \         ; PCCARD flags, 0x20 = Level mode int's
+;
+; MEM Resource Descriptor 0 = CIS (ResourceMap Index 0x03)
+;
+34,00,00,00, \         ; Total length of Memory Resource Descriptor
+01,00,00,00, \         ; ResType_Mem = 0x00000001
+01,00, \               ; MD_Count
+14,00, \               ; MD_Type = 0x0014 (MType_Range)
+00,00,00,00, \         ; MD_Alloc_Base
+00,00,00,00, \         ; MD_Alloc_End
+00,00, \               ; MD_Flags
+00,00, \               ; MD_Reserved
+00,F0,FF,FF, \         ; MR_Align = 0xFFFFF000 (Mask for base alignment)
+00,10,00,00, \         ; MR_nBytes = 0x1000 (Count of bytes)
+00,00,00,00, \         ; MR_Min (Min acceptable Address)
+FF,FF,FF,FF, \         ; MR_Max (Max acceptable Address)
+00,00, \                   ; MR_Flags
+00,00, \               ; MR_Reserved;
+02,00,00,00, \         ; PCCARD flags, 0x02 = attribute mem
+00,00,00,00, \         ; Memory card address
+;
+; REQUEST_CONFIG_PKT for Card Services
+;
+19,00,00,00, \         ; Length of REQUEST_CONFIG_PKT Descriptor
+7C,89,00,00, \         ; ResType_Ignored_Bit + PCCARD_DEVICE Vxd Id 0x897C
+00,00, \               ;   Socket       // set by Configuration manager
+02,00, \               ;   Attributes   // CFGA_ENABLE_IRQ
+32, \                  ;   Vcc          // 5 V
+32, \                  ;   Vpp1         // 5 V
+32, \                  ;   Vpp2         // 5 V
+02, \                  ;   IntType;     // CFGI_MEMORY_AND_IO
+00,08,00,00, \         ;   ConfigBase   // 0x0800 -> ISDN function
+09, \                  ;   Status       // Status reg   : enable speaker
+00, \                  ;   Pin          // Pin reg      : not present
+00, \                  ;   Copy         // Copy reg     : not present
+05, \                  ;   Option       // 0x05 enable function & IREQ# routing
+03, \                  ;   Present      // CNFG_(OPTION_VALID | STATUS_VALID)
+;
+00,00,00,00            ; TERMINATOR
+
+;----------------------------------------------------------------------------
+; File delete and copy sections
+;----------------------------------------------------------------------------
+
+[DestinationDirs]
+
+DefaultDestDir = 17; "\Windows\Inf"
+CopyInf      = 17 ;  "\Windows\Inf"
+
+[SourceDisksNames]
+
+1=%V_Disk_Label1%,,
+
+[SourceDisksFiles]
+
+DiDivaMF.Inf = 1
+DiDivaMM.Inf = 1
+DiDivaMW.Inf = 1
+DiDiva.Inf       = 1
+
+[CopyInf]
+
+; Install the 'inf' files explicitely to prevent generic names !
+; The 'DiDivaMF.inf' file itself cannot be installed explicitely,
+; it's automatically copied as either 'oem*.inf' or 'other\*.inf'.
+
+DiDivaMM.Inf ; the modem device
+DiDivaMW.Inf ; the modem wave device
+DiDiva.Inf   ; the ISDN device
+
+[DelInf]
+
+DiDivaMM.Inf ; the modem device
+DiDivaMW.Inf ; the modem wave device
+DiDiva.Inf   ; the ISDN device
+
+;----------------------------------------------------------------------------
+; Localizable Strings
+;----------------------------------------------------------------------------
+
+[Strings]
+
+; Manifest constants (shorthands)
+S_VxD_diport=        "System\CurrentControlSet\Services\VxD\diport"
+S_VxD_didiva=        "System\CurrentControlSet\Services\VxD\didiva"
+
+; Localizable strings
+V_MANUFACTURER=            "Eicon Technology"
+
+; Manufacturer specific strings
+
+V_MobileV34DEV0=   "MF\DIVA-MOBILE_DEV0"
+
+V_MobileV34DEV1=   "MF\DIVA-MOBILE_DEV1"
+
+V_MobileV90DEV0=   "MF\DIVA-MOBILE-V90_DEV0"
+
+V_MobileV90DEV1=   "MF\DIVA-MOBILE-V90_DEV1"
+
+V_MobileID=     "DIVA-MOBILE"
+
+V_MobileV34DeviceDesc= "Eicon DIVA Mobile ISDN-V.34 combo card"
+V_MobileV90DeviceDesc= "Eicon DIVA Mobile ISDN-V.90 combo card"
+
+; The MobileFLG controls different special hacks and thus the meaning of the
+; bits in this flag can change later.
+; The flag is configured as a decimal numeric value (0 - 255) which is
+; treated internally as a bit mask:
+;    0x04 - on outbound calls via ISDN hand off control to the modem as soon
+;                       as there is a B-channel and thus let the user hear all the noise
+;    0x08 - send a busy tone sequence upstreams if the ISDN connection drops
+;           but the modem is off hook at this time
+;    0x10 - try to make a POTS call if both ISDN channels are busy
+;    0x20 - use hardware to control echo and DAA mode (for V.90 cards only)
+;    0x40 - don't stop parsing when modem goes off hook without a connection
+;    0x80 - don't intercept any serial operations, i.e. pass through all
+;           data passed to the COM-port to the modem.
+;           This is only intended to force the port driver to show the
+;           same functionality as the standard serial.vxd
+
+V_MobileV34FLG= "12"
+V_MobileV90FLG= "44"
+
+; Installation disk names
+
+V_Disk_Label1="DIVA for Windows 95 & 98 - Setup"

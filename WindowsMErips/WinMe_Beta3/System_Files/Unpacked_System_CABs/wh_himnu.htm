@@ -1,0 +1,433 @@
+<HTML>
+<HEAD>	
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+<TITLE>Main menu</TITLE>
+
+<META NAME="KEYWORDS" CONTENT="tour; Tour; Windows Millennium Edition tour; tour of Windows Millennium Edition;">
+<META NAME="DESCRIPTION" CONTENT="Take a brief tour of Windows Millennium Edition">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+
+<LINK HREF="css/tour.css" REL="stylesheet" TYPE="text/css"> 
+
+<SCRIPT ID=clientEventHandlersJS LANGUAGE=javascript>
+<!--
+
+function document_onkeypress() {
+top.HandleKeys(window.event.keyCode,window.event.shiftKey,window.event.altKey,window.event.ctrlKey)
+
+}
+
+//-->
+</SCRIPT>
+
+<SCRIPT LANGUAGE=javascript FOR=document EVENT=onkeypress>
+<!--
+ document_onkeypress()
+//-->
+</SCRIPT>
+
+
+<SCRIPT LANGUAGE="JavaScript">
+var otag;
+
+function whintro(){
+
+var frm = parent.frames
+frm.content.location="wh_infra.htm";
+fnfocus(1);
+
+}
+
+function plug(){
+
+var frm = parent.frames
+frm.content.location="wh_hafra.htm";
+fnfocus(2);
+
+}
+
+function hibe(){
+
+var frm = parent.frames
+frm.content.location="wh_hifra.htm";
+fnfocus(3);
+
+}
+
+function syst(){
+
+var frm = parent.frames
+frm.content.location="wh_syfra.htm";
+fnfocus(4);
+
+}
+
+function supp(){
+
+var frm = parent.frames
+frm.content.location="wh_sufra.htm";
+fnfocus(5);
+
+}
+
+function inte(){
+
+var frm = parent.frames
+frm.content.location="wh_mifra.htm";
+fnfocus(6);
+
+}
+
+function msnm(){
+
+var frm = parent.frames
+frm.content.location="wh_msfra.htm";
+fnfocus(7);
+
+}
+
+function more(){
+
+var frm = parent.frames
+frm.content.location="wh_otfra.htm";
+fnfocus(8);
+
+}
+
+function fnkey(i)
+{
+	switch(i)
+	{
+		case 1:
+				if(event.keyCode==13)
+				{
+					whintro();
+					break;
+				}
+						
+		case 2:
+				if(event.keyCode==13)
+				{
+					plug();
+					break;
+				}
+				
+		case 3:
+				if(event.keyCode==13)
+				{
+					hibe();					
+					break;
+				}
+				
+		case 4:
+				if(event.keyCode==13)
+				{
+					syst();
+					break;
+				}
+				
+		case 5:			
+				if(event.keyCode==13)
+				{
+					supp();
+					break;
+				}
+	 	case 6:
+				if(event.keyCode==13)
+				{
+					inte();	
+					break;
+				}
+								
+		case 7:		
+				if(event.keyCode==13)
+				{
+					msnm();
+					break;
+				}
+				
+		case 8:
+				if(event.keyCode==13)
+				{
+					more();			
+					break;
+				}
+				
+	}			
+	
+}	
+
+function fnfocus(i)
+{
+	document.all("WHMN1").style.backgroundColor="#99cc99";
+	document.all("WHMN1").style.color="#000000";
+	document.all("WHMN1").style.fontWeight="normal";
+
+	document.all("WHMN2").style.backgroundColor="#99cc99";
+	document.all("WHMN2").style.color="#000000";
+	document.all("WHMN2").style.fontWeight="normal";
+
+	document.all("WHMN3").style.backgroundColor="#99cc99";
+	document.all("WHMN3").style.color="#000000";
+	document.all("WHMN3").style.fontWeight="normal";
+	
+	document.all("WHMN4").style.backgroundColor="#99cc99";
+	document.all("WHMN4").style.color="#000000";
+	document.all("WHMN4").style.fontWeight="normal";
+	
+	document.all("WHMN5").style.backgroundColor="#99cc99";
+	document.all("WHMN5").style.color="#000000";
+	document.all("WHMN5").style.fontWeight="normal";
+	
+	document.all("WHMN6").style.backgroundColor="#99cc99";
+	document.all("WHMN6").style.color="#000000";
+	document.all("WHMN6").style.fontWeight="normal";
+	
+	document.all("WHMN7").style.backgroundColor="#99cc99";
+	document.all("WHMN7").style.color="#000000";
+	document.all("WHMN7").style.fontWeight="normal";
+	
+	document.all("WHMN8").style.backgroundColor="#99cc99";
+	document.all("WHMN8").style.color="#000000";
+	document.all("WHMN8").style.fontWeight="normal";
+		
+	switch(i)
+	{
+	case 1:
+		document.all("WHMN1").style.backgroundColor="white";
+		document.all("WHMN1").style.color="#339933";
+		document.all("WHMN1").style.fontWeight="bold";
+		break;
+	case 2:
+		document.all("WHMN2").style.backgroundColor="white";
+		document.all("WHMN2").style.color="#339933";
+		document.all("WHMN2").style.fontWeight="bold";
+		break;
+	case 3:
+		document.all("WHMN3").style.backgroundColor="white";
+		document.all("WHMN3").style.color="#339933";
+		document.all("WHMN3").style.fontWeight="bold";
+		break;
+	
+	case 4:
+		document.all("WHMN4").style.backgroundColor="white";
+		document.all("WHMN4").style.color="#339933";
+		document.all("WHMN4").style.fontWeight="bold";
+		break;	
+	
+	case 5:
+		document.all("WHMN5").style.backgroundColor="white";
+		document.all("WHMN5").style.color="#339933";
+		document.all("WHMN5").style.fontWeight="bold";
+		break;	
+		
+	case 6:
+		document.all("WHMN6").style.backgroundColor="white";
+		document.all("WHMN6").style.color="#339933";
+		document.all("WHMN6").style.fontWeight="bold";
+		break;	
+		
+	case 7:
+		document.all("WHMN7").style.backgroundColor="white";
+		document.all("WHMN7").style.color="#339933";
+		document.all("WHMN7").style.fontWeight="bold";
+		break;	
+	
+	case 8:
+		document.all("WHMN8").style.backgroundColor="white";
+		document.all("WHMN8").style.color="#339933";
+		document.all("WHMN8").style.fontWeight="bold";
+		break;	
+		
+	}
+}
+
+
+
+</SCRIPT>
+<BASE TARGET="right_frame">
+</HEAD>
+
+<BODY onLoad="fnfocus(3)" CLASS="wh-MenuBackground">
+<TABLE CELLPADDING="1" CELLSPACING="0" BORDER="0" WIDTH="100%" CLASS="indent">
+
+<TR>
+	<TD WIDTH="50%" VALIGN="BOTTOM" HEIGHT="62px">         
+	</TD>  
+</TR>
+
+
+<TR ID="tocM_1">
+<TD ID="WHMN1" WIDTH="100%" HEIGHT="25px" onClick="whintro();" onfocus="fnfocus(1)" TABINDEX="7" onkeypress="fnkey(1)"> 
+
+<DIV CLASS="tocM">
+Introduction
+</DIV>
+
+</TD>
+</TR>
+
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+
+<TR ID="tocM_2">
+<TD ID="WHMN2" WIDTH="100%" HEIGHT="25px" onclick="plug();" onfocus="fnfocus(2)" TABINDEX="8" onkeypress="fnkey(2)"> 
+
+<DIV CLASS="tocM">
+Plug and Play
+</DIV>
+</TD>
+</TR>
+
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+<TR ID="tocM_3">
+
+<TD ID="WHMN3" WIDTH="100%" HEIGHT="25px" onclick="hibe();" onfocus="fnfocus(3)" TABINDEX="1" onkeypress="fnkey(3)"> 
+<DIV CLASS="tocM">
+Hibernate <BR>and Standby
+</DIV>
+
+</TD>
+</TR>
+
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+<TR ID="tocM_4">
+<TD ID="WHMN4" WIDTH="100%" HEIGHT="25px" onclick="syst();" onfocus="fnfocus(4)" TABINDEX="2" onkeypress="fnkey(4)"> 
+
+<DIV CLASS="tocM">
+System<BR>Restore
+</DIV>
+
+</TD>
+</TR>
+
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+<TR ID="tocM_5">
+<TD ID="WHMN5" WIDTH="100%" HEIGHT="25px" onclick="supp();" onfocus="fnfocus(5)" TABINDEX="3" onkeypress="fnkey(5)"> 
+
+<DIV CLASS="tocM">Support<BR>Automation</DIV>
+
+</TD>
+</TR>
+
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+
+<TR ID="tocM_6">
+<TD ID="WHMN6" WIDTH="100%" HEIGHT="25px" onclick="inte();" onfocus="fnfocus(6)" TABINDEX="4" onkeypress="fnkey(6)"> 
+
+<DIV CLASS="tocM">
+Sharing<BR>Internet <BR>accounts
+</DIV>
+
+</TD>
+</TR>
+
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+<TR ID="tocM_7">
+<TD ID="WHMN7" WIDTH="100%" HEIGHT="25px" onclick="msnm();" onfocus="fnfocus(7)" TABINDEX="5" onkeypress="fnkey(7)"> 
+
+<DIV CLASS="tocM">
+MSN Messenger<BR>Service
+</DIV>
+
+</TD>
+</TR>
+
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+<TR ID="tocM_8">
+<TD ID="WHMN8" WIDTH="100%" HEIGHT="25px" onclick="more();" onfocus="fnfocus(8)" TABINDEX="6" onkeypress="fnkey(8)"> 
+
+<DIV CLASS="tocM">
+More new <BR>features
+</DIV>
+
+</TD>
+</TR>
+
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+</TABLE>
+
+</BODY>
+</HTML>

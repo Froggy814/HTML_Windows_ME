@@ -1,0 +1,173 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Net
+ClassGUID={4d36e972-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=06/08/2000
+[Manufacturer]
+%V_NatSemi%=NatSemi
+%V_TC%=TC
+%V_IBM%=IBM
+%V_ALTA%=ALTA
+%V_MICRO%=MICRO
+%V_TOSHIBA%=TOSHIBA
+%V_NDC%=NDC
+%V_KINGSTON%=KINGSTON
+[NatSemi]
+%*SNIP.DeviceDesc%=*SNIP.ndi, PCMCIA\IBM_Corp.-Ethernet-1B1C    
+[TC]
+%*TC.DeviceDesc%=*SNIP.ndi, PCMCIA\IBM_Corp.-Ethernet-1B1C    
+[IBM]
+%*IBM.DeviceDesc%=*SNIP.ndi, PCMCIA\IBM_Corp.-Ethernet-1B1C    
+%*IBM2.DeviceDesc%=*SNIP2.ndi, PCMCIA\IBM_Corp.-Ethernet-6446    
+[ALTA]
+%*ALTA.DeviceDesc%=*SNIP.ndi, PCMCIA\IBM_Corp.-Ethernet-1B1C    
+[MICRO]
+%*MICRO.DeviceDesc%=*SNIP.ndi, PCMCIA\IBM_Corp.-Ethernet-1B1C    
+[TOSHIBA]
+%*TOSHIBA.DeviceDesc%=*SNIP.ndi, PCMCIA\IBM_Corp.-Ethernet-1B1C    
+[NDC]
+%*NDC.DeviceDesc%=*SNIP.ndi, PCMCIA\IBM_Corp.-Ethernet-1B1C    
+[KINGSTON]
+%*KINGSTON.DeviceDesc%=*SNIP.ndi, PCMCIA\IBM_Corp.-Ethernet-1B1C    
+%*KINGSTON2.DeviceDesc%=*SNIP4.ndi, PCMCIA\Kingston_Technology_Corp.-EtheRx_PC_Card_Ethernet_Adapter-02B7    
+%*KINGSTON2.DeviceDesc%=*SNIP3.ndi, PCMCIA\KINGSTON_TECHNOLOGY_CORP.-ETHERX-B45B    
+[*SNIP.ndi]
+AddReg=*SNIP.ndi.reg,ne2000.ndi.reg,Clone.params.reg
+DriverVer=06/08/2000
+[*SNIP.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\IBM_Corp.-Ethernet-1B1C"
+[*SNIP2.ndi]
+AddReg=*SNIP2.ndi.reg,ne2000.ndi.reg,Clone.params.reg
+DriverVer=06/08/2000
+[*SNIP2.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\IBM_Corp.-Ethernet-6446"
+[*SNIP3.ndi]
+AddReg=*SNIP3.ndi.reg,ne2000.ndi.reg,Clone.params.reg
+DriverVer=06/08/2000
+[*SNIP3.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\KINGSTON_TECHNOLOGY_CORP.-ETHERX-B45B"
+[*SNIP4.ndi]
+AddReg=*SNIP4.ndi.reg,ne2000.ndi.reg,Clone.params.reg
+DriverVer=06/08/2000
+[*SNIP4.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\Kingston_Technology_Corp.-EtheRx_PC_Card_Ethernet_Adapter_02B7"
+[ne2000.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,snip.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"SNIP"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,NDI,CardType,,"PCMCIA"
+HKR,Ndi\Install,ndis3,,"ne2000.ndis3"
+[ne2000.ndis3]
+CopyFiles=ne2000.ndis3.CopyFiles
+[ne2000.ndis3.CopyFiles]
+snip.vxd
+[Clone.params.reg]
+HKR,,Interrupt,1,04,00,00,00
+HKR,,IOBase,1,02,00,00,00
+HKR,,AttributeBase,1,01,00,00,00
+HKR,Override,0000,1,\
+00,04,00,00, \      
+00,00,00,00, \      
+24,00,00,00, \      
+02,00,00,00, \      
+01,00, \       
+0C,00, \       
+00,00, \       
+00,00, \       
+00,00, \       
+00, \               
+00, \               
+E0,FF, \       
+20,00, \       
+00,00, \       
+FF,FF, \       
+00,00, \       
+00, \               
+00, \               
+45,00,00,00, \      
+14,00,00,00, \      
+04,00,00,00, \      
+00,00, \       
+00,00, \       
+FF,FF, \       
+00,00, \       
+70,00,00,00, \      
+34,00,00,00, \      
+01,00,00,00, \      
+01,00, \       
+14,00, \       
+00,00,00,00, \      
+00,00,00,00, \      
+00,00, \       
+00,00, \       
+00,F0,FF,FF, \      
+00,10,00,00, \      
+00,00,00,00, \      
+FF,FF,FF,FF, \      
+00,00, \       
+00,00, \       
+02,00,00,00, \      
+00,00,00,00, \      
+34,00,00,00, \      
+01,00,00,00, \      
+01,00, \       
+14,00, \       
+00,00,00,00, \      
+00,00,00,00, \      
+00,00, \       
+00,00, \       
+00,C0,FF,FF, \      
+00,40,00,00, \      
+00,00,00,00, \      
+FF,FF,FF,FF, \      
+00,00, \       
+00,00, \       
+08,00,00,00, \      
+00,10,01,00, \      
+19,00,00,00, \      
+7C,89,00,00, \      
+00,00, \       
+02,00, \       
+32, \               
+32, \ 		    
+32, \ 		    
+02, \               
+00,00,02,00, \      
+00, \               
+00, \               
+00, \               
+01, \               
+0B, \               
+00,00,00,00         
+[DestinationDirs]
+DefaultDestDir              =11 
+ne2000.ndis3.CopyFiles      =11
+[strings]
+V_MS="Microsoft"
+V_NatSemi="National Semiconductor"
+V_TC="Thomas-Conrad"
+V_IBM="IBM"
+V_MICRO="Microdyne"
+V_ALTA="Alta Research"
+V_TOSHIBA="Toshiba"
+V_NDC="National Datacomm"
+V_KINGSTON="Kingston"
+*SNIP.DeviceDesc="NatSemi NE4100 Infomover or compatible"
+*TC.DeviceDesc="Thomas-Conrad TC5041 TC-Card Ethernet PCMCIA Adapter"
+*IBM.DeviceDesc="IBM Ethernet Credit Card Adapter"
+*IBM2.DeviceDesc="IBM Ethernet Credit Card Adapter II"
+*ALTA.DeviceDesc="Alta Research Ethernet PCMCIA LAN Adapter"
+*MICRO.DeviceDesc="Microdyne Novell NE4000 PCMCIA Adapter"
+*TOSHIBA.DeviceDesc="Toshiba NWETH01 PCMCIA Ethernet Card"
+*NDC.DeviceDesc="NDC Credit Card Adapter for Ethernet"
+*KINGSTON.DeviceDesc="Kingston Etherx PCMCIA (older version)"
+*KINGSTON2.DeviceDesc="Kingston Etherx PC Card Ethernet Adapter (KNE-PCM)"

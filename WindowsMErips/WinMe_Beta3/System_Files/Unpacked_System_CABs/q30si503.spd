@@ -1,0 +1,123 @@
+*Product: "(QMS ColorScript 100)"
+*% Q30SI503.spd: Simplified form of Q30SI503.ppd
+*PSVersion: "(50.3) 2"
+*NickName: "QMS ColorScript 100 Mod 30si"
+*LanguageLevel: "1"
+*FreeVM: "8665770"
+*ColorDevice: True
+*Password: "0"
+*ExitServer: "
+  count 0 eq {  % is the password on the stack?
+    true 
+  }{
+    dup	% potential password
+    statusdict begin checkpassword end not 
+  } ifelse 
+  {  %  if no password or not valid 
+    (WARNING : Cannot perform the exitserver command.) = 
+    (Password supplied is not valid.) = 
+    (Please contact the author of this software.) = flush
+    quit 
+  } if 
+  serverdict begin exitserver
+"
+*End
+*DefaultResolution: 300dpi
+*?Resolution: "
+save
+  initgraphics
+  0 0 moveto currentpoint matrix defaultmatrix transform
+  0 72 lineto currentpoint matrix defaultmatrix transform
+  3 -1 roll sub dup mul
+  3 1 roll exch sub dup mul
+  add sqrt round cvi
+  (          ) cvs print (dpi) = flush
+restore
+"
+*End
+*ScreenFreq: "53.0"
+*ScreenAngle: "45.0"
+*DefaultPageSize: Letter
+*PageSize Letter: "statusdict begin lettertray end"
+*PageSize Tabloid: "statusdict begin 11x17tray end"
+*PageSize A3: "statusdict begin a3tray end"
+*PageSize A4: "statusdict begin a4tray end"
+*PageSize Super: "/super where {pop super}{statusdict begin 11x17 end} ifelse"
+*?PageSize: "
+ save statusdict begin
+  [(Letter)(Tabloid)(A3)(A4)(Super)] pagetype dup 1 gt{pop 1}if get = flush
+ end restore
+"
+*End
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion Tabloid: "11x17"
+*PageRegion A3: "a3"
+*PageRegion A4: "a4"
+*PageRegion Super: "super"
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "18 90 594 738 "
+*ImageableArea Tabloid: "12 90 780 1164 "
+*ImageableArea A3: "18 90 828 1131 "
+*ImageableArea A4: "18 90 578 824 "
+*ImageableArea Super: "14 90 828 1328"
+*?ImageableArea: "
+ save /cvp { cvi (            ) cvs print ( ) print } bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {ceiling cvp} repeat
+  exch 2 {floor cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Tabloid: "792 1224"
+*PaperDimension A3: "842 1190"
+*PaperDimension A4: "595 842"
+*PaperDimension Super: "846 1390"
+*DefaultOutputBin: Upper
+*DefaultInputSlot: None
+*DefaultManualFeed: False
+*?ManualFeed: "
+  statusdict /manualfeed get
+  {(True)}{(False)}ifelse = flush"
+*End
+*ManualFeed True: "statusdict begin /manualfeed true store end"
+*ManualFeed False: "statusdict begin /manualfeed false store end"
+*DefaultDuplex: None
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)"
+*Font AvantGarde-BookOblique: Standard "(001.002)"
+*Font AvantGarde-Demi: Standard "(001.003)"
+*Font AvantGarde-DemiOblique: Standard "(001.003)"
+*Font Bookman-Demi: Standard "(001.001)"
+*Font Bookman-DemiItalic: Standard "(001.001)"
+*Font Bookman-Light: Standard "(001.001)"
+*Font Bookman-LightItalic: Standard "(001.001)"
+*Font Courier: Standard "(001.004)"
+*Font Courier-Bold: Standard "(001.004)"
+*Font Courier-BoldOblique: Standard "(001.004)"
+*Font Courier-Oblique: Standard "(001.004)"
+*Font Helvetica: Standard "(001.002)"
+*Font Helvetica-Bold: Standard "(001.002)"
+*Font Helvetica-BoldOblique: Standard "(001.002)"
+*Font Helvetica-Condensed: Standard "(001.001)"
+*Font Helvetica-Condensed-Bold: Standard "(001.002)"
+*Font Helvetica-Condensed-BoldObl: Standard "(001.002)"
+*Font Helvetica-Condensed-Oblique: Standard "(001.001)"
+*Font Helvetica-Oblique: Standard "(001.002)"
+*Font NewCenturySchlbk-Bold: Standard "(001.006)"
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.004)"
+*Font NewCenturySchlbk-Italic: Standard "(001.003)"
+*Font NewCenturySchlbk-Roman: Standard "(001.004)"
+*Font Palatino-Bold: Standard "(001.002)"
+*Font Palatino-BoldItalic: Standard "(001.002)"
+*Font Palatino-Italic: Standard "(001.002)"
+*Font Palatino-Roman: Standard "(001.001)"
+*Font Symbol: Special "(001.003)"
+*Font Times-Bold: Standard "(001.002)"
+*Font Times-BoldItalic: Standard "(001.004)"
+*Font Times-Italic: Standard "(001.002)"
+*Font Times-Roman: Standard "(001.002)"
+*Font ZapfChancery-MediumItalic: Standard "(001.003)"
+*Font ZapfDingbats: Special "(001.002)"

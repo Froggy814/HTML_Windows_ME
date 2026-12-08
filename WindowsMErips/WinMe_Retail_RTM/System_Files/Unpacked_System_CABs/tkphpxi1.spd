@@ -1,0 +1,237 @@
+*PPD-Adobe: "4.1"
+*% TKPHPXI1.spd: Simplified form of TKPHPXI1.ppd
+*PCFileName: "TKPHPXI1.PPD"
+*Product: "(Phaser PXi)"
+*PSVersion: "(2011.108) 2"
+*ModelName: "Tektronix Phaser PXi"
+*ShortNickName: "Tektronix Phaser PXi"
+*NickName: "Tektronix Phaser PXi v2011.108"
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *Option1/Optional Hard Drive: Boolean
+*DefaultOption1: False
+*Option1 True/Installed: ""
+*Option1 False/Not Installed: ""
+*CloseUI: *Option1
+*OpenUI *Option2/Memory Configuration: PickOne
+*DefaultOption2: None
+*Option2 None/Standard 6 MB RAM: ""
+*Option2 10Meg/10 MB Upgrade: ""
+*Option2 14Meg/14 MB Upgrade: ""
+*CloseUI: *Option2
+*CloseGroup: InstallableOptions
+*LanguageLevel: "2"
+*Protocols: BCP
+*FreeVM: "751940"
+*VMOption None/Standard 6 Meg RAM: "751940"
+*VMOption 10Meg/10 Meg Upgrade: "3848516"
+*VMOption 14Meg/14 Meg Upgrade: "7903556"
+*ColorDevice: True
+*Password: "()" 
+*ExitServer: "
+ count 0 eq
+ { false } { true exch startjob } ifelse
+ not { 
+     (WARNING: Cannot modify initial VM.) =
+     (Missing or invalid password.) =
+     (Please contact the author of this software.) = flush quit
+     } if
+"
+*End
+*DefaultResolution: 300dpi
+*Resolution 300dpi: "1 dict dup /HWResolution [300 300] put setpagedevice"
+*?Resolution: "
+  save
+    currentpagedevice /HWResolution get
+    0 get
+    (          ) cvs print
+    (dpi)
+    = flush
+  restore
+"
+*End
+*ScreenFreq: "60.0"
+*ScreenAngle: "54.0"
+*OpenUI *TekHalftoneScreens/Custom Halftone Screens: PickOne 
+*OrderDependency: 10 AnySetup *TekHalftoneScreens
+*DefaultTekHalftoneScreens: 60lpi
+*TekHalftoneScreens 60lpi: "
+  /DefaultHalftone /Halftone2 /Halftone findresource /Halftone defineresource
+  1 dict setpagedevice
+"
+*End
+*TekHalftoneScreens 80lpi: "
+  /DefaultHalftone /Halftone1 /Halftone findresource /Halftone defineresource
+  1 dict setpagedevice
+"
+*End
+*TekHalftoneScreens FinepointSharpening: "
+  /DefaultHalftone /Halftone6 /Halftone findresource /Halftone defineresource
+  1 dict setpagedevice
+"
+*End
+*?TekHalftoneScreens: "
+save
+  mark
+  { /DefaultHalftone /Halftone findresource dup
+    /HalftoneType get 8 eq 
+      { pop (FinepointSharpening) }
+      { /GrayAngle get dup 60 eq
+        { pop (60lpi) }
+        { 80 eq { (80lpi) } { (Unknown) } ifelse } ifelse
+      } ifelse
+    = flush
+  } stopped pop cleartomark
+  restore 
+"
+*End
+*CloseUI: *TekHalftoneScreens
+*OpenUI *OutputMode/Print: PickOne
+*OrderDependency: 20 AnySetup *OutputMode
+*DefaultOutputMode: Standard
+*OutputMode Standard: "
+	2 dict begin
+		/PostRenderingEnhance true def
+		/PostRenderingEnhanceDetails
+		  1 dict begin
+		    /OutputMode (Standard) def
+		  currentdict end def
+    currentdict end 
+	setpagedevice"
+*End
+*OutputMode Enhanced: "
+	2 dict begin
+		/PostRenderingEnhance true def
+		/PostRenderingEnhanceDetails
+		  1 dict begin
+		    /OutputMode (Enhanced) def
+          currentdict end def
+    currentdict end
+	setpagedevice"
+*End
+*?OutputMode: "save
+	currentpagedevice /PostRenderingEnhanceDetails get
+	/OutputMode get = flush restore"
+*End
+*CloseUI: *OutputMode
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 30 AnySetup *InputSlot
+*DefaultInputSlot: Cassette
+*InputSlot Cassette: ""
+*CloseUI: *InputSlot
+*OpenUI *PageSize: PickOne
+*OrderDependency: 40 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter/Letter: "
+  2 dict dup /PageSize [612 792] put
+  dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Legal/Legal: "
+  2 dict dup /PageSize [612 1008] put 
+  dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize A4/A4: "
+  2 dict dup /PageSize [595 842] put 
+  dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize A4.Special/A4 Special: "
+  2 dict dup /PageSize [595 1008] put 
+  dup /ImagingBBox null put setpagedevice"
+*End
+*?PageSize: "
+ save
+   currentpagedevice /PageSize get aload pop
+   2 copy gt {exch} if 
+   (Unknown) 
+  4 dict
+   dup [612 792] (Letter) put
+   dup [612 1008] (Legal) put
+   dup [595 842] (A4) put
+   dup [595 1008] (A4.Special) put
+ { exch aload pop 4 index sub abs 5 le exch 
+   5 index sub abs 5 le and 
+      {exch pop exit} {pop} ifelse
+   } bind forall
+   = flush pop pop
+restore 
+"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion:  PickOne
+*OrderDependency: 50 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter/Letter: "
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Legal/Legal: "
+    2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A4/A4: "
+    2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A4.Special/A4 Special: "
+    2 dict dup /PageSize [595 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Letter/Letter: "12.96 91.0801 596.64 700.92"
+*ImageableArea Legal/Legal: "12.96 115.32 596.64 892.92"
+*ImageableArea A4/A4: "13.4401 91.0801 581.76 750.84"
+*ImageableArea A4.Special/A4 Special: "13.4401 114.84 581.76 894.12"
+*?ImageableArea: "
+ save
+   /cvp { (                ) cvs print ( ) print } bind def
+   /upperright {10000 mul floor 10000 div} bind def
+   /lowerleft {10000 mul ceiling 10000 div} bind def
+   newpath clippath pathbbox
+   4 -2 roll exch 2 {lowerleft cvp} repeat
+   exch 2 {upperright cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter/Letter: "612 792"
+*PaperDimension Legal/Legal: "612 1008"
+*PaperDimension A4/A4: "595 842"
+*PaperDimension A4.Special/A4 Special: "595 1008"
+*RequiresPageRegion All: True
+*DefaultOutputBin:  OnlyOne
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.002)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.003)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.003)" Standard ROM
+*Font Bookman-Demi: Standard "(001.003)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.003)" Standard ROM
+*Font Bookman-Light: Standard "(001.003)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.003)" Standard ROM
+*Font Courier: Standard "(002.003)" Standard ROM
+*Font Courier-Bold: Standard "(002.003)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002.003)" Standard ROM
+*Font Courier-Oblique: Standard "(002.003)" Standard ROM
+*Font Helvetica: Standard "(001.006)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.007)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.007)" Standard ROM
+*Font Helvetica-Condensed: Standard "(001.001)" Standard ROM
+*Font Helvetica-Condensed-Bold: Standard "(001.002)" Standard ROM
+*Font Helvetica-Condensed-BoldObl: Standard "(001.002)" Standard ROM
+*Font Helvetica-Condensed-Oblique: Standard "(001.001)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.006)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.007)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.006)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.006)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.008)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.006)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.005)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.006)" Standard ROM
+*Font Palatino-Bold: Standard "(001.005)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.005)" Standard ROM
+*Font Palatino-Italic: Standard "(001.005)" Standard ROM
+*Font Palatino-Roman: Standard "(001.005)" Standard ROM
+*Font Symbol: Special "(001.007)" Special ROM
+*Font Times-Bold: Standard "(001.007)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.009)" Standard ROM
+*Font Times-Italic: Standard "(001.007)" Standard ROM
+*Font Times-Roman: Standard "(001.007)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.006)" Standard ROM
+*Font ZapfDingbats: Special "(001.004)" Special ROM

@@ -1,0 +1,193 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=NetTrans
+ClassGUID={4d36e975-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_MS%=MS
+[MS]
+%DLC.DeviceDesc%=       DLC.ndi,        MSDLC32    
+[ControlFlags]
+ExcludeFromSelect=MSDLC32
+[DLC.ndi]
+AddReg=DLC.ndi.reg
+DeviceID=MSDLC32
+MaxInstance=16
+[DLC.ndi.reg]
+HKR,Ndi,DeviceID,,MSDLC32
+HKR,Ndi,MaxInstance,,16
+HKR,Ndi,NdiInstaller,,"dlcndi.dll,DlcNdiProc"
+HKR,NDIS,LogDriverName,,DLC
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,""
+HKR,Ndi\Interfaces,DefLower,,"ndis3,ndis4,ndis5"
+HKR,Ndi\Interfaces,UpperRange,,""
+HKR,Ndi\Interfaces,LowerRange,,"ndis3,ndis4,ndis5"
+HKR,Ndi\Install,,,"DLC.Install"
+HKR,Ndi\Remove,,,"DLC.Remove"
+HKR,"Ndi\params\Max Adapters",location,,"System\CurrentControlSet\Services\Vxd\DLC"
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Max Adapters",ParamDesc,,%DLC_MAX_ADAPTERS%
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Max Adapters",default,,4
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Max Adapters",type,,int
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Max Adapters",min,,1
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Max Adapters",max,,16
+HKR,"Ndi\params\Max Users",location,,"System\CurrentControlSet\Services\Vxd\DLC"
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Max Users",ParamDesc,,%DLC_MAX_USERS%
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Max Users",default,,5
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Max Users",type,,int
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Max Users",min,,1
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Max Users",max,,40
+HKR,"Ndi\params\NDIS Pkt Descriptors",location,,"System\CurrentControlSet\Services\Vxd\DLC"
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\NDIS Pkt Descriptors",ParamDesc,,%DLC_NUM_PKT_DESCS%
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\NDIS Pkt Descriptors",default,,128
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\NDIS Pkt Descriptors",type,,int
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\NDIS Pkt Descriptors",min,,24
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\NDIS Pkt Descriptors",max,,128
+HKR,"Ndi\params\Trace Mask",location,,"System\CurrentControlSet\Services\Vxd\DLC"
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Trace Mask",ParamDesc,,%DLC_TRC_MASK%
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Trace Mask",default,,000F
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Trace Mask",type,,word
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Trace Mask",min,,0000
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Trace Mask",max,,FFFF
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Trace Mask",base,,16
+HKR,"Ndi\params\Support CCB1",location,,"System\CurrentControlSet\Services\Vxd\DLC"
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Support CCB1",ParamDesc,,%DLC_SUPPORT_CCB1%
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Support CCB1",default,,1
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Support CCB1",type,,int
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Support CCB1",min,,0
+HKLM,"System\CurrentControlSet\Services\VxD\DLC\Ndi\params\Support CCB1",max,,1
+HKR,"Ndi\params\CCB adapter num",ParamDesc,,%CCBAdapterNum%
+HKR,"Ndi\params\CCB adapter num",default,,00
+HKR,"Ndi\params\CCB adapter num",type,,dword
+HKR,"Ndi\params\CCB adapter num",min,,00
+HKR,"Ndi\params\CCB adapter num",max,,15
+HKR,"Ndi\params\CCB adapter num",base,,16
+HKR,"NDI\params\CCB adapter num",optional,,0
+HKR,"Ndi\params\Max SAPs",ParamDesc,,%MaxSaps%
+HKR,"Ndi\params\Max SAPs",default,,5
+HKR,"Ndi\params\Max SAPs",type,,int
+HKR,"Ndi\params\Max SAPs",min,,2
+HKR,"Ndi\params\Max SAPs",max,,10
+HKR,"NDI\params\Max SAPs",optional,,1
+HKR,"Ndi\params\Max LINKs",ParamDesc,,%MaxLinks%
+HKR,"Ndi\params\Max LINKs",default,,20
+HKR,"Ndi\params\Max LINKs",type,,int
+HKR,"Ndi\params\Max LINKs",min,,2
+HKR,"Ndi\params\Max LINKs",max,,255
+HKR,"NDI\params\Max LINKs",optional,,1
+HKR,"Ndi\params\Timer T1 (1)",ParamDesc,,%TimerT1One%
+HKR,"Ndi\params\Timer T1 (1)",default,,15
+HKR,"Ndi\params\Timer T1 (1)",type,,int
+HKR,"Ndi\params\Timer T1 (1)",min,,1
+HKR,"Ndi\params\Timer T1 (1)",max,,60
+HKR,"NDI\params\Timer T1 (1)",optional,,1
+HKR,"Ndi\params\Timer T2 (1)",ParamDesc,,%TimerT2One%
+HKR,"Ndi\params\Timer T2 (1)",default,,3
+HKR,"Ndi\params\Timer T2 (1)",type,,int
+HKR,"Ndi\params\Timer T2 (1)",min,,1
+HKR,"Ndi\params\Timer T2 (1)",max,,15
+HKR,"NDI\params\Timer T2 (1)",optional,,1
+HKR,"Ndi\params\Timer Ti (1)",ParamDesc,,%TimerTiOne%
+HKR,"Ndi\params\Timer Ti (1)",default,,255
+HKR,"Ndi\params\Timer Ti (1)",type,,int
+HKR,"Ndi\params\Timer Ti (1)",min,,5
+HKR,"Ndi\params\Timer Ti (1)",max,,255
+HKR,"NDI\params\Timer Ti (1)",optional,,1
+HKR,"Ndi\params\Timer T1 (2)",ParamDesc,,%TimerT1Two%
+HKR,"Ndi\params\Timer T1 (2)",default,,25
+HKR,"Ndi\params\Timer T1 (2)",type,,int
+HKR,"Ndi\params\Timer T1 (2)",min,,1
+HKR,"Ndi\params\Timer T1 (2)",max,,60
+HKR,"NDI\params\Timer T1 (2)",optional,,1
+HKR,"Ndi\params\Timer T2 (2)",ParamDesc,,%TimerT2Two%
+HKR,"Ndi\params\Timer T2 (2)",default,,10
+HKR,"Ndi\params\Timer T2 (2)",type,,int
+HKR,"Ndi\params\Timer T2 (2)",min,,1
+HKR,"Ndi\params\Timer T2 (2)",max,,25
+HKR,"NDI\params\Timer T2 (2)",optional,,1
+HKR,"Ndi\params\Timer Ti (2)",ParamDesc,,%TimerTiTwo%
+HKR,"Ndi\params\Timer Ti (2)",default,,255
+HKR,"Ndi\params\Timer Ti (2)",type,,int
+HKR,"Ndi\params\Timer Ti (2)",min,,5
+HKR,"Ndi\params\Timer Ti (2)",max,,255
+HKR,"NDI\params\Timer Ti (2)",optional,,1
+HKR,"Ndi\params\Max frame size",ParamDesc,,%MaxFrameSize%
+HKR,"Ndi\params\Max frame size",default,,4464
+HKR,"Ndi\params\Max frame size",type,,int
+HKR,"Ndi\params\Max frame size",min,,96
+HKR,"Ndi\params\Max frame size",max,,17960
+HKR,"NDI\params\Max frame size",optional,,1
+HKR,"Ndi\params\Max grp SAPs",ParamDesc,,%MaxGrpSaps%
+HKR,"Ndi\params\Max grp SAPs",default,,0
+HKR,"Ndi\params\Max grp SAPs",type,,int
+HKR,"Ndi\params\Max grp SAPs",min,,0
+HKR,"Ndi\params\Max grp SAPs",max,,60
+HKR,"NDI\params\Max grp SAPs",optional,,1
+HKR,"Ndi\params\Max grp members",ParamDesc,,%MaxGrpMembers%
+HKR,"Ndi\params\Max grp members",default,,0
+HKR,"Ndi\params\Max grp members",type,,int
+HKR,"Ndi\params\Max grp members",min,,0
+HKR,"Ndi\params\Max grp members",max,,60
+HKR,"NDI\params\Max grp members",optional,,1
+HKR,"Ndi\params\Swap addr bits",ParamDesc,,%SwapAddrBits%
+HKR,"Ndi\params\Swap addr bits",default,,1
+HKR,"Ndi\params\Swap addr bits",type,,enum
+HKR,"Ndi\params\Swap addr bits\enum","0",,"0"
+HKR,"Ndi\params\Swap addr bits\enum","1",,"1"
+HKR,"NDI\params\Swap addr bits",optional,,1
+HKR,"Ndi\params\Ethernet DIX",ParamDesc,,%EthernetDIX%
+HKR,"Ndi\params\Ethernet DIX",default,,0
+HKR,"Ndi\params\Ethernet DIX",type,,enum
+HKR,"Ndi\params\Ethernet DIX\enum","0",,"0"
+HKR,"Ndi\params\Ethernet DIX\enum","1",,"1"
+HKR,"NDI\params\Ethernet DIX",optional,,1
+HKR,Ndi,HelpText,,%DLC_HELP%
+[DLC.Install]
+AddReg=DLC.AddReg
+CopyFiles=DLC.CopySystemFiles,DLC.CopyExeFile
+[DLC.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,dlc.vxd
+[DLC.Remove]
+DelReg=DLC.DelReg
+[DLC.DelReg]
+HKLM,System\CurrentControlSet\Services\VxD\DLC
+[DLC.CopySystemFiles]
+dlc.vxd,,dlc~.v1
+dlcapi.dll,,dlcapi~.d1
+trcdlc.exe,,trcdlc~.e1
+[DLC.CopyExeFile]
+dlchlp.exe
+[DestinationDirs]
+DLC.CopySystemFiles         = 11 
+DLC.CopyExeFile                 = 26 
+[strings]
+V_CLASSNAME="Network Protocol"
+V_MS="Microsoft"
+DISK_DLC=                               "Windows 98 32-bit DLC disk"
+DLC.DeviceDesc="Microsoft 32-bit DLC"
+MSDLC32.DeviceDesc="Microsoft 32-bit DLC"
+DLC_Instance_0="Microsoft 32-bit DLC-0"
+DLC_MAX_ADAPTERS=               "Maximum Adapters"
+DLC_MAX_USERS=                  "Maximum Users"
+DLC_NUM_PKT_DESCS=              "NDIS Pkt Descriptors"
+DLC_TRC_MASK=                   "Trace Mask"
+DLC_SUPPORT_CCB1=               "Support CCB1"
+CCBAdapterNum=  "CCB Adapter Num"
+MaxSaps =       "Max SAPs"
+MaxLinks=       "Max Links"
+MaxFrameSize=   "Maximum Frame Size"
+TimerT1One=     "Timer T1 (1)"
+TimerT1Two=     "Timer T1 (2)"
+TimerT2One=     "Timer T2 (1)"
+TimerT2Two=     "Timer T2 (2)"
+TimerTiOne=     "Timer Ti (1)"
+TimerTiTwo=     "Timer Ti (2)"
+MaxGrpSaps=     "Max Grp SAPs"
+MaxGrpMembers=  "Max Grp Members"
+SwapAddrBits=   "Swap Addr Bits"
+EthernetDIX=    "Ethernet DIX"
+DLC_HELP="DLC supports the 802.2 LLC protocols."

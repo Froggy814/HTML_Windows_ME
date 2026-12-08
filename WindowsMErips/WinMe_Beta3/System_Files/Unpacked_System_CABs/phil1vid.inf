@@ -1,0 +1,122 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider=%PName%
+DriverVer=03/29/2000, 5.00.2128.1
+[ControlFlags]
+ExcludeFromSelect=*
+[Manufacturer]
+%philips%=Philips
+[DestinationDirs]
+DefaultDestDir=11               
+Phil1Cam.DelDrivers=10,system
+Phil1Cam.CopyDrivers=10,system32\drivers
+Phil1Cam.CopyExtDll=10,system
+Phil2Cam.DelDrivers=10,system
+Phil2Cam.CopyDrivers=10,system32\drivers
+Phil2Cam.CopyExtDll=10,system
+[Philips]
+%Phil1Cam.DeviceDesc%=Phil1Cam,USB\VID_0471&PID_0302&MI_00
+%Phil2Cam.DeviceDesc%=Phil2Cam,USB\VID_0471&PID_0303&MI_00
+[Phil1Cam]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration
+AddReg=     Phil1Cam.AddReg
+CopyFiles=  Phil1Cam.CopyDrivers, Phil1Cam.CopyExtDll, Phil1Cam.CopyCodec
+UpdateInis= Codec.UpdateIni
+SubClass=StillImage
+DeviceType=3
+DeviceSubType=0x1
+Capabilities=0x00000001
+DeviceData=Phil1Cam.DeviceData
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[Phil2Cam]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration
+AddReg=     Phil1Cam.AddReg
+CopyFiles=  Phil1Cam.CopyDrivers, Phil1Cam.CopyExtDll, Phil1Cam.CopyCodec
+UpdateInis= Codec.UpdateIni
+SubClass=StillImage
+DeviceType=3
+DeviceSubType=0x1
+Capabilities=0x00000001
+DeviceData=Phil1Cam.DeviceData
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[Phil1Cam.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,philcam1.sys
+HKR,,OkToHibernate,3,01
+HKR,,DontSuspendIfStreamsAreRunning,3,01
+HKR,,PageOutWhenUnopened,3,01
+HKR,,HardwareConfig,1,1
+HKR,,USDClass,,"{0527d1d0-88c2-11d2-82c7-00c04f8ec183}"
+[Phil1Cam.DelDrivers]
+ks.sys,,,1
+stream.sys,,,1
+usbcamd2.sys,,,1
+philcam1.sys,,,1
+[Phil1Cam.CopyDrivers]
+stream.sys
+philcam1.sys
+usbcamd2.sys
+[Phil1Cam.DeviceData] 
+Server=local
+UI DLL=sti.dll
+UI Class ID={5d8ef5a3-ac13-11d2-a093-00c04f72dc3c}
+[Phil1Cam.CopyCodec]
+msh263.drv
+[phil1Cam.CopyAlphacodec]
+phcodec.dll
+[Codec.UpdateIni]
+system.ini,drivers32,,"VIDC.I420=msh263.drv"
+[Codec.UpdateAlphaIni]
+system.ini,drivers32,,"VIDC.I420=phcodec.dll"
+[Phil1Cam.CopyExtDll]
+philcam1.dll
+[Phil1Cam.Interfaces]
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,Phil1Cam.Interface
+[Phil2Cam.Interfaces]
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,Phil2Cam.Interface
+[Phil1Cam.Interface]
+AddReg=Phil1Cam.Intf.AddReg
+[Phil1Cam.Intf.AddReg]
+HKR,,CLSID,,%ProxyVCap.CLSID%
+HKR,,FriendlyName,,%Phil1Cam.DeviceDesc%
+HKR,,ExtensionDLL,,%CAM.ExtensionDLL%
+[Phil2Cam.Interface]
+AddReg=Phil2Cam.Intf.AddReg
+[Phil2Cam.Intf.AddReg]
+HKR,,CLSID,,%ProxyVCap.CLSID%
+HKR,,FriendlyName,,%Phil2Cam.DeviceDesc%
+HKR,,ExtensionDLL,,%CAM.ExtensionDLL%
+[Phil1Cam.NT.Services]
+AddService = Philipscam1,0x00000002,Phil1Cam.ServiceInstall
+[Phil2Cam.NT.Services]
+AddService = Philipscam2,0x00000002,Phil2Cam.ServiceInstall
+[Phil1Cam.ServiceInstall]
+DisplayName   = %Phil1Cam.DeviceDesc%
+ServiceType   = %SERVICE_KERNEL_DRIVER%
+StartType     = %SERVICE_DEMAND_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %12%\philcam1.sys
+[Phil2Cam.ServiceInstall]
+DisplayName   = %Phil2Cam.DeviceDesc%
+ServiceType   = %SERVICE_KERNEL_DRIVER%
+StartType     = %SERVICE_DEMAND_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %12%\philcam1.sys
+[Strings]
+ProxyVCap.CLSID="{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+KSCATEGORY_CAPTURE="{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+SERVICE_KERNEL_DRIVER=1
+SERVICE_DEMAND_START=3
+SERVICE_ERROR_NORMAL=1
+CAM.ExtensionDLL = "philcam1.dll"
+philips="Philips CE"
+PName="Philips I&C"
+Phil1Cam.DeviceDesc="Philips 645 Digital Camera; Video"
+Phil2Cam.DeviceDesc="Philips 646 Digital Camera; Video"

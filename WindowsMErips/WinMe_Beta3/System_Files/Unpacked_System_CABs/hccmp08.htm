@@ -1,0 +1,303 @@
+<HTML XMLNS:helpcenter>
+
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+
+<public:component>
+
+<public:attach event="ondocumentready"              onevent="try { onDocumentReady(); } catch(e) {}" />
+<public:attach event="onload"          for="window" onevent="try { onLoad();          } catch(e) {}" />
+<public:attach event="onunload"        for="window" onevent="try { onUnload();        } catch(e) {}" />
+
+</public:component>
+
+<BODY>
+    <DIV ID=idContainer>
+        <DIV ID=tblTopTable>
+            <TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0 class=IndentSmall>
+            <TR>
+                <TD ID=idIndicator class=Taxonomy-Title valign=bottom height=30px>&nbsp;</TD>
+            </TR>
+            <TR>
+                <TD ID=idHeading class=TopHeading valign=center height=40px>&nbsp;</TD>
+            </TR>
+            </TABLE>
+        </DIV>
+
+        <TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0 CLASS=Content-TopContainer>
+        <TR HEIGHT="100%">
+           <TD ID=colLeft VALIGN=top WIDTH="320px">
+              <DIV class=Content-ExpandWithVerticalScroll>
+                 <DIV class=IndentSmall>
+                 <TABLE id=tblTaxonomy BORDER=0 CELLSPACING=1 CELLPADDING=1>
+                   <!-- this section will be built in on body load -->
+                 </TABLE>
+                 </DIV>
+              </DIV>
+           </TD>
+           <TD ID=colMiddle align=middle WIDTH=8px>
+              <DIV ID=colMiddleHandle class=Content-MiddleHandle>&nbsp;</DIV>
+           </TD>
+           <TD ID=colRight HEIGHT="100%" align=right valign=top>
+			   <helpcenter:hideshow ID=idResize WIDTH=100%></helpcenter:hideshow>
+               <IFRAME ID=idRightPane NAME="HelpCtrContents" SRC="hcp://system/ContentViewer.htm" CLASS=Content-BottomContainer></IFRAME>
+           </TD>
+           <TD ID=colFarRight WIDTH=16px>
+              &nbsp
+           </TD>
+        </TR>
+        </TABLE>
+    </DIV>
+</BODY>
+
+<SCRIPT ID=Script1_Noloc SRC="hcp://system/scripts/Taxonomy.js"></SCRIPT>
+<SCRIPT ID=Script2_Noloc SRC="hcp://system/scripts/FrameCtrl.js"></SCRIPT>
+<SCRIPT ID=Script3_Noloc SRC="hcp://system/scripts/Separator.js"></SCRIPT>
+
+<script>
+
+var oIndicator = idIndicator;  // The clickable taxonomy indicator.
+var oHeading   = idHeading;    // The heading for current taxonomy node.
+var oResize    = idResize;     // The print/resize buttons group.
+var oTblTaxo   = tblTaxonomy;  // The taxonomy table.
+
+//
+// Variable to store the results of the Database queries.
+//
+var qrc_Taxonomy     = null;
+var qrc_TaxonomyDone = false;
+var qrc_Blurb        = true;
+var qrc_BlurbURL     = null;
+var qrc_BlurbText    = null;
+
+/////////////////////////////////////////////////////////////////////////////
+
+element.appendChild(idContainer);
+
+Drag_Init( colMiddleHandle, colLeft );
+
+/////////////////////////////////////////////////////////////////////////////
+
+//
+// On load, prepare navigation to the node specified in the URL.
+//
+var oQueryString = Common_DecodeQueryString( window.location.href );
+
+var oState_Node           = oQueryString.query["path" ];
+var oState_NodeNext       = null;
+var oState_NodeNextValid  = false;
+
+var oState_Topic          = oQueryString.query["topic"];
+var oState_TopicNext      = null;
+var oState_TopicNextValid = false;
+
+
+function onDocumentReady()
+{
+	oResize.Init( element, [ "tblTopTable", "colLeft", "colMiddle", "colFarRight" ], [], "colRight" );
+}
+
+function onLoad()
+{
+    cookie1 = pchealth.RegisterEvents( "onPersistLoad", 0, onPersistLoad );
+    cookie2 = pchealth.RegisterEvents( "onPersistSave", 0, onPersistSave );
+    cookie3 = pchealth.RegisterEvents( "onTravelDone" , 0, onTravelDone  );
+
+
+    FrameCtrl_Initialize();
+}
+
+function onUnload()
+{
+    pchealth.UnregisterEvents( cookie1 );
+    pchealth.UnregisterEvents( cookie2 );
+    pchealth.UnregisterEvents( cookie3 );
+
+    FrameCtrl_Passivate();
+}
+
+/////////////////////////////////////////////////////////////////////////////
+
+function onPersistLoad( event )
+{
+    if(oState_NodeNextValid == false)
+    {
+        if(event.CurrentContext.CheckProperty( "Taxonomy_Node" ))
+        {
+            oState_NodeNext      = event.CurrentContext.Property( "Taxonomy_Node" );
+            oState_NodeNextValid = true;
+
+            qrc_Blurb = false;
+        }
+	}
+
+    if(oState_TopicNextValid == false)
+    {
+        if(event.CurrentContext.CheckProperty( "Taxonomy_Topic" ))
+        {
+			oState_TopicNext   = event.CurrentContext.Property( "Taxonomy_Topic" );
+			oState_TopicNextValid = true;
+
+            qrc_Blurb = false;
+        }
+    }
+}
+
+function onPersistSave( event )
+{
+    event.CurrentContext.Property( "Taxonomy_Node"  ) = oState_Node;
+    event.CurrentContext.Property( "Taxonomy_Topic" ) = ""; // Never reload topics...
+}
+
+
+function onTravelDone( event )
+{
+    if(oState_NodeNextValid)
+    {
+        oState_Node            = oState_NodeNext;
+        oState_NodeNextValid = false;
+    }
+
+    if(oState_TopicNextValid)
+    {
+        oState_Topic          = oState_TopicNext;
+        oState_TopicNextValid = false;
+    }
+
+    COMP_taxonomy_BuildPage()
+}
+
+/////////////////////////////////////////////////////////////////////////////
+
+function COMP_taxonomy_BuildPage()
+{
+    if(qrc_TaxonomyDone) return;
+    qrc_TaxonomyDone = true;
+
+    COMP_taxonomy_DoQuery();
+
+    //
+    // In case the query returns an empty set, retry with the top node.
+    //
+    if(qrc_Taxonomy == null || qrc_Taxonomy.Count == 0)
+    {
+        if(oState_Node != "")
+        {
+            oState_Node = "";
+
+            COMP_taxonomy_DoQuery();
+        }
+    }
+
+    COMP_taxonomy_DisplayContents();
+}
+
+function COMP_taxonomy_DoQuery()
+{
+	qrc_BlurbURL  = null;
+	qrc_BlurbText = null;
+
+    try
+    {
+        qrc_Taxonomy = pchealth.QueryTaxonomy( oState_Node );
+	    if(qrc_Taxonomy)
+    	{
+        	for(var e = new Enumerator( qrc_Taxonomy ); !e.atEnd(); e.moveNext())
+	        {	
+    	        var qr = e.item();
+
+        	    if(qr.Entry == "" && qr.TopicURL == "")
+            	{
+					var text = qr.Description;
+
+					//
+					// Is it a URL?
+					//
+					if(text.match( /:\/\//g ) ||
+					   text.match( /\.chm/g )  )
+					{
+						qrc_BlurbURL = text;
+					}
+					else
+					{
+						qrc_BlurbText = text;
+					}
+
+	                break;
+    	        }
+        	}
+		}
+    }
+    catch(e)
+    {
+        qrc_Taxonomy = null;
+    }
+}
+
+function COMP_taxonomy_DisplayContents()
+{
+    Taxonomy_Display( qrc_Taxonomy, oState_Node, oIndicator, oHeading, oTblTaxo, oTblTaxo, onClick_Node );
+
+
+    if(qrc_Blurb)
+    {
+	    if(qrc_BlurbText)
+    	{
+           	FrameCtrl_SetBlurb( qrc_BlurbText );
+		}
+		else
+		{
+			FrameCtrl_SetBlurb( "" );
+		}
+
+		if(qrc_BlurbURL)
+		{
+	        pchealth.HelpSession.IgnoreNavigation();
+			FrameCtrl_Reload( qrc_BlurbURL, "HelpCtrContents" );
+
+			oState_Topic = null;
+		}
+
+		qrc_Blurb = false;
+	}
+
+	if(oState_Topic)
+	{
+        pchealth.HelpSession.IgnoreNavigation();
+		FrameCtrl_Reload( oState_Topic, "HelpCtrContents" );
+
+		oState_Topic = null;
+	}
+}
+
+function onClick_Node()
+{
+	oQueryString = Common_DecodeQueryString( event.srcElement.href );
+
+	if(oQueryString.query["path"])
+	{
+	    oState_NodeNext      = oQueryString.query["path"];
+	    oState_NodeNextValid = true;
+	}
+
+	if(oQueryString.query["topic"])
+	{
+	    oState_TopicNext      = oQueryString.query["topic"];
+	    oState_TopicNextValid = true;
+	}
+
+	if(oState_NodeNextValid  ||
+	   oState_TopicNextValid  )
+	{
+		qrc_TaxonomyDone = false;
+		qrc_Blurb        = true;
+
+		pchealth.HelpSession.ForceNavigation( event.srcElement.href );
+
+		event.cancelBubble = true;
+		event.returnValue  = false;
+	}
+}
+
+</script>

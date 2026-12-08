@@ -1,0 +1,15 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[DestinationDirs]
+RG2CATDB_CopyFiles = 25   
+[BaseWinOptions]
+RG2CATDB
+[RG2CATDB]
+CopyFiles = RG2CATDB_CopyFiles
+AddReg    = RG2CATDB_AddReg
+[RG2CATDB_CopyFiles]
+rg2catdb.exe
+[RG2CATDB_AddReg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce,"Certify Drivers",,"%25%\rg2catdb.exe -C"

@@ -1,0 +1,87 @@
+[FileIdentification]
+OriginalFilename=diwan.inf
+[Version]
+Signature="$CHICAGO$"
+Class=Net
+Provider=%V_MANUFACTURER%
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+DriverVer=06/08/2000
+[Manufacturer]
+%V_MANUFACTURER%=DIVA_FOR_WIN95_WAN_MINIPORT
+[DIVA_FOR_WIN95_WAN_MINIPORT]
+%V_DeviceDesc%=Diwan.ndi, DIWAN
+[ControlFlags]
+ExcludeFromSelect=DIWAN
+[Diwan.ndi]
+AddReg=Diwan.ndi.reg,Diwan.Gen.Params
+MaxInstance=1
+DriverVer=06/08/2000
+[Diwan.ndi.reg]
+HKR,Ndi,DeviceID,,"DIWAN"
+HKR,Ndi,HelpText,,%V_HelpText%
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,"diwan.sys"
+HKR,NDIS,LogDriverName,,"Diwan"
+HKR,NDIS,MajorNdisVersion,HEX,03
+HKR,NDIS,MinorNdisVersion,HEX,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndiswan"
+HKR,Ndi\Interfaces,DefLower,,"isdn"
+HKR,Ndi\Interfaces,UpperRange,,"ndiswan"
+HKR,Ndi\Interfaces,LowerRange,,"isdn"
+HKR,Ndi\Compatibility,RequireAll,,"NDISWAN"
+HKR,,PortCount,,"2"
+HKR,TAPI,ConfigFlag,1,00,00,00,00
+HKR,TAPI,DeviceCaps,1,14,00,00,00, 00,00,00,00, 00,00,00,00, 01,00,00,00, 01,00,00,00
+HKR,TAPI\Line0,Properties,1,00,00,00,00
+HKR,TAPI\Line0,ConfigFlag,1,00,00,00,00
+HKR,TAPI\Line0,LineCaps,1,1C,00,00,00, 00,00,00,00, 03,00,00,00, DE,0F,00,00, 07,00,00,00, 02,00,00,00, 02,00,00,00
+HKR,TAPI\Line0\Channel0,ConfigFlag,1,00,00,00,00
+HKR,TAPI\Line0\Channel0,Properties,1,00,00,00,00
+HKR,TAPI\Line0\Channel1,ConfigFlag,1,00,00,00,00
+HKR,TAPI\Line0\Channel1,Properties,1,00,00,00,00
+[Diwan.Gen.Params]
+HKR,,BoardType,,"Legacy"
+HKR,,BoardName,,%V_BoardName%
+HKR,,ChannelName,,%V_ChannelName%
+HKR,,NetworkAddress,,"00-00-00-00-00-00"
+HKR,,ResumeBeforeHangup,,"1"
+HKR,NDI\params\ShortholdMode,ParamDesc,,"Shorthold Mode"
+HKR,NDI\params\ShortholdMode,default,,"0"
+HKR,NDI\params\ShortholdMode,type,,enum
+HKR,NDI\params\ShortholdMode\enum,"0",,"off"
+HKR,NDI\params\ShortholdMode\enum,"1",,"on"
+HKR,NDI\params\ShortholdTime,ParamDesc,,"Shorthold Time (sec)"
+HKR,NDI\params\ShortholdTime,default,,"0"
+HKR,NDI\params\ShortholdTime,type,,edit
+HKR,NDI\params\ShortholdTime,optional,,0
+HKR,NDI\params\Line0.Channel0.Sub,ParamDesc,,"Subaddress Channel 1"
+HKR,NDI\params\Line0.Channel0.Sub,default,,""
+HKR,NDI\params\Line0.Channel0.Sub,type,,edit
+HKR,NDI\params\Line0.Channel0.Sub,optional,,1
+HKR,NDI\params\Line0.Channel1.Sub,ParamDesc,,"Subaddress Channel 2"
+HKR,NDI\params\Line0.Channel1.Sub,default,,""
+HKR,NDI\params\Line0.Channel1.Sub,type,,edit
+HKR,NDI\params\Line0.Channel1.Sub,optional,,1
+HKR,NDI\params\Logging,ParamDesc,,"Write Log-Messages"
+HKR,NDI\params\Logging,default,,"1"
+HKR,NDI\params\Logging,type,,enum
+HKR,NDI\params\Logging\enum,"0",,"0 (Errors only)"
+HKR,NDI\params\Logging\enum,"1",,"1 (Standard)"
+HKR,NDI\params\Logging\enum,"2",,"2 (Full trace)"
+HKR,NDI\params\NoAnswerTimeout,ParamDesc,,"No Answer Timeout (sec)"
+HKR,NDI\params\NoAnswerTimeout,default,,"10"
+HKR,NDI\params\NoAnswerTimeout,type,,edit
+HKR,NDI\params\NoAnswerTimeout,optional,,0
+HKR,NDI\params\Protocol,ParamDesc,,"B-Channel Layer 2 Protocol"
+HKR,NDI\params\Protocol,default,,"0"
+HKR,NDI\params\Protocol,type,,enum
+HKR,NDI\params\Protocol\enum,"0",,"0 (HDLC transparent)"
+HKR,NDI\params\Protocol\enum,"1",,"1 (X.75 UI-Frames)"
+HKR,NDI\params\Protocol\enum,"2",,"2 (X.75 I-Frames)"
+HKR,NDI\params\Protocol\enum,"3",,"3 (X.75 BUI-Frames)"
+[Strings]
+V_MANUFACTURER=     "EICON Technology"
+V_DeviceDesc=       "EICON WAN Miniport Adapter"
+V_ChannelName=      "EICON Channel"
+V_BoardName=        "EICON WAN Miniport"
+V_HelpText=         "The virtual EICON WAN Miniport Adapter supports WAN connections over any EICON ISDN adapter"

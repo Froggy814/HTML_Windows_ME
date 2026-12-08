@@ -1,0 +1,66 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Media
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider=%Msft%
+DriverVer=06/08/2000
+[Manufacturer]
+%MsftMfg%=Philips
+[DestinationDirs]
+wstcodec.Device.CopyDrivers=10,system32\drivers
+[Philips]
+%VBIcodec.DeviceDesc%=wstcodec.Device,WSTCODEC
+[wstcodec.Device]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration,MSTEE.Installation
+AddReg=     wstcodec.Device.AddReg
+CopyFiles=  wstcodec.Device.CopyDrivers
+KnownFiles= wstcodec.KnownFiles
+DriverVer=06/08/2000
+[wstcodec.Device.NT]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration.NT,MSTEE.Installation.NT
+AddReg=     wstcodec.Device.AddReg
+CopyFiles=  wstcodec.Device.CopyDrivers
+DriverVer=06/08/2000
+[wstcodec.Device.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,wstcodec.sys
+HKR,,DontSuspendIfStreamsAreRunning,3,01
+[wstcodec.Device.CopyDrivers]
+stream.sys
+wstcodec.sys
+[wstcodec.KnownFiles]
+wstcodec.sys=safe
+[wstcodec.Device.Interfaces]
+AddInterface={07DAD660-22F1-11d1-A9F4-00C04FBBDE8F},"GLOBAL",VBIcodec,
+[VBIcodec]
+AddReg=VBIcodec.AddReg
+[VBIcodec.AddReg]
+HKR,,CLSID,,%CLSID%
+HKR,,FriendlyName,,%VBIcodec.FriendlyName%
+HKLM,Software\CLASSES\CLSID\%AMcatID%\Instance\%VBIcatID%
+HKLM,Software\CLASSES\CLSID\%AMcatID%\Instance\%VBIcatID%,,,%WDMcodecs%
+HKLM,Software\CLASSES\CLSID\%AMcatID%\Instance\%VBIcatID%,FriendlyName,,%WDMcodecs%
+HKLM,Software\CLASSES\CLSID\%AMcatID%\Instance\%VBIcatID%,CLSID,,"%VBIcatID%"
+[wstcodec.Device.Services]
+AddService = WSTDECODE,0x00000002,wstcodec.ServiceInstall
+[wstcodec.ServiceInstall]
+DisplayName   = %VBIcodec.DeviceDesc%
+ServiceType   = %SERVICE_KERNEL_DRIVER%
+StartType     = %SERVICE_AUTO_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %12%\wstcodec.sys
+[Strings]
+SERVICE_KERNEL_DRIVER=1
+SERVICE_AUTO_START=2
+SERVICE_ERROR_NORMAL=1
+CLSID="{17CCA71B-ECD7-11D0-B908-00A0C9223196}"	
+VBIcatID="{07DAD660-22F1-11d1-A9F4-00C04FBBDE8F}"
+AMcatID="{DA4E3DA0-D07D-11d0-BD50-00A0C911CE86}"
+Msft=                  "Microsoft"
+MsftMfg=               "Microsoft"
+VBIcodec.DeviceDesc=   "World Standard Teletext Codec"
+VBIcodec.FriendlyName= "WST Codec"
+WDMcodecs=             "WDM Streaming VBI Codecs"

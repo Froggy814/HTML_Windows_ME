@@ -1,0 +1,306 @@
+<mediaindexscheme version="3" name="Windows Media Player" pathtype="1" file="wmplibrary_v_0_11.db">
+
+        <object id="{28EA7E1C-2FDA-11d3-A200-00C04FA3B60C}" name="Genre">
+            <validchildid id="{4CC5C8BB-2FDA-11d3-A200-00C04FA3B60C}"/>
+            <validchildid id="{3FB37412-2FDC-11d3-A200-00C04FA3B60C}"/>
+            <validchildid id="{5C07A8AF-2FDD-11d3-A200-00C04FA3B60C}"/>
+            <propertyset id="{4180DD29-2FDA-11d3-A200-00C04FA3B60C}" name="GenreProperties">
+                <property id="1" name="Name" type="1"/>
+                <property id="2" name="NumMediaChildren" type="0"/>
+                <property id="3" name="NumAudioMediaChildren" type="0"/>
+                <property id="4" name="NumVideoMediaChildren" type="0"/>
+            </propertyset>
+            <propertyset id="{4180DD2A-2FDA-11d3-A200-00C04FA3B60C}" name="GenreUserProperties" userextended="1">
+            </propertyset>
+        </object>
+
+    <object id="{05c57c28-e43a-40b5-86c7-616fdc831308}" name="CDGenre">
+                <validchildid id="{a43bf63c-ee8d-4e05-a08a-31c7c360848b}"/>
+                <validchildid id="{f6302fe1-e2fd-42c4-9ebe-77552c6d89e0}"/>
+        <validchildid id="{20E88E93-2FDD-11d3-A200-00C04FA3B60C}"/>
+                <propertyset id="{1dfa001b-f4e7-43f6-80ff-3b37a9b95dff}" name="CDGenreProperties">
+                        <property id="1" name="Name" type="1"/>
+                </propertyset>
+                <propertyset id="{78d49cd3-b4c8-40ba-b309-a7c8906034df}" name="CDGenreUserProperties" userextended="1">
+        </propertyset>
+        </object>
+
+    <object id="{a43bf63c-ee8d-4e05-a08a-31c7c360848b}" name="CDArtist">
+                <validchildid id="{f6302fe1-e2fd-42c4-9ebe-77552c6d89e0}"/>
+        <validchildid id="{E398889B-2FDD-11d3-A200-00C04FA3B60C}"/>
+        <validchildid id="{7B2D2D4E-453B-11d3-A208-00C04FA3B60C}"/>
+        <validchildid id="{20E88E93-2FDD-11d3-A200-00C04FA3B60C}"/>
+                <propertyset id="{03a7be56-a8e4-4fe8-8658-4857f68a9326}" name="CDArtistProperties">
+                        <property id="1" name="Name" type="1"/>
+                        <property id="2" name="Role" type="1"/>
+        </propertyset>
+                <propertyset id="{f55253e0-38ba-4480-8e74-55edc7427d50}" name="CDArtistUserProperties" userextended="1">
+        </propertyset>
+        </object>
+
+    <object id="{f6302fe1-e2fd-42c4-9ebe-77552c6d89e0}" name="CDAlbum">
+                <validchildid id="{33DC77DA-2FDD-11d3-A200-00C04FA3B60C}"/>
+        <validchildid id="{20E88E93-2FDD-11d3-A200-00C04FA3B60C}"/>
+                <validchildid id="{a43bf63c-ee8d-4e05-a08a-31c7c360848b}"/>
+        <validchildid id="{E398889B-2FDD-11d3-A200-00C04FA3B60C}"/>
+        <validchildid id="{7B2D2D4E-453B-11d3-A208-00C04FA3B60C}"/>
+                <propertyset id="{2dcd734a-b7e6-402f-a926-1b4c238f4915}" name="CDAlbumProperties">
+                        <property id="1" name="Title" type="1"/>
+                        <property id="2" name="Copyright" type="1"/>
+                        <property id="3" name="Label" type="1"/>
+                        <property id="4" name="ReleaseDate" type="2"/>
+                        <property id="5" name="Rating" type="1"/>
+                        <property id="6" name="RatingOrg" type="1"/>
+                        <property id="7" name="CDID" type="0"/>
+                        <property id="8" name="TOC" type="3"/>
+                        <property id="9" name="LastPlayed" type="2"/>
+            <property id="10" name="Artist" type="1"/>
+            <property id="11" name="Genre" type="1"/>
+            <property id="12" name="NumMediaChildren" type="0"/>
+            <property id="13" name="NumAudioMediaChildren" type="0"/>
+            <property id="14" name="NumVideoMediaChildren" type="0"/>
+                </propertyset>
+                <propertyset id="{839ef785-56f0-4bf5-b86b-7fa00b0ed894}" name="CDAlbumUserProperties" userextended="1">
+                </propertyset>
+        </object>
+
+        <object id="{4CC5C8BB-2FDA-11d3-A200-00C04FA3B60C}" name="Artist">
+                <validchildid id="{3FB37412-2FDC-11d3-A200-00C04FA3B60C}"/>
+                <validchildid id="{5C07A8AF-2FDD-11d3-A200-00C04FA3B60C}"/>
+        <validchildid id="{E398889B-2FDD-11d3-A200-00C04FA3B60C}"/>
+        <validchildid id="{7B2D2D4E-453B-11d3-A208-00C04FA3B60C}"/>
+                <propertyset id="{53FD9046-2FDA-11d3-A200-00C04FA3B60C}" name="ArtistProperties">
+                        <property id="1" name="Name" type="1"/>
+                        <property id="2" name="Role" type="1"/>
+            <property id="3" name="NumMediaChildren" type="0"/>
+            <property id="4" name="NumAudioMediaChildren" type="0"/>
+            <property id="5" name="NumVideoMediaChildren" type="0"/>
+                </propertyset>
+                <propertyset id="{29F445CF-2FDC-11d3-A200-00C04FA3B60C}" name="ArtistUserProperties" userextended="1">
+        </propertyset>
+        </object>
+
+        <object id="{C576D561-38B1-11d3-A204-00C04FA3B60C}" name="UserCollection">
+                <validchildid id="{3FB37412-2FDC-11d3-A200-00C04FA3B60C}"/>
+                <validchildid id="{20E88E93-2FDD-11d3-A200-00C04FA3B60C}"/>
+                <validchildid id="{5C07A8AF-2FDD-11d3-A200-00C04FA3B60C}"/>
+                <validchildid id="{C23C63E7-3573-11d3-A201-00C04FA3B60C}"/>
+                <propertyset id="{134E3665-452F-11d3-A208-00C04FA3B60C}" name="UserCollection">
+                        <property id="1" name="Name" type="1"/>
+                </propertyset>
+                <propertyset id="{E5F3EB13-3573-11d3-A201-00C04FA3B60C}" name="UserCollectionUserProperties" userextended="1">
+        </propertyset>
+        </object>
+
+        <object id="{3FB37412-2FDC-11d3-A200-00C04FA3B60C}" name="Album">
+                <validchildid id="{4CC5C8BB-2FDA-11d3-A200-00C04FA3B60C}"/>
+        <validchildid id="{E398889B-2FDD-11d3-A200-00C04FA3B60C}"/>
+        <validchildid id="{7B2D2D4E-453B-11d3-A208-00C04FA3B60C}"/>
+        <validchildid id="{5C07A8AF-2FDD-11d3-A200-00C04FA3B60C}"/>
+                <propertyset id="{3C29F2EF-2FDF-11d3-A200-00C04FA3B60C}" name="AlbumProperties">
+                        <property id="1" name="Title" type="1"/>
+                        <property id="2" name="Copyright" type="1"/>
+                        <property id="3" name="Label" type="1"/>
+                        <property id="4" name="ReleaseDate" type="2"/>
+                        <property id="5" name="Rating" type="1"/>
+                        <property id="6" name="RatingOrg" type="1"/>
+                        <property id="7" name="CDID" type="0"/>
+                        <property id="8" name="TOC" type="3"/>
+                        <property id="9" name="LastPlayed" type="2"/>
+            <property id="10" name="Artist" type="1"/>
+            <property id="11" name="Genre" type="1"/>
+            <property id="12" name="NumMediaChildren" type="0"/>
+            <property id="13" name="NumAudioMediaChildren" type="0"/>
+            <property id="14" name="NumVideoMediaChildren" type="0"/>
+                </propertyset>
+                <propertyset id="{3FB37414-2FDC-11d3-A200-00C04FA3B60C}" name="AlbumUserProperties" userextended="1">
+        </propertyset>
+        </object>
+
+        <object id="{20E88E93-2FDD-11d3-A200-00C04FA3B60C}" name="AlbumTrack">
+        <validchildid id="{E398889B-2FDD-11d3-A200-00C04FA3B60C}"/>
+        <validchildid id="{7B2D2D4E-453B-11d3-A208-00C04FA3B60C}"/>
+        <validchildid id="{5C07A8AF-2FDD-11d3-A200-00C04FA3B60C}"/>
+                <propertyset id="{20E88E94-2FDD-11d3-A200-00C04FA3B60C}" name="AlbumTrackProperties">
+                    <property id="1" name="Title" type="1"/>
+                    <property id="2" name="Lyrics" type="4"/>
+                    <property id="3" name="LengthInMilliseconds" type="0"/>
+                    <property id="4" name="LastPlayed" type="2"/>
+                    <property id="5" name="Album" type="1"/>
+                    <property id="6" name="Artist" type="1"/>
+                    <property id="7" name="Genre" type="1"/>
+                    <property id="8" name="OriginalIndex" type="0"/>
+                    <property id="9" name="RipFilename" type="1"/>
+                    <property id="10" name="Enabled" type="0"/>
+                    <property id="11" name="TOC" type="3"/>
+                    <property id="12" name="PlayCount" type="0"/>
+                    <property id="13" name="LastEditedBy" type="1"/>
+                    <property id="14" name="Provider" type="1"/>
+                </propertyset>
+                <propertyset id="{27AB8251-2FDD-11d3-A200-00C04FA3B60C}" name="AlbumTrackUserProperties" userextended="1">
+                </propertyset>
+        </object>
+
+        <object id="{33DC77DA-2FDD-11d3-A200-00C04FA3B60C}" name="AlbumPlaylist">
+            <validchildid id="{E398889B-2FDD-11d3-A200-00C04FA3B60C}"/>
+            <validchildid id="{20E88E93-2FDD-11d3-A200-00C04FA3B60C}"/>
+            <validchildid id="{f718e02d-9841-4d51-808f-527af59417b7}"/>
+            <propertyset id="{33DC77DB-2FDD-11d3-A200-00C04FA3B60C}" name="AlbumPlaylistProperties">
+                <property id="1" name="Name" type="1"/>
+                <property id="2" name="Copyright" type="1"/>
+                <property id="3" name="Label" type="1"/>
+                <property id="4" name="ReleaseDate" type="2"/>
+                <property id="5" name="Rating" type="1"/>
+                <property id="6" name="Style" type="1"/>
+                <property id="7" name="CDID" type="0"/>
+                <property id="8" name="TOC" type="3"/>
+                <property id="9" name="LastPlayed" type="2"/>
+                <property id="10" name="Artist" type="1"/>
+                <property id="11" name="Genre" type="1"/>
+                <property id="12" name="Parent" type="1"/>
+                <property id="13" name="LastPlaylistEntryID" type="0"/>
+                <property id="14" name="LastEditedBy" type="1"/>
+            </propertyset>
+            <propertyset id="{566b9227-47d2-4eb2-a3d0-456674dd697d}" name="AlbumPlaylistDownloadProperties">
+                <property id="1" name="PremiumMeta" type="3"/>
+                <property id="2" name="PremiumMetaCache" type="3"/>
+                <property id="3" name="DownloadDate" type="2"/>
+                <property id="4" name="Provider" type="1"/>
+            <property id="5" name="CoverArtSmall" type="3"/>
+            <property id="6" name="CoverArtLarge" type="3"/>
+                </propertyset>
+                <propertyset id="{33DC77DC-2FDD-11d3-A200-00C04FA3B60C}" name="AlbumPlaylistUserProperties" userextended="1">
+                </propertyset>
+        </object>
+
+        <object id="{C23C63E7-3573-11d3-A201-00C04FA3B60C}" name="Playlist">
+            <validchildid id="{5C07A8AF-2FDD-11d3-A200-00C04FA3B60C}"/>
+            <validchildid id="{f718e02d-9841-4d51-808f-527af59417b7}"/>
+            <propertyset id="{C65B1A73-4869-11d3-A20A-00C04FA3B60C}" name="PlaylistProperties">
+                <property id="1" name="Name" type="1"/>
+                <property id="2" name="NumMediaChildren" type="0"/>
+                <property id="3" name="NumAudioMediaChildren" type="0"/>
+                <property id="4" name="NumVideoMediaChildren" type="0"/>
+                <property id="5" name="LastPlaylistEntryID" type="0"/>
+                <property id="6" name="Attributes" type="0"/>
+                <property id="7" name="CreationTime" type="2"/>
+                <property id="8" name="LastModifiedTime" type="2"/>
+                <property id="9" name="TotalDuration" type="0"/>
+                <property id="10" name="Author" type="1"/>
+                <property id="11" name="Genre" type="1"/>
+                <property id="12" name="Copyright" type="1"/>
+            </propertyset>
+            <propertyset id="{F4A89EB2-3573-11d3-A201-00C04FA3B60C}" name="PlaylistUserProperties" userextended="1">
+            </propertyset>
+        </object>
+
+        <object id="{F3CCA94D-004A-4cef-BA6E-644DEC037D6F}" name="PlaylistFromAlbum">
+                <validchildid id="{5C07A8AF-2FDD-11d3-A200-00C04FA3B60C}"/>
+                <propertyset id="{2159AF87-8258-4a6c-8581-DEF68CA6BF4F}" name="PlaylistFromAlbumProperties">
+                        <property id="1" name="Name" type="1"/>
+                </propertyset>
+                <propertyset id="{1F821027-E8AC-4cf7-B566-69C7C018562C}" name="PlaylistFromAlbumUserProperties" userextended="1">
+        </propertyset>
+        </object>
+
+        <object id="{5C07A8AF-2FDD-11d3-A200-00C04FA3B60C}" name="Track">
+        <validchildid id="{E398889B-2FDD-11d3-A200-00C04FA3B60C}"/>
+        <validchildid id="{7B2D2D4E-453B-11d3-A208-00C04FA3B60C}"/>
+                <propertyset id="{5C07A8B0-2FDD-11d3-A200-00C04FA3B60C}" name="TrackProperties">
+                        <property id="1" name="Filename" type="1"/>
+                        <property id="2" name="Title" type="1"/>
+                        <property id="3" name="Subtitle" type="1"/>
+                        <property id="4" name="Copyright" type="1"/>
+                        <property id="5" name="FileType" type="1"/>
+                        <property id="6" name="Time" type="1"/>
+                        <property id="7" name="Date" type="1"/>
+                        <property id="8" name="Language" type="1"/>
+                        <property id="9" name="MediaType" type="1"/>
+                        <property id="10" name="PartInSet" type="1"/>
+                        <property id="11" name="EncodedBy" type="1"/>
+                        <property id="12" name="Publisher" type="1"/>
+                        <property id="13" name="TrackNumber" type="1"/>
+                        <property id="14" name="RecordingDates" type="1"/>
+                        <property id="15" name="NetRadioStation" type="1"/>
+                        <property id="16" name="NetRadioOwner" type="1"/>
+                        <property id="17" name="Year" type="1"/>
+                        <property id="18" name="BeatsPerMinute" type="1"/>
+                        <property id="19" name="MusicalKey" type="1"/>
+                        <property id="20" name="LengthInMilliseconds" type="0"/>
+                        <property id="21" name="Album" type="1"/>
+                        <property id="22" name="OriginalAlbum" type="1"/>
+                        <property id="23" name="OriginalFilename" type="1"/>
+                        <property id="24" name="OriginalReleaseYear" type="1"/>
+                        <property id="25" name="FileOwner" type="1"/>
+                        <property id="26" name="Size" type="1"/>
+                        <property id="27" name="ISRC" type="1"/>
+                        <property id="28" name="Software" type="1"/>
+                        <property id="29" name="Rating" type="1"/>
+                        <property id="30" name="Comment" type="1"/>
+                        <property id="31" name="CDID" type="0"/>
+                        <property id="32" name="TOC" type="3"/>
+                        <property id="33" name="Genre" type="3"/>
+                        <property id="34" name="Ripped" type="0"/>
+                        <property id="35" name="OriginalIndex" type="0"/>
+                        <property id="36" name="LastEditedBy" type="1"/>
+                        <property id="37" name="MediaTypeId" type="0"/>
+                        <property id="38" name="Attributes" type="0"/>
+                        <property id="39" name="PlayCount" type="0"/>
+                        <property id="40" name="Bitrate" type="0"/>
+                        <property id="41" name="Protected" type="0"/>
+                        <property id="42" name="CreationTime" type="2"/>
+                        <property id="43" name="LastModifiedTime" type="2"/>
+                </propertyset>
+                <propertyset id="{7F155F3F-3C93-11d3-A206-00C04FA3B60C}" name="TrackDynamicProperties">
+                        <property id="1" name="TrackedLink" type="6"/>
+        </propertyset>
+
+                <propertyset id="{5C07A8B1-2FDD-11d3-A200-00C04FA3B60C}" name="TrackUserProperties" userextended="1">
+        </propertyset>
+        </object>
+
+        <object id="{CCE3C6ED-2FDD-11d3-A200-00C04FA3B60C}" name="Batch">
+                <propertyset id="{CCE3C6EE-2FDD-11d3-A200-00C04FA3B60C}" name="BatchProperties">
+                        <property id="1" name="CDID" type="0"/>
+                        <property id="2" name="NumTracks" type="0"/>
+                        <property id="3" name="TOC" type="3"/>
+                </propertyset>
+        </object>
+
+        <object id="{E398889B-2FDD-11d3-A200-00C04FA3B60C}" name="Link">
+                <propertyset id="{E398889C-2FDD-11d3-A200-00C04FA3B60C}" name="LinkProperties">
+                        <property id="1" name="Name" type="1"/>
+                        <property id="2" name="URL" type="3"/>
+                </propertyset>
+        </object>
+
+        <object id="{7B2D2D4E-453B-11d3-A208-00C04FA3B60C}" name="Picture">
+                <propertyset id="{7B2D2D4F-453B-11d3-A208-00C04FA3B60C}" name="PictureProperties">
+                        <property id="1" name="Caption" type="1"/>
+                        <property id="2" name="URL" type="3"/>
+                        <property id="3" name="TrackedLink" type="6"/>
+                        <property id="4" name="Thumbnail" type="4"/>
+                </propertyset>
+        </object>
+
+    <object id="{64acc773-e1aa-40e7-ac1e-7605a39db9bb}" name="CustomData">
+                <propertyset id="{3dbf5029-a499-4ab5-bd6d-d02237cf8f61}" name="CustomDataProperties">
+                        <property id="1" name="Name" type="1"/>
+                        <property id="2" name="NumericValue" type="0"/>
+                        <property id="3" name="TextValue" type="1"/>
+                        <property id="4" name="DateValue" type="2"/>
+            <property id="5" name="BinaryValue" type="4"/>
+            <property id="6" name="UnicodeTextValue" type="5"/>
+                </propertyset>
+        </object>
+
+    <object id="{f718e02d-9841-4d51-808f-527af59417b7}" name="ChildListEntry">
+                <propertyset id="{39346c92-116d-4caf-91c2-db3ee456282d}" name="ChildListEntryProperties">
+                        <property id="1" name="ObjectType" type="0"/>
+                        <property id="2" name="ObjectInstanceID" type="0"/>
+                        <property id="3" name="ListPosition" type="0"/>
+                        <property id="4" name="ListInstanceID" type="0"/>
+                </propertyset>
+        </object>
+
+</mediaindexscheme>

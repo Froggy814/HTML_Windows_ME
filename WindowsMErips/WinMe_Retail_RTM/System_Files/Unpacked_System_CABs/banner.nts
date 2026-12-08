@@ -1,0 +1,37 @@
+<HTML>
+	<HEAD>
+		<TITLE>Microsoft EPG Banner</TITLE>
+	</HEAD>
+	<BODY
+		LEFTMARGIN=0
+		TOPMARGIN=0
+		BGCOLOR=BLACK
+	>
+		<OBJECT 
+			id=BanPan
+			classid="clsid:A74E7f11-C3D2-11CF-8578-00805FE4809B"
+			BORDER=0
+			VSPACE=0
+			HSPACE=0
+			ALIGN=TOP
+			WIDTH=100%
+			HEIGHT=100%
+		>
+			<PARAM NAME="HourFontName" VALUE="Arial">
+			<PARAM NAME="HourFontSize" VALUE="160">
+			<PARAM NAME="HourFontColor" VALUE=  46963043>
+			<PARAM NAME="MinuteFontName" VALUE="Arial">
+			<PARAM NAME="MinuteFontSize" VALUE="160">
+			<PARAM NAME="MinuteFontColor" VALUE=  46963043>
+			<PARAM NAME="AMPMFontName" VALUE="Arial">
+			<PARAM NAME="AMPMFontSize" VALUE="160">
+			<PARAM NAME="AMPMFontColor" VALUE=  46963043>
+			<PARAM NAME="DayFontName" VALUE="Arial">
+			<PARAM NAME="DayFontSize" VALUE="100">
+			<PARAM NAME="DayFontColor" VALUE=  46963043>
+			<PARAM NAME="LeftClock" VALUE=TRUE>
+			<PARAM NAME="BackgroundColor" VALUE=0>
+			<PARAM NAME="HotColor" VALUE=16777215>
+		</OBJECT>
+	</BODY>
+</HTML>

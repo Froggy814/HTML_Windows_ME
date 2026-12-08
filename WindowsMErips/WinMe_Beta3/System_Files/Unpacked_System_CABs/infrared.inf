@@ -1,0 +1,192 @@
+[Version]
+Layoutfile=layout.inf, layout1.inf, layout2.inf
+Signature="$CHICAGO$"
+Class=Infrared
+ClassGUID={6bdd1fc5-810f-11d0-bec7-08002be2092f}
+Provider=%StrMicrosoft%
+SetupClass=BASE
+DriverVer=03/29/2000
+[BaseWinOptions]
+BaseIrInstall
+[BaseIrInstall]
+CopyFiles = Class_Copy, INF_Copy
+[ClassInstall]
+AddReg = ClassAddReg, ComPort_AddReg, LptPort_AddReg, Generic_AddReg
+ClassOrder=CLASS_ORDER_HID
+[Generic_Install]
+CopyFiles = Driver_Copy, Help_Copy, Ctrl_Panel_Copy
+AddReg = Generic_AddReg, RunKey_AddReg
+DriverVer=03/29/2000
+[ComPort_Install]
+CopyFiles = PortDrv_Copy
+AddReg    = ComPort_AddReg
+DriverVer=03/29/2000
+[LptPort_Install]
+CopyFiles = PortDrv_Copy
+AddReg    = LptPort_AddReg
+DriverVer=03/29/2000
+[CPL_Install]
+CopyFiles=Ctrl_Panel_Copy
+[Uninstall_Infrared]
+DelFiles  = Driver_Copy, Ctrl_Panel_Copy, Help_Copy, PortDrv_Copy
+AddReg    = Uninstall_AddReg
+DelReg    = Uninstall_DelReg
+[Manufacturer]
+%StrMicrosoft%=Microsoft_IR
+%StrVendorNone%=IR2_DONGLE_SUPPORT_SECTION
+[Microsoft_IR]
+%StrIRDevice%=Generic_Install, IRDEVICE
+%StrCOM%=ComPort_Install,Infrared\COM
+%StrLPT%=LptPort_Install,Infrared\LPT
+[IR2_DONGLE_SUPPORT_SECTION]
+%StrESIJetEye%=         ExtSys_INSTALL_SECTION, Infrared\ExtSys
+%StrAIRport9320%=       Adaptec_INSTALL_SECTION, Infrared\Adaptec
+%StrTravelMate%=        TI500_INSTALL_SECTION, Infrared\TI5000
+%StrACTIR200L%=         ACTIR200L_INSTALL_SECTION, Infrared\ACT-IR200L
+%StrACTIR220L%=         ACTIR220L_INSTALL_SECTION, Infrared\ACT-IR220L
+%StrParallax%=          PARALLAX_INSTALL_SECTION, Infrared\Parallax
+%StrPHASIR%=            PHASIR_INSTALL_SECTION, Infrared\PHASIR
+%StrAIRport1000%=       Adaptec_INSTALL_SECTION, Infrared\Adaptec
+[ExtSys_INSTALL_SECTION.hw]
+AddReg = ExtSys_AddReg
+[Adaptec_INSTALL_SECTION.hw]
+AddReg = Adaptec_AddReg
+[TI500_INSTALL_SECTION.hw]
+AddReg = TI500_AddReg
+[ACTIR200L_INSTALL_SECTION.hw]
+AddReg = ACTIR200L_AddReg
+[ACTIR220L_INSTALL_SECTION.hw]
+AddReg = ACTIR220L_AddReg
+[PARALLAX_INSTALL_SECTION.hw]
+AddReg = PARALLAX_AddReg
+[PHASIR_INSTALL_SECTION.hw]
+AddReg = PHASIR_AddReg
+[ExtSys_AddReg]
+HKR,,HardwareID,0,"Infrared\ExtSys"
+[Adaptec_AddReg]
+HKR,,HardwareID,0,"Infrared\Adaptec"
+[TI500_AddReg]
+HKR,,HardwareID,0,"Infrared\TI5000"
+[ACTIR200L_AddReg]
+HKR,,HardwareID,0,"Infrared\ACT-IR200L"
+[ACTIR220L_AddReg]
+HKR,,HardwareID,0,"Infrared\ACT-IR220L"
+[PARALLAX_AddReg]
+HKR,,HardwareID,0,"Infrared\Parallax"
+[PHASIR_AddReg]
+HKR,,HardwareID,0,"Infrared\PHASIR"
+[Generic_Install.hw]
+AddReg = IRDEVICE_AddReg
+[IRDEVICE_AddReg]
+HKR,,HardwareID,0,"IRDEVICE"
+[ControlFlags]
+ExcludeFromSelect=Infrared\COM
+ExcludeFromSelect=Infrared\LPT
+[DestinationDirs]
+Class_Copy             = 11          
+DefaultDestDir         = 11          
+INF_Copy               = 17          
+Help_Copy              = 18          
+[Class_Copy]
+infrared.dll,,,1
+ir_ndi.dll,,,1
+[Driver_Copy]
+ircomm.vxd,,,32
+irenum.vxd,,,32
+irmini.sys,,,32
+[Ctrl_Panel_Copy]
+[Help_Copy]
+infrared.hlp,,,32
+infrared.cnt,,,32
+[PortDrv_Copy]
+ircomm.vxd,,,32
+[INF_Copy]
+infrared.inf
+irmini.inf
+msports.inf
+tos4mu.inf
+tos4mo.inf
+nscirda.inf
+smcirda.inf
+alifir.inf
+wbfirdma.inf
+[ClassAddReg]
+HKR,,,0,%Class.Desc%
+HKR,,Installer,0,infrared.dll
+HKR,,Icon,0,0
+HKR,,SilentInstall,0,1
+[Generic_AddReg]
+HKLM,Enum\INFRARED\KnownDevices,IRMINI,0,"IRMINI"      
+HKLM,Enum\INFRARED\KnownDevices,SIRESI9680,0,"SIRESI9680"
+HKLM,Enum\INFRARED\KnownDevices,SIRAct200,0,"SIRAct200"
+HKLM,Enum\INFRARED\KnownDevices,SIRAct220,0,"SIRAct220"
+HKLM,Enum\INFRARED\KnownDevices,SIRAct220Plus,0,"SIRAct220Plus"
+HKLM,Enum\INFRARED\KnownDevices,SIRAmp,0,"SIRAmp"
+HKLM,Enum\INFRARED\KnownDevices,SIRAdaptec,0,"SIRAdaptec"
+HKLM,Enum\INFRARED\KnownDevices,SIRParallax,0,"SIRParallax"
+HKLM,Enum\INFRARED\KnownDevices,SIRTekram,0,"SIRTekram"
+HKLM,Enum\INFRARED\KnownDevices,SIRPuma,0,"SIRPuma"
+HKLM,Enum\INFRARED\KnownDevices,SIRTemic,0,"SIRTemic"
+HKLM,Enum\INFRARED\KnownDevices,SIRGirbil,0,"SIRGirbil"
+HKR,,DevLoader,0,*configmg
+HKR,,Enumerator,0,irenum.vxd
+[RunKey_AddReg]
+[ComPort_AddReg]
+HKR,,DevLoader,0,*vcomm
+HKR,,Enumerator,0,irenum.vxd
+HKR,,PortDriver,0,ircomm.vxd
+HKR,,PortSubClass,1,01
+[LptPort_AddReg]
+HKR,,DevLoader,0,*vcomm
+HKR,,Enumerator,0,irenum.vxd
+HKR,,PortDriver,0,ircomm.vxd
+HKR,,PortSubClass,1,00
+[Uninstall_AddReg]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,IR3FinishUninstall,0,"RunDll infrared.dll,Uninstall_CleanNetEntries"
+[Uninstall_DelReg]
+HKLM,Enum\Root\Infrared
+HKLM,Software\Microsoft\Windows\CurrentVersion\Uninstall\%Short.Desc%
+HKLM,System\CurrentControlSet\Services\Class\Infrared\0000
+HKLM,System\CurrentControlSet\Services\Class\Infrared\0001
+HKLM,System\CurrentControlSet\Services\Class\Infrared\0002
+HKLM,System\CurrentControlSet\Services\Class\Infrared\0003
+HKLM,System\CurrentControlSet\Services\Class\Infrared\0004
+HKLM,System\CurrentControlSet\Services\Class\Infrared\0005
+HKLM,System\CurrentControlSet\Services\Class\Infrared\0006
+HKLM,System\CurrentControlSet\Services\Class\Infrared\0007
+HKLM,System\CurrentControlSet\Services\Class\Infrared\0008
+HKLM,System\CurrentControlSet\Services\Class\Infrared\0009
+HKLM,System\CurrentControlSet\Services\VxD\Winsock,IrSockets
+HKCU,AppEvents\EventLabels\InfraredBeginCommunication
+HKCU,AppEvents\EventLabels\InfraredBeginDeviceInRange
+HKCU,AppEvents\EventLabels\InfraredEndCommunication
+HKCU,AppEvents\EventLabels\InfraredEndDeviceInRange
+HKCU,AppEvents\EventLabels\InfraredInterrupted
+HKCU,AppEvents\Schemes\Apps\.Default\InfraredBeginCommunication
+HKCU,AppEvents\Schemes\Apps\.Default\InfraredBeginDeviceInRange
+HKCU,AppEvents\Schemes\Apps\.Default\InfraredEndCommunicaton
+HKCU,AppEvents\Schemes\Apps\.Default\InfraredEndDeviceInRange
+HKCU,AppEvents\Schemes\Apps\.Default\InfraredInterrupted
+HKCR,CLSID\{00435ae0-bffb-11cf-a9d8-00aa00423596}
+HKLM,Software\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{00435ae0-bffb-11cf-a9d8-00aa00423596}
+HKLM,Software\Microsoft\Windows\CurrentVersion\Run,IrXfer
+HKCU,AppEvents\EventLabels\InfraredNewFiles
+HKCU,AppEvents\Schemes\Apps\.Default\InfraredNewFiles
+HKLM,Software\Microsoft\Windows\CurrentVersion\Uninstall\IrXfer
+[Strings]
+StrMicrosoft  = "Microsoft"
+StrCOM        = "Infrared Serial (COM) Port"
+StrLPT        = "Infrared Printing (LPT) Port"
+Class.Desc    = "Infrared devices"
+Short.Desc    = "Infrared Communications"
+Infrared.Desc = "Infrared Support for Windows, Version 3.0"
+StrVendorNone = "(legacy serial infrared device)"
+StrESIJetEye    = "JetEye PC Infrared PC Interface (ESI-9680)"
+StrAIRport9320  = "AIRport APA-9320 External Infrared Adapter"
+StrTravelMate   = "TI TravelMate 5000 Laptop"
+StrACTIR200L    = "ACT-IR200L Infrared Wireless Interface"
+StrACTIR220L    = "ACT-IR220L Infrared Wireless Interface"
+StrParallax     = "Parallax LiteLink PRA9500A"
+StrPHASIR       = "AMP PHASIR"
+StrAIRport1000  = "Adaptec AIRport 1000"
+StrIRDevice   = "Infrared Communication Device"

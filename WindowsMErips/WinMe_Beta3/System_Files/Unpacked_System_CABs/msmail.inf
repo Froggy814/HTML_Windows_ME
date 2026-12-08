@@ -1,0 +1,83 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[DestinationDirs]
+BaseDelFilesSys                 = 11                    
+BaseCopyFilesSys                = 11                    
+BaseCopyProgramFiles            = 24,%OEM_PROGRAMF%\%OEM_WINMSG% 
+BaseCopyFilesInf                = 17                    
+MAPIDelFilesEforms              = 10,FORMS              
+MAPIDelFilesWin                 = 25                    
+MAPIDelFilesSys                 = 11                    
+MAPICopyFilesWin                = 10,FORMS\CONFIGS      
+MAPICopyFilesSys                = 11                    
+MAPICopyFilesSysNoRemove        = 11                    
+MAPICopyFilesHelp               = 18                    
+MAPICopyProgramFiles            = 24,%OEM_PROGRAMF%\%OEM_WINMSG% 
+MSFSCopyFilesSys                = 11                    
+[BaseWinOptions]
+RTF_EDIT
+[RTF_EDIT]
+CopyFiles               = BaseCopyFilesSys, BaseCopyFilesInf
+DelFiles                = BaseDelFilesSys
+AddReg                  = BaseAddReg
+DelReg                  = BaseDelReg
+UpdateInis              = BaseUpdateIni
+PerUserInstall          = Base.pui
+[Base.pui]
+GUID = "PerUser_Base"
+DisplayName = %PUI_DESC_MSG%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Base 64 %17%\msmail.inf"
+[PerUser_Base]
+UpdateInis  = BaseUpdateIni
+[BaseUpdateIni]
+control.ini,MMCPL,"mlcfg="
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"        
+setup.ini, group11,, """%MMFMig_Desc%"""                     
+setup.ini, progman.groups,, "desktop=""..\..\%desktop_DESC%"""    
+setup.ini, desktop,,"""%WinMsg_Desc%"""
+setup.ini, progman.groups,, "desktop=""..\..\%desktop_DESC%"""    
+setup.ini, desktop,,Inbox
+setup.ini, progman.groups,, "group0="            
+setup.ini, group0,, """%SendNewMessage%"""
+setup.ini, group0,, """%OpenMailbox%"""
+[BaseAddReg]
+HKLM,Software\Microsoft\Windows\CurrentVersion\DeleteFiles\Desktop,,,%25%\%desktop_DESC%
+HKLM,Software\Microsoft\Windows\CurrentVersion\DeleteFiles\Desktop,microsof.lnk,,"%MlviewROOT_Desc%.lnk"
+HKLM,Software\Microsoft\Windows\CurrentVersion\DeleteFiles\Desktop,microsof.exe,,"%MlviewROOT_Desc%.exe"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\EMAIL,Installed,2,"0"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\MAPI,Installed,2,"0"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\MSFS,Installed,2,"0"
+[BaseDelReg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace\{00020D76-0000-0000-C000-000000000046}"
+HKCR,"CLSID\{00020D76-0000-0000-C000-000000000046}"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents,"EMAIL"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\EMAIL,INF,,"msmail.inf"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\EMAIL,Section,,"EMAIL"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents,"MAPI"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\MAPI,INF,,"msmail.inf"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\MAPI,Section,,"MSMAIL"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents,"MSFS"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\MSFS,INF,,"msmail.inf"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\MSFS,Section,,"MSFS"
+[BaseCopyFilesInf]
+msmail.inf
+[BaseCopyFilesSys]
+riched32.dll,,,32       
+[BaseDelFilesSys]
+mlcfg32.dll
+[Strings]
+MlviewROOT_Desc         = "Windows Messaging"
+SYSTOOLS_DESC           = "Accessories\System Tools"
+MMFMig_Desc             = "Mail File Converter"
+desktop_DESC            = "Desktop"
+SendNewMessage          = "Send New Message"
+OpenMailbox             = "Open Mailbox"
+WinMsg_Desc             = "Inbox"
+OEM_PROGRAMF            = "Progra~1"          
+OEM_WINMSG              = "Window~1"          
+PUI_VERSION             = "4,90,1,1"
+PUI_DESC_MSG            = "Windows Setup - Messaging"

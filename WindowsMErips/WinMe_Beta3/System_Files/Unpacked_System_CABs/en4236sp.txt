@@ -1,0 +1,13 @@
+The latest version of the en4236sp.exe takes two command-line arguements. If
+there is no command-arguement passed when executing this command, the default
+will be used.
+First arguement:  the Crystal System Base Address
+                  - default 0x534
+Second arguement: the Crystal CODEC Control Register Base Address
+                  - default to 0x120
+These two addresses can be located by using the Device Manager.
+
+The default values are good for most machines without the PnP system BIOS. If
+a machine comes with a PnP system BIOS, the addresses needed to be passed in
+when this command is executed.
+

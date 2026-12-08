@@ -1,0 +1,465 @@
+[version]
+LayoutFile  = layout.inf,layout1.inf,layout2.inf
+signature   = "$Windows NT$"
+Class       = Net
+provider    = %MSFT%
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+DriverVer=06/08/2000, 5.00.2170.1
+[Manufacturer]
+%3COM%      = 3COM
+[ControlFlags]
+ExcludeFromSelect    = PCI\VEN_10b7&DEV_9000, \
+                       PCI\VEN_10b7&DEV_9001, \
+                       PCI\VEN_10b7&DEV_9004, \
+                       PCI\VEN_10b7&DEV_9005, \
+                       PCI\VEN_10b7&DEV_9006, \
+                       PCI\VEN_10b7&DEV_900A, \
+                       PCI\VEN_10b7&DEV_9050, \
+                       PCI\VEN_10b7&DEV_9051, \
+                       PCI\VEN_10b7&DEV_9055, \
+                       PCI\VEN_10b7&DEV_9058, \
+                       PCI\VEN_10b7&DEV_905A, \
+                       PCI\VEN_10b7&DEV_9200, \
+                       PCI\VEN_10b7&DEV_9050&SUBSYS_FFFF0082, \
+                       PCI\VEN_10b7&DEV_9050&SUBSYS_FFFF008D, \
+                       PCI\VEN_10b7&DEV_9055&SUBSYS_905510b7, \
+                       PCI\VEN_10b7&DEV_9200&SUBSYS_100010b7
+[3COM]
+%900TPO.DeviceDesc%  = EL90X.900TPO.NDI,   PCI\VEN_10b7&DEV_9000 
+%900C.DeviceDesc%    = EL90X.900C.NDI,     PCI\VEN_10b7&DEV_9001 
+%905T4.DeviceDesc%   = EL90X.905T4.NDI,	   PCI\VEN_10b7&DEV_9051 
+%905TX.DeviceDesc%   = EL90X.905TX.NDI,	   PCI\VEN_10b7&DEV_9050 
+%900BTPO.DeviceDesc% = EL90BC.900BTPO.NDI, PCI\VEN_10b7&DEV_9004 
+%900BC.DeviceDesc%   = EL90BC.900BC.NDI,   PCI\VEN_10b7&DEV_9005 
+%900BTPC.DeviceDesc% = EL90BC.900BTPC.NDI, PCI\VEN_10b7&DEV_9006 
+%900BFL.DeviceDesc%  = EL90BC.900BFL.NDI,  PCI\VEN_10b7&DEV_900A 
+%905CDLX.DeviceDesc% = EL90BC.905CDLX.NDI, PCI\VEN_10b7&DEV_9058
+%905BFX.DeviceDesc%  = EL90BC.905BFX.NDI,  PCI\VEN_10b7&DEV_905A 
+%905BTX.DeviceDesc%  = EL90BC.905BTX.NDI,  PCI\VEN_10b7&DEV_9055&SUBSYS_905510B7
+%905CTX.DeviceDesc%  = EL90BC.905CTX.NDI,  PCI\VEN_10b7&DEV_9200&SUBSYS_100010B7
+%9200LOM.DeviceDesc% = EL90BC.905CTX.NDI,  PCI\VEN_10b7&DEV_9200
+%9055LOM.DeviceDesc% = EL90BC.905BTX.NDI,  PCI\VEN_10b7&DEV_9055
+[EL90X.900TPO.ndi]
+AddReg          = EL90X.reg, EL90X.params, EL90X.params.media.tp
+CopyFiles       = EL90X.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90X.900TPO.ndi.Services]
+AddService      = EL90X, 2, EL90X.Service, EL90X.EventLog
+[EL90X.900C.ndi]
+AddReg          = EL90X.reg, EL90X.params, EL90X.params.media.combo
+CopyFiles       = EL90X.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90X.900C.ndi.Services]
+AddService      = EL90X, 2, EL90X.Service, EL90X.EventLog
+[EL90X.905T4.ndi]
+AddReg          = EL90X.reg, EL90X.params, EL90X.params.media.t4
+CopyFiles       = EL90X.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90X.905T4.ndi.Services]
+AddService      = EL90X, 2, EL90X.Service, EL90X.EventLog
+[EL90X.905TX.ndi]
+AddReg          = EL90X.reg, EL90X.params, EL90X.params.media.tx
+CopyFiles       = EL90X.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90X.905TX.ndi.Services]
+AddService      = EL90X, 2, EL90X.Service, EL90X.EventLog
+[EL90BC.900BTPO.ndi.ntalpha]
+AddReg          = EL90X.reg, EL90X.params, EL90X.params.media.tp
+CopyFiles       = EL90X.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.900BTPO.ndi.ntalpha.Services]
+AddService      = EL90X, 2, EL90X.Service, EL90X.EventLog
+[EL90BC.900BC.ndi.ntalpha]
+AddReg          = EL90X.reg, EL90X.params, EL90X.params.media.combo
+CopyFiles       = EL90X.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.900BC.ndi.ntalpha.Services]
+AddService      = EL90X, 2, EL90X.Service, EL90X.EventLog
+[EL90BC.900BTPC.ndi.ntalpha]
+AddReg          = EL90X.reg, EL90X.params, EL90X.params.media.tpc
+CopyFiles       = EL90X.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.900BTPC.ndi.ntalpha.Services]
+AddService      = EL90X, 2, EL90X.Service, EL90X.EventLog
+[EL90BC.900BFL.ndi.ntalpha]
+AddReg          = EL90X.reg, EL90X.params, EL90X.params.media.fl
+CopyFiles       = EL90X.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.900BFL.ndi.ntalpha.Services]
+AddService      = EL90X, 2, EL90X.Service, EL90X.EventLog
+[EL90BC.905CDLX.ndi.ntalpha]
+AddReg          = EL90X.reg, EL90X.params, EL90X.params.media.cdlx
+CopyFiles       = EL90X.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.905CDLX.ndi.ntalpha.Services]
+AddService      = EL90X, 2, EL90X.Service, EL90X.EventLog
+[EL90BC.905BFX.ndi.ntalpha]
+AddReg          = EL90X.reg, EL90X.params, EL90X.params.media.fx
+CopyFiles       = EL90X.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.905BFX.ndi.ntalpha.Services]
+AddService      = EL90X, 2, EL90X.Service, EL90X.EventLog
+[EL90BC.905BTX.ndi.ntalpha]
+AddReg          = EL90X.reg, EL90X.params, EL90X.params.media
+CopyFiles       = EL90X.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.905BTX.ndi.ntalpha.Services]
+AddService      = EL90X, 2, EL90X.Service, EL90X.EventLog
+[EL90BC.905CTX.ndi.ntalpha]
+AddReg          = EL90X.reg, EL90X.params, EL90X.params.media.tx
+CopyFiles       = EL90X.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.905CTX.ndi.ntalpha.Services]
+AddService      = EL90X, 2, EL90X.Service, EL90X.EventLog
+[EL90BC.900BTPO.ndi.ntx86]
+AddReg          = EL90BC.reg, EL90BC.params, EL90BC.params.media.tpo
+CopyFiles       = EL90BC.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.900BTPO.ndi.ntx86.Services]
+AddService      = EL90BC, 2, EL90BC.Service, EL90BC.EventLog
+[EL90BC.900BC.ndi.ntx86]
+AddReg          = EL90BC.reg, EL90BC.params, EL90BC.params.media.bc
+CopyFiles       = EL90BC.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.900BC.ndi.ntx86.Services]
+AddService      = EL90BC, 2, EL90BC.Service, EL90BC.EventLog
+[EL90BC.900BTPC.ndi.ntx86]
+AddReg          = EL90BC.reg, EL90BC.params, EL90BC.params.media.tpc
+CopyFiles       = EL90BC.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.900BTPC.ndi.ntx86.Services]
+AddService      = EL90BC, 2, EL90BC.Service, EL90BC.EventLog
+[EL90BC.900BFL.ndi.ntx86]
+AddReg          = EL90BC.reg, EL90BC.params, EL90BC.params.media.fl
+CopyFiles       = EL90BC.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.900BFL.ndi.ntx86.Services]
+AddService      = EL90BC, 2, EL90BC.Service, EL90BC.EventLog
+[EL90BC.905CDLX.ndi.ntx86]
+AddReg          = EL90BC.reg, EL90BC.params, EL90BC.params.media.cdlx
+CopyFiles       = EL90BC.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.905CDLX.ndi.ntx86.Services]
+AddService      = EL90BC, 2, EL90BC.Service, EL90BC.EventLog
+[EL90BC.905BFX.ndi.ntx86]
+AddReg          = EL90BC.reg, EL90BC.params, EL90BC.params.media.fx
+CopyFiles       = EL90BC.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.905BFX.ndi.ntx86.Services]
+AddService      = EL90BC, 2, EL90BC.Service, EL90BC.EventLog
+[EL90BC.905BTX.ndi.ntx86]
+AddReg          = EL90BC.reg, EL90BC.params, EL90BC.params.media.tx
+CopyFiles       = EL90BC.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.905BTX.ndi.ntx86.Services]
+AddService      = EL90BC, 2, EL90BC.Service, EL90BC.EventLog
+[EL90BC.905CTX.ndi.ntx86]
+AddReg          = EL90BC.reg, EL90BC.params, EL90BC.params.media.tx
+CopyFiles       = EL90BC.CopyFiles
+Characteristics = 0x84
+BusType         = 5
+DriverVer=06/08/2000
+[EL90BC.905CTX.ndi.ntx86.Services]
+AddService      = EL90BC, 2, EL90BC.Service, EL90BC.EventLog
+[EL90X.params]
+HKR, Ndi\params\8021psupport,         ParamDesc,       0, %8021p%
+HKR, Ndi\params\8021psupport,         type,            0, "enum"
+HKR, Ndi\params\8021psupport,         default,         0, "DISABLE"
+HKR, Ndi\params\8021psupport\enum,    ENABLE,          0, %ENABLE%
+HKR, Ndi\params\8021psupport\enum,    DISABLE,         0, %DISABLE%
+HKR, Ndi\params\flowcontrol,          ParamDesc,       0, %flowcontrol% 
+HKR, Ndi\params\flowcontrol,          type,            0, "enum"
+HKR, Ndi\params\flowcontrol,          default,         0, "ENABLE"
+HKR, Ndi\params\flowcontrol\enum,     ENABLE,          0, %ENABLE%
+HKR, Ndi\params\flowcontrol\enum,     DISABLE,         0, %DISABLE%
+HKR, NDI\params\NetworkAddress,           ParamDesc,      0, %NetworkAddress%
+HKR, NDI\params\NetworkAddress,           type,           0, "edit"
+HKR, NDI\params\NetworkAddress,           LimitText,      0, "12"
+HKR, NDI\params\NetworkAddress,           UpperCase,      0, "1"
+HKR, NDI\params\NetworkAddress,           default,        0, " "
+HKR, NDI\params\NetworkAddress,           optional,       0, "1"
+[EL90X.params.media.tx]
+HKR, Ndi\params\media,                ParamDesc,       0, %media_type%
+HKR, Ndi\params\media,                type,            0, "enum"
+HKR, Ndi\params\media,                default,         0, "HardwareDefault"
+HKR, Ndi\params\media\enum,           HardwareDefault, 0, %media_default%
+HKR, Ndi\params\media\enum,           AUTO,            0, %media_auto%
+HKR, Ndi\params\media\enum,           10FULL,          0, %media_10_full%
+HKR, Ndi\params\media\enum,           10HALF,          0, %media_10_half%
+HKR, Ndi\params\media\enum,           100FULL,         0, %media_100_full%
+HKR, Ndi\params\media\enum,           100HALF,         0, %media_100_half%
+[EL90X.params.media.tp]
+HKR, Ndi\params\media,                ParamDesc,       0, %media_type%
+HKR, Ndi\params\media,                type,            0, "enum"
+HKR, Ndi\params\media,                default,         0, "HardwareDefault"
+HKR, Ndi\params\media\enum,           HardwareDefault, 0, %media_default%
+HKR, Ndi\params\media\enum,           AUTO,            0, %media_auto%
+HKR, Ndi\params\media\enum,           10FULL,          0, %media_10_full%
+HKR, Ndi\params\media\enum,           10HALF,          0, %media_10_half%
+[EL90X.params.media.tpc]
+HKR, Ndi\params\media,                ParamDesc,       0, %media_type%
+HKR, Ndi\params\media,                type,            0, "enum"
+HKR, Ndi\params\media,                default,         0, "HardwareDefault"
+HKR, Ndi\params\media\enum,           HardwareDefault, 0, %media_default%
+HKR, Ndi\params\media\enum,           AUTO,            0, %media_auto%
+HKR, Ndi\params\media\enum,           10FULL,          0, %media_10_full%
+HKR, Ndi\params\media\enum,           10HALF,          0, %media_10_half%
+HKR, Ndi\params\media\enum,           10BASE2,         0, %media_10Base2%
+[EL90X.params.media.combo]
+HKR, Ndi\params\media,                ParamDesc,       0, %media_type%
+HKR, Ndi\params\media,                type,            0, "enum"
+HKR, Ndi\params\media,                default,         0, "HardwareDefault"
+HKR, Ndi\params\media\enum,           HardwareDefault, 0, %media_default%
+HKR, Ndi\params\media\enum,           AUTO,            0, %media_auto%
+HKR, Ndi\params\media\enum,           10FULL,          0, %media_10_full%
+HKR, Ndi\params\media\enum,           10HALF,          0, %media_10_half%
+HKR, Ndi\params\media\enum,           10BASE2,         0, %media_10Base2%
+HKR, Ndi\params\media\enum,           10AUI,           0, %media_10AUI%
+[EL90X.params.media.cdlx]
+HKR, Ndi\params\media,                ParamDesc,       0, %media_type%
+HKR, Ndi\params\media,                type,            0, "enum"
+HKR, Ndi\params\media,                default,         0, "HardwareDefault"
+HKR, Ndi\params\media\enum,           HardwareDefault, 0, %media_default%
+HKR, Ndi\params\media\enum,           AUTO,            0, %media_auto%
+HKR, Ndi\params\media\enum,           100FULL,         0, %media_100_full%
+HKR, Ndi\params\media\enum,           100HALF,         0, %media_100_half%
+HKR, Ndi\params\media\enum,           10FULL,          0, %media_10_full%
+HKR, Ndi\params\media\enum,           10HALF,          0, %media_10_half%
+HKR, Ndi\params\media\enum,           10BASE2,         0, %media_10Base2%
+HKR, Ndi\params\media\enum,           10AUI,           0, %media_10AUI%
+[EL90X.params.media.t4]
+HKR, Ndi\params\media,                ParamDesc,       0, %media_type%
+HKR, Ndi\params\media,                type,            0, "enum"
+HKR, Ndi\params\media,                default,         0, "HardwareDefault"
+HKR, Ndi\params\media\enum,           HardwareDefault, 0, %media_default%
+HKR, Ndi\params\media\enum,           AUTO,            0, %media_auto%
+HKR, Ndi\params\media\enum,           10FULL,          0, %media_10_full%
+HKR, Ndi\params\media\enum,           10HALF,          0, %media_10_half%
+HKR, Ndi\params\media\enum,           100HALF,         0, %media_100_half%
+[EL90X.params.media.fl]
+HKR, Ndi\params\media,                ParamDesc,       0, %media_type%
+HKR, Ndi\params\media,                type,            0, "enum"
+HKR, Ndi\params\media,                default,         0, "HardwareDefault"
+HKR, Ndi\params\media\enum,           HardwareDefault, 0, %media_default%
+HKR, Ndi\params\media\enum,           AUTO,            0, %media_auto%
+HKR, Ndi\params\media\enum,           10FULL,          0, %media_10_full%
+HKR, Ndi\params\media\enum,           10HALF,          0, %media_10_half%
+[EL90X.params.media.fx]
+HKR, Ndi\params\media,                ParamDesc,       0, %media_type%
+HKR, Ndi\params\media,                type,            0, "enum"
+HKR, Ndi\params\media,                default,         0, "HardwareDefault"
+HKR, Ndi\params\media\enum,           HardwareDefault, 0, %media_default%
+HKR, Ndi\params\media\enum,           AUTO,            0, %media_auto%
+HKR, Ndi\params\media\enum,           100FULL,         0, %media_100_full%
+HKR, Ndi\params\media\enum,           100HALF,         0, %media_100_half%
+[EL90BC.params]
+HKR, Ndi\params\8021psupport,         ParamDesc,       0, %8021p%
+HKR, Ndi\params\8021psupport,         type,            0, "enum"
+HKR, Ndi\params\8021psupport,         default,         0, "DISABLE"
+HKR, Ndi\params\8021psupport\enum,    ENABLE,          0, %ENABLE%
+HKR, Ndi\params\8021psupport\enum,    DISABLE,         0, %DISABLE%
+HKR, Ndi\params\flowcontrol,          ParamDesc,       0, %flowcontrol% 
+HKR, Ndi\params\flowcontrol,          type,            0, "enum"
+HKR, Ndi\params\flowcontrol,          default,         0, "ENABLE"
+HKR, Ndi\params\flowcontrol\enum,     ENABLE,          0, %ENABLE%
+HKR, Ndi\params\flowcontrol\enum,     DISABLE,         0, %DISABLE%
+HKR, Ndi\params\RxChecksum,           ParamDesc,       0, %rx_checksum%
+HKR, Ndi\params\RxChecksum,           type,            0, "enum"
+HKR, Ndi\params\RxChecksum,           default,         0, "ENABLE"
+HKR, Ndi\params\RxChecksum\enum,      ENABLE,          0, %ENABLE%
+HKR, Ndi\params\RxChecksum\enum,      DISABLE,         0, %DISABLE%
+HKR, Ndi\params\TxChecksum,           ParamDesc,       0, %tx_checksum%
+HKR, Ndi\params\TxChecksum,           type,            0, "enum"
+HKR, Ndi\params\TxChecksum,           default,         0, "ENABLE"
+HKR, Ndi\params\TxChecksum\enum,      ENABLE,          0, %ENABLE%
+HKR, Ndi\params\TxChecksum\enum,      DISABLE,         0, %DISABLE%
+HKR, Ndi\params\Duplexmode,           ParamDesc,       0, %DuplexMode%
+HKR, Ndi\params\Duplexmode,           type,            0, "enum"
+HKR, Ndi\params\Duplexmode,           default,         0, "HardwareDefault"
+HKR, Ndi\params\Duplexmode\enum,      HardwareDefault, 0, %media_default%
+HKR, Ndi\params\Duplexmode\enum,      HalfDuplex,      0, %HalfDuplex%
+HKR, Ndi\params\Duplexmode\enum,      FullDuplex,      0, %FullDuplex%
+HKR, NDI\params\NetworkAddress,           ParamDesc,      0, %NetworkAddress%
+HKR, NDI\params\NetworkAddress,           type,           0, "edit"
+HKR, NDI\params\NetworkAddress,           LimitText,      0, "12"
+HKR, NDI\params\NetworkAddress,           UpperCase,      0, "1"
+HKR, NDI\params\NetworkAddress,           default,        0, " "
+HKR, NDI\params\NetworkAddress,           optional,       0, "1"
+[EL90BC.params.media.tx]
+HKR, Ndi\params\MediaSelect,          ParamDesc,       0, %media_type%
+HKR, Ndi\params\MediaSelect,          type,            0, "enum"
+HKR, Ndi\params\MediaSelect,          default,         0, "HardwareDefault"
+HKR, Ndi\params\MediaSelect\enum,     HardwareDefault, 0, %media_default%
+HKR, Ndi\params\MediaSelect\enum,     AUTOSELECT,      0, %media_auto%
+HKR, Ndi\params\MediaSelect\enum,     100BASETX,       0, %media_100BaseTx%
+HKR, Ndi\params\MediaSelect\enum,     10BASET,         0, %media_10BaseTx%
+[EL90BC.params.media.tpo]
+HKR, Ndi\params\MediaSelect,          ParamDesc,       0, %media_type%
+HKR, Ndi\params\MediaSelect,          type,            0, "enum"
+HKR, Ndi\params\MediaSelect,          default,         0, "HardwareDefault"
+HKR, Ndi\params\MediaSelect\enum,     HardwareDefault, 0, %media_default%
+HKR, Ndi\params\MediaSelect\enum,     AUTOSELECT,      0, %media_auto%
+HKR, Ndi\params\MediaSelect\enum,     10BASET,         0, %media_10BaseTx%
+[EL90BC.params.media.tpc]
+HKR, Ndi\params\MediaSelect,          ParamDesc,       0, %media_type%
+HKR, Ndi\params\MediaSelect,          type,            0, "enum"
+HKR, Ndi\params\MediaSelect,          default,         0, "HardwareDefault"
+HKR, Ndi\params\MediaSelect\enum,     HardwareDefault, 0, %media_default%
+HKR, Ndi\params\MediaSelect\enum,     AUTOSELECT,      0, %media_auto%
+HKR, Ndi\params\MediaSelect\enum,     10BASET,         0, %media_10BaseTx%
+HKR, Ndi\params\MediaSelect\enum,     10BASE2,         0, %media_10Base2%
+[EL90BC.params.media.bc]
+HKR, Ndi\params\MediaSelect,          ParamDesc,       0, %media_type%
+HKR, Ndi\params\MediaSelect,          type,            0, "enum"
+HKR, Ndi\params\MediaSelect,          default,         0, "HardwareDefault"
+HKR, Ndi\params\MediaSelect\enum,     HardwareDefault, 0, %media_default%
+HKR, Ndi\params\MediaSelect\enum,     AUTOSELECT,      0, %media_auto%
+HKR, Ndi\params\MediaSelect\enum,     10BASET,         0, %media_10BaseTx%
+HKR, Ndi\params\MediaSelect\enum,     10BASE2,         0, %media_10Base2%
+HKR, Ndi\params\MediaSelect\enum,     10AUI,           0, %media_10AUI%
+[EL90BC.params.media.cdlx]
+HKR, Ndi\params\MediaSelect,          ParamDesc,       0, %media_type%
+HKR, Ndi\params\MediaSelect,          type,            0, "enum"
+HKR, Ndi\params\MediaSelect,          default,         0, "HardwareDefault"
+HKR, Ndi\params\MediaSelect\enum,     HardwareDefault, 0, %media_default%
+HKR, Ndi\params\MediaSelect\enum,     AUTOSELECT,      0, %media_auto%
+HKR, Ndi\params\MediaSelect\enum,     100BASETX,       0, %media_100BaseTx%
+HKR, Ndi\params\MediaSelect\enum,     10BASET,         0, %media_10BaseTx%
+HKR, Ndi\params\MediaSelect\enum,     10BASE2,         0, %media_10Base2%
+HKR, Ndi\params\MediaSelect\enum,     10AUI,           0, %media_10AUI%
+[EL90BC.params.media.fx]
+HKR, Ndi\params\MediaSelect,          ParamDesc,       0, %media_type%
+HKR, Ndi\params\MediaSelect,          type,            0, "enum"
+HKR, Ndi\params\MediaSelect,          default,         0, "HardwareDefault"
+HKR, Ndi\params\MediaSelect\enum,     HardwareDefault, 0, %media_default%
+HKR, Ndi\params\MediaSelect\enum,     AUTOSELECT,      0, %media_auto%
+HKR, Ndi\params\MediaSelect\enum,     100BASEFX,       0, %media_100BaseFx%
+[EL90BC.params.media.fl]
+HKR, Ndi\params\MediaSelect,          ParamDesc,       0, %media_type%
+HKR, Ndi\params\MediaSelect,          type,            0, "enum"
+HKR, Ndi\params\MediaSelect,          default,         0, "HardwareDefault"
+HKR, Ndi\params\MediaSelect\enum,     HardwareDefault, 0, %media_default%
+HKR, Ndi\params\MediaSelect\enum,     AUTOSELECT,      0, %media_auto%
+HKR, Ndi\params\MediaSelect\enum,     10BASEFL,        0, %media_10BaseFl%
+[EL90X.reg]
+HKR, Ndi,               Service,    0, "EL90X"
+HKR, Ndi\Interfaces,    UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces,    LowerRange, 0, "ethernet"
+[EL90X.Service]
+DisplayName     = %EL90X.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\el90xnd5.sys
+LoadOrderGroup  = NDIS
+[EL90X.EventLog]
+AddReg = EL90X.AddEventLog.reg
+[EL90X.AddEventLog.reg]
+HKR,, EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll"
+HKR,, TypesSupported,   0x00010001, 7
+[EL90BC.reg]
+HKR, Ndi,               Service,    0, "EL90XBC"
+HKR, Ndi\Interfaces,    UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces,    LowerRange, 0, "ethernet"
+[el90BC.Service]
+DisplayName     = %el90BC.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\el90xbc5.sys
+LoadOrderGroup  = NDIS
+[el90bc.EventLog]
+AddReg = el90bc.AddEventLog.reg
+[el90bc.AddEventLog.reg]
+HKR,, EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll"
+HKR,, TypesSupported,   0x00010001, 7
+[EL90x.CopyFiles]
+el90xnd5.sys,,,2
+[EL90bc.CopyFiles]
+el90xbc5.sys,,,2
+[DestinationDirs]
+el90x.CopyFiles  = 12
+el90bc.CopyFiles = 12
+[strings]
+MSFT                   = "Microsoft"
+3COM                   = "3Com"
+flowcontrol            = "Flow Control"
+NO                     = "No"
+YES                    = "Yes"
+DISABLE                = "Disable"
+ENABLE                 = "Enable"
+HalfDuplex             = "Half Duplex"
+FullDuplex             = "Full Duplex"
+8021p                  = "802.1p Support"
+DuplexMode             = "Duplex Mode"
+media_type             = "Media Type"
+media_default          = "Hardware Default"
+media_auto             = "Auto Select"
+media_10_full          = "10 Mbps Full-Duplex"
+media_10_half          = "10 Mbps Half-Duplex"
+media_100_full         = "100 Mbps Full-Duplex"
+media_100_half         = "100 Mbps Half-Duplex"
+media_100BaseTx	       = "100BaseTx"
+media_100BaseFx        = "100BaseFx"
+media_10BaseTx         = "10BaseTx"
+media_10BaseFl         = "10BaseFl"
+media_10Base2          = "10Base2"
+media_10AUI            = "10AUI"
+HardwareDefault        = "Hardware Default"
+NetworkAddress         = "Network Address"
+rx_checksum            = "Rx Checksum Offload"
+tx_checksum            = "Tx Checksum Offload"
+900TPO.DeviceDesc      = "3Com EtherLink XL PCI TPO NIC (3C900-TPO)"
+900C.DeviceDesc        = "3Com EtherLink XL PCI Combo NIC (3C900-COMBO)"
+905TX.DeviceDesc       = "3Com EtherLink XL 10/100 PCI NIC (3C905-TX)"
+905T4.DeviceDesc       = "3Com EtherLink XL 10/100 PCI T4 NIC (3C905-T4)"
+900BTPO.DeviceDesc     = "3Com EtherLink XL PCI TPO NIC (3C900B-TPO)"
+900BC.DeviceDesc       = "3Com EtherLink XL PCI Combo NIC (3C900B-COMBO)"
+900BTPC.DeviceDesc     = "3Com EtherLink XL PCI TPC NIC (3C900B-TPC)"
+900BFL.DeviceDesc      = "3Com EtherLink XL PCI Fiber NIC (3C900B-FL)"
+905BTX.DeviceDesc      = "3Com EtherLink XL 10/100 PCI TX NIC (3C905B-TX)"
+905BFX.DeviceDesc      = "3Com EtherLink XL 100 PCI Fiber NIC (3C905B-FX)"
+905CDLX.DeviceDesc     = "3Com EtherLink XL 10/100 PCI Combo NIC (3C905B-COMBO)"
+905CTX.DeviceDesc      = "3Com EtherLink XL 10/100 PCI For Complete PC Management NIC (3C905C-TX)"
+9200LOM.DeviceDesc     = "3Com 3C920 Integrated Fast Ethernet Controller (3C905C-TX Compatible)"
+9055LOM.DeviceDesc     = "3Com 3C918 Integrated Fast Ethernet Controller (3C905B-TX Compatible)"
+el90x.Service.DispName  = "3Com EtherLink XL Adapter Driver"
+el90bc.Service.DispName = "3Com EtherLink XL B/C Adapter Driver"

@@ -1,0 +1,128 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+provider=%V_MS%
+Class=MultiFunction
+ClassGUID={4d36e971-e325-11ce-bfc1-08002be10318}
+DriverVer=06/08/2000
+[Manufacturer]
+%V_OSITECH%=OSITECH
+[OSITECH]
+%OtcethJOD%  = OtcethJOD1.mf,PCMCIA\OSITECH-TRUMPCARD:JACK_OF_DIAMONDS_MODEM+ETHERNET-6F27
+%OtcethJOD%  = OtcethJOD1.mf,PCMCIA\OSITECH-TRUMPCARD:JACK_OF_DIAMONDS_MODEM+ETHERNET-6C0B
+%OtcethJOD%  = OtcethJOD1.mf,PCMCIA\OSITECH-TRUMPCARD:JACK_OF_DIAMONDS_MODEM+ETHERNET-6E5D
+%OtcethJOD%  = OtcethJOD2.mf,PCMCIA\OSITECH-TRUMPCARD:JACK_OF_DIAMONDS_MODEM+ETHERNET-27EF
+[OtcethJOD1.mf]
+AddReg=StandardMF.Reg,ADDREG_OSITECH.reg
+CopyFiles=OTCETH.ndis3.CopyFiles
+DriverVer=06/08/2000
+[OtcethJOD1.mf.HW]
+Addreg=OtcethJOD1.mf.RegHW
+[OtcethJOD1.mf.RegHW]
+HKR,Child0000,HardwareID,,MF\OSITECHJOD_DEV0
+HKR,Child0000,ResourceMap,1,00,02
+HKR,Child0001,HardwareID,,MF\OSITECHJOD_DEV1
+HKR,Child0001,ResourceMap,1,01,02
+[OtcethJOD2.mf]
+AddReg=StandardMF.Reg,ADDREG_OSITECH.reg
+DriverVer=06/08/2000
+[OtcethJOD2.mf.HW]
+Addreg=OtcethJOD2.mf.RegHW
+[OtcethJOD2.mf.RegHW]
+HKR,Child0000,HardwareID,,MF\OSITECHJOD_DEV2
+HKR,Child0000,ResourceMap,1,00,02
+HKR,Child0001,HardwareID,,MF\OSITECHJOD_DEV1
+HKR,Child0001,ResourceMap,1,01,02
+[StandardMF.Reg]
+HKR,,DevLoader,,*CONFIGMG
+HKR,,Enumerator,,*CONFIGMG
+HKR,,CMDrivFlags,01,03,00,00,00
+[ADDREG_OSITECH.reg]
+HKR,Override,0000,1, \
+00,04,00,00, \
+00,00,00,00, \
+48,00,00,00, \         
+02,00,00,00, \         
+04,00, \               
+0C,00, \               
+00,00, \               
+00,00, \               
+00,00, \               
+00, \                  
+00, \                  
+F8,FF, \               
+08,00, \               
+F8,03, \               
+FF,03, \               
+00,00, \               
+00, \                  
+00, \                  
+F8,FF, \               
+08,00, \               
+F8,02, \               
+FF,02, \               
+00,00, \               
+00, \                  
+00, \                  
+F8,FF, \               
+08,00, \               
+E8,03, \               
+EF,03, \               
+00,00, \               
+00, \                  
+00, \                  
+F8,FF, \               
+08,00, \               
+E8,02, \               
+EF,02, \               
+00,00, \               
+00, \                  
+00, \                  
+00,00,00,00, \         
+24,00,00,00, \         
+02,00,00,00, \         
+01,00, \               
+0C,00, \               
+00,00, \               
+00,00, \               
+00,00, \               
+00, \                  
+00, \                  
+C0,FF, \               
+20,00, \               
+00,02, \               
+FF,FF, \               
+00,00, \               
+00, \                  
+00, \                  
+40,00,00,00, \         
+14,00,00,00, \         
+04,00,00,00, \         
+00,00, \               
+00,00, \               
+FF,FF, \               
+00,00, \               
+20,00,00,00, \         
+19,00,00,00, \         
+7C,89,00,00, \         
+00,00, \               
+02,00, \               
+32, \                  
+00, \                  
+00, \                  
+02, \                  
+00,08,00,00, \         
+08, \                  
+01, \                  
+00, \                  
+63, \                  
+0F, \                  
+00,00,00,00
+[OTCETH.ndis3.CopyFiles]
+otceth.vxd
+[DestinationDirs]
+OTCETH.ndis3.CopyFiles = 11   
+[Strings]
+V_MS="Microsoft"
+V_OSITECH="Ositech"
+OtcethJOD="Ositech Jack of Diamonds Multi-function Trumpcard"

@@ -1,0 +1,305 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature=$CHICAGO$
+Class=Net
+provider=%V_MS%
+DriverVer=06/08/2000
+[Manufacturer]
+%V_COMPAQ%=Compaq
+[Compaq]
+%PCI\VEN_0E11&DEV_F130.DeviceDesc%=NetFlex3.ndi, PCI\VEN_0E11&DEV_F130 
+%PCI\VEN_0E11&DEV_F150.DeviceDesc%=NF3-F150.ndi, PCI\VEN_0E11&DEV_F150 
+%PCI\VEN_0E11&DEV_AE34.DeviceDesc%=NF3-AE34.ndi, PCI\VEN_0E11&DEV_AE34 
+%PCI\VEN_0E11&DEV_AE32.DeviceDesc%=NF3-AE32.ndi, PCI\VEN_0E11&DEV_AE32 
+%PCI\VEN_0E11&DEV_AE35.DeviceDesc%=NF3-AE35.ndi, PCI\VEN_0E11&DEV_AE35 
+%PCI\VEN_0E11&DEV_AE40.DeviceDesc%=NF3-AE40.ndi, PCI\VEN_0E11&DEV_AE40 
+%PCI\VEN_0E11&DEV_AE43.DeviceDesc%=NF3-AE43.ndi, PCI\VEN_0E11&DEV_AE43 
+%PCI\VEN_0E11&DEV_B011.DeviceDesc%=NF3-B011.ndi, PCI\VEN_0E11&DEV_B011 
+%PCI\VEN_0E11&DEV_B012.DeviceDesc%=NF3-B012.ndi, PCI\VEN_0E11&DEV_B012 
+%*CPQF120.DeviceDesc%=*CPQF120.ndi, *CPQF120			       
+%*CPQF140.DeviceDesc%=*CPQF140.ndi, *CPQF140			       
+[NetFlex3.ndi]
+AddReg=NetFlex3.ndi.reg,NetFlex3P.ndi.reg,NetFlex3.ndi.parm
+DriverVer=06/08/2000
+[NetFlex3P.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_0E11&DEV_F130"
+[NF3-F150.ndi]
+AddReg=NetFlex3.ndi.reg,NF3-F150.ndi.reg,NetFlex3.ndi.parm
+DriverVer=06/08/2000
+[NF3-F150.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_0E11&DEV_F150"
+[NF3-AE34.ndi]
+AddReg=NetFlex3.ndi.reg,NF3-AE34.ndi.reg,NF3-AE34.ndi.parm
+DriverVer=06/08/2000
+[NF3-AE34.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_0E11&DEV_AE34"
+[NF3-AE32.ndi]
+AddReg=NetFlex3.ndi.reg,NF3-AE32.ndi.reg,NF3-AE32.ndi.parm
+DriverVer=06/08/2000
+[NF3-AE32.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_0E11&DEV_AE32"
+[NF3-AE35.ndi]
+AddReg=NetFlex3.ndi.reg,NF3-AE35.ndi.reg,NF3-AE35.ndi.parm
+DriverVer=06/08/2000
+[NF3-AE35.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_0E11&DEV_AE35"
+[NF3-AE43.ndi]
+AddReg=NetFlex3.ndi.reg,NF3-AE43.ndi.reg,NF3-AE43.ndi.parm
+DriverVer=06/08/2000
+[NF3-AE43.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_0E11&DEV_AE43"
+[NF3-AE40.ndi]
+AddReg=NetFlex3.ndi.reg,NF3-AE40.ndi.reg,NF3-AE32.ndi.parm
+DriverVer=06/08/2000
+[NF3-AE40.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_0E11&DEV_AE40"
+[*CPQF120.ndi]
+AddReg=*CPQF120.ndi.reg,NetFlex3.ndi.reg,NetFlex3.ndi.parm
+DriverVer=06/08/2000
+[*CPQF120.ndi.reg]
+HKR,Ndi,DeviceID,,"*CPQF120"
+[*CPQF140.ndi]
+AddReg=*CPQF140.ndi.reg,NetFlex3.ndi.reg,NetFlex3.ndi.parm
+DriverVer=06/08/2000
+[*CPQF140.ndi.reg]
+HKR,Ndi,DeviceID,,"*CPQF140"
+[NF3-B011.ndi]
+AddReg=NetFlex3.ndi.reg,NF3-B011.ndi.reg,NF3-B011.ndi.parm
+DriverVer=06/08/2000
+[NF3-B011.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_0E11&DEV_B011"
+[NF3-B012.ndi]
+AddReg=NetFlex3.ndi.reg,NF3-B012.ndi.reg,NF3-B012.ndi.parm
+DriverVer=06/08/2000
+[NF3-B012.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_0E11&DEV_B012"
+[NetFlex3.ndi.parm]
+HKR,Ndi\params\Duplex,flag,1,20,00,00,00
+HKR,Ndi\params\Duplex,ParamDesc,,"Duplex Setting"
+HKR,Ndi\params\Duplex,default,,0
+HKR,Ndi\params\Duplex,type,,enum
+HKR,Ndi\params\Duplex\enum,0,,"Auto"
+HKR,Ndi\params\Duplex\enum,1,,"Half Duplex"
+HKR,Ndi\params\Duplex\enum,2,,"Full Duplex"
+HKR,Ndi\params\Connector,flag,1,20,00,00,00
+HKR,Ndi\params\Connector,ParamDesc,,"Media Connector"
+HKR,Ndi\params\Connector,default,,0
+HKR,Ndi\params\Connector,type,,enum
+HKR,Ndi\params\Connector\enum,0,,"Auto"
+HKR,Ndi\params\Connector\enum,1,,"UTP"
+HKR,Ndi\params\MediaSpeed,flag,1,20,00,00,00
+HKR,Ndi\params\MediaSpeed,ParamDesc,,"Media Speed"
+HKR,Ndi\params\MediaSpeed,default,,0
+HKR,Ndi\params\MediaSpeed,type,,enum
+HKR,Ndi\params\MediaSpeed\enum,0,,"Auto"
+HKR,Ndi\params\MediaSpeed\enum,10,,"10 Mbit"
+HKR,Ndi\params\MediaSpeed\enum,100,,"100 Mbit"
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+[NF3-AE32.ndi.parm]
+HKR,Ndi\params\Duplex,flag,1,20,00,00,00
+HKR,Ndi\params\Duplex,ParamDesc,,"Duplex Setting"
+HKR,Ndi\params\Duplex,default,,0
+HKR,Ndi\params\Duplex,type,,enum
+HKR,Ndi\params\Duplex\enum,0,,"Auto"
+HKR,Ndi\params\Duplex\enum,1,,"Half Duplex"
+HKR,Ndi\params\Duplex\enum,2,,"Full Duplex"
+HKR,Ndi\params\Connector,flag,1,20,00,00,00
+HKR,Ndi\params\Connector,ParamDesc,,"Media Connector"
+HKR,Ndi\params\Connector,default,,1
+HKR,Ndi\params\Connector,type,,enum
+HKR,Ndi\params\Connector\enum,1,,"UTP"
+HKR,Ndi\params\MediaSpeed,flag,1,20,00,00,00
+HKR,Ndi\params\MediaSpeed,ParamDesc,,"Media Speed"
+HKR,Ndi\params\MediaSpeed,default,,0
+HKR,Ndi\params\MediaSpeed,type,,enum
+HKR,Ndi\params\MediaSpeed\enum,0,,"Auto"
+HKR,Ndi\params\MediaSpeed\enum,10,,"10 Mbit"
+HKR,Ndi\params\MediaSpeed\enum,100,,"100 Mbit"
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+[NF3-AE34.ndi.parm]
+HKR,Ndi\params\Duplex,flag,1,20,00,00,00
+HKR,Ndi\params\Duplex,ParamDesc,,"Duplex Setting"
+HKR,Ndi\params\Duplex,default,,0
+HKR,Ndi\params\Duplex,type,,enum
+HKR,Ndi\params\Duplex\enum,0,,"Auto"
+HKR,Ndi\params\Duplex\enum,1,,"Half Duplex"
+HKR,Ndi\params\Duplex\enum,2,,"Full Duplex"
+HKR,Ndi\params\Connector,flag,1,20,00,00,00
+HKR,Ndi\params\Connector,ParamDesc,,"Media Connector"
+HKR,Ndi\params\Connector,default,,1
+HKR,Ndi\params\Connector,type,,enum
+HKR,Ndi\params\Connector\enum,1,,"UTP"
+HKR,Ndi\params\MediaSpeed,flag,1,20,00,00,00
+HKR,Ndi\params\MediaSpeed,ParamDesc,,"Media Speed"
+HKR,Ndi\params\MediaSpeed,default,,10
+HKR,Ndi\params\MediaSpeed,type,,enum
+HKR,Ndi\params\MediaSpeed\enum,10,,"10 Mbit"
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+[NF3-AE35.ndi.parm]
+HKR,Ndi\params\Duplex,flag,1,20,00,00,00
+HKR,Ndi\params\Duplex,ParamDesc,,"Duplex Setting"
+HKR,Ndi\params\Duplex,default,,0
+HKR,Ndi\params\Duplex,type,,enum
+HKR,Ndi\params\Duplex\enum,0,,"Auto"
+HKR,Ndi\params\Duplex\enum,1,,"Half Duplex"
+HKR,Ndi\params\Duplex\enum,2,,"Full Duplex"
+HKR,Ndi\params\Connector,flag,1,20,00,00,00
+HKR,Ndi\params\Connector,ParamDesc,,"Media Connector"
+HKR,Ndi\params\Connector,default,,0
+HKR,Ndi\params\Connector,type,,enum
+HKR,Ndi\params\Connector\enum,0,,"Auto"
+HKR,Ndi\params\Connector\enum,1,,"UTP"
+HKR,Ndi\params\Connector\enum,2,,"BNC"
+HKR,Ndi\params\MediaSpeed,flag,1,20,00,00,00
+HKR,Ndi\params\MediaSpeed,ParamDesc,,"Media Speed"
+HKR,Ndi\params\MediaSpeed,default,,0
+HKR,Ndi\params\MediaSpeed,type,,enum
+HKR,Ndi\params\MediaSpeed\enum,0,,"Auto"
+HKR,Ndi\params\MediaSpeed\enum,10,,"10 Mbit"
+HKR,Ndi\params\MediaSpeed\enum,100,,"100 Mbit"
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+[NF3-AE43.ndi.parm]
+HKR,Ndi\params\Duplex,flag,1,20,00,00,00
+HKR,Ndi\params\Duplex,ParamDesc,,"Duplex Setting"
+HKR,Ndi\params\Duplex,default,,0
+HKR,Ndi\params\Duplex,type,,enum
+HKR,Ndi\params\Duplex\enum,0,,"Auto"
+HKR,Ndi\params\Duplex\enum,1,,"Half Duplex"
+HKR,Ndi\params\Duplex\enum,2,,"Full Duplex"
+HKR,Ndi\params\Connector,flag,1,20,00,00,00
+HKR,Ndi\params\Connector,ParamDesc,,"Media Connector"
+HKR,Ndi\params\Connector,default,,0
+HKR,Ndi\params\Connector,type,,enum
+HKR,Ndi\params\Connector\enum,0,,"UTP"
+HKR,Ndi\params\Connector\enum,2,,"AUI/BNC"
+HKR,Ndi\params\MediaSpeed,flag,1,20,00,00,00
+HKR,Ndi\params\MediaSpeed,ParamDesc,,"Media Speed"
+HKR,Ndi\params\MediaSpeed,default,,0
+HKR,Ndi\params\MediaSpeed,type,,enum
+HKR,Ndi\params\MediaSpeed\enum,0,,"Auto"
+HKR,Ndi\params\MediaSpeed\enum,10,,"10 Mbit"
+HKR,Ndi\params\MediaSpeed\enum,100,,"100 Mbit"
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+[NF3-B011.ndi.parm]
+HKR,Ndi\params\Duplex,flag,1,20,00,00,00
+HKR,Ndi\params\Duplex,ParamDesc,,"Duplex Setting"
+HKR,Ndi\params\Duplex,default,,0
+HKR,Ndi\params\Duplex,type,,enum
+HKR,Ndi\params\Duplex\enum,0,,"Auto"
+HKR,Ndi\params\Duplex\enum,1,,"Half Duplex"
+HKR,Ndi\params\Duplex\enum,2,,"Full Duplex"
+HKR,Ndi\params\Connector,flag,1,20,00,00,00
+HKR,Ndi\params\Connector,ParamDesc,,"Media Connector"
+HKR,Ndi\params\Connector,default,,0
+HKR,Ndi\params\Connector,type,,enum
+HKR,Ndi\params\Connector\enum,0,,"UTP"
+HKR,Ndi\params\Connector\enum,2,,"AUI"
+HKR,Ndi\params\MediaSpeed,flag,1,20,00,00,00
+HKR,Ndi\params\MediaSpeed,ParamDesc,,"Media Speed"
+HKR,Ndi\params\MediaSpeed,default,,0
+HKR,Ndi\params\MediaSpeed,type,,enum
+HKR,Ndi\params\MediaSpeed\enum,0,,"Auto"
+HKR,Ndi\params\MediaSpeed\enum,10,,"10 Mbit"
+HKR,Ndi\params\MediaSpeed\enum,100,,"100 Mbit"
+HKR,Ndi\params\RemoteWakeUpEnable,flag,1,20,00,00,00
+HKR,Ndi\params\RemoteWakeUpEnable,ParamDesc,,"Remote Wake-up"
+HKR,Ndi\params\RemoteWakeUpEnable,default,,0
+HKR,Ndi\params\RemoteWakeUpEnable,type,,enum
+HKR,Ndi\params\RemoteWakeUpEnable\enum,0,,"OFF"
+HKR,Ndi\params\RemoteWakeUpEnable\enum,1,,"ON"
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+[NF3-B012.ndi.parm]
+HKR,Ndi\params\Duplex,flag,1,20,00,00,00
+HKR,Ndi\params\Duplex,ParamDesc,,"Duplex Setting"
+HKR,Ndi\params\Duplex,default,,0
+HKR,Ndi\params\Duplex,type,,enum
+HKR,Ndi\params\Duplex\enum,0,,"Auto"
+HKR,Ndi\params\Duplex\enum,1,,"Half Duplex"
+HKR,Ndi\params\Duplex\enum,2,,"Full Duplex"
+HKR,Ndi\params\Connector,flag,1,20,00,00,00
+HKR,Ndi\params\Connector,ParamDesc,,"Media Connector"
+HKR,Ndi\params\Connector,default,,0
+HKR,Ndi\params\Connector,type,,enum
+HKR,Ndi\params\Connector\enum,0,,"Auto"
+HKR,Ndi\params\Connector\enum,1,,"UTP"
+HKR,Ndi\params\MediaSpeed,flag,1,20,00,00,00
+HKR,Ndi\params\MediaSpeed,ParamDesc,,"Media Speed"
+HKR,Ndi\params\MediaSpeed,default,,10
+HKR,Ndi\params\MediaSpeed,type,,enum
+HKR,Ndi\params\MediaSpeed\enum,10,,"10 Mbit"
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+[NetFlex3.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,NetFlx3.sys
+HKR,NDIS,LogDriverName,,"NetFlex3"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"NetFlex3.ndis3"
+[NetFlex3.ndis3]
+CopyFiles=NetFlex3.ndis3.CopyFiles
+[NetFlex3.ndis3.CopyFiles]
+NetFlx3.sys
+[DestinationDirs]
+DefaultDestDir		    =11 
+NetFlex3.ndis3.CopyFiles    =11 
+NetFlex3.inf.CopyFiles      =17 
+[strings]
+V_MS="Microsoft"
+V_COMPAQ="Compaq"
+PCI\VEN_0E11&DEV_F130.DeviceDesc="Compaq NetFlex-3/P Controller"
+PCI\VEN_0E11&DEV_F150.DeviceDesc="Compaq NetFlex-3/P Controller"
+PCI\VEN_0E11&DEV_AE34.DeviceDesc="Compaq Netelligent 10 T PCI UTP Controller"
+PCI\VEN_0E11&DEV_AE32.DeviceDesc="Compaq Netelligent 10/100 TX PCI UTP Controller"
+PCI\VEN_0E11&DEV_AE35.DeviceDesc="Compaq Integrated NetFlex-3/P Controller"
+PCI\VEN_0E11&DEV_AE40.DeviceDesc="Compaq Netelligent Dual 10/100 TX PCI UTP Controller"
+PCI\VEN_0E11&DEV_AE43.DeviceDesc="Compaq Integrated Netelligent 10/100 TX PCI UTP Controller"
+PCI\VEN_0E11&DEV_B011.DeviceDesc="Compaq Netelligent 10/100 TX Embedded UTP Controller"
+PCI\VEN_0E11&DEV_B012.DeviceDesc="Compaq Netelligent 10 T/2 PCI UTP/Coax Controller"
+*CPQF120.DeviceDesc="Compaq NetFlex-3/E Controller"
+*CPQF140.DeviceDesc="Compaq NetFlex-3/E Controller"

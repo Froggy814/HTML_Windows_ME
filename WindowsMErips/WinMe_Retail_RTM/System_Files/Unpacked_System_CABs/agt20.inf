@@ -1,0 +1,85 @@
+[Version] 
+LayoutFile=layout.inf,layout1.inf,layout2.inf
+Signature="$CHICAGO$"
+SetupClass=BASE
+[BaseWinOptions]
+Agent_BASE
+[DestinationDirs] 
+LWVCopy       = 25,MSAGENT
+AgentCopy     = 25,MSAGENT
+AgentHLPCopy  = 18 
+AgentIntlCopy = 25,MSAGENT\INTL
+AgentINFCopy  = 17
+AgentCharCopy = 25,MSAGENT\CHARS
+Agent.Del.Inf = 17
+[Agent_BASE]
+AddReg = Agent.Addreg
+DelReg = Agent.Uninst.Del
+CopyFiles = AgentCopy, AgentINFCopy, LWVCopy, AgentHLPCopy, AgentIntlCopy, AgentCharCopy
+UpdateInis = UpdateWinIni
+DelFiles = Agent.Del.Inf
+[UpdateWinIni]
+win.ini,Compatibility95,,"AGENTSVR=0x00000002"
+win.ini,Compatibility95,,"MSOOBE=0x00000002"
+[Agent.Addreg]
+HKLM,%KEY_RUNONCE%,InitAgentCtl,0,"%11%\regsvr32.exe /s ""%25%\msagent\AgentCtl.dll"""
+HKLM,%KEY_RUNONCE%,InitAgentCmd,0,"%11%\regsvr32.exe /s ""%25%\msagent\AgentCmd.dll"""
+HKLM,%KEY_RUNONCE%,InitAgentDPv,0,"%11%\regsvr32.exe /s ""%25%\msagent\AgentDPv.dll"""
+HKLM,%KEY_RUNONCE%,Initmslwvtts,0,"%11%\regsvr32.exe /s ""%25%\msagent\mslwvtts.dll"""
+HKLM,%KEY_RUNONCE%,InitAgentDP2,0,"%11%\regsvr32.exe /s ""%25%\msagent\AgentDP2.dll"""
+HKLM,%KEY_RUNONCE%,InitAgentMPx,0,"%11%\regsvr32.exe /s ""%25%\msagent\AgentMPx.dll"""
+HKLM,%KEY_RUNONCE%,InitAgentSR,0,"%11%\regsvr32.exe /s ""%25%\msagent\AgentSR.dll"""
+HKLM,%KEY_RUNONCE%,InitAgentPsh,0,"%11%\regsvr32.exe /s ""%25%\msagent\AgentPsh.dll"""
+HKLM,%KEY_RUNONCE%,InitAgtIntl,0,"%11%\regsvr32.exe /s ""%25%\msagent\AgtIntl.dll"""
+HKLM,%KEY_RUNONCE%,InitAgentSvr,0,"%25%\msagent\AgentSvr.exe /regserver"
+[Agent.Uninst.Del]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Agent,,,
+[LWVCopy]
+mslwvtts.dll,,,32
+[AgentCopy]
+AgentAnm.dll,,,32
+AgentCmd.dll,,,32
+AgentCtl.dll,,,32
+AgentDp2.dll,,,32
+AgentDPv.dll,,,32
+AgentMPx.dll,,,32
+AgentPsh.dll,,,32
+AgentSR.dll,,,32
+AgentSvr.exe,,,32
+AgtCtl15.tlb
+AgtIntl.dll
+[AgentINFCopy]
+agt20.inf
+[Agent.Del.Inf]
+agtinst.inf
+[AgentHLPCopy] 
+Agt0406.hlp
+Agt0407.hlp
+Agt0409.hlp
+Agt040b.hlp
+Agt040c.hlp
+Agt0410.hlp
+Agt0413.hlp
+Agt0414.hlp
+Agt0416.hlp
+Agt041d.hlp
+Agt0816.hlp
+Agt0c0a.hlp
+[AgentIntlCopy]
+Agt0406.dll
+Agt0407.dll
+Agt0409.dll
+Agt040b.dll
+Agt040c.dll
+Agt0410.dll
+Agt0413.dll
+Agt0414.dll
+Agt0416.dll
+Agt041d.dll
+Agt0816.dll
+Agt0c0a.dll
+[AgentCharCopy]
+AgentCmd.dat
+Merlin.acs
+[Strings]
+KEY_RUNONCE = "SOFTWARE\Microsoft\Windows\CurrentVersion\Runonce"

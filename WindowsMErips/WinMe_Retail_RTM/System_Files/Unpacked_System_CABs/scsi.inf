@@ -1,0 +1,1371 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=SCSIAdapter
+ClassGUID={4d36e97b-e325-11ce-bfc1-08002be10318}
+Provider=%Msft%
+DriverVer=06/08/2000
+[ClassInstall]
+Addreg=SCSIReg
+ClassOrder=CLASS_ORDER_SCSI
+[SCSIReg]
+HKR,,,,%SCSIClassName%
+HKR,,EnumPropPages,,"iosclass.dll,SCSIEnumPropPages"
+HKR,,Icon,,-10
+[Manufacturer]
+%AMD%=AMD
+%FDC%=FUTURED
+%ULTRASTOR%=ULTRASTOR
+%ACCULOGIC%=ACCULOGIC
+%DPT%=DPT
+%ADP%=ADAPTEC
+%BLCName%=BLCDevices
+%Iomega%=Iomega
+%INI%=INITIO
+%ALWAYS%=Always
+%NCR%=NCR
+%COMPAQ%=COMPAQ
+%TEKRAM%=TEKRAM
+%TRANTOR%=TRANTOR
+%Nmedia%=Nmedia
+%IBM%=IBM
+%Zenith%=Zenith
+%QLOGIC%=QLOGIC
+%SYMBIOS%=SymBios
+%ADV%=ADVANSYS
+%M1%=DIAMOND
+%Highpoint%=Highpoint
+[Highpoint]
+%PCI\VEN_1103&DEV_0004&REV_01.DeviceDesc%=hpt366PCI,PCI\VEN_1103&DEV_0004&REV_01
+[ADVANSYS]
+%ABPISA.DriverDesc%=ABPISA,*ABP542
+%ABPPNP.DriverDesc%=ABPPNP,*ABPPNP
+%ABP5401.DriverDesc%=ABP5401,*ABP5401
+%ABP5401.DriverDesc%=ABP5401,*ABP5140
+%ABPEISA.DriverDesc%=ABPEISA,*ABP7401
+%ABPEISA.DriverDesc%=ABPEISA,*ABP7501
+%ABPVL.DriverDesc%=ABPVL,*ASC1000
+%ABPPCI.DriverDesc%=ABPPCI,PCI\VEN_10CD&DEV_1100
+%ABPPCI.DriverDesc%=ABPPCI,PCI\VEN_10CD&DEV_1200
+%ABPPCI.DriverDesc%=ABPPCI,PCI\VEN_10CD&DEV_1300
+%ABPPCI.DriverDesc%=ABPPCI,PCI\VEN_10CD&DEV_1300&SUBSYS_131010CD
+%ABPPCIUW.DriverDesc%=ABPPCIUW,PCI\VEN_10CD&DEV_2300
+%ABPPCIU2W.DriverDesc%=ABPPCIU2W,PCI\VEN_10CD&DEV_2500&SUBSYS_FFFFFFFF
+%ABPPCIU2W.DriverDesc%=ABPPCIU2W,PCI\VEN_10CD&DEV_2500&SUBSYS_250010CD
+%ABPCARDBUS.DriverDesc%=ABPCARDBUS,PCI\VEN_10CD&DEV_1300&SUBSYS_133010cd
+%ABPPCMCIA.DriverDesc%=ABPPCMCIA,PCMCIA\ADVANSYS_-PCMCIA_ULTRA_SCSI_ABP460-25C7
+[SYMBIOS]
+%PCI\VEN_1000&DEV_0001.DeviceDesc%=SYMC8XX,PCI\VEN_1000&DEV_0001
+%PCI\VEN_1000&DEV_0003.DeviceDesc%=SYMC8XX,PCI\VEN_1000&DEV_0003
+%PCI\VEN_1000&DEV_0004.DeviceDesc%=SYMC8XX,PCI\VEN_1000&DEV_0004
+%PCI\VEN_1000&DEV_0005.DeviceDesc%=SYMC8XX,PCI\VEN_1000&DEV_0005
+%PCI\VEN_1000&DEV_0006.DeviceDesc%=SYMC8XX,PCI\VEN_1000&DEV_0006
+%PCI\VEN_1000&DEV_000C.DeviceDesc%=SYMC8XX,PCI\VEN_1000&DEV_000C
+%PCI\VEN_1000&DEV_000D.DeviceDesc%=SYMC8XX,PCI\VEN_1000&DEV_000D
+%PCI\VEN_1000&DEV_000F.DeviceDesc%=SYMC8XX,PCI\VEN_1000&DEV_000F
+%PCI\VEN_1000&DEV_000B.DeviceDesc%=SYM_HI,PCI\VEN_1000&DEV_000B
+[DIAMOND]
+%PCI\VEN_1000&DEV_008F&SUBSYS_80001092.DeviceDesc%=SYMC8XX,PCI\VEN_1000&DEV_008F&SUBSYS_80001092
+%PCI\VEN_1000&DEV_000F&SUBSYS_87601092.DeviceDesc%=SYMC8XX,PCI\VEN_1000&DEV_000F&SUBSYS_87601092
+[QLOGIC]
+%PCI\VEN_1077&DEV_1020.DeviceDesc%=QL1000,PCI\VEN_1077&DEV_1020
+[INITIO]
+%PCI\VEN_1101&DEV_9500.DeviceDesc%=INI910U,PCI\VEN_1101&DEV_9500&SUBSYS_02029292
+%PCI\VEN_1101&DEV_9400.DeviceDesc%=INI910U,PCI\VEN_1101&DEV_9400&SUBSYS_02029292
+%PCI\VEN_1101&DEV_9401.DeviceDesc%=INI910U,PCI\VEN_1101&DEV_9401&SUBSYS_02029292
+[NCR]
+%mca_004e.DeviceDesc%=NCRC700,mca_004e
+%NCR_C9X.DeviceDesc%=NCR53C94,mca_7f4c,mca_7f4d,mca_7f4f
+%NCR_710.DeviceDesc%=NCR53C710,mca_01ba,mca_01bb
+[Zenith]
+%MF\EISA_ZDS2000_DEV2.DeviceDesc%=NCR53C94,MF\EISA_ZDS2000_DEV2
+[NCR53C94]
+CopyFiles=@ncr53C9x.mpd
+AddReg=IOS,NCR53C9X.reg
+DriverVer=06/08/2000
+[NCR53C94.hw]
+AddReg=IOSMCA
+[NCR53C9X.reg]
+HKR,,PortDriver,,ncr53C9x.mpd
+[NCR53C710]
+CopyFiles=@ncrc710.mpd
+AddReg=IOS,NCRC710.reg
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[NCR53C710.hw]
+AddReg=IOSMCA
+[NCRC710.reg]
+HKR,,PortDriver,,ncrc710.mpd
+[NCRC700]
+CopyFiles=@ncrc700.mpd
+AddReg=IOS,NCRC700.reg
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[NCRC700.hw]
+AddReg=IOSMCA
+[NCRC700.reg]
+HKR,,PortDriver,,ncrc700.mpd
+[SYMC8XX]
+CopyFiles=@SYMC8XX.mpd
+AddReg=IOS,SYMC8XX.reg
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[SYMC8XX.reg]
+HKR,,PortDriver,,SYMC8XX.mpd
+[SYM_HI]
+CopyFiles=@SYM_HI.mpd
+AddReg=IOS,SYM_HI.reg
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[SYM_HI.reg]
+HKR,,PortDriver,,SYM_HI.mpd
+[NCRSDMS]
+CopyFiles=@ncrsdms.mpd
+AddReg=IOS,NCRSDMS.reg
+UpdateInis=DoubleBuffer
+[NCRSDMS.reg]
+HKR,,PortDriver,,ncrsdms.mpd
+[mca_004e.Det]
+addreg=ForceMPCopy
+[mca_7f4c.Det]
+addreg=ForceMPCopy
+[mca_7f4d.Det]
+addreg=ForceMPCopy
+[mca_7f4f.Det]
+addreg=ForceMPCopy
+[mca_01ba.Det]
+addreg=ForceMPCopy
+[mca_01bb.Det]
+addreg=ForceMPCopy
+[AMD]
+%PCI\VEN_1022&DEV_2020.DeviceDesc%=AMDPCI.drv,PCI\VEN_1022&DEV_2020
+[Always]
+%*PNPA022.DeviceDesc%=always.drv,*PNPA022
+[always.drv]
+CopyFiles=@always.mpd
+AddReg=IOS,Poll,always.reg
+UpdateInis=DoubleBuffer
+LogConfig=*pnpa022.LogConfig
+DriverVer=06/08/2000
+[always.reg]
+HKR,,PortDriver,,always.mpd
+[*pnpa022.Det]
+addreg=ForceMPCopy
+[*pnpa022.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=10@100-11f%fff0(3ff::),10@200-22f%ffe0(3ff::)
+IRQConfig=10,11,14,15
+[DPT]
+%*DPTA401.DeviceDesc%=DPT_eisa,*DPTA401
+%*DPTA402.DeviceDesc%=DPT_eisa,*DPTA402
+%*DPTA410.DeviceDesc%=DPT_eisa,*DPTA410
+%*DPTA411.DeviceDesc%=DPT_eisa,*DPTA411
+%*DPTA420.DeviceDesc%=DPT_eisa,*DPTA420
+%*DPTA502.DeviceDesc%=DPT_eisa,*DPTA502
+%*NEC8201.DeviceDesc%=DPT_eisa,*NEC8201
+%*DPTA701.DeviceDesc%=DPT_isa,*DPTA701
+%PCI\VEN_1044&DEV_A400.DeviceDesc%=DPT_pci,PCI\VEN_1044&DEV_A400
+[ACCULOGIC]
+%NCRSDMS%=Accu_SCSI,*ACU0101
+[FUTURED]
+%FDCEISA%=FDEISA,*WDC2001
+%FD16ISA%=FD16Bit,*FDC0000
+%FD16ISAPNP%=FD16Bit,*FDC1695
+%FD16ISAPNP%=FD16Bit,*FDC9516
+%FD16ISAPNP2%=FD16Bit,*FDC1600
+%FD16EISA%=FD16Bit,*FDC0000
+%FD16MCA%=FD16Bit,*FDC0000
+%FD16PCMCIA%=FD16Bit,PCMCIA\IBM_CORP.-SCSI_PCMCIA_ADAPTER_CARD-899C
+%FD16PCMCIANEW%=FD16Bit,PCMCIA\Future_Domain_Corporation-SCSI_PCMCIA_Credit_Card_Controller-1BF8
+%FD16PCMCIANEW%=FD16Bit,PCMCIA\Future_Domain_Corporation-SCSI_PCMCIA_Credit_Card_Controller-0E21
+%FD16PCI%=FD16Bit,PCI\VEN_1036&DEV_0000
+%FD8SHORT%=FD8Bit,*FDC0950
+%FD8LONG%=FD8Bit,*FDC0950
+[ULTRASTOR]
+%ULTRA14F%=Ultra_140,*USC0140
+%ULTRA14F%=Ultra_141,*USC0141
+%ULTRA14F%=Ultra_142,*USC0142
+%ULTRA14F%=Ultra_143,*USC0143
+%ULTRA24F%=Ultra_240,*USC0240
+%ULTRA124F%=Ultra_1240,*USC1240
+[ADAPTEC]
+%*ADP7770.DeviceDesc%= AIC777X,*ADP7770,*ADP7771
+%*ADP2840.DeviceDesc%= ADP2840-Inst,*ADP2840
+%*ADP1740.DeviceDesc%= AHA174X,*ADP1740
+%*ADP1540.DeviceDesc%= AHA154X,*ADP1540
+%*ADP1542.DeviceDesc%= AHA154X,*ADP1542
+%*ADP1542.DeviceDesc%= AHA154X,*ADP4215
+%*ADP1502.DeviceDesc%= AIC6X60,*ADP1502
+%*ADP1505.DeviceDesc%= AIC6X60,*ADP1505
+%*ADP1510.DeviceDesc%= AIC6X60,*ADP1510
+%*ADP1515.DeviceDesc%= AIC6X60,*ADP1515
+%*ADP1520.DeviceDesc%= AIC6X60,*ADP1520
+%*ADP1520.DeviceDesc%= AIC6X60,*ADP2015
+%*ADP1522.DeviceDesc%= AIC6X60,*ADP1522
+%*ADP2215.DeviceDesc%= AIC6X60,*ADP2215
+%*ADP3015.DeviceDesc%= AIC6X60,*ADP3015
+%*ADP1522.DeviceDesc%= AIC6X60,*ADP1532
+%*ADP3215.DeviceDesc%= AIC6X60,*ADP3215
+%*ADP6360.DeviceDesc%= AIC6X60,*ADP6360
+%*ADP1540.DeviceDesc%= AHA154X,EISA\*TRM320
+%*ADP1540.DeviceDesc%= AHA154X,EISA\*TRM320E
+%*ADP1540.DeviceDesc%= AHA154X,EISA\*TRM820
+%*ADP1540.DeviceDesc%= AHA154X,EISA\*TRM820B
+%PCI\VEN_9004&DEV_7078.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7078
+%PCI\VEN_9004&DEV_7178.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7178
+%PCI\VEN_9004&DEV_7278.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7278
+%PCI\VEN_9004&DEV_7478.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7478
+%PCI\VEN_9004&DEV_7578.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7578
+%PCI\VEN_9004&DEV_7678.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7678
+%PCI\VEN_9004&DEV_8078.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_8078
+%PCI\VEN_9004&DEV_8178.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_8178
+%PCI\VEN_9004&DEV_8278.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_8278
+%PCI\VEN_9004&DEV_8478.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_8478
+%PCI\VEN_9004&DEV_8578.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_8578
+%PCI\VEN_9004&DEV_8678.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_8678
+%PCI\VEN_9004&DEV_5078.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5078
+%PCI\VEN_9004&DEV_5178.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5178
+%PCI\VEN_9004&DEV_5278.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5278
+%PCI\VEN_9004&DEV_5578.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5578
+%PCI\VEN_9004&DEV_5575.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5575
+%PCI\VEN_9004&DEV_6075.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_6075
+%PCI\VEN_9004&DEV_6075.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_6075&SUBSYS_75609004
+%PCI\VEN_9004&DEV_6078.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_6078
+%PCI\VEN_9004&DEV_6178.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_6178
+%PCI\VEN_9004&DEV_6278.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_6278
+%PCI\VEN_9004&DEV_6378.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_6378
+%PCI\VEN_9004&DEV_7860.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7860
+%ADP460%=APA460,PCMCIA\Adaptec__Inc.-APA-460_16-Bit_PCMCIA_to_SCSI_Host_Adapter-96E6
+%ADP460-OLD%=APA460-OLD,PCMCIA\Trantor_Systems__Ltd.-T460_SCSI_Host_Adapter-AF7E
+%APA1460.DeviceDesc%=NewMed6X60,PCMCIA\Adaptec__Inc.-APA-1460_SCSI_Host_Adapter-BE89
+%APA1460.DeviceDesc%=NewMed6X60,PCMCIA\Adaptec__Inc.-APA-1460_SCSI_Host_Adapter-6F71
+%APA1460.DeviceDesc%=NewMed6X60,PCMCIA\Adaptec__Inc.-APA-1460_SCSI_Host_Adapter-B67E
+%PCI\VEN_9004&DEV_7778.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7778
+%PCI\VEN_9004&DEV_8778.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_8778
+%PCI\VEN_9004&DEV_7890.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7890
+%PCI\VEN_9004&DEV_7891.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7891
+%PCI\VEN_9004&DEV_7892.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7892
+%PCI\VEN_9004&DEV_7893.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7893
+%PCI\VEN_9004&DEV_7895.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7895
+%PCI\VEN_9004&DEV_7894.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7894
+%PCI\VEN_9004&DEV_7896.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7896
+%PCI\VEN_9004&DEV_7897.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_7897
+%PCI\VEN_9004&DEV_6478.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_6478
+%PCI\VEN_9004&DEV_6578.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_6578
+%PCI\VEN_9004&DEV_6678.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_6678
+%PCI\VEN_9004&DEV_6778.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_6778
+%PCI\VEN_9004&DEV_5378.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5378
+%PCI\VEN_9004&DEV_5478.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5478
+%PCI\VEN_9004&DEV_5678.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5678
+%PCI\VEN_9004&DEV_5778.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5778
+%PCI\VEN_9004&DEV_5075.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5075
+%PCI\VEN_9004&DEV_5175.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5175
+%PCI\VEN_9004&DEV_5275.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5275
+%PCI\VEN_9004&DEV_5375.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5375
+%PCI\VEN_9004&DEV_5475.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5475
+%PCI\VEN_9004&DEV_5675.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5675
+%PCI\VEN_9004&DEV_5775.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_5775
+%PCI\VEN_9004&DEV_3B78.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_3B78
+%PCI\VEN_9004&DEV_EC78.DeviceDesc%= AIC78XX,PCI\VEN_9004&DEV_EC78
+%PCI\VEN_9005&DEV_0010.DeviceDesc%= AIC78U2,PCI\VEN_9005&DEV_0010
+%PCI\VEN_9005&DEV_0020.DeviceDesc%= AIC78U2,PCI\VEN_9005&DEV_0020
+%PCI\VEN_9005&DEV_0030.DeviceDesc%= AIC78U2,PCI\VEN_9005&DEV_0030
+%PCI\VEN_9005&DEV_001F.DeviceDesc%= AIC78U2,PCI\VEN_9005&DEV_001F
+%PCI\VEN_9005&DEV_002F.DeviceDesc%= AIC78U2,PCI\VEN_9005&DEV_002F
+%PCI\VEN_9005&DEV_003F.DeviceDesc%= AIC78U2,PCI\VEN_9005&DEV_003F
+%PCI\VEN_9005&DEV_0050.DeviceDesc%= AIC78u2,PCI\VEN_9005&DEV_0050
+%PCI\VEN_9005&DEV_005F.DeviceDesc%= AIC78u2,PCI\VEN_9005&DEV_005F
+%PCI\VEN_9005&DEV_0051.DeviceDesc%= AIC78u2,PCI\VEN_9005&DEV_0051
+%PCI\VEN_9005&DEV_00C0.DeviceDesc%= ADPU160M,PCI\VEN_9005&DEV_00C0
+%PCI\VEN_9005&DEV_00C0&SUBSYS_F6209005.DeviceDesc%= ADPU160M,PCI\VEN_9005&DEV_00C0&SUBSYS_F6209005  
+%PCI\VEN_9005&DEV_0080&SUBSYS_E2A09005.DeviceDesc%= ADPU160M,PCI\VEN_9005&DEV_0080&SUBSYS_E2A09005  
+%PCI\VEN_9005&DEV_0080&SUBSYS_62A09005.DeviceDesc%= ADPU160M,PCI\VEN_9005&DEV_0080&SUBSYS_62A09005  
+%PCI\VEN_9005&DEV_0080.DeviceDesc%= ADPU160M,PCI\VEN_9005&DEV_0080                                  
+%PCI\VEN_9005&DEV_0081&SUBSYS_62A19005.DeviceDesc%= ADPU160M,PCI\VEN_9005&DEV_0081&SUBSYS_62A19005  
+%PCI\VEN_9005&DEV_0081.DeviceDesc%= ADPU160M,PCI\VEN_9005&DEV_0081                                  
+%PCI\VEN_9005&DEV_00CF.DeviceDesc%= ADPU160M,PCI\VEN_9005&DEV_00CF
+%PCI\VEN_9005&DEV_008F.DeviceDesc%= ADPU160M,PCI\VEN_9005&DEV_008F
+[Nmedia]
+%Bus-Toast%=NewMed6X60,PCMCIA\New_Media-SCSI-128C
+%Bus-Toast%=NewMed6X60,PCMCIA\New_Media-SCSI-4082
+%Bus-Toast-X%=NewMedX-Inst,PCMCIA\NEW_MEDIA-SCSI-E28C
+%Bus-Toast-X%=NewMedX-Inst,PCMCIA\NEW_MEDIA-SCSI-3B3A
+%Bus-Toast-X%=NewMedX-Inst,MF\SS16-D11C_BT
+[COMPAQ]
+%*CPQ4410.DeviceDesc%=NCR53C710,*CPQ4410
+%*CPQ4411.DeviceDesc%=NCR53C710,*CPQ4411
+%*CPQA050.DeviceDesc%=AIC6X60,*CPQA050
+[TEKRAM]
+%PCI\TEKRAM.DeviceDesc%=NO_DRV,PCI\TEKRAM
+[TRANTOR]
+%*pnpA020.DeviceDesc%=*pnpA020.drv,*pnpA020     
+%*pnpA02F.DeviceDesc%=*pnpA02F.drv,*pnpA02F     
+%*pnpA01F.DeviceDesc%=*pnpA01F.drv,*pnpA01F     
+%*pnpA01D.DeviceDesc%=*pnpA01D.drv,*pnpA01D     
+%T460%=APA460-OLD,"PCMCIA\Trantor_Systems__Ltd.-T460_SCSI_Host_Adapter-AF7E"
+%ADP460%=APA460,PCMCIA\Trantor_Systems__Ltd.-T460_SCSI_Host_Adapter-9BC5
+%MV101_Trantor.DeviceDesc%=*pnpA020.drv, MF\PNPB00A_Dev0
+%MV101_Trantor.DeviceDesc%=*pnpA020.drv, MF\PNPB00E_Dev0
+%MV101_Trantor.DeviceDesc%=*pnpA020.drv, MF\PNPB019_Dev0
+[IBM]
+%mca_8eff.DeviceDesc%=spock,mca_8eff            
+[BLCdevices]
+%*BUS0042.DeviceDesc%=AllBLC,*BUS0042
+%MF\EISA_BUS4201_DEV0.DeviceDesc%=BLCEISA,MF\EISA_BUS4201_DEV0
+%MF\EISA_BUS4201_DEV0.DeviceDesc%=BLCEISA,EISA\*BUS4202
+%PCI\VEN_104B&DEV_1040.DeviceDesc%=BLCPCI,PCI\VEN_104B&DEV_1040
+%PCI\VEN_104B&DEV_8130.DeviceDesc%=FlashPointPCI,PCI\VEN_104B&DEV_8130
+[Iomega]
+%*isaB701.DeviceDesc%=*isaB701.drv,*isaB701
+%*isaB702.DeviceDesc%=*isaB702.drv,*isaB702     
+[hpt366PCI]
+CopyFiles=@hpt366.mpd,@hptpwr.vxd
+AddReg =ios,hpt366PCI.reg
+DriverVer=06/08/2000
+[ABPISA]
+CopyFiles=@asc.mpd
+AddReg=IOS,ABPISA.reg
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[ABPPNP]
+CopyFiles=@asc.mpd
+AddReg=IOS,ABPPNP.reg
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[ABP5401]
+CopyFiles=@asc.mpd
+AddReg=IOS,ABP5401.reg
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[ABPEISA]
+CopyFiles=@asc.mpd
+AddReg=IOS,ABPEISA.reg
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[ABPVL]
+CopyFiles=@asc.mpd
+AddReg=IOS,ABPVL.reg
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[ABPPCI]
+CopyFiles=@asc.mpd
+AddReg=IOS,ABPPCI.reg
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[ABPPCIUW]
+CopyFiles=@asc3550.mpd
+AddReg=IOS,ABPPCIUW.reg
+DelFiles=ASPIDEV
+DriverVer=06/08/2000
+[ABPPCIU2W]
+CopyFiles=@asc3550.mpd
+AddReg=IOS,ABPPCIU2W.reg
+DelFiles=ASPIDEV
+DriverVer=06/08/2000
+[ABPCARDBUS]
+CopyFiles=@asc3350c.mpd
+AddReg=IOS,ABPCARDBUS.reg
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[ABPPCMCIA]
+CopyFiles=@asc3350p.mpd
+AddReg=IOS,ABPPCMCIA.reg
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[hpt366PCI.Reg]
+HKR,,PortDriver,,hpt366.mpd
+[ABPISA.Reg]
+HKR,,PortDriver,,asc.mpd
+[ABPPNP.Reg]
+HKR,,PortDriver,,asc.mpd
+[ABP5401.Reg]
+HKR,,PortDriver,,asc.mpd
+[ABPVL.Reg]
+HKR,,PortDriver,,asc.mpd
+[ABPEISA.Reg]
+HKR,,PortDriver,,asc.mpd
+[ABPPCI.Reg]
+HKR,,PortDriver,,asc.mpd
+[ABPPCIUW.Reg]
+HKR,,PortDriver,,asc3550.mpd
+[ABPPCIU2W.Reg]
+HKR,,PortDriver,,asc3550.mpd
+[ABPCARDBUS.Reg]
+HKR,,PortDriver,,asc3350c.mpd
+[ABPPCMCIA.Reg]
+HKR,,PortDriver,,asc3350p.mpd
+[*ASC1000.Det]
+AddReg=ForceMPCopy
+[*ABPISA.LogConfig]
+ConfigPriority = HARDRECONFIG
+IOConfig       = 110-11F(3FF::),130-13F(3FF::),150-15F(3FF::),190-19F(3FF::),10-21F(3FF::),250-25F(3FF::),330-33F(3FF::)
+IRQConfig      = 10,11,12,15
+DMAConfig      = W:5,6,7
+[*ABPPNP.LogConfig]
+ConfigPriority = HARDRECONFIG
+IOConfig       = 10@110-15F%FFF0(3FF::),190-19F(3FF::),210-21F(3FF::),250-25F(3FF::),330-33F(3FF::)
+IRQConfig      = 10,11,12,15
+DMAConfig      = W:5,6,7
+[*ABPEISA.LogConfig]
+ConfigPriority = HARDRECONFIG
+[*ABPVL.LogConfig]
+ConfigPriority = HARDRECONFIG
+IOConfig       = 110-11F(3FF::),130-13F(3FF::),150-15F(3FF::),190-19F(3FF::),330-33F(3FF::)
+IRQConfig      = 10,11,12,15
+[QL1000]
+CopyFiles=@ql1000.mpd
+AddReg=IOS,QL1000.Reg
+UpdateInis=QL1000.UpdateInis
+DriverVer=06/08/2000
+[QL1000.Reg]
+HKR,,PortDriver,,ql1000.mpd
+[INI910U]
+Copyfiles=@INI910U.MPD
+AddReg=IOS,INI910U.REG
+UpdateInis=UpdateINIfile
+UpdateCfgSys=UpdateCFGfile
+DriverVer=06/08/2000
+[INI910U.REG]
+HKR,,PortDriver,,INI910U.MPD
+[AMDPCI.drv]
+CopyFiles=AMDPCICopy
+AddReg=IOS,AMDPCIReg
+DriverVer=06/08/2000
+[AMDPCIREG]
+HKR,,PortDriver,,amsint.mpd
+[AMDPCICopy]
+AMSINT.MPD,,,4
+[*pnpA020.drv]                  
+CopyFiles=@tmv1.mpd
+AddReg=IOS,Poll,Tmv1Reg
+LogConfig=*pnpA020.LogConfig
+DriverVer=06/08/2000
+[*pnpA02F.drv]                  
+CopyFiles=@T358.mpd
+AddReg=IOS,Poll,T358Reg
+DriverVer=06/08/2000
+[*pnpA01F.drv]                  
+CopyFiles=@T348.mpd
+AddReg=IOS,Poll,T348Reg
+DriverVer=06/08/2000
+[*pnpA01D.drv]                  
+CopyFiles=@t160.mpd
+AddReg=IOS,Poll,T160Reg
+LogConfig=*pnpA01D.LogConfig
+DriverVer=06/08/2000
+[APA460-OLD]
+CopyFiles=@t160.mpd
+AddReg=IOS,Poll,T160Reg,460-Override
+DriverVer=06/08/2000
+[APA460]
+CopyFiles=@t160.mpd
+AddReg=IOS,T160Reg
+DriverVer=06/08/2000
+[tmv1Reg]
+HKR,,PortDriver,,tmv1.mpd
+[T358Reg]
+HKR,,PortDriver,,t358.mpd
+HKR,,PollingSupportNeeded,1,01
+[t348Reg]
+HKR,,PortDriver,,t348.mpd
+HKR,,PollingSupportNeeded,1,01
+[t160Reg]
+HKR,,PortDriver,,t160.mpd
+[460-Override]
+HKR,Override,0000,1, \
+00,04,00,00, \          
+00,00,00,00, \          
+24,00,00,00, \          
+02,00,00,00, \          
+01,00, \                
+0C,00, \                
+00,00, \                
+00,00, \                
+00,00, \                
+00, \                   
+00, \                   
+F0,FF, \                
+10,00, \                
+60,03, \                
+6F,03, \                
+00,00, \                
+00, \                   
+00, \                   
+40,00,00,00, \          
+14,00,00,00, \          
+04,00,00,00, \          
+00,00, \                
+00,00, \                
+FF,FF, \                
+00,00, \                
+20,00,00,00, \          
+19,00,00,00, \          
+7C,89,00,00, \          
+00,00, \                
+02,00, \                
+32, \                   
+32, \                   
+32, \                   
+02, \                   
+00,80,00,00, \          
+00, \                   
+00, \                   
+00, \                   
+08, \                   
+01, \                   
+00,00,00,00             
+HKR,Override,0001,1, \
+00,04,00,00, \          
+00,00,00,00, \          
+24,00,00,00, \          
+02,00,00,00, \          
+01,00, \                
+0C,00, \                
+00,00, \                
+00,00, \                
+00,00, \                
+00, \                   
+00, \                   
+F0,FF, \                
+10,00, \                
+50,03, \                
+5F,03, \                
+00,00, \                
+00, \                   
+00, \                   
+40,00,00,00, \          
+14,00,00,00, \          
+04,00,00,00, \          
+00,00, \                
+00,00, \                
+FF,FF, \                
+00,00, \                
+20,00,00,00, \          
+19,00,00,00, \          
+7C,89,00,00, \          
+00,00, \                
+02,00, \                
+32, \                   
+32, \                   
+32, \                   
+02, \                   
+00,80,00,00, \          
+00, \                   
+00, \                   
+00, \                   
+09, \                   
+01, \                   
+00,00,00,00             
+HKR,Override,0002,1, \
+00,04,00,00, \          
+00,00,00,00, \          
+24,00,00,00, \          
+02,00,00,00, \          
+01,00, \                
+0C,00, \                
+00,00, \                
+00,00, \                
+00,00, \                
+00, \                   
+00, \                   
+F0,FF, \                
+10,00, \                
+60,02, \                
+6F,02, \                
+00,00, \                
+00, \                   
+00, \                   
+40,00,00,00, \          
+14,00,00,00, \          
+04,00,00,00, \          
+00,00, \                
+00,00, \                
+FF,FF, \                
+00,00, \                
+20,00,00,00, \          
+19,00,00,00, \          
+7C,89,00,00, \          
+00,00, \                
+02,00, \                
+32, \                   
+32, \                   
+32, \                   
+02, \                   
+00,80,00,00, \          
+00, \                   
+00, \                   
+00, \                   
+0C, \                   
+01, \                   
+00,00,00,00             
+HKR,Override,0003,1, \
+00,04,00,00, \          
+00,00,00,00, \          
+24,00,00,00, \          
+02,00,00,00, \          
+01,00, \                
+0C,00, \                
+00,00, \                
+00,00, \                
+00,00, \                
+00, \                   
+00, \                   
+F0,FF, \                
+10,00, \                
+50,02, \                
+5F,02, \                                 
+00,00, \                
+00, \                   
+00, \                   
+40,00,00,00, \          
+14,00,00,00, \          
+04,00,00,00, \          
+00,00, \                
+00,00, \                
+FF,FF, \                
+00,00, \                
+20,00,00,00, \          
+19,00,00,00, \          
+7C,89,00,00, \          
+00,00, \                
+02,00, \                
+32, \                   
+32, \                   
+32, \                   
+02, \                   
+00,80,00,00, \          
+00, \                   
+00, \                   
+00, \                   
+0D, \                   
+01, \                   
+00,00,00,00             
+[*pnpA01B.det]                  
+AddReg=ForceMPCopy
+[*pnpA02D.det]                  
+AddReg=ForceMPCopy
+[*pnpA020.det]                  
+AddReg=ForceMPCopy
+[*pnpA020.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=4@280-28f%fffc(3ff::),4@384-38f%fffc(3ff::)
+[*pnpA01E.det]                  
+AddReg=ForceMPCopy
+[*pnpA01F.det]                  
+AddReg=ForceMPCopy
+[*pnpA02F.det]                  
+AddReg=ForceMPCopy
+[*pnpA01D.det]                  
+AddReg=ForceMPCopy
+[*pnpA01D.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=10@230-25f%fff0(3ff::),10@330-36f%fff0(3ff::)
+IRQConfig=3,5,7,10,12,14,15
+[*isaB701.drv]          
+Copyfiles=@PC2X.mpd
+AddReg=IOS,Poll,PC2XReg
+LogConfig=*isaB701.LogConfig
+DriverVer=06/08/2000
+[*isaB702.drv]          
+Copyfiles=@PC2X.mpd
+AddReg=IOS,Poll,PC2XReg
+LogConfig=*isaB702.LogConfig
+DriverVer=06/08/2000
+[*isaB701.det]          
+addreg=ForceMPCopy
+[pc2xReg]
+HKR,,PortDriver,,pc2x.mpd
+[*isaB701.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=4@340-373%fff0(3ff::)
+IRQConfig=5
+DMAConfig=1,3
+[*isaB702.det]          
+addreg=ForceMPCopy
+[*isaB702.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=4@340-373%fff8(3ff::)
+IRQConfig=5,7
+DMAConfig=1,3
+[AllBLC]
+CopyFiles=@buslogic.mpd
+AddReg=IOS,BLCRegLines
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[BLCEISA]
+CopyFiles=@buslogic.mpd
+AddReg=IOS,BLCRegLines
+UpdateInis=DoubleBuffer
+LogConfig=*BUS0042.LogConfig
+DriverVer=06/08/2000
+[BLCEISA.PosDup]
+*BUS0042
+[BLCPCI]
+CopyFiles=@buslogic.mpd
+AddReg=IOS,BLCRegLines
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[BLCPCI.PosDup]
+*BUS0042
+[FlashPointPCI]
+CopyFiles=FlashPt.MoveMiniPort
+AddReg=ios,FlashPointPCI.reg
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[FlashPointPCI.PosDup]
+*BUS0042
+[BLCRegLines]
+HKR,,PortDriver,,buslogic.mpd
+[*BUS0042.Det]
+AddReg=ForceMPCopy
+[*BUS0042.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=130-133(3FF::),230-233(3FF::),330-333(3FF::),134-137(3FF::),234-237(3FF::),334-337(3FF::)
+IRQConfig=9,10,11,12,14,15
+DMAConfig=0,5,6,7
+[FlashPointPCI.reg]
+HKR,,PortDriver,,FlashPt.mpd
+[FlashPt.MoveMiniPort]
+FlashPt.mpd
+[AIC777X]
+CopyFiles=@ARROW.MPD
+AddReg=IOS,AIC777.Reg
+DelFiles=ASPIDEV
+UpdateInis=DoubleBuffer
+LogConfig=*ADP7770.LogConfig
+DriverVer=06/08/2000
+[AIC777.REG]
+HKR,,PortDriver,,ARROW.MPD
+[AHA174X]
+CopyFiles=@AHA174x.MPD
+AddReg=IOS,AHA174x.Reg
+DelFiles=ASPIDEV
+UpdateInis=DoubleBuffer
+LogConfig=*ADP1740.LogConfig
+DriverVer=06/08/2000
+[AHA174x.REG]
+HKR,,PortDriver,,AHA174X.MPD
+[AHA154X]
+CopyFiles=@AHA154x.MPD
+AddReg=IOS,AHA154x.Reg
+DelFiles=ASPIDEV
+UpdateInis=DoubleBuffer
+LogConfig=*ADP1540.LogConfig
+DriverVer=06/08/2000
+[AHA154x.REG]
+HKR,,PortDriver,,AHA154X.MPD
+[AIC6X60]
+CopyFiles=@SPARROW.MPD
+AddReg=IOS,AHA152x.Reg
+DelFiles=ASPIDEV
+LogConfig=*ADP6360.LogConfig,6x60.lc2
+DriverVer=06/08/2000
+[AIC6X60.PosDup]
+*ADP6360
+[NewMed6X60]
+CopyFiles=@SPARROW.MPD
+AddReg=IOS,FixInitID,AHA152x.Reg
+DelFiles=ASPIDEV
+LogConfig=*ADP6360.LogConfig
+DriverVer=06/08/2000
+[NewMed6X60.PosDup]
+*ADP6360
+[NewMedX-Inst.PosDup]
+*ADP6360
+[NewMedX-Inst]
+CopyFiles=@SparrowX.mpd
+AddReg=IOS,FixInitID,SparrowX.Reg
+DelFiles=ASPIDEV
+DriverVer=06/08/2000
+[AHA152x.Reg]
+HKR,,PortDriver,,SPARROW.MPD
+[SparrowX.Reg]
+HKR,,PortDriver,,SPARROWX.MPD
+[AIC78XX]
+CopyFiles=@AIC78XX.MPD
+AddReg=IOS,AIC78XX.Reg
+DelFiles=ASPIDEV
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[AIC78XX.Reg]
+HKR,,PortDriver,,AIC78XX.MPD
+[AIC78U2]
+CopyFiles=@AIC78U2.MPD
+AddReg=IOS,AIC78U2.Reg
+DelFiles=ASPIDEV
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[AIC78U2.Reg]
+HKR,,PortDriver,,AIC78U2.MPD
+[ADPU160M]
+CopyFiles=@ADPU160M.MPD
+AddReg=IOS,ADPU160M.Reg
+UpdateInis=DoubleBuffer
+DelFiles=ASPIDEV
+DriverVer=06/08/2000
+[ADPU160M.Reg]
+HKR,,PortDriver,,ADPU160M.MPD
+[ASPIDEV]
+VASPID.VXD
+[*ADP7770.Det]
+AddReg=ForceMPCopy
+[*ADP7770.LogConfig]
+ConfigPriority = REBOOT
+IRQConfig      = 9,10,11,12,14,15
+[*ADP7771.Det]
+AddReg=ForceMPCopy
+[*ADP7771.LogConfig]
+ConfigPriority = REBOOT
+IRQConfig      = 9,10,11,12,14,15
+[ADP2840-Inst]
+CopyFiles=@ARROW.MPD
+AddReg=IOS,AIC777.Reg
+DelFiles=ASPIDEV
+UpdateInis=DoubleBuffer
+LogConfig=ADP2840_BIOS.LogConfig,ADP2840.LogConfig
+DriverVer=06/08/2000
+[ADP2840_BIOS.LogConfig]
+ConfigPriority=REBOOT
+IOConfig=1C00-1CFF,2C00-2CFF,3C00-3CFF,4C00-4CFF,5C00-5CFF,6C00-6CFF,7C00-7CFF,8C00-8CFF,9C00-9CFF,AC00-ACFF,BC00-BCFF,CC00-CCFF,DC00-DCFF,EC00-ECFF,FC00-FCFF
+MemConfig=D8000-DFFFF,C8000-CFFFF,D0000-D7FFF,E0000-E7FFF
+IRQConfig=9,10,11,12,14,15
+[ADP2840.LogConfig]
+ConfigPriority=REBOOT
+IOConfig=1C00-1CFF,2C00-2CFF,3C00-3CFF,4C00-4CFF,5C00-5CFF,6C00-6CFF,7C00-7CFF,8C00-8CFF,9C00-9CFF,AC00-ACFF,BC00-BCFF,CC00-CCFF,DC00-DCFF,EC00-ECFF,FC00-FCFF
+IRQConfig=9,10,11,12,14,15
+[*ADP2840.Det]
+AddReg=ForceMPCopy
+[*ADP1740.Det]
+AddReg=ForceMPCopy
+[*ADP1740.LogConfig]
+ConfigPriority = HARDRECONFIG
+IOConfig = 1C80-1D4F,2C80-2D4F,3C80-3D4F,4C80-4D4F,5C80-5D4F,6C80-6D4F,7C80-7D4F,8C80-8D4F,9C80-9D4F,AC80-AD4F,BC80-BD4F,CC80-CD4F,DC80-DD4F,EC80-ED4F,FC80-FD4F
+IRQConfig = S:9,10,11,12,14,15
+[*ADP1540.Det]
+AddReg=ForceMPCopy
+[*ADP1540.LogConfig]
+ConfigPriority = HARDRECONFIG
+IOConfig       = 130-133(3FF::),230-233(3FF::),330-333(3FF::),134-137(3FF::),234-237(3FF::),334-337(3FF::)
+IRQConfig      = 9,10,11,12,14,15
+DMAConfig      = W:5,6,7
+[*ADP1520.Det]
+AddReg=ForceMPCopy
+[*ADP1520.LogConfig]
+ConfigPriority = HARDRECONFIG
+IOConfig           = 140-15F,340-35F
+IRQConfig      = 9,10,11,12
+[*ADP6360.Det]
+AddReg=ForceMPCopy
+[*ADP6360.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=140-15F,340-35F
+IRQConfig=9,10,11,12
+[6x60.LC2]
+ConfigPriority=HARDRECONFIG
+IOConfig=140-15F,340-35F
+IRQConfig=9,10,11,12,15
+[DPT_isa]
+CopyFiles=@DPTSCSI.MPD
+AddReg=IOS,DPT_reg
+UpdateInis=DoubleBuffer
+LogConfig=*DPTA701.LogConfig
+DriverVer=06/08/2000
+[DPT_eisa]
+CopyFiles=@DPTSCSI.MPD
+AddReg=IOS,DPT_reg
+UpdateInis=DoubleBuffer
+LogConfig=DptEisaLogConf
+DriverVer=06/08/2000
+[DPT_eisa.HW]
+AddReg=DPT_eisa_reg.hw
+[DPT_pci]
+CopyFiles=@DPTSCSI.MPD
+AddReg=IOS,DPT_reg
+UpdateInis=DoubleBuffer
+DriverVer=06/08/2000
+[DPT_reg]
+HKR,,PortDriver,,DPTSCSI.MPD
+[DPT_eisa_reg.hw]
+HKR,,EISARanges,1,80,0c,90,0c
+HKR,,EISAFlags,1,02,00,00,00
+[*DPTA401.Det]
+AddReg=ForceMPCopy
+LogConfig=DptEisaLogConf
+[*DPTA410.Det]
+AddReg=ForceMPCopy
+LogConfig=DptEisaLogConf
+[*DPTA411.Det]
+AddReg=ForceMPCopy
+LogConfig=DptEisaLogConf
+[*DPTA420.Det]
+AddReg=ForceMPCopy
+LogConfig=DptEisaLogConf
+[*DPTA501.Det]
+AddReg=ForceMPCopy
+LogConfig=DptEisaLogConf
+[DPTEisaLogConf]
+ConfigPriority=HARDRECONFIG
+IRQConfig=11,14,15
+[*DPTA701.Det]
+AddReg=ForceMPCopy
+[*DPTA701.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=1f0-1f8(3FF::),170-178(3FF::),230-238(3FF::),330-338(3FF::)
+IRQConfig=12,14,15
+DMAConfig=0,5,6,7
+[FDEISA]
+CopyFiles=@WD7000EX.MPD
+AddReg=IOS,ADDREG_32_BIT
+UpdateInis=DoubleBuffer
+LogConfig=*WDC2001.LogConfig
+DriverVer=06/08/2000
+[ADDREG_32_BIT]
+HKR,,PortDriver,,WD7000EX.MPD
+[FD16Bit]
+CopyFiles=@FD16_700.MPD
+AddReg=IOS,ADDREG_16_BIT
+LogConfig=*FDC0000.LogConfig
+DriverVer=06/08/2000
+[FD16Bit.PosDup]
+*FDC0000
+[ADDREG_16_BIT]
+HKR,,PortDriver,,FD16_700.MPD
+[FD8Bit]
+CopyFiles=@FD8XX.MPD
+AddReg=IOS,Poll,ADDREG_8_BIT
+LogConfig=FDC8BitIRQ,FDC8BitPoll
+DriverVer=06/08/2000
+[ADDREG_8_BIT]
+HKR,,PortDriver,,FD8XX.MPD
+[*WDC2001.Det]
+AddReg=ForceMPCopy
+[*WDC2001.LogConfig]
+ConfigPriority=REBOOT
+MemConfig=4000@C0000-DFFFF%FFFFF000
+IRQConfig=10,12,14,15
+[*FDC0000.Det]
+AddReg=ForceMPCopy
+[*FDC0000.LogConfig]
+ConfigPriority=HARDRECONFIG
+MemConfig=C8000-C9FFF,CA000-CBFFF,CE000-CFFFF,DE000-DFFFF
+IOConfig=140-14f(3FF::),150-15f(3FF::),160-16f(3FF::),170-17f(3FF::)
+IRQConfig=3,4,5,10,11,12,14,15
+[*FDC0950.Det]
+LogConfig=FDC8BitIRQ,FDC8BitPoll
+AddReg=ForceMPCopy
+[FDC8BitIRQ]
+ConfigPriority=HARDRECONFIG
+MemConfig=C8000-C9FFF,CA000-CBFFF,CE000-CFFFF,DE000-DFFFF
+IRQConfig=3,4,5,10,11,12,14,15
+[FDC8BitPoll]
+ConfigPriority=HARDRECONFIG
+MemConfig=C8000-C9FFF,CA000-CBFFF,CE000-CFFFF,DE000-DFFFF
+[Ultra_140]
+CopyFiles=@ULTRA14F.MPD
+AddReg=IOS,ULTRA14F_REG
+UpdateInis=DoubleBuffer
+LogConfig=*USC0140.LogConfig,*USC0140_LC2
+DriverVer=06/08/2000
+[Ultra_141]
+CopyFiles=@ULTRA14F.MPD
+AddReg=IOS,ULTRA14F_REG
+UpdateInis=DoubleBuffer
+LogConfig=*USC0141.LogConfig,*USC0141_LC2
+DriverVer=06/08/2000
+[Ultra_142]
+CopyFiles=@ULTRA14F.MPD
+AddReg=IOS,ULTRA14F_REG
+UpdateInis=DoubleBuffer
+LogConfig=*USC0142.LogConfig,*USC0142_LC2
+DriverVer=06/08/2000
+[Ultra_143]
+CopyFiles=@ULTRA14F.MPD
+AddReg=IOS,ULTRA14F_REG
+UpdateInis=DoubleBuffer
+LogConfig=*USC0143.LogConfig,*USC0143_LC2
+DriverVer=06/08/2000
+[Ultra_240]
+CopyFiles=@ULTRA24F.MPD
+AddReg=IOS,ULTRA24F_REG
+UpdateInis=DoubleBuffer
+LogConfig=*USC0240.LogConfig
+DriverVer=06/08/2000
+[Ultra_1240]
+CopyFiles=@ULTRA124.MPD
+AddReg=IOS,ULTRA124_REG
+UpdateInis=DoubleBuffer
+LogConfig=*USC1240.LogConfig
+DriverVer=06/08/2000
+[ULTRA14F_REG]
+HKR,,PortDriver,,ULTRA14F.MPD
+[ULTRA24F_REG]
+HKR,,PortDriver,,ULTRA24F.MPD
+[ULTRA124_REG]
+HKR,,PortDriver,,ULTRA124.MPD
+[*USC0140.Det]
+AddReg=ForceMPCopy
+[*USC0140.LogConfig]
+ConfigPriority=HARDRECONFIG
+MemConfig=4000@c4000-dffff%FFFFC000
+IOConfig=130-13F(3FF::),230-23F(3FF::),330-33F(3FF::),210-21F(3FF::),310-31F(3FF::),140-14F(3FF::),240-24F(3FF::),340-34F(3FF::)
+IRQConfig=10,11,14,15
+DMAConfig=5,6,7
+[*USC0140_LC2]
+ConfigPriority=HARDRECONFIG
+MemConfig=4000@c4000-dffff%FFFFC000
+IOConfig=130-13F(3FF::),230-23F(3FF::),330-33F(3FF::),210-21F(3FF::),310-31F(3FF::),140-14F(3FF::),240-24F(3FF::),340-34F(3FF::)
+IOConfig=1f0-1f7(3FF::),170-177(3FF::)
+IOConfig=3f6-3f7(3FF::),376-377(3FF::)
+IRQConfig=10,11,14,15
+DMAConfig=5,6,7
+[*USC0141.Det]
+Addreg=ForceMPCopy
+[*USC0141.LogConfig]
+ConfigPriority=HARDRECONFIG
+MemConfig=4000@c4000-dffff%FFFFC000
+IOConfig=130-13F(3FF::),230-23F(3FF::),330-33F(3FF::),210-21F(3FF::),310-31F(3FF::),140-14F(3FF::),240-24F(3FF::),340-34F(3FF::)
+IRQConfig=10,11,14,15
+[*USC0141_LC2]
+ConfigPriority=HARDRECONFIG
+MemConfig=4000@c4000-dffff%FFFFC000
+IOConfig=130-13F(3FF::),230-23F(3FF::),330-33F(3FF::),210-21F(3FF::),310-31F(3FF::),140-14F(3FF::),240-24F(3FF::),340-34F(3FF::)
+IOConfig=1f0-1f7(3FF::),170-177(3FF::)
+IOConfig=3f6-3f7(3FF::),376-377(3FF::)
+IRQConfig=10,11,14,15
+[*USC0142.Det]
+AddReg=ForceMPCopy
+[*USC0142.LogConfig]
+ConfigPriority=NORMAL
+MemConfig=4000@c4000-dffff%FFFFC000
+IOConfig=130-13F(3FF::),230-23F(3FF::),330-33F(3FF::),210-21F(3FF::),310-31F(3FF::),140-14F(3FF::),240-24F(3FF::),340-34F(3FF::)
+IRQConfig=10,11,14,15
+DMAConfig=0,5,6,7
+[*USC0142_LC2]
+ConfigPriority=NORMAL
+MemConfig=4000@c4000-dffff%FFFFC000
+IOConfig=130-13F(3FF::),230-23F(3FF::),330-33F(3FF::),210-21F(3FF::),310-31F(3FF::),140-14F(3FF::),240-24F(3FF::),340-34F(3FF::)
+IOConfig=1f0-1f7(3FF::),170-177(3FF::)
+IOConfig=3f6-3f7(3FF::),376-377(3FF::)
+IRQConfig=10,11,14,15
+DMAConfig=0,5,6,7
+[*USC0143.Det]
+AddReg=ForceMPCopy
+[*USC0143.LogConfig]
+ConfigPriority=NORMAL
+MemConfig=4000@c4000-dffff%FFFFC000
+IOConfig=130-13F(3FF::),230-23F(3FF::),330-33F(3FF::),210-21F(3FF::),310-31F(3FF::),140-14F(3FF::),240-24F(3FF::),340-34F(3FF::)
+IRQConfig=10,11,14,15
+[*USC0143_LC2]
+ConfigPriority=NORMAL
+MemConfig=4000@c4000-dffff%FFFFC000
+IOConfig=130-13F(3FF::),230-23F(3FF::),330-33F(3FF::),210-21F(3FF::),310-31F(3FF::),140-14F(3FF::),240-24F(3FF::),340-34F(3FF::)
+IOConfig=1f0-1f7(3FF::),170-177(3FF::)
+IOConfig=3f6-3f7(3FF::),376-377(3FF::)
+IRQConfig=10,11,14,15
+[*USC0240.Det]
+AddReg=ForceMPCopy
+[*USC0240.LogConfig]
+ConfigPriority=NORMAL
+MemConfig=4000@c4000-dffff%FFFFC000
+IOConfig=1f0-1f7(3FF::),170-177(3FF::)
+IOConfig=3f6-3f7(3FF::),376-377(3FF::)
+IRQConfig=10,11,14,15
+[*USC1240.Det]
+AddReg=ForceMPCopy
+[*USC1240.LogConfig]
+ConfigPriority=NORMAL
+MemConfig=4000@c4000-dffff%FFFFC000
+IOConfig=1f0-1f7(3FF::),170-177(3FF::)
+IOConfig=3f6-3f7(3FF::),376-377(3FF::)
+IRQConfig=10,11,14,15
+[Accu_SCSI]
+CopyFiles=@NCRSDMS.MPD
+AddReg=IOS,ACCULOG_REG
+UpdateInis=DoubleBuffer
+LogConfig=*ACU0101.LogConfig
+DriverVer=06/08/2000
+[ACCULOG_REG]
+HKR,,PortDriver,,NCRSDMS.MPD
+[*ACU0101.Det]
+AddReg=ForceMPCopy
+[*ACU0101.LogConfig]
+ConfigPriority=NORMAL
+MemConfig=8000@C8000-DFFFF%FFFF8000
+IRQConfig=10,11,12,14,15
+[spock]
+CopyFiles=@spock.mpd
+AddReg=IOS,Spock_Reg
+UpdateInis=DoubleBuffer
+LogConfig=mca_8eff.LogConfig
+DriverVer=06/08/2000
+[spock.hw]
+AddReg=IOSMCA
+[Spock_Reg]
+HKR,,PortDriver,,spock.mpd
+[mca_8eff.Det]
+AddReg=ForceMPCopy
+[mca_8eff.LogConfig]
+ConfigPriority=NORMAL
+IOConfig=8@3540-357f%fff8(ffff::)
+IRQConfig=14
+[IOS]
+HKR,,DevLoader,,*IOS
+HKR,,DontLoadIfConflict,,"Y"
+[IOSMCA]
+HKR,,ConfigFlags,1,00,02,00,00
+[Poll]
+HKR,,Polling,,1
+[ForceMPCopy]
+HKR,,NoSetupUI,,1
+[DoubleBuffer]
+%31%\msdos.sys,Options,,"DoubleBuffer=1"
+[FixInitID]
+HKR,,AdapterSettings,,"/H7 /C- /Y- /U"
+[NO_DRV]
+[NoReadAhead]
+HKLM,System\CurrentControlSet\Control\FileSystem\CDFS,NoReadAhead,3,01,00,00,00
+[ControlFlags]
+CopyFilesOnly=PCI\VEN_1000&DEV_0001,PCI\VEN_1000&DEV_0003,PCI\VEN_1000&DEV_0004,PCI\VEN_1000&DEV_0005
+CopyFilesOnly=PCI\VEN_1000&DEV_0006,PCI\VEN_1000&DEV_000C,PCI\VEN_1000&DEV_000D,PCI\VEN_1000&DEV_000F,PCI\VEN_1000&DEV_000B
+CopyFilesOnly=PCI\VEN_1000&DEV_008F&SUBSYS_80001092,PCI\VEN_1000&DEV_000F&SUBSYS_87601092
+CopyFilesOnly=PCI\VEN_1022&DEV_2020,PCMCIA\IBM_CORP.-SCSI_PCMCIA_ADAPTER_CARD-899C
+CopyFilesOnly=PCMCIA\Future_Domain_Corporation-SCSI_PCMCIA_Credit_Card_Controller-1BF8
+CopyFilesOnly=PCMCIA\Future_Domain_Corporation-SCSI_PCMCIA_Credit_Card_Controller-0E21,PCI\VEN_1036&DEV_0000
+CopyFilesOnly=PCI\VEN_9004&DEV_7078,PCI\VEN_9004&DEV_7178,PCI\VEN_9004&DEV_7278,PCI\VEN_9004&DEV_7478,PCI\VEN_9004&DEV_7578,PCI\VEN_9004&DEV_7678
+CopyFilesOnly=PCI\VEN_9004&DEV_8078,PCI\VEN_9004&DEV_8178,PCI\VEN_9004&DEV_8278,PCI\VEN_9004&DEV_8478,PCI\VEN_9004&DEV_8578,PCI\VEN_9004&DEV_8678
+CopyFilesOnly=PCI\VEN_9004&DEV_5078,PCI\VEN_9004&DEV_5178,PCI\VEN_9004&DEV_5278,PCI\VEN_9004&DEV_5578,PCI\VEN_9004&DEV_5575
+CopyFilesOnly=PCI\VEN_9004&DEV_6078,PCI\VEN_9004&DEV_6178,PCI\VEN_9004&DEV_6278,PCI\VEN_9004&DEV_6378
+CopyFilesOnly=PCI\VEN_9004&DEV_6075,PCI\VEN_9004&DEV_6075&SUBSYS_75609004,PCI\VEN_9004&DEV_7860
+CopyFilesOnly=PCMCIA\Adaptec__Inc.-APA-460_16-Bit_PCMCIA_to_SCSI_Host_Adapter-96E6
+CopyFilesOnly=PCMCIA\Trantor_Systems__Ltd.-T460_SCSI_Host_Adapter-AF7E,PCMCIA\Adaptec__Inc.-APA-1460_SCSI_Host_Adapter-BE89,PCMCIA\Adaptec__Inc.-APA-1460_SCSI_Host_Adapter-6F71
+CopyFilesOnly=PCMCIA\Trantor_Systems__Ltd.-T460_SCSI_Host_Adpater-9BC5
+CopyFilesOnly=MF\EISA_ZDS2000_DEV2,PCI\VEN_1044&DEV_A400,PCI\VEN_104B&DEV_1040
+CopyFilesOnly=*DPTA401,*DPTA402,*DPTA410,*DPTA411,*DPTA420,*DPTA502,PCI\VEN_9004&DEV_7778,PCI\VEN_9004&DEV_8778
+CopyFilesOnly=PCI\VEN_9004&DEV_7890,PCI\VEN_9004&DEV_7890,PCI\VEN_9004&DEV_7891,PCI\VEN_9004&DEV_7892,PCI\VEN_9004&DEV_7893,PCI\VEN_9004&DEV_7894,PCI\VEN_9004&DEV_7895,PCI\VEN_9004&DEV_7896,PCI\VEN_9004&DEV_7897 
+CopyFilesOnly=PCI\VEN_9004&DEV_6478,PCI\VEN_9004&DEV_6578,PCI\VEN_9004&DEV_6678,PCI\VEN_9004&DEV_6778
+CopyFilesOnly=PCI\VEN_9004&DEV_5378,PCI\VEN_9004&DEV_5478,PCI\VEN_9004&DEV_5578,PCI\VEN_9004&DEV_5678,PCI\VEN_9004&DEV_5778
+CopyFilesOnly=PCI\VEN_9004&DEV_5075,PCI\VEN_9004&DEV_5175,PCI\VEN_9004&DEV_5275,PCI\VEN_9004&DEV_5375,PCI\VEN_9004&DEV_5475,PCI\VEN_9004&DEV_5575,PCI\VEN_9004&DEV_5675,PCI\VEN_9004&DEV_5775
+CopyFilesOnly=PCI\VEN_9005&DEV_0010,PCI\VEN_9005&DEV_0020,PCI\VEN_9005&DEV_0030,PCI\VEN_9005&DEV_001F,PCI\VEN_9005&DEV_002F,PCI\VEN_9005&DEV_003F
+CopyFilesOnly=PCI\VEN_9005&DEV_0050,PCI\VEN_9005&DEV_005F,PCI\VEN_9005&DEV_0051
+CopyFilesOnly=PCI\VEN_10CD&DEV_1100,PCI\VEN_10CD&DEV_1200,PCI\VEN_10CD&DEV_1300,*ABP542,*ABPPNP,*ABP5140,*ABP5401,*ABP7401,*ABP7501,ASC1000,PCI\VEN_10CD&DEV_2300,PCI\VEN_10CD&DEV_2500&SUBSYS_FFFFFFFF,PCI\VEN_10CD&DEV_2500&SUBSYS_250010CD,PCI\VEN_10CD&DEV_1300&SUBSYS_133010cd
+CopyFilesOnly=PCI\VEN_9004&DEV_3B78,PCI\VEN_9004&DEV_EC78,PCI\VEN_1077&DEV_1020,PCI\VEN_104B&DEV_8130,PCMCIA\ADVANSYS_-PCMCIA_ULTRA_SCSI_ABP460-25C7
+CopyFilesOnly=PCI\VEN_1101&DEV_9400&SUBSYS_02029292,PCI\VEN_1101&DEV_9401&SUBSYS_02029292,PCI\VEN_1101&DEV_9500&SUBSYS_02029292
+CopyFilesOnly=PCI\VEN_9005&DEV_00C0,PCI\VEN_9005&DEV_00C0&SUBSYS_F6209005,PCI\VEN_1103&DEV_0004&REV_01
+CopyFilesOnly=PCI\VEN_9005&DEV_0080&SUBSYS_E2A09005,PCI\VEN_9005&DEV_0080,PCI\VEN_9005&DEV_0081&SUBSYS_62A19005,PCI\VEN_9005&DEV_0081,PCI\VEN_9005&DEV_00CF,PCI\VEN_9005&DEV_008F
+[DestinationDirs]
+ASPIDEV = 11                    
+DefaultDestDir = 12             
+[Strings]
+Msft="Microsoft"
+AMD="Advanced Micro Devices (AMD)"
+ALWAYS="Always Technology"
+FDC="Future Domain Corporation"
+FDCEISA="Future Domain TMC-7000EX EISA SCSI Host Adapter"
+FD16ISA="Future Domain TMC-1650/1660/1670/1680 SCSI Host Adapter"
+FD16ISAPNP="Future Domain TMC-1695 Plug and Play SCSI Host Adapter"
+FD16ISAPNP2="Future Domain PNP-1630/1640 Plug and Play SCSI controller"
+FD16EISA="Future Domain TMC-1790/1795 SCSI Host Adapter"
+FD16MCA="Future Domain MCS-600/700 SCSI Host Adapter"
+FD16PCMCIA="Early Future Domain PCMCIA SCSI HOST Adapter"
+FD16PCMCIANEW="Future Domain PCMCIA SCSI Host Adapter"
+FD16PCI="Adaptec AHA-2920 & Future Domain PCI SCSI Host Adapter"
+FD8SHORT="Future Domain TMC-850/M/MER/MEX SCSI Host Adapter"
+FD8LONG="Future Domain TMC-860/860M/885/885M SCSI Host Adapter"
+SCSIClassName="SCSI controllers"
+ULTRASTOR="UltraStor Corporation"
+ULTRA14F="UltraStor 14F/14FB/34F/34FA/34FB Driver"
+ULTRA24F="UltraStor 24F/24FA Driver"
+ULTRA124F="UltraStor 124F Driver"
+*USC0140.DeviceDesc="UltraStor 14F ISA SCSI Host Adapter"
+*USC0141.DeviceDesc="UltraStor 34F/34FA VESA SCSI Host Adapter"
+*USC0142.DeviceDesc="UltraStor 14FB ISA SCSI Host Adapter"
+*USC0143.DeviceDesc="UltraStor 34FB VESA SCSI Host Adapter"
+*USC0240.DeviceDesc="UltraStor 24F/24FA EISA SCSI Host Adapter"
+*USC1240.DeviceDesc="UltraStor 124F EISA SCSI Disk Array Controller"
+*WDC2001.DeviceDesc="Future Domain 7000EX EISA SCSI Host Adapter"
+*FDC0000.DeviceDesc="Future Domain TMC-18XX SIC-based SCSI Host Adapter"
+*FDC0950.DeviceDesc="Future Domain TMC-950 SIC-based SCSI Host Adapter"
+*FDC1695.DeviceDesc="Future Domain TMC-1695 Plug and Play SCSI Host Adapter"
+*FDC9516.DeviceDesc="Future Domain TMC-1695 Plug and Play SCSI Host Adapter"
+*FDC1600.DeviceDesc="Future Domain PNP-1630/1640 Plug and Play SCSI controller"
+PCI\VEN_1036&DEV_0000.DeviceDesc="PCI TMC-18XX SIS based SCSI Host Adapter"
+PCMCIA\IBM_CORP.-SCSI_PCMCIA_ADAPTER_CARD-899C.DeviceDesc="PCI TMC-18XX SIS based SCSI Host Adapter"
+PCMCIA\Future_Domain_Corporation-SCSI_PCMCIA_Credit_Card_Controller-1BF8.DeviceDesc="Future Domain PCMCIA SCSI Host Adapter [original model]"
+PCMCIA\Future_Domain_Corporation-SCSI_PCMCIA_Credit_Card_Controller-0E21.DeviceDesc="Future Domain PCMCIA SCSI Host Adapter [revised model]"
+ACCULOGIC="NCR/Acculogic"
+NCRSDMS="NCR SDMS (TM) Miniport Driver"
+*ACU0101.DeviceDesc="Acculogic EISApport SCSI Host Adapter"
+DPT="DPT Corporation"
+DPTISA="DPT 20x1 ISA SCSI Host Adapters"
+DPTEISA="DPT 2xx2 EISA SCSI Host Adapters"
+PCI\VEN_1044&DEV_A400.DeviceDesc="DPT PCI SCSI Host Adapter"
+*DPTA401.DeviceDesc="DPT EISA SmartCache Plus PM2012B"
+*DPTA402.DeviceDesc="DPT EISA SmartCache Plus PM2012B2 (Bayan Vines)"
+*DPTA410.DeviceDesc="DPT EISA"
+*DPTA411.DeviceDesc="DPT Spectre Onboard Chipset SCSI Adapters"
+*DPTA420.DeviceDesc="DPT EISA (with 7.G FW)"
+*DPTA502.DeviceDesc="DPT EISA SmartCache Plus PM2012B2/9x"
+*NEC8201.DeviceDesc="NEC EISA SCSI Host Adapter"
+*DPTA701.DeviceDesc="DPT ISA SCSI Host Adapters"
+ADP="Adaptec"
+*ADP7770.DeviceDesc="Adaptec AIC-777X EISA SCSI Host Adapter"
+*ADP7771.DeviceDesc="Adaptec AHA-274X EISA SCSI Host Adapter"
+*ADP2840.DeviceDesc="Adaptec AHA-284X VESA SCSI Host Adapter"
+*ADP1740.DeviceDesc="Adaptec AHA-174X EISA Host Adapter"
+*ADP1540.DeviceDesc="Adaptec AHA-154X/AHA-164X/AHA-1535 SCSI Host Adapter"
+*ADP1542.DeviceDesc="Adaptec AHA-154X/AHA-1535 Plug and Play SCSI Host Adapter"
+*ADP1502.DeviceDesc="Adaptec AVA-1502 SCSI Host Adapter"
+*ADP1505.DeviceDesc="Adaptec AVA-1505 SCSI Host Adapter"
+*ADP1510.DeviceDesc="Adaptec AHA-1510 SCSI Host Adapter"
+*ADP1515.DeviceDesc="Adaptec AVA-1515 SCSI Host Adapter"
+*ADP1520.DeviceDesc="Adaptec AHA-152X/AHA-1510 SCSI Host Adapter"
+*ADP2015.DeviceDesc="Adaptec AHA-152X/AHA-1510 SCSI Host Adapter"
+*ADP1522.DeviceDesc="Adaptec AHA-152X Plug and Play SCSI Host Adapter"
+*ADP2215.DeviceDesc="Adaptec AHA-152X Plug and Play SCSI Host Adapter"
+*ADP3015.DeviceDesc="Adaptec AHA-153X/AIC-6370 Plug and Play SCSI Host Adapter"
+*ADP1532.DeviceDesc="Adaptec AHA-153X/AIC-6370 Plug and Play SCSI Host Adapter"
+*ADP3215.DeviceDesc="Adaptec AHA-153X/AIC-6370 Plug and Play SCSI Host Adapter"
+*ADP6360.DeviceDesc="Adaptec AHA-150X/1510/152X/AIC-6X60 SCSI Host Adapter"
+APA1460.DeviceDesc="Adaptec APA-1425/50/60 PCMCIA SCSI Host Adapter"
+PCI\VEN_9004&DEV_7078.DeviceDesc="Adaptec AIC-7870 PCI SCSI Controller"
+PCI\VEN_9004&DEV_7178.DeviceDesc="Adaptec AHA-294X/AIC-78XX PCI SCSI Controller"
+PCI\VEN_9004&DEV_7278.DeviceDesc="SCSI Channel on Adaptec AHA-3940/3940W PCI SCSI Controller"
+PCI\VEN_9004&DEV_7478.DeviceDesc="Adaptec AHA-2944 PCI SCSI Controller"
+PCI\VEN_9004&DEV_7578.DeviceDesc="SCSI Channel on Adaptec AHA-3944 PCI SCSI Controller"
+PCI\VEN_9004&DEV_7678.DeviceDesc="Adaptec AIC-7870 based PCI SCSI Controller"
+PCI\VEN_9004&DEV_8078.DeviceDesc="Adaptec AIC-7880 PCI SCSI Controller"
+PCI\VEN_9004&DEV_8178.DeviceDesc="Adaptec AHA-2940U/AHA-2940UW PCI SCSI Controller"
+PCI\VEN_9004&DEV_8278.DeviceDesc="SCSI Channel on Adaptec AHA-3940U/3940UW PCI SCSI Controller"
+PCI\VEN_9004&DEV_8478.DeviceDesc="Adaptec AHA-2944U PCI SCSI Controller"
+PCI\VEN_9004&DEV_8578.DeviceDesc="SCSI Channel on Adaptec AHA-3944U PCI SCSI Controller"
+PCI\VEN_9004&DEV_8678.DeviceDesc="Adaptec AIC-7880 PCI SCSI Controller"
+PCI\VEN_9004&DEV_5078.DeviceDesc="Adaptec AIC-7850 PCI SCSI Controller"
+PCI\VEN_9004&DEV_5178.DeviceDesc="Adaptec AIC-7850 PCI SCSI Controller"
+PCI\VEN_9004&DEV_5278.DeviceDesc="Adaptec AIC-7850 PCI SCSI Controller"
+PCI\VEN_9004&DEV_5578.DeviceDesc="Adaptec AIC-7855 PCI SCSI Controller"
+PCI\VEN_9004&DEV_5575.DeviceDesc="Adaptec AVA-2930 PCI SCSI Controller"
+PCI\VEN_9004&DEV_6075.DeviceDesc="Adaptec APA-1480 CardBus SCSI Controller"
+PCI\VEN_9004&DEV_6078.DeviceDesc="Adaptec AIC-7860 PCI SCSI Controller"
+PCI\VEN_9004&DEV_6178.DeviceDesc="Adaptec AHA-2940AU PCI SCSI Controller"
+PCI\VEN_9004&DEV_6278.DeviceDesc="Adaptec AIC-7860 PCI SCSI Controller"
+PCI\VEN_9004&DEV_6378.DeviceDesc="Adaptec AIC-7860 PCI SCSI Controller"
+PCI\VEN_9004&DEV_7860.DeviceDesc="Adaptec AIC-7860 PCI SCSI Controller"
+PCI\VEN_9004&DEV_7778.DeviceDesc="Adaptec AIC-7870 PCI SCSI Controller"
+PCI\VEN_9004&DEV_8778.DeviceDesc="Adaptec AIC-7880 PCI SCSI Controller"
+PCI\VEN_9004&DEV_5378.DeviceDesc="Adaptec AIC-7850 PCI SCSI Controller"
+PCI\VEN_9004&DEV_5478.DeviceDesc="Adaptec AIC-7850 PCI SCSI Controller"
+PCI\VEN_9004&DEV_5678.DeviceDesc="Adaptec AIC-7856 PCI SCSI Controller"
+PCI\VEN_9004&DEV_5778.DeviceDesc="Adaptec AIC-7850 PCI SCSI Controller"
+PCI\VEN_9004&DEV_6478.DeviceDesc="Adaptec AIC-786x PCI SCSI Controller"
+PCI\VEN_9004&DEV_6578.DeviceDesc="Adaptec AIC-786x PCI SCSI Controller"
+PCI\VEN_9004&DEV_6678.DeviceDesc="Adaptec AIC-786x PCI SCSI Controller"
+PCI\VEN_9004&DEV_6778.DeviceDesc="Adaptec AIC-786x PCI SCSI Controller"
+PCI\VEN_9004&DEV_5075.DeviceDesc="Adaptec AIC-7550 PCI SCSI Controller"
+PCI\VEN_9004&DEV_5175.DeviceDesc="Adaptec AIC-7550 PCI SCSI Controller"
+PCI\VEN_9004&DEV_5275.DeviceDesc="Adaptec AIC-7550 PCI SCSI Controller"
+PCI\VEN_9004&DEV_5375.DeviceDesc="Adaptec AIC-7550 PCI SCSI Controller"
+PCI\VEN_9004&DEV_5475.DeviceDesc="Adaptec AIC-7550 PCI SCSI Controller"
+PCI\VEN_9004&DEV_5675.DeviceDesc="Adaptec AIC-7550 PCI SCSI Controller"
+PCI\VEN_9004&DEV_5775.DeviceDesc="Adaptec AIC-7550 PCI SCSI Controller"
+PCI\VEN_9004&DEV_7890.DeviceDesc="Adaptec AIC-789x PCI SCSI Controller"
+PCI\VEN_9004&DEV_7891.DeviceDesc="Adaptec AIC-789x PCI SCSI Controller"
+PCI\VEN_9004&DEV_7892.DeviceDesc="Adaptec AIC-789x PCI SCSI Controller"
+PCI\VEN_9004&DEV_7893.DeviceDesc="Adaptec AIC-789x PCI SCSI Controller"
+PCI\VEN_9004&DEV_7894.DeviceDesc="Adaptec AIC-789x PCI SCSI Controller"
+PCI\VEN_9004&DEV_7895.DeviceDesc="Adaptec AHA-2940U/UW Dual/AHA-394xAU/AUW/AUWD/AIC-789X PCI SCSI Controller"
+PCI\VEN_9004&DEV_7896.DeviceDesc="Adaptec AIC-789x PCI SCSI Controller"
+PCI\VEN_9004&DEV_7897.DeviceDesc="Adaptec AIC-789x PCI SCSI Controller"
+PCI\VEN_9005&DEV_0010.DeviceDesc="Adaptec AHA-2940U2/AHA-2940U2W PCI SCSI Controller"
+PCI\VEN_9005&DEV_0020.DeviceDesc="Adaptec AIC-7890 PCI SCSI Controller"
+PCI\VEN_9005&DEV_0030.DeviceDesc="Adaptec AIC-7890 PCI SCSI Controller"
+PCI\VEN_9005&DEV_001F.DeviceDesc="Adaptec AHA-2940U2/AHA-2940U2W PCI SCSI Controller"
+PCI\VEN_9005&DEV_0050.DeviceDesc="Adaptec AHA-3940U2x/AHA-3950U2x PCI Ultra2 SCSI Controller"
+PCI\VEN_9005&DEV_0051.DeviceDesc="Adaptec AHA-3950U2x PCI Ultra2 SCSI Controller"
+PCI\VEN_9005&DEV_005F.DeviceDesc="Adaptec AIC-7896/AIC-7897 based PCI Ultra2 SCSI Controller"
+PCI\VEN_9005&DEV_002F.DeviceDesc="Adaptec AIC-7890 PCI SCSI Controller"
+PCI\VEN_9005&DEV_003F.DeviceDesc="Adaptec AIC-7890 PCI SCSI Controller"
+PCI\VEN_9004&DEV_3B78.DeviceDesc="SCSI Channel on Adaptec AHA-4944 PCI SCSI Controller"
+PCI\VEN_9004&DEV_EC78.DeviceDesc="SCSI Channel on Adaptec AHA-4944 PCI SCSI Controller"
+PCI\VEN_9005&DEV_00C0.DeviceDesc="Adaptec SCSI Card 39160 - Ultra160 SCSI"
+PCI\VEN_9005&DEV_00C0&SUBSYS_F6209005.DeviceDesc="Adaptec SCSI Card 39160/3960D - Ultra160 SCSI"
+PCI\VEN_9005&DEV_0080&SUBSYS_E2A09005.DeviceDesc="Adaptec SCSI Card 29160 - Ultra160 SCSI"
+PCI\VEN_9005&DEV_0080&SUBSYS_62A09005.DeviceDesc="Adaptec SCSI Card 29160N - Ultra160 SCSI"
+PCI\VEN_9005&DEV_0080.DeviceDesc="Adaptec SCSI Card 29160 - Ultra160 SCSI"
+PCI\VEN_9005&DEV_0081&SUBSYS_62A19005.DeviceDesc="Adaptec SCSI Card 19160 - Ultra160 SCSI"
+PCI\VEN_9005&DEV_0081.DeviceDesc="Adaptec SCSI Card 19160 - Ultra160 SCSI" 
+PCI\VEN_9005&DEV_00CF.DeviceDesc="Adaptec AIC-7899 - Ultra160 SCSI"
+PCI\VEN_9005&DEV_008F.DeviceDesc="Adaptec AIC-7892 - Ultra160 SCSI"
+COMPAQ="Compaq"
+*CPQ4410.DeviceDesc="Compaq Integrated 32-Bit Fast-SCSI-2 Controller"
+*CPQ4411.DeviceDesc="Compaq EISA 32-Bit Fast-SCSI-2 Controller"
+*CPQA050.DeviceDesc="Compaq SCSI Controller"
+BLCName="BusLogic"
+*BUS0042.DeviceDesc="BusLogic MultiMaster SCSI Host Adapters"
+MF\EISA_BUS4201_DEV0.DeviceDesc="BusLogic MultiMaster EISA SCSI Host Adapters"
+PCI\VEN_104B&DEV_1040.DeviceDesc="BusLogic MultiMaster PCI SCSI Host Adapters"
+PCI\VEN_104B&DEV_8130.DeviceDesc="BusLogic FlashPoint PCI SCSI Host Adapter"
+Iomega="Iomega"
+*isaB701.DeviceDesc="All Iomega 8-bit PC2x SCSI Host Adapters except PC2F"
+*isaB702.DeviceDesc="Iomega PC2F 8-bit SCSI Host Adapters"
+*PNPA022.DeviceDesc="Always IN-2000 SCSI Host Adapter"
+NCR="NCR"
+mca_004e.DeviceDesc="NCR C700 MCA SCSI Host Adapter"
+mca_7f4c.DeviceDesc="NCR 53C94 MCA SCSI Host Adapter"
+mca_7f4d.DeviceDesc="NCR 53C94 MCA SCSI Host Adapter"
+mca_7f4f.DeviceDesc="NCR 53C94 MCA SCSI Host Adapter"
+mca_01ba.DeviceDesc="NCR 53C710 MCA SCSI Host Adapter"
+mca_01bb.DeviceDesc="NCR 53C710 MCA SCSI Host Adapter"
+NCR_C9X.DeviceDesc="NCR 53C94 MCA SCSI Host Adapter"
+NCR_710.DeviceDesc="NCR 53C710 MCA SCSI Host Adapter"
+SYMBIOS="LSI Logic Inc."
+PCI\VEN_1000&DEV_0001.DeviceDesc="Symbios 8100S PCI SCSI Adapter; 53C810 Device"
+PCI\VEN_1000&DEV_0003.DeviceDesc="Symbios 825XS|D PCI SCSI Adapter; 53C825, 53C825A Device"
+PCI\VEN_1000&DEV_0004.DeviceDesc="Symbios 815XS PCI SCSI Adapter; 53C815 Device"
+PCI\VEN_1000&DEV_0005.DeviceDesc="Symbios 8100ASP, 2081x PCI SCSI Adapter; 53C810A Device"
+PCI\VEN_1000&DEV_0006.DeviceDesc="Symbios 8600SP PCI SCSI Adapter; 53C860 Device"
+PCI\VEN_1000&DEV_000C.DeviceDesc="Symbios 8951U, 8952U PCI SCSI Adapter; 53C895 Device"
+PCI\VEN_1000&DEV_000D.DeviceDesc="Symbios 23800 PCI SCSI-Ethernet Adapter; 53C885 Device"
+PCI\VEN_1000&DEV_000F.DeviceDesc="Symbios 875XS|D, 2280x PCI SCSI Adapter; 53C875, 53876 Device"
+PCI\VEN_1000&DEV_000B.DeviceDesc="Symbios 22910, 21002 PCI SCSI Adapter; 53C896 Device"
+M1="Diamond Multimedia System, Inc."
+PCI\VEN_1000&DEV_008F&SUBSYS_80001092.DeviceDesc="Diamond Multimedia FirePort PCI SCSI Host Adapter"
+PCI\VEN_1000&DEV_000F&SUBSYS_87601092.DeviceDesc="Diamond Multimedia FirePort 40 Dual PCI SCSI Host Adapter"
+TEKRAM="Tekram"
+PCI\TEKRAM.DeviceDesc="Tekram DC-390U/F PCI SCSI Adapter (needs updated driver from Tekram)"
+TRANTOR="Trantor"
+*pnpA020.DeviceDesc="Trantor Media Vision SCSI Host Controller"
+*pnpA01F.DeviceDesc="Trantor T348 Parallel SCSI Host Adapter"
+*pnpA02F.DeviceDesc="Trantor T358 Parallel SCSI Host Adapter"
+*pnpA01D.DeviceDesc="Trantor T160 SCSI Host Adapter"
+T460="Trantor T460 PCMCIA SCSI Host Adapter"
+ADP460="Adaptec SlimSCSI 16-Bit PCMCIA SCSI Host Adapter [revised model]"
+ADP460-OLD="Adaptec SlimSCSI 16-Bit PCMCIA SCSI Host Adapter [original model]"
+PCMCIA\Adaptec__Inc.-APA-460_16-Bit_PCMCIA_to_SCSI_Host_Adapter-96E6.DeviceDesc="Adaptec APA-460 16-Bit PCMCIA SCSI Host Adapter"
+Nmedia="New Media"
+Bus-Toast="Bus Toaster - PCMCIA SCSI Host Adapter"
+Bus-Toast-X="Bus Toaster - PCMCIA SCSI Host Adapter (Alternate)"
+IBM="IBM Corporation"
+mca_8eff.DeviceDesc="IBM MCA SCSI Host Adapter"
+MV101_Trantor.DeviceDesc="Trantor Media Vision SCSI Host Controller"
+PCI\VEN_1022&DEV_2020.DeviceDesc="AMD PCI SCSI Controller"
+Zenith="Zenith Data Systems"
+MF\EISA_ZDS2000_DEV2.DeviceDesc="NCR 53C94 SCSI Host Adapter on Zenith EISA board"
+INI="Initio Corp."
+PCI\VEN_1101&DEV_9500.DeviceDesc="Initio INI-9XXXU/UW or inic-950 PCI SCSI Controller"
+PCI\VEN_1101&DEV_9400.DeviceDesc="Initio INIC-940 PCI SCSI Host Adapter"
+PCI\VEN_1101&DEV_9401.DeviceDesc="Initio INIC-950 PCI SCSI Host Adapter"
+QLOGIC="QLogic"
+PCI\VEN_1077&DEV_1020.DeviceDesc="QLogic PCI-IQ, QLA91x, QLA10xx, SCSI Host Adapter Family"
+ADV="AdvanSys"
+ABPISA.DriverDesc="AdvanSys ISA SCSI Host Adapter"
+ABPPNP.DriverDesc="AdvanSys PnP ISA SCSI Host Adapter"
+ABP5401.DriverDesc="AdvanSys PnP ISA SCSI Host Adapter"
+ABPEISA.DriverDesc="AdvanSys EISA SCSI Host Adapter"
+ABPVL.DriverDesc="AdvanSys VL SCSI Host Adapter"
+ABPPCI.DriverDesc="AdvanSys PCI SCSI Host Adapter"
+ABPPCIUW.DriverDesc="AdvanSys PCI Ultra Wide SCSI Host Adapter"
+ABPPCIU2W.DriverDesc="AdvanSys PCI Ultra2 Wide SCSI Host Adapter"
+ABPCARDBUS.DriverDesc="AdvanSys Ultra SCSI CardBus ABP480"
+ABPPCMCIA.DriverDesc="AdvanSys Fast SCSI PCCard ABP460"
+Highpoint="Highpoint"
+PCI\VEN_1103&DEV_0004&REV_01.DeviceDesc="Highpoint Technology Inc. HPT366 Ultra DMA 66 Controller"

@@ -1,0 +1,31 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature=$CHICAGO$
+Class=CXP
+Provider=%String0%
+DriverVer=03/29/2000
+[DestinationDirs]
+DefaultDestDir=11
+[Manufacturer]
+%String1%=DIGI
+[DIGI]
+%String2%=CxpU.Install,MF\DIGIGOU_DEV1
+%String3%=CxpST.Install,MF\DIGIGOST_DEV1
+[CxpU.Install]
+AddReg=CxpU.Reg,AddReg=Cxp.reg
+[CxpST.Install]
+AddReg=CxpST.Reg,AddReg=Cxp.reg
+[CxpU.reg]
+HKR,,DevLoader,0,DGcxpgo.vxd                  
+HKR,,CxpAdapterName,,"DATAFIRE - GO U"
+[CxpST.reg]
+HKR,,DevLoader,0,DGcxpgo.vxd 
+HKR,,CxpAdapterName,,"DATAFIRE - GO ST"
+[Cxp.reg]
+HKR,,NetPath,,""
+[ControlFlags]
+[Strings]
+String0="Digi International"
+String1="Digi International"
+String2="Digi DataFire GO! Series U ISDN V.34 (CXP)"
+String3="Digi DataFire GO! Series ST ISDN V.34 (CXP)"

@@ -1,0 +1,35 @@
+[Windows 95 Params]
+        WndTitle    = Terminal Services Client setup
+        WndMess     = Terminal Services Client Setup, please wait...
+        TmpDirSize  = 2000
+        TmpDirName  = tmp
+        CmdLine     = acmsetup /T mstsc.STF /S "%s" %s
+        DrvModName  = ACMSETUP
+        DrvWinClass = Stuff-Shell
+
+[Windows 95 Files]
+        acmsetup.exe = acmsetup.exe
+        acmsetup.hlp = acmsetup.hlp
+        common98.dll = common98.dll
+        EULA.TXT     = EULA.TXT
+        mstsc.INF    = mstsc.INF
+        mstsc.STF    = mstsc.STF
+        mssetup.dll  = mssetup.dll
+
+[NT Intel Params]
+        WndTitle    = Terminal Services Client Setup
+        WndMess     = Terminal Services Client Setup, please wait...
+        TmpDirSize  = 2000
+        TmpDirName  = tmp
+        CmdLine     = acmsetup /T mstsc.STF /S "%s" %s
+        DrvModName  = ACMSETUP
+        DrvWinClass = Stuff-Shell
+
+[NT Intel Files]
+        acmsetup.exe = acmsetup.exe
+        acmsetup.hlp = acmsetup.hlp
+        common98.dll = common98.dll
+        EULA.TXT     = EULA.TXT
+        mstsc.INF    = mstsc.INF
+        mstsc.STF    = mstsc.STF
+        mssetup.dll  = mssetup.dll

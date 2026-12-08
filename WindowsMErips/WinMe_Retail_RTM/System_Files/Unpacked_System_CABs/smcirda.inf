@@ -1,0 +1,137 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=Net
+provider=%strSMC%
+DriverVer=06/08/2000
+[Manufacturer]
+%strSMC%=SMC_IRCC
+[ControlFlags]
+ExcludeFromSelect=*SMCF010
+[SMC_IRCC]
+%*SMCF010.DeviceDesc%=*SMCF010.ndi, *SMCF010
+[*SMCF010.ndi]
+AddReg=*SMCF010.ndi.reg,*SMCF010.ndi.param
+LogConfig=*SMCF010.Lc.Default,*SMCF010.Lc.Dma8,*SMCF010.Lc.Dma16,*SMCF010.Lc.NoDma
+CopyFiles=*SMCF010.Install.SysCopyFiles
+DriverVer=06/08/2000
+[SMCEval.ndi]
+DeviceID=SMCEval
+AddReg=*SMCF010.ndi.reg,*SMCF010.ndi.param
+LogConfig=*SMCF010.Lc.Default,*SMCF010.Lc.Dma8,*SMCF010.Lc.Dma16,*SMCF010.Lc.NoDma
+CopyFiles=*SMCF010.Install.SysCopyFiles
+DriverVer=11/22/1999
+[*SMCF010.Lc.Default]
+ConfigPriority=HARDRECONFIG
+IOConfig=3e8-3ef(ffff::)
+IOConfig=240-247(ffff::)
+IRQConfig=5
+DMAConfig=1
+[*SMCF010.Lc.Dma8]
+ConfigPriority=HARDRECONFIG
+DMAConfig=0,1,2,3
+IRQConfig=3,4,5,7,9,10,11,12,14,15
+IOConfig=8@100-fff%fff8(ffff::)
+IOConfig=8@100-fff%fff8(ffff::)
+[*SMCF010.Lc.Dma16]
+ConfigPriority=HARDRECONFIG
+DMAConfig=W:5,6,7
+IRQConfig=3,4,5,7,9,10,11,12,14,15
+IOConfig=8@100-fff%fff8(ffff::)
+IOConfig=8@100-fff%fff8(ffff::)
+[*SMCF010.Lc.NoDma]
+ConfigPriority=HARDRECONFIG
+IRQConfig=3,4,5,7,9,10,11,12,14,15
+IOConfig=8@100-fff%fff8(ffff::)
+IOConfig=8@100-fff%fff8(ffff::)
+[*SMCF010.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,smcirda.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"SMCIRDA"
+HKR,NDIS,MajorNdisVersion,1,04
+HKR,NDIS,MinorNdisVersion,1,00
+HKR,Ndi\Interfaces,DefUpper,,"ndisirda"
+HKR,Ndi\Interfaces,UpperRange,,"ndisirda"
+HKR,Ndi\Remove,,,"*SMCF010.Remove"
+HKR,Ndi,CardType,0,FORCEENUM
+HKR,Ndi,NetType,,1
+HKR,Ndi,DeviceID,,"*SMCF010"
+HKR,Ndi,HelpText,,%strSmcIrdaHelp%
+HKR,Ndi,AdapterType,,"IrDA Infrared Miniport"
+HKR,Ndi,NdiInstaller,,"ir_ndi.dll,IRWDM_NdiProc"
+HKR,Ndi\Compatibility,RequireAll,,"IRDA"
+[*SMCF010.ndi.param]
+HKR,Ndi\params\RxSel,ParamDesc,,%strRXSEL%
+HKR,Ndi\params\RxSel,flag,1,20,00,00,00
+HKR,Ndi\params\RxSel,default,,0
+HKR,Ndi\params\RxSel,type,,enum
+HKR,Ndi\params\RxSel\enum,"0",,%strRXSEL_0%
+HKR,Ndi\params\RxSel\enum,"1",,%strRXSEL_1%
+HKR,Ndi\params\RxSel\enum,"2",,%strRXSEL_2%
+HKR,Ndi\params\RxSel\enum,"3",,%strRXSEL_3%
+HKR,Ndi\params\RxSel\enum,"4",,%strRXSEL_4%
+HKR,Ndi\params\MinTurnTime,ParamDesc,,%strIRDATURNTIME%
+HKR,Ndi\params\MinTurnTime,flag,1,20,00,00,00
+HKR,Ndi\params\MinTurnTime,default,,1000
+HKR,Ndi\params\MinTurnTime,type,,enum
+HKR,Ndi\params\MinTurnTime\enum,"500",,%strMinTurnTime_500%    
+HKR,Ndi\params\MinTurnTime\enum,"1000",,%strMinTurnTime_1000%  
+HKR,Ndi\params\MinTurnTime\enum,"5000",,%strMinTurnTime_5000%  
+HKR,Ndi\params\MinTurnTime\enum,"10000",,%strMinTurnTime_10000%
+HKR,Ndi\params\SpeedEnable,ParamDesc,,%strSPEEDENABLE%
+HKR,NDI\params\SpeedEnable,flag,1,20,00,00,00
+HKR,Ndi\params\SpeedEnable,type,,dword
+HKR,Ndi\params\SpeedEnable,default,,1FF
+HKR,Ndi\params\SpeedEnable,base,,16
+HKR,Ndi\params\SpeedEnable,min,,0
+HKR,Ndi\params\SpeedEnable,max,,1FF
+HKR,Ndi\params\MaxSpeed,ParamDesc,,%strMAXSPEED%
+HKR,Ndi\params\MaxSpeed,flag,1,20,00,00,00
+HKR,Ndi\params\MaxSpeed,default,,"8"
+HKR,Ndi\params\MaxSpeed,type,,enum
+HKR,Ndi\params\MaxSpeed\enum,"1",,%strMaxSpeed_1%
+HKR,Ndi\params\MaxSpeed\enum,"2",,%strMaxSpeed_2%
+HKR,Ndi\params\MaxSpeed\enum,"3",,%strMaxSpeed_3%
+HKR,Ndi\params\MaxSpeed\enum,"4",,%strMaxSpeed_4%
+HKR,Ndi\params\MaxSpeed\enum,"5",,%strMaxSpeed_5%
+HKR,Ndi\params\MaxSpeed\enum,"6",,%strMaxSpeed_6%
+HKR,Ndi\params\MaxSpeed\enum,"7",,%strMaxSpeed_7%
+HKR,Ndi\params\MaxSpeed\enum,"8",,%strMaxSpeed_8%
+[*SMCF010.Remove]
+DelFiles=*SMCF010.Remove.SysDelFiles
+[*SMCF010.Install.SysCopyFiles]
+smcirda.sys
+[*SMCF010.Remove.SysDelFiles]
+smcirda.sys
+[DestinationDirs]
+DefaultDestDir=11                       
+*SMCF010.Install.SysCopyFiles=11        
+*SMCF010.Remove.SysDelFiles=11          
+[strings]
+strSMC="SMC"
+SMCEval.DeviceDesc="SMC IrCC (Infrared Communications Controller) - Manual Install"
+*SMCF010.DeviceDesc="SMC IrCC (Infrared Communications Controller)"
+strSmcIrdaHelp="The SMC IrCC Device permits wireless communication with other devices conforming to IrDA standards using invisible infrared light."
+strDiskName="SMC IR_NDIS"
+strRXSEL="Infrared Transceiver Type"
+strIRDATURNTIME="Min. Turn-Around Time"
+strSPEEDENABLE="Speed Enable"
+strMAXSPEED="Speed Limit"
+strRXSEL_0="AUTO [Default]"
+strRXSEL_1="IBM / Infineon / Temic"
+strRXSEL_2="HP"
+strRXSEL_3="Sharp"
+strRXSEL_4="VISHAY Telefunken"
+strMinTurnTime_500=" 0.5 mS"
+strMinTurnTime_1000=" 1.0 mS [Default]"
+strMinTurnTime_5000=" 5.0 mS"
+strMinTurnTime_10000="10.0 mS"
+strMaxSpeed_1="   9.6 kbps"
+strMaxSpeed_2="  19.2 kbps"
+strMaxSpeed_3="  38.4 kbps"
+strMaxSpeed_4="  57.6 kbps"
+strMaxSpeed_5=" 115.2 kbps"
+strMaxSpeed_6=" 576   kbps"
+strMaxSpeed_7="1.152 Mbps"
+strMaxSpeed_8="4 Mbps"

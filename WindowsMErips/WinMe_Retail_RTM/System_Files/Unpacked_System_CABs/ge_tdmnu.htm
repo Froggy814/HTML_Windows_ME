@@ -1,0 +1,276 @@
+<HTML>
+<HEAD>	
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+<TITLE>Getting Your Work Done</TITLE>
+
+<META NAME="KEYWORDS" CONTENT="tour; Tour; Windows Millennium Edition tour; tour of Windows Millennium Edition;">
+<META NAME="DESCRIPTION" CONTENT="Take a brief tour of Windows Millennium Edition">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+
+<LINK HREF="css/tour.css" REL="stylesheet" TYPE="text/css"> 
+
+
+<SCRIPT LANGUAGE="JavaScript" SRC="css/key.js">
+</SCRIPT>
+
+<SCRIPT ID=clientEventHandlersJS LANGUAGE=javascript>
+<!--
+
+function document_onkeypress() {
+top.HandleKeys(window.event.keyCode,window.event.shiftKey,window.event.altKey,window.event.ctrlKey)
+
+}
+//-->
+</SCRIPT>
+
+
+<SCRIPT LANGUAGE=javascript FOR=document EVENT=onkeypress>
+<!--
+ document_onkeypress()
+//-->
+</SCRIPT>
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var otag; 
+
+function geintro()
+{
+var frm = parent.frames
+frm.content.location="ge_infra.htm";
+fnfocus(1);
+}
+
+
+function desk(){
+var frm = parent.frames
+frm.content.location="ge_defra.htm";
+fnfocus(2);
+}
+
+function star(){
+var frm = parent.frames
+frm.content.location="ge_stfra.htm";
+fnfocus(3);
+}
+
+function pers(){
+var frm = parent.frames
+frm.content.location="ge_pefra.htm";
+fnfocus(4);
+}
+
+function helpsup(){
+var frm = parent.frames
+frm.content.location="ge_whfra.htm";
+fnfocus(5);
+}
+
+function fnkey(i)
+{
+	switch(i)
+	{
+		case 1:
+				if(event.keyCode==13)
+				{
+					geintro();
+					break;
+				}
+						
+		case 2:
+				if(event.keyCode==13)
+				{
+					desk();
+					break;
+				}
+				
+		case 3:
+				if(event.keyCode==13)
+				{
+					star();					
+					break;
+				}
+				
+		case 4:
+				if(event.keyCode==13)
+				{
+					pers();
+					break;
+				}
+				
+		case 5:			
+				if(event.keyCode==13)
+				{
+					helpsup();
+					break;
+				}				
+	 					
+	}			
+	
+}	
+
+function fnfocus(i)
+{
+	
+	document.all.GEMN1.className="unsel";	
+	document.all.GEMN2.className="unsel";
+	document.all.GEMN3.className="unsel";
+	document.all.GEMN4.className="unsel";
+	document.all.GEMN5.className="unsel";
+			
+	switch(i)
+	{
+	case 1:
+		document.all.GEMN1.className="gesel";
+		break;
+		
+	case 2:
+		document.all.GEMN2.className="gesel";
+		break;
+		
+	case 3:
+		document.all.GEMN3.className="gesel";
+		break;
+	
+	case 4:
+		document.all.GEMN4.className="gesel";
+		break;	
+	
+	case 5:
+		document.all.GEMN5.className="gesel";
+		break;			
+			
+	}
+}
+
+
+//-->
+</SCRIPT>
+</HEAD>
+
+<BODY onLoad="fnfocus(2)" CLASS="ge-MenuBackground" TABINDEX="-1" scroll="no">
+<DIV ID="outsideDiv" STYLE="height:100%;">
+<SCRIPT>
+<!--
+
+vertest(outsideDiv)
+
+//-->
+</SCRIPT>
+
+<TABLE CELLPADDING="1" CELLSPACING="0" BORDER="0" WIDTH="100%" CLASS="indent">
+<TR>
+	<TD WIDTH="50%" VALIGN="BOTTOM" HEIGHT="62px">         
+	</TD>  
+</TR>
+
+
+<TR ID="tocM_1">
+<TD ID="GEMN1" WIDTH="100%" HEIGHT="25px" onClick="geintro();" onfocus="fnfocus(1)" TABINDEX="5" onkeypress="fnkey(1)"  onmouseover="itemover(this)" onmouseout="itemout(this)" class="tblcellwrap"> 
+
+<DIV CLASS="tocM">
+Introduction
+</DIV>
+
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+
+<TR ID="tocM_2">
+<TD ID="GEMN2" WIDTH="100%" HEIGHT="25px" onclick="desk();" onfocus="fnfocus(2)" TABINDEX="1" onkeypress="fnkey(2)"  onmouseover="itemover(this)" onmouseout="itemout(this)" class="tblcellwrap"> 
+
+<DIV CLASS="tocM">
+The desktop
+</DIV>
+
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+
+<TR ID="tocM_3">
+<TD ID="GEMN3" WIDTH="100%" HEIGHT="25px" onclick="star();" onfocus="fnfocus(3)" TABINDEX="2" onkeypress="fnkey(3)"  onmouseover="itemover(this)" onmouseout="itemout(this)" class="tblcellwrap"> 
+
+<DIV CLASS="tocM">
+The Start menu
+</DIV>
+
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+<TR ID="tocM_4">
+<TD ID="GEMN4" WIDTH="100%" HEIGHT="25px" onclick="pers();" onfocus="fnfocus(4)" TABINDEX="3" onkeypress="fnkey(4)"  onmouseover="itemover(this)" onmouseout="itemout(this)" class="tblcellwrap"> 
+
+<DIV CLASS="tocM">
+Personalizing <BR>the desktop
+</DIV>
+
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+<TR ID="tocM_5">
+<TD ID="GEMN5" WIDTH="100%" HEIGHT="25px" onclick="helpsup();" onfocus="fnfocus(5)" TABINDEX="4" onkeypress="fnkey(5)"  onmouseover="itemover(this)" onmouseout="itemout(this)" class="tblcellwrap"> 
+
+<DIV CLASS="tocM">
+Getting Help <BR>and Support
+</DIV>
+
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+</TABLE>
+</DIV>
+</BODY>
+</HTML>

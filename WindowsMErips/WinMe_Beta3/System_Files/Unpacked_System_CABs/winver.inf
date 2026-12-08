@@ -1,0 +1,966 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[DestinationDirs]
+old.builds.sys      = 11    
+old.builds.win      = 25    
+old.builds.cmd      = 13    
+del.new.help        = 18    
+del.bootlog         = 30    
+oldsetup.files.win  = 25    
+oldsetup.files.sys  = 11    
+M6.sys              = 11    
+M6.win              = 25    
+M6.fv               = 21    
+M6.pif              = 25,PIF   
+M7.inf              = 17    
+Tour.sys.del        = 11    
+Tour.win.del        = 25    
+vmm32.del           = 22    
+PENWIN_OLD_WINFiles = 10    
+PENWIN_OLD_SYSFiles = 11    
+win3.copy           = 25    
+win3.copy.hlp       = 18    
+win3.copy.sys       = 11
+win3.del.sys        = 11
+win3.del            = 25    
+win311.copy         = 25    
+win311.copy.sys     = 11    
+win311.copy.hlp     = 18    
+win311.del          = 25    
+newdir.loc   = 24,%OEM_PROGRAMF%\%OEM_ACCESSOR%    
+fax31.win.del       = 25
+fax31.sys.del       = 11
+del.oem.sys         = 11    
+win4.copy.sys       = 11
+clean.copy.sys      = 11
+winmodem.copy.inf   = 17
+[NTSection]
+UpdateInis = WinNT.inis
+[WinVerSpecific]
+0000 = winClean
+0300 = win3.0
+030a = win3.0
+0310 = win3.1
+030b = win3.11
+0311 = win3.11
+0399 = win4.0
+0400 = win4.0
+[winClean]
+CopyFiles = clean.copy.sys
+AddReg = clean.addreg
+[win3.0]
+UpdateInis = Upgrade.LinkCleanup.Inis, del.penwin10.inis, del.sb16, win3.inis, winmodem.inis
+UpdateIniFields=Del.PENWIN_IniFields, Win31.IniFields, winmodem.inifields
+CopyFiles = win3.copy, win3.copy.hlp, win3.copy.sys, winmodem.copy.inf
+DelFiles  = win3.del, fax31.win.del, fax31.sys.del, win3.del.sys
+RenFiles = PENWIN_OLD_WINFiles, PENWIN_OLD_SYSFiles
+AddReg = win3.addreg, win3x.common.addreg
+Ini2Reg = SUIni2RegSec
+UpdateCfgSys = config_win3
+UpdateAutoBat= autoexec_win3
+[win3.1]
+UpdateInis = Upgrade.LinkCleanup.Inis, del.penwin10.inis, del.sb16, win3.inis, winmodem.inis
+UpdateIniFields=Del.PENWIN_IniFields, Win31.IniFields, winmodem.inifields
+CopyFiles = win3.copy, win3.copy.hlp, win3.copy.sys, winmodem.copy.inf
+DelFiles  = win3.del, fax31.win.del, fax31.sys.del, win3.del.sys
+RenFiles = PENWIN_OLD_WINFiles, PENWIN_OLD_SYSFiles
+AddReg = win3.addreg, win3x.common.addreg
+Ini2Reg = SUIni2RegSec
+UpdateCfgSys = config_win3
+UpdateAutoBat= autoexec_win3
+[win3.11]
+UpdateInis = Upgrade.LinkCleanup.Inis, del.penwin10.inis, del.sb16, win3.inis, win311.inis, win311.clip.rename, winmodem.inis
+UpdateIniFields=Del.PENWIN_IniFields, Win31.IniFields, winmodem.inifields
+CopyFiles = win311.copy, win311.copy.hlp, win311.copy.sys, win3.copy.sys, winmodem.copy.inf
+DelFiles  = win311.del, fax31.win.del, fax31.sys.del, win3.del.sys
+RenFiles = PENWIN_OLD_WINFiles, PENWIN_OLD_SYSFiles
+AddReg = win3x.common.addreg
+Ini2Reg = SUIni2RegSec
+UpdateCfgSys = config_win3
+UpdateAutoBat= autoexec_win3
+[win4.0]
+CopyFiles = win4.copy.sys
+DelFiles=M6.sys,M6.win,M6.fv,old.builds.sys,old.builds.win,old.builds.cmd,del.bootlog,del.new.help,oldsetup.files.win,oldsetup.files.sys,Tour.sys.del,Tour.win.del,M6.pif,vmm32.del,M7.inf,newdir.loc,del.oem.sys
+UpdateInis = old.build.inis, Upgrade.LinkCleanup.Inis, English.LinkCleanup.Inis
+UpdateIniFields = old.build.ini.fields
+DelReg = old.build.DelReg, del.reg.bootlog, del.m6pnpcomm
+AddReg = Win95.AddReg, win4x.common.addreg
+[old.builds.sys]
+apix.386 
+cdfs.386 
+comenum.vxd     
+metrics.cpl,,,1 
+minstall.exe
+nls.dll
+pccard.cpl,,,1 
+pccard.dll  
+pcmcia.cpl,,,1 
+pnpui.dll
+powercfg.cpl,,,1  
+pwrusr.cpl,,,1
+rundll.exe
+rundll32.exe
+shell16.dll  
+shell2.dll   
+shell232.dll 
+shellctl.dll
+windisk.cpl,,,1
+inet16.cpl,,,1 
+[old.builds.win]
+cabinet.exe     
+cab32.exe       
+fileman.exe     
+fontmgr.exe
+ICOCACHE.DAT
+runonce.exe     
+shell2.dll      
+shell232.dll    
+start.exe       
+writepad.exe
+ttfcache.
+chiadi.dll      
+chikdi.dll      
+ipconfig.exe    
+mspaint.ini
+wordpad.ini
+progman.ini     
+[old.builds.cmd]
+[oldsetup.files.sys]
+setup31.inf
+vgalogo.rle
+vgalogo.lgo
+[oldsetup.files.win]
+setup31.exe
+setup31.ver
+oldsetup.bat
+oldsetup.pif
+[Upgrade.LinkCleanup.Inis]
+setup.ini, group1,, """%DRWATSON_DESC%""" 
+setup.ini, group1,, """Drwatson""" 
+setup.ini, group1,, """%PRINTMAN_DESC%""" 
+setup.ini, group1,, """%PRINTMAN_WFW311%""" 
+setup.ini, group1,, """Printman""" 
+setup.ini, group1,, """%PRGMAN_DESC%""" 
+setup.ini, group1,, """Progman""" 
+setup.ini, progman.groups,, "group4=%APPS_DESC%"
+setup.ini, group4,, """%WinMeter_DESC%"""
+setup.ini, group1,, """%WinMeter_DESC%"""
+setup.ini, group4,, """%Recorder_DESC%"""
+setup.ini, group4,, """%Recorder_WFW311%"""
+setup.ini, group4,, """%Note32_DESC%"""
+setup.ini, group4,, """%Write_DESC%"""
+setup.ini, group4,, """%Write_WFW311%"""
+setup.ini, group4,, """%Clock32_DESC%"""
+setup.ini, group4,, """%PIFED_DESC%"""
+setup.ini, group4,, """%PIFED_WFW311%"""
+setup.ini, group4,, """%Terminal_DESC%"""
+setup.ini, group4,, """%Terminal_WFW311%"""
+setup.ini, progman.groups,, "group3=%MAIN_DESC%"
+setup.ini, group3,, """%ClipBook_DESC%"""
+setup.ini, group3,, """%Clipbd_DESC%"""
+setup.ini, group3,, """%Clip_DESC%"""
+setup.ini, group3,, """%Setup_DESC%"""
+setup.ini, group3,, """%Setup_WFW311%"""
+setup.ini, group3,, """%PIFED_DESC%"""
+setup.ini, group3,, """%PIFED_WFW311%"""
+setup.ini, group3,, """%ReadMe_DESC%"""
+setup.ini, group3,, """%ReadMe_WFW311%"""
+setup.ini, group3,, """%DOSPrompt_DESC%"""
+setup.ini, group3,, """%Tutorial_DESC%"""
+setup.ini, group3,, """%Fileman_DESC%"""
+setup.ini, group3,, """%Fileman_WFW311%"""
+setup.ini, group3,, """%CPanel_DESC%"""
+setup.ini, group3,, """%CPanel_WFW311%"""
+setup.ini, group3,, """%PRINTMAN_DESC%"""
+setup.ini, group3,, """%PRINTMAN_WFW311%"""
+setup.ini, group3,, """%MSDOSPrompt_DESC%"""
+setup.ini, group3,, """%MSDOSPrompt_WFW311%"""
+setup.ini, progman.groups,, "group3_USA=Main"
+setup.ini, progman.groups,, "group4_USA=Accessories"
+setup.ini, group3_USA,, """ClipBook Viewer""" 
+setup.ini, group3_USA,, """Clipboard Viewer"""
+setup.ini, group3_USA,, """Clipboard"""
+setup.ini, group3_USA,, """Windows Setup"""
+setup.ini, group3_USA,, """PIF Editor"""
+setup.ini, group3_USA,, """Read Me"""
+setup.ini, group3_USA,, """DOS Prompt"""
+setup.ini, group3_USA,, """Tutorial"""
+setup.ini, group3_USA,, """File Manager"""
+setup.ini, group3_USA,, """Control Panel"""
+setup.ini, group3_USA,, """Print Manager"""
+setup.ini, group3_USA,, """MS-DOS Prompt"""
+setup.ini, group4_USA,, """Clock"""
+setup.ini, group4_USA,, """Object Packager"""
+setup.ini, group4_USA,, """Recorder"""
+setup.ini, group4_USA,, """Write"""
+setup.ini, group4_USA,, """Terminal"""
+setup.ini, group4_USA,, """PIF Editor"""
+setup.ini, group4_USA,, """Media Player"""
+setup.ini, group4,, """%Defrag_DESC%"""
+setup.ini, group4,, """%SysMon_DESC%"""
+setup.ini, group4,, """%NetWatch_DESC%"""
+setup.ini, group4,, """%AdmCfg_DESC%"""
+setup.ini, group11,, """%CreateBrief_Desc%"""
+setup.ini, group4,, """%Mapisp32_Link_Desc%"""
+setup.ini, group4,, """%WinBug_DESC%"""
+setup.ini, group4,, """%Backup_DESC%"""
+setup.ini, progman.groups,, "group4_USA=Accessories"
+setup.ini, group4_USA,, "%Notepad_WIN31%"
+setup.ini, group4_USA,, "%Calculator_WIN31%"
+setup.ini, group4_USA,, "%CharacterMap_WIN31%"
+setup.ini, group4_USA,, "%Paintbrush_WIN31%"
+setup.ini, group4_USA,, "%Clipbd_WIN31%"
+setup.ini, group4,, """%SoundRec_DESC%"""
+setup.ini, group4,, """%SoundRec_WFW311%"""
+setup.ini, group4,, """%MPlayer_DESC%"""
+setup.ini, group4,, """%MPlayer_WFW311%"""
+setup.ini, group4,, """%SndVol_DESC%"""
+setup.ini, group4,, """%CDPlayer_DESC%"""
+setup.ini, group4,, """%Mixer_DESC%"""
+setup.ini, group4,, """%OldHypTrm_DESC%"""
+setup.ini, group4,, """%MTDemo_DESC%"""
+setup.ini, group4,, """%Clock_DESC%"""
+setup.ini, group4,, """%Clock_WFW311%"""
+setup.ini, group4,, """%OldWinPad_DESC%"""
+setup.ini, group4,, """%Packager_DESC%"""
+setup.ini, group4,, """%Packager_WFW311%"""
+setup.ini, group4,, """%OLR_Link_Desc%"""
+[win311.inis]
+setup.ini, progman.groups,, "group8=""%Network_DESC%"""
+setup.ini, group8,, """%NetSetup_DESC%"""
+setup.ini, group8,, """%Popup_DESC%"""
+setup.ini, group8,, """%NetWatch_DESC%"""
+setup.ini, group8,, """%LogOnOFF_DESC%"""
+setup.ini, group8,, """%Chat_DESC%"""
+setup.ini, group8,, """%RNA_DESC%"""
+setup.ini, group8,, """%WinMeter_DESC%"""
+setup.ini, progman.groups,, "group8_USA=Network"
+setup.ini, group8_USA,, """Network Setup"""
+setup.ini, group8_USA,, """Message Popup Utility"""
+setup.ini, group8_USA,, """Net Watcher"""
+setup.ini, group8_USA,, """Log On/Off"""
+setup.ini, group8_USA,, """Chat"""
+setup.ini, group8_USA,, """Remote Access"""
+setup.ini, group8_USA,, """WinMeter"""
+[win3.inis]
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"
+setup.ini, group11,, """%Clipbd_DESC%"",clipbrd.exe"
+system.ini,boot,,"mouse.drv=mouse.drv"
+system.ini,boot.description,,"mouse.drv=%StdMouse%"
+system.ini,386Enh,,"mouse=*vmouse, msmouse.vxd"
+setup.ini, progman.groups,, "groupApplication=%AppsMenu%"
+setup.ini, groupApplication,, """%Win31_IME_Link%"""
+system.ini, 386Enh, "device=*vopl3sa.386"
+system.ini, 386Enh, "device=*vsgm.386"
+system.ini, 386Enh, "device=*vymixd.386"
+system.ini, 386Enh, "device=*iedial.386"
+system.ini, 386Enh, "device=*vxdpctcp.386"
+system.ini, 386Enh, "device=*iewcomm.386"
+system.ini, 386Enh, "device=*eapci.386"
+system.ini, 386Enh, "device=*siswindv.386"
+system.ini, 386Enh, "device=*seg32bit.386"
+system.ini, 386Enh, "device=*mh32bit.386"
+system.ini, 386Enh, "device=*vfat.386"
+system.ini, 386Enh, "32bitDiskAccess=*"
+system.ini, 386Enh, "WinExclusive=*"
+system.ini, 386Enh, "Sis_master=*"
+system.ini,386Enh,"DEVICE=*winguard.386",       
+win.ini, Devices, "Microsoft*Fax*=*efaxdrv*",,1
+win.ini, Devices, "Biscom*Fax*=*biscom*",,1
+win.ini, PrinterPorts, "Microsoft*Fax*=*efaxdrv*",,1
+win.ini, PrinterPorts, "Biscom*Fax*=*biscom*",,1
+system.ini, 386Enh, "device=*twgndis3.386"
+system.ini, 386Enh, "device=*twgtcp.386"
+system.ini, 386Enh, "device=*twgnb.386"
+system.ini, 386Enh, "device=*mar_tcp.386"
+system.ini, 386Enh, "device=*mar_com.386"
+[config_win3]
+DevDelete=atapimgr.sys
+[autoexec_win3]
+CmdDelete=initap
+RemOldPath=38
+[win3.addreg]
+HKLM,%KEY_OPTIONAL%\ClipBrd,Installed,,"1"
+[win3.copy]
+clipbrd.exe
+[win3.copy.hlp]
+clipbrd.cnt
+[win3.del]
+clipbrd.hlp
+services
+[win3.del.sys]
+mmmixer.dll,,,1
+mssblst.drv,,,1
+mvproaud.drv,,,1
+[win311.copy]
+clipbook.exe
+clipsrv.exe
+[win311.copy.hlp]
+clipbook.cnt
+clipbook.hlp
+[win311.clip.rename]
+wininit.ini,Rename,,"%25%\clipbrd.exe=%25%\clipbook.exe"
+wininit.ini,Rename,,"%18%\clipbrd.cnt=%18%\clipbook.cnt"
+wininit.ini,Rename,,"%18%\clipbrd.hlp=%18%\clipbook.hlp"
+[win311.del]
+clipbrd.hlp
+services
+[win311.copy.sys]
+vpmtd.386
+[win3.copy.sys]
+msvcrt40.dll,,,4
+[win4.copy.sys]
+msvcrt40.dll,,,32
+[clean.copy.sys]
+msvcrt40.dll,,,4
+[clean.addreg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce",">OldWinVer",,"RunDLL setupx.dll,InstallHinfSection OldWinVer.runonce 0 net.inf"
+[win3x.common.addreg]
+HKLM, %KEY_RUNONCE%\Setup,"%SetTimeZone_Desc%",,"RUNDLL32.EXE SHELL32.DLL,Control_RunDLL TIMEDATE.CPL,,/f"
+HKCR,.txt,,,txtfile
+HKCR,txtfile,,,%DESC_TXT%
+HKCR,txtfile\DefaultIcon,,,"%11%\shell32.dll,-152"
+HKCR,txtfile\shell\open\command,,,"%25%\NOTEPAD.EXE %%1"
+HKCR,txtfile\shell\print\command,,,"%25%\NOTEPAD.EXE /p %%1"
+HKCR,.ini,,,inifile
+HKCR,inifile,,,%DESC_INI%
+HKCR,inifile\DefaultIcon,,,"%11%\shell32.dll,-151"
+HKCR,inifile\shell\open\command,,,"%25%\NOTEPAD.EXE %%1"
+HKCR,inifile\shell\print\command,,,"%25%\NOTEPAD.EXE /p %%1"
+HKCR,.inf,,,inffile
+HKCR,inffile,,,%DESC_INF%
+HKCR,inffile\DefaultIcon,,,"%11%\shell32.dll,-151"
+HKCR,inffile\shell\open\command,,,"%25%\NOTEPAD.EXE %%1"
+HKCR,inffile\shell\print\command,,,"%25%\NOTEPAD.EXE /p %%1"
+HKCR,inffile\shell\install,,,%V_INSTALL%
+HKCR,inffile\shell\install\command,,,"%25%\rundll.exe setupx.dll,InstallHinfSection DefaultInstall 132 %%1"
+HKCR,.bmp,,,Paint.Picture
+HKCR,Paint.Picture,,,%DESC_BMP%
+HKCR,Paint.Picture\shell\open\command,,,"%24%\%PROGRAMF%\%ACCESSOR%\MSPAINT.EXE ""%%1"""
+HKCR,Paint.Picture\shell\print\command,,,"%24%\%PROGRAMF%\%ACCESSOR%\MSPAINT.EXE /p ""%%1"""
+HKCR,Paint.Picture\shell\printto\command,,,"%24%\%PROGRAMF%\%ACCESSOR%\MSPAINT.EXE /pt ""%%1"" ""%%2"" ""%%3"" ""%%4"""
+HKCR,Paint.Picture\DefaultIcon,,,"%24%\%PROGRAMF%\%ACCESSOR%\MSPAINT.EXE,1"
+HKCR,Paint.Picture\Insertable
+HKCR,Paint.Picture\protocol\StdFileEditing\verb\0,,,%EDIT%
+HKCR,Paint.Picture\protocol\StdFileEditing\server,,,"%24%\%PROGRAMF%\%ACCESSOR%\MSPAINT.EXE"
+HKCR,Paint.Picture\CLSID,,,{D3E34B21-9D75-101A-8C3D-00AA001A1652}
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce",">OldWinVer",,"RunDLL setupx.dll,InstallHinfSection OldWinVer.runonce 0 net.inf"
+[win4x.common.addreg]
+HKLM, %KEY_RUNONCE%,"%SetTimeZone_Desc%",,"RUNDLL32.EXE SHELL32.DLL,Control_RunDLL TIMEDATE.CPL,,/s"
+[WinNT.inis]
+%30%boot.ini,"Operating Systems","%30% *=*"
+%30%boot.ini,"Operating Systems","%30% *=*"
+%30%boot.ini,"Operating Systems","%30% *=*"
+%30%boot.ini,"Operating Systems","%10%*=*"
+%30%boot.ini,"Operating Systems","%10%*=*"
+%30%boot.ini,"Operating Systems",,"%30%=""%MSMillen_DESC%"""
+%30%boot.ini,"Boot Loader","default*=*"
+%30%boot.ini,"Boot Loader","default*=*"
+%30%boot.ini,"Boot Loader",,"Default=%30%"
+[English.LinkCleanup.Inis]
+setup.ini,progman.groups,,"group0_USA="
+setup.ini,progman.groups,,"group1_USA=StartUp"
+setup.ini,progman.groups,,"group3_USA=Main"
+setup.ini,progman.groups,,"group4_USA=Accessories"
+setup.ini,progman.groups,,"group6_USA=Accessories\Games"
+setup.ini,progman.groups,,"group11_USA=Accessories\System Tools"
+setup.ini,progman.groups,,"group12_USA=Accessories\Multimedia"
+setup.ini,progman.groups,,"groupFax_USA=Accessories\Fax"
+setup.ini,progman.groups,,"desktop_USA=""..\..\desktop"""
+setup.ini,progman.only,,"PMGroup3_USA=Main"
+setup.ini,group0_USA,,"%SendNewMessage_WIN95%"
+setup.ini,group0_USA,,"%SendNewMessageShort_WIN95%"
+setup.ini,group0_USA,,"%OpenMailbox_WIN95%"
+setup.ini,group0_USA,,"%WinExplorer_WIN95%"
+setup.ini,group0_USA,,"%WinExplorerShort_WIN95%"
+setup.ini,group0_USA,,"%MSDOSPrmpt_WIN95%"
+setup.ini,group0_USA,,"%MSDOSPrmptShort_WIN95%"
+setup.ini,group0_USA,,"%MSNDesc_WIN95%"
+setup.ini,group0_USA,,"%MSNDescShort_WIN95%"
+setup.ini,group1_USA,,"%ProgMan_WIN95%"
+setup.ini,group4_USA,,"%WORDPAD_WIN95%"
+setup.ini,group4_USA,,"%Notepad_WIN95%"
+setup.ini,group4_USA,,"%CharMap_WIN95%"
+setup.ini,group4_USA,,"%CharMapShort_WIN95%"
+setup.ini,group4_USA,,"%Dialer_WIN95%"
+setup.ini,group4_USA,,"%DialerShort_WIN95%"
+setup.ini,group4_USA,,"%Calc_WIN95%"
+setup.ini,group4_USA,,"%CalcShort_WIN95%"
+setup.ini,group4_USA,,"%ClipShort_WIN95%"
+setup.ini,group4_USA,,"%Paint_WIN95%"
+setup.ini,group4_USA,,"%HypTrm_WIN95%"
+setup.ini,group4_USA,,"%HypTrmShort_WIN95%"
+setup.ini,group4_USA,,"%Signup_Link_WIN95%"
+setup.ini,group4_USA,,"%OLR_Link_WIN95%"
+setup.ini,group4_USA,,"%Directcc_WIN95%"
+setup.ini,group4_USA,,"%DirectccShort_WIN95%"
+setup.ini,group4_USA,,"%Remote_WIN95%"
+setup.ini,group4_USA,,"%RemoteShort_WIN95%"
+setup.ini,groupFax_USA,,"%FAXCOVER_Link_WIN95%"
+setup.ini,groupFax_USA,,"%FAXCOVER_LinkShort_WIN95%"
+setup.ini,groupFax_USA,,"%CallaFaxService_WIN95%"
+setup.ini,groupFax_USA,,"%CallaFaxServiceShort_WIN95%"
+setup.ini,groupFax_USA,,"%SendNewFax_WIN95%"
+setup.ini,groupFax_USA,,"%SendNewFaxShort_WIN95%"
+setup.ini,groupFax_USA,,"%FaxView_WIN95%"
+setup.ini,group6_USA,,"%Minesweeper_WIN95%"
+setup.ini,group6_USA,,"%MinesweeperShort_WIN95%"
+setup.ini,group6_USA,,"%Hearts_WIN95%"
+setup.ini,group6_USA,,"%FreeCell_WIN95%"
+setup.ini,group6_USA,,"%Sol_WIN95%"
+setup.ini,group6_USA,,"%SolShort_WIN95%"
+setup.ini,group12_USA,,"%CDPlayer_WIN95%"
+setup.ini,group12_USA,,"%CDPlayerShort_WIN95%"
+setup.ini,group12_USA,,"%SoundRec_WIN95%"
+setup.ini,group12_USA,,"%SoundRecShort_WIN95%"
+setup.ini,group12_USA,,"%SndVolLink_WIN95%"
+setup.ini,group12_USA,,"%SndVolLinkShort_WIN95%"
+setup.ini,group12_USA,,"%MPlayerLink_WIN95%"
+setup.ini,group12_USA,,"%MPlayerLinkShort_WIN95%"
+setup.ini,group11_USA,,"%SysMon_WIN95%"
+setup.ini,group11_USA,,"%SysMonShort_WIN95%"
+setup.ini,group11_USA,,"%Net_Watcher_WIN95%"
+setup.ini,group11_USA,,"%Net_Watcher_Short_WIN95%"
+setup.ini,group11_USA,,"%ResMeter_WIN95%"
+setup.ini,group11_USA,,"%ResMeterShort_WIN95%"
+setup.ini,group11_USA,,"%Backup_WIN95%"
+setup.ini,group11_USA,,"%DrvSpace_WIN95%"
+setup.ini,group11_USA,,"%DrvSpaceShort_WIN95%"
+setup.ini,group11_USA,,"%Defrag_WIN95%"
+setup.ini,group11_USA,,"%DefragShort_WIN95%"
+setup.ini,group11_USA,,"%Fixdrive_WIN95%"
+setup.ini,group11_USA,,"%MMFMig_WIN95%"
+setup.ini,group11_USA,,"%WinBug_WIN95%"
+setup.ini,group11_USA,,"%Fixdrive_WIN95%"
+setup.ini,desktop_USA,,"%Exchange_WIN95%"
+setup.ini,PMGroup3_USA,,"%Printers_WIN95%"
+setup.ini,PMGroup3_USA,,"%CPanel_WIN95%"
+setup.ini,PMGroup3_USA,,"%WinExplorer_WIN95%"
+setup.ini,PMGroup3_USA,,"%MSDOSPrmpt_WIN95%"
+setup.ini,PMGroup3_USA,,"%Fileman_WIN95%"
+setup.ini,group3_USA,,"%Printers_WIN95%"
+setup.ini,group3_USA,,"%WinExplorer_WIN95%"
+[old.build.inis]
+system.ini,386Enh,"Win31FileSystem=",  
+system.ini,386Enh,"device=apix.386",   
+system.ini,386Enh,"DEVICE=*winguard.386",       
+setup.ini, progman.groups,, "group4=%APPS_DESC%"
+setup.ini, group3,, "Control_Panels"
+setup.ini, group3,, "ClipBook_Viewer"
+setup.ini, group3,, "MS-DOS_Prompt"
+setup.ini, group4,, "Object_Packager"
+setup.ini, group4,, "Character_Map"
+setup.ini, group4,, "Sound_Recorder"
+setup.ini, group4,, "Net_Watcher"
+setup.ini, group4,, "WinBug_(problem_reporting_tool)"
+setup.ini, group4,, "WritePad"
+setup.ini, group1,, "Dr._Watson"
+setup.ini, group1,, "Chicago_Beta_Warning"
+setup.ini, group1,, "Chicago Beta Warning"
+setup.ini, group1,, "Chicago Pre-Release Warning"
+setup.ini, group4,, """Online Connections"""
+setup.ini, group4,, """%FontMgr_DESC%"""
+setup.ini, group11,, """%AdmCfg_Desc%"""
+setup.ini, group11,, """Disk Optimizer (Defragmenter)"""
+setup.ini, group11,, """ScanDisk (Disk Repair Tool)"""
+setup.ini, group11,, """DriveSpace (Disk Compression Tool)"""
+setup.ini, group11,, """Disk Defragmenter (Optimizer)"""
+setup.ini, group11,, """Mail 3.x Message File Converter"""
+setup.ini, group11,, """ScanDisk (Disk Checking and Repair Tool)"""
+setup.ini, group11,, """WinBug (problem reporting tool)"""
+setup.ini, group4,, """%CreateBrief_Desc%"""
+setup.ini, progman.groups,, "desktop=..\..\Desktop"
+setup.ini, desktop,,"""%OldRelNotes_DESC%"""
+setup.ini, progman.groups,, "group4=%APPS_DESC%"
+setup.ini, group4,, """%Dialer_Desc%"""
+setup.ini, group4,, """%Paint_Desc%"""
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"
+setup.ini, group11,, """%Backup_Desc%"""
+setup.ini, group11,, """%DrvSpace_Desc%"""
+setup.ini, group11,, """%CompAgent_Desc%"""
+setup.ini, group11,, """%Welcome_To_Win_Desc%"""
+[old.build.ini.fields]
+win.ini,windows,load,scout
+win.ini,windows,load,tracker
+[Win95.AddReg]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce\Setup,"%Grpconv_Desc%",,"%25%\grpconv.exe -t"
+[old.build.DelReg]
+HKLM,SOFTWARE\MICROSOFT\WINDOWS\CurrentVersion\Explorer\MyComputer\NameSpace\ControlPanel
+HKCR,WritePad.Document
+HKLM,%KEY_OPTIONAL%,"FileViewers",,
+HKLM,%KEY_OPTIONAL%\FileViewers,INF,,
+HKLM,%KEY_OPTIONAL%\FileViewers,Installed,,
+HKCR,FileViewers
+HKCR,CLSID\{00021117-0000-0000-C000-000000000046}
+HKLM,SOFTWARE\SCC\ViewerTechnology\MS1,verify
+HKCR,pcxfile\shell
+HKCR,pcxfile\DefaultIcon
+HKCR,CLSID\{00041E91-0000-0000-C000-000000000046}
+HKCR,WordPad.Document
+HKLM,Software\Microsoft\Windows\CurrentVersion\Applets\Backup
+HKLM,System\CurrentControlSet\Services\VxD\INT13
+HKLM,%KEY_OPTIONAL%,"AdminTools"
+HKLM,%KEY_OPTIONAL%\AdminTools
+HKLM,%KEY_OPTIONAL%,"Applets"
+HKLM,%KEY_OPTIONAL%\applets
+HKLM,%KEY_OPTIONAL%,"Win31UI"
+HKLM,%KEY_OPTIONAL%\win31ui
+HKLM,%KEY_OPTIONAL%,"Route66"
+HKLM,%KEY_OPTIONAL%\Route66
+HKLM,%KEY_OPTIONAL%,"Packager" 
+HKLM,%KEY_OPTIONAL%\Packager   
+HKLM,%KEY_OPTIONAL%,"QVplus"
+HKLM,%KEY_OPTIONAL%\QVplus
+[SUIni2RegSec]
+win.ini,windows,CursorBlinkRate,HKCU,"Control Panel\Desktop"
+win.ini,windows,BorderWidth,HKCU,"Control Panel\Desktop"
+win.ini,windows,ScreenSaveTimeOut,HKCU,"Control Panel\Desktop"
+win.ini,windows,ScreenSaveActive,HKCU,"Control Panel\Desktop"
+win.ini,windows,KeyboardSpeed,HKCU,"Control Panel\Keyboard"
+win.ini,windows,KeyboardDelay,HKCU,"Control Panel\Keyboard"
+win.ini,windows,Beep,HKCU,"Control Panel\Sound"
+win.ini,windows,SwapMouseButtons,HKCU,"Control Panel\Mouse"
+win.ini,windows,DoubleClickSpeed,HKCU,"Control Panel\Mouse"
+win.ini,windows,MouseThreshold1,HKCU,"Control Panel\Mouse"
+win.ini,windows,MouseThreshold2,HKCU,"Control Panel\Mouse"
+win.ini,windows,MouseSpeed,HKCU,"Control Panel\Mouse"
+win.ini,Colors,ActiveTitle,HKCU,"Control Panel\Colors"
+win.ini,Colors,Background,HKCU,"Control Panel\Colors"
+win.ini,Colors,Hilight,HKCU,"Control Panel\Colors"
+win.ini,Colors,HilightText,HKCU,"Control Panel\Colors"
+win.ini,Colors,TitleText,HKCU,"Control Panel\Colors"
+win.ini,Colors,Window,HKCU,"Control Panel\Colors"
+win.ini,Colors,WindowText,HKCU,"Control Panel\Colors"
+win.ini,Desktop,TileWallpaper,HKCU,"Control Panel\Desktop"
+win.ini,Desktop,Wallpaper,HKCU,"Control Panel\Desktop"
+win.ini,Desktop,WallpaperStyle,HKCU,"Control Panel\Desktop"
+win.ini,Desktop,GridGranularity,HKCU,"Control Panel\Desktop"
+win.ini,Desktop,Pattern,HKCU,"Control Panel\Desktop"
+win.ini,Desktop,IconTitleFaceName,HKCU,"Control Panel\Desktop",1
+win.ini,Desktop,IconTitleSize,HKCU,"Control Panel\Desktop",1
+win.ini,Desktop,IconTitleStyle,HKCU,"Control Panel\Desktop",1
+win.ini,Desktop,IconTitleWrap,HKCU,"Control Panel\Desktop\WindowMetrics"
+win.ini,Desktop,IconSpacing,HKCU,"Control Panel\Desktop\WindowMetrics"
+win.ini,Desktop,IconVerticalSpacing,HKCU,"Control Panel\Desktop\WindowMetrics"
+win.ini,Extensions,,HKCU,"Software\Microsoft\Windows\CurrentVersion\Extensions"
+win.ini,WindowMetrics,MinWidth,HKCU,"Control Panel\Desktop\WindowMetrics"
+win.ini,WindowMetrics,MinHorzGap,HKCU,"Control Panel\Desktop\WindowMetrics"
+win.ini,WindowMetrics,MinVertGap,HKCU,"Control Panel\Desktop\WindowMetrics"
+win.ini,WindowMetrics,MinArrange,HKCU,"Control Panel\Desktop\WindowMetrics"
+win.ini,WindowMetrics,BorderWidth,HKCU,"Control Panel\Desktop\WindowMetrics"
+win.ini,WindowMetrics,ScrollWidth,HKCU,"Control Panel\Desktop\WindowMetrics"
+win.ini,WindowMetrics,ScrollHeight,HKCU,"Control Panel\Desktop\WindowMetrics"
+win.ini,WindowMetrics,CaptionWidth,HKCU,"Control Panel\Desktop\WindowMetrics"
+win.ini,WindowMetrics,CaptionHeight,HKCU,"Control Panel\Desktop\WindowMetrics"
+win.ini,WindowMetrics,SmCaptionWidth,HKCU,"Control Panel\Desktop\WindowMetrics"
+win.ini,WindowMetrics,SmCaptionHeight,HKCU,"Control Panel\Desktop\WindowMetrics"
+win.ini,WindowMetrics,MenuWidth,HKCU,"Control Panel\Desktop\WindowMetrics"
+win.ini,WindowMetrics,MenuHeight,HKCU,"Control Panel\Desktop\WindowMetrics"
+[del.new.help]
+FMPM.CNT
+FMPM.HLP
+[del.bootlog]
+bootlog.txt
+bootlog.prv
+[del.reg.bootlog]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion,BootCount
+[M6.win]
+accstat.exe  
+backup.exe   
+backup.hlp   
+fullbkup.set 
+fullsyst.set 
+cblui.exe    
+cbw.cfg      
+cbw.drv      
+chiadi.dll   
+chikdi.dll   
+backup.cfg   
+fixdrive.exe 
+wordpad.exe  
+mspaint.exe  
+dialer.exe   
+[M6.sys]
+awfxex32.exe 
+cbw.drv      
+pkpd.dll     
+qic117.vxd   
+rpcns4.dll   
+moscp.exe    
+[M6.fv]
+debmp.dll
+dehex.dll
+demet.dll
+dess.dll
+dewp.dll
+qvstub.exe
+sccch.dll    
+sccexp.dll
+sccfa.dll    
+sccfi.dll    
+scclo.dll    
+sccpg.dll    
+sccut.dll    
+sccview.dll
+sccvw.dll    
+vsami.dll
+vsasc8.dll
+vsbmp.dll
+vsdrw.dll
+vsexe.dll    
+vsflw.dll
+vsgif.dll
+vsmp.dll
+vsmsw.dll
+vsqpw.dll   
+vsrtf.dll
+vstiff.dll
+vsw6.dll
+vswk3.dll
+vswks.dll
+vswmf.dll
+vsword.dll
+vswork.dll
+vswp5.dll
+vswp6.dll
+vswpf.dll
+vsxl5.dll   
+vsxl.dll    
+vsxlc.dll   
+vspp.dll    
+msviewut.dll 
+vsqpw2.dll   
+[M6.pif]
+command.pif
+[Tour.sys.del]
+CANIMATE.VBX
+TOURSTR.DLL
+TOURUTIL.DLL
+VBIS23MX.DLL
+[Tour.win.del]
+A_BCKFLP.DIB
+A_DWNPNT.DIB
+A_INTSCR.DIB
+A_JMPBK1.DIB
+A_JMPBK2.DIB
+A_PEEK.DIB
+A_PNTUP1.DIB
+SCRIPT.ISD
+SCRIPT.ISF
+SCRIPT.ISM
+[del.m6pnpcomm]
+HKLM,ENUM\ROOT\*PNP0500\2F8H
+HKLM,ENUM\ROOT\*PNP0500\3E8H
+HKLM,ENUM\ROOT\*PNP0500\3F8H
+HKLM,ENUM\ROOT\*PNP0500\2E8H
+[vmm32.del]
+vmm.vxd
+[M7.INF]
+decpsmw4.inf
+netsrv2.inf
+[newdir.loc]
+backup.cfg
+backup.exe
+mspaint.exe
+mswd6_32.wpc
+write32.wpc
+wordpad.exe
+[del.sb16]
+system.ini, drivers, "aux=sb16snd.drv"
+system.ini, drivers, "aux1=sb16snd.drv"
+system.ini, drivers, "midi=sb16snd.drv"
+system.ini, drivers, "midi=sb16fm.drv"
+system.ini, drivers, "midi1=sb16snd.drv"
+system.ini, drivers, "midi2=sb16snd.drv"
+system.ini, drivers, "midi3=ctvmd.drv"
+system.ini, drivers, "midi4=wavsynwg.drv"
+system.ini, drivers, "mixer=sb16snd.drv"
+system.ini, drivers, "wave=sb16snd.drv"
+[del.penwin10.inis]
+system.ini, 386Enh, "device=ncr.386"
+system.ini, 386Enh, "device=wacom.386"
+system.ini, 386Enh, "device=cpqvpen.386"
+system.ini, 386Enh, "device=vpend.386"
+system.ini, 386Enh, "device=toshiba.386"
+system.ini, 386Enh, "device=sanyo.386"
+system.ini, 386Enh, "device=samsung.386"
+system.ini, 386Enh, "device=grid.386"
+system.ini, 386Enh, "device=ccpen.386"
+system.ini, 386Enh, "device=kurtapen.386"
+system.ini, 386Enh, "device=kpen.386"
+system.ini, 386Enh, "device=vkpend.386"
+system.ini, 386Enh, "device=vpent200.386"
+system.ini, 386Enh, "device=ibm360p.386"
+system.ini,boot,"PenWinErrors="
+system.ini,drivers,"pen="
+system.ini,drivers,"penwindows="
+system.ini,drivers,"skb="
+win.ini,windows,"DoubleClickWidth="
+win.ini,windows,"DoubleClickHeight="
+system.ini,"Display Driver","DisplayOrientation="
+system.ini,"Display Driver","OrientationDrivers="
+system.ini,"Pen Driver","Com1="
+system.ini,"Pen Driver","Com2="
+control.ini,MMCPL,"cppen="
+control.ini,MMCPL,"cphw="
+control.ini,MMCPL,"cpcal="
+control.ini,MMCPL,"cprot="
+control.ini,MMCPL,"NumApps="
+setup.ini, progman.groups,, "PenTools=""Microsoft Pen Tools"""  
+setup.ini, PenTools,, """Learning Pen Basics"""                 
+setup.ini, PenTools,, """Notebook"""
+setup.ini, PenTools,, """Pen Palette""" 
+setup.ini, PenTools,, """Sample Form"""
+setup.ini, PenTools,, """On-Screen Keyboard"""
+setup.ini, PenTools,, """Trainer"""
+system.ini, 386Enh, "device=es1868wn.386"
+[Win31.IniFields]
+win.ini,windows,load,*vshwin*,,1
+win.ini,windows,load,*apmapp.exe,,1
+win.ini,windows,load,*pointer.exe,,1
+win.ini,windows,run,*pwstart.exe,,1
+[Del.PENWIN_IniFields]
+system.ini,boot,drivers,pen
+system.ini,boot,drivers,penwindows
+system.ini,boot,drivers,skb
+[PENWIN_OLD_WINFiles]
+penwinin.10,penwin.ini
+basics.10,basics.hlp
+cppen.10,cppen.cpl
+cpcal.10,cpcal.cpl
+cprot.10,cprot.cpl
+cphw.10,cphw.cpl
+marsdll.10,mars.dll
+marshlp.10,mars.hlp
+marsmob.10,mars.mob
+penhook.10,penhook.dll
+penpalex.10,penpal.exe
+penpalhl.10,penpal.hlp
+penwindl.10,penwin.dll
+sform.10,sform.exe
+skb.10,skb.exe
+trainer.10,trainer.exe
+notebook.10,notebook.exe
+notebhlp.10,notebook.hlp
+notebini.10,notebook.ini
+gsdll.10,gsdll.dll
+textobj.10,textobj.exe
+todll.10,todll.dll
+maindict.10,maindict.dll
+userdict.10,userdict.dll
+[PENWIN_OLD_SYSFiles]
+skbhook.10,skbhook.dll
+grecomob.10,greco.mob
+grecodll.10,greco.dll
+rotate.10,rotate.drv
+shaperec.10,shaperec.dll
+trainer.10,trainer.exe
+yesmouse.10,yesmouse.drv
+wacomdrv.10,wacom.drv
+wacom386.10,wacom.386
+pencli.10,pencli.dll
+pensvr.10,pensvr.dll
+maindict.10,maindict.dll
+userdict.10,userdict.dll
+[fax31.win.del]
+[fax31.sys.del]
+inet16.cpl,,,1  
+[del.oem.sys]
+teject.drv,,,1
+spower.drv,,,1
+[winmodem.inis]
+system.ini, 386Enh, "device=*TurboVCD.vxd"
+system.ini, 386Enh, "device=*turbovcd.386"
+system.ini, 386Enh, "device=*turbovbf.386"
+system.ini, 386Enh, "device=*winmodem.386"
+system.ini, 386Enh, "device=*wmovl.386"
+system.ini, 386Enh, "device=*wmaudio.386"
+system.ini, 386Enh, "device=*telepath.386"
+system.ini, 386Enh, "device=*tpovl.386"
+system.ini, 386Enh, "device=*tpaudio.386"
+[winmodem.inifields]
+win.ini, windows, load, *winconfig.exe,,1
+win.ini, windows, load, *wmconfig.exe,,1
+win.ini, windows, load, *winmodem.exe,,1
+win.ini, windows, load, *tpconfig.exe,,1
+win.ini, windows, load, *telepath.exe,,1
+system.ini, boot, drivers, *winmodem.drv,,1
+system.ini, boot, drivers, *telepath.drv,,1
+[winmodem.copy.inf]
+winmodem.inf
+[Strings]
+KEY_OPTIONAL   = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_RUNONCE    = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+OEM_PROGRAMF     = "Progra~1"  
+OEM_ACCESSOR     = "Access~1"  
+OEM_HYPERTER     = "Hypert~1"  
+DESC_TXT        = "Text Document"
+DESC_INI        = "Configuration Settings"
+DESC_INF        = "Setup Information"
+V_INSTALL   = "&Install"
+DESC_BMP        = "Bitmap Image"
+PROGRAMF          = "Progra~1"          
+ACCESSOR          = "Access~1"          
+EDIT            = "&Edit"
+APPS_DESC        = "Accessories"
+SYSTOOLS_DESC    = "Accessories\System Tools" 
+Backup_DESC      = "Backup"
+MTDemo_DESC      = "Multithreaded Demo"
+MAIN_DESC        = "Main"
+CreateBrief_Desc = "Create a Briefcase"
+Mapisp32_Link_Desc = "MAPI Spooler"
+DRWATSON_DESC    = "Dr. Watson"
+Note32_DESC      = "Note32"
+Clock32_DESC     = "Clock32"
+Clip_DESC        = "Clipboard"
+Setup2_DESC      = "Setup"
+DOSPrompt_DESC   = "DOS Prompt"
+Tutorial_DESC    = "Tutorial"
+Defrag_DESC      = "Disk Defragmenter"
+SysMon_DESC      = "System Monitor"
+AdmCfg_DESC      = "Admin Configuration Tool"
+WinBug_DESC      = "WinBug (problem reporting tool)"
+Popup_DESC       = "Message Popup Utility"
+FontMgr_DESC     = "Font Manager"
+PRGMAN_DESC      = "Program Manager"
+OldWinPad_DESC   = "WinPad"
+Mixer_DESC       = "Mixer Controls"
+SndVol_DESC      = "Volume Control"
+CDPlayer_DESC    = "CD Player"
+OldRelNotes_DESC = "Chicago Beta Release Notes"
+Printers_DESC    = "Printers"
+OLR_Link_Desc    = "Online Registration"
+MSTools_DESC     = "Microsoft Tools"  
+Undelete_DESC    = "Undelete"
+MSWin95_DESC     = "Microsoft Windows 95" 
+MSWin98_DESC     = "Microsoft Windows 98" 
+MSMillen_DESC    = "Microsoft Windows Millennium Edition" 
+PBNavigator_DESC = "Navigator" 
+Grpconv_Desc     = "Programs on the Start menu" 
+SetTimeZone_Desc = "Time zone"
+WIN31_Strings    = "The following strings are the Win3.1 names for Program Manager icons"
+Write_DESC       = "Write"
+Terminal_DESC    = "Terminal"
+Recorder_DESC    = "Recorder"
+Clock_DESC       = "Clock"
+Packager_DESC    = "Object Packager"
+SoundRec_DESC    = "Sound Recorder" 
+MPlayer_DESC     = "Media Player"
+Fileman_DESC     = "File Manager"
+CPanel_DESC      = "Control Panel"
+PRINTMAN_DESC    = "Print Manager"
+Clipbd_DESC      = "Clipboard Viewer"
+MSDOSPrompt_DESC = "MS-DOS Prompt"
+Setup_DESC       = "Windows Setup"
+PIFED_DESC       = "PIF Editor"
+ReadMe_DESC      = "Read Me"
+WIN31_USA_Strings = "The following strings should be filled w/ the US names for the Win3.1 Program Manager icons"
+Notepad_WIN31 = "" 
+Calculator_WIN31 = "" 
+CharacterMap_WIN31 = "" 
+Paintbrush_WIN31 = "" 
+Clipbd_WIN31 = "" 
+WFW311_Strings  = "The following strings are the WfW 3.11 names for Program Manager icons"
+Write_WFW311    = "Write"
+Terminal_WFW311 = "Terminal"
+Recorder_WFW311 = "Recorder"
+Clock_WFW311    = "Clock"
+Packager_WFW311 = "Object Packager"
+SoundRec_WFW311 = "Sound Recorder" 
+MPlayer_WFW311  = "Media Player"
+Fileman_WFW311  = "File Manager"
+CPanel_WFW311   = "Control Panel"
+PRINTMAN_WFW311 = "Print Manager"
+ClipBook_DESC   = "ClipBook Viewer"
+MSDOSPrompt_WFW311  = "MS-DOS Prompt"
+Setup_WFW311    = "Windows Setup"
+PIFED_WFW311    = "PIF Editor"
+ReadMe_WFW311   = "Read Me"
+WinMeter_DESC   = "WinMeter"
+NetWatch_DESC   = "Net Watcher"
+Network_DESC    = "Network"
+NetSetup_DESC   = "Network Setup"
+LogOnOFF_DESC   = "Log On/Off"
+RNA_DESC        = "Remote Access"
+Chat_DESC       = "Chat"
+AppsMenu       = "Applications"
+Win31_IME_Link = "IMEMSCH2"
+WIN95_USA_Strings="The following strings should be filled w/ the US names for the Windows 95 Start Menu icons"
+MSDOSPrmpt_WIN95=""
+MSDOSPrmptShort_WIN95=""
+OpenMailbox_WIN95=""
+SendNewMessage_WIN95=""
+SendNewMessageShort_WIN95=""
+MSNDesc_WIN95=""
+MSNDescShort_WIN95=""
+WinExplorer_WIN95=""
+WinExplorerShort_WIN95=""
+ProgMan_WIN95=""
+Calc_WIN95=""
+CalcShort_WIN95=""
+ClipShort_WIN95=""
+CharMap_WIN95=""
+CharMapShort_WIN95=""
+Remote_WIN95=""
+RemoteShort_WIN95=""
+Directcc_WIN95=""
+DirectccShort_WIN95=""
+HypTrm_WIN95=""
+HypTrmShort_WIN95=""
+Notepad_WIN95=""
+OLR_Link_WIN95=""
+Paint_WIN95=""
+Dialer_WIN95=""
+DialerShort_WIN95=""
+Signup_Link_WIN95=""
+WORDPAD_WIN95=""
+FAXCOVER_Link_WIN95=""
+FAXCOVER_LinkShort_WIN95=""
+CallaFaxService_WIN95=""
+CallaFaxServiceShort_WIN95=""
+FaxView_WIN95=""
+SendNewFax_WIN95=""
+SendNewFaxShort_WIN95=""
+Minesweeper_WIN95=""
+MinesweeperShort_WIN95=""
+Hearts_WIN95=""
+FreeCell_WIN95=""
+Sol_WIN95=""
+SolShort_WIN95=""
+CDPlayer_WIN95=""
+CDPlayerShort_WIN95=""
+SoundRec_WIN95=""
+SoundRecShort_WIN95=""
+SndVolLink_WIN95=""
+SndVolLinkShort_WIN95=""
+MPlayerLink_WIN95=""
+MPlayerLinkShort_WIN95=""
+Backup_WIN95=""
+Defrag_WIN95=""
+DefragShort_WIN95=""
+DrvSpace_WIN95=""
+DrvSpaceShort_WIN95=""
+MMFMig_WIN95=""
+Net_Watcher_WIN95=""
+Net_Watcher_Short_WIN95=""
+ResMeter_WIN95=""
+ResMeterShort_WIN95=""
+Fixdrive_WIN95=""
+SysMon_WIN95=""
+SysMonShort_WIN95=""
+WinBug_WIN95=""
+Exchange_WIN95=""
+SendToFax_WIN95=""
+Printers_WIN95=""
+CPanel_WIN95=""
+Fileman_WIN95=""
+DIALER_DESC = "Phone Dialer"
+Paint_Desc = "Paint"
+DrvSpace_Desc = "DriveSpace"
+WORDPAD_LINK = "WordPad"
+OldHypTrm_DESC = "HyperTerminal Connections"
+StdMouse="Standard mouse"
+CompAgent_Desc = "Compression Agent"
+Welcome_To_Win_Desc = "Welcome To Windows"

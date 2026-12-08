@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+    <title>out of box experience</title>
+    <LINK REL="stylesheet" TYPE="text/css" HREF="oobestyl.css">
+</head>
+
+<body  onload="window.parent.Reg3_LoadMe(); window.parent.Agent_Activate('Register3');"
+       onunload="FieldTable.style.visibility='hidden';window.parent.Agent_Deactivate();" TABINDEX=-1
+  style="background-image: url(../images/watermrk.gif);background-color:white; background-position: bottom center;  background-repeat: no-repeat;">
+
+
+<table ID=MainPageCell style="visibility:hidden" border=0 cellpadding=0 cellspacing=0 width=100% height=100%><tr><td ID=leftmargincell width=7%></td>
+<td ID=maincell valign=middle class="text-primary">
+<br><br>
+
+<span ID=Reg3Title class="title" style="visibility:hidden">
+<ID id=t34>
+Register with </ID><span ID=OEMName></span><ID id=ms33>Microsoft</ID>
+</span>
+
+<br><br>
+
+<div ID=reg3_str2 class="text-primary">
+To move to the next text box, press <span class="emphasis-lesser"><ID id=xx351>Tab</ID></span><ID id=xxcc> on your keyboard.</ID>
+</div>
+<br>
+  <table ID=FieldTable border=0>
+    <tr>
+      <td id=LabelColumn><LABEL class="text-primary" for=UserFirstName ACCESSKEY="F" ID=LabelFirstName>*<u>F</u>irst name:</LABEL></td>
+      <td colspan=3><input name="firstname" size="30" maxlength="80"
+            id=UserFirstName onfocus="window.parent.OnFocus();"></td>
+    </tr>
+    <tr ID=MiddleNameRow>
+      <td><LABEL class="text-primary" for=UserMiddleName ACCESSKEY="M"  ID=LabelMiddleName><u>M</u>iddle name:</LABEL></td>
+      <td><input name="middlename" size="30" maxlength="80"
+           id=UserMiddleName onfocus="window.parent.OnFocus();"></td>
+    </tr>
+    <tr ID=LastNameRow>
+      <td><LABEL class="text-primary" for=UserLastName ACCESSKEY="L" ID=LabelLastName>*<u>L</u>ast name:</LABEL></td>
+      <td><input name="lastname" size="30" maxlength="80"
+           id=UserLastName onfocus="window.parent.OnFocus();"
+           ></td>
+    </tr>
+    <tr>
+      <td><LABEL class="text-primary" for=UserAddress ACCESSKEY="A" ID=LabelAddress>*<u>A</u>ddress:</LABEL></td>
+      <td><input name="Address" size="30" maxlength="120"
+           id=UserAddress onfocus="window.parent.OnFocus();"
+           ></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><input name="Address2" size="30" maxlength="120"
+           id=UserAddress2 onfocus="window.parent.OnFocus();"
+           ></td>
+    </tr>
+    <tr>
+      <td><LABEL class="text-primary" for=UserCity ACCESSKEY="C" ID=LabelCity>*<u>C</u>ity:</LABEL></td>
+      <td><input name="City" size="30" maxlength="120"
+           id=UserCity onfocus="window.parent.OnFocus();"></td>
+    </tr>
+    <tr>
+      <td><!-- LABEL "for" attrib set dynamically-->
+          <SPAN ID=LabelLeft>
+            <LABEL ID=StateLabel class="text-primary" ACCESSKEY="P">*State/<u>P</u>rovince:</LABEL>
+          </span>
+      </td>
+      <td>
+       <SPAN ID=MenuLeft>
+        <span ID=StateContainer name="StateSelect">
+        <!-- only 1 of the following three will be displayed at once -->
+        <input name="State" style="display:none" size="17" maxlength="50"
+           id=UserStateTextBox onfocus="window.parent.OnFocus();">
+
+        <!-- WW is placeholder for bug workaround, will be deleted onload -->
+        <select id=selUSState size=1 onfocus="window.parent.OnFocus();" onclick="window.parent.OnSelectClick();" onchange="window.parent.Reg3UserStateChanged();">
+             <OPTION VALUE="0">WW
+        </select>
+
+        <select style="display:none" id=selCAProvince size=1 onfocus="window.parent.OnFocus();" onclick="window.parent.OnSelectClick();" onchange="window.parent.Reg3UserStateChanged();">
+        </select>
+        </span>
+       </span>
+
+        &nbsp;
+
+       <SPAN ID=LabelRight>
+       <LABEL class="text-primary" for=UserZipCode ACCESSKEY="Z"  ID=LabelZIP>Postal or <u>Z</u>IP code:</LABEL>
+       </span>
+       <SPAN ID=MenuRight>
+
+       <input style="ime-mode:disabled" name="Zipcode" size="10" maxlength="25"
+           id=UserZipCode onfocus="window.parent.OnFocus();">
+       </span>
+    </td>
+    </tr>
+    <tr>
+      <td>
+        <LABEL class="text-primary" for=selCountry ACCESSKEY="T" ID=LabelCountry>*Coun<u>t</u>ry/Region:</LABEL>
+      </td>
+      <td>
+          <select id=selCountry size=1 onfocus="window.parent.OnFocus();" onclick="window.parent.OnSelectClick();" >
+<!--          <script language="javascript">  document.write(window.parent.external.Tapi.get_AllCountryName); </script>
+-->
+          </select>
+      </td>
+    </tr>
+    <tr ID=FE_ZIPRow style="display:none">  <!-- filled in FarEast cases -->
+        <td ID=FE_ZIPLabel></td><td ID=FE_ZIPInput></td>
+    </tr>
+    <tr>
+      <td id=LabelColumn><LABEL class="text-primary" for=UserEmailAddress ACCESSKEY="E" ID=LabelEmail><u>E</u>-mail address:</LABEL></td>
+      <td><input style="ime-mode:disabled" name="Email" size="30" maxlength="100"
+           id=UserEmailAddress onfocus="window.parent.OnFocus();"
+           ></td>
+    </tr>
+  </table>
+
+<SPAN ID="RegChkBxGrp" style="DISPLAY:NONE">
+<table border=0 cellspacing=0 cellpadding=0 class="text-primary"  style="width:100%;">
+<tr class="font9pt"><td>
+<input ACCESSKEY="H" type="checkbox" id="sharems" name="sharems" value="share ms" checked onclick="window.parent.RegChkBoxOnClick()" onfocus="window.parent.OnFocus();"><ID id=reg3_str4> S<u>h</u>are this information with Microsoft</ID> &nbsp; <SPAN class="font8pt"><ID id=cv49d>(Click here to read the </ID><a id=vbg3 ACCESSKEY="O" href="javascript:window.parent.navigatetoPrivacy('MS');"><ID id=reg3_str219>Microsoft Privacy P<u>o</u>licy)</ID></a></SPAN>
+</td></tr><tr class="font9pt"><td>
+<input ACCESSKEY="R" type="checkbox" id="shareoem" name="shareoem" value="share oem" checked onclick="window.parent.RegChkBoxOnClick()" onfocus="window.parent.OnFocus();"><ID id=restr5> Sha<u>r</u>e this information with </ID><span ID=OEMName2></span>&nbsp; <SPAN class="font8pt"><ID id=cv48d>(Click here to read the </ID><a id=vbg4 ACCESSKEY="Y" href="javascript:window.parent.navigatetoPrivacy('OEM');"><span ID=OEMName3></span><span><ID id=reg3_str319>&nbsp;Privacy Polic<u>y</u>)</ID></span></a></SPAN>
+</td></tr>
+</table>
+</SPAN>
+
+<span ID="MSPrivatePolicyLink" class="text-primary" class="font9pt" style="DISPLAY:NONE">
+<br>
+<ID id=cv49>Click here to read the </ID><a id=vbg ACCESSKEY="O" href="javascript:window.parent.navigatetoPrivacy('MS');"><ID id=reg3_str9>Microsoft Privacy P<u>o</u>licy.</ID></a>
+<br>
+</span>
+
+<TABLE  border=0 cellspacing=0 cellpadding=7 class="text-primary"  style="width:100%;">
+<tr><TD ID=rask1 class="emphasis-lesser" class="font9pt" style="padding-left:0px"><b><id ID="RegAsteriskExpl">* indicates required information.</id></b>
+</td></tr>
+<tr><td ID=error_mesg class="text-error" style="padding-left:0px;display:none;">
+</td></tr>
+</table>
+
+<script>
+ document.write(window.parent.g_ClickNextStr);
+</script>
+
+<table border=0 class="buttonposition4">
+    <tr>
+  <td width=99%>
+  </td>
+  <td>
+   <BUTTON ID="btnSkip" class="buttons" TABINDEX=4 ACCESSKEY="S"> <u>S</u>kip </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnBack" class="buttons" TABINDEX=5 ACCESSKEY="B"> <u>B</u>ack </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnNext" class="buttons" TABINDEX=6 ACCESSKEY="N"> <u>N</u>ext </BUTTON>
+  </td>
+    </tr>
+</table>
+
+<td ID=rightmargincell width=7%>
+</td></tr>
+</table>
+
+
+</body>
+</html>
+

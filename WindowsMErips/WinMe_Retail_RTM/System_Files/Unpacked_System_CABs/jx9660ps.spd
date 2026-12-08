@@ -1,0 +1,203 @@
+*PPD-Adobe: "4.1"
+*% JX9660PS.spd: Simplified form of JX9660PS.ppd
+*LanguageEncoding: ISOLatin1
+*Product: "(PhoenixPage v2.5)"
+*ModelName: "Sharp JX-9660PS.PPD"
+*PSVersion: "(1.0) 0"
+*NickName: "Sharp JX-9660PS 600DPI Laser Printer"
+*PCFileName: "JX9660PS.PPD"
+*ShortNickName: "Sharp JX-9660 PS"
+*LanguageLevel: "1"
+*FreeVM: "276500"
+*Protocols: BCP
+*Password: "0"
+*ExitServer: "
+  count 0 eq {  % is the password on the stack?
+    true
+  }{
+    dup         % potential password
+    statusdict begin checkpassword end not
+  } ifelse
+  {  %  if no password or not valid
+    (WARNING : Cannot perform the exitserver command.) =
+    (Password supplied is not valid.) =
+    (Please contact the author of this software.) = flush
+    quit
+  } if
+  serverdict begin exitserver
+"
+*End
+*OpenUI *Resolution:PickOne
+*OrderDependency:10 AnySetup *Resolution
+*DefaultResolution: 600dpi
+*Resolution 600dpi: "
+  statusdict begin 600 setresolution end"
+*End
+*Resolution 300dpi: "
+  statusdict begin 300 setresolution end"
+*End
+*?Resolution: "
+ statusdict begin resolution (     ) cvs print (dpi) = flush end"
+*End
+*CloseUI: *Resolution
+*ScreenFreq: "85.0"
+*ScreenAngle: "45.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 20 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter: "statusdict begin lettertray end"
+*PageSize Legal: "statusdict begin legaltray end"
+*PageSize A4: "statusdict begin a4tray end"
+*PageSize Com10/Com10 Envelope: "statusdict begin com10envelopetray end"
+*PageSize Monarch/Monarch Envelope: "statusdict begin monarcenvelopetray end"
+*PageSize DL/DL Envelope: "statusdict begin dlenvelopetray end"
+*PageSize C5/C5 Envelope: "statusdict begin c5envelopetray end"
+*?PageSize: "
+ save statusdict begin
+ /PageSize where{ pop
+ 7 dict begin
+ /lettertray (Letter) def
+ /legaltray (Legal) def
+ /a4tray (A4) def
+ /com10envelope (Com10) def
+ /monarcenvelope (Monarch) def
+ /dlenvelope (DL) def
+ /c5envelope (C5) def
+ PageSize {
+   {load exec} stopped not{= flush}if
+   }{
+     {load exec} stopped not{print (.Transverse) = flush}if
+   }ifelse
+   end
+ }{
+  /pagetype where{pop[(Letter)(Legal)]pagetype dup 1 gt{pop 1}if get = flush}if
+ }ifelse
+ end restore
+"
+*End
+*CloseUI: *PageSize
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion Legal: "legal"
+*PageRegion A4: "a4"
+*PageRegion Com10/Com10 Envelope: "com10envelope"
+*PageRegion Monarch/Monarch Envelope: "monarcenvelope"
+*PageRegion DL/DL Envelope: "dlenvelope"
+*PageRegion C5/C5 Envelope: "c5envelope"
+*OpenUI *PaperTray: PickOne
+*OrderDependency: 15 AnySetup *PaperTray
+*DefaultPaperTray: Letter
+*PaperTray Letter: "statusdict begin lettertray end"
+*PaperTray Legal: "statusdict begin legaltray end"
+*PaperTray A4: "statusdict begin a4tray end"
+*PaperTray Com10/Com10 Envelope: "statusdict begin com10envelopetray end"
+*PaperTray Monarch/Monarch Envelope: "statusdict begin monarcenvelopetray end"
+*PaperTray DL/DL Envelope: "statusdict begin dlenvelopetray end"
+*PaperTray C5/C5 Envelope: "statusdict begin c5envelopetray end"
+*?PaperTray: "
+ save statusdict begin
+   7 dict begin
+      /lettertray (Letter) def
+      /legaltray (Legal) def
+      /a4tray (A4) def
+      /com10envelopetray (Com10/Com10 Envelope) def
+      /monarcenvelopetray (Monarch/Monarch Envelope) def
+      /dlenvelopetray (DL/DL Envelope) def
+      /envelopetray (C5/C5 Envelope) def
+      papersize {
+      {load exec} stopped not{= flush}if
+      }{
+      {load exec} stopped not{print (.Transverse) = flush}if
+      }ifelse
+    end
+  end restore
+"
+*End
+*CloseUI: *PaperTray
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "15 8 597 784"
+*ImageableArea Legal: "15 8 597 1000"
+*ImageableArea A4: "13 10 577 832"
+*ImageableArea Com10/Com10 Envelope: "18 15 294 668"
+*ImageableArea Monarch/Monarch Envelope: "18 13 278 527"
+*ImageableArea DL/DL Envelope: "18 14 309 608"
+*ImageableArea C5/C5 Envelope: "18 13 455 634"
+*?ImageableArea: "
+ save /cvp { cvi (            ) cvs print ( ) print } bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {ceiling cvp} repeat
+  exch 2 {floor cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension A4: "595 842"
+*PaperDimension Com10/Com10 Envelope: "297 684"
+*PaperDimension Monarch/Monarch Envelope: "279 540"
+*PaperDimension DL/DL Envelope: "312 624"
+*PaperDimension C5/C5 Envelope: "459 649"
+*DefaultOutputBin: Upper
+*DefaultInputSlot: Upper
+*InputSlot Upper: "statusdict begin 0 setpapertray end"
+*InputSlot Lower: "statusdict begin 1 setpapertray end"
+*InputSlot AutoSelect: "statusdict begin true settrayswitch end"
+*?InputSlot: "
+ save statusdict begin
+  3 dict begin
+   /0 (upper) def
+   /1 (lower) def
+   /true settrayswitch (autoselect) def
+   papertray
+     {( ) cvs cvn load exec} stopped not{= flush}if
+  end
+ end restore
+"
+*End
+*OpenUI *ManualFeed: Boolean
+*OrderDependency: 15 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*?ManualFeed: "statusdict /manualfeed get
+ {(True)}{(False)}ifelse = flush"
+*End
+*ManualFeed True: "statusdict begin /manualfeed true store end"
+*ManualFeed False: "statusdict begin /manualfeed false store end"
+*CloseUI: *ManualFeed
+*DefaultDuplex: None
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.001)"
+*Font AvantGarde-BookOblique: Standard "(001.001)"
+*Font AvantGarde-Demi: Standard "(001.001)"
+*Font AvantGarde-DemiOblique: Standard "(001.001)"
+*Font Bookman-Demi: Standard "(001.001)"
+*Font Bookman-DemiItalic: Standard "(001.001)"
+*Font Bookman-Light: Standard "(001.001)"
+*Font Bookman-LightItalic: Standard "(001.001)"
+*Font Courier: Standard "(001.004)"
+*Font Courier-Bold: Standard "(001.004)"
+*Font Courier-BoldOblique: Standard "(001.004)"
+*Font Courier-Oblique: Standard "(001.004)"
+*Font Helvetica: Standard "(001.001)"
+*Font Helvetica-Bold: Standard "(001.001)"
+*Font Helvetica-BoldOblique: Standard "(001.001)"
+*Font Helvetica-Narrow: Standard "(001.000)"
+*Font Helvetica-Narrow-Bold: Standard "(001.000)"
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.000)"
+*Font Helvetica-Narrow-Oblique: Standard "(001.000)"
+*Font Helvetica-Oblique: Standard "(001.001)"
+*Font NewCenturySchlbk-Bold: Standard "(001.002)"
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.001)"
+*Font NewCenturySchlbk-Italic: Standard "(001.001)"
+*Font NewCenturySchlbk-Roman: Standard "(001.002)"
+*Font Palatino-Bold: Standard "(001.000)"
+*Font Palatino-BoldItalic: Standard "(001.000)"
+*Font Palatino-Italic: Standard "(001.000)"
+*Font Palatino-Roman: Standard "(001.000)"
+*Font Symbol: Special "(001.001)"
+*Font Times-Bold: Standard "(001.001)"
+*Font Times-BoldItalic: Standard "(001.001)"
+*Font Times-Italic: Standard "(001.001)"
+*Font Times-Roman: Standard "(001.001)"
+*Font ZapfChancery-MediumItalic: Standard "(001.002)"
+*Font ZapfDingbats: Special "(001.000)"

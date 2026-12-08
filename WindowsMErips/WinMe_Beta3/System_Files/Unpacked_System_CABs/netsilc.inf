@@ -1,0 +1,160 @@
+[Version]
+Signature="$CHICAGO$"
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Provider=%MS%
+Class=Net
+ClassGUID={4d36e972-e325-11ce-bfc1-08002be10318}
+DriverVer=03/29/2000
+[Manufacturer]
+%SILICOM%=SILICOM
+[SILICOM]
+%SPEX%=SPEX.ndi,PCMCIA\SILICOM_LTD.-ETHERNET_LAN_CARD-967A
+%*SlSetp3.DeviceDesc%=*SlSetp3.ndi, *SlSetp3    
+[SPEX.ndi]
+AddReg=ADDREG_SPEX.ndi.reg,SPEX.ndi.reg,ADDREG_SILICOM.ndi.reg
+[ADDREG_SPEX.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,spendis.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,,IOADDRESS,1,02,00,00,00
+HKR,,INTERRUPT,1,04,00,00,00
+HKR,NDIS,LogDriverName,,SPEX
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+[SPEX.ndi.reg]
+HKR,Ndi,CardType,,"PCMCIA"
+HKR,Ndi\Install,ndis3,,"spex.ndis3"
+HKR,Ndi,DeviceID,,"PCMCIA\SILICOM_LTD.-ETHERNET_LAN_CARD-967A"
+[ADDREG_SILICOM.ndi.reg]
+HKR,Override,0000,1, \
+00,04,00,00, \
+00,00,00,00, \
+24,00,00,00, \ 
+02,00,00,00, \ 
+01,00, \       
+0C,00, \       
+00,00, \       
+00,00, \       
+00,00, \       
+00, \          
+00, \          
+F0,FF, \       
+10,00, \       
+00,00, \       
+FF,03, \       
+00,00, \       
+00, \          
+00, \          
+64,00,00,00, \ 
+14,00,00,00, \ 
+04,00,00,00, \ 
+00,00, \       
+00,00, \       
+F8,7E, \       
+00,00, \       
+20,00,00,00, \ 
+19,00,00,00, \ 
+7C,89,00,00, \ 
+00,00, \       
+02,00, \       
+32, \          
+32, \          
+32, \          
+02, \          
+F8,03,00,00, \ 
+00, \          
+00, \          
+00, \          
+01, \          
+03, \          
+00,00,00,00
+[spex.ndis3]
+CopyFiles=spex.ndis3.CopyFiles
+[spex.ndis3.CopyFiles]
+spendis.vxd
+[*SlSetp3.ndi]
+AddReg=*SlSetp3.ndi.reg,setp3.ndi.reg
+[*SlSetp3.ndi.reg]
+HKR,Ndi,DeviceID,,"*SlSetp3"
+HKR,Ndi\params\PP_Mode,ParamDesc,,%SL_SETP_PARAMETER_PP_MODE%
+HKR,NDI\params\PP_Mode,flag,1,20,00,00,00
+HKR,Ndi\params\PP_Mode,optional,,0
+HKR,Ndi\params\PP_Mode,default,,1
+HKR,Ndi\params\PP_Mode,type,,enum
+HKR,Ndi\params\PP_Mode\enum,1,,"AUTO"
+HKR,Ndi\params\PP_Mode\enum,0,,"EPP"
+HKR,Ndi\params\PP_Mode\enum,4,,"Unidirectional"
+HKR,Ndi\params\PP_Mode\enum,5,,"Fast Unidirectional"
+HKR,Ndi\params\Disable_Link,ParamDesc,,%SL_SETP_PARAM_DISABLELINK%
+HKR,NDI\params\Disable_Link,flag,1,20,00,00,00
+HKR,Ndi\params\Disable_Link,optional,,0
+HKR,Ndi\params\Disable_Link,default,,16
+HKR,Ndi\params\Disable_Link,type,,enum
+HKR,Ndi\params\Disable_Link\enum,0,,%PARAM_YES%
+HKR,Ndi\params\Disable_Link\enum,16,,%PARAM_NO%
+HKR,Ndi\params\Mini_Block,ParamDesc,,%SL_SETP_PARAM_MINIBLOCK%
+HKR,NDI\params\Mini_Block,flag,1,20,00,00,00
+HKR,Ndi\params\Mini_Block,optional,,0
+HKR,Ndi\params\Mini_Block,default,,0
+HKR,Ndi\params\Mini_Block,type,,enum
+HKR,Ndi\params\Mini_Block\enum,2,,%PARAM_YES%
+HKR,Ndi\params\Mini_Block\enum,0,,%PARAM_NO%
+HKR,Ndi\params\LPT,ParamDesc,,%SL_SETP_PARAM_LPT%
+HKR,NDI\params\LPT,flag,1,20,00,00,00
+HKR,Ndi\params\LPT,optional,,0
+HKR,Ndi\params\LPT,default,,0
+HKR,Ndi\params\LPT,type,,enum
+HKR,Ndi\params\LPT\enum,0,,"AUTO"
+HKR,Ndi\params\LPT\enum,1,,"LPT1"
+HKR,Ndi\params\LPT\enum,2,,"LPT2"
+HKR,Ndi\params\LPT\enum,3,,"LPT3"
+[setp3.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,setp3.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"SETP3"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"EPNDIS$"
+HKR,NDIS\NDIS2,FileName,,"epndis.dos"
+HKR,NDIS\ODI,DriverName,,"ETPODI"
+HKR,NDIS\ODI,FileName,,"etpodi.com"
+HKR,Ndi\Interfaces,DefUpper,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis2,ndis3,odi"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"setp3.ndis3"
+HKR,Ndi\Install,ndis2,,"setp3.ndis2"
+[setp3.ndis3]
+CopyFiles=setp3.ndis3.CopyFiles
+[setp3.ndis3.CopyFiles]
+setp3.vxd
+[setp3.ndis2]
+CopyFiles=setp3.ndis2.CopyFiles
+[setp3.ndis2.CopyFiles]
+epndis.dos
+[setp3.odi]
+CopyFiles=setp3.odi.CopyFiles
+[setp3.odi.CopyFiles]
+etpodi.com
+[DestinationDirs]
+DefaultDestDir             =11 
+spex.ndis3.CopyFiles       =11
+setp3.ndis3.CopyFiles      =11
+setp3.ndis2.CopyFiles      =26 
+setp3.odi.CopyFiles        =26
+[Strings]
+MS="Microsoft"
+SILICOM="Silicom"
+SPEX="Silicom Ethernet PCMCIA Adapter"
+*SlSetp3.DeviceDesc="Silicom Ethernet Pocket Adapter."
+SL_SETP_PARAMETER_PP_MODE = "Parallel port mode"
+PARAM_YES="YES"
+PARAM_NO="NO"
+SL_SETP_PARAM_DISABLELINK="DISABLE LINK"
+SL_SETP_PARAM_MINIBLOCK="MINI BLOCK"
+SL_SETP_PARAM_LPT="LPT port"

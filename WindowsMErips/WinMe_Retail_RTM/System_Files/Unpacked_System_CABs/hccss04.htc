@@ -1,0 +1,210 @@
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+
+<public:component lightweight >
+
+<public:attach event="oncontextmenu" onevent="NoMenu();"            />
+
+<public:attach event="onkeydown"     onevent="return onKeyDown();"  />
+<public:attach event="onkeypress"    onevent="return onKeyPress();" />
+<public:attach event="onkeyup"       onevent="return onKeyUp();"    />
+
+
+<public:attach event="ondragstart"   onevent="event.cancelBubble = true; event.returnValue = false; return false;" />
+<public:attach event="ondragover"    onevent="event.cancelBubble = true; event.returnValue = false; return false;" />
+<public:attach event="ondragend"     onevent="event.cancelBubble = true; event.returnValue = false; return false;" />
+
+</public:component lightweight >
+
+
+<SCRIPT>
+
+var VK_F5    = 0x74;
+var VK_BACK  = 0x08;
+var VK_LEFT  = 0x25;
+var VK_RIGHT = 0x27;
+var VK_N     = 0x4E;
+
+function IsInputField()
+{
+	switch( event.srcElement.tagName )
+	{
+		case "INPUT":
+		case "SELECT":
+		case "TEXTAREA":
+			return true;
+	}
+
+	return false;
+}
+
+function NoMenu()
+{
+    // BUGBUG: For debug I am leaving a backdoor to allow context menu usage.  Remove before RTM.
+    if(event.ctrlKey) return true;
+
+	if(IsInputField() == false)
+	{
+	    event.cancelBubble = true;
+    	event.returnValue  = false;
+	    return false;
+	}
+
+	return true;
+}
+
+function DebugLog( text )
+{
+	return;
+
+	var	oFS   = new ActiveXObject( "Scripting.FileSystemObject" );
+	var oFile = oFS.OpenTextFile( "c:\\dump_of_keys.txt", 8, true );
+	
+	oFile.WriteLine( text );
+	oFile.Close();
+}
+
+function DebugKey( text, event )
+{
+	var mod = "";
+
+	if(event.altKey  ) mod += " ALT";
+	if(event.ctrlKey ) mod += " CTRL";
+	if(event.shiftKey) mod += " SHIFT";
+
+	DebugLog( text + event.keyCode + " '" + String.fromCharCode( event.keyCode ) + "'" + mod );
+}
+
+
+function onKeyDown()
+{
+	var fInput   = IsInputField();
+	var fCancel  = false;
+	var fForward = false;
+	var fBack    = false;
+
+
+	DebugKey( "onKeyDown : ", event );
+
+	if(event.keyCode == VK_F5) // Disable refresh!
+	{
+		fCancel = true;
+	}
+
+	if(event.keyCode == VK_N && event.ctrlKey == true)
+	{
+		fCancel = true;
+	}
+
+	if(event.keyCode == VK_BACK && fInput == false)
+	{
+		fBack = true;
+	}
+
+	if(event.keyCode == VK_LEFT && event.altKey == true) // Redirect navigation to the proper method!
+	{
+		fBack = true;
+	}
+
+	if((event.keyCode == VK_RIGHT && event.altKey == true)  ) // Redirect navigation to the proper method!
+	{
+		fForward = true;
+	}
+
+	if(fBack)
+	{
+		if(pchealth && pchealth.HelpSession.IsValid( -1 ))
+		{
+			DebugLog( "onKeyDown : BACK" );
+		    pchealth.HelpSession.Back( 1 );
+		}
+		fCancel = true;
+	}
+
+	if(fForward)
+	{
+		if(pchealth && pchealth.HelpSession.IsValid( 1 ))
+		{
+			DebugLog( "onKeyDown : FORWARD" );
+		    pchealth.HelpSession.Forward( 1 );
+		}
+		fCancel = true;
+	}
+
+	if(fCancel)
+	{
+		DebugLog( "onKeyDown : CANCEL" );
+
+	    event.cancelBubble = true;
+		event.returnValue =  false;
+		return false;
+	}
+
+
+	return true;
+}
+
+function onKeyPress()
+{
+	DebugKey( "onKeyPress: ", event );
+}
+
+function onKeyUp()
+{
+	var fCancel  = false;
+	var fForward = false;
+	var fBack    = false;
+
+
+	DebugKey( "onKeyUp   : ", event );
+
+	if(event.keyCode == VK_F5) // Disable refresh!
+	{
+		fCancel = true;
+	}
+
+	if(event.keyCode == VK_LEFT && event.altKey == true) // Redirect navigation to the proper method!
+	{
+		fBack = true;
+	}
+
+	if((event.keyCode == VK_RIGHT && event.altKey == true)  ) // Redirect navigation to the proper method!
+	{
+		fForward = true;
+	}
+
+	if(fBack)
+	{
+		if(pchealth && pchealth.HelpSession.IsValid( -1 ))
+		{
+			DebugLog( "onKeyUp   : BACK" );
+			pchealth.HelpSession.Back( 1 );
+		}
+		fCancel = true;
+	}
+
+	if(fForward)
+	{
+		if(pchealth && pchealth.HelpSession.IsValid( 1 ))
+		{
+			DebugLog( "onKeyUp   : FORWARD" );
+		    pchealth.HelpSession.Forward( 1 );
+		}
+		fCancel = true;
+	}
+
+	if(fCancel)
+	{
+		DebugLog( "onKeyUp   : CANCEL" );
+
+	    event.cancelBubble = true;
+		event.returnValue =  false;
+		return false;
+	}
+
+
+	return true;
+}
+
+</SCRIPT>

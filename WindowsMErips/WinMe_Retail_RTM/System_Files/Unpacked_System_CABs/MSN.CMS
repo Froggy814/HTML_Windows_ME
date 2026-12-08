@@ -1,0 +1,126 @@
+[Profile Format]
+Version=4
+
+[ISP]
+PBFile=msn\Msnus.pbk
+RegionFile=msn\Msnus.pbr
+PBURL=http://phonebook.msn.com/pbserver/pbserver.dll
+Mask&SignOn=0x0001
+Match&SignOn=0x0000
+Mask&SignUp=0x0002
+Match&SignUp=0x0002
+Mask&Modem=0x0004
+Match&Modem=0x0000
+Mask&ISDN=0x0008
+Match&ISDN=0x0000
+Mask&Custom1=0x0010
+Match&Custom1=0x0010
+Mask&Custom2=0x0080
+Match&Custom2=0x0080
+Mask&MultiCast=0x0020
+Match&MultiCast=0x0000
+Mask&Surcharge=0x0040
+Match&Surcharge=0x0040
+Mask&MultiCastModem=0x0024
+Match&MultiCastModem=0x0000
+Mask&MultiCastISDN=0x0028
+Match&MultiCastISDN=0x0000
+Mask&NosurchargeSignon=0x0041
+Match&NosurchargeSignon=0x0000
+Mask&SurchargeSignon=0x0041
+Match&SurchargeSignon=0x0040
+FilterA&=NosurchargeSignon
+FilterB&=SurchargeSignon
+CMSFile&MSNjp=msn\MSNjp.cms
+FilterA&MSNjp=NosurchargeSignon
+FilterB&MSNjp=SurchargeSignon
+CMSFile&msnuk=msn\msnuk.cms
+FilterA&msnuk=NosurchargeSignon
+FilterB&msnuk=SurchargeSignon
+References=MSNjp msnuk 
+
+[Service Types]
+Modem=Modem
+ISDN=ISDN
+
+[Connection Manager]
+PromptReconnect=0
+DialAutoMessage=Warning !! This feature allows applications to connect to the Internet while you are not present. Uncheck this feature if you do NOT want to alllow unattended connection.
+RedialCount=3
+RedialDelay=5
+Redial=1
+Version=1
+DownloadDelay=15
+ServiceName=MSN
+ServiceMessage=
+PBMessage=
+DUN=MSN
+UserNamePrefix=MSN/
+UserNameSuffix=
+PasswordHandling=1
+Logo=
+Icon=msn\Msnlogo.ico
+SmallIcon=msn\Msnlogo.ico
+TrayIcon=msn\Msnlogo.ico
+PBLogo=msn\Phonebk.bmp
+Dialup=1
+Direct=1
+ConnectionType=0
+Tunnel=0
+TunnelReferences=0
+TunnelDUN=
+TunnelAddress=
+UseSameUserName=0
+HelpFile=msn\Msn25.hlp
+ResetPassword=msn\pwdreset.exe
+AnimatedLogo=1
+HideTrayIcon=1
+NoPromptReconnect=1
+IdleThreshold=25000
+DynamicPhoneNumber=1
+
+[Animated Logo]
+Movie=msn\signon.spl
+Quality=Best
+DeviceFont=True
+Scale=ExactFit
+
+[Animation Actions]
+Initial=1
+Dialing0=97
+Pausing=432
+Dialing1=468
+Authenticating=135
+Connected=431
+Error=444
+
+[Pre-Connect Actions]
+0=msn\SetPhone.dll, fnSetPhone %profile%
+0&Flags=2
+
+[Pre-Tunnel Actions]
+
+[Connect Actions]
+0=mbslgn32.dll, OnConnect "MSN" "%UserName%"
+1=msn\Wakeup.exe 
+2=msn\MSNLog.dll, fnConnect
+3=msn\POPUpdcl.exe %profile% 
+3&Flags=2
+2&Description=for MSN
+3&Description=for MSN
+
+[Auto Applications]
+
+[Disconnect Actions]
+0=mbslgn32.dll, OnDisconnect
+1=msn\Wakeup.exe /S
+2=msn\MSNLog.dll, fnDisconnect
+2&Flags=2
+2&Description=for MSN
+
+[On-Error Actions]
+0=msn\MSNLog.dll, fnError %ErrorCode%
+0&Flags=2
+0&Description=for MSN
+
+[Menu Options]

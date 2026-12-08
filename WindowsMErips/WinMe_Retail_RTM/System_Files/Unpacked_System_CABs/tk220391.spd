@@ -1,0 +1,336 @@
+*PPD-Adobe: "4.1"
+*% TK220391.spd: Simplified form of TK220391.ppd
+*LanguageEncoding: ISOLatin1
+*PCFileName: "TK220391.PPD"
+*Product: "(Phaser 220e)"
+*PSVersion: "(2013.113) 4"
+*ModelName: "Tektronix Phaser 220e with 39 fonts"
+*ShortNickName: "Tektronix Phaser 220e 39"
+*NickName: "Tektronix Phaser 220e with 39 fonts v2013.113"
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *Option1/Optional Lower Tray: Boolean
+*DefaultOption1: False
+*Option1 True/Installed: ""
+*Option1 False/Not Installed: ""
+*CloseUI: *Option1
+*CloseGroup: InstallableOptions
+*UIConstraints: *Option1 False *InputSlot Lower
+*LanguageLevel: "2"
+*Protocols: BCP
+*FreeVM: "860000"
+*ColorDevice: True
+*Password: "()" 
+*ExitServer: "
+ count 0 eq
+ { false } { true exch startjob } ifelse
+ not { 
+     (WARNING: Cannot modify initial VM.) =
+     (Missing or invalid password.) =
+     (Please contact the author of this software.) = flush quit
+     } if
+"
+*End
+*DefaultResolution: 300dpi
+*Resolution 300dpi: "1 dict dup /HWResolution [300 300] put setpagedevice"
+*?Resolution: "
+  save
+    currentpagedevice /HWResolution get
+    0 get
+    (          ) cvs print
+    (dpi)
+    = flush
+  restore
+"
+*End
+*ScreenFreq: "60.0"
+*ScreenAngle: "68.0"
+*OpenUI *OutputMode/Print Quality: PickOne
+*OrderDependency: 40 AnySetup *OutputMode
+*DefaultOutputMode: Standard
+*OutputMode Standard: "
+  mark
+  {
+    3 dict begin
+      /HWResolution [300 300] def
+      /PostRenderingEnhance true def
+      /PostRenderingEnhanceDetails 1 dict begin
+        /OutputMode (Standard) def
+      currentdict end def
+    currentdict end setpagedevice
+  } stopped cleartomark"
+*End
+*OutputMode Enhanced: "
+  mark
+  {
+    3 dict begin
+      /HWResolution [300 300] def
+      /PostRenderingEnhance true def
+      /PostRenderingEnhanceDetails 1 dict begin
+        /OutputMode (Enhanced) def
+      currentdict end def
+    currentdict end setpagedevice
+  } stopped cleartomark"
+*End
+*OutputMode HighResolution/High Resolution: "
+  mark
+  {
+    3 dict begin
+      /HWResolution [300 600] def
+      /PostRenderingEnhance true def
+      /PostRenderingEnhanceDetails 1 dict begin
+        /OutputMode (Enhanced) def
+      currentdict end def
+    currentdict end setpagedevice
+  } stopped cleartomark"
+*End
+*?OutputMode: "save
+  currentpagedevice /HWResolution get 1 get 600 eq
+  { (HighResolution) }
+  { currentpagedevice /PostRenderingEnhanceDetails get /OutputMode get } ifelse
+  = flush restore"
+*End
+*CloseUI: *OutputMode
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 60 AnySetup *InputSlot
+*DefaultInputSlot:AutoSelect
+*InputSlot Lower: "
+  mark
+  {
+    2 dict begin
+      /InputAttributes 1 dict begin /Priority [1] def currentdict end def
+      /TraySwitch false def
+     currentdict end setpagedevice
+  } stopped cleartomark
+  "
+*End
+*InputSlot Upper: "
+  mark
+  {
+    2 dict begin
+      /InputAttributes 1 dict begin /Priority [0] def currentdict end def
+      /TraySwitch false def
+     currentdict end setpagedevice
+  } stopped cleartomark
+  "
+*End
+*InputSlot AutoSelect: "
+  mark
+  {
+    2 dict begin 
+      /InputAttributes 1 dict begin /Priority [1 0] def currentdict end def
+      /TraySwitch true def
+     currentdict end setpagedevice
+  } stopped cleartomark
+  "
+*End
+*?InputSlot: "
+save
+  3 dict
+  dup /0 (Upper) put
+  dup /1 (Lower) put
+  dup /2 (AutoSelect) put
+  currentpagedevice /InputAttributes get
+  dup /Priority known
+  { /Priority get dup length 2 eq {pop 2}{0 get} ifelse (      ) cvs cvn get }
+  {
+    dup length 1 eq
+    { {pop} forall (       ) cvs cvn get }
+    { pop pop (Unknown) } ifelse
+  } ifelse
+  = flush
+restore
+"
+*End
+*CloseUI: *InputSlot
+*DefaultOutputBin:  OnlyOne
+*OpenUI *PageSize: PickOne
+*OrderDependency: 100 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter/Letter: "
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Letter.Perf/Letter Perf: "
+    2 dict dup /PageSize [611 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize A4/A4: "
+    2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize A4.Perf/A4 Perf: "
+    2 dict dup /PageSize [594 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*?PageSize: "
+ save
+   currentpagedevice /PageSize get aload pop
+   2 copy gt {exch} if 
+   (Unknown) 
+  4 dict
+   dup [612 792] (Letter) put
+   dup [611 792] (Letter Perf) put
+   dup [595 842] (A4) put
+   dup [594 842] (A4 Perf) put
+   { exch aload pop 4 index sub abs 5 le exch 
+   5 index sub abs 5 le and 
+      {exch pop exit} {pop} ifelse
+   } bind forall
+   = flush pop pop
+restore 
+"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion:  PickOne
+*OrderDependency: 120 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter/Letter: "
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Letter.Perf/Letter Perf: "
+    2 dict dup /PageSize [611 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A4/A4: "
+    2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A4.Perf/A4 Perf: "
+    2 dict dup /PageSize [594 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*CloseUI: *PageRegion
+*DefaultImageableArea:  Letter
+*ImageableArea Letter/Letter: "14.1733 59.6476 597.853 777.247"  
+*ImageableArea Letter.Perf/Letter Perf: "14.1733 14.2933 597.853 777.493"  
+*ImageableArea A4/A4: "14.1733 59.6476 582.493 827.648"
+*ImageableArea A4.Perf/A4 Perf: "14.1733 14.2933 582.493 827.893"
+*?ImageableArea: "
+   save
+    /cvp { (                ) cvs print ( ) print } bind def
+    /upperright {10000 mul floor 10000 div} bind def
+     /lowerleft {10000 mul ceiling 10000 div} bind def
+    newpath clippath pathbbox
+    4 -2 roll exch 2 {lowerleft cvp} repeat
+    exch 2 {upperright cvp} repeat flush
+   restore
+   "
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter/Letter: "612 792"
+*PaperDimension Letter.Perf/Letter Perf: "611 792"
+*PaperDimension A4/A4: "595 842"
+*PaperDimension A4.Perf/A4 Perf: "594 842"
+*RequiresPageRegion All: True
+*OpenUI *TekColor: PickOne
+*OrderDependency: 200 AnySetup *TekColor
+*DefaultTekColor: VividBlue/Vivid Blue
+*TekColor NoAdjust/None: "mark
+  { 1 dict begin
+      /DeviceRenderingInfo 1 dict begin
+        /Type 2 def
+      currentdict end def
+    currentdict end
+  
+    setpagedevice
+  } stopped cleartomark"
+*End
+*TekColor VividBlue/Vivid Blue: " mark
+  { 1 dict begin
+      /DeviceRenderingInfo 2 dict begin
+        /Type 2 def
+        /VirtualColorDevice 2 dict begin
+          /Type 3 def
+          /ColorTransform /TekBlue def
+        currentdict end def
+      currentdict end def
+    currentdict end
+
+    setpagedevice
+  } stopped cleartomark"
+*End
+*TekColor SimulateDisplay/Simulate Display: " mark
+  { 1 dict begin
+      /DeviceRenderingInfo 2 dict begin
+        /Type 2 def
+        /VirtualColorDevice 2 dict begin
+          /Type 3 def
+          /ColorTransform /TekDisplay def
+        currentdict end def
+      currentdict end def
+    currentdict end
+  
+    setpagedevice
+  } stopped cleartomark"
+*End
+*TekColor SimulatePress/Simulate Press: " mark
+  { 1 dict begin
+      /DeviceRenderingInfo 2 dict begin
+        /Type 2 def
+        /VirtualColorDevice 2 dict begin
+          /Type 3 def
+          /ColorTransform /SWOP-Coated def
+        currentdict end def
+      currentdict end def
+    currentdict end
+  
+    setpagedevice
+  } stopped cleartomark"
+*End
+*TekColor UsePrinterSetting/Use Printer Setting: ""
+*?TekColor: "
+save
+  { currentpagedevice /DeviceRenderingInfo get
+    /VirtualColorDevice get
+    dup null eq
+    { pop (None) }
+    { /ColorTransform get
+      3 dict begin
+        /TekBlue           (Vivid Blue)       def
+        /TekDisplay        (Simulate Display) def
+        /SWOP-Coated       (Simulate Press)   def
+      currentdict end
+      exch get
+    } ifelse
+  } stopped
+  { % error in PostScript code execution
+    pop pop (Unknown)
+  } if
+  = flush
+restore
+"
+*End
+*CloseUI: *TekColor
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.002)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.003)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.003)" Standard ROM
+*Font Bookman-Demi: Standard "(001.003)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.003)" Standard ROM
+*Font Bookman-Light: Standard "(001.003)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.003)" Standard ROM
+*Font Courier: Standard "(002.003)" Standard ROM
+*Font Courier-Bold: Standard "(002.003)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002.003)" Standard ROM
+*Font Courier-Oblique: Standard "(002.003)" Standard ROM
+*Font Helvetica: Standard "(001.006)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.007)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.007)" Standard ROM
+*Font Helvetica-Condensed: Standard "(001.001)" Standard ROM
+*Font Helvetica-Condensed-Bold: Standard "(001.002)" Standard ROM
+*Font Helvetica-Condensed-BoldObl: Standard "(001.002)" Standard ROM
+*Font Helvetica-Condensed-Oblique: Standard "(001.001)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.006)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.007)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.006)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.006)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.008)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.006)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.005)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.006)" Standard ROM
+*Font Palatino-Bold: Standard "(001.005)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.005)" Standard ROM
+*Font Palatino-Italic: Standard "(001.005)" Standard ROM
+*Font Palatino-Roman: Standard "(001.005)" Standard ROM
+*Font Symbol: Special "(001.007)" Special ROM
+*Font Times-Bold: Standard "(001.007)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.009)" Standard ROM
+*Font Times-Italic: Standard "(001.007)" Standard ROM
+*Font Times-Roman: Standard "(001.007)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.006)" Standard ROM
+*Font ZapfDingbats: Special "(001.004)" Special ROM

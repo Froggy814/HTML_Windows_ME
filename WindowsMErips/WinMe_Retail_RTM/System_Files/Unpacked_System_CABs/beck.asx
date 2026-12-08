@@ -1,0 +1,15 @@
+<ASX Version="3.0">
+ 
+	<BANNER href ="beck.bmp">
+		<MOREINFO HREF="http://windowsmedia.com/preview/beck/beck.asp" />
+		<ABSTRACT>Click Here for More Info on Beck</ABSTRACT>	
+	</BANNER>
+	<ENTRY>
+		<REF HREF="beck.asf"/>
+		<AUTHOR>Written by Beck Hansen Published by Cyanide Breathmint Music/BMG Songs, Inc.</AUTHOR>
+		<COPYRIGHT>(P) 2000 Geffen Records  Beck Appears Courtesy of Geffen Records. </COPYRIGHT>
+		<TITLE>Beautiful Way</TITLE>
+		<PARAM name="Album" value="Midnite Vultures"/>
+		<PARAM name="Artist" value="Beck"/>
+	</ENTRY>
+</ASX>

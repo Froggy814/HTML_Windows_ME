@@ -1,0 +1,676 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+[DestinationDirs]
+inf.files           = 17    
+mfcdlls.files       = 11    
+msbase_win_files    = 25    
+mig_sys_files       = 10,UpgDlls
+[BaseWinOptions]
+infs
+sufiles
+[infs]
+CopyFiles  = inf.files, mfcdlls.files
+AddReg     = expo.addreg, version.addreg
+[sufiles]
+CopyFiles = msbase_win_files, mig_sys_files
+AddReg    = w2k_mig.reg
+[msbase_win_files]
+w9xsetup.bin
+suback.bin
+suback16.bin
+win640.bin
+win800.bin
+win1024.bin
+[mig_sys_files]
+w95upg.dll
+w95upgnt.dll
+[inf.files]
+setup.inf,setuppp.inf
+layout.inf
+layout1.inf
+layout2.inf
+mtd.inf
+rna.inf
+shell2.inf
+decpsmw4.inf
+[version.addreg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion",SubVersionNumber,,"%SubVersionString%"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Setup\Updates",,,"Software Updates"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Setup\Updates","CLSID",,"{7C932103-8F48-11D2-90FE-00A0C99CA3CA}"
+[w2k_mig.reg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Setup\Win2000ReplacementDlls","w95upg.dll",,"%10%\UpgDlls\w95upg.dll"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Setup\Win2000ReplacementDlls","w95upgnt.dll",,"%10%\UpgDlls\w95upgnt.dll"
+[load_inf]
+osr2.inf    
+msbase.inf  
+ole2.inf    
+1394.inf
+usbntmap.inf
+adapter.inf
+agt20.inf
+amovie.inf
+apcompat.inf
+apcmpat2.inf
+apcmpat3.inf
+applets.inf
+applets1.inf
+awfax.inf
+awupd.inf
+avc.inf
+ati_9xaa.inf
+ati_9xae.inf
+atitunep.inf
+atividin.inf
+ativmdxx.inf
+atixbar.inf
+bt829.inf
+custom.inf
+deskmgmt.inf
+diskdrv.inf
+dshowext.inf
+dvd.inf
+dxmedia.inf
+dxtrans.inf
+mpcodecs.inf
+enable.inf
+fonts.inf
+games.inf
+gps.inf
+guid.inf
+hiddev.inf
+icam3.inf
+icam4usb.inf
+ics.inf
+icshare.inf
+icsharep.inf
+icw97.inf
+ie.inf
+crypto.inf
+iefiles.inf
+ieshell.inf
+image.inf
+inetmail.inf
+infrared.inf
+isupport.inf
+instcm16.inf
+kdk2x0.inf
+kspre.inf
+ks.inf
+ksfilter.inf
+kscaptur.inf
+mdacinst.inf
+milltour.inf
+moviemk.inf
+msnclnup.inf
+msnmgr16.inf
+netfjvi.inf
+msjava16.inf
+netfar.inf
+net713.inf
+netx500.inf
+netfa410.inf
+fetnd5.inf
+netcpqi.inf
+fa510nd5.inf
+Netel5x9.inf
+bcm42xx.inf
+nethnmil.inf
+netvencb.inf
+net575nt.inf
+net3c562.inf
+oobeinst.inf
+powercfg.inf
+joystick.inf
+keyboard.inf
+layout.inf
+layout1.inf
+layout2.inf
+locale.inf
+machine.inf
+machine2.inf
+mf.inf
+midi.inf
+msinfo.inf
+modems.inf
+monitor.inf
+monitorc.inf
+monitor2.inf
+monitor3.inf
+monitor4.inf
+monitor5.inf
+monitor6.inf
+monitor7.inf
+monitor8.inf
+monitor9.inf
+monitr10.inf
+monitr11.inf
+monitr12.inf
+motown.inf
+mscdrom.inf
+milldisp.inf
+mstask.inf
+dxtrid.inf
+dxmga.inf
+dxmm3dfx.inf
+dxglint.inf
+nvms.inf
+msati.inf
+nmgc.inf
+nmgc5.inf
+nmgc6.inf
+i81xw9x.inf
+mschips.inf
+mscirrus.inf
+mss3.inf
+dxi128.inf
+dxtseng.inf
+msddraw.inf
+nv3ms.inf
+msaud.inf
+mfcem28.inf
+mfcem33.inf
+mfxir56.inf
+msdos.inf
+msdxwin.inf
+msfdc.inf
+mshdc.inf
+msmail.inf
+msmouse.inf
+msports.inf
+msprint.inf
+msprint2.inf
+msprint3.inf
+msprint4.inf
+mtd.inf
+mullang.inf
+multilng.inf
+net.inf
+net557.inf
+nettrans.inf
+ibmeimp.inf
+netcli.inf
+netfam.inf
+netservr.inf
+netcli3.inf
+netxirc.inf
+netsilc.inf
+nettsbnt.inf
+netel90x.inf
+netpnic.inf
+neto100.inf
+netoce3x.inf
+ethpcmdm.inf
+ethpcmf.inf
+ethpcnet.inf
+netejet.inf
+netfjvj.inf
+netm32a.inf
+netmhz.inf
+net2xnet.inf
+oce2xmf.inf
+iedat16.inf
+netcbe.inf
+netce2.inf
+neticard.inf
+net100i.inf
+nettdkp.inf
+netcem28.inf
+netcem33.inf
+netfl32.inf
+netpro10.inf
+netcable.inf
+nethppci.inf
+netsock.inf
+netamd.inf
+netex10.inf
+netrtsnt.inf
+netrtpnt.inf
+netrtf.inf
+nete10p.inf
+nete100i.inf
+netatki.inf
+net21x4.inf
+netnf3.inf
+netnice.inf
+netnovel.inf
+neta351.inf
+netfore.inf
+netoca1p.inf
+netppp.inf
+netpptp.inf
+netsmc.inf
+netxir.inf
+netcpq.inf
+netsnip.inf
+netcem.inf
+netbw.inf
+netother.inf
+ndiswan.inf
+nodriver.inf
+mfosi.inf
+netosi.inf
+cemmf.inf
+pcmcia.inf
+pcmciamf.inf
+phil1vid.inf
+phil2vid.inf
+phdsext.inf
+photoctr.inf
+predrv.inf
+prtupd.inf
+sampler.inf
+sb16awe.inf
+scsi.inf
+sti.inf
+stillcam.inf
+setupc.inf
+shell.inf
+shell2.inf
+subase.inf
+swenum.inf
+tapi.inf
+taishid.inf
+timezone.inf
+unknown.inf
+usb8023.inf
+usb.inf
+usbstor.inf
+wmdm.inf
+wmfsdk.inf
+wdmaudio.inf
+dbc.inf
+ntmap.inf
+sbp2.inf
+vidcap.inf
+wave.inf
+msdsound.inf
+wordpad.inf
+rna.inf
+nethpind.inf
+nethppnd.inf
+netibm1.inf
+netnepls.inf
+netoce4m.inf
+net3c589.inf
+netrptip.inf
+regwiz.inf
+netxir16.inf
+netsmc2.inf
+mf8020m.inf
+net8020m.inf
+smcmodem.inf
+netpwr2.inf
+netce3.inf
+netcbdec.inf
+netfake.inf
+usp10.inf
+vgx.inf
+webfdr16.inf
+usbcdc.inf
+mdm3cusb.inf
+mdmluc.inf
+mdmgl001.inf
+mdmgl002.inf
+mdmgl003.inf
+mdmgl004.inf
+mdmgl005.inf
+mdmgl006.inf
+mdmgl007.inf
+mdmgl008.inf
+mdmgl009.inf
+mdmgl010.inf
+mdmgl011.inf
+mdmgl012.inf
+mdmgl013.inf
+mdmgl014.inf
+mdmgl015.inf
+mdmgl016.inf
+mdmgl017.inf
+mdmgl018.inf
+mdmgl019.inf
+mdmcon.inf
+swflsh16.inf
+swdir16.inf
+wdmmdmpc.inf
+usbwave.inf
+wupdate.inf
+appletpp.inf
+atmuni.inf
+axa.inf
+clip.inf
+cxpdfgo.inf
+cxpdfpci.inf
+decpsmw4.inf
+didiva.inf
+digiisdn.inf
+diwan.inf
+easyisdn.inf
+epg.inf
+imagevue.inf
+infoisdn.inf
+mfdfgo.inf
+mfdfpci.inf
+mmopt.inf
+msdxddex.inf
+msi.inf
+msnetmtg.inf
+oe9x50.inf
+wab9x50.inf
+ncplatfm.inf
+ncwandis.inf
+ndscli.inf
+netcmdr.inf
+netdfgo.inf
+netdfpci.inf
+netdlc32.inf
+netibmtb.inf
+neteni25.inf
+netlane.inf
+ols.inf
+shell3.inf
+themes.inf
+themes1.inf
+themes2.inf
+tshoot00.inf
+winchar.inf
+upnp.inf
+wbem.inf
+mdmprov.inf
+netdiag.inf
+wsh.inf
+pchealth.inf
+vdolive.inf
+drm.inf
+mindex.inf
+wmfsdk.inf
+wmdm.inf
+mplayer2.inf
+wmvax.inf
+wmp.inf
+wmtour.inf
+mymusic.inf
+lyra.inf
+skins.inf
+acelpacm.inf
+fhg.inf
+msscrnax.inf
+winver.inf
+winver1.inf
+msaud.inf
+certify.inf 
+[reload_inf]
+layout.inf
+layout1.inf
+layout2.inf
+msbase.inf
+msdos.inf
+setupc.inf
+winver.inf
+osr2.inf
+[AllowedLanguageUpgrades]
+2058, 1034, 3082
+[data]
+sys_registry    = system.dat
+user_registry   = user.dat
+minboot = 1500000
+minboothost = 1500000
+DiskPadFAT16 = 10:62000000    
+DiskPadFAT32 = 10:42000000    
+AveSystemDat = 2000000
+AveUserDat   = 200000
+ ProductType=1
+ UPI=24264-XXX-XXXXXXX
+[SetupInit]
+DelReg=Cleanup.Reg
+[SetupInitOnce]
+DelReg=Cleanup.Reg.Once
+[SetupMigration]
+AddReg=SetupMigration.AddReg
+DelReg=SetupMigration.DelReg
+[SetupMigration.AddReg]
+HKLM,"%KEY_MIGRATION%\600","WAB Setup Migration",,"9xmig.dll,Migration,WAB5.0"
+HKLM,"%KEY_MIGRATION%\650","OE Setup Migration",,"9xmig.dll,Migration,OE5.0"
+[SetupMigration.DelReg]
+HKLM,"%KEY_MIGRATION%\450","Dx6Migration"
+[Cleanup.Reg]
+HKLM,HARDWARE\ENUM
+HKLM,HARDWARE\CLASS
+HKLM, Software\Microsoft\Windows\CurrentVersion\RunOnce
+[Cleanup.Reg.Once]
+HKLM,System\CurrentControlSet\Control\InstalledFiles
+HKLM,System\CurrentControlSet\Control\VMM32Files
+HKLM,System\CurrentControlSet\Services\VxD\BIOS
+[VarLDID.LFN]
+28700 = HKLM,%KEY_CURRENT%,ProgramFilesDir,24,%Program_Files%
+28701 = HKLM,%KEY_CURRENT%,ProgramFilesDir,24,%Program_Files%,3
+28702 = HKLM,%KEY_CURRENT%,ProgramFilesDir,24,%Program_Files%,1
+28710 = ,,,28700,%Accessories%
+28720 = ,,,28710,%HyperTerminal%
+28730 = HKLM,%KEY_CURRENT%,CommonFilesDir,28700,%Common_Files%
+28732 = HKLM,%KEY_CURRENT%,CommonFilesDir,28702,%Common_Files%,1
+28740 = ,,,28730,%Microsoft_Shared%
+28742 = ,,,28732,%Microsoft_Shared%,1
+29000 = HKLM,"%KEY_CURRENT%\App Paths\IEXPLORE.EXE",Path,28700,%Internet_Explorer%
+29001 = HKLM,"%KEY_CURRENT%\App Paths\IEXPLORE.EXE",Path,28701,%Internet_Explorer%,3
+29002 = HKLM,"%KEY_CURRENT%\App Paths\IEXPLORE.EXE",Path,28702,%Internet_Explorer%,1
+29400 = HKLM,"%KEY_MICROSOFT%\Internet Connection Wizard","Installation Directory",29000,%Connection_Wizard%
+29401 = HKLM,"%KEY_MICROSOFT%\Internet Connection Wizard","Installation Directory",29001,%Connection_Wizard%,3
+29402 = HKLM,"%KEY_MICROSOFT%\Internet Connection Wizard","Installation Directory",29002,%Connection_Wizard%,1
+29800 = HKLM,%KEY_MICROSOFT%\Conferencing,InstallationDirectory,28700,%NetMeeting%
+29801 = HKLM,%KEY_MICROSOFT%\Conferencing,InstallationDirectory,28701,%NetMeeting%,3
+29802 = HKLM,%KEY_MICROSOFT%\Conferencing,InstallationDirectory,28702,%NetMeeting%,1
+30000 = HKLM,"%KEY_MICROSOFT%\Outlook Express",InstallRoot,28700,%Outlook_Express%
+30001 = HKLM,"%KEY_MICROSOFT%\Outlook Express",InstallRoot,28701,%Outlook_Express%,3
+30002 = HKLM,"%KEY_MICROSOFT%\Outlook Express",InstallRoot,28702,%Outlook_Express%,1
+30100 = HKLM,"Network\Novell\System Config\Install\Target Path",,25,system
+30400 = HKLM,"%KEY_CURRENT%\App Paths\THEMES.EXE",Path,28700,%Plus_Themes%
+30600 = ,,,28700,%MSNMgr%
+30601 = ,,,28701,%MSNMgr%,3
+30602 = ,,,28702,%MSNMgr%,1
+30800 = ,,,28700,%Mplayer2%
+30801 = ,,,28701,%Mplayer2%,3
+30802 = ,,,28702,%Mplayer2%,1
+30810 = ,,,28700,%MovieMk%
+30811 = ,,,28701,%MovieMk%,3
+30812 = ,,,28702,%MovieMk%,1
+30900 = ,,,25,%AppData_LFN%
+30901 = ,,,25,%AppData_LFN%,3
+30902 = ,,,25,%AppData_LFN%,1
+30910 = ,,,30900,%Microsoft_LFN%
+30911 = ,,,30901,%Microsoft_LFN%,3
+30912 = ,,,30902,%Microsoft_LFN%,1
+[VarLDID.SFN]
+28700 = 24,%Program_Files_SFN%,ProgramFiles.SFN.Rename
+28701 = 24,%Program_Files_SFN%,ProgramFiles.SFN.Rename,1
+28702 = 24,%Program_Files_SFN%,ProgramFiles.SFN.Rename,1
+28710 = 28700,%Accessories_SFN%,Accessories.SFN.Rename
+28720 = 28710,%HyperTerminal_SFN%,HyperTerminal.SFN.Rename
+28730 = 28700,%Common_Files_SFN%,CommonFiles.SFN.Rename
+28732 = 28702,%Common_Files_SFN%,CommonFiles.SFN.Rename,1
+28740 = 28730,%Microsoft_SFN%,Shared.SFN.Rename
+28742 = 28732,%Microsoft_SFN%,Shared.SFN.Rename,1
+29000 = 28700,%Internet_Explorer_SFN%,InternetExplorer.SFN.Rename
+29001 = 28701,%Internet_Explorer_SFN%,InternetExplorer.SFN.Rename,1
+29002 = 28702,%Internet_Explorer_SFN%,InternetExplorer.SFN.Rename,1
+29400 = 29000,%Connection_Wizard_SFN%,ConnectionWizard.SFN.Rename
+29401 = 29001,%Connection_Wizard_SFN%,ConnectionWizard.SFN.Rename,1
+29402 = 29002,%Connection_Wizard_SFN%,ConnectionWizard.SFN.Rename,1
+29800 = 28700,%Netmeeting_SFN%,NetMeeting.SFN.Rename
+29801 = 28701,%Netmeeting_SFN%,NetMeeting.SFN.Rename,1
+29802 = 28702,%Netmeeting_SFN%,NetMeeting.SFN.Rename,1
+30000 = 28700,%Outlook_Express_SFN%,OutlookExpress.SFN.Rename
+30001 = 28701,%Outlook_Express_SFN%,OutlookExpress.SFN.Rename,1
+30002 = 28702,%Outlook_Express_SFN%,OutlookExpress.SFN.Rename,1
+30100 = 25,system
+30400 = 28700,%Plus_Themes%
+30600 = 28700,%MSNMgr_SFN%,MSNMgr.SFN.Rename
+30601 = 28701,%MSNMgr_SFN%,MSNMgr.SFN.Rename,1
+30602 = 28702,%MSNMgr_SFN%,MSNMgr.SFN.Rename,1
+30800 = 28700,%Mplayer2_SFN%,Mplayer2.SFN.Rename
+30801 = 28701,%Mplayer2_SFN%,Mplayer2.SFN.Rename,1
+30802 = 28702,%Mplayer2_SFN%,Mplayer2.SFN.Rename,1
+30810 = 28700,%MovieMk_SFN%,MovieMk.SFN.Rename
+30811 = 28701,%MovieMk_SFN%,MovieMk.SFN.Rename,1
+30812 = 28702,%MovieMk_SFN%,MovieMk.SFN.Rename,1
+30900 = 25,%AppData_SFN%,AppData.SFN.Rename
+30901 = 25,%AppData_SFN%,AppData.SFN.Rename,1
+30902 = 25,%AppData_SFN%,AppData.SFN.Rename,1
+30910 = 30900,%Microsoft_SFN%,Microsoft.SFN.Rename
+30911 = 30901,%Microsoft_SFN%,Microsoft.SFN.Rename,1
+30912 = 30902,%Microsoft_SFN%,Microsoft.SFN.Rename,1
+[ProgramFiles.SFN.Rename]
+AddReg = ProgramFiles.SFN.Reg
+[Accessories.SFN.Rename]
+AddReg = ProgramFiles.SFN.Reg,Accessories.SFN.Reg
+[HyperTerminal.SFN.Rename]
+AddReg = ProgramFiles.SFN.Reg,Accessories.SFN.Reg,HyperTerminal.SFN.Reg
+[CommonFiles.SFN.Rename]
+AddReg =  ProgramFiles.SFN.Reg,CommonFiles.SFN.Reg
+[Shared.SFN.Rename]
+AddReg =  ProgramFiles.SFN.Reg,CommonFiles.SFN.Reg,Shared.SFN.Reg
+[InternetExplorer.SFN.Rename]
+AddReg = ProgramFiles.SFN.Reg,InternetExplorer.SFN.Reg
+[ConnectionWizard.SFN.Rename]
+AddReg = ProgramFiles.SFN.Reg,InternetExplorer.SFN.Reg,ConnectionWizard.SFN.Reg
+[NetMeeting.SFN.Rename]
+AddReg = ProgramFiles.SFN.Reg,NetMeeting.SFN.Reg
+[OutlookExpress.SFN.Rename]
+AddReg = ProgramFiles.SFN.Reg,OutlookExpress.SFN.Reg
+[MSNMgr.SFN.Rename]
+AddReg = ProgramFiles.SFN.Reg,MSNMgr.SFN.Reg
+[Mplayer2.SFN.Rename]
+AddReg = ProgramFiles.SFN.Reg,Mplayer2.SFN.Reg
+[MovieMk.SFN.Rename]
+AddReg = ProgramFiles.SFN.Reg,MovieMk.SFN.Reg
+[AppData.SFN.Rename]
+AddReg = AppData.SFN.Reg
+[Microsoft.SFN.Rename]
+AddReg = AppData.SFN.Reg,Microsoft.SFN.Reg
+[ProgramFiles.SFN.Reg]
+HKLM,%KEY_VARLDID%,28701,,"%24%\%Program_Files%"
+HKLM,%KEY_RENAME%\ProgramFilesRen,,,%24%
+HKLM,%KEY_RENAME%\ProgramFilesRen,%Program_Files_SFN%,,!$!$!$!$.pfr
+HKLM,%KEY_RENAME%\ProgramFilesRen,!$!$!$!$.pfr,,"%Program_Files%,1"
+[Accessories.SFN.Reg]
+HKLM,%KEY_RENAME%\AccessoriesRen,,,"%24%\%Program_Files_SFN%"
+HKLM,%KEY_RENAME%\AccessoriesRen,%Accessories_SFN%,,!$!$!$!$.acr
+HKLM,%KEY_RENAME%\AccessoriesRen,!$!$!$!$.acr,,"%Accessories%,1"
+[HyperTerminal.SFN.Reg]
+HKLM,%KEY_RENAME%\HyperTerminalRen,,,"%24%\%Program_Files_SFN%\%Accessories_SFN%"
+HKLM,%KEY_RENAME%\HyperTerminalRen,%HyperTerminal_SFN%,,!$!$!$!$.htr
+HKLM,%KEY_RENAME%\HyperTerminalRen,!$!$!$!$.htr,,"%HyperTerminal%,1"
+[CommonFiles.SFN.Reg]
+HKLM,%KEY_RENAME%\CommonFilesRen,,,"%24%\%Program_Files_SFN%"
+HKLM,%KEY_RENAME%\CommonFilesRen,%Common_Files_SFN%,,!$!$!$!$.cfr
+HKLM,%KEY_RENAME%\CommonFilesRen,!$!$!$!$.cfr,,"%Common_Files%,1"
+[Shared.SFN.Reg]
+HKLM,%KEY_RENAME%\SharedRen,,,"%24%\%Program_Files_SFN%\%Common_Files_SFN%"
+HKLM,%KEY_RENAME%\SharedRen,%Microsoft_SFN%,,!$!$!$!$.msr
+HKLM,%KEY_RENAME%\SharedRen,!$!$!$!$.msr,,"%Microsoft_Shared%,1"
+[InternetExplorer.SFN.Reg]
+HKLM,%KEY_VARLDID%,29001,,"%24%\%Program_Files%\%Internet_Explorer%"
+HKLM,%KEY_RENAME%\InternetExplorerRen,,,"%24%\%Program_Files_SFN%"
+HKLM,%KEY_RENAME%\InternetExplorerRen,%Internet_Explorer_SFN%,,!$!$!$!$.ier
+HKLM,%KEY_RENAME%\InternetExplorerRen,!$!$!$!$.ier,,"%Internet_Explorer%,1"
+[ConnectionWizard.SFN.Reg]
+HKLM,%KEY_VARLDID%,29401,,"%24%\%Program_Files%\%Internet_Explorer%\%Connection_Wizard%"
+HKLM,%KEY_RENAME%\ConnectionWizardRen,,,"%24%\%Program_Files_SFN%\%Internet_Explorer_SFN%"
+HKLM,%KEY_RENAME%\ConnectionWizardRen,%Connection_Wizard_SFN%,,!$!$!$!$.cwr
+HKLM,%KEY_RENAME%\ConnectionWizardRen,!$!$!$!$.cwr,,"%Connection_Wizard%,1"
+[NetMeeting.SFN.Reg]
+HKLM,%KEY_VARLDID%,29801,,"%24%\%Program_Files%\%NetMeeting%"
+HKLM,%KEY_RENAME%\NetMeetingRen,,,"%24%\%Program_Files_SFN%"
+HKLM,%KEY_RENAME%\NetMeetingRen,%NetMeeting_SFN%,,!$!$!$!$.nmr
+HKLM,%KEY_RENAME%\NetMeetingRen,!$!$!$!$.nmr,,"%NetMeeting%,1"
+[OutlookExpress.SFN.Reg]
+HKLM,%KEY_VARLDID%,30001,,"%24%\%Program_Files%\%Outlook_Express%"
+HKLM,%KEY_RENAME%\OutlookExpressRen,,,"%24%\%Program_Files_SFN%"
+HKLM,%KEY_RENAME%\OutlookExpressRen,%Outlook_Express_SFN%,,!$!$!$!$.oer
+HKLM,%KEY_RENAME%\OutlookExpressRen,!$!$!$!$.oer,,"%Outlook_Express%,1"
+[MSNMgr.SFN.Reg]
+HKLM,%KEY_VARLDID%,30601,,"%24%\%Program_Files%\%MSNMgr%"
+HKLM,%KEY_RENAME%\MSNMgrRen,,,"%24%\%Program_Files_SFN%"
+HKLM,%KEY_RENAME%\MSNMgrRen,%MSNMgr_SFN%,,!$!$!$!$.msn
+HKLM,%KEY_RENAME%\MSNMgrRen,!$!$!$!$.msn,,"%MSNMgr%,1"
+[Mplayer2.SFN.Reg]
+HKLM,%KEY_VARLDID%,30801,,"%24%\%Program_Files%\%Mplayer2%"
+HKLM,%KEY_RENAME%\MplayerFilesRen,,,"%24%\%Program_Files_SFN%"
+HKLM,%KEY_RENAME%\MplayerFilesRen,%Mplayer2_SFN%,,!$!$!$!$.mp2
+HKLM,%KEY_RENAME%\MplayerFilesRen,!$!$!$!$.mp2,,"%Mplayer2%,1"
+[MovieMk.SFN.Reg]
+HKLM,%KEY_VARLDID%,30811,,"%24%\%Program_Files%\%MovieMk%"
+HKLM,%KEY_RENAME%\MovieMkFilesRen,,,"%24%\%Program_Files_SFN%"
+HKLM,%KEY_RENAME%\MovieMkFilesRen,%MovieMk_SFN%,,!$!$!$!$.mm2
+HKLM,%KEY_RENAME%\MovieMkFilesRen,!$!$!$!$.mm2,,"%MovieMk%,1"
+[AppData.SFN.Reg]
+HKLM,%KEY_VARLDID%,30901,,"%25%\%AppData_LFN%"
+HKLM,%KEY_RENAME%\AppDataRename,,,%25%
+HKLM,%KEY_RENAME%\AppDataRename,%AppData_SFN%,,!$!$!$!$.app
+HKLM,%KEY_RENAME%\AppDataRename,!$!$!$!$.app,,"%AppData_LFN%,1"
+[Microsoft.SFN.Reg]
+HKLM,%KEY_VARLDID%,30911,,"%25%\%AppData_LFN%\%Microsoft_LFN%"
+HKLM,%KEY_RENAME%\MicrosoftRename,,,"%25%\%AppData_SFN%"
+HKLM,%KEY_RENAME%\MicrosoftRename,%Microsoft_SFN%,,!$!$!$!$.ms
+HKLM,%KEY_RENAME%\MicrosoftRename,!$!$!$!$.ms,,"%Microsoft_LFN%,1"
+[LinkBar]
+%Link1_Name% = %Link1_URL%
+%Link2_Name% = %Link2_URL%
+%Link3_Name% = %Link3_URL%
+%Link4_Name% = %Link4_URL%
+%Link5_Name% = %Link5_URL%
+%Link6_Name% = %Link6_URL%
+%Link7_Name% = %Link7_URL%
+%Link8_Name% = %Link8_URL%
+[Strings]
+Program_Files = "Program Files"
+Program_Files_SFN = "PROGRA~1"
+Accessories = "Accessories"
+Accessories_SFN = "ACCESS~1"
+HyperTerminal = "HyperTerminal"
+HyperTerminal_SFN = "HYPERT~1"
+Common_Files_SFN = "COMMON~1"
+Common_Files = "Common Files"
+Microsoft_Shared = "Microsoft Shared"
+Internet_Explorer = "Internet Explorer"
+Internet_Explorer_SFN = "INTERN~1"
+Connection_Wizard = "Connection Wizard"
+Connection_Wizard_SFN = "CONNEC~1"
+NetMeeting = "NetMeeting"
+Netmeeting_SFN = "NETMEE~1"
+Outlook_Express = "Outlook Express"
+Outlook_Express_SFN = "OUTLOO~1"
+Plus_Themes = "Plus!\Themes"
+MSNMgr = "Messenger"
+MSNMgr_SFN = "MESSEN~1"
+Mplayer2 = "Windows Media Player"
+Mplayer2_SFN = "WINDOW~1"
+MovieMk  = "Movie Maker"
+MovieMk_SFN = "MOVIEM~1"
+AppData_SFN = "APPLIC~1"
+AppData_LFN = "Application Data"
+Microsoft_SFN = "MICROS~1"
+Microsoft_LFN = "Microsoft"
+Link1_Name = "Internet Start" 
+Link1_URL  = "http://www.microsoft.com/isapi/redir.dll?prd=ie&pver=&ar=IStart"
+Link2_Name = "Windows Update"
+Link2_URL  = "http://windows.microsoft.com/isapi/redir.dll?prd=windowsupdate&pver=&ar=WindowsUpdate"
+Link3_Name = "Customize Links"
+Link3_URL  = "http://www.microsoft.com/isapi/redir.dll?prd=ie&pver=&ar=clinks"
+Link4_Name = "Microsoft"
+Link4_URL  = "http://www.microsoft.com/isapi/redir.dll?prd=windows98&pver=4.10&ar=Microsoft"
+Link5_Name = "Free Hotmail"
+Link5_URL  = "http://www.microsoft.com/isapi/redir.dll?prd=windows98&pver=4.10&ar=HotMail"
+Link6_Name = "Best of the Web"
+Link6_URL  = "http://www.microsoft.com/isapi/redir.dll?prd=ie&pver=&ar=Best"
+Link7_Name = "Channel Guide"
+Link7_URL  = "http://www.microsoft.com/isapi/redir.dll?prd=ie&pver=4.0&ar=ChGuide"
+Link8_Name = "Is Your Operating System Genuine"
+Link8_URL  = "http://www.microsoft.com/isapi/redir.dll?prd=WinME"
+ProgramF_NonLoc  = "Program Files"
+SubVersionString = " "   
+KEY_MICROSOFT    = "Software\Microsoft"
+KEY_VARLDID      = "Software\Microsoft\Windows\CurrentVersion\Setup\VarLDID"
+KEY_CURRENT      = "Software\Microsoft\Windows\CurrentVersion"
+KEY_RENAME       = "Software\Microsoft\Windows\CurrentVersion\RenameFiles"
+KEY_MIGRATION    = "Software\Microsoft\Windows\CurrentVersion\Setup\Migration"

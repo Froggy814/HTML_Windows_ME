@@ -1,0 +1,337 @@
+*PPD-Adobe: "4.1"
+*% APLWIIF1.spd: Simplified form of APLWIIF1.ppd
+*PCFileName: "APLWIIF1.PPD"
+*LanguageEncoding: ISOLatin1
+*Product: "(LaserWriter IIf)"
+*PSVersion: "(2010.113) 1"
+*ModelName: "Apple LaserWriter IIf v2010.113"
+*NickName: "Apple LaserWriter IIf v2010.113"
+*ShortNickName: "Apple LaserWriter IIf"
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *Option1/Memory Configuration: PickOne
+*DefaultOption1: 2Meg
+*Option1 2Meg/Minimum 2 MB: ""
+*Option1 4Meg/Upgrade to 4 MB: ""
+*Option1 5Meg/Upgrade to 5 MB: ""
+*Option1 8Meg/Upgrade to 8 MB: ""
+*?Option1: "
+	currentsystemparams /RamSize get
+	6 string dup 4 string 4 -1 roll 1048576 div cvi dup 9 gt {exch cvs 0 exch
+	putinterval dup 2}{exch cvs 0 exch putinterval dup 1}ifelse
+	(Meg) putinterval
+	=
+"
+*End
+*CloseUI: *Option1
+*CloseGroup: InstallableOptions
+*UIConstraints: *Option1 2Meg *BitsPerPixel 4
+*UIConstraints: *Option1 4Meg *BitsPerPixel 4
+*UIConstraints: *Option1 2Meg *PageSize Letter.4Meg
+*UIConstraints: *Option1 2Meg *PageSize Letter.5Meg
+*UIConstraints: *Option1 2Meg *PageSize Letter.8Meg
+*UIConstraints: *Option1 4Meg *PageSize Letter.2Meg
+*UIConstraints: *Option1 4Meg *PageSize Letter.5Meg
+*UIConstraints: *Option1 4Meg *PageSize Letter.8Meg
+*UIConstraints: *Option1 5Meg *PageSize Letter.2Meg
+*UIConstraints: *Option1 5Meg *PageSize Letter.4Meg
+*UIConstraints: *Option1 5Meg *PageSize Letter.8Meg
+*UIConstraints: *Option1 8Meg *PageSize Letter.2Meg
+*UIConstraints: *Option1 8Meg *PageSize Letter.4Meg
+*UIConstraints: *Option1 8Meg *PageSize Letter.5Meg
+*UIConstraints: *Option1 2Meg *PageSize A4.4Meg
+*UIConstraints: *Option1 2Meg *PageSize A4.5Meg
+*UIConstraints: *Option1 2Meg *PageSize A4.8Meg
+*UIConstraints: *Option1 4Meg *PageSize A4.2Meg
+*UIConstraints: *Option1 4Meg *PageSize A4.5Meg
+*UIConstraints: *Option1 4Meg *PageSize A4.8Meg
+*UIConstraints: *Option1 5Meg *PageSize A4.2Meg
+*UIConstraints: *Option1 5Meg *PageSize A4.4Meg
+*UIConstraints: *Option1 5Meg *PageSize A4.8Meg
+*UIConstraints: *Option1 8Meg *PageSize A4.2Meg
+*UIConstraints: *Option1 8Meg *PageSize A4.4Meg
+*UIConstraints: *Option1 8Meg *PageSize A4.5Meg
+*UIConstraints: *Option1 2Meg *PageSize Legal.4Meg
+*UIConstraints: *Option1 2Meg *PageSize Legal.5Meg
+*UIConstraints: *Option1 2Meg *PageSize Legal.8Meg
+*UIConstraints: *Option1 4Meg *PageSize Legal.2Meg
+*UIConstraints: *Option1 4Meg *PageSize Legal.5Meg
+*UIConstraints: *Option1 4Meg *PageSize Legal.8Meg
+*UIConstraints: *Option1 5Meg *PageSize Legal.2Meg
+*UIConstraints: *Option1 5Meg *PageSize Legal.4Meg
+*UIConstraints: *Option1 5Meg *PageSize Legal.8Meg
+*UIConstraints: *Option1 8Meg *PageSize Legal.2Meg
+*UIConstraints: *Option1 8Meg *PageSize Legal.4Meg
+*UIConstraints: *Option1 8Meg *PageSize Legal.5Meg
+*UIConstraints: *Option1 5Meg *PageSize LetterSmall
+*UIConstraints: *Option1 5Meg *PageSize A4Small
+*UIConstraints: *Option1 2Meg *PageSize LegalSmall.4Meg
+*UIConstraints: *Option1 2Meg *PageSize LegalSmall.5Meg
+*UIConstraints: *Option1 2Meg *PageSize LegalSmall.8Meg
+*UIConstraints: *Option1 4Meg *PageSize LegalSmall.2Meg
+*UIConstraints: *Option1 4Meg *PageSize LegalSmall.5Meg
+*UIConstraints: *Option1 4Meg *PageSize LegalSmall.8Meg
+*UIConstraints: *Option1 5Meg *PageSize LegalSmall.2Meg
+*UIConstraints: *Option1 5Meg *PageSize LegalSmall.4Meg
+*UIConstraints: *Option1 5Meg *PageSize LegalSmall.8Meg
+*UIConstraints: *Option1 8Meg *PageSize LegalSmall.2Meg
+*UIConstraints: *Option1 8Meg *PageSize LegalSmall.4Meg
+*UIConstraints: *Option1 8Meg *PageSize LegalSmall.5Meg
+*UIConstraints: *Option1 2Meg *PageSize Monarch.4Meg
+*UIConstraints: *Option1 2Meg *PageSize Monarch.5Meg
+*UIConstraints: *Option1 2Meg *PageSize Monarch.8Meg
+*UIConstraints: *Option1 4Meg *PageSize Monarch.2Meg
+*UIConstraints: *Option1 4Meg *PageSize Monarch.5Meg
+*UIConstraints: *Option1 4Meg *PageSize Monarch.8Meg
+*UIConstraints: *Option1 5Meg *PageSize Monarch.2Meg
+*UIConstraints: *Option1 5Meg *PageSize Monarch.4Meg
+*UIConstraints: *Option1 5Meg *PageSize Monarch.8Meg
+*UIConstraints: *Option1 8Meg *PageSize Monarch.2Meg
+*UIConstraints: *Option1 8Meg *PageSize Monarch.4Meg
+*UIConstraints: *Option1 8Meg *PageSize Monarch.5Meg
+*UIConstraints: *Option1 2Meg *PageSize Com10.4Meg
+*UIConstraints: *Option1 2Meg *PageSize Com10.5Meg
+*UIConstraints: *Option1 2Meg *PageSize Com10.8Meg
+*UIConstraints: *Option1 4Meg *PageSize Com10.2Meg
+*UIConstraints: *Option1 4Meg *PageSize Com10.5Meg
+*UIConstraints: *Option1 4Meg *PageSize Com10.8Meg
+*UIConstraints: *Option1 5Meg *PageSize Com10.2Meg
+*UIConstraints: *Option1 5Meg *PageSize Com10.4Meg
+*UIConstraints: *Option1 5Meg *PageSize Com10.8Meg
+*UIConstraints: *Option1 8Meg *PageSize Com10.2Meg
+*UIConstraints: *Option1 8Meg *PageSize Com10.4Meg
+*UIConstraints: *Option1 8Meg *PageSize Com10.5Meg
+*FreeVM: "296304"
+*LanguageLevel: "2"
+*Protocols: BCP
+*ColorDevice: False
+*Password: "()"
+*ExitServer: "
+   count 0 eq
+   { false } { true exch startjob } ifelse
+   not { (WARNING: Cannot modify initial VM.) =
+            (Missing or invalid password.) =
+            (Please contact the author of this software.) = flush quit
+          } if"
+*End
+*DefaultResolution: 300dpi
+*?Resolution: "
+   save
+   currentpagedevice /HWResolution get
+   0 get
+   (          ) cvs print (dpi) = flush
+   restore"
+*End
+*OpenUI *BitsPerPixel/PhotoGrade(TM): Boolean
+*OrderDependency: 50 AnySetup *BitsPerPixel
+*DefaultBitsPerPixel: 4
+*BitsPerPixel 4/On: "1 dict dup /PreRenderingEnhance true put setpagedevice"
+*BitsPerPixel None/Off: "1 dict dup /PreRenderingEnhance false put setpagedevice"
+*?BitsPerPixel: "
+   save currentpagedevice /PreRenderingEnhance get
+   {(4)}{(None)} ifelse = flush restore"
+*End
+*CloseUI: *BitsPerPixel
+*OpenUI *Smoothing/FinePrint(TM): Boolean
+*OrderDependency: 50 AnySetup *Smoothing
+*DefaultSmoothing: True
+*Smoothing True/On: "1 dict dup /PostRenderingEnhance true put setpagedevice"
+*Smoothing False/Off: "1 dict dup /PostRenderingEnhance false put setpagedevice"
+*?Smoothing: "
+   save currentpagedevice /PostRenderingEnhance get
+   {(True)}{(False)} ifelse = flush restore"
+*End
+*CloseUI: *Smoothing
+*ScreenFreq: "60.0"
+*ScreenAngle: "45"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Unknown
+*PageSize Letter.2Meg/US Letter: "2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*PageSize Letter.4Meg/US Letter: "2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*PageSize Letter.5Meg/US Letter: "2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*PageSize Letter.8Meg/US Letter: "2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*PageSize Legal.2Meg/US Legal: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageSize Legal.4Meg/US Legal: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageSize Legal.5Meg/US Legal: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageSize Legal.8Meg/US Legal: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageSize A4.2Meg/A4: "2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*PageSize A4.4Meg/A4: "2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*PageSize A4.5Meg/A4: "2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*PageSize A4.8Meg/A4: "2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*PageSize B5: "2 dict dup /PageSize [516 729] put dup /ImagingBBox null put setpagedevice"
+*PageSize LetterSmall/US Letter Small: "userdict /lettersmall get exec"
+*PageSize A4Small/A4 Small: "userdict /a4small get exec"
+*PageSize LegalSmall.2Meg/US Legal Small: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageSize LegalSmall.4Meg/US Legal Small: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageSize LegalSmall.5Meg/US Legal Small: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageSize LegalSmall.8Meg/US Legal Small: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageSize Monarch.2Meg/Monarch Envelope Center Fed: "2 dict dup /PageSize [611 792] put dup /ImagingBBox null put setpagedevice"
+*PageSize Monarch.4Meg/Monarch Envelope Center Fed: "2 dict dup /PageSize [611 792] put dup /ImagingBBox null put setpagedevice"
+*PageSize Monarch.5Meg/Monarch Envelope Center Fed: "2 dict dup /PageSize [611 792] put dup /ImagingBBox null put setpagedevice"
+*PageSize Monarch.8Meg/Monarch Envelope Center Fed: "2 dict dup /PageSize [611 792] put dup /ImagingBBox null put setpagedevice"
+*PageSize Com10.2Meg/Com10 Envelope Center Fed: "2 dict dup /PageSize [610 792] put dup /ImagingBBox null put setpagedevice"
+*PageSize Com10.4Meg/Com10 Envelope Center Fed: "2 dict dup /PageSize [610 792] put dup /ImagingBBox null put setpagedevice"
+*PageSize Com10.5Meg/Com10 Envelope Center Fed: "2 dict dup /PageSize [610 792] put dup /ImagingBBox null put setpagedevice"
+*PageSize Com10.8Meg/Com10 Envelope Center Fed: "2 dict dup /PageSize [610 792] put dup /ImagingBBox null put setpagedevice"
+*?PageSize: "
+   save currentpagedevice /PageSize get aload pop
+   2 copy gt {exch} if (Unknown) 
+   4 dict
+   dup [612 792] (Letter) put
+   dup [612 1008] (Legal) put
+   dup [595 842] (A4) put
+   dup [516 729] (B5) put
+   { exch aload pop 4 index sub abs 5 le exch 5 index sub abs 5 le and
+      { exch pop exit } { pop } ifelse
+   } bind forall = flush pop pop
+   restore"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Unknown
+*PageRegion Letter.2Meg/US Letter: "2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Letter.4Meg/US Letter: "2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Letter.5Meg/US Letter: "2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Letter.8Meg/US Letter: "2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Legal.2Meg/US Legal: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Legal.4Meg/US Legal: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Legal.5Meg/US Legal: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Legal.8Meg/US Legal: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageRegion A4.2Meg/A4: "2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*PageRegion A4.4Meg/A4: "2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*PageRegion A4.5Meg/A4: "2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*PageRegion A4.8Meg/A4: "2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*PageRegion B5: "2 dict dup /PageSize [516 729] put dup /ImagingBBox null put setpagedevice"
+*PageRegion LetterSmall/US Letter Small: "userdict /lettersmall get exec"
+*PageRegion A4Small/A4 Small: "userdict /a4small get exec"
+*PageRegion LegalSmall.2Meg/US Legal Small: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageRegion LegalSmall.4Meg/US Legal Small: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageRegion LegalSmall.5Meg/US Legal Small: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageRegion LegalSmall.8Meg/US Legal Small: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Monarch.2Meg/Monarch Envelope Center Fed: "2 dict dup /PageSize [611 792] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Monarch.4Meg/Monarch Envelope Center Fed: "2 dict dup /PageSize [611 792] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Monarch.5Meg/Monarch Envelope Center Fed: "2 dict dup /PageSize [611 792] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Monarch.8Meg/Monarch Envelope Center Fed: "2 dict dup /PageSize [611 792] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Com10.2Meg/Com10 Envelope Center Fed: "2 dict dup /PageSize [610 792] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Com10.4Meg/Com10 Envelope Center Fed: "2 dict dup /PageSize [610 792] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Com10.5Meg/Com10 Envelope Center Fed: "2 dict dup /PageSize [610 792] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Com10.8Meg/Com10 Envelope Center Fed: "2 dict dup /PageSize [610 792] put dup /ImagingBBox null put setpagedevice"
+*CloseUI: *PageRegion
+*DefaultImageableArea: Unknown
+*ImageableArea Letter.2Meg/US Letter: "31 31 583 761 "
+*ImageableArea Letter.4Meg/US Letter: "15 8 597 784 "
+*ImageableArea Letter.5Meg/US Letter: "31 31 583 761 "
+*ImageableArea Letter.8Meg/US Letter: "15 8 597 784 "
+*ImageableArea Legal.2Meg/US Legal: "31 247 583 977 "
+*ImageableArea Legal.4Meg/US Legal: "15 8 597 1000 "
+*ImageableArea Legal.5Meg/US Legal: "15 8 597 1000 "
+*ImageableArea Legal.8Meg/US Legal: "15 8 597 1000 "
+*ImageableArea A4.2Meg/A4: "27 31 571 811 "
+*ImageableArea A4.4Meg/A4: "13 10 581 832 "
+*ImageableArea A4.5Meg/A4: "29 31 567 812 "
+*ImageableArea A4.8Meg/A4: "13 10 581 832 "
+*ImageableArea B5: "21 10 504 715 "
+*ImageableArea LetterSmall/US Letter Small: "31 31 583 761 "
+*ImageableArea A4Small/A4 Small: "29 31 567 812 "
+*ImageableArea LegalSmall.2Meg/US Legal Small: "31 247 583 977 "
+*ImageableArea LegalSmall.4Meg/US Legal Small: "22 26 590 982 "
+*ImageableArea LegalSmall.5Meg/US Legal Small: "22 26 590 982 "
+*ImageableArea LegalSmall.8Meg/US Legal Small: "22 26 590 982 "
+*ImageableArea Monarch.2Meg/Monarch Envelope Center Fed: "178.5 257 433.5 761 "
+*ImageableArea Monarch.4Meg/Monarch Envelope Center Fed: "178.5 257 433.5 761 "
+*ImageableArea Monarch.5Meg/Monarch Envelope Center Fed: "178.5 269 433.5 773 "
+*ImageableArea Monarch.8Meg/Monarch Envelope Center Fed: "178.5 269 433.5 773 "
+*ImageableArea Com10.2Meg/Com10 Envelope Center Fed: "169.5 113 442.5 761 "
+*ImageableArea Com10.4Meg/Com10 Envelope Center Fed: "169.5 113 442.5 761 "
+*ImageableArea Com10.5Meg/Com10 Envelope Center Fed: "169.5 125 442.5 773 "
+*ImageableArea Com10.8Meg/Com10 Envelope Center Fed: "169.5 125 442.5 773 "
+*?ImageableArea: "
+save
+  /cvp { (                ) cvs print ( ) print } bind def
+  /upperright {10000 mul floor 10000 div} bind def
+  /lowerleft {10000 mul ceiling 10000 div} bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {lowerleft cvp} repeat
+  exch 2 {upperright cvp} repeat flush
+ restore"
+*End
+*DefaultPaperDimension: Unknown
+*PaperDimension Letter.2Meg/US Letter: "612 792"
+*PaperDimension Letter.4Meg/US Letter: "612 792"
+*PaperDimension Letter.5Meg/US Letter: "612 792"
+*PaperDimension Letter.8Meg/US Letter: "612 792"
+*PaperDimension Legal.2Meg/US Legal: "612 1008"
+*PaperDimension Legal.4Meg/US Legal: "612 1008"
+*PaperDimension Legal.5Meg/US Legal: "612 1008"
+*PaperDimension Legal.8Meg/US Legal: "612 1008"
+*PaperDimension A4.2Meg/A4: "595 842"
+*PaperDimension A4.4Meg/A4: "595 842"
+*PaperDimension A4.5Meg/A4: "595 842"
+*PaperDimension A4.8Meg/A4: "595 842"
+*PaperDimension B5: "516 729"
+*PaperDimension LetterSmall/US Letter Small: "612 792"
+*PaperDimension A4Small/A4 Small: "595 842"
+*PaperDimension LegalSmall.2Meg/US Legal Small: "612 1008"
+*PaperDimension LegalSmall.4Meg/US Legal Small: "612 1008"
+*PaperDimension LegalSmall.5Meg/US Legal Small: "612 1008"
+*PaperDimension LegalSmall.8Meg/US Legal Small: "612 1008"
+*PaperDimension Monarch.2Meg/Monarch Envelope Center Fed: "611 792"
+*PaperDimension Monarch.4Meg/Monarch Envelope Center Fed: "611 792"
+*PaperDimension Monarch.5Meg/Monarch Envelope Center Fed: "611 792"
+*PaperDimension Monarch.8Meg/Monarch Envelope Center Fed: "611 792"
+*PaperDimension Com10.2Meg/Com10 Envelope Center Fed: "610 792"
+*PaperDimension Com10.4Meg/Com10 Envelope Center Fed: "610 792"
+*PaperDimension Com10.5Meg/Com10 Envelope Center Fed: "610 792"
+*PaperDimension Com10.8Meg/Com10 Envelope Center Fed: "610 792"
+*OpenUI *ManualFeed/Manual Feed: Boolean
+*OrderDependency: 20 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*ManualFeed True: "1 dict dup /ManualFeed true put setpagedevice"
+*ManualFeed False: "1 dict dup /ManualFeed false put setpagedevice"
+*?ManualFeed: " 
+   save currentpagedevice /ManualFeed get
+   {(True)} {(False)} ifelse = flush restore"
+*End
+*CloseUI: *ManualFeed
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Cassette
+*InputSlot Cassette: ""
+*CloseUI: *InputSlot
+*DefaultOutputBin: OnlyOne
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.002)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.003)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.003)" Standard ROM
+*Font Bookman-Demi: Standard "(001.003S)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.003S)" Standard ROM
+*Font Bookman-Light: Standard "(001.003S)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.003S)" Standard ROM
+*Font Courier: Standard "(002.003)" Standard ROM
+*Font Courier-Bold: Standard "(002.003)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002.003)" Standard ROM
+*Font Courier-Oblique: Standard "(002.003)" Standard ROM
+*Font Helvetica: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.007S)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.007S)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.007S)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007S)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.006S)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.008S)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.006S)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.005S)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.006S)" Standard ROM
+*Font Palatino-Bold: Standard "(001.005S)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.005S)" Standard ROM
+*Font Palatino-Italic: Standard "(001.005S)" Standard ROM
+*Font Palatino-Roman: Standard "(001.005S)" Standard ROM
+*Font Symbol: Special "(001.007S)" Special ROM
+*Font Times-Bold: Standard "(001.007S)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.009S)" Standard ROM
+*Font Times-Italic: Standard "(001.007S)" Standard ROM
+*Font Times-Roman: Standard "(001.007S)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.006)" Standard ROM

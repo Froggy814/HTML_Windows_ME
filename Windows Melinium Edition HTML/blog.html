@@ -1,0 +1,667 @@
+<html>
+  <body style="
+background-color: #316da5;
+background-image: url('backgnd.png');
+background-repeat: no-repeat;
+background-size: auto 100vh;
+background-position: center 0px;
+height: 98%;
+width: 98%;
+overflow: auto;
+overflow-x: auto;
+ ">
+  <!- cursors -->
+
+
+<!-- This is where we do the icons for the desktop! -->
+<div style="display: flex; flex-direction: column; align-items: center; width: 95px; text-align: center;">
+<!-- Documents -->
+  <img src="docsdesktop.png" alt="This is the Desktop, with DOCS!" style="width: 48px; height: 48px;">
+  <span style="font-family: 'windowsregular'; font-size: 17.2px; color: white;">My Documents</span>
+<!- My Computer -->
+<button class="mycomp"
+        ondblclick="document.getElementById('window').classList.add('is-open'); document.getElementById('taskbar1').classList.add('is-open');"
+        style="display: flex; flex-direction: column; align-items: center; width: 95px; text-align: center;">
+  <img src="mycompdesktop.png" alt="This is MY compooter" style="width: 48px; height: 48px; margin-top: 30px;">
+  <span style="font-family: 'windowsregular'; font-size: 17.2px; color: white;">My Computer</span>
+</button>
+
+<!- Network places -->
+
+  <img src="networkplacesdesktop.png" alt="Network is free pizza?" style="width: 48px; height: 48px; margin-top: 30px;">
+  <span style="font-family: 'windowsregular'; font-size: 17.2px; color: white; line-height: 1;">My Network Places</span>
+
+<!- empty recycle -->
+  <img src="recyclebinemptydesktop.png" alt="Give me Recycle Please Me hangry" style="width: 48px; height: 48px; margin-top: 24px;">
+  <span style="font-family: 'windowsregular'; font-size: 17.2px; color: white;">Recycle Bin</span>
+<!- Internet Explorer -->
+  <img src="internetexplorerdesktop.png" alt="Internet EXPLORATORY" style="width: 48px; height: 48px; margin-top: 30px;">
+  <span style="font-family: 'windowsregular'; font-size: 17.2px; color: white; line-height: 1;">Internet Explorer</span>
+<!- ???? -->
+  <img src="setupmsninternetdesktop.png" alt="Intranet setup? Wat is dat?" style="width: 48px; height: 48px; margin-top: 20px;">
+  <span style="font-family: 'windowsregular'; font-size: 17.2px; color: white; line-height: 1;">Setup MSN Internet A...</span>
+<!- Your Briefcase -->
+  <img src="mybriefcasedesktop.png" alt="Network is free pizza?" style="width: 48px; height: 48px; margin-top: 20px;">
+  <span style="font-family: 'windowsregular'; font-size: 17.2px; color: white;">My Briefcase</span>
+
+  </div>
+
+<!- new div for icons on desktop to wrap... -->
+<div style="position: absolute; left: 110px; top:12px; display: flex; flex-direction: column; align-items: center; width: 95px; text-align: center;">
+<!- Online Services -->
+  <img src="onlineservicesdesktop.png" alt="Online Desktop!!!!! :PP:P:P:P:P:P~~~" style="width: 48px; height: 48px;">
+  <span style="font-family: 'windowsregular'; font-size: 17.2px; color: white; line-height: 1;">Online Services</span>
+<!- Outlook! -->
+<div style="position: relative; margin-top: 25px;">
+  <img src="outlookexpressdesktop.png" alt="E-MAIL!" style="width: 48px; height: 48px; image-rendering: pixelated;">
+  <img src="shortcutarrow.png" alt="Shortcut Ovalay" style="position: absolute; bottom: 0; left: 0; width: 48px; height: 48px;">
+</div>
+<span style="font-family: 'windowsregular'; font-size: 17.2px; color: white; line-height: 1; margin-top: 2px;">Outlook Express</span>
+
+<!-- Windows Media Player -->
+<div style="position: relative; margin-top: 25px;">
+  <img src="winmediaplayerdesktop.png" alt="Play all your Medias." style="width: 48px; height: 48px; image-rendering: pixelated;">
+  <img src="shortcutarrow.png" alt="Shortcut Ovalay" style="position: absolute; bottom: 0; left: 0; width: 48px; height: 48px;">
+</div>
+<span style="font-family: 'windowsregular'; font-size: 17.2px; color: white; line-height: 1; margin-top: 2px;">Windows Media Player</span>
+
+<!-- Connect To the Internet? Why. So I can watch brainrot? -->
+<div style="position: relative; margin-top: 25px;">
+  <img src="connectinternetdesktop.png" alt="Whew, long one!" style="width: 48px; height: 48px; image-rendering: pixelated;">
+  <img src="shortcutarrow.png" alt="Shortcut Ovalay" style="position: absolute; bottom: 0; left: 0; width: 48px; height: 48px;">
+</div>
+<span style="font-family: 'windowsregular'; font-size: 17.2px; color: white; line-height: 1; margin-top: 2px;">Connect To the Internet</span>
+
+  </div>
+
+  <!- end of desktop -->
+
+
+  <!- This is the Regular Folder window -->
+<div id="window" class="window">
+  <div class="pen" style="position: relative; display: flex; height: 600px; width: 900px; background-color: white; border: 1.5mm ridge rgb(169 169 169 / 0.6);">
+  <!- this is the top blue bar! -->
+<div style="position:absolute; width: 900px; height: 31px;  background: linear-gradient(90deg, #000080 0%, #82ccf5 100%);">
+<img src="mycompfile.png" alt="My Computer, AGAIN!" style="height: 28px; width: 28px; padding: 2px;">
+<span style="position: fixed; padding: 3.5px; font-family: 'windowsregular'; font-size: 19px; color: white; font-weight: 900;">My Computer</span>
+<button class="button2 close" style="position: absolute; top: 3.5px; right: 3.5px; height: 24px; width: 24px; z-index: 10; border-left: 2px solid white; border-right: 2px solid gray; border-top: 2px solid white; border-bottom: 3px solid gray;">
+  <img src="close.png" alt="Close ME! Insider joke..." style="position: absolute; right: -1px; top: 0px; height: 20px; width: 20px;">
+  <img src="close.png" alt="Close ME! Insider joke..." style="position: absolute; right: -1px; top: 0px; height: 20px; width: 20px;">
+  <!-- Powerbook G3 Lover or Vancaneu shoutout -->
+</button>
+
+<button class="button2" style="position: absolute; top: 3.5px; right: 30px; height: 24px; width: 24px; border-left: 2px solid white; border-right: 2px solid gray; border-top: 2px solid white; border-bottom: 3px solid gray;">
+<img src="maximize.png" alt="Maximize ME! Insider joke..." style="position: absolute; right: 0px; top: 0px; height: 20px; width: 20px;">
+</button>
+
+<button class="button2" style="position: absolute; top: 3.5px; right: 54px; height: 24px; width: 24px; border-left: 2px solid white; border-right: 2px solid gray; border-top: 2px solid white; border-bottom: 3px solid gray;">
+<img src="minimize.png" alt="Minimize ME! Insider joke..." style="position: absolute; right: -1px; top: 0px; height: 20px; width: 20px;">
+</button>
+<!- header between blue bar and controls -->
+<hr style="position: absolute; top: 23px; left: 0; width: 100%; border: none; border-top: 2px solid #eee4d8; border-bottom: 2px outset #dfd8cf;">
+</div>
+
+<!- This is the top file bar -->
+
+<div style="position:absolute; top: 34.75px; width:838px; height: 32px; background-color: #d6cfc6; border-left: 2px solid white; border-right: 2px solid gray; border-top: 2px solid white; border-bottom: 2px solid gray;">
+            <div style="top: 2.5px; left: 3px; width: 2.25px; height: 24px; position: absolute;
+    border-left: 2px solid #cac3b9;
+    border-right: 2.5px solid darkgray;
+    border-top: 2px solid white;
+    border-bottom: 2px solid darkgray;
+    background-color: FloralWhite;"></div>
+
+    <span style="position: absolute; left: 25px; top: 3.5px; font-family: windowsregular; font-size: 18px;"><span style="text-decoration: underline;">F</span>ile</span>
+    <span style="position: absolute; left: 65px; top: 3.5px; font-family: windowsregular; font-size: 18px;"><span style="text-decoration: underline;">E</span>dit</span>
+    <span style="position: absolute; left: 105px; top: 3.5px; font-family: windowsregular; font-size: 18px;"><span style="text-decoration: underline;">V</span>iew</span>
+    <span style="position: absolute; left: 155px; top: 3.5px; font-family: windowsregular; font-size: 18px;">F<span style="text-decoration: underline;">a</span>vorites</span>
+    <span style="position: absolute; left: 230px; top: 3.5px; font-family: windowsregular; font-size: 18px;"><span style="text-decoration: underline;">T</span>ools</span>
+    <span style="position: absolute; left: 280px; top: 3.5px; font-family: windowsregular; font-size: 18px;"><span style="text-decoration: underline;">H</span>elp</span>
+</div>
+<img src="winflagthrob.png" alt="Throb? Is that the best ya got Bill?" style="position: absolute; right: 0px; top: 34.75; height: 35.75px; width: 58.25px;">
+
+<!- this is the div for the copy/paste etc. -->
+<div style="position:absolute; top: 70.5px; width:896.1px; height: 32px; background-color: #d6cfc6; border-left: 2px solid white; border-right: 2px solid gray; border-top: 2px solid white; border-bottom: 2px solid gray;">
+            <div style="top: 2.5px; left: 3px; width: 2.25px; height: 24px; position: absolute;
+    border-left: 2px solid #cac3b9;
+    border-right: 2.5px solid darkgray;
+    border-top: 2px solid white;
+    border-bottom: 2px solid darkgray;
+    background-color: FloralWhite;"></div>
+    <img src="arrowleft.png" alt="this is an arrow" style="position: absolute; top: 3px; left: 20px; height: 24px; width: 24px;">
+    <span style="position: absolute; left: 46px; top: 3.5px; font-family: windowsregular; font-size: 18px;">Back</span>
+    <img src="pointdown.png" alt="Is this a arrow?" style="position: absolute; top: 3px; left: 86px; height: 24px; width: 24px;">
+    <img src="arrowright.png" alt="this is another arrow" style="position: absolute; top: 3px; left: 116px; height: 24px; width: 24px;">
+    <span style="position: absolute; left: 144px; top: 3.5px; font-family: windowsregular; font-size: 18px;">Forward</span>
+    <img src="pointdown.png" alt="Is this a arrow?" style="position: absolute; top: 3px; left: 204px; height: 24px; width: 24px;">
+    <img src="arrowinfolder.png" alt="arrows are now in folders" style="position: absolute; top: 3px; left: 232px; height: 24px; width: 24px;">
+    <div style="top: 3px; left: 266px; height: 26px; position: absolute; border-left: 2px solid gray; border-right: 2px solid white; display: flex;"></div>
+    <img src="globesearch.png" alt="Globes != search = 1" style="position: absolute; top: 3px; left: 280px; height: 24px; width: 24px;">
+    <span style="position: absolute; left: 308px; top: 3.5px; font-family: windowsregular; font-size: 18px;">Search</span>
+    <img src="folderx2.png" alt="2 is better then 1" style="position: absolute; top: 3px; left: 370px; height: 24px; width: 24px;">
+    <span style="position: absolute; left: 398px; top: 3.5px; font-family: windowsregular; font-size: 18px;">Folders</span>
+    <img src="historycompass.png" alt="Dont repeat the past :)" style="position: absolute; top: 3px; left: 460px; height: 24px; width: 24px;">
+    <span style="position: absolute; left: 488px; top: 3.5px; font-family: windowsregular; font-size: 18px;">History</span>
+    <div style="top: 3px; left: 548px; height: 26px; position: absolute; border-left: 2px solid gray; border-right: 2px solid white; display: flex;"></div>
+    <img src="newfile.png" alt="Where to go?" style="position: absolute; top: 3px; left: 560px; height: 24px; width: 24px;">
+    <img src="copy.png" alt="Copy And Paste!" style="position: absolute; top: 3px; left: 596px; height: 24px; width: 24px;">
+    <img src="cut.png" alt="Just cut me. It's paper!'" style="position: absolute; top: 3px; left: 630px; height: 24px; width: 24px;">
+    <img src="paste.png" alt="paste me" style="position: absolute; top: 3px; left: 668px; height: 24px; width: 24px;">
+    <img src="delete.png" alt="delete me" style="position: absolute; top: 3px; left: 700px; height: 24px; width: 24px;">
+    <img src="undo.png" alt="Undo what you Redo" style="position: absolute; top: 3px; left: 734px; height: 24px; width: 24px;">
+    <img src="print.png" alt="redo what you undo" style="position: absolute; top: 3px; left: 764px; height: 24px; width: 24px;">
+    <img src="mail.png" alt="Undo what you Redo" style="position: absolute; top: 3px; left: 798px; height: 24px; width: 24px;">
+    <div style="top: 3px; left: 830px; height: 26px; position: absolute; border-left: 2px solid gray; border-right: 2px solid white; display: flex;"></div>
+    <img src="views.png" alt="Which one? 1-2?" style="position: absolute; top: 3px; left: 844px; height: 24px; width: 24px;">
+    <img src="pointdown.png" alt="Is this a arrow?" style="position: absolute; top: 3px; left: 864px; height: 24px; width: 24px;">
+</div>
+<!- this is the search bar -->
+<div style="position:absolute; top: 106.3px; width:896.1px; height: 32px; background-color: #d6cfc6; border-left: 2px solid white; border-right: 2px solid gray; border-top: 2px solid white; border-bottom: 2px solid gray;">
+            <div style="top: 2.5px; left: 3px; width: 2.25px; height: 24px; position: absolute;
+    border-left: 2px solid #cac3b9;
+    border-right: 2.5px solid darkgray;
+    border-top: 2px solid white;
+    border-bottom: 2px solid darkgray;
+    background-color: FloralWhite;"></div>
+    <span style="position: absolute; left: 15px; top: 3.5px; font-family: windowsregular; font-size: 18px;">Address</span>
+<div style="position:absolute; top: 1; left: 76px; width:744px; height: 26px; background-color: white; border-left: 2px inset black; border-right: 2px inset rgb(148 148 148); border-top: 2px inset black; border-bottom: 2px inset rgb(148 148 148);">
+
+<img src="mycompfile.png" alt="My Computer, AGAIN!" style="height: 22.5px; width: 22.5px; padding: 2px;">
+    <span style="position: absolute; left: 34px; top: 1px; font-family: windowsregular; font-size: 18px;">My Computer</span>
+<div style="position:absolute; top: 0; left: 720.5px; width:20px; height: 22.5px; background-color: #d6cfc6; border-left: 2px outset darkgray; border-right: 2px outset black; border-top: 2px outset darkgray; border-bottom: 2px outset black;">
+</div>
+</div>
+    <img src="pointdown.png" alt="Is this a arrow?" style="position: absolute; top: 3px; left: 800px; height: 24px; width: 24px;">
+    <img src="go.png" alt="Is this a arrow too?" style="position: absolute; top: 3px; left: 834px; height: 24px; width: 24px;">
+    <span style="position: absolute; left: 862px; top: 3.5px; font-family: windowsregular; font-size: 18px;">Go</span>
+
+</div>
+<!- bar between search and content -->
+
+<div style="position:absolute; top: 142px; width:896.1px; height: 6px; background-color: #d6cfc6; border-left: 2px solid #d6cfc6; border-right: 2px solid #d6cfc6; border-top: 2px solid azure; border-bottom: 2px solid black;">
+</div>
+
+<!- the file system itself!!! -->
+<div style="position:absolute; top: 152px; width:896.1px; height: 446px; background-color: white; border-left: 2px inset black; border-right: 2px inset darkgray; border-bottom: 2px inset darkgray;">
+    <img src="filebanner.png" alt="His banna over me is love" style="position: absolute; top: 0px; left: 0px; height: 100px; width: auto;">
+    <img src="mycompfile.png" alt="This again? I thought we were over this." style="position: absolute; top: 22px; left: 22px; height: 48px; width: 48px;">
+    <span style="position: absolute; left: 22px; top: 86px; font-family: windowsregular; font-size: 30px; font-weight: 900;">My Computer</span>
+    <img src="filebar.png" alt="Rusted Oaks bar" style="position: absolute; top: 126px; left: 0px; height: 4px; width: 340px;">
+    <span style="position: absolute; left: 22px; top: 156px; font-family: windowsregular; font-size: 20px;">Select an item to view its description.</span>
+<div style="position:absolute; left: 22px; top: 190px; width:314px; height: 20px; background-color: LightYellow; border-left: 2px solid lightgray; border-right: 2px solid lightgray; border-top: 2px solid lightgray; border-bottom: 2px solid lightgray; ">
+<span style="position: absolute; left: 0px; bottom: -5; font-family: windowsregular; font-size: 20px;">Stores and manages documents</span>
+</div>
+<span style="position: absolute; left: 22px; top: 228px; font-family: windowsregular; font-size: 20px;">See also:</span>
+<a href="index.html" style="position: absolute; left: 22px; top: 254px; font-family: windowsregular; font-size: 20px;">My Network Places</a>
+<a href="index.html" style="position: absolute; left: 22px; top: 280px; font-family: windowsregular; font-size: 20px;">My Computer</a>
+</div>
+<!- put your files here -->
+<div style="position: absolute; left: 350px; top:158px; display: flex; flex-direction: column; align-items: center; width: 95px; text-align: center;">
+<button class="folder1" ondblclick="window.location='http://www.google.com'">
+  <img src="onlineservicesdesktop.png" alt="Online Desktop!!!!! :PP:P:P:P:P:P~~~" style="width: 48px; height: 48px;">
+  <span style="font-family: 'windowsregular'; font-size: 17.2px; color: black; line-height: 1;">Online Services</span>
+  </button>
+</div>
+<div style="position:absolute; left: 1px; bottom: 1px; width:897px; height: 30px; background-color: #d6cfc6;">
+<div style="position:absolute; bottom: 28px; width:894px; height: 6px; background-color: #d6cfc6; border-left: 2px solid #d6cfc6; border-right: 2px solid #d6cfc6; border-top: 2px solid azure; border-bottom: 2px solid black;">
+  <span style="position: absolute; font-family: 'windowsregular'; font-size: 19px; top: 9px; left: 1px;">1 object(s)</span>
+
+<div style="bottom: -5px; left: 580px; height: 32px; width: 4px; background-color: #d6cfc6; position: fixed;
+    border-left: 2px solid white;
+    border-right: 2px solid gray;
+    display: flex;"></div>
+  <span style="position: absolute; font-family: 'windowsregular'; font-size: 19px; top: 9px; left: 582px;">1 bytes</span>
+<div style="bottom: -5px; left: 700px; height: 32px; width: 4px; background-color: #d6cfc6; position: fixed;
+    border-left: 2px solid white;
+    border-right: 2px solid gray;
+    display: flex;"></div>
+
+      <img src="mycompfile.png" alt="I can't believe there is another nother one!" style="height: 28px; width: 28px; position: absolute; top: 7; right: 164px;">
+      <span style="font-family: 'windowsregular'; font-size: 19px; font-weight: 900; position: absolute; top: 7px; right: 64px;">My Computer</span>
+      <img src="resizegrip.png" alt="RESIZE ME!" style="height: 28px; width: 28px; position: absolute; top: 8; right: -3px;">
+
+</div>
+</div>
+
+</div>
+</div>
+
+    <!- This div is the when you press the Start button, quite a lot in'it! -->
+      <div id="start-menu" class="start-menu" style="position: absolute; bottom: 44px; left: 0px; background-color: #d6cfc6; width: 240px; height: 400; padding-top: 10px;
+margin-left:3px;
+    border-left: 2px solid #cac3b9;
+    border-right: 2.5px solid darkgray;
+    border-top: 2px solid white;
+    border-bottom: 2px solid darkgray;">
+
+    <!- This is the Sidebar for the Start menu -->
+        <img src="blogwinside(1).png" alt="Blog is awesome" style="margin-left:1.5px; height: 408; width: 30.25px; margin-top: -8;">
+
+        <!- This is the Windows Update button -->
+        <button class="button" style="
+  position: absolute;
+  top: 2px;
+  left: 32px;
+  width: 206px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  text-align: left;">
+
+  <img src="winupdate.png" alt="Windows Update" style="height: 40px; width: 40px; vertical-align: middle;">
+  <span style="margin-left: 8px; font-family: windowsregular; font-size: 17px; vertical-align: middle;">Windows Update</span>
+</button>
+<!- Line for authenticity -->
+        <hr style="position: absolute; top: 38px; left: 0; width: 204px; border: none; border-top: 2px inset #eee4d8; margin-left: 33px; border-bottom: 2px inset #dfd8cf;">
+
+<!- This is the Programs folder button -->
+<button class="button" style="
+  position: absolute;
+  top: 52.5px;
+  left: 32px;
+  width: 206px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  text-align: left;">
+
+  <img src="programs.png" alt="Windows Update" style="height: 40px; width: 40px; vertical-align: middle;">
+<span style="margin-left: 8px; font-family: windowsregular; font-size: 17px; vertical-align: middle;"><span style="text-decoration: underline;">P</span>rograms</span>
+  <img src="menuarrow.png" alt="Arrow" class="arrow" style="margin-left: 75px; vertical-align: middle; height: 10px; width: auto;">
+</button>
+
+<!- this is the Documents button -->
+<button class="button" style="
+  position: absolute;
+  top: 96px;
+  left: 32px;
+  width: 206px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  text-align: left;">
+
+  <img src="docs.png" alt="Document Folder" style="height: 40px; width: 40px; vertical-align: middle;">
+<span style="margin-left: 8px; font-family: windowsregular; font-size: 17px; vertical-align: middle;"><span style="text-decoration: underline;">D</span>ocuments</span>
+  <img src="menuarrow.png" alt="Arrow" class="arrow" style="margin-left: 63px; vertical-align: middle; height: 10px; width: auto;">
+</button>
+
+<!- This is the Settings button -->
+<button class="button" style="
+  position: absolute;
+  top: 140px;
+  left: 32px;
+  width: 206px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  text-align: left;">
+
+  <img src="settings.png" alt="Settings" style="height: 40px; width: 40px; vertical-align: middle;">
+<span style="margin-left: 8px; font-family: windowsregular; font-size: 17px; vertical-align: middle;">
+  <span style="text-decoration: underline;">S</span>ettings
+</span>
+  <img src="menuarrow.png" alt="Arrow" class="arrow" style="margin-left: 84px; vertical-align: middle; height: 10px; width: auto;">
+</button>
+
+<!- this is the Search button -->
+<button class="button" style="
+  position: absolute;
+  top: 184px;
+  left: 32px;
+  width: 206px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  text-align: left;">
+
+<img src="search.png" alt="Search" style="height: 40px; width: 40px; vertical-align: middle;">
+<span style="margin-left: 8px; font-family: windowsregular; font-size: 17px; vertical-align: middle;">Sear<span style="text-decoration: underline;">c</span>h</span>
+  <img src="menuarrow.png" alt="Arrow" class="arrow" style="margin-left: 90px; vertical-align: middle; height: 10px; width: auto;">
+</button>
+
+<!- this is the help button -->
+<button class="button" style="
+  position: absolute;
+  top: 228px;
+  left: 32px;
+  width: 206px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  text-align: left;">
+
+<img src="help.png" alt="Help!" style="height: 40px; width: 40px; vertical-align: middle;">
+<span style="margin-left: 8px; font-family: windowsregular; font-size: 17px; vertical-align: middle;">
+  <span style="text-decoration: underline;">H</span>elp
+</span>
+</button>
+
+<!- this is the Run button -->
+<button class="button" style="
+  position: absolute;
+  top: 272px;
+  left: 32px;
+  width: 206px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  text-align: left;">
+
+<img src="run.png" alt="Run???" style="height: 40px; width: 40px; vertical-align: middle;">
+<span style="margin-left: 8px; font-family: windowsregular; font-size: 17px; vertical-align: middle;">
+  <span style="text-decoration: underline;">R</span>un...
+</span>
+</button>
+
+    <hr style="position: absolute; top: 309.5px; left: 0; width: 204px; border: none; border-top: 2px inset #eee4d8; margin-left: 33px; border-bottom: 2px inset #dfd8cf;">
+
+    <!- this is the Log off button -->
+    <button class="button" style="
+  position: absolute;
+  top: 324.5px;
+  left: 32px;
+  width: 206px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  text-align: left;">
+
+<img src="logoff.png" alt="Log Off USER" style="height: 40px; width: 40px; vertical-align: middle;">
+<span style="margin-left: 8px; font-family: windowsregular; font-size: 17px; vertical-align: middle;">
+  <span style="text-decoration: underline;">L</span>og Off me...
+</span>
+</button>
+<!-- This is the Shutdown button -->
+    <button class="button" style="
+  position: absolute;
+  top: 368.5px;
+  left: 32px;
+  width: 206px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  text-align: left;">
+
+<img src="shutdown.png" alt="Goodbuy" style="height: 40px; width: 40px; vertical-align: middle;">
+<span style="margin-left: 8px; font-family: windowsregular; font-size: 17px; vertical-align: middle;">Sh<span style="text-decoration: underline;">u</span>t Down...</span>
+</button>
+<!-- The end of start! -->
+      </div>
+
+<!--   This is the start of the taskbar     -->
+      <footer style="background: linear-gradient(to bottom, FloralWhite  2px, #d6cfc6 6px);
+  bottom: 0; left: 0; height: 42px; width: 100vw; position: fixed;">
+  <!- this is the start button -->
+        <button class="button1" onclick="this.classList.toggle('is-white'); document.getElementById('start-menu').classList.toggle('is-open');">
+          <img src="strt.png" alt="start" style="height: 24; width: 24; margin-left: -1px; margin-top: 1px;">
+          <span style="text-align: center; color:black; text-shadow: 1px 0 black; letter-spacing:1px; font-weight:bold; margin-left: 3.5px; margin-right: 3.5px; font-family: 'windowsregular'; font-size:18.5px">Start</span>
+        </button>
+
+        <!- this is the 2 lines between the icons and start -->
+        <div style="bottom: 4px; left: 88px; height: 31px; position: fixed;
+    border-left: 2px solid gray;
+    border-right: 2px solid white;
+    display: flex;"></div>
+        <div style="bottom: 6px; left: 95; width: 2px; height: 22px; position: fixed;
+    border-left: 2px solid #cac3b9;
+    border-right: 2.5px solid darkgray;
+    border-top: 2px solid white;
+    border-bottom: 2px solid darkgray;
+    background-color: FloralWhite;
+    display: flex;">
+
+          <!- taskbar icons -->
+            <img src="mycomp.png" alt="My computer" style="height: 24; width: 24; margin-left: 8px;">
+            <img src="internetexplor.png" alt="Internet Exploiter" style="height: 24; width: 24; margin-left: 8px;">
+            <img src="winmediaplay.png" alt="Media! #media!" style="height: 24; width: 24; margin-left: 8px;">
+            <img src="showdesk.png" alt="Desk?" style="height: 24; width: 24; margin-left: 8px;">
+            <img src="outlook.png" alt="Be on the LookOUT!" style="height: 24; width: 24; margin-left: 8px;">
+
+            <!- this is the 2 lines between open tabs and the icons -->
+            <div style="bottom: 4px; left: 264px; height: 31px; position: fixed;
+    border-left: 2px solid gray;
+    border-right: 2px solid white;
+    display: flex;"></div>
+            <div style="bottom: 6px; left: 273; width: 2.25px; height: 22px; position: fixed;
+    border-left: 2px solid #cac3b9;
+    border-right: 2.5px solid darkgray;
+    border-top: 2px solid white;
+    border-bottom: 2px solid darkgray;
+    background-color: FloralWhite;"></div>
+        </div>
+
+        <!- Open Windows -->
+<div id="taskbar1" class="taskbar1" style="bottom: 4px; left: 286px; width: 180px; height: 27px; position: fixed; border-top: 2px inset darkgray;
+    border-left: 2px inset darkgray;
+    border-right: 2px inset white;
+    border-bottom: 2px inset white;
+    display: flex; align-items: center; padding-left: 4px;">
+  <img src="mycompfile.png" alt="I can't believe there is another one!" style="height: 20px; width: 20px; margin-right: 6px;">
+  <span style="font-family: 'windowsregular'; font-size: 19px; font-weight: 900;">My Computer</span>
+</div>
+
+
+        <!- this is the clock and extensions div -->
+        <div style="bottom: 4px; right: 6px; width: auto; height: 27px; position: fixed;
+    border-top: 2px inset darkgray;
+    border-left: 2px inset darkgray;
+    border-right: 2px inset white;
+    border-bottom: 2px inset white;
+    display: flex;">
+          <img src="spk.png" alt="speaker tray" style="margin: 2px;">
+          <img src="ati.png" alt="It's a GPI!'" style="margin: 2px;">
+          <img src="internetcon.png" alt="Internet!" style="margin: 2px; margin-left: 3px;">
+          <span style="margin-left: 12px; letter-spacing: 2px; font-size: 18px; font-family: 'windowsregular';" id="hrs">00</span>
+          <span style="letter-spacing: 2px; font-size: 18px; font-family: 'windowsregular';">:</span>
+          <span style="font-size: 18px; font-family: 'windowsregular'; margin-right: 3px" id="min">00</span>
+          <span style="margin-right: 12px; font-size: 18px; font-family: 'windowsregular';" id="ampm">AM</span>
+        </div>
+      </footer>
+
+      <!- end of taskbar -->
+  </body>
+  <style>
+
+  /* these are the font familys! */
+    @font-face {
+      font-family: 'windowsregular';
+      src: url('WindowsRegular.ttf');
+    }
+
+/*button settings */
+    .button {
+    background: transparent;
+    }
+    .button:hover {
+      opacity: 0.85;
+      background-color: #062d81;
+      color: white;
+    }
+
+      .button:hover .arrow {
+      filter: invert(1);
+    }
+
+    .button2 {
+    background-color: #d6cfc6;
+    }
+
+    .button2:hover {
+    opacity: 0.85;
+    background-color: #c7c0b7;
+    }
+/* start menu buttons */
+    .button1 {
+    bottom: 4px; left: 4px; width: 80px; height: 32px; position: fixed;
+    border-top: 3px solid white;
+    border-left: 3px solid white;
+    border-right: 3px solid gray;
+    border-bottom: 3px solid gray;
+    display: flex;
+    }
+
+    .button1:hover {
+      opacity: 0.85;
+    }
+    .button1.is-white {
+      border: 3px inset black;
+      filter: brightness(90%);
+    }
+
+    .start-menu {
+      display: none;
+    }
+
+    .start-menu.is-open {
+      display: block;
+    }
+
+    /* Window opening */
+.mycomp {
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.mycomp:focus,
+.mycomp:active {
+  outline: none;
+  border: 1px dotted #ffff00;
+}
+
+    .mycomp.is-white {
+      border: 3px inset black;
+      filter: brightness(90%);
+    }
+
+.window {
+  position: fixed;
+  left: 500px;
+  top: 100px;
+  width: 900px;
+  height: 600px;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.95);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  pointer-events: none;
+}
+
+.window.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.taskbar1 {
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+.taskbar1.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* folders */
+
+.folder1 {
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.folder1:focus,
+.folder1:active {
+  outline: none;
+  border: 1px dotted black;
+}
+
+    .folder1.is-white {
+      border: 3px inset black;
+      filter: brightness(90%);
+    }
+
+    /* calls for cursors body is always on */
+    .nwse-resize {
+    cursor: url('./nwse-resize.png') 20 16, nwse-resize;
+    }
+
+    .ew-resize {
+    cursor: url('./ew-resize.png') 20 16, ew-resize;
+    }
+    .nesw-resize {
+    cursor: url('./nesw-resize.png') 20 16, nesw-resize;
+    }
+    .nsresize {
+    cursor: url('./ns-resize.png') 20 16, ns-resize;
+    }
+    .pen {
+    cursor: url('./pen.png') 20 16, default;
+    }
+    .allscroll {
+    cursor: url('./allscroll.png') 20 16, all-scroll;
+    }
+    .crosshair {
+    cursor: url('./crosshair.png') 20 16, crosshair;
+    }
+
+    .pointer {
+    cursor: url('./pointer.png') 20 16, pointer;
+    }
+
+    .beam {
+    cursor: url('./text.png') 20 16, text;
+    }
+
+    body {
+    cursor: url('./default.png') 0 0, default;
+    }
+  </style>
+
+  <script>
+  /* clock script */
+    let hrs = document.getElementById('hrs');
+    let min = document.getElementById('min');
+    let ampm = document.getElementById('ampm')
+    setInterval(() => {
+      let currentTime = new Date();
+      let hours = currentTime.getHours();
+      let ampmValue = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      hours = hours ? hours : 12;
+      hrs.innerHTML = (hours < 10 ? "0" : "") + hours;
+      min.innerHTML = (currentTime.getMinutes() < 10 ? "0" : "") + currentTime.getMinutes();
+      ampm.innerHTML = ampmValue;
+    }, 1000);
+
+    /* Start button script */
+    document.addEventListener('click', function(event) {
+      const startMenu = document.getElementById('start-menu');
+      const startBtn = document.querySelector('.button1');
+      if (!startMenu.contains(event.target) && !startBtn.contains(event.target)) {
+        startMenu.classList.remove('is-open');
+        startBtn.classList.remove('is-white');
+      }
+    });
+// this is the mycomp button script
+  document.addEventListener('click', function(event) {
+    if (event.target.closest('.close')) {
+      const win = document.getElementById('window');
+      const tab = document.getElementById('taskbar1');
+      if (win) win.classList.remove('is-open');
+      if (tab) tab.classList.remove('is-open');
+    }
+  });
+
+  </script>
+</html>

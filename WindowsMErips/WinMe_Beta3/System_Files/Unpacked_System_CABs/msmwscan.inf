@@ -1,0 +1,750 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Signature="$CHICAGO$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider=%Msft%
+DriverVer=03/29/2000
+[ControlFlags]
+ExcludeFromSelect=*
+[DestinationDirs]
+DefaultDestDir=11
+USB.CopySys32Files=10,system32\drivers
+SCSI.CopySys32Files=10,system32\drivers
+CopyFiles.Sys32=10,system32\drivers
+[Manufacturer]
+%Mfg%=Models
+[Models]
+%USB\VID_05DA&PID_0094.DeviceDesc%=SLIM_C3.Scanner,USB\VID_05DA&PID_0094
+%USB\VID_05DA&PID_00A0.DeviceDesc%=SLIM_C3.Scanner,USB\VID_05DA&PID_00A0
+%USB\VID_05DA&PID_0099.DeviceDesc%=X6_USB.Scanner,USB\VID_05DA&PID_0099
+%USB\VID_05DA&PID_0091.DeviceDesc%=X6_USB.Scanner,USB\VID_05DA&PID_0091
+%USB\VID_05DA&PID_009A.DeviceDesc%=SLIM_C6.Scanner,USB\VID_05DA&PID_009A
+%USB\VID_05DA&PID_00B6.DeviceDesc%=V6UPL.Scanner,USB\VID_05DA&PID_00B6
+%USB\VID_05DA&PID_00EF.DeviceDesc%=V6UPL.Scanner,USB\VID_05DA&PID_00EF
+%USB\VID_05DA&PID_00A3.DeviceDesc%=V6USL_USB.Scanner,USB\VID_05DA&PID_00A3
+%USB\VID_05DA&PID_80A3.DeviceDesc%=V6USL_USB.Scanner,USB\VID_05DA&PID_80A3
+%USB\VID_05DA&PID_20B0.DeviceDesc%=X12USL_USB.Scanner,USB\VID_05DA&PID_20B0
+%USB\VID_05DA&PID_20EE.DeviceDesc%=X12USL_USB.Scanner,USB\VID_05DA&PID_20EE
+%USB\VID_05DA&PID_40B3.DeviceDesc%=SM3600.Scanner,USB\VID_05DA&PID_40B3
+%SCSI\MICROTEKTR3_____________2.DeviceDesc%=V300.Scanner,MICROTEKTR3_____________2
+%SCSI\________SCANNER_300A4___1.DeviceDesc%=V300.Scanner,________SCANNER_300A4___1
+%SCSI\________SCANNER_300A4___2.DeviceDesc%=V300.Scanner,________SCANNER_300A4___2
+%SCSI\________SCANNER_300A4-100.DeviceDesc%=V310.Scanner,________SCANNER_300A4-100
+%SCSI\________SCANNER_300A4-102.DeviceDesc%=V310.Scanner,________SCANNER_300A4-102
+%SCSI\________SCANNER_310A4___2.DeviceDesc%=V310.Scanner,________SCANNER_310A4___2
+%SCSI\________SCANNER_310A4___3.DeviceDesc%=V310.Scanner,________SCANNER_310A4___3
+%SCSI\________SCANNER_300A4___4.DeviceDesc%=VX310.Scanner,________SCANNER_300A4___4
+%SCSI\________SCANNER_600A4___1.DeviceDesc%=V600.Scanner,________SCANNER_600A4___1
+%SCSI\________SCANNER_600A4___2.DeviceDesc%=V600.Scanner,________SCANNER_600A4___2
+%SCSI\________SCANNER_600A4___3.DeviceDesc%=V600.Scanner,________SCANNER_600A4___3
+%SCSI\________SCANNER_________1.DeviceDesc%=E3.Scanner,________SCANNER_________1
+%SCSI\________SCANNER_________2.DeviceDesc%=E3.Scanner,________SCANNER_________2
+%SCSI\________SCANNER_300A4___3.DeviceDesc%=E310.Scanner,________SCANNER_300A4___3
+%SCSI\________SCANNER_300A4___5.DeviceDesc%=EX310.Scanner,________SCANNER_300A4___5
+%SCSI\MICROTEKSCANMAKER_E6____1.DeviceDesc%=E6.Scanner,MICROTEKSCANMAKER_E6____1
+%SCSI\________SCANNER_600_____1.DeviceDesc%=E6.Scanner,________SCANNER_600_____1
+%SCSI\________SCANNER_600_____2.DeviceDesc%=E6.Scanner,________SCANNER_600_____2
+%SCSI\________SCANMAKER_X6____0.DeviceDesc%=X6_SCSI.Scanner,________SCANMAKER_X6____0
+%SCSI\________SCANMAKER_X6____1.DeviceDesc%=X6_SCSI.Scanner,________SCANMAKER_X6____1
+%SCSI\________SCANNER_636A4___0.DeviceDesc%=X6_SCSI.Scanner,________SCANNER_636A4___0
+%SCSI\________SCANNER_636A4___1.DeviceDesc%=X6_SCSI.Scanner,________SCANNER_636A4___1
+%SCSI\________SCANNER_636EL___0.DeviceDesc%=X6_SCSI.Scanner,________SCANNER_636EL___0
+%SCSI\________SCANNER_636EL___1.DeviceDesc%=X6_SCSI.Scanner,________SCANNER_636EL___1
+%SCSI\________SCANNER_400A3___2.DeviceDesc%=SM6400XL.Scanner,________SCANNER_400A3___2
+%SCSI\________SCANNER_400A3___3.DeviceDesc%=SM6400XL.Scanner,________SCANNER_400A3___3
+%SCSI\________SCANNER_600A3___1.DeviceDesc%=SM9600XL.Scanner,________SCANNER_600A3___1
+%SCSI\________SCANNER_600A3___2.DeviceDesc%=SM9600XL.Scanner,________SCANNER_600A3___2
+%SCSI\________SCANNER_600A3___3.DeviceDesc%=SM9600XL.Scanner,________SCANNER_600A3___3
+%SCSI\MICROTEKSCANMAKERIII____2.DeviceDesc%=SM3.Scanner,MICROTEKSCANMAKERIII____2
+%SCSI\MICROTEKSCANMAKERIII____3.DeviceDesc%=SM3.Scanner,MICROTEKSCANMAKERIII____3
+%SCSI\MICROTEKScanMaker_IV____0.DeviceDesc%=SM4.Scanner,MICROTEKScanMaker_IV____0
+%SCSI\MICROTEKScanMaker_IV____1.DeviceDesc%=SM4.Scanner,MICROTEKScanMaker_IV____1
+%SCSI\________SCANMAKER_V_____1.DeviceDesc%=SM5.Scanner,________SCANMAKER_V_____1
+%SCSI\________SCANMAKER_V_____2.DeviceDesc%=SM5.Scanner,________SCANMAKER_V_____2
+%SCSI\________SCANMAKER_5_____1.DeviceDesc%=SM5.Scanner,________SCANMAKER_5_____1
+%SCSI\________SCANMAKER_5_____2.DeviceDesc%=SM5.Scanner,________SCANMAKER_5_____2
+%SCSI\________SCANNER_1000TP__2.DeviceDesc%=SM5.Scanner,________SCANNER_1000TP__2
+%SCSI\________SCANNER_V6USL___0.DeviceDesc%=V6USL_SCSI.Scanner,________SCANNER_V6USL___0
+%SCSI\________SCANNER_V6USL___1.DeviceDesc%=V6USL_SCSI.Scanner,________SCANNER_V6USL___1
+%SCSI\________SCANMAKER_X12USL0.DeviceDesc%=X12USL_SCSI.Scanner,________SCANMAKER_X12USL0
+%SCSI\________SCANMAKER_X12USL1.DeviceDesc%=X12USL_SCSI.Scanner,________SCANMAKER_X12USL1
+[V6UPL.Scanner]
+Include= sti.inf
+Needs= STI.USBSection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+Events=Event.GoButton
+DeviceData=V6UPL.DeviceData
+AddReg=USB.AddReg
+CopyFiles=V6UPL.CopyFiles,USD.CopyFiles,USB.CopySys32Files
+DelFiles=V6UPL.CopyFiles
+DelReg=USB.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[V6UPL.Scanner.Services]
+AddService = usbscan, 0x00000002, USB.Scanner.AddService
+[V6UPL.DeviceData]
+TwainDS=%TwainDS_V6UPL%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[V6UPL.CopyFiles]
+smB6w.dll
+[V6USL_USB.Scanner]
+Include= sti.inf
+Needs= STI.USBSection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+Events=Event.GoButton
+DeviceData=V6USL_USB.DeviceData
+AddReg=USB.AddReg
+CopyFiles=V6USL_USB.CopyFiles,USD.CopyFiles,USB.CopySys32Files
+DelFiles=V6USL_USB.CopyFiles
+DelReg=USB.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[V6USL_USB.Scanner.Services]
+AddService = usbscan, 0x00000002, USB.Scanner.AddService
+[V6USL_USB.DeviceData]
+TwainDS=%TwainDS_V6USL%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[V6USL_USB.CopyFiles]
+sma3w.dll
+[SLIM_C3.Scanner]
+Include= sti.inf
+Needs= STI.USBSection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+Events=Event.GoButton
+DeviceData=SLIM_C3.DeviceData
+AddReg=USB.AddReg
+CopyFiles=SLIM_C3.CopyFiles,USD.CopyFiles,USB.CopySys32Files
+DelFiles=SLIM_C3.CopyFiles
+DelReg=USB.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[SLIM_C3.Scanner.Services]
+AddService = usbscan, 0x00000002, USB.Scanner.AddService
+[SLIM_C3.DeviceData]
+TwainDS=%TwainDS_C3U%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[SLIM_C3.CopyFiles]
+smA0w.dll
+[SLIM_C6.Scanner]
+Include= sti.inf
+Needs= STI.USBSection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+Events=Event.GoButton
+DeviceData=SLIM_C6.DeviceData
+AddReg=USB.AddReg
+CopyFiles=SLIM_C6.CopyFiles,USD.CopyFiles,USB.CopySys32Files
+DelFiles=SLIM_C6.CopyFiles
+DelReg=USB.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[SLIM_C6.Scanner.Services]
+AddService = usbscan, 0x00000002, USB.Scanner.AddService
+[SLIM_C6.DeviceData]
+TwainDS=%TwainDS_C6U%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[SLIM_C6.CopyFiles]
+sm9Aw.dll
+[X12USL_USB.Scanner]
+Include= sti.inf
+Needs= STI.USBSection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+Events=Event.GoButton
+DeviceData=X12USL_USB.DeviceData
+AddReg=USB.AddReg
+CopyFiles=X12USL_USB.CopyFiles,USD.CopyFiles,USB.CopySys32Files
+DelFiles=X12USL_USB.CopyFiles
+DelReg=USB.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[X12USL_USB.Scanner.Services]
+AddService = usbscan, 0x00000002, USB.Scanner.AddService
+[X12USL_USB.DeviceData]
+TwainDS=%TwainDS_X12USL%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[X12USL_USB.CopyFiles]
+SMB0w.dll
+[SM3600.Scanner]
+Include= sti.inf
+Needs= STI.USBSection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+Events=Event.GoButton
+DeviceData=SM3600.DeviceData
+AddReg=USB.AddReg
+CopyFiles=SM3600.CopyFiles,USD.CopyFiles,USB.CopySys32Files
+DelFiles=SM3600.CopyFiles
+DelReg=USB.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[SM3600.Scanner.Services]
+AddService = usbscan, 0x00000002, USB.Scanner.AddService
+[SM3600.DeviceData]
+TwainDS=%TwainDS_3600%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[SM3600.CopyFiles]
+SMB3w.dll
+[X6_USB.Scanner]
+Include= sti.inf
+Needs= STI.USBSection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+Events=Event.GoButton
+DeviceData=X6_USB.DeviceData
+AddReg=USB.AddReg
+CopyFiles=X6_USB.CopyFiles,USD.CopyFiles,USB.CopySys32Files
+DelFiles=X6_USB.CopyFiles
+DelReg=USB.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[X6_USB.Scanner.Services]
+AddService = usbscan, 0x00000002, USB.Scanner.AddService
+[X6_USB.DeviceData]
+TwainDS=%TwainDS_X6U%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[X6_USB.CopyFiles]
+sm91w.dll
+[USB.Scanner.AddService]
+DisplayName    = %usbscan.SvcDesc%
+ServiceType    = 1                  
+StartType      = 3                  
+ErrorControl   = 1                  
+ServiceBinary  = %12%\usbscan.sys
+LoadOrderGroup = Base
+[USB.AddReg]
+HKR,,USDClass,,"{66CFF0C0-A94B-11d1-808C-0000E816F968}"
+HKCR,CLSID\{66CFF0C0-A94B-11d1-808C-0000E816F968},,,"Microtek STI USD Driver"
+HKCR,CLSID\{66CFF0C0-A94B-11d1-808C-0000E816F968}\InProcServer32,,,%11%\wiamsmud.dll
+HKCR,CLSID\{66CFF0C0-A94B-11d1-808C-0000E816F968}\InProcServer32,ThreadingModel,,Both
+[E3.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=E3.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=E3.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=E3.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[E3.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[E3.DeviceData]
+TwainDS=%TwainDS_E3%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[E3.CopyFiles]
+JUPIw.DLL
+[E310.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=E310.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=E310.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=E310.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[E310.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[E310.DeviceData]
+TwainDS=%TwainDS_E3_Plus%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[E310.CopyFiles]
+SM90w.DLL
+[EX310.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=EX310.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=EX310.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=EX310.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[EX310.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[EX310.DeviceData]
+TwainDS=%TwainDS_E3_Plus%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[EX310.CopyFiles]
+SM92w.DLL
+[E6.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=E6.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=E6.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=E6.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[E6.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[E6.DeviceData]
+TwainDS=%TwainDS_E6%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[E6.CopyFiles]
+HR1w.DLL
+[V300.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=V300.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=V300.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=V300.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[V300.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[V300.DeviceData]
+TwainDS=%TwainDS_V300%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[V300.CopyFiles]
+MISCANw.DLL
+[V310.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=V310.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=V310.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=V310.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[V310.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[V310.DeviceData]
+TwainDS=%TwainDS_V310%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[V310.CopyFiles]
+SM8Dw.DLL
+[VX310.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=VX310.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=VX310.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=VX310.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[VX310.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[VX310.DeviceData]
+TwainDS=%TwainDS_V310%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[VX310.CopyFiles]
+SM93w.DLL
+[V600.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=V600.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=V600.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=V600.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[V600.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[V600.DeviceData]
+TwainDS=%TwainDS_V600%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[V600.CopyFiles]
+SM8Cw.DLL
+[SM6400XL.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=SM6400XL.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=SM6400XL.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=SM6400XL.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[SM6400XL.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[SM6400XL.DeviceData]
+TwainDS=%TwainDS_6400XL%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[SM6400XL.CopyFiles]
+SM89w.DLL
+[SM9600XL.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=SM9600XL.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=SM9600XL.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=SM9600XL.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[SM9600XL.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[SM9600XL.DeviceData]
+TwainDS=%TwainDS_9600XL%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[SM9600XL.CopyFiles]
+SM8Aw.DLL
+[SM3.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=SM3.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=SM3.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=SM3.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[SM3.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[SM3.DeviceData]
+TwainDS=%TwainDS_III%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[SM3.CopyFiles]
+SM59w.DLL
+[SM4.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=SM4.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=SM4.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=SM4.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[SM4.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[SM4.DeviceData]
+TwainDS=%TwainDS_4%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[SM4.CopyFiles]
+SM81w.DLL
+[SM5.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=SM5.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=SM5.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=SM5.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[SM5.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[SM5.DeviceData]
+TwainDS=%TwainDS_5%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[SM5.CopyFiles]
+SM87w.DLL
+[V6USL_SCSI.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+Events=Event.GoButton
+DeviceData=V6USL_SCSI.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=V6USL_SCSI.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=V6USL_SCSI.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[V6USL_SCSI.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[V6USL_SCSI.DeviceData]
+TwainDS=%TwainDS_V6USL%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[V6USL_SCSI.CopyFiles]
+sma3w.dll
+[X12USL_SCSI.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+Events=Event.GoButton
+DeviceData=X12USL_SCSI.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=X12USL_SCSI.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=X12USL_SCSI.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[X12USL_SCSI.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[X12USL_SCSI.DeviceData]
+TwainDS=%TwainDS_X12USL%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[X12USL_SCSI.CopyFiles]
+SMB0w.DLL
+[X6_SCSI.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+Events=Event.GoButton
+DeviceData=X6_SCSI.DeviceData
+AddReg=SCSI.AddReg
+CopyFiles=X6_SCSI.CopyFiles,USD.CopyFiles,SCSI.CopySys32Files
+DelFiles=X6_SCSI.CopyFiles
+DelReg=SCSI.DelReg
+UninstallSection=Uninstall.WScan
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[X6_SCSI.Scanner.Services]
+AddService = scsiscan, 0x00000002, SCSI.Scanner.AddService
+[X6_SCSI.DeviceData]
+TwainDS=%TwainDS_X6s%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[X6_SCSI.CopyFiles]
+SM91w.DLL
+[SCSI.Scanner.AddService]
+DisplayName    = %scsiscan.SvcDesc%
+ServiceType    = 1                  
+StartType      = 3                  
+ErrorControl   = 1                  
+ServiceBinary  = %12%\scsiscan.sys
+LoadOrderGroup = Base
+[SCSI.AddReg]
+HKR,,USDClass,,"{66CFF0C0-A94B-11d1-808C-0000E816F968}"
+HKCR,CLSID\{66CFF0C0-A94B-11d1-808C-0000E816F968},,,"My Scan STI USD"
+HKCR,CLSID\{66CFF0C0-A94B-11d1-808C-0000E816F968}\InProcServer32,,,%11%\wiamsmud.dll
+HKCR,CLSID\{66CFF0C0-A94B-11d1-808C-0000E816F968}\InProcServer32,ThreadingModel,,Both
+[Event.GoButton]
+GoButton="%GoButton%",{A6C5A715-8C6E-11d2-977A-0000F87A926F},*
+[USD.CopyFiles]
+wiamsmud.dll
+[USB.CopySys32Files]
+[SCSI.CopySys32Files]
+[Strings]
+Msft="Microsoft"
+Mfg="Microtek"
+USB\VID_05DA&PID_0091.DeviceDesc="ScanMaker X6u"
+USB\VID_05DA&PID_0094.DeviceDesc="SlimScan C3u"
+USB\VID_05DA&PID_00A0.DeviceDesc="SlimScan C3u"
+USB\VID_05DA&PID_009A.DeviceDesc="SlimScan C6u"
+USB\VID_05DA&PID_0099.DeviceDesc="ScanMaker X6u"
+USB\VID_05DA&PID_00B6.DeviceDesc="ScanMaker V6UPL"
+USB\VID_05DA&PID_00EF.DeviceDesc="ScanMaker V6UPL"
+USB\VID_05DA&PID_00A3.DeviceDesc="ScanMaker V6USL"
+USB\VID_05DA&PID_80A3.DeviceDesc="ScanMaker V6USL"
+USB\VID_05DA&PID_20B0.DeviceDesc="ScanMaker X12USL"
+USB\VID_05DA&PID_20EE.DeviceDesc="ScanMaker X12USL"
+USB\VID_05DA&PID_40B3.DeviceDesc="ScanMaker 3600"
+SCSI\MICROTEKTR3_____________2.DeviceDesc= "ScanMaker V300"
+SCSI\________SCANNER_300A4___1.DeviceDesc= "ScanMaker V300"
+SCSI\________SCANNER_300A4___2.DeviceDesc= "ScanMaker V300"
+SCSI\________SCANNER_300A4-100.DeviceDesc= "ScanMaker V310"
+SCSI\________SCANNER_300A4-102.DeviceDesc= "ScanMaker V310"
+SCSI\________SCANNER_310A4___2.DeviceDesc= "ScanMaker V310"
+SCSI\________SCANNER_310A4___3.DeviceDesc= "ScanMaker V310"
+SCSI\________SCANNER_300A4___4.DeviceDesc= "ScanMaker V310"
+SCSI\________SCANNER_600A4___1.DeviceDesc= "ScanMaker V600"
+SCSI\________SCANNER_600A4___2.DeviceDesc= "ScanMaker V600"
+SCSI\________SCANNER_600A4___3.DeviceDesc= "ScanMaker V600"
+SCSI\________SCANNER_________1.DeviceDesc= "ScanMaker E3"
+SCSI\________SCANNER_________2.DeviceDesc= "ScanMaker E3"
+SCSI\________SCANNER_300A4___3.DeviceDesc= "ScanMaker E3 Plus"
+SCSI\________SCANNER_300A4___5.DeviceDesc= "ScanMaker E3 Plus"
+SCSI\MICROTEKSCANMAKER_E6____1.DeviceDesc= "ScanMaker E6"
+SCSI\________SCANNER_600_____1.DeviceDesc= "ScanMaker E6"
+SCSI\________SCANNER_600_____2.DeviceDesc= "ScanMaker E6"
+SCSI\________SCANNER_V636____0.DeviceDesc= "ScanMaker V636"
+SCSI\________SCANNER_V636A4__1.DeviceDesc= "ScanMaker V636"
+SCSI\________SCANNER_V636A4__2.DeviceDesc= "ScanMaker V636"
+SCSI\________SCANNER_V636A4__3.DeviceDesc= "ScanMaker V636"
+SCSI\________SCANMAKER_X6____0.DeviceDesc="ScanMaker X6s"
+SCSI\________SCANMAKER_X6____1.DeviceDesc="ScanMaker X6s"
+SCSI\________SCANNER_636A4___0.DeviceDesc="ScanMaker X6s"
+SCSI\________SCANNER_636A4___1.DeviceDesc="ScanMaker X6s"
+SCSI\________SCANNER_636EL___0.DeviceDesc= "ScanMaker X6EL"
+SCSI\________SCANNER_636EL___1.DeviceDesc= "ScanMaker X6EL"
+SCSI\________SCANNER_400A3___2.DeviceDesc= "ScanMaker 6400XL"
+SCSI\________SCANNER_400A3___3.DeviceDesc= "ScanMaker 6400XL"
+SCSI\________SCANNER_600A3___1.DeviceDesc= "ScanMaker 9600XL"
+SCSI\________SCANNER_600A3___2.DeviceDesc= "ScanMaker 9600XL"
+SCSI\________SCANNER_600A3___3.DeviceDesc= "ScanMaker 9600XL"
+SCSI\MICROTEKSCANMAKERIII____2.DeviceDesc= "ScanMaker III"
+SCSI\MICROTEKSCANMAKERIII____3.DeviceDesc= "ScanMaker III"
+SCSI\MICROTEKScanMaker_IV____0.DeviceDesc= "ScanMaker 4"
+SCSI\MICROTEKScanMaker_IV____1.DeviceDesc= "ScanMaker 4"
+SCSI\________SCANMAKER_V_____1.DeviceDesc= "ScanMaker 5"
+SCSI\________SCANMAKER_V_____2.DeviceDesc= "ScanMaker 5"
+SCSI\________SCANMAKER_5_____1.DeviceDesc= "ScanMaker 5"
+SCSI\________SCANMAKER_5_____2.DeviceDesc= "ScanMaker 5"
+SCSI\________SCANNER_1000TP__2.DeviceDesc= "ScanMaker 5"
+SCSI\________SCANNER_V6USL___0.DeviceDesc="ScanMaker V6USL"
+SCSI\________SCANNER_V6USL___1.DeviceDesc="ScanMaker V6USL"
+SCSI\________SCANMAKER_X12USL0.DeviceDesc = "ScanMaker X12USL"
+SCSI\________SCANMAKER_X12USL1.DeviceDesc = "ScanMaker X12USL"
+TwainDS_X6U     ="WIA-ScanMaker X6u"
+TwainDS_C3U     ="WIA-SlimScan C3u"
+TwainDS_C6U     ="WIA-SlimScan C6u"
+TwainDS_V6UPL   ="WIA-ScanMaker V6UPL"
+TwainDS_V6USL   ="WIA-ScanMaker V6USL"
+TwainDS_X12USL  ="WIA-ScanMaker X12USL"
+TwainDS_3600    ="WIA-ScanMaker 3600"
+TwainDS_V300    ="WIA-ScanMaker V300"
+TwainDS_V310    ="WIA-ScanMaker V310"
+TwainDS_V600    ="WIA-ScanMaker V600"
+TwainDS_E3      ="WIA-ScanMaker E3"
+TwainDS_E3_Plus ="WIA-ScanMaker E3 Plus"
+TwainDS_E6      ="WIA-ScanMaker E6"
+TwainDS_V636    ="WIA-ScanMaker V636"
+TwainDS_X6s     ="WIA-ScanMaker X6s"
+TwainDS_X6EL    ="WIA-ScanMaker X6EL"
+TwainDS_6400XL  ="WIA-ScanMaker 6400XL"
+TwainDS_9600XL  ="WIA-ScanMaker 9600XL"
+TwainDS_III     ="WIA-ScanMaker III"
+TwainDS_4       ="WIA-ScanMaker 4"
+TwainDS_5       ="WIA-ScanMaker 5"
+WScan.DeviceDesc="WIA Scanner  Device"
+WScan.SvcDesc="WIA  Scanner Driver"
+GoButton="Go Button"
+usbscan.SvcDesc= "USB Scanner Driver"
+scsiscan.SvcDesc= "SCSI Scanner Driver"

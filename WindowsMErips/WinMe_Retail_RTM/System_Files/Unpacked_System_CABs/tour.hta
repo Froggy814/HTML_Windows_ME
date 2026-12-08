@@ -1,0 +1,1010 @@
+<html>
+
+<head>
+<title>&nbsp</title>
+	<script language="JScript" src="ecma/loc.js"></script>
+	<script language="JScript" src="ecma/script.js"></script>
+<link rel="STYLESHEET" type="text/css" href="mmtour.css">
+
+<HTA:APPLICATION
+		applicationName="mmTourHTA"
+		border="thin"
+		borderStyle="normal"
+		caption="yes"
+		icon="tour.ico"
+		maximizeButton="no"
+		minimizeButton="no"
+		showInTaskBar="yes"
+		singleInstance="yes"
+		sysMenu="yes"
+		version="0.1"
+		windowstate="normal">
+	
+<script language="JScript">
+<!--
+var iClientWidth = 630;
+var iClientHeight = 470;
+var iClientShowMeWidth = 830;
+var iClientShowMeHeight = 615;
+var iScreenWidth = screen.availWidth;
+var iScreenHeight = screen.availHeight;
+var iClientLeft = (iScreenWidth / 2) - (iClientWidth / 2);
+var iClientTop = (iScreenHeight / 2) - (iClientHeight / 2);
+var iClientShowMeLeft = (iScreenWidth / 2) - (iClientShowMeWidth / 2);
+var iClientShowMeTop = (iScreenHeight / 2) - (iClientShowMeHeight / 2);
+window.resizeTo(iClientWidth,iClientHeight);
+window.moveTo(iClientLeft,iClientTop);
+
+var timeline="Timeline1";
+
+function window_resize(bShowMe)
+{
+	if (bShowMe)
+	{
+		window.resizeTo(iClientShowMeWidth,iClientShowMeHeight); 
+	}
+	else
+	{
+		window.resizeTo(iClientWidth,iClientHeight); 
+	}
+}
+
+
+function closedtour2()
+{
+	alert("You have closed the tour2 window.");
+}
+
+function MM_timelinePlay(tmLnName, myID) { //v1.2
+  var i,j,tmLn,props,keyFrm,sprite,numKeyFr,firstKeyFr,propNum,theObj,firstTime=false;
+  if (document.MM_Time == null) MM_initTimelines(); //if *very* 1st time
+  tmLn = document.MM_Time[tmLnName];
+  if (myID == null) { myID = ++tmLn.ID; firstTime=true;}//if new call, incr ID
+  if (myID == tmLn.ID) { //if Im newest
+    setTimeout('MM_timelinePlay("'+tmLnName+'",'+myID+')',tmLn.delay);
+    fNew = ++tmLn.curFrame;
+    for (i=0; i<tmLn.length; i++) {
+      sprite = tmLn[i];
+      if (sprite.charAt(0) == 's') {
+        if (sprite.obj) {
+          numKeyFr = sprite.keyFrames.length; firstKeyFr = sprite.keyFrames[0];
+          if (fNew >= firstKeyFr && fNew <= sprite.keyFrames[numKeyFr-1]) {//in range
+            keyFrm=1;
+            for (j=0; j<sprite.values.length; j++) {
+              props = sprite.values[j]; 
+              if (numKeyFr != props.length) {
+                if (props.prop2 == null) sprite.obj[props.prop] = props[fNew-firstKeyFr];
+                else        sprite.obj[props.prop2][props.prop] = props[fNew-firstKeyFr];
+              } else {
+                while (keyFrm<numKeyFr && fNew>=sprite.keyFrames[keyFrm]) keyFrm++;
+                if (firstTime || fNew==sprite.keyFrames[keyFrm-1]) {
+                  if (props.prop2 == null) sprite.obj[props.prop] = props[keyFrm-1];
+                  else        sprite.obj[props.prop2][props.prop] = props[keyFrm-1];
+        } } } } }
+      } else if (sprite.charAt(0)=='b' && fNew == sprite.frame) eval(sprite.value);
+      if (fNew > tmLn.lastFrame) tmLn.ID = 0;
+  } }
+}
+
+function MM_callJS(jsStr) { //v2.0
+  return eval(jsStr)
+}
+
+function MM_timelineStop(tmLnName) { //v1.2
+  
+  if (document.MM_Time == null) MM_initTimelines(); //if *very* 1st time
+  if (tmLnName == null)  //stop all
+    for (var i=0; i<document.MM_Time.length; i++) document.MM_Time[i].ID = null;
+  else document.MM_Time[tmLnName].ID = null; //stop one
+  //pause(); //pre-pause for auto-play
+}
+
+function MM_timelineGoto(tmLnName, fNew, numGotos) { //v2.0
+  
+  var i,j,tmLn,props,keyFrm,sprite,numKeyFr,firstKeyFr,lastKeyFr,propNum,theObj;
+  if (document.MM_Time == null) MM_initTimelines(); //if *very* 1st time
+  tmLn = document.MM_Time[tmLnName];
+  if (numGotos != null)
+    if (tmLn.gotoCount == null) tmLn.gotoCount = 1;
+    else if (tmLn.gotoCount++ >= numGotos) {tmLn.gotoCount=0; return}
+  jmpFwd = (fNew > tmLn.curFrame);
+  for (i = 0; i < tmLn.length; i++) {
+    sprite = (jmpFwd)? tmLn[i] : tmLn[(tmLn.length-1)-i]; //count bkwds if jumping back
+    if (sprite.charAt(0) == "s") {
+      numKeyFr = sprite.keyFrames.length;
+      firstKeyFr = sprite.keyFrames[0];
+      lastKeyFr = sprite.keyFrames[numKeyFr - 1];
+      if ((jmpFwd && fNew<firstKeyFr) || (!jmpFwd && lastKeyFr<fNew)) continue; //skip if untouchd
+      for (keyFrm=1; keyFrm<numKeyFr && fNew>=sprite.keyFrames[keyFrm]; keyFrm++);
+      for (j=0; j<sprite.values.length; j++) {
+        props = sprite.values[j];
+        if (numKeyFr == props.length) propNum = keyFrm-1 //keyframes only
+        else propNum = Math.min(Math.max(0,fNew-firstKeyFr),props.length-1); //or keep in legal range
+        if (sprite.obj != null) {
+          if (props.prop2 == null) sprite.obj[props.prop] = props[propNum];
+          else        sprite.obj[props.prop2][props.prop] = props[propNum];
+      } }
+    } else if (sprite.charAt(0)=='b' && fNew == sprite.frame) eval(sprite.value);
+  }
+  tmLn.curFrame = fNew;
+  if (tmLn.ID == 0) eval('MM_timelinePlay(tmLnName)');
+}
+
+function MM_findObj(n, d) { //v3.0
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document); return x;
+}
+
+function MM_changeProp(objName,x,theProp,theValue) { //v3.0
+  var obj = MM_findObj(objName);
+  if (obj && (theProp.indexOf("style.")==-1 || obj.style)) eval("obj."+theProp+"='"+theValue+"'");
+}
+
+function MM_initTimelines() {
+    //MM_initTimelines() Copyright 1997 Macromedia, Inc. All rights reserved.
+    var ns = navigator.appName == "Netscape";
+    document.MM_Time = new Array(6);
+    document.MM_Time[0] = new Array(3);
+    document.MM_Time["Timeline1"] = document.MM_Time[0];
+    document.MM_Time[0].MM_Name = "Timeline1";
+    document.MM_Time[0].fps = 20;
+    document.MM_Time[0][0] = new String("behavior");
+    document.MM_Time[0][0].frame = 550;
+    document.MM_Time[0][0].value = "MM_timelineStop('Timeline1');MM_timelineGoto('Timeline2','1')";
+    document.MM_Time[0][1] = new String("sprite");
+    document.MM_Time[0][1].slot = 1;
+    if (ns)
+        document.MM_Time[0][1].obj = document["tour"] ? document["tour"].document["scene01"].document["title01"].document["title01txt"] : document["scene01"].document["title01"].document["title01txt"];
+    else
+        document.MM_Time[0][1].obj = document.all ? document.all["title01txt"] : null;
+    document.MM_Time[0][1].keyFrames = new Array(1, 15);
+    document.MM_Time[0][1].values = new Array(3);
+    document.MM_Time[0][1].values[0] = new Array(420,390,360,330,300,270,240,210,180,150,120,90,60,30,0);
+    document.MM_Time[0][1].values[0].prop = "left";
+    document.MM_Time[0][1].values[1] = new Array(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);
+    document.MM_Time[0][1].values[1].prop = "top";
+    if (!ns) {
+        document.MM_Time[0][1].values[0].prop2 = "style";
+        document.MM_Time[0][1].values[1].prop2 = "style";
+    }
+    document.MM_Time[0][1].values[2] = new Array(420,420,420,420,420,420,420,420,420,420,420,420,420,420,420);
+    document.MM_Time[0][1].values[2].prop = "width";
+    if (!ns)
+        document.MM_Time[0][1].values[2].prop2 = "style";
+    document.MM_Time[0][2] = new String("behavior");
+    document.MM_Time[0][2].frame = 1;
+    document.MM_Time[0][2].value = "MM_callJS('hideall(); audiotrack1(); show(scene01); timeline=\\\"Timeline1\\\"; tourplay();')";
+    document.MM_Time[0].lastFrame = 550;
+    document.MM_Time[1] = new Array(3);
+    document.MM_Time["Timeline2"] = document.MM_Time[1];
+    document.MM_Time[1].MM_Name = "Timeline2";
+    document.MM_Time[1].fps = 20;
+    document.MM_Time[1][0] = new String("behavior");
+    document.MM_Time[1][0].frame = 1;
+    document.MM_Time[1][0].value = "MM_callJS('hideall(); audiotrack2(); show(scene02); timeline=\\\"Timeline2\\\"; tourplay();')";
+    document.MM_Time[1][1] = new String("behavior");
+    document.MM_Time[1][1].frame = 630;
+    document.MM_Time[1][1].value = "MM_timelineStop('Timeline2');MM_timelineGoto('Timeline3','1')";
+    document.MM_Time[1][2] = new String("sprite");
+    document.MM_Time[1][2].slot = 1;
+    if (ns)
+        document.MM_Time[1][2].obj = document["tour"] ? document["tour"].document["scene02"].document["title02"].document["title02txt"] : document["scene02"].document["title02"].document["title02txt"];
+    else
+        document.MM_Time[1][2].obj = document.all ? document.all["title02txt"] : null;
+    document.MM_Time[1][2].keyFrames = new Array(1, 15);
+    document.MM_Time[1][2].values = new Array(3);
+    document.MM_Time[1][2].values[0] = new Array(420,390,360,330,300,270,240,210,180,150,120,90,60,30,0);
+    document.MM_Time[1][2].values[0].prop = "left";
+    document.MM_Time[1][2].values[1] = new Array(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);
+    document.MM_Time[1][2].values[1].prop = "top";
+    if (!ns) {
+        document.MM_Time[1][2].values[0].prop2 = "style";
+        document.MM_Time[1][2].values[1].prop2 = "style";
+    }
+    document.MM_Time[1][2].values[2] = new Array(420,420,420,420,420,420,420,420,420,420,420,420,420,420,420);
+    document.MM_Time[1][2].values[2].prop = "width";
+    if (!ns)
+        document.MM_Time[1][2].values[2].prop2 = "style";
+    document.MM_Time[1].lastFrame = 630;
+    document.MM_Time[2] = new Array(3);
+    document.MM_Time["Timeline3"] = document.MM_Time[2];
+    document.MM_Time[2].MM_Name = "Timeline3";
+    document.MM_Time[2].fps = 20;
+    document.MM_Time[2][0] = new String("behavior");
+    document.MM_Time[2][0].frame = 550;
+    document.MM_Time[2][0].value = "MM_timelineStop('Timeline3');MM_timelineGoto('Timeline4','1')";
+    document.MM_Time[2][1] = new String("sprite");
+    document.MM_Time[2][1].slot = 1;
+    if (ns)
+        document.MM_Time[2][1].obj = document["tour"] ? document["tour"].document["scene03"].document["title03"].document["title03txt"] : document["scene03"].document["title03"].document["title03txt"];
+    else
+        document.MM_Time[2][1].obj = document.all ? document.all["title03txt"] : null;
+    document.MM_Time[2][1].keyFrames = new Array(1, 15);
+    document.MM_Time[2][1].values = new Array(3);
+    document.MM_Time[2][1].values[0] = new Array(420,390,360,330,300,270,240,210,180,150,120,90,60,30,0);
+    document.MM_Time[2][1].values[0].prop = "left";
+    document.MM_Time[2][1].values[1] = new Array(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);
+    document.MM_Time[2][1].values[1].prop = "top";
+    if (!ns) {
+        document.MM_Time[2][1].values[0].prop2 = "style";
+        document.MM_Time[2][1].values[1].prop2 = "style";
+    }
+    document.MM_Time[2][1].values[2] = new Array(420,420,420,420,420,420,420,420,420,420,420,420,420,420,420);
+    document.MM_Time[2][1].values[2].prop = "width";
+    if (!ns)
+        document.MM_Time[2][1].values[2].prop2 = "style";
+    document.MM_Time[2][2] = new String("behavior");
+    document.MM_Time[2][2].frame = 1;
+    document.MM_Time[2][2].value = "MM_callJS('hideall(); audiotrack3(); show(scene03); timeline=\\\"Timeline3\\\"; tourplay();')";
+    document.MM_Time[2].lastFrame = 550;
+    document.MM_Time[3] = new Array(3);
+    document.MM_Time["Timeline4"] = document.MM_Time[3];
+    document.MM_Time[3].MM_Name = "Timeline4";
+    document.MM_Time[3].fps = 20;
+    document.MM_Time[3][0] = new String("behavior");
+    document.MM_Time[3][0].frame = 550;
+    document.MM_Time[3][0].value = "MM_timelineStop('Timeline4');MM_timelineGoto('Timeline5','1')";
+    document.MM_Time[3][1] = new String("sprite");
+    document.MM_Time[3][1].slot = 1;
+    if (ns)
+        document.MM_Time[3][1].obj = document["tour"] ? document["tour"].document["scene04"].document["title04"].document["title04txt"] : document["scene04"].document["title04"].document["title04txt"];
+    else
+        document.MM_Time[3][1].obj = document.all ? document.all["title04txt"] : null;
+    document.MM_Time[3][1].keyFrames = new Array(1, 15);
+    document.MM_Time[3][1].values = new Array(3);
+    document.MM_Time[3][1].values[0] = new Array(420,390,360,330,300,270,240,210,180,150,120,90,60,30,0);
+    document.MM_Time[3][1].values[0].prop = "left";
+    document.MM_Time[3][1].values[1] = new Array(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);
+    document.MM_Time[3][1].values[1].prop = "top";
+    if (!ns) {
+        document.MM_Time[3][1].values[0].prop2 = "style";
+        document.MM_Time[3][1].values[1].prop2 = "style";
+    }
+    document.MM_Time[3][1].values[2] = new Array(420,420,420,420,420,420,420,420,420,420,420,420,420,420,420);
+    document.MM_Time[3][1].values[2].prop = "width";
+    if (!ns)
+        document.MM_Time[3][1].values[2].prop2 = "style";
+    document.MM_Time[3][2] = new String("behavior");
+    document.MM_Time[3][2].frame = 1;
+    document.MM_Time[3][2].value = "MM_callJS('hideall(); audiotrack1(); show(scene04); timeline=\\\"Timeline4\\\"; tourplay();')";
+    document.MM_Time[3].lastFrame = 550;
+    document.MM_Time[4] = new Array(3);
+    document.MM_Time["Timeline5"] = document.MM_Time[4];
+    document.MM_Time[4].MM_Name = "Timeline5";
+    document.MM_Time[4].fps = 20;
+    document.MM_Time[4][0] = new String("behavior");
+    document.MM_Time[4][0].frame = 1;
+    document.MM_Time[4][0].value = "MM_callJS('hideall(); audiotrack2(); show(scene05); timeline=\\\"Timeline5\\\"; tourplay();')";
+    document.MM_Time[4][1] = new String("behavior");
+    document.MM_Time[4][1].frame = 550;
+    document.MM_Time[4][1].value = "MM_timelineStop('Timeline5');MM_timelineGoto('Timeline6','1')";
+    document.MM_Time[4][2] = new String("sprite");
+    document.MM_Time[4][2].slot = 1;
+    if (ns)
+        document.MM_Time[4][2].obj = document["tour"] ? document["tour"].document["scene05"].document["title05"].document["title05txt"] : document["scene05"].document["title05"].document["title05txt"];
+    else
+        document.MM_Time[4][2].obj = document.all ? document.all["title05txt"] : null;
+    document.MM_Time[4][2].keyFrames = new Array(1, 15);
+    document.MM_Time[4][2].values = new Array(3);
+    document.MM_Time[4][2].values[0] = new Array(420,390,360,330,300,270,240,210,180,150,120,90,60,30,0);
+    document.MM_Time[4][2].values[0].prop = "left";
+    document.MM_Time[4][2].values[1] = new Array(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);
+    document.MM_Time[4][2].values[1].prop = "top";
+    if (!ns) {
+        document.MM_Time[4][2].values[0].prop2 = "style";
+        document.MM_Time[4][2].values[1].prop2 = "style";
+    }
+    document.MM_Time[4][2].values[2] = new Array(420,420,420,420,420,420,420,420,420,420,420,420,420,420,420);
+    document.MM_Time[4][2].values[2].prop = "width";
+    if (!ns)
+        document.MM_Time[4][2].values[2].prop2 = "style";
+    document.MM_Time[4].lastFrame = 550;
+    document.MM_Time[5] = new Array(3);
+    document.MM_Time["Timeline6"] = document.MM_Time[5];
+    document.MM_Time[5].MM_Name = "Timeline6";
+    document.MM_Time[5].fps = 20;
+    document.MM_Time[5][0] = new String("behavior");
+    document.MM_Time[5][0].frame = 1;
+    document.MM_Time[5][0].value = "MM_callJS('hideall(); audiotrack3(); show(scene06); timeline=\\\"Timeline6\\\"; tourplay();')";
+    document.MM_Time[5][1] = new String("sprite");
+    document.MM_Time[5][1].slot = 1;
+    if (ns)
+        document.MM_Time[5][1].obj = document["tour"] ? document["tour"].document["scene06"].document["title06"].document["title06txt"] : document["scene06"].document["title06"].document["title06txt"];
+    else
+        document.MM_Time[5][1].obj = document.all ? document.all["title06txt"] : null;
+    document.MM_Time[5][1].keyFrames = new Array(1, 15);
+    document.MM_Time[5][1].values = new Array(3);
+    document.MM_Time[5][1].values[0] = new Array(420,390,360,330,300,270,240,210,180,150,120,90,60,30,0);
+    document.MM_Time[5][1].values[0].prop = "left";
+    document.MM_Time[5][1].values[1] = new Array(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);
+    document.MM_Time[5][1].values[1].prop = "top";
+    if (!ns) {
+        document.MM_Time[5][1].values[0].prop2 = "style";
+        document.MM_Time[5][1].values[1].prop2 = "style";
+    }
+    document.MM_Time[5][1].values[2] = new Array(420,420,420,420,420,420,420,420,420,420,420,420,420,420,420);
+    document.MM_Time[5][1].values[2].prop = "width";
+    if (!ns)
+        document.MM_Time[5][1].values[2].prop2 = "style";
+    document.MM_Time[5][2] = new String("behavior");
+    document.MM_Time[5][2].frame = 450;
+    document.MM_Time[5][2].value = "MM_timelineStop()";
+    document.MM_Time[5].lastFrame = 450;
+    for (i=0; i<document.MM_Time.length; i++) {
+        document.MM_Time[i].ID = null;
+        document.MM_Time[i].curFrame = 0;
+        document.MM_Time[i].delay = 1000/document.MM_Time[i].fps;
+    }
+}
+function MM_OnLoad() {
+	document.title = L_WindowTitle_Text;
+	MM_timelinePlay('Timeline1');
+}
+
+//-->
+</script>
+
+<meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+</head>
+
+<body scroll="no" topmargin="0" leftmargin="0" bottommargin="0" rightmargin="0" oncontextmenu="return false;" onkeypress="keypressed();" onselectstart="return false;" bgcolor="#FFFFFF" onload="MM_OnLoad();">
+
+<!-- START TOUR --> 
+<div id="tour" style="visibility:visible; position:absolute; width:822; height:585; z-index:40; left: 0; top: 0; overflow: hidden">
+
+     <!-- START SCENE01: Welcome --> 
+     
+     
+     <div id="scene01" style="position:absolute; width:822; height:585; z-index:10; left: 0; top: 0; overflow: hidden; visibility: visible">
+          <div id="mmimage01" style="position:absolute; z-index:1; top: 127px; left: 220px; width: 397; height: 294">
+               <img src="images/mvcmptr.gif" width="397" height="294">
+          </div>
+          <div id="title01" class="title1" style="vertical-align: bottom; position:absolute; z-index:3; top: 0px; left: 200px; width: 420px; height: 100px; overflow: hidden">
+               
+      <div id="title01txt" class="title1txt" style="vertical-align: bottom; position:absolute; z-index:3; top: 0px; left: 420px; width: 420px; height: 100; overflow: hidden"> 
+        <script language="JScript">document.write(L_Title_00_00_Text);</script>
+               </div>
+          </div>
+          <div id="copyright" class="copyright" style="position:absolute; left:8px; top:414px; width:471px; height:15px; z-index:2">
+      <script language="JScript">document.write(L_Cpyrt_00_00_Text);</script>
+          </div>
+          <div id="txtarea01" style="position:absolute; left:202px; top:108px; width:412px; height:300px; z-index:3; overflow:auto" >
+               <span class="title2"> 
+      <script language="JScript">document.write(L_Title_01_01_Text);</script>
+               </span>
+               <br>
+               <span class="txtleft">
+        <script language="JScript">document.write(L_Txt1A_01_02_Text);</script>
+               </span>
+               <br>
+               <br>
+               <span class="txtleft">
+        <script language="JScript">document.write(L_Txt1B_01_02_Text);</script>
+               </span>
+               <br>
+               <br>
+               <!--new section-->
+               <span class="title2">
+        <script language="JScript">document.write(L_Title_00_01_Text);</script>
+               </span>
+          </div>
+          <div id="sidebar01" style="position: absolute; left: 0px; top: 138px; z-index: 0; height: 151px; width: 202px;; overflow: hidden">
+               <div id="grad01" style="position: absolute; left: 0; top: 0px; height: 26; z-index: 0; background-image: url('images/blugrad.gif'); layer-background-image: url(images/blugrad.gif); width: 216; overflow: visible; border: 1px none #000000">
+               </div>
+               <div id="scene01.01" class="sidebar" style="position: absolute; left: 0; top: 0px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar"><img src="images/clrblk04.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_00_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene01.02" class="sidebarlink" style="position: absolute; left: 0; top: 25px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene01);');MM_timelineStop();MM_timelineGoto('Timeline2','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk01.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_02_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene01.03" class="sidebarlink" style="position: absolute; left: 0; top: 50px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene01);');MM_timelineStop();MM_timelineGoto('Timeline3','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk02.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_03_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene01.04" class="sidebarlink" style="position: absolute; left: 0; top: 75px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene01);');MM_timelineStop();MM_timelineGoto('Timeline4','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk03.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_04_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene01.05" class="sidebarlink" style="position: absolute; left: 0; top: 100px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene01);');MM_timelineStop();MM_timelineGoto('Timeline5','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk04.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_05_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene01.06" class="sidebarlink" style="position: absolute; left: 0; top: 125px; height: 26; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene01);');MM_timelineStop();MM_timelineGoto('Timeline6','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk01.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_06_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+          </div>
+     </div>
+     <!-- END SCENE01 -->
+
+     <!-- START SCENE02: Record -->
+     <div id="scene02" style="position:absolute; width:620; height:441; z-index:10; left: 0; top: 0; overflow: hidden; visibility: hidden">
+          <div id="recordimage" style="position:absolute; z-index:1; top: 124px; left: 212px; width: 397; height: 294">
+               <img src="images/camcord.gif" width="397" height="294">
+          </div>
+          <div id="title02" class="title1" style="vertical-align: bottom; position:absolute; z-index:3; top: 0px; left: 200px; width: 420px; height: 100px; overflow: hidden">
+               
+      <div id="title02txt" class="title1txt" style="vertical-align: bottom; position:absolute; z-index:3; top: 0px; left: 420px; width: 420px; height: 100px; overflow: hidden"> 
+        <script language="JScript">document.write(L_Title_02_00_Text);</script>
+               </div>
+          </div>
+          <div id="txtarea02" style="position:absolute; left:202px; top:108px; width:412px; height:300px; z-index:3; overflow: auto;">
+               <span class="title2">
+        <script language="JScript">document.write(L_Title_02_03_Text);</script>
+               </span>
+               <br>
+               <br>
+               <span id="s03txt1" class="txtleft">
+        <script language="JScript">document.write(L_Txt1_02_03_Text);</script>
+               </span>
+               <br>
+               <br>
+               <span id="s03txt2A" class="txtleft">
+        <script language="JScript">document.write(L_Txt2A_02_03_Text);</script>
+               </span>
+               <br>
+               <br>
+               <span id="s03txt2B" class="txtleft">
+        <script language="JScript">document.write(L_Txt2B_02_03_Text);</script>
+               </span>
+               <br>
+               <br>
+               <span id="s03txt2C" class="txtleft">
+        <script language="JScript">document.write(L_Txt2C_02_03_Text);</script>
+               </span>
+               <br>
+               <br>
+               <div id="s05title" class="title2link" style="position: absolute; z-index:2;" onclick="window_resize(1); MM_changeProp('smimg','','src','showme/mmrecord.gif','IMG'); showshowme();">
+                    <span id="s03txt2D" class="showme"><script language="JScript">document.write(L_Txt2D_02_03_Text);</script></span>
+               </div>
+          </div>
+          <div id="sidebar02" style="position: absolute; left: 0px; top: 138px; z-index: 0; height: 151px; width: 202px;; overflow: hidden">
+               <div id="grad02" style="position: absolute; left: 0; top: 25px; height: 26; z-index: 0; background-image: url('images/blugrad.gif'); layer-background-image: url(images/blugrad.gif); width: 216; overflow: visible; border: 1px none #000000">
+               </div>
+               <div id="scene02.01" class="sidebarlink" style="position: absolute; left: 0; top: 0px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene02);');MM_timelineStop();MM_timelineGoto('Timeline1','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk04.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_00_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene02.02" class="sidebar" style="position: absolute; left: 0; top: 25px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar"><img src="images/clrblk01.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_02_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene02.03" class="sidebarlink" style="position: absolute; left: 0; top: 50px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene02);');MM_timelineStop();MM_timelineGoto('Timeline3','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk02.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_03_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene02.04" class="sidebarlink" style="position: absolute; left: 0; top: 75px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene02);');MM_timelineStop();MM_timelineGoto('Timeline4','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk03.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_04_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene02.05" class="sidebarlink" style="position: absolute; left: 0; top: 100px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene02);');MM_timelineStop();MM_timelineGoto('Timeline5','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk04.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_05_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene02.06" class="sidebarlink" style="position: absolute; left: 0; top: 125px; height: 26; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene02);');MM_timelineStop();MM_timelineGoto('Timeline6','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk01.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_06_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+          </div>
+     </div>
+     <!-- END SCENE02 -->
+     
+     <!-- START SCENE03: Organize --> 
+     <div id="scene03" style="position:absolute; width:620; height:441; z-index:10; left: 0; top: 0; overflow: hidden; visibility: hidden">
+          <div id="organizeimage" style="position:absolute; z-index:2; top: 137px; left: 220px; width: 397; height: 294">
+               <img src="images/mvfldr.gif" width="397" height="294">
+          </div>
+          <div id="title03" class="title1" style="vertical-align: bottom; position:absolute; z-index:3; top: 0px; left: 200px; width: 420px; height: 100px; overflow: hidden">
+               
+      <div id="title03txt" class="title1txt" style="vertical-align: bottom; position:absolute; z-index:3; top: 0px; left: 420px; width: 420px; height: 100px; overflow: hidden"> 
+        <script language="JScript">document.write(L_Title_03_00_Text);</script>
+               </div>
+          </div>
+          <div id="txtarea03" style="position:absolute; left:202px; top:108px; width:412px; height:300px; z-index:3; overflow: auto">
+               <span id="title03.1" class="title2">
+                    <script language="Jscript">document.write(L_Title_03_06_Text);</script>
+               </span>
+               <br>
+               <br>
+               <span id="s06txt1A" class="txtleft">
+        <script language="JScript">document.write(L_Txt1A_03_06_Text);</script>
+               </span>
+               <br>
+               <br>
+               <span id="s07txt1" class="txtleft">
+        <script language="JScript">document.write(L_Txt1_03_07_Text);</script>
+               </span>
+               <br>
+               <br>
+               <div class="title2link" onclick="window_resize(1); MM_changeProp('smimg','','src','showme/orgnz.gif','IMG'); showshowme();">
+                    <span id="s07txt2A" class="showme">
+        <script language="JScript">document.write(L_Txt2A_03_07_Text);</script>
+                    </span>
+               </div>
+          </div>
+          <div id="sidebar03" style="position: absolute; left: 0px; top: 138px; z-index: 0; height: 151; width: 202;; overflow: hidden">
+               <div id="grad03" style="position: absolute; left: 0; top: 50px; height: 26; z-index: 0; background-image: url('images/blugrad.gif'); layer-background-image: url(images/blugrad.gif); width: 216; overflow: visible; border: 1px none #000000">
+               </div>
+               <div id="scene03.01" class="sidebarlink" style="position: absolute; left: 0; top: 0px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene03);');MM_timelineStop();MM_timelineGoto('Timeline1','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk04.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_00_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene03.02" class="sidebarlink" style="position: absolute; left: 0; top: 25px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene03);');MM_timelineStop();MM_timelineGoto('Timeline2','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk01.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_02_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene03.03" class="sidebar" style="position: absolute; left: 0; top: 50px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar"><img src="images/clrblk02.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_03_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene03.04" class="sidebarlink" style="position: absolute; left: 0; top: 75px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene03);');MM_timelineStop();MM_timelineGoto('Timeline4','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk03.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_04_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene03.05" class="sidebarlink" style="position: absolute; left: 0; top: 100px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene03);');MM_timelineStop();MM_timelineGoto('Timeline5','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk04.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_05_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene03.06" class="sidebarlink" style="position: absolute; left: 0; top: 125px; height: 26; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene03);');MM_timelineStop();MM_timelineGoto('Timeline6','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk01.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_06_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+          </div>
+     </div>
+     <!-- END SCENE03 -->
+
+     <!-- START SCENE04: Edit -->
+     <div id="scene04" style="position:absolute; width:620; height:441; z-index:10; left: 0; top: 0; overflow: hidden; visibility: hidden">
+          <div id="editimage" style="position:absolute; z-index:2; top: 134px; left: 223px; width: 397; height: 294">
+               <img src="images/edit.gif" width="397" height="294">
+          </div>
+          <div id="title04" class="title1" style="vertical-align: bottom; position:absolute; z-index:3; top: 0px; left: 200px; width: 420px; height: 100px; overflow: hidden">
+               
+      <div id="title04txt" class="title1txt" style="vertical-align: bottom; position:absolute; z-index:3; top: 0px; left: 420px; width: 420px; height: 100px; overflow: hidden"> 
+        <script language="JScript">document.write(L_Title_04_00_Text);</script>
+               </div>
+          </div>
+          <div id="txtarea04" style="position:absolute; left:202px; top:108px; width:412px; height:300px; z-index:3; overflow: auto">
+               <span id="s10Title" class="title2">
+                    <script language="JScript">document.write(L_Title_04_10_Text);</script>
+               </span>
+               <br>
+               <br>
+               <span id="s10txt1A" class="txtleft">
+        <script language="JScript">document.write(L_Txt1A_04_10_Text);</script>
+               </span>
+               <br>
+               <br>
+               <span id="s10txt2A" class="txtleft">
+        <script language="JScript">document.write(L_Txt2A_04_10_Text);</script>
+               </span>
+               <br>
+               <br>
+               <div class="title2link" onclick="window_resize(1); MM_changeProp('smimg','','src','showme/editsoon.gif','IMG'); showshowme();">
+                    <span id="s11txt1A" class="showme">
+        <script language="JScript">document.write(L_Txt1A_04_11_Text);</script>
+                    </span>
+               </div>
+          </div>
+          <div id="sidebar04" style="position: absolute; left: 0px; top: 138px; z-index: 0; height: 151; width: 202;; overflow: hidden">
+               <div id="grad04" style="position: absolute; left: 0px; top: 75px; height: 26px; z-index: 0; background-image: url('images/blugrad.gif'); layer-background-image: url(images/blugrad.gif); width: 216px; overflow: visible; border: 1px none #000000">
+               </div>
+               <div id="scene04.01" class="sidebarlink" style="position: absolute; left: 0; top: 0px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene04);');MM_timelineStop();MM_timelineGoto('Timeline1','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk04.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_00_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene04.02" class="sidebarlink" style="position: absolute; left: 0; top: 25px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene04);');MM_timelineStop();MM_timelineGoto('Timeline2','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk01.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_02_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene04.03" class="sidebarlink" style="position: absolute; left: 0; top: 50px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene04);');MM_timelineStop();MM_timelineGoto('Timeline3','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk02.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_03_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene04.04" class="sidebar" style="position: absolute; left: 0; top: 75px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar"><img src="images/clrblk03.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_04_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene04.05" class="sidebarlink" style="position: absolute; left: 0; top: 100px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene04);');MM_timelineStop();MM_timelineGoto('Timeline5','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk04.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_05_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene04.06" class="sidebarlink" style="position: absolute; left: 0; top: 125px; height: 26; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene04);');MM_timelineStop();MM_timelineGoto('Timeline6','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk01.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_06_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+          </div>
+     </div>
+     <!-- END SCENE04 -->
+     <!-- START SCENE05: Share -->
+     <div id="scene05" style="position:absolute; width:620; height:441; z-index:10; left: 0; top: 0; overflow: hidden; visibility: hidden">
+          <div id="shareimage" style="position:absolute; z-index:2; top: 141px; left: 218px; width: 397; height: 294">
+               <img src="images/mvmail.gif" width="397" height="294">
+          </div>
+          
+    <div id="title05" class="title1" style="vertical-align: bottom; position:absolute; z-index:3; top: 0px; left: 200px; width: 420px; height: 100px; overflow: hidden"> 
+      <span id="title05txt" class="title1txt" style="vertical-align: bottom; position:absolute; z-index:3; top: 0px; left: 420px; width: 420px; height: 100px; overflow: hidden"> 
+      <script language="JScript">document.write(L_Title_05_00_Text);</script>
+               </span>
+          </div>
+          <div id="txtarea05" style="position:absolute; left:202px; top:108px; width:412px; height:300px; z-index:3; overflow: auto">
+               <span id="s14Title" class="title2"> 
+      <script language="JScript">document.write(L_Title_05_14_Text);</script>
+               </span>
+               <br>
+               <br>
+               <span id="s14txt1A" class="txtleft">
+        <script language="JScript">document.write(L_Txt1A_05_14_Text);</script>
+               </span><span id="s14txt2A" class="txtleft">
+        <script language="JScript">document.write(L_Txt2A_05_14_Text);</script>
+               </span><span id="s15txt1A" class="txtleft">
+        <script language="JScript">document.write(L_Txt1A_05_15_Text);</script>
+               </span>
+               <br>
+               <br>
+               <div class="title2link" onclick="window_resize(1); MM_changeProp('smimg','','src','showme/share.gif','IMG'); showshowme();">
+                    <span id="s16txt1A" class="showme">
+        <script language="JScript">document.write(L_Txt1A_05_16_Text);</script>
+                    </span>
+               </div>
+               <br>
+               <br>
+               <!-- new section -->
+               <span id="s17Title" class="title2">
+						<script language="JScript">document.write(L_Title_05_17_Text);</script>
+               </span>
+               <br>
+               <br>
+               <span id="s17txt1A" class="txtleft">
+        <script language="JScript">document.write(L_Txt1A_05_17_Text);</script>
+               </span>
+               <br>
+               <br>
+               <div class="title2link" onclick="showmovie();">
+                    <span class="showme"><script language="JScript">document.write(L_ShowMea_00_00_Text);</script></span>
+               </div>
+          </div>
+          <div id="sidebar05" style="position: absolute; left: 0px; top: 138px; z-index: 0; height: 151; width: 202;; overflow: hidden">
+               <div id="grad05" style="position: absolute; left: 0px; top: 100px; height: 26px; z-index: 0; background-image: url('images/blugrad.gif'); layer-background-image: url(images/blugrad.gif); width: 216px; overflow: visible; border: 1px none #000000">
+               </div>
+               <div id="scene05.01" class="sidebarlink" style="position: absolute; left: 0; top: 0px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene05);');MM_timelineStop();MM_timelineGoto('Timeline1','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk04.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_00_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene05.02" class="sidebarlink" style="position: absolute; left: 0; top: 25px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene05);');MM_timelineStop();MM_timelineGoto('Timeline2','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk01.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_02_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene05.03" class="sidebarlink" style="position: absolute; left: 0; top: 50px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene05);');MM_timelineStop();MM_timelineGoto('Timeline3','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk02.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_03_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene05.04" class="sidebarlink" style="position: absolute; left: 0; top: 75px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene05);');MM_timelineStop();MM_timelineGoto('Timeline4','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk03.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_04_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene05.05" class="sidebar" style="position: absolute; left: 0; top: 100px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar"><img src="images/clrblk04.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_05_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene05.06" class="sidebarlink" style="position: absolute; left: 0; top: 125px; height: 26; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene05);');MM_timelineStop();MM_timelineGoto('Timeline6','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk01.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_06_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+          </div>
+     </div>
+     <!-- END SCENE05 -->
+     <!-- START SCENE06: Additional Links -->
+     <div id="scene06" style="visibility:hidden; position:absolute; width:620; height:441; z-index:10; left: 0; top: 0; overflow: hidden;">
+          <div id="linksimage" style="position:absolute; z-index:2; top: 129px; left: 221px; width: 397; height: 294">
+               <img src="images/links.gif" width="397" height="294">
+          </div>
+          <div id="title06" class="title1" style="vertical-align: bottom; position:absolute; z-index:3; top: 0px; left: 200px; width: 420px; height: 100px; overflow: hidden">
+               <div id="title06txt" class="title1txt" style="vertical-align: bottom; position:absolute; z-index:3; top: 0px; left: 420px; width: 420px; height: 100px; overflow: hidden">
+        <script language="JScript">document.write(L_Title_06_00_Text);</script>
+               </div>
+          </div>
+          <div id="txtarea06" style="position:absolute; left:202px; top:108px; width:412px; height:300px; z-index:3; overflow: auto">
+               <span id="s18Title" class="title2"> 
+      <script language="JScript">document.write(L_Title_06_18_Text);</script>
+               </span>
+               <br>
+               <br>
+               <span id="s18txt1A" class="txtleft">
+        <script language="JScript">document.write(L_Txt1A_06_18_Text);</script>
+               </span>
+               <br>
+               <br>
+               <div class="txtlink" onclick="gotores(L_Txt2A_06_18_Text); stopaudio();">
+                    <span id="s18txt2A">
+				        <script language="JScript">document.write(L_Txt2Aa_06_18_Text);</script>
+                    </span>
+               </div>
+			   <script language="JScript">document.write(L_Txt2Ab_06_18_Text);</script>
+               <br>
+			   <br>
+               <div class="txtlink" onclick="gotores(L_Txt2B_06_18_Text); stopaudio();">
+                    <span id="s18txt2B">
+				        <script language="JScript">document.write(L_Txt2Ba_06_18_Text);</script>
+                    </span>
+               </div>
+		       <script language="JScript">document.write(L_Txt2Bb_06_18_Text);</script>
+			   <br>
+               <br>
+               <div class="txtlink" onclick="gotores(L_Txt2C_06_18_Text); stopaudio();">
+                    <span id="s18txt2C">
+				        <script language="JScript">document.write(L_Txt2Ca_06_18_Text);</script>
+                    </span>
+               </div>
+	        <script language="JScript">document.write(L_Txt2Cb_06_18_Text);</script>
+          </div>
+          <div id="sidebar06" style="position: absolute; left: 0px; top: 138px; z-index: 0; height: 151; width: 202; overflow: hidden">
+               <div id="grad06" style="position: absolute; left: 0; top: 125px; height: 26; z-index: 0; background-image: url('images/blugrad.gif'); layer-background-image: url(images/blugrad.gif); width: 216; overflow: visible; border: 1px none #000000">
+               </div>
+               <div id="scene06.01" class="sidebarlink" style="position: absolute; left: 0; top: 0px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene06);');MM_timelineStop();MM_timelineGoto('Timeline1','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk04.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_00_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene06.02" class="sidebarlink" style="position: absolute; left: 0; top: 25px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene06);');MM_timelineStop();MM_timelineGoto('Timeline2','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk01.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_02_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene06.03" class="sidebarlink" style="position: absolute; left: 0; top: 50px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene06);');MM_timelineStop();MM_timelineGoto('Timeline3','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk02.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_03_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene06.04" class="sidebarlink" style="position: absolute; left: 0; top: 75px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene06);');MM_timelineStop();MM_timelineGoto('Timeline4','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk03.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_04_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene06.05" class="sidebarlink" style="position: absolute; left: 0; top: 100px; height: 25; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)" onclick="MM_callJS('hide(scene06);');MM_timelineStop();MM_timelineGoto('Timeline5','1')">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar" onmouseover="javascript:this.style.color='#5CBC43'" onmouseout="javascript:this.style.color='#000000'"><img src="images/clrblk04.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_05_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+               <div id="scene06.06" class="sidebar" style="position: absolute; left: 0; top: 125px; height: 26; z-index: 1; background-image: url('images/gryline.gif'); layer-background-image: url(images/gryline.gif)">
+                    <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                              <td class="sidebar"><img src="images/clrblk01.gif" width="3" height="8">&nbsp;
+                                   <script language="JScript">document.write(L_Title_06_00_Text);</script></td>
+                         </tr>
+                    </table>
+               </div>
+          </div>
+     </div>
+     <!-- END SCENE06 -->
+     <!-- START GLOBAL ELEMENTS--> 
+     <!-- BEGIN LOGO -->
+     <div id="mmlogo" class="logo" style="position:absolute; width:200; height:100; z-index:40; left: 0; top: 0; overflow: hidden; border: 1px none #000000">
+          <img src="images/mmlogo.gif" align="left" width="184" height="100" vspace="0" hspace="0">
+     </div>
+     <!-- END LOGO -->
+     <!-- BEGIN GLOBAL BUTTONS -->
+     <div tabindex="1" id="audio01" class="button" style="position: absolute; left: 471px; top: 406px; width: 23; height: 23; z-index: 40; overflow: visible; background-image: url('images/audio.gif'); layer-background-image: url(images/audio.gif)" onclick="stopaudio();" onmouseover="show(audiott);" onfocus="show(audiott); focused='audio01';" onmouseout="hide(audiott);" onblur="hide(audiott); focused='none';">
+          <div id="audiott" class="tooltip" nowrap style="visibility: hidden; position: absolute; left: -23; top: -20px; z-index: 49;">
+               &nbsp;&nbsp; 
+    <script language="JScript">document.write(L_Mute_00_00_Text);</script>&nbsp;&nbsp;
+          </div>
+     </div>
+     <div tabindex="4" id="noaudio01" class="button" style="visibility: hidden; position: absolute; left: 471; top: 406; width: 23; height: 23; z-index: 40; overflow: visible; background-image: url('images/noaudio.gif'); layer-background-image: url(images/noaudio.gif)" onclick="playaudio();" onmouseover="show(noaudiott);" onfocus="show(noaudiott); focused='noaudio01';" onmouseout="hide(noaudiott);" onblur="hide(noaudiott); focused='none';">
+          <div id="noaudiott" class="tooltip" nowrap style="visibility: hidden; position: absolute; left: -23px; top: -20px; z-index: 49;">
+               &nbsp;&nbsp;
+<script language="JScript">document.write(L_Unmute_00_00_Text);</script>&nbsp;&nbsp;
+          </div>
+     </div>
+     <div tabindex="2" id="pause01" class="button" style="position: absolute; left: 505px; top: 406px; width: 23; height: 23; z-index: 40; overflow: visible; background-image: url('images/pause.gif'); layer-background-image: url(images/pause.gif)" onclick="tourpause();" onmouseover="show(pausett);" onmouseout="hide(pausett);" onfocus="show(pausett); focused='pause01';" onblur="hide(pausett); focused='none';">
+          <div id="pausett" class="tooltip" nowrap style="visibility: hidden; position: absolute; left: -23px; top: -20px; z-index: 49;">
+               &nbsp;&nbsp; 
+    <script language="JScript">document.write(L_Pause_00_00_Text);</script>&nbsp;&nbsp;
+          </div>
+     </div>
+     <div tabindex="5" id="play01" class="button" style="visibility: hidden; position: absolute; left: 505px; top: 406px; width: 23; height: 23; z-index: 40; overflow: visible; background-image: url('images/play.gif'); layer-background-image: url(images/play.gif)" onclick="tourplay();" onmouseover="show(playtt);" onfocus="show(playtt); focused='play01';" onmouseout="hide(playtt);" onblur="hide(playtt); focused='none';">
+          <div id="playtt" nowrap class="tooltip" style="visibility: hidden; position: absolute; left: -23px; top: -20px; z-index: 49;">
+               &nbsp;&nbsp;
+<script language="JScript">document.write(L_Play_00_00_Text);</script>&nbsp;&nbsp;
+          </div>
+     </div>
+     <div tabindex="3" id="exit" class="button" style="position:absolute; left:537px; top:406px; width:70px; height:23px; z-index:40; background-color: white; layer-background-color: white" onclick="window.parent.top.close();" onfocus="focused='exit';" onblur="focused='none';">
+    <script language="JScript">document.write(L_Exit_00_00_Text);</script>
+     </div>
+     <!-- END GLOBAL BUTTONS -->
+     <!-- BEGIN SHOWME STAGE --> 
+     <div id="showme01" style="position: absolute; left: 0px; top: 0px; width: 822px; height: 585px; z-index: 50;; background-color: #FFFFFF; layer-background-color: #FFFFFF; border: 1px none #000000; visibility: hidden">
+          <div tabindex="1" id="closeshowme01" class="showmebutton" style="position:absolute; left:500px; top:50px; height:23px; z-index:51; background-color: #FFFFFF; layer-background-color: #FFFFFF;" onfocus="focused='closeshowme01';" onclick="showmehide(); window_resize(0); ">
+               &nbsp;&nbsp;&nbsp;<script language="JScript">document.write(L_CloseSM_00_00_Text);</script>&nbsp;&nbsp;&nbsp;
+          </div>
+          <!-- This DIV allows the user to close the ShowMe with the mock application's close button -->    
+          <div style="position:absolute; left:490px; top:0px; height:30px; width: 30px; z-index:51;" onclick="showmehide(); window.moveTo(iClientLeft,iClientTop); window_resize(0);">
+          </div>
+          <img id="smimg" src="images/clr.gif" >
+     </div>
+	 <!-- END SHOWME STAGE -->
+	 <!-- BEGIN SAMPLE MOVIE STAGE -->
+     <div id="movie01" style="position: absolute; left: 0px; top: 0px; width: 620px; height: 441px; z-index: 50;; background-color: #000000; layer-background-color: #000000; border: 1px none #000000; visibility: hidden">
+          <p align="center">&nbsp;
+          
+          <p align="center">&nbsp;
+          
+          <p align="center">&nbsp;
+          
+          <p align="center">
+
+<!--	  MIKE: mplayer2 ocx
+          <object name="MediaPlayer" id="MediaPlayer" width="320" height="240" classid="CLSID:22d6f312-b0f6-11d0-94ab-0080c74c7e95" standby=L_Loading_Text type="application/x-oleobject">
+               <param name="FileName" value="showme/sample.asf">
+               <param name="AutoStart" value="False">
+               <param name="ShowControls" value="0">
+               <param name="ShowDisplay" value="0">
+               <param name="ShowStatusBar" value="0">
+               <param name="AutoSize" value="0">
+               <param name="AnimationAtStart" value="False">
+          </object>
+-->
+          <object name="MediaPlayer" id="MediaPlayer" width="320" height="240" classid="CLSID:6BF52A52-394A-11d3-B153-00C04F79FAA6" standby=L_Loading_Text type="application/x-oleobject">
+               <param name="URL" value="showme/sample.asf">
+               <param name="AutoStart" value="false">
+          </object>
+
+
+          <p align="center">&nbsp;
+          
+          <div tabindex="1" id="closemovie01" class="showmebutton" style="position:absolute; left:490px; top:406px; height:23px; z-index:51; background-color: #FFFFFF; layer-background-color: #FFFFFF;" onfocus="focused='closemovie01';" onclick="hidemovie();">
+               &nbsp;&nbsp;&nbsp;<script language="JScript">document.write(L_CloseSM_00_00_Text);</script>&nbsp;&nbsp;&nbsp;
+          </div>
+     </div>
+     <!-- END SAMPLE MOVIE STAGE -->
+     <!-- BEGIN AUDIOTRACK IFRAME -->
+     <iframe tabindex="-1" id="audiotrack" src="audio/silence.htm"
+  style="position:absolute; left:-10px; top:-10px; width:1px; height:1px"> </iframe>
+  	  <!-- END AUDIOTRACK IFRAME -->
+     <!-- END GLOBAL ELEMENTS -->  
+     <!-- END TOUR --> 
+</div>
+
+</body>
+
+</html>

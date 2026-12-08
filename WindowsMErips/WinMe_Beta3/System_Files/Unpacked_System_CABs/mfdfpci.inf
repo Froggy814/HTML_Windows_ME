@@ -1,0 +1,55 @@
+[Version]
+layoutfile=layout.inf,layout1.inf, layout2.inf
+Signature=$CHICAGO$
+Class=MultiFunction
+Provider=%String0%
+DriverVer=03/29/2000
+[ClassInstall]
+[DestinationDirs]
+DataFire.Drivers.CopyFiles=11
+Firmware.CopyFiles=11
+[Manufacturer]
+%String1%=DIGI
+[DIGI]
+%String2%=DataFireST.mf,PCI\VEN_114F&DEV_0007
+%String3%=DataFireU.mf,PCI\VEN_114F&DEV_0019
+[DataFireST.mf]
+CopyFiles=DataFire.Drivers.CopyFiles,Firmware.CopyFiles
+AddReg=StandardMF.Reg,ADDREG_DATAFIRE.reg
+DriverVer=03/29/2000
+[DataFireST.mf.HW]
+AddReg=DataFireST.mf.RegHW
+[DataFireST.mf.RegHW]
+HKR,Child0000,HardwareID,,MF\DIGIPCI1ST_DEV0
+HKR,Child0000,ResourceMap,1,00,01,02,03
+HKR,Child0001,HardwareID,,MF\DIGIPCI1ST_DEV1
+HKR,Child0001,ResourceMap,1,00
+[DataFireU.mf]
+CopyFiles=DataFire.Drivers.CopyFiles,Firmware.CopyFiles
+AddReg=StandardMF.Reg,ADDREG_DATAFIRE.reg
+DriverVer=03/29/2000
+[DataFireU.mf.HW]
+AddReg=DataFireU.mf.RegHW
+[DataFireU.mf.RegHW]
+HKR,Child0000,HardwareID,,MF\DIGIPCI1U_DEV0
+HKR,Child0000,ResourceMap,1,00,01,02,03
+HKR,Child0001,HardwareID,,MF\DIGIPCI1U_DEV1
+HKR,Child0001,ResourceMap,1,00
+[StandardMF.Reg]
+HKR,,DevLoader,,*CONFIGMG
+HKR,,Enumerator,,*CONFIGMG
+HKR,,CMDrivFlags,1,03,00,00,00
+[ADDREG_DATAFIRE.reg]
+[ControlFlags]
+[DataFire.Drivers.CopyFiles]
+Digicxp.vxd
+DigiCBri.sys
+[Firmware.CopyFiles]
+82000157.bin
+82000158.bin
+DF-PCI-U.bin
+[Strings]
+String0="Microsoft"
+String1="Digi International"
+String2="DataFire PCI 1 S/T (Multifunction)"
+String3="DataFire PCI 1 U (Multifunction)"

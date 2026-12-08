@@ -1,0 +1,111 @@
+[Version]
+signature="$CHICAGO$"
+SetupClass=Base 
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+[BaseWinOptions]
+WebFolders.reg
+[WebFolders.reg]
+DelFiles=del.nse.install
+DelReg=reg.del.uninstall
+CopyFiles=oledb.install,fp.install,nse.install,win.install,fpext.install,inf.install
+AddReg=reg.nse,reg.install,RenameAppDir,Register.install
+[DestinationDirs]
+oledb.install   = 28730,%CFSystem%\%DefaultOLEDB%
+nse.install     = 28740,%WFolders%
+win.install     = 25
+sys.install     = 11
+fp.install      = 28740,%WebSExt%\40\bin
+inf.install     = 17
+fpext.install   = 28740,%WebSExt%\40\bin\%INT_LANGUAGE%
+create.folder   = 49500,Microsoft\Office 
+delete.INF      = 49500,Microsoft\Office 
+del.nse.install = 28740,%WFolders%
+[oledb.install]
+MSDAIPP.DLL,,,33
+MSDAURL.DLL,,,33
+MSDAPML.DLL,,,33
+[nse.install]
+MSONSEXT.DLL,,,33
+pubplace.htt
+[del.nse.install]
+RAGENT.DLL
+[win.install]
+msows409.dll,,,33  
+[fp.install]
+FP4AWEC.DLL,,,33
+FP4AUTL.DLL,,,33
+FP4ANWI.DLL,,,33
+[inf.install]
+webfdr16.inf
+[fpext.install]
+fpext.msg,,,33
+[reg.nse]
+HKCR,"CLSID\{BDEADF00-C265-11d0-BCED-00A0C90AB50F}",,,%WEBFLDRS%
+HKCR,"CLSID\{BDEADF00-C265-11d0-BCED-00A0C90AB50F}\InProcServer32",,,"%28742%\%DIR_WEBFLDRS%\MSONSEXT.DLL"
+HKCR,"CLSID\{BDEADF00-C265-11d0-BCED-00A0C90AB50F}\InProcServer32","ThreadingModel",,"Apartment"
+HKCR,"CLSID\{BDEADF00-C265-11d0-BCED-00A0C90AB50F}\DefaultIcon",,,"%28742%\%DIR_WEBFLDRS%\MSONSEXT.DLL,0"
+HKCR,"CLSID\{BDEADF00-C265-11d0-BCED-00A0C90AB50F}\ShellFolder","Attributes",0x10001,00,00,40,a8
+HKCR,"CLSID\{BDEADF04-C265-11d0-BCED-00A0C90AB50F}\InProcServer32",,,"%28742%\%DIR_WEBFLDRS%\MSONSEXT.DLL"
+HKCR,"CLSID\{BDEADF04-C265-11d0-BCED-00A0C90AB50F}\shellex\ExtShellFolderViews\{5984FFE0-28D4-11CF-AE66-08002B2E1262}\Persist Moniker",,,"%28742%\%DIR_WEBFLDRS%\Pubplace.htt"
+HKCR,"CLSID\{BDEADF04-C265-11d0-BCED-00A0C90AB50F}\InProcServer32","ThreadingModel",,"Apartment"
+HKCR,"Publishing Folder\Default Icon",,,"%28742%\%DIR_WEBFLDRS%\MSONSEXT.DLL,2"
+HKCR,"Publishing Folder\shell\explore\command",,,"Explorer.exe /e,/idlist,%%I,%%L"
+HKCR,"Publishing Folder\shell\explore\ddeexec",,,"[ExploreFolder(""%%l"", %%I, %%S)]" 
+HKCR,"Publishing Folder\shell\explore\ddeexec","NoActivateHandler",,""
+HKCR,"Publishing Folder\shell\open\command",,,"Explorer.exe /idlist,%%I,%%L"
+HKCR,"Publishing Folder\shell\open\ddeexec",,,"[ViewFolder(""%%l"", %%I, %%S)]"
+HKCR,"Publishing Folder\shell\open\ddeexec","NoActivateHandler",,""
+HKCR,"OWS.OfflineList.1",,,"OWSOfflineList Class"
+HKCR,"OWS.OfflineList.1\CLSID",,,"{BDEADEA5-C265-11d0-BCED-00A0C90AB50F}"
+HKCR,"OWS.OfflineList",,,"OWSOfflineList Class"
+HKCR,"OWS.OfflineList\CurVer",,,"OWS.OfflineList.1"
+HKCR,"CLSID\{BDEADEA5-C265-11d0-BCED-00A0C90AB50F}",,,"OWSOfflineList Class"
+HKCR,"CLSID\{BDEADEA5-C265-11d0-BCED-00A0C90AB50F}\ProgID",,,"OWS.OfflineList.1"
+HKCR,"CLSID\{BDEADEA5-C265-11d0-BCED-00A0C90AB50F}\VersionIndependentProgID",,,"OWS.OfflineList"
+HKCR,"CLSID\{BDEADEA5-C265-11d0-BCED-00A0C90AB50F}\InprocServer32","ThreadingModel",,"Apartment"
+HKCR,"CLSID\{BDEADE7B-C265-11D0-BCED-00A0C90AB50F}",,,"OfficeWebServer SyncMgr Handler"
+HKCR,"CLSID\{BDEADE7B-C265-11d0-BCED-00A0C90AB50F}\InProcServer32","ThreadingModel",,"Apartment"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\SyncMgr\Handlers\{BDEADE7B-C265-11D0-BCED-00A0C90AB50F}",,,"OfficeWebServer SyncMgr Handler"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{BDEADF00-C265-11d0-BCED-00A0C90AB50F}",,,%WEBFLDRS%
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Approved","{BDEADF00-C265-11d0-BCED-00A0C90AB50F}",,%WEBFLDRS%
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%28742%\%DIR_WEBFLDRS%\Pubplace.htt,1,01,00,00,00 
+[reg.install]
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{73fa19d0-2d75-11d2-995d-00c04f98bbc9}",,,"%DefaultName%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{73fa19d0-2d75-11d2-995d-00c04f98bbc9}","ComponentID",,"WebFolders"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{73fa19d0-2d75-11d2-995d-00c04f98bbc9}","IsInstalled",0x10001,1
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{73fa19d0-2d75-11d2-995d-00c04f98bbc9}","Locale",,"%LocaleID%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{73fa19d0-2d75-11d2-995d-00c04f98bbc9}","Version",,"1,0,1,7"
+[reg.del.uninstall]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\WebFolders"
+HKCR,"CLSID\{BDEADEA5-C265-11d0-BCED-00A0C90AB50F}\InprocServer32"
+HKCR,"CLSID\{BDEADE7B-C265-11d0-BCED-00A0C90AB50F}\InProcServer32"
+[RenameAppDir]
+HKLM,"%KEY_RENAMEFILES%\DefaultOLEDB",,,"%28732%\%CFSystem%"
+HKLM,"%KEY_RENAMEFILES%\DefaultOLEDB","%DefaultOLEDB%",,"$!$!DATA.IE5"
+HKLM,"%KEY_RENAMEFILES%\DefaultOLEDB","$!$!DATA.IE5",,"%LDefaultOLEDB%"
+HKLM,"%KEY_RENAMEFILES%\WebFolders",,,"%28742%"
+HKLM,"%KEY_RENAMEFILES%\WebFolders","%WFolders%",,"$!$!WFDR.IE5"
+HKLM,"%KEY_RENAMEFILES%\WebFolders","$!$!WFDR.IE5",,"%DIR_WEBFLDRS%"
+HKLM,"%KEY_RENAMEFILES%\WebServerEx",,,"%28742%"
+HKLM,"%KEY_RENAMEFILES%\WebServerEx","%WebSExt%",,"$!$!WSRV.IE5"
+HKLM,"%KEY_RENAMEFILES%\WebServerEx","$!$!WSRV.IE5",,"%LWebSExt%"
+[Register.install]
+HKLM,%Key_RunOnce%,"msdaurl.dll",0,"%11%\regsvr32.exe /s %28730%\%CFSystem%\%DefaultOLEDB%\msdaurl.dll"
+HKLM,%Key_RunOnce%,"msdaipp.dll",0,"%11%\regsvr32.exe /s %28730%\%CFSystem%\%DefaultOLEDB%\msdaipp.dll"
+HKLM,%Key_RunOnce%,"fp4awec.dll",0,"%11%\regsvr32.exe /s %28740%\%WebSExt%\40\bin\fp4awec.dll"
+[Strings]
+DefaultName     = "Web Folders"
+WEBFLDRS        = "Web Folders"
+DIR_WEBFLDRS    = "Web Folders"
+DefaultOLEDB    = "oledb~1"
+LDefaultOLEDB   = "ole db" 
+CFSystem        = "system"
+WFolders        = "Webfol~1"
+LocaleID        = "EN"
+WebSExt         = "Webser~1"
+LWebSExt        = "Web Server Extensions"
+KEY_RUNONCE     = "SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce"
+KEY_RENAMEFILES = "SOFTWARE\Microsoft\Windows\CurrentVersion\RenameFiles"
+INT_LANGUAGE    = "1033"
+ProgramF        = "Program Files"
+CommonF         = "Common Files"

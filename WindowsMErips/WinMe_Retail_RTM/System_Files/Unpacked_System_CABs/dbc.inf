@@ -1,0 +1,95 @@
+[Version]
+signature="$CHICAGO$"
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Class=DBC
+ClassGUID={91EF3F20-E9D0-11D1-B332-00A0C959BBD2}
+Provider=%Msft%
+DriverVer=06/08/2000
+[DestinationDirs]
+DefaultDestDir=10,system32\drivers
+system.copyfile=11
+[ClassInstall]
+Addreg=DBCClassReg
+ClassOrder=CLASS_ORDER_SYSTEM
+[DBCClassReg]
+HKR,,,,%DBCClassName%
+HKR,,NoInstallClass,,1
+HKR,,Icon,,-21
+[Manufacturer]
+%Generic.Mfg%=Generic.Section
+%Compaq.Mfg%=Compaq.Section
+%TI.Mfg%=TI.Section
+%EIZO.Mfg%=EIZO.Section
+%GRANITE.Mfg%=GRANITE.Section
+[Generic.Section]
+%*PNP0C12.DeviceDesc%=GenericDBC.Dev,*PNP0C12
+%1394\805F&10000.DeviceDesc%=dbphy,1394\805f&10000
+%1394\80028&0.DeviceDesc%=dbphy,1394\80028&0
+%1394\D0FC&0.DeviceDesc%=dbphy,1394\D0FC&0
+[GenericDBC.Dev]
+AddReg=GenericDBC.AddReg
+CopyFiles=GenericDBC.CopyFiles, system.copyfile
+Reboot=1
+DriverVer=06/08/2000
+[GenericDBC.AddReg]
+HKR,,DevLoader,,*NTKERN
+HKR,,NTMPDriver,,dbcacpi.sys
+HKLM,"System\CurrentControlSet\Services\Class\1394","upperfilters",,"dbfilter.sys"
+HKLM,"System\CurrentControlSet\Services\Class\USB","upperfilters",,"dbfilter.sys"
+[GenericDBC.CopyFiles]
+dbcacpi.sys
+dbclass.sys
+dbfilter.sys
+oemdbfil.sys
+[system.copyfile]
+dbgui.exe
+[GenericDBC.Dev.HW]
+AddReg=GenericOEM.filter
+[GenericOEM.filter]
+HKR,,upperfilters,0,"oemdbfil.sys"
+[GenericUsbDbc.Dev]
+AddReg=GenericUsbDbc.AddReg
+CopyFiles=GenericUsbDbc.CopyFiles, system.copyfile
+Reboot=1
+DriverVer=06/08/2000
+[GenericUsbDbc.AddReg]
+HKR,,DevLoader,,*NTKERN
+HKR,,NTMPDriver,,dbcusb.sys
+HKLM,"System\CurrentControlSet\Services\Class\1394","upperfilters",,"dbfilter.sys"
+HKLM,"System\CurrentControlSet\Services\Class\USB","upperfilters",,"dbfilter.sys"
+HKR,,ReleaseOnShutdown,0x10001,01,00,00,00
+[GenericUsbDbc.Dev.HW]
+AddReg=GenericOEM.filter
+[GenericUsbDbc.CopyFiles]
+dbcusb.sys
+dbclass.sys
+dbfilter.sys
+oemdbfil.sys
+[dbphy]
+[Compaq.Section]
+%*CPQB1A1.DeviceDesc%=GenericDBC.Dev,*CPQB1A1
+[TI.Section]
+%USB\VID_0451&PID_DBC0.DeviceDesc%=GenericUsbDbc.Dev, USB\VID_0451&PID_DBC0
+[EIZO.Section]
+%USB\VID_056D&PID_0003.DeviceDesc%=GenericUsbDbc.Dev, USB\VID_056D&PID_0003
+[GRANITE.Section]
+%USB\VID_0654&PID_0005.DeviceDesc%=GenericUsbDbc.Dev, USB\VID_0654&PID_0005
+%USB\VID_0654&PID_0007.DeviceDesc%=GenericUsbDbc.Dev, USB\VID_0654&PID_0007
+[Strings]
+Msft="Microsoft"
+DBCClassName="Device Bay Controller"
+Generic.Mfg="(Standard Device Bay Controller)"
+*PNP0C12.DeviceDesc="Standard ACPI Device Bay Controller"
+Microsoft.Mfg="Microsoft"
+Compaq.Mfg="Compaq"
+*CPQB1A1.DeviceDesc="Compaq B1A1 Device Bay Controller"
+TI.Mfg="Texas Instruments"
+EIZO.Mfg="EIZO"
+GRANITE.Mfg="Granite Microsystems"
+USB\VID_0451&PID_DBC0.DeviceDesc="TI Device Bay Controller"
+USB\VID_056D&PID_0003.DeviceDesc="EIZO Device Bay Controller"
+USB\VID_0654&PID_0005.DeviceDesc="Granite Microsystems Device Bay Controller"
+USB\VID_0654&PID_0007.DeviceDesc="Granite Microsystems Device Bay Controller"
+1394\D0FC&0.DeviceDesc="Granite Microsystems USB Device Bay Controller Phy/Link"
+1394\805F&10000.DeviceDesc="USB Device Bay Controller Phy/Link"
+1394\80028&0.DeviceDesc="TI USB Device Bay Controller Phy/Link" 

@@ -1,0 +1,35 @@
+[Version]
+Signature="$Chicago$"
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+[BaseWinOptions]
+InstallWMDM
+[InstallWMDM] 
+RequiredEngine=setupapi
+CopyFiles   =WMPCopy.System, CopyINF
+DelReg=DelReg.Uninst
+AddReg=DelayReg.OCX
+[DelayReg.OCX]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMDM_Install_1",, "%11%\regsvr32 /s """%11%\mswmdm.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMDM_Install_2",, "%11%\regsvr32 /s """%11%\msscp.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMDM_Install_3",, "%11%\regsvr32 /s """%11%\mspmsp.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMDM_Install_4",, "%11%\regsvr32 /s """%11%\wmdmps.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMDM_Install_5",, "%11%\regsvr32 /s """%11%\wmdmlog.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMDM_Install_6",, "%11%\regsvr32 /s """%11%\cewmdm.dll""""
+[DelReg.Uninst]
+HKCR, "Software\Microsoft\Multimedia\Components\Installed\playback_wmdm\Uninstall"
+[DestinationDirs]
+WMPCopy.System=11
+WMPCopy.System.NT=11
+CopyINF=17
+[CopyINF]
+wmdm.inf
+[WMPCopy.System] 
+mswmdm.dll,,,97
+msscp.dll,,,97
+mspmsp.dll,,,97
+wmdmps.dll,,,97
+wmdmlog.dll,,,97
+CEWMDM.dll,,,97
+[Strings]
+LANGUAGE="EN"

@@ -1,0 +1,15 @@
+[Version] 
+LayoutFile=layout.inf,layout1.inf,layout2.inf
+Signature="$CHICAGO$"
+SetupClass=BASE
+[BaseWinOptions]
+WinChar_BASE
+[DestinationDirs] 
+WinCharCopy = 25,MSAGENT\CHARS
+WinCharINFCopy  = 17
+[WinChar_BASE]
+CopyFiles = WinCharCopy,WinCharINFCopy
+[WinCharCopy]
+Wizard.acs
+[WinCharINFCopy]
+winchar.inf

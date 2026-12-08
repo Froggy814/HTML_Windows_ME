@@ -1,0 +1,183 @@
+*PPD-Adobe: "4.0"
+*% QCS10001.spd: Simplified form of QCS10001.ppd
+*PCFileName: "QCS10001.PPD"
+*Product: "(QMS ColorScript Laser 1000)"
+*PSVersion: "(52.4) 15"
+*ModelName: "ColorScript 1000 Level 1"
+*NickName: "ColorScript 1000 Level 1"
+*ShortNickName: "QMS ColorScript 1000 Level 1"
+*LanguageLevel: "1"
+*AcceptsTrueType: True
+*FreeVM: "439330"
+*ColorDevice: True
+*Password: "0"
+*ExitServer: "
+  count 0 eq {  % is the password on the stack?
+    true 
+  }{
+    dup	% potential password
+    statusdict begin checkpassword end not 
+  } ifelse 
+  {  %  if no password or not valid 
+    (WARNING : Cannot perform the exitserver command.) = 
+    (Password supplied is not valid.) = 
+    (Please contact the author of this software.) = flush
+    quit 
+  } if 
+  serverdict begin exitserver
+"
+*End
+*OpenUI *Colormodel/Colormodels: PickOne
+*OrderDependency: 50 AnySetup *Colormodel
+*DefaultColormodel: 2
+*Colormodel 1/Gray:"%%IncludeFeature: colormodel(graymodel)"
+*Colormodel 2/CMYK:"%%IncludeFeature: colormodel(cmyk)"
+*CloseUI: *Colormodel
+*DefaultResolution: 300dpi
+*?Resolution: "
+save
+  initgraphics
+  0 0 moveto currentpoint matrix defaultmatrix transform
+  0 72 lineto currentpoint matrix defaultmatrix transform
+  3 -1 roll sub dup mul
+  3 1 roll exch sub dup mul
+  add sqrt round cvi
+  (          ) cvs print (dpi) = flush
+restore
+"
+*End
+*ScreenFreq: "53.0"
+*ScreenAngle: "45.0"
+*DefaultPageSize: Letter
+*PageSize Letter: "statusdict begin lettertray end"
+*PageSize Legal: "statusdict begin legaltray end"
+*PageSize A4: "statusdict begin a4tray end"
+*PageSize Executive: "statusdict begin executivetray end"
+*?PageSize: "
+ save statusdict begin
+  12 dict begin
+   /lettertray (Letter) def
+   /legaltray (Legal) def
+   /a4tray (A4) def
+   /executivetray (Executive) def
+   papersize {
+     {load exec} stopped not{= flush}if
+   }{
+     {load exec} stopped not{print (.Transverse) = flush}{(Unknown) = flush}ifelse
+   }ifelse
+  end
+ end restore
+"
+*End
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion Legal: "legal"
+*PageRegion A4: "a4"
+*PageRegion Executive: "executivepage"
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "15 15 598 777"
+*ImageableArea Legal: "15 15 598 993"
+*ImageableArea A4: "15 15 580 827"
+*ImageableArea Executive: "15 15 507 741"
+*?ImageableArea: "
+ save /cvp { cvi (            ) cvs print ( ) print } bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {ceiling cvp} repeat
+  exch 2 {floor cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension A4: "595 842"
+*PaperDimension Executive: "522 757"
+*DefaultInputSlot: Upper
+*InputSlot Upper: "statusdict begin 1 setpapertray end"
+*InputSlot Lower: "statusdict begin 2 setpapertray end"
+*?InputSlot: "
+ save statusdict begin
+  2 dict begin
+   /1 (Upper) def
+   /2 (Lower) def
+   papertray
+     {( ) cvs cvn load exec} stopped not{= flush}if
+  end
+ end restore
+"
+*End
+*DefaultOutputBin: Upper
+*DefaultManualFeed: False
+*?ManualFeed: "
+  statusdict /manualfeed get
+  {(True)}{(False)}ifelse = flush"
+*End
+*ManualFeed True: "statusdict begin /manualfeed true store end"
+*ManualFeed False: "statusdict begin /manualfeed false store end"
+*DefaultDuplex: None
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.006)"
+*Font AvantGarde-BookOblique: Standard "(001.006)"
+*Font AvantGarde-Demi: Standard "(001.007)"
+*Font AvantGarde-DemiOblique: Standard "(001.007)"
+*Font Bookman-Demi: Standard "(001.003)"
+*Font Bookman-DemiItalic: Standard "(001.003)"
+*Font Bookman-Light: Standard "(001.003)"
+*Font Bookman-LightItalic: Standard "(001.003)"
+*Font Courier: Standard "(002.004)"
+*Font Courier-Bold: Standard "(002.004)"
+*Font Courier-BoldOblique: Standard "(002.004)"
+*Font Courier-Oblique: Standard "(002.004)"
+*Font Helvetica: Standard "(001.006)"
+*Font Helvetica-Bold: Standard "(001.007)"
+*Font Helvetica-BoldOblique: Standard "(001.007)"
+*Font Helvetica-Condensed: Standard "(001.001)"
+*Font Helvetica-Condensed-Bold: Standard "(001.002)"
+*Font Helvetica-Condensed-BoldObl: Standard "(001.002)"
+*Font Helvetica-Condensed-Oblique: Standard "(001.001)"
+*Font Helvetica-Narrow: Standard "(001.006)"
+*Font Helvetica-Narrow-Bold: Standard "(001.007)"
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007)"
+*Font Helvetica-Narrow-Oblique: Standard "(001.006)"
+*Font Helvetica-Oblique: Standard "(001.006)"
+*Font NewCenturySchlbk-Bold: Standard "(001.009)"
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.007)"
+*Font NewCenturySchlbk-Italic: Standard "(001.006)"
+*Font NewCenturySchlbk-Roman: Standard "(001.007)"
+*Font Palatino-Bold: Standard "(001.005)"
+*Font Palatino-BoldItalic: Standard "(001.005)"
+*Font Palatino-Italic: Standard "(001.005)"
+*Font Palatino-Roman: Standard "(001.005)"
+*Font Symbol: Special "(001.007)"
+*Font Times-Bold: Standard "(001.007)"
+*Font Times-BoldItalic: Standard "(001.009)"
+*Font Times-Italic: Standard "(001.007)"
+*Font Times-Roman: Standard "(001.007)"
+*Font ZapfChancery-MediumItalic: Standard "(001.007)"
+*Font ZapfDingbats: Special "(001.004)"
+*Font Aachen-Bold: Standard "(001.001)"
+*Font BrushScript: Standard "(001.001)"
+*Font Cooper-Black: Standard "(001.001)"
+*Font CooperBlack-Italic: Standard "(001.001)"
+*Font FreestyleScript: Standard "(001.001)"
+*Font Garamond-Bold: Standard "(001.001)"
+*Font Garamond-BoldItalic: Standard "(001.001)"
+*Font Garamond-Light: Standard "(001.001)"
+*Font Garamond-LightItalic: Standard "(001.001)"
+*Font Helvetica-Black: Standard "(001.001)"
+*Font Helvetica-BlackOblique: Standard "(001.001)"
+*Font Helvetica-Light: Standard "(001.001)"
+*Font Helvetica-LightOblique: Standard "(001.001)"
+*Font Hobo: Standard "(001.001)"
+*Font LetterGothic: Standard "(001.001)"
+*Font LetterGothic-Bold: Standard "(001.001)"
+*Font LetterGothic-BoldSlanted: Standard "(001.001)"
+*Font LetterGothic-Slanted: Standard "(001.001)"
+*Font Optima: Standard "(001.001)"
+*Font Optima-Bold: Standard "(001.001)"
+*Font Optima-BoldOblique: Standard "(001.001)"
+*Font Optima-Oblique: Standard "(001.001)"
+*Font ParkAvenue: Standard "(001.001)"
+*Font Revue: Standard "(001.001)"
+*Font Stencil: Standard "(001.001)"
+*Font UniversityRoman: Standard "(001.001)"

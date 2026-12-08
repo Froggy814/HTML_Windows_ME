@@ -1,0 +1,83 @@
+<HTML>
+<HEAD>
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+<TITLE>Windows Millennium Edition Tour</TITLE>
+<META NAME="KEYWORDS" CONTENT="tour; Tour; Windows Millennium Edition tour; tour of Windows Millennium Edition;">
+<META NAME="DESCRIPTION" CONTENT="Take a brief tour of Windows Millennium Edition">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+
+
+<SCRIPT ID=clientEventHandlersJS LANGUAGE=javascript>
+<!--
+function document_onkeypress() {
+top.HandleKeys(window.event.keyCode,window.event.shiftKey,window.event.altKey,window.event.ctrlKey)
+}
+//-->
+</SCRIPT>
+
+<SCRIPT LANGUAGE=javascript FOR=document EVENT=onkeypress>
+<!--
+ document_onkeypress()
+//-->
+</SCRIPT>
+
+<SCRIPT LANGUAGE="JavaScript" SRC="css/key.js">
+</SCRIPT>
+
+
+<SCRIPT language="javascript">
+
+if(screen.height <= 500)
+{
+	window.resizeTo (640,450);
+	window.moveTo(0,0);
+}
+else
+{
+	window.resizeTo (640,480);
+	window.moveTo((screen.width-640)/2,(screen.height-480)/2);
+}	
+</SCRIPT>
+
+<LINK ID=STYLESHEET_REF1 HREF="css/tour.css" REL=STYLESHEET TYPE=TEXT/CSS>
+
+<HTA:APPLICATION ID="WINTOURHTA"
+     APPLICATIONNAME="wintour"
+     BORDER="thick"
+     BORDERSTYLE="normal"
+     CAPTION="yes"
+     ICON="images/wintour.ico"
+     MAXIMIZEBUTTON="yes"
+     MINIMIZEBUTTON="yes"
+     SHOWINTASKBAR="yes"
+     SINGLEINSTANCE="yes"
+     SYSMENU="yes"
+     VERSION="1.0"    
+	 WINDOWSTATE="normal"
+    >
+</HEAD>
+
+<FRAMESET ROWS="75,*" FRAMEBORDER="0" FRAMESPACING="0" BORDER="no">
+  <FRAME NAME="toplogo" SRC="top_logo.htm" NORESIZE SCROLLING="no" APPLICATION="yes" TABINDEX="-1">
+	
+	<FRAMESET COLS="24%,*" FRAMEBORDER="0" FRAMESPACING="0" BORDER="no">
+		<FRAME NAME="menu" SRC="ge_tdmnu.htm" NORESIZE SCROLLING="yes" APPLICATION="yes">	
+		<FRAME NAME="content" SRC="ge_defra.htm" NORESIZE SCROLLING="no" APPLICATION="yes">	
+	</FRAMESET>
+</FRAMESET>
+
+</HTML>
+
+ 
+
+
+
+
+
+
+ 
+
+

@@ -1,0 +1,53 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature="$CHICAGO$"
+Provider=%V_MS%
+Class=Net
+ClassGUID={4d36e972-e325-11ce-bfc1-08002be10318}
+DriverVer=03/29/2000
+[Manufacturer]
+%V_Olicom%=Olicom
+[OLICOM]
+%PCI\VEN_108D&OCA1P.DeviceDesc%=OCA1P.ndi, PCI\VEN_108D&DEV_0021&REV_01 
+[OCA1P.ndi]
+AddReg=OCA1P.ndi.reg
+[OCA1P.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_108D&DEV_0021&REV_01"
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,oca1pnd5.sys
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS,LogDriverName,,"OCA1PND5"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Interfaces,DefUpper,,"ndisatm"
+HKR,Ndi\Interfaces,UpperRange,,"ndisatm"
+HKR,Ndi\Compatibility,RequireAll,,"ATMUNI"
+HKR,Ndi\Install,ndis3,,"oca1pnd5.ndis3"
+HKR,Ndi\params\BusNumber,ParamDesc,,"Bus Number"
+HKR,Ndi\params\BusNumber,default,,0
+HKR,Ndi\params\BusNumber,min,,0
+HKR,Ndi\params\BusNumber,max,,7
+HKR,Ndi\params\BusNumber,step,,1
+HKR,Ndi\params\BusNumber,base,,10
+HKR,Ndi\params\BusNumber,type,,int
+HKR,NDI\params\BusNumber,flag,1,20,00,00,00
+HKR,Ndi\params\SlotNumber,ParamDesc,,"Slot Number"
+HKR,Ndi\params\SlotNumber,default,,0
+HKR,Ndi\params\SlotNumber,min,,0
+HKR,Ndi\params\SlotNumber,max,,7
+HKR,Ndi\params\SlotNumber,step,,1
+HKR,Ndi\params\SlotNumber,base,,10
+HKR,Ndi\params\SlotNumber,type,,int
+HKR,NDI\params\SlotNumber,flag,1,20,00,00,00
+[oca1pnd5.ndis3]
+CopyFiles=oca1pnd5.ndis3.CopyFiles
+[oca1pnd5.ndis3.CopyFiles]
+oca1pnd5.sys
+[DestinationDirs]
+DefaultDestDir               =11 
+oca1pnd5.ndis3.CopyFiles       =11
+[Strings]
+V_MS="Microsoft"
+V_Olicom="Olicom" 
+PCI\VEN_108D&OCA1P.DeviceDesc="Olicom ATM PCI 155 Adapter"

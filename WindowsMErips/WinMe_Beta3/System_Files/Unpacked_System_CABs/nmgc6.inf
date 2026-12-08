@@ -1,0 +1,85 @@
+[version]
+Class=DISPLAY
+signature="$CHICAGO$"
+Provider=%MS%
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+DriverVer=03/29/2000
+[DestinationDirs]
+DefaultDestDir  = 11   
+Driver.Copy = 11
+[Manufacturer]
+%Mfg%=Mfg
+[Mfg]
+%NMX.DeviceDescNM6%=Driver.Install_NM6,PCI\VEN_10C8&DEV_0006
+[Driver.Install_NM6]
+CopyFiles=Driver.Copy, VPM.Copy
+DelReg=Prev.DelReg
+AddReg=Driver.AddReg_NM6,DriverInfoAddReg
+UpdateInis=VPM.Ini
+DriverVer=03/29/2000
+[Driver.Copy]
+NMGC6.drv
+NMGC6VDD.vxd
+NMGC6VD2.vxd
+NMGCDD6.dll
+NeoMagic.hlp
+[VPM.Copy]
+NMGC6_32.dll
+NMGC6_16.dll
+NMGC6VPM.drv
+[VPM.Ini]
+system.ini,drivers,,"VPM=NMGC6VPM.drv"
+[Prev.DelReg]
+HKR,,Ver
+HKR,,DevLoader
+HKR,DEFAULT
+HKR,MODES
+HKR,CURRENT
+[Driver.AddReg_NM6]
+HKR,,Ver,,5.01.00.7000-ME.00.02
+HKR,,DevLoader,,*vdd
+HKR,DEFAULT,Mode,,"16,800,600"
+HKR,DEFAULT,drv,,Nmgc6.drv
+HKR,DEFAULT,drv2,,Nmgc6.drv
+HKR,DEFAULT,vdd,,*vdd
+HKR,DEFAULT,minivdd,,Nmgc6Vdd.vxd
+HKR,DEFAULT,minivdd2,,Nmgc6Vd2.vxd
+HKR,DEFAULT,RefreshRate,,-1
+HKR,DEFAULT,DDC,,1
+HKR,"MODES\8\640,480",,,"60,75,85"
+HKR,"MODES\8\800,600",,,"60,75,85"
+HKR,"MODES\8\1024,768",,,"60,75,85"
+HKR,"MODES\8\1280,1024",,,"60"
+HKR,"MODES\16\640,480"
+HKR,"MODES\16\800,600"
+HKR,"MODES\16\1024,768"
+HKR,"MODES\24\640,480"
+HKR,"MODES\24\800,600"
+HKR,"MODES\24\1024,768"
+HKR,DEFAULT,BusMaster,1,01
+HKR,DEFAULT,DualDisplay,1,00
+HKR,DEFAULT,Enable_DualDisplay,1,01
+HKR,DEFAULT,Disable_DevBitmap,1,00
+HKR,DEFAULT,IDTDisplay,1,00
+HKR,DEFAULT,Disable_3DAccel,1,01
+HKR,DEFAULT,GammaCorrectionSupport,1,00
+HKCR,"CLSID\{6643A3A0-7C15-11cf-913C-0020AFE4E9D7}\InProcServer32",ThreadingModel,,"Apartment"
+HKLM,"Software\NeoMagic\PropertySheet",PackageVersion,,"4.11.01.5210-T2.10.03"
+HKLM,"Software\NeoMagic\PropertySheet",CrtIndependent,,"0"
+HKLM,"Software\NeoMagic\PropertySheet",CrtType,,"1"
+HKLM,"Software\NeoMagic\PropertySheet",TVStandard,,"1"
+[DriverInfoAddReg]
+HKLM,Software\InstalledOptions\%DriverOEM%\%DriverFamily%\%DriverMfgr%\%DriverProduct%,Description,,%DriverDescription%
+HKLM,Software\InstalledOptions\%DriverOEM%\%DriverFamily%\%DriverMfgr%\%DriverProduct%,CurrentVer,,%DriverOEMVersion%
+HKLM,Software\InstalledOptions\%DriverOEM%\%DriverFamily%\%DriverMfgr%\%DriverProduct%,Ver_%DriverOEMVersion%,,%DriverVersionID%
+[Strings]
+Mfg="NeoMagic Corporation"
+NMX.DeviceDescNM6="NeoMagic MagicMedia256ZX"
+MS="Microsoft"
+DriverMfgr="NeoMagic Corporation"
+DriverVersionID="ME.00.02"
+DriverOEM="NeoMagic Corporation" 	
+DriverFamily="Video"
+DriverProduct="NM2360"
+DriverDescription="NeoMagic MagicMedia256ZX Win9x Display Driver"
+DriverOEMVersion="ME.00.02"          

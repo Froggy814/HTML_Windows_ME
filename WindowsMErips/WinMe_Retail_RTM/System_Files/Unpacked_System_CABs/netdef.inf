@@ -1,0 +1,259 @@
+[TYPICAL]
+Net=
+NetTrans=MSTCP
+NetClient=VREDIR
+Service=
+[COMPACT]
+Net=
+NetTrans=MSTCP
+NetClient=VREDIR
+NetService=
+[PORTABLE]
+Net=
+NetTrans=MSTCP
+NetClient=VREDIR
+NetService=
+[LAN_TYPICAL]
+Net=
+NetTrans=MSTCP
+NetClient=VREDIR
+NetService=
+[LAN_COMPACT]
+Net=
+NetTrans=MSTCP
+NetClient=VREDIR
+NetService=
+[LAN_PORTABLE]
+Net=
+NetTrans=MSTCP
+NetClient=VREDIR
+NetService=
+[WINDOWS_NET]
+xx000000=VREDIR
+[WORKGROUP_CLIENT]
+xx000000=VREDIR
+[DEC]
+xx040100=DEC40
+xx050000=DEC50
+xx010000=DEC50
+xx05x001=DEC50
+xx05x002=DEC50O
+xx05x003=DEC50U
+xx05x004=DEC50U
+xx05x005=DEC50U
+[LANTASTIC]
+xx040000=LANT4
+xx040001=LANT4MS
+xx050000=LANT5
+xx060000=LANT5
+[BANYAN]
+xx055200=VINES552,VREDIR
+[DLR]
+00012000=VREDIR
+01012000=VREDIR
+01013000=VREDIR
+01020000=VREDIR
+[LANMAN]
+xx000000=VREDIR
+[IBMDLC]
+xx000000=IBMDLC
+[MSNET]
+xx000000=VREDIR
+[NETWARE]
+00000000=NETWARE3
+00032600=NETWARE3
+00040000=NETWARE4
+[PCNFS]
+00000000=PCNFS50
+[WINDOWS_NET_TRANSPORT]
+*netbeui=NETBEUI
+netbeui.386=NETBEUI
+vnb.386=NETBEUI
+nwlink.386=NWLINK
+nwnblink.386=NWNBLINK
+vtcp.386=MSTCP
+tcpdrv.dos=MSTCP
+TSR_MSDLC=MSDLC32
+[WORKGROUP_CLIENT_TRANSPORT]
+*netbeui=NETBEUI
+netbeui.386=NETBEUI
+tcpdrv.dos=MSTCP
+TSR_MSDLC=MSDLC32
+[LANMAN_TRANSPORT]
+NETBEUI=NETBEUI
+TCPIP=MSTCP
+TSR_MSDLC=MSDLC32
+[WINDOWS_NET.UPGRADE]
+NetTrans\NETBEUI=netdef.inf,WFW.NETBEUI
+NetTrans\Nwlink=netdef.inf,WFW.NWLINK
+NetTrans\MSDLC32=netdef.inf,WFW.MSDLC32
+NetTrans\MSDLC=netdef.inf,WFW.MSDLC32
+NetTrans\MSTCP=netdef.inf,WFW.MSTCP
+[WORKGROUP_CLIENT.UPGRADE]
+NetTrans\NETBEUI=netdef.inf,WFW.NETBEUI
+NetTrans\Nwlink=netdef.inf,WFW.NWLINK
+NetTrans\MSDLC32=netdef.inf,WFW.MSDLC32
+NetTrans\MSDLC=netdef.inf,WFW.MSDLC32
+[LANMAN.UPGRADE]
+NetTrans\NETBEUI=netdef.inf,LANMAN.NETBEUI
+NetTrans\MSDLC32=netdef.inf,LANMAN.MSDLC32
+NetTrans\MSDLC=netdef.inf,LANMAN.MSDLC32
+[Millennium]
+DEFAULT                = net.inf, DEFAULT.Upgrade, 0x0004 	
+DFSVREDIR              = net.inf, DFSVREDIR.Remove, 0x0008	
+RNVRNI                 = net.inf, RNVRNI.Block             	
+MSDLC                  = net.inf, MSDLC.Block			  	
+MSDLC32                = net.inf, MSDLC32.Block           	
+IBMDLC                 = net.inf, MSDLC.Block       	   	
+FASTIR                 = net.inf, FASTIR.Replace, 0x0008   	
+TCAATDI                = net.inf, TCAATDI.Remove, 0x0512   	
+DTA                    = net.inf, DTA.Remove, 0x0512		
+VINES552               = net.inf, PARTY3.Remove, 0x512		
+NDISBAN                = net.inf, PARTY3.Remove, 0x512		
+NDTOKBAN               = net.inf, PARTY3.Remove, 0x512		
+DEC40                  = net.inf, PARTY3.Remove, 0x512		
+DEC40T                 = net.inf, PARTY3.Remove, 0x512		
+DEC50                  = net.inf, PARTY3.Remove, 0x512		
+DEC50T                 = net.inf, PARTY3.Remove, 0x512		
+DEC50O                 = net.inf, PARTY3.Remove, 0x512		
+DEC50U                 = net.inf, PARTY3.Remove, 0x512		
+IPXODI                 = net.inf, PARTY3.Remove, 0x512		
+LANT5                  = net.inf, PARTY3.Remove, 0x512		
+DLR13                  = net.inf, PARTY3.Remove, 0x512		
+DLR13CSD               = net.inf, PARTY3.Remove, 0x512		
+DLR20                  = net.inf, PARTY3.Remove, 0x512		
+MSNET                  = net.inf, PARTY3.Remove, 0x512		
+PCNFS50                = net.inf, PARTY3.Remove, 0x512		
+NFSLINK                = net.inf, PARTY3.Remove, 0x512		
+PCI\VEN_8086&DEV_1229  = net.inf, E100B.Upgrade, 0x0004		
+PCI\VEN_1259&DEV_2560  = net.inf, E100B.Upgrade, 0x0004 	
+PCI\VEN_1266&DEV_0001  = net.inf, E100B.Upgrade, 0x0004 	
+PCI\VEN_10C3&DEV_1100  = net.inf, E100B.Upgrade, 0x0004 	
+[WFW.NETBEUI]
+ReadIni=%35%\protocol.ini,NETBEUI,SESSIONS
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NETBEUI,sessions,
+ReadIni=%35%\protocol.ini,NETBEUI,SESSIONS
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NETBEUI\Ndi\params\sessions,,
+ReadIni=%35%\protocol.ini,NETBEUI,NCBS,,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NETBEUI,ncbs,
+ReadIni=%35%\protocol.ini,NETBEUI,NCBS,,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NETBEUI\Ndi\params\ncbs,,
+[WFW.NWLINK]
+ReadIni=%35%\protocol.ini,nwlink,MAX_CONNECTIONS,,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NWLink,maxconnect,
+ReadIni=%35%\protocol.ini,nwlink,MAX_CONNECTIONS,,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\maxconnect,,
+ReadIni=%35%\protocol.ini,nwlink,MAX_SOCKETS,,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NWLink,maxsockets,
+ReadIni=%35%\protocol.ini,nwlink,MAX_SOCKETS,,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\maxsockets,,
+ReadIni=%35%\protocol.ini,nwlink,EVEN_PACKETS,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NWLink,forceeven,
+ReadIni=%35%\protocol.ini,nwlink,EVEN_PACKETS,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\forceeven,,
+ReadIni=%35%\protocol.ini,nwlink,SOURCE_ROUTING,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NWLink,cachesize,
+ReadIni=%35%\protocol.ini,nwlink,SOURCE_ROUTING,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\cachesize,,
+[WFW.MSDLC32]
+ReadIni=%35%\protocol.ini,msdlc$,swap,
+WriteReg=HKR,Ndi\params\swap,,
+ReadIni=%35%\protocol.ini,msdlc,swap,
+WriteReg=HKR,Ndi\params\swap,,
+ReadIni=%35%\protocol.ini,DLCXIF,swap,
+WriteReg=HKR,Ndi\params\swap,,
+ReadIni=%35%\protocol.ini,msdlc$,saps,
+WriteReg=HKR,Ndi\params\saps,,
+ReadIni=%35%\protocol.ini,msdlc,saps,
+WriteReg=HKR,Ndi\params\saps,,
+ReadIni=%35%\protocol.ini,DLCXIF,saps,
+WriteReg=HKR,Ndi\params\saps,,
+ReadIni=%35%\protocol.ini,msdlc$,stations,
+WriteReg=HKR,Ndi\params\stations,,
+ReadIni=%35%\protocol.ini,msdlc,stations,
+WriteReg=HKR,Ndi\params\stations,,
+ReadIni=%35%\protocol.ini,DLCXIF,stations,
+WriteReg=HKR,Ndi\params\stations,,
+ReadIni=%35%\protocol.ini,msdlc$,commands,
+WriteReg=HKR,Ndi\params\commands,,
+ReadIni=%35%\protocol.ini,msdlc,commands,
+WriteReg=HKR,Ndi\params\commands,,
+ReadIni=%35%\protocol.ini,DLCXIF,commands,
+WriteReg=HKR,Ndi\params\commands,,
+ReadIni=%35%\protocol.ini,msdlc$,usedix,
+WriteReg=HKR,Ndi\params\usedix,,
+ReadIni=%35%\protocol.ini,msdlc,usedix,
+WriteReg=HKR,Ndi\params\usedix,,
+ReadIni=%35%\protocol.ini,DLCXIF,usedix,
+WriteReg=HKR,Ndi\params\usedix,,
+ReadIni=%35%\protocol.ini,msdlc$,xsaps,
+WriteReg=HKR,Ndi\params\xsaps,,
+ReadIni=%35%\protocol.ini,msdlc,xsaps,
+WriteReg=HKR,Ndi\params\xsaps,,
+ReadIni=%35%\protocol.ini,DLCXIF,xsaps,
+WriteReg=HKR,Ndi\params\xsaps,,
+ReadIni=%35%\protocol.ini,msdlc$,xstations,
+WriteReg=HKR,Ndi\params\xstations,,
+ReadIni=%35%\protocol.ini,msdlc,xstations,
+WriteReg=HKR,Ndi\params\xstations,,
+ReadIni=%35%\protocol.ini,DLCXIF,xstations,
+WriteReg=HKR,Ndi\params\xstations,,
+[WFW.MSTCP]
+ReadIni=%35%\system.ini,NBT,EnableDNS,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\MSTCP,EnableDNS,
+ReadIni=%35%\system.ini,NBT,NameServer1,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\MSTCP,NameServer1,
+ReadData=
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\MSTCP,NameServer2,
+ReadIni=%35%\system.ini,NBT,NameServer2,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\MSTCP,NameServer2,
+ReadData=
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\MSTCP,ScopeID,
+ReadIni=%35%\system.ini,NBT,ScopeID,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\MSTCP,ScopeID,
+ReadIni=%35%\system.ini,NBT,NodeType,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\MSTCP,NodeType,
+ReadIni=%35%\system.ini,NBT,LMHostFile,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\MSTCP,LMHostFile,
+ReadIni=%35%\system.ini,NBT,EnableProxy,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\MSTCP,EnableProxy,
+ReadIni=%35%\system.ini,DNS,DomainName,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\MSTCP,Domain,
+ReadIni=%35%\system.ini,DNS,DNSDomains,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\MSTCP,SearchList,
+ReadIni=%35%\system.ini,DNS,DNSServers,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\MSTCP,NameServer,
+ReadIni=%35%\system.ini,DNS,HostName,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\MSTCP,HostName,
+ReadIni=%35%\system.ini,MSTCP,Interfaces
+SetVar=CardSectionName
+ReadIni=%35%\system.ini,@CardSectionName@,IPMask,
+WriteReg=HKR,,IPMask,
+ReadIni=%35%\system.ini,@CardSectionName@,IPAddress,
+WriteReg=HKR,,IPAddress,
+ReadIni=%35%\system.ini,@CardSectionName@,DefaultGateway
+WriteReg=HKR,,DefaultGateway,
+[LANMAN.NETBEUI]
+ReadIni=%35%\protocol.ini,NETBEUI_XIF,*SESSIONS*
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NETBEUI,sessions,
+ReadIni=%35%\protocol.ini,NETBEUI_XIF,*SESSIONS*
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NETBEUI\Ndi\params\sessions,,
+ReadIni=%35%\protocol.ini,NETBEUI_XIF,*NCBS*,,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NETBEUI,ncbs,
+ReadIni=%35%\protocol.ini,NETBEUI_XIF,*NCBS*,,
+WriteReg=HKLM,System\CurrentControlSet\Services\VxD\NETBEUI\Ndi\params\ncbs,,
+[LANMAN.MSDLC32]
+ReadIni=%35%\protocol.ini,MSDLC_XIF,swap,
+WriteReg=HKR,Ndi\params\swap,,
+ReadIni=%35%\protocol.ini,MSDLC_XIF,saps,
+WriteReg=HKR,Ndi\params\saps,,
+ReadIni=%35%\protocol.ini,MSDLC_XIF,stations,
+WriteReg=HKR,Ndi\params\stations,,
+ReadIni=%35%\protocol.ini,MSDLC_XIF,commands,
+WriteReg=HKR,Ndi\params\commands,,
+ReadIni=%35%\protocol.ini,MSDLC_XIF,usedix,
+WriteReg=HKR,Ndi\params\usedix,,
+ReadIni=%35%\protocol.ini,MSDLC_XIF,xsaps,
+WriteReg=HKR,Ndi\params\xsaps,,
+ReadIni=%35%\protocol.ini,MSDLC_XIF,xstations,
+WriteReg=HKR,Ndi\params\xstations,,

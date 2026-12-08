@@ -1,0 +1,892 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=PLUSPACK
+Class=MEDIA
+[DestinationDirs]
+mediaopt.files        = 25,media   
+mediaopt.delfiles     = 25         
+musica.files          = 25,media   
+jungle.files          = 25,media   
+robotz.files          = 25,media   
+utopia.files          = 25,media   
+Register_MMopts.Wav   = 25,media   
+Register_MMopts.Copy  = 17         
+CDPlayer.shared       = 25         
+videodisc.cf          = 11
+vcr.cf                = 11
+[BaseWinOptions]
+Register_MMopts
+CD_Install_Only
+CDPlayer
+[Manufacturer]
+%CD_Only_MSMCIMfgName%=Media.Software.Devs.CD_Only.MCI
+[Register_MMopts]
+CopyFiles=Register_MMopts.Copy, Register_MMopts.Wav
+AddReg    = Register_MMopts.AddReg, Register_MMopts.AddReg.HKCU
+DelReg    = Register_MMopts.DelReg
+PerUserInstall = MMopt.Register.pui
+[Register_MMopts.Copy]
+mmopt.inf
+[Register_MMopts.Wav]
+chimes.wav
+chord.wav
+ding.wav
+tada.wav
+logoff.wav
+notify.wav
+recycle.wav
+[Register_MMopts.AddReg]
+HKLM,%KEY_OPTIONAL%,"MultiM",,"MultiM"
+HKLM,%KEY_OPTIONAL%\MultiM,INF,,"mmopt.inf"
+HKLM,%KEY_OPTIONAL%\MultiM,Section,,"MultiM"
+HKLM,%KEY_OPTIONAL%\MultiM,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"Clips",,"Clips"
+HKLM,%KEY_OPTIONAL%\Clips,INF,,"mmopt.inf"
+HKLM,%KEY_OPTIONAL%\Clips,Section,,"media_clips"
+HKLM,%KEY_OPTIONAL%\Clips,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"Schemes",,"Schemes"
+HKLM,%KEY_OPTIONAL%\Schemes,INF,,"mmopt.inf"
+HKLM,%KEY_OPTIONAL%\Schemes,Section,,"sound_schemes"
+HKLM,%KEY_OPTIONAL%\Schemes,Installed,,"0"
+[Register_MMopts.AddReg.HKCU]
+HKCU,%KEY_APPS%\Explorer\EmptyRecycleBin\.Default,,,%25%\media\recycle.wav
+HKCU,%KEY_DEFSCH%\.Default\.Default,,,%25%\media\ding.wav
+HKCU,%KEY_DEFSCH%\SystemExit\.Default,,,%25%\media\logoff.wav
+HKCU,%KEY_DEFSCH%\SystemHand\.Default,,,%25%\media\chord.wav
+HKCU,%KEY_DEFSCH%\SystemQuestion\.Default,,,%25%\media\chord.wav
+HKCU,%KEY_DEFSCH%\SystemExclamation\.Default,,,%25%\media\chord.wav
+HKCU,%KEY_DEFSCH%\SystemAsterisk\.Default,,,%25%\media\chord.wav
+HKCU,%KEY_DEFSCH%\MailBeep\.Default,,,%25%\media\notify.wav
+HKCU,%KEY_APPS%\Explorer\EmptyRecycleBin\.Current,,2,%25%\media\recycle.wav
+HKCU,%KEY_DEFSCH%\.Default\.Current,,2,%25%\media\ding.wav
+HKCU,%KEY_DEFSCH%\SystemHand\.Current,,2,%25%\media\chord.wav
+HKCU,%KEY_DEFSCH%\SystemQuestion\.Current,,2,%25%\media\chord.wav
+HKCU,%KEY_DEFSCH%\SystemExclamation\.Current,,2,%25%\media\chord.wav
+HKCU,%KEY_DEFSCH%\SystemAsterisk\.Current,,2,%25%\media\chord.wav
+HKCU,%KEY_DEFSCH%\MailBeep\.Current,,2,%25%\media\notify.wav
+[MmoptRegisterPerUser]
+AddReg = Register_MMopts.AddReg.HKCU
+[MMopt.Register.pui]
+GUID = "MmoptRegisterPerUser"
+DisplayName = %PUI_DESC_MMOPT%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection MmoptRegisterPerUser 64 %17%\mmopt.inf"
+DontAsk = 2
+[Register_MMopts.DelReg]
+HKLM,%KEY_OPTIONAL%\Musica
+HKLM,%KEY_OPTIONAL%\Jungle
+HKLM,%KEY_OPTIONAL%\Robotz
+HKLM,%KEY_OPTIONAL%\Utopia
+[CD_Install_Only]
+CopyFiles=videodisc.cf,vcr.cf
+UpdateInis=videodisc.inis,vcr.inis
+AddReg=videodisc.Reg,vcr.Reg
+[Media.Software.Devs.CD_Only.MCI]
+%V_MCIVISCA%=MCIVISCA
+%V_MCIPIONR%=MCIPIONR
+[Optional Components]
+MultiM
+sound_schemes
+media_clips
+[MultiM]
+OptionDesc  = %MultiM_DESC%
+Tip         = %MultiM_TIP%
+IconIndex       = 27                
+[sound_schemes]
+OptionDesc   = %mediasnddesc%
+Tip          = %mediasndtip%  
+Parent       = MultiM
+delfiles     = utopia.files
+CopyFiles=musica.files, jungle.files, robotz.files, utopia.files
+Addreg       = sound_scheme.reg, musica.reg, jungle.reg, robotz.reg, utopia.reg, musica.reg.hkcu, jungle.reg.hkcu, robotz.reg.hkcu, utopia.reg.hkcu
+InstallType  = 0       
+IconIndex    = 58
+Uninstall    = scheme_remove
+ValidateProc = SETUPX.DLL, P_SCHEMESOC  
+PerUserInstall = musica.pui, jungle.pui, robotz.pui, utopia.pui
+[media_clips]
+OptionDesc   = %mediaclipdesc%
+Tip          = %mediacliptip%
+Parent       = MultiM
+CopyFiles=mediaopt.files
+DelFiles     = mediaopt.delfiles
+Addreg       = mediaopt.reg
+InstallType  = 0       
+IconIndex    = 55       
+Uninstall    = mediaopt_remove
+ValidateProc = SETUPX.DLL, P_MEDIAOC  
+[scheme_remove]
+AddReg  =  scheme.remove.reg, musica.remove.reg, jungle.remove.reg, robotz.remove.reg, utopia.remove.reg
+DelReg  =  musica.remove.DelReg, jungle.remove.Delreg, robotz.remove.Delreg, utopia.remove.Delreg
+[mediaopt_remove]
+DelFiles    = mediaopt.files
+AddReg      = mediaopt.remove.reg
+[CDPlayer]
+CopyFiles=CDPlayer.shared
+UpdateInis   = CDPlayer.inis
+Delreg       = CDPlayer.del.reg
+PerUserInstall = CDPlayer.inis.pui
+[mediaopt.files]
+town.mid
+onestop.mid
+Flourish.mid
+[mediaopt.delfiles]
+town.mid,,,1
+onestop.mid,,,1
+Flourish.mid,,,1
+[mediaopt.reg]
+HKLM,%KEY_OPTIONAL%\Clips,Installed,,"1"
+HKLM,%KEY_RENAME%\Clips,,,"%25%\media"
+HKLM,%KEY_RENAME%\Clips,BEETHO~2.RMI,,"%BEETHO_RMI%.rmi"
+HKLM,%KEY_RENAME%\Clips,CLAIRE~1.RMI,,"%CLAIRE_RMI%.rmi"
+HKLM,%KEY_RENAME%\Clips,DANCEO~2.RMI,,"%DANCEO_RMI%.rmi"
+HKLM,%KEY_RENAME%\Clips,FURELI~1.RMI,,"%FURELI_RMI%.rmi"
+HKLM,%KEY_RENAME%\Clips,HALLOF~2.RMI,,"%HALLOF_RMI%.rmi"
+HKLM,%KEY_RENAME%\Clips,MOZART~2.RMI,,"%MOZART_RMI%.rmi"
+HKLM,%KEY_RENAME%\Clips,BACHSB~1.RMI,,"%BACHSB_RMI%.rmi"
+[mediaopt.remove.reg]
+HKLM,%KEY_OPTIONAL%\Clips,Installed,,"0"
+HKLM,%KEY_DEL%\Clips,,,"%25%\media"
+HKLM,%KEY_DEL%\Clips,BEETHO~2.RMI,,"%BEETHO_RMI%.rmi"
+HKLM,%KEY_DEL%\Clips,CLAIRE~1.RMI,,"%CLAIRE_RMI%.rmi"
+HKLM,%KEY_DEL%\Clips,DANCEO~2.RMI,,"%DANCEO_RMI%.rmi"
+HKLM,%KEY_DEL%\Clips,FURELI~1.RMI,,"%FURELI_RMI%.rmi"
+HKLM,%KEY_DEL%\Clips,HALLOF~2.RMI,,"%HALLOF_RMI%.rmi"
+HKLM,%KEY_DEL%\Clips,MOZART~2.RMI,,"%MOZART_RMI%.rmi"
+HKLM,%KEY_DEL%\Clips,BACHSB~1.RMI,,"%BACHSB_RMI%.rmi"
+[musica.files]
+musicaas.wav
+musicacl.wav
+musicacr.wav
+musicade.wav
+musicaer.wav
+musicaex.wav
+musicama.wav
+musicame.wav
+musicami.wav
+musicaop.wav
+musicaqu.wav
+musicare.wav
+musicawi.wav
+musica~1.wav
+musica~2.wav
+musica~3.wav
+musica~4.wav
+[sound_scheme.reg]
+HKLM,%KEY_OPTIONAL%\Schemes,Installed,,"1"
+[musica.reg]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,MMCheckForOFN,,"Rundll32.exe mmsys.cpl,mmseRunOnce CHECK_OFN"
+HKLM,%KEY_RENAME%\Musica,,,"%25%\media"
+HKLM,%KEY_RENAME%\Musica,musicare.wav,,"%MUSICA_RECYCLE%.wav"
+HKLM,%KEY_RENAME%\Musica,musicade.wav,,"%MUSICA_DEFAULT%.wav"
+HKLM,%KEY_RENAME%\Musica,musicawi.wav,,"%MUSICA_WINDOWSSTART%.wav"
+HKLM,%KEY_RENAME%\Musica,musica~1.wav,,"%MUSICA_WINDOWSEXIT%.wav"
+HKLM,%KEY_RENAME%\Musica,musicacr.wav,,"%MUSICA_CRITICALSTOP%.wav"
+HKLM,%KEY_RENAME%\Musica,musicaqu.wav,,"%MUSICA_QUESTION%.wav"
+HKLM,%KEY_RENAME%\Musica,musicaex.wav,,"%MUSICA_EXCLAMATION%.wav"
+HKLM,%KEY_RENAME%\Musica,musicaas.wav,,"%MUSICA_ASTERISK%.wav"
+HKLM,%KEY_RENAME%\Musica,musicaop.wav,,"%MUSICA_OPEN%.wav"
+HKLM,%KEY_RENAME%\Musica,musicacl.wav,,"%MUSICA_CLOSE%.wav"
+HKLM,%KEY_RENAME%\Musica,musicama.wav,,"%MUSICA_MAXIMIZE%.wav"
+HKLM,%KEY_RENAME%\Musica,musicami.wav,,"%MUSICA_MINIMIZE%.wav"
+HKLM,%KEY_RENAME%\Musica,musica~3.wav,,"%MUSICA_RESTOREDOWN%.wav"
+HKLM,%KEY_RENAME%\Musica,musica~4.wav,,"%MUSICA_RESTOREUP%.wav"
+HKLM,%KEY_RENAME%\Musica,musicaer.wav,,"%MUSICA_ERROR%.wav"
+HKLM,%KEY_RENAME%\Musica,musicame.wav,,"%MUSICA_MENUCOMMAND%.wav"
+HKLM,%KEY_RENAME%\Musica,musica~2.wav,,"%MUSICA_MENUPOPUP%.wav"
+[musica.reg.hkcu]
+HKCU,AppEvents\Schemes\Names\Musica0,,,"%V_MUSICA%"
+HKCU,AppEvents\Schemes\Apps\Explorer,,,"%V_EXPLORER%"
+HKCU,AppEvents\Schemes\Apps\Explorer\EmptyRecycleBin\Musica0,,,%25%\media\%MUSICA_RECYCLE%.wav
+HKCU,%KEY_DEFSCH%\.Default\Musica0,,,"%25%\media\%MUSICA_DEFAULT%.wav"
+HKCU,%KEY_DEFSCH%\SystemStart\Musica0,,,"%25%\media\%MUSICA_WINDOWSSTART%.wav"
+HKCU,%KEY_DEFSCH%\SystemExit\Musica0,,,"%25%\media\%MUSICA_WINDOWSEXIT%.wav"
+HKCU,%KEY_DEFSCH%\SystemHand\Musica0,,,"%25%\media\%MUSICA_CRITICALSTOP%.wav"
+HKCU,%KEY_DEFSCH%\SystemQuestion\Musica0,,,"%25%\media\%MUSICA_QUESTION%.wav"
+HKCU,%KEY_DEFSCH%\SystemExclamation\Musica0,,,"%25%\media\%MUSICA_EXCLAMATION%.wav"
+HKCU,%KEY_DEFSCH%\SystemAsterisk\Musica0,,,"%25%\media\%MUSICA_ASTERISK%.wav"
+HKCU,%KEY_DEFSCH%\Open\Musica0,,,
+HKCU,%KEY_DEFSCH%\Close\Musica0,,,
+HKCU,%KEY_DEFSCH%\Maximize\Musica0,,,"%25%\media\%MUSICA_MAXIMIZE%.wav"
+HKCU,%KEY_DEFSCH%\Minimize\Musica0,,,"%25%\media\%MUSICA_MINIMIZE%.wav"
+HKCU,%KEY_DEFSCH%\RestoreDown\Musica0,,,"%25%\media\%MUSICA_RESTOREDOWN%.wav"
+HKCU,%KEY_DEFSCH%\RestoreUp\Musica0,,,"%25%\media\%MUSICA_RESTOREUP%.wav"
+HKCU,%KEY_DEFSCH%\AppGPFault\Musica0,,,"%25%\media\%MUSICA_ERROR%.wav"
+HKCU,%KEY_DEFSCH%\MenuCommand\Musica0,,,"%25%\media\%MUSICA_MENUCOMMAND%.wav"
+HKCU,%KEY_DEFSCH%\MenuPopup\Musica0,,,"%25%\media\%MUSICA_MENUPOPUP%.wav"
+[MmoptMusicaPerUser]
+AddReg = musica.reg.hkcu
+[musica.pui]
+GUID = "MmoptMusicaPerUser"
+DisplayName = %PUI_DESC_MMOPT%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection MmoptMusicaPerUser 64 %17%\mmopt.inf"
+DontAsk = 2
+[scheme.remove.reg]
+HKLM,%KEY_OPTIONAL%\Schemes,Installed,,"0"
+[musica.remove.reg]
+HKLM,%KEY_DEL%\Musica,,,"%25%\media"
+HKLM,%KEY_DEL%\Musica,musicare.wav,,"%MUSICA_RECYCLE%.wav"
+HKLM,%KEY_DEL%\Musica,musicade.wav,,"%MUSICA_DEFAULT%.wav"
+HKLM,%KEY_DEL%\Musica,musicawi.wav,,"%MUSICA_WINDOWSSTART%.wav"
+HKLM,%KEY_DEL%\Musica,musica~1.wav,,"%MUSICA_WINDOWSEXIT%.wav"
+HKLM,%KEY_DEL%\Musica,musicacr.wav,,"%MUSICA_CRITICALSTOP%.wav"
+HKLM,%KEY_DEL%\Musica,musicaqu.wav,,"%MUSICA_QUESTION%.wav"
+HKLM,%KEY_DEL%\Musica,musicaex.wav,,"%MUSICA_EXCLAMATION%.wav"
+HKLM,%KEY_DEL%\Musica,musicaas.wav,,"%MUSICA_ASTERISK%.wav"
+HKLM,%KEY_DEL%\Musica,musicaop.wav,,"%MUSICA_OPEN%.wav"
+HKLM,%KEY_DEL%\Musica,musicacl.wav,,"%MUSICA_CLOSE%.wav"
+HKLM,%KEY_DEL%\Musica,musicama.wav,,"%MUSICA_MAXIMIZE%.wav"
+HKLM,%KEY_DEL%\Musica,musicami.wav,,"%MUSICA_MINIMIZE%.wav"
+HKLM,%KEY_DEL%\Musica,musica~3.wav,,"%MUSICA_RESTOREDOWN%.wav"
+HKLM,%KEY_DEL%\Musica,musica~4.wav,,"%MUSICA_RESTOREUP%.wav"
+HKLM,%KEY_DEL%\Musica,musicaer.wav,,"%MUSICA_ERROR%.wav"
+HKLM,%KEY_DEL%\Musica,musicame.wav,,"%MUSICA_MENUCOMMAND%.wav"
+HKLM,%KEY_DEL%\Musica,musica~2.wav,,"%MUSICA_MENUPOPUP%.wav"
+HKLM,%KEY_DEL%\Musica,musica~5.wav,,"%MUSICA_RECYCLE%.wav"
+HKLM,%KEY_DEL%\Musica,musica~6.wav,,"%MUSICA_DEFAULT%.wav"
+HKLM,%KEY_DEL%\Musica,musica~7.wav,,"%MUSICA_WINDOWSSTART%.wav"
+HKLM,%KEY_DEL%\Musica,musica~8.wav,,"%MUSICA_WINDOWSEXIT%.wav"
+HKLM,%KEY_DEL%\Musica,musica~1.wav,,"%MUSICA_CRITICALSTOP%.wav"
+HKLM,%KEY_DEL%\Musica,musica~9.wav,,"%MUSICA_QUESTION%.wav"
+HKLM,%KEY_DEL%\Musica,music~10.wav,,"%MUSICA_EXCLAMATION%.wav"
+HKLM,%KEY_DEL%\Musica,music~11.wav,,"%MUSICA_ASTERISK%.wav"
+HKLM,%KEY_DEL%\Musica,music~12.wav,,"%MUSICA_OPEN%.wav"
+HKLM,%KEY_DEL%\Musica,music~13.wav,,"%MUSICA_CLOSE%.wav"
+HKLM,%KEY_DEL%\Musica,music~14.wav,,"%MUSICA_MAXIMIZE%.wav"
+HKLM,%KEY_DEL%\Musica,music~15.wav,,"%MUSICA_MINIMIZE%.wav"
+HKLM,%KEY_DEL%\Musica,music~16.wav,,"%MUSICA_RESTOREDOWN%.wav"
+HKLM,%KEY_DEL%\Musica,musica~3.wav,,"%MUSICA_RESTOREUP%.wav"
+HKLM,%KEY_DEL%\Musica,musica~4.wav,,"%MUSICA_ERROR%.wav"
+HKLM,%KEY_DEL%\Musica,music~17.wav,,"%MUSICA_MENUCOMMAND%.wav"
+HKLM,%KEY_DEL%\Musica,music~18.wav,,"%MUSICA_MENUPOPUP%.wav"
+HKLM,%KEY_DEL%\Musica,musicare.wav,,musicare.wav
+HKLM,%KEY_DEL%\Musica,musicade.wav,,musicade.wav
+HKLM,%KEY_DEL%\Musica,musicawi.wav,,musicawi.wav
+HKLM,%KEY_DEL%\Musica,musica~1.wav,,musica~1.wav
+HKLM,%KEY_DEL%\Musica,musicacr.wav,,musicacr.wav
+HKLM,%KEY_DEL%\Musica,musicaqu.wav,,musicaqu.wav
+HKLM,%KEY_DEL%\Musica,musicaex.wav,,musicaex.wav
+HKLM,%KEY_DEL%\Musica,musicaas.wav,,musicaas.wav
+HKLM,%KEY_DEL%\Musica,musicaop.wav,,musicaop.wav
+HKLM,%KEY_DEL%\Musica,musicacl.wav,,musicacl.wav
+HKLM,%KEY_DEL%\Musica,musicama.wav,,musicama.wav
+HKLM,%KEY_DEL%\Musica,musicami.wav,,musicami.wav
+HKLM,%KEY_DEL%\Musica,musica~3.wav,,musica~3.wav
+HKLM,%KEY_DEL%\Musica,musica~4.wav,,musica~4.wav
+HKLM,%KEY_DEL%\Musica,musicaer.wav,,musicaer.wav
+HKLM,%KEY_DEL%\Musica,musicame.wav,,musicame.wav
+HKLM,%KEY_DEL%\Musica,musica~2.wav,,musica~2.wav
+[musica.remove.DelReg]
+HKCU,AppEvents\Schemes\Names\Musica0
+HKCU,AppEvents\Schemes\Apps\Explorer\EmptyRecycleBin\Musica0
+HKCU,%KEY_DEFSCH%\.Default\Musica0
+HKCU,%KEY_DEFSCH%\SystemStart\Musica0
+HKCU,%KEY_DEFSCH%\SystemExit\Musica0
+HKCU,%KEY_DEFSCH%\SystemHand\Musica0
+HKCU,%KEY_DEFSCH%\SystemQuestion\Musica0
+HKCU,%KEY_DEFSCH%\SystemExclamation\Musica0
+HKCU,%KEY_DEFSCH%\SystemAsterisk\Musica0
+HKCU,%KEY_DEFSCH%\Open\Musica0
+HKCU,%KEY_DEFSCH%\Close\Musica0
+HKCU,%KEY_DEFSCH%\Maximize\Musica0
+HKCU,%KEY_DEFSCH%\Minimize\Musica0
+HKCU,%KEY_DEFSCH%\RestoreDown\Musica0
+HKCU,%KEY_DEFSCH%\RestoreUp\Musica0
+HKCU,%KEY_DEFSCH%\AppGPFault\Musica0
+HKCU,%KEY_DEFSCH%\MenuCommand\Musica0
+HKCU,%KEY_DEFSCH%\MenuPopup\Musica0
+[jungle.files]
+jungleas.wav
+junglecl.wav
+junglecr.wav
+junglede.wav
+jungleer.wav
+jungleex.wav
+junglema.wav
+jungleme.wav
+junglemi.wav
+jungleop.wav
+junglequ.wav
+junglere.wav
+junglewi.wav
+junglewe.wav
+junglemp.wav
+junglerd.wav
+jungleru.wav
+[jungle.reg]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,MMCheckForOFN,,"Rundll32.exe mmsys.cpl,mmseRunOnce CHECK_OFN"
+HKLM,%KEY_RENAME%\Jungle,,,"%25%\media"
+HKLM,%KEY_RENAME%\Jungle,junglere.wav,,"%JUNGLE_RECYCLE%.wav"
+HKLM,%KEY_RENAME%\Jungle,junglede.wav,,"%JUNGLE_DEFAULT%.wav"
+HKLM,%KEY_RENAME%\Jungle,junglewi.wav,,"%JUNGLE_WINDOWSSTART%.wav"
+HKLM,%KEY_RENAME%\Jungle,junglewe.wav,,"%JUNGLE_WINDOWSEXIT%.wav"
+HKLM,%KEY_RENAME%\Jungle,junglecr.wav,,"%JUNGLE_CRITICALSTOP%.wav"
+HKLM,%KEY_RENAME%\Jungle,junglequ.wav,,"%JUNGLE_QUESTION%.wav"
+HKLM,%KEY_RENAME%\Jungle,jungleex.wav,,"%JUNGLE_EXCLAMATION%.wav"
+HKLM,%KEY_RENAME%\Jungle,jungleas.wav,,"%JUNGLE_ASTERISK%.wav"
+HKLM,%KEY_RENAME%\Jungle,jungleop.wav,,"%JUNGLE_OPEN%.wav"
+HKLM,%KEY_RENAME%\Jungle,junglecl.wav,,"%JUNGLE_CLOSE%.wav"
+HKLM,%KEY_RENAME%\Jungle,junglema.wav,,"%JUNGLE_MAXIMIZE%.wav"
+HKLM,%KEY_RENAME%\Jungle,junglemi.wav,,"%JUNGLE_MINIMIZE%.wav"
+HKLM,%KEY_RENAME%\Jungle,junglerd.wav,,"%JUNGLE_RESTOREDOWN%.wav"
+HKLM,%KEY_RENAME%\Jungle,jungleru.wav,,"%JUNGLE_RESTOREUP%.wav"
+HKLM,%KEY_RENAME%\Jungle,jungleer.wav,,"%JUNGLE_ERROR%.wav"
+HKLM,%KEY_RENAME%\Jungle,jungleme.wav,,"%JUNGLE_MENUCOMMAND%.wav"
+HKLM,%KEY_RENAME%\Jungle,junglemp.wav,,"%JUNGLE_MENUPOPUP%.wav"
+[jungle.reg.hkcu]
+HKCU,AppEvents\Schemes\Names\Jungle0,,,"%V_JUNGLE%"
+HKCU,AppEvents\Schemes\Apps\Explorer,,,"%V_EXPLORER%"
+HKCU,AppEvents\Schemes\Apps\Explorer\EmptyRecycleBin\Jungle0,,,%25%\media\%JUNGLE_RECYCLE%.wav
+HKCU,%KEY_DEFSCH%\.Default\Jungle0,,,"%25%\media\%JUNGLE_DEFAULT%.wav"
+HKCU,%KEY_DEFSCH%\SystemStart\Jungle0,,,"%25%\media\%JUNGLE_WINDOWSSTART%.wav"
+HKCU,%KEY_DEFSCH%\SystemExit\Jungle0,,,"%25%\media\%JUNGLE_WINDOWSEXIT%.wav"
+HKCU,%KEY_DEFSCH%\SystemHand\Jungle0,,,"%25%\media\%JUNGLE_CRITICALSTOP%.wav"
+HKCU,%KEY_DEFSCH%\SystemQuestion\Jungle0,,,"%25%\media\%JUNGLE_QUESTION%.wav"
+HKCU,%KEY_DEFSCH%\SystemExclamation\Jungle0,,,"%25%\media\%JUNGLE_EXCLAMATION%.wav"
+HKCU,%KEY_DEFSCH%\SystemAsterisk\Jungle0,,,"%25%\media\%JUNGLE_ASTERISK%.wav"
+HKCU,%KEY_DEFSCH%\Open\Jungle0,,,
+HKCU,%KEY_DEFSCH%\Close\Jungle0,,,
+HKCU,%KEY_DEFSCH%\Maximize\Jungle0,,,"%25%\media\%JUNGLE_MAXIMIZE%.wav"
+HKCU,%KEY_DEFSCH%\Minimize\Jungle0,,,"%25%\media\%JUNGLE_MINIMIZE%.wav"
+HKCU,%KEY_DEFSCH%\RestoreDown\Jungle0,,,"%25%\media\%JUNGLE_RESTOREDOWN%.wav"
+HKCU,%KEY_DEFSCH%\RestoreUp\Jungle0,,,"%25%\media\%JUNGLE_RESTOREUP%.wav"
+HKCU,%KEY_DEFSCH%\AppGPFault\Jungle0,,,"%25%\media\%JUNGLE_ERROR%.wav"
+HKCU,%KEY_DEFSCH%\MenuCommand\Jungle0,,,"%25%\media\%JUNGLE_MENUCOMMAND%.wav"
+HKCU,%KEY_DEFSCH%\MenuPopup\Jungle0,,,"%25%\media\%JUNGLE_MENUPOPUP%.wav"
+[MmoptJunglePerUser]
+AddReg = jungle.reg.hkcu
+[jungle.pui]
+GUID = "MmoptJunglePerUser"
+DisplayName = %PUI_DESC_MMOPT%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection MmoptJunglePerUser 64 %17%\mmopt.inf"
+DontAsk = 2
+[jungle.remove.reg]
+HKLM,%KEY_DEL%\Jungle,,,"%25%\media"
+HKLM,%KEY_DEL%\Jungle,junglere.wav,,"%JUNGLE_RECYCLE%.wav"
+HKLM,%KEY_DEL%\Jungle,junglede.wav,,"%JUNGLE_DEFAULT%.wav"
+HKLM,%KEY_DEL%\Jungle,junglewi.wav,,"%JUNGLE_WINDOWSSTART%.wav"
+HKLM,%KEY_DEL%\Jungle,junglewe.wav,,"%JUNGLE_WINDOWSEXIT%.wav"
+HKLM,%KEY_DEL%\Jungle,junglecr.wav,,"%JUNGLE_CRITICALSTOP%.wav"
+HKLM,%KEY_DEL%\Jungle,junglequ.wav,,"%JUNGLE_QUESTION%.wav"
+HKLM,%KEY_DEL%\Jungle,jungleex.wav,,"%JUNGLE_EXCLAMATION%.wav"
+HKLM,%KEY_DEL%\Jungle,jungleas.wav,,"%JUNGLE_ASTERISK%.wav"
+HKLM,%KEY_DEL%\Jungle,jungleop.wav,,"%JUNGLE_OPEN%.wav"
+HKLM,%KEY_DEL%\Jungle,junglecl.wav,,"%JUNGLE_CLOSE%.wav"
+HKLM,%KEY_DEL%\Jungle,junglema.wav,,"%JUNGLE_MAXIMIZE%.wav"
+HKLM,%KEY_DEL%\Jungle,junglemi.wav,,"%JUNGLE_MINIMIZE%.wav"
+HKLM,%KEY_DEL%\Jungle,junglerd.wav,,"%JUNGLE_RESTOREDOWN%.wav"
+HKLM,%KEY_DEL%\Jungle,jungleru.wav,,"%JUNGLE_RESTOREUP%.wav"
+HKLM,%KEY_DEL%\Jungle,jungleer.wav,,"%JUNGLE_ERROR%.wav"
+HKLM,%KEY_DEL%\Jungle,jungleme.wav,,"%JUNGLE_MENUCOMMAND%.wav"
+HKLM,%KEY_DEL%\Jungle,junglemp.wav,,"%JUNGLE_MENUPOPUP%.wav"
+HKLM,%KEY_DEL%\Jungle,jungle~1.wav,,"%JUNGLE_RECYCLE%.wav"
+HKLM,%KEY_DEL%\Jungle,jungle~2.wav,,"%JUNGLE_DEFAULT%.wav"
+HKLM,%KEY_DEL%\Jungle,jungle~3.wav,,"%JUNGLE_WINDOWSSTART%.wav"
+HKLM,%KEY_DEL%\Jungle,jungle~4.wav,,"%JUNGLE_WINDOWSEXIT%.wav"
+HKLM,%KEY_DEL%\Jungle,jungle~5.wav,,"%JUNGLE_CRITICALSTOP%.wav"
+HKLM,%KEY_DEL%\Jungle,jungle~6.wav,,"%JUNGLE_QUESTION%.wav"
+HKLM,%KEY_DEL%\Jungle,jungle~7.wav,,"%JUNGLE_EXCLAMATION%.wav"
+HKLM,%KEY_DEL%\Jungle,jungle~8.wav,,"%JUNGLE_ASTERISK%.wav"
+HKLM,%KEY_DEL%\Jungle,jungle~9.wav,,"%JUNGLE_OPEN%.wav"
+HKLM,%KEY_DEL%\Jungle,jungl~10.wav,,"%JUNGLE_CLOSE%.wav"
+HKLM,%KEY_DEL%\Jungle,jungl~11.wav,,"%JUNGLE_MAXIMIZE%.wav"
+HKLM,%KEY_DEL%\Jungle,jungl~12.wav,,"%JUNGLE_MINIMIZE%.wav"
+HKLM,%KEY_DEL%\Jungle,jungl~13.wav,,"%JUNGLE_RESTOREDOWN%.wav"
+HKLM,%KEY_DEL%\Jungle,jungl~14.wav,,"%JUNGLE_RESTOREUP%.wav"
+HKLM,%KEY_DEL%\Jungle,jungl~15.wav,,"%JUNGLE_ERROR%.wav"
+HKLM,%KEY_DEL%\Jungle,jungl~16.wav,,"%JUNGLE_MENUCOMMAND%.wav"
+HKLM,%KEY_DEL%\Jungle,jungl~17.wav,,"%JUNGLE_MENUPOPUP%.wav"
+HKLM,%KEY_DEL%\Jungle,junglewe.wav,,junglewe.wav
+HKLM,%KEY_DEL%\Jungle,junglerd.wav,,junglerd.wav
+HKLM,%KEY_DEL%\Jungle,jungleru.wav,,jungleru.wav
+HKLM,%KEY_DEL%\Jungle,junglemp.wav,,junglemp.wav
+HKLM,%KEY_DEL%\Jungle,junglere.wav,,junglere.wav
+HKLM,%KEY_DEL%\Jungle,junglede.wav,,junglede.wav
+HKLM,%KEY_DEL%\Jungle,junglewi.wav,,junglewi.wav
+HKLM,%KEY_DEL%\Jungle,junglecr.wav,,junglecr.wav
+HKLM,%KEY_DEL%\Jungle,junglequ.wav,,junglequ.wav
+HKLM,%KEY_DEL%\Jungle,jungleex.wav,,jungleex.wav
+HKLM,%KEY_DEL%\Jungle,jungleas.wav,,jungleas.wav
+HKLM,%KEY_DEL%\Jungle,jungleop.wav,,jungleop.wav
+HKLM,%KEY_DEL%\Jungle,junglecl.wav,,junglecl.wav
+HKLM,%KEY_DEL%\Jungle,junglema.wav,,junglema.wav
+HKLM,%KEY_DEL%\Jungle,junglemi.wav,,junglemi.wav
+HKLM,%KEY_DEL%\Jungle,jungleer.wav,,jungleer.wav
+HKLM,%KEY_DEL%\Jungle,jungleme.wav,,jungleme.wav
+[jungle.remove.DelReg]
+HKCU,AppEvents\Schemes\Names\Jungle0
+HKCU,AppEvents\Schemes\Apps\Explorer\EmptyRecycleBin\Jungle0
+HKCU,%KEY_DEFSCH%\.Default\Jungle0
+HKCU,%KEY_DEFSCH%\SystemStart\Jungle0
+HKCU,%KEY_DEFSCH%\SystemExit\Jungle0
+HKCU,%KEY_DEFSCH%\SystemHand\Jungle0
+HKCU,%KEY_DEFSCH%\SystemQuestion\Jungle0
+HKCU,%KEY_DEFSCH%\SystemExclamation\Jungle0
+HKCU,%KEY_DEFSCH%\SystemAsterisk\Jungle0
+HKCU,%KEY_DEFSCH%\Open\Jungle0
+HKCU,%KEY_DEFSCH%\Close\Jungle0
+HKCU,%KEY_DEFSCH%\Maximize\Jungle0
+HKCU,%KEY_DEFSCH%\Minimize\Jungle0
+HKCU,%KEY_DEFSCH%\RestoreDown\Jungle0
+HKCU,%KEY_DEFSCH%\RestoreUp\Jungle0
+HKCU,%KEY_DEFSCH%\AppGPFault\Jungle0
+HKCU,%KEY_DEFSCH%\MenuCommand\Jungle0
+HKCU,%KEY_DEFSCH%\MenuPopup\Jungle0
+[robotz.files]
+robotzas.wav
+robotzcl.wav
+robotzcr.wav
+robotzde.wav
+robotzer.wav
+robotzex.wav
+robotzma.wav
+robotzme.wav
+robotzmi.wav
+robotzop.wav
+robotzqu.wav
+robotzre.wav
+robotzwi.wav
+robotz~1.wav
+robotz~2.wav
+robotz~3.wav
+robotz~4.wav
+[robotz.reg]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,MMCheckForOFN,,"Rundll32.exe mmsys.cpl,mmseRunOnce CHECK_OFN"
+HKLM,%KEY_RENAME%\Robotz,,,"%25%\media"
+HKLM,%KEY_RENAME%\Robotz,robotzre.wav,,"%ROBOTZ_RECYCLE%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotzde.wav,,"%ROBOTZ_DEFAULT%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotzwi.wav,,"%ROBOTZ_WINDOWSSTART%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotz~1.wav,,"%ROBOTZ_WINDOWSEXIT%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotzcr.wav,,"%ROBOTZ_CRITICALSTOP%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotzqu.wav,,"%ROBOTZ_QUESTION%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotzex.wav,,"%ROBOTZ_EXCLAMATION%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotzas.wav,,"%ROBOTZ_ASTERISK%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotzop.wav,,"%ROBOTZ_OPEN%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotzcl.wav,,"%ROBOTZ_CLOSE%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotzma.wav,,"%ROBOTZ_MAXIMIZE%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotzmi.wav,,"%ROBOTZ_MINIMIZE%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotz~3.wav,,"%ROBOTZ_RESTOREDOWN%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotz~4.wav,,"%ROBOTZ_RESTOREUP%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotzer.wav,,"%ROBOTZ_ERROR%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotzme.wav,,"%ROBOTZ_MENUCOMMAND%.wav"
+HKLM,%KEY_RENAME%\Robotz,robotz~2.wav,,"%ROBOTZ_MENUPOPUP%.wav"
+[robotz.reg.hkcu]
+HKCU,AppEvents\Schemes\Names\Robotz0,,,"%V_ROBOTZ%"
+HKCU,AppEvents\Schemes\Apps\Explorer,,,"%V_EXPLORER%"
+HKCU,AppEvents\Schemes\Apps\Explorer\EmptyRecycleBin\Robotz0,,,%25%\media\%ROBOTZ_RECYCLE%.wav
+HKCU,%KEY_DEFSCH%\.Default\Robotz0,,,"%25%\media\%ROBOTZ_DEFAULT%.wav"
+HKCU,%KEY_DEFSCH%\SystemStart\Robotz0,,,"%25%\media\%ROBOTZ_WINDOWSSTART%.wav"
+HKCU,%KEY_DEFSCH%\SystemExit\Robotz0,,,"%25%\media\%ROBOTZ_WINDOWSEXIT%.wav"
+HKCU,%KEY_DEFSCH%\SystemHand\Robotz0,,,"%25%\media\%ROBOTZ_CRITICALSTOP%.wav"
+HKCU,%KEY_DEFSCH%\SystemQuestion\Robotz0,,,"%25%\media\%ROBOTZ_QUESTION%.wav"
+HKCU,%KEY_DEFSCH%\SystemExclamation\Robotz0,,,"%25%\media\%ROBOTZ_EXCLAMATION%.wav"
+HKCU,%KEY_DEFSCH%\SystemAsterisk\Robotz0,,,"%25%\media\%ROBOTZ_ASTERISK%.wav"
+HKCU,%KEY_DEFSCH%\Open\Robotz0,,,
+HKCU,%KEY_DEFSCH%\Close\Robotz0,,,
+HKCU,%KEY_DEFSCH%\Maximize\Robotz0,,,"%25%\media\%ROBOTZ_MAXIMIZE%.wav"
+HKCU,%KEY_DEFSCH%\Minimize\Robotz0,,,"%25%\media\%ROBOTZ_MINIMIZE%.wav"
+HKCU,%KEY_DEFSCH%\RestoreDown\Robotz0,,,"%25%\media\%ROBOTZ_RESTOREDOWN%.wav"
+HKCU,%KEY_DEFSCH%\RestoreUp\Robotz0,,,"%25%\media\%ROBOTZ_RESTOREUP%.wav"
+HKCU,%KEY_DEFSCH%\AppGPFault\Robotz0,,,"%25%\media\%ROBOTZ_ERROR%.wav"
+HKCU,%KEY_DEFSCH%\MenuCommand\Robotz0,,,"%25%\media\%ROBOTZ_MENUCOMMAND%.wav"
+HKCU,%KEY_DEFSCH%\MenuPopup\Robotz0,,,"%25%\media\%ROBOTZ_MENUPOPUP%.wav"
+[MmoptRobotzPerUser]
+AddReg = robotz.reg.hkcu
+[robotz.pui]
+GUID = "MmoptRobotzPerUser"
+DisplayName = %PUI_DESC_MMOPT%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection MmoptRobotzPerUser 64 %17%\mmopt.inf"
+DontAsk = 2
+[robotz.remove.reg]
+HKLM,%KEY_DEL%\Robotz,,,"%25%\media"
+HKLM,%KEY_DEL%\Robotz,robotzre.wav,,"%ROBOTZ_RECYCLE%.wav"
+HKLM,%KEY_DEL%\Robotz,robotzde.wav,,"%ROBOTZ_DEFAULT%.wav"
+HKLM,%KEY_DEL%\Robotz,robotzwi.wav,,"%ROBOTZ_WINDOWSSTART%.wav"
+HKLM,%KEY_DEL%\Robotz,robotz~1.wav,,"%ROBOTZ_WINDOWSEXIT%.wav"
+HKLM,%KEY_DEL%\Robotz,robotzcr.wav,,"%ROBOTZ_CRITICALSTOP%.wav"
+HKLM,%KEY_DEL%\Robotz,robotzqu.wav,,"%ROBOTZ_QUESTION%.wav"
+HKLM,%KEY_DEL%\Robotz,robotzex.wav,,"%ROBOTZ_EXCLAMATION%.wav"
+HKLM,%KEY_DEL%\Robotz,robotzas.wav,,"%ROBOTZ_ASTERISK%.wav"
+HKLM,%KEY_DEL%\Robotz,robotzop.wav,,"%ROBOTZ_OPEN%.wav"
+HKLM,%KEY_DEL%\Robotz,robotzcl.wav,,"%ROBOTZ_CLOSE%.wav"
+HKLM,%KEY_DEL%\Robotz,robotzma.wav,,"%ROBOTZ_MAXIMIZE%.wav"
+HKLM,%KEY_DEL%\Robotz,robotzmi.wav,,"%ROBOTZ_MINIMIZE%.wav"
+HKLM,%KEY_DEL%\Robotz,robotz~3.wav,,"%ROBOTZ_RESTOREDOWN%.wav"
+HKLM,%KEY_DEL%\Robotz,robotz~4.wav,,"%ROBOTZ_RESTOREUP%.wav"
+HKLM,%KEY_DEL%\Robotz,robotzer.wav,,"%ROBOTZ_ERROR%.wav"
+HKLM,%KEY_DEL%\Robotz,robotzme.wav,,"%ROBOTZ_MENUCOMMAND%.wav"
+HKLM,%KEY_DEL%\Robotz,robotz~2.wav,,"%ROBOTZ_MENUPOPUP%.wav"
+HKLM,%KEY_DEL%\Robotz,robotz~5.wav,,"%ROBOTZ_RECYCLE%.wav"
+HKLM,%KEY_DEL%\Robotz,robotz~6.wav,,"%ROBOTZ_DEFAULT%.wav"
+HKLM,%KEY_DEL%\Robotz,robotz~7.wav,,"%ROBOTZ_WINDOWSSTART%.wav"
+HKLM,%KEY_DEL%\Robotz,robotz~8.wav,,"%ROBOTZ_WINDOWSEXIT%.wav"
+HKLM,%KEY_DEL%\Robotz,robotz~1.wav,,"%ROBOTZ_CRITICALSTOP%.wav"
+HKLM,%KEY_DEL%\Robotz,robotz~9.wav,,"%ROBOTZ_QUESTION%.wav"
+HKLM,%KEY_DEL%\Robotz,robot~10.wav,,"%ROBOTZ_EXCLAMATION%.wav"
+HKLM,%KEY_DEL%\Robotz,robot~11.wav,,"%ROBOTZ_ASTERISK%.wav"
+HKLM,%KEY_DEL%\Robotz,robot~12.wav,,"%ROBOTZ_OPEN%.wav"
+HKLM,%KEY_DEL%\Robotz,robot~13.wav,,"%ROBOTZ_CLOSE%.wav"
+HKLM,%KEY_DEL%\Robotz,robot~14.wav,,"%ROBOTZ_MAXIMIZE%.wav"
+HKLM,%KEY_DEL%\Robotz,robot~15.wav,,"%ROBOTZ_MINIMIZE%.wav"
+HKLM,%KEY_DEL%\Robotz,robot~16.wav,,"%ROBOTZ_RESTOREDOWN%.wav"
+HKLM,%KEY_DEL%\Robotz,robotz~3.wav,,"%ROBOTZ_RESTOREUP%.wav"
+HKLM,%KEY_DEL%\Robotz,robotz~4.wav,,"%ROBOTZ_ERROR%.wav"
+HKLM,%KEY_DEL%\Robotz,robot~17.wav,,"%ROBOTZ_MENUCOMMAND%.wav"
+HKLM,%KEY_DEL%\Robotz,robot~18.wav,,"%ROBOTZ_MENUPOPUP%.wav"
+HKLM,%KEY_DEL%\Robotz,robotzre.wav,,robotzre.wav
+HKLM,%KEY_DEL%\Robotz,robotzde.wav,,robotzde.wav
+HKLM,%KEY_DEL%\Robotz,robotzwi.wav,,robotzwi.wav
+HKLM,%KEY_DEL%\Robotz,robotz~1.wav,,robotz~1.wav
+HKLM,%KEY_DEL%\Robotz,robotzcr.wav,,robotzcr.wav
+HKLM,%KEY_DEL%\Robotz,robotzqu.wav,,robotzqu.wav
+HKLM,%KEY_DEL%\Robotz,robotzex.wav,,robotzex.wav
+HKLM,%KEY_DEL%\Robotz,robotzas.wav,,robotzas.wav
+HKLM,%KEY_DEL%\Robotz,robotzop.wav,,robotzop.wav
+HKLM,%KEY_DEL%\Robotz,robotzcl.wav,,robotzcl.wav
+HKLM,%KEY_DEL%\Robotz,robotzma.wav,,robotzma.wav
+HKLM,%KEY_DEL%\Robotz,robotzmi.wav,,robotzmi.wav
+HKLM,%KEY_DEL%\Robotz,robotz~3.wav,,robotz~3.wav
+HKLM,%KEY_DEL%\Robotz,robotz~4.wav,,robotz~4.wav
+HKLM,%KEY_DEL%\Robotz,robotzer.wav,,robotzer.wav
+HKLM,%KEY_DEL%\Robotz,robotzme.wav,,robotzme.wav
+HKLM,%KEY_DEL%\Robotz,robotz~2.wav,,robotz~2.wav
+[robotz.remove.DelReg]
+HKCU,AppEvents\Schemes\Names\Robotz0
+HKCU,AppEvents\Schemes\Apps\Explorer\EmptyRecycleBin\Robotz0
+HKCU,%KEY_DEFSCH%\.Default\Robotz0
+HKCU,%KEY_DEFSCH%\SystemStart\Robotz0
+HKCU,%KEY_DEFSCH%\SystemExit\Robotz0
+HKCU,%KEY_DEFSCH%\SystemHand\Robotz0
+HKCU,%KEY_DEFSCH%\SystemQuestion\Robotz0
+HKCU,%KEY_DEFSCH%\SystemExclamation\Robotz0
+HKCU,%KEY_DEFSCH%\SystemAsterisk\Robotz0
+HKCU,%KEY_DEFSCH%\Open\Robotz0
+HKCU,%KEY_DEFSCH%\Close\Robotz0
+HKCU,%KEY_DEFSCH%\Maximize\Robotz0
+HKCU,%KEY_DEFSCH%\Minimize\Robotz0
+HKCU,%KEY_DEFSCH%\RestoreDown\Robotz0
+HKCU,%KEY_DEFSCH%\RestoreUp\Robotz0
+HKCU,%KEY_DEFSCH%\AppGPFault\Robotz0
+HKCU,%KEY_DEFSCH%\MenuCommand\Robotz0
+HKCU,%KEY_DEFSCH%\MenuPopup\Robotz0
+[utopia.files]
+utopiaas.wav
+utopiacl.wav
+utopiacr.wav
+utopiade.wav
+utopiaer.wav
+utopiaex.wav
+utopiama.wav
+utopiame.wav
+utopiami.wav
+utopiaop.wav
+utopiaqu.wav
+utopiare.wav
+utopiawi.wav
+utopia~1.wav
+utopia~2.wav
+utopia~3.wav
+utopia~4.wav
+[utopia.reg]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,MMCheckForOFN,,"Rundll32.exe mmsys.cpl,mmseRunOnce CHECK_OFN"
+HKLM,%KEY_RENAME%\Utopia,,,"%25%\media"
+HKLM,%KEY_RENAME%\Utopia,utopiare.wav,,"%UTOPIA_RECYCLE%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopiade.wav,,"%UTOPIA_DEFAULT%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopiawi.wav,,"%UTOPIA_WINDOWSSTART%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopia~1.wav,,"%UTOPIA_WINDOWSEXIT%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopiacr.wav,,"%UTOPIA_CRITICALSTOP%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopiaqu.wav,,"%UTOPIA_QUESTION%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopiaex.wav,,"%UTOPIA_EXCLAMATION%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopiaas.wav,,"%UTOPIA_ASTERISK%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopiaop.wav,,"%UTOPIA_OPEN%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopiacl.wav,,"%UTOPIA_CLOSE%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopiama.wav,,"%UTOPIA_MAXIMIZE%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopiami.wav,,"%UTOPIA_MINIMIZE%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopia~3.wav,,"%UTOPIA_RESTOREDOWN%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopia~4.wav,,"%UTOPIA_RESTOREUP%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopiaer.wav,,"%UTOPIA_ERROR%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopiame.wav,,"%UTOPIA_MENUCOMMAND%.wav"
+HKLM,%KEY_RENAME%\Utopia,utopia~2.wav,,"%UTOPIA_MENUPOPUP%.wav"
+[utopia.reg.hkcu]
+HKCU,AppEvents\Schemes\Names\Utopia0,,,"%V_UTOPIA%"
+HKCU,AppEvents\Schemes\Apps\Explorer,,,"%V_EXPLORER%"
+HKCU,AppEvents\Schemes\Apps\Explorer\EmptyRecycleBin\Utopia0,,,%25%\media\%UTOPIA_RECYCLE%.wav
+HKCU,%KEY_DEFSCH%\.Default\Utopia0,,,"%25%\media\%UTOPIA_DEFAULT%.wav"
+HKCU,%KEY_DEFSCH%\SystemStart\Utopia0,,,"%25%\media\%UTOPIA_WINDOWSSTART%.wav"
+HKCU,%KEY_DEFSCH%\SystemExit\Utopia0,,,"%25%\media\%UTOPIA_WINDOWSEXIT%.wav"
+HKCU,%KEY_DEFSCH%\SystemHand\Utopia0,,,"%25%\media\%UTOPIA_CRITICALSTOP%.wav"
+HKCU,%KEY_DEFSCH%\SystemQuestion\Utopia0,,,"%25%\media\%UTOPIA_QUESTION%.wav"
+HKCU,%KEY_DEFSCH%\SystemExclamation\Utopia0,,,"%25%\media\%UTOPIA_EXCLAMATION%.wav"
+HKCU,%KEY_DEFSCH%\SystemAsterisk\Utopia0,,,"%25%\media\%UTOPIA_ASTERISK%.wav"
+HKCU,%KEY_DEFSCH%\Open\Utopia0,,,
+HKCU,%KEY_DEFSCH%\Close\Utopia0,,,
+HKCU,%KEY_DEFSCH%\Maximize\Utopia0,,,"%25%\media\%UTOPIA_MAXIMIZE%.wav"
+HKCU,%KEY_DEFSCH%\Minimize\Utopia0,,,"%25%\media\%UTOPIA_MINIMIZE%.wav"
+HKCU,%KEY_DEFSCH%\RestoreDown\Utopia0,,,"%25%\media\%UTOPIA_RESTOREDOWN%.wav"
+HKCU,%KEY_DEFSCH%\RestoreUp\Utopia0,,,"%25%\media\%UTOPIA_RESTOREUP%.wav"
+HKCU,%KEY_DEFSCH%\AppGPFault\Utopia0,,,"%25%\media\%UTOPIA_ERROR%.wav"
+HKCU,%KEY_DEFSCH%\MenuCommand\Utopia0,,,"%25%\media\%UTOPIA_MENUCOMMAND%.wav"
+HKCU,%KEY_DEFSCH%\MenuPopup\Utopia0,,,"%25%\media\%UTOPIA_MENUPOPUP%.wav"
+[MmoptUtopiaPerUser]
+AddReg = utopia.reg.hkcu
+[utopia.pui]
+GUID = "MmoptUtopiaPerUser"
+DisplayName = %PUI_DESC_MMOPT%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection MmoptUtopiaPerUser 64 %17%\mmopt.inf"
+DontAsk = 2
+[utopia.remove.reg]
+HKLM,%KEY_DEL%\Utopia,,,"%25%\media"
+HKLM,%KEY_DEL%\Utopia,utopiare.wav,,"%UTOPIA_RECYCLE%.wav"
+HKLM,%KEY_DEL%\Utopia,utopiade.wav,,"%UTOPIA_DEFAULT%.wav"
+HKLM,%KEY_DEL%\Utopia,utopiawi.wav,,"%UTOPIA_WINDOWSSTART%.wav"
+HKLM,%KEY_DEL%\Utopia,utopia~1.wav,,"%UTOPIA_WINDOWSEXIT%.wav"
+HKLM,%KEY_DEL%\Utopia,utopiacr.wav,,"%UTOPIA_CRITICALSTOP%.wav"
+HKLM,%KEY_DEL%\Utopia,utopiaqu.wav,,"%UTOPIA_QUESTION%.wav"
+HKLM,%KEY_DEL%\Utopia,utopiaex.wav,,"%UTOPIA_EXCLAMATION%.wav"
+HKLM,%KEY_DEL%\Utopia,utopiaas.wav,,"%UTOPIA_ASTERISK%.wav"
+HKLM,%KEY_DEL%\Utopia,utopiaop.wav,,"%UTOPIA_OPEN%.wav"
+HKLM,%KEY_DEL%\Utopia,utopiacl.wav,,"%UTOPIA_CLOSE%.wav"
+HKLM,%KEY_DEL%\Utopia,utopiama.wav,,"%UTOPIA_MAXIMIZE%.wav"
+HKLM,%KEY_DEL%\Utopia,utopiami.wav,,"%UTOPIA_MINIMIZE%.wav"
+HKLM,%KEY_DEL%\Utopia,utopia~3.wav,,"%UTOPIA_RESTOREDOWN%.wav"
+HKLM,%KEY_DEL%\Utopia,utopia~4.wav,,"%UTOPIA_RESTOREUP%.wav"
+HKLM,%KEY_DEL%\Utopia,utopiaer.wav,,"%UTOPIA_ERROR%.wav"
+HKLM,%KEY_DEL%\Utopia,utopiame.wav,,"%UTOPIA_MENUCOMMAND%.wav"
+HKLM,%KEY_DEL%\Utopia,utopia~2.wav,,"%UTOPIA_MENUPOPUP%.wav"
+HKLM,%KEY_DEL%\Utopia,utopia~5.wav,,"%UTOPIA_RECYCLE%.wav"
+HKLM,%KEY_DEL%\Utopia,utopia~6.wav,,"%UTOPIA_DEFAULT%.wav"
+HKLM,%KEY_DEL%\Utopia,utopia~7.wav,,"%UTOPIA_WINDOWSSTART%.wav"
+HKLM,%KEY_DEL%\Utopia,utopia~8.wav,,"%UTOPIA_WINDOWSEXIT%.wav"
+HKLM,%KEY_DEL%\Utopia,utopia~1.wav,,"%UTOPIA_CRITICALSTOP%.wav"
+HKLM,%KEY_DEL%\Utopia,utopia~9.wav,,"%UTOPIA_QUESTION%.wav"
+HKLM,%KEY_DEL%\Utopia,utopi~10.wav,,"%UTOPIA_EXCLAMATION%.wav"
+HKLM,%KEY_DEL%\Utopia,utopi~11.wav,,"%UTOPIA_ASTERISK%.wav"
+HKLM,%KEY_DEL%\Utopia,utopi~12.wav,,"%UTOPIA_OPEN%.wav"
+HKLM,%KEY_DEL%\Utopia,utopi~13.wav,,"%UTOPIA_CLOSE%.wav"
+HKLM,%KEY_DEL%\Utopia,utopi~14.wav,,"%UTOPIA_MAXIMIZE%.wav"
+HKLM,%KEY_DEL%\Utopia,utopi~15.wav,,"%UTOPIA_MINIMIZE%.wav"
+HKLM,%KEY_DEL%\Utopia,utopi~16.wav,,"%UTOPIA_RESTOREDOWN%.wav"
+HKLM,%KEY_DEL%\Utopia,utopia~3.wav,,"%UTOPIA_RESTOREUP%.wav"
+HKLM,%KEY_DEL%\Utopia,utopia~4.wav,,"%UTOPIA_ERROR%.wav"
+HKLM,%KEY_DEL%\Utopia,utopi~17.wav,,"%UTOPIA_MENUCOMMAND%.wav"
+HKLM,%KEY_DEL%\Utopia,utopi~18.wav,,"%UTOPIA_MENUPOPUP%.wav"
+HKLM,%KEY_DEL%\Utopia,utopiare.wav,,utopiare.wav
+HKLM,%KEY_DEL%\Utopia,utopiade.wav,,utopiade.wav
+HKLM,%KEY_DEL%\Utopia,utopiawi.wav,,utopiawi.wav
+HKLM,%KEY_DEL%\Utopia,utopia~1.wav,,utopia~1.wav
+HKLM,%KEY_DEL%\Utopia,utopiacr.wav,,utopiacr.wav
+HKLM,%KEY_DEL%\Utopia,utopiaqu.wav,,utopiaqu.wav
+HKLM,%KEY_DEL%\Utopia,utopiaex.wav,,utopiaex.wav
+HKLM,%KEY_DEL%\Utopia,utopiaas.wav,,utopiaas.wav
+HKLM,%KEY_DEL%\Utopia,utopiaop.wav,,utopiaop.wav
+HKLM,%KEY_DEL%\Utopia,utopiacl.wav,,utopiacl.wav
+HKLM,%KEY_DEL%\Utopia,utopiama.wav,,utopiama.wav
+HKLM,%KEY_DEL%\Utopia,utopiami.wav,,utopiami.wav
+HKLM,%KEY_DEL%\Utopia,utopia~3.wav,,utopia~3.wav
+HKLM,%KEY_DEL%\Utopia,utopia~4.wav,,utopia~4.wav
+HKLM,%KEY_DEL%\Utopia,utopiaer.wav,,utopiaer.wav
+HKLM,%KEY_DEL%\Utopia,utopiame.wav,,utopiame.wav
+HKLM,%KEY_DEL%\Utopia,utopia~2.wav,,utopia~2.wav
+[utopia.remove.DelReg]
+HKCU,AppEvents\Schemes\Names\Utopia0
+HKCU,AppEvents\Schemes\Apps\Explorer\EmptyRecycleBin\Utopia0
+HKCU,%KEY_DEFSCH%\.Default\Utopia0
+HKCU,%KEY_DEFSCH%\SystemStart\Utopia0
+HKCU,%KEY_DEFSCH%\SystemExit\Utopia0
+HKCU,%KEY_DEFSCH%\SystemHand\Utopia0
+HKCU,%KEY_DEFSCH%\SystemQuestion\Utopia0
+HKCU,%KEY_DEFSCH%\SystemExclamation\Utopia0
+HKCU,%KEY_DEFSCH%\SystemAsterisk\Utopia0
+HKCU,%KEY_DEFSCH%\Open\Utopia0
+HKCU,%KEY_DEFSCH%\Close\Utopia0
+HKCU,%KEY_DEFSCH%\Maximize\Utopia0
+HKCU,%KEY_DEFSCH%\Minimize\Utopia0
+HKCU,%KEY_DEFSCH%\RestoreDown\Utopia0
+HKCU,%KEY_DEFSCH%\RestoreUp\Utopia0
+HKCU,%KEY_DEFSCH%\AppGPFault\Utopia0
+HKCU,%KEY_DEFSCH%\MenuCommand\Utopia0
+HKCU,%KEY_DEFSCH%\MenuPopup\Utopia0
+[CDPlayer.shared]
+cdplayer.exe
+[CDPlayer.inis.pui]
+GUID = "PerUser_CDPlayer_Inis"
+DisplayName = %PUI_DESC_CDPLAYER%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_CDPlayer_Inis 64 %17%\mmopt.inf"
+DontAsk = 2
+[PerUser_CDPlayer_Inis]
+UpdateInis  = CDPlayer.inis
+[CDPlayer.links.remove.pui]
+GUID = "PerUser_CDPlayer_Inis"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_CDPlayer_Inis_remove 64 %17%\mmopt.inf"
+[PerUser_CDPlayer_Inis_remove]
+UpdateInis  = CDPlayer.links.remove
+[CDPlayer.inis]
+setup.ini, progman.groups,, "Entertainment=%ENTER_DESC%"
+setup.ini, Entertainment,, """%CDPlayer_Desc%"""        
+setup.ini, Entertainment,, """%WEBCD_DESC%"""           
+setup.ini, progman.groups,, "Plus98=%PLUS98_DESC%"
+setup.ini, Plus98,, """%WEBCD_DESC%"""                  
+[CDPlayer.links.remove]
+setup.ini, progman.groups,, "Entertainment=%ENTER_DESC%" 
+[CDPlayer.inis.once.rem]
+setup.ini, Entertainment,, """%CDPlayer_Desc%"""         
+setup.ini, Entertainment,, """%CDPlayer_ShortDesc%"""    
+[CDPlayer.delreg]
+HKCR,.cda,,,cdafile
+HKCR,cdafile,,,"%V_CDA%"
+HKCR,cdafile\DefaultIcon,,,"%25%\cdplayer.exe,1"
+HKCR,cdafile\shell\play,,,"%V_SOUND_PLAY%"
+HKCR,cdafile\shell\play\command,,,"%25%\cdplayer.exe -play %%1"
+HKCR,AudioCD\shell,,,play
+HKCR,AudioCD\shell\play,,,"%V_SOUND_PLAY%"
+HKCR,AudioCD\shell\play\command,,,"%25%\cdplayer.exe /play %%1"
+[MCIPIONR]
+CopyFiles=videodisc.cf
+UpdateInis=videodisc.inis
+AddReg=videodisc.Reg
+MediaType=Software
+[MCIVISCA]
+CopyFiles=vcr.cf
+UpdateInis=vcr.inis
+AddReg=vcr.Reg
+MediaType=Software
+[videodisc.cf]
+mcipionr.drv
+[videodisc.inis]
+system.ini,mci,,"videodisc=mcipionr.drv"
+[videodisc.Reg]
+HKLM,%KEY_MEDIA%\mci\videodisc,Description,,%V_MCIPIONR%
+HKLM,%KEY_MEDIA%\mci\videodisc,Driver,,mcipionr.drv
+HKLM,%KEY_MEDIA%\mci\videodisc,Disabled,2,1
+[vcr.cf]
+mcivisca.drv
+[vcr.inis]
+system.ini,mci,,"vcr=mcivisca.drv"
+[vcr.Reg]
+HKLM,%KEY_MEDIA%\mci\vcr,Description,,%V_MCIVISCA%
+HKLM,%KEY_MEDIA%\mci\vcr,Driver,,mcivisca.drv
+HKLM,%KEY_MEDIA%\mci\vcr,Disabled,2,1
+[Strings]
+KEY_OPTIONAL   = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_RENAME     = "Software\Microsoft\Windows\CurrentVersion\RenameFiles"
+KEY_DEL        = "Software\Microsoft\Windows\CurrentVersion\DeleteFiles"
+KEY_DEFSCH     = "AppEvents\Schemes\Apps\.Default"
+KEY_APPS       = "AppEvents\Schemes\Apps"
+KEY_MEDIA      = "SYSTEM\CurrentControlSet\Control\MediaResources"
+KEY_WINDOWS    = "SOFTWARE\Microsoft\Windows\CurrentVersion"
+MultiM_DESC     = "Multimedia"
+MultiM_TIP      = "Includes programs for playing sound, animation, or video on computers that have CD-ROM drives or sound cards."
+mediaclipdesc="Sample Sounds"
+mediacliptip="Sample sounds for playback on your computer."
+mediasnddesc = "Multimedia Sound Schemes"
+mediasndtip  = "Provides different Sound Schemes to enhance Windows system events."
+mediaappsdesc="Multimedia Applications"
+mediaappstip="Applications for multimedia file playback on your machine"
+V_EXPLORER="Windows Explorer"
+V_MUSICA = "Musica Sound Scheme"
+V_JUNGLE = "Jungle Sound Scheme"
+V_ROBOTZ = "Robotz Sound Scheme"
+V_UTOPIA = "Utopia Sound Scheme"
+MUSICA_RECYCLE = "Musica Recycle"
+MUSICA_DEFAULT = "Musica Default"
+MUSICA_WINDOWSSTART = "Musica Windows Start"
+MUSICA_WINDOWSEXIT = "Musica Windows Exit"
+MUSICA_CRITICALSTOP = "Musica Critical Stop"
+MUSICA_QUESTION = "Musica Question"
+MUSICA_EXCLAMATION = "Musica Exclamation"
+MUSICA_ASTERISK = "Musica Asterisk"
+MUSICA_OPEN = "Musica Open"
+MUSICA_CLOSE = "Musica Close"
+MUSICA_MAXIMIZE = "Musica Maximize"
+MUSICA_MINIMIZE = "Musica Minimize"
+MUSICA_RESTOREDOWN = "Musica Restore Down"
+MUSICA_RESTOREUP = "Musica Restore Up"
+MUSICA_ERROR = "Musica Error"
+MUSICA_MENUCOMMAND = "Musica Menu Command"
+MUSICA_MENUPOPUP = "Musica Menu Popup"
+JUNGLE_RECYCLE = "Jungle Recycle"
+JUNGLE_DEFAULT = "Jungle Default"
+JUNGLE_WINDOWSSTART = "Jungle Windows Start"
+JUNGLE_WINDOWSEXIT = "Jungle Windows Exit"
+JUNGLE_CRITICALSTOP = "Jungle Critical Stop"
+JUNGLE_QUESTION = "Jungle Question"
+JUNGLE_EXCLAMATION = "Jungle Exclamation"
+JUNGLE_ASTERISK = "Jungle Asterisk"
+JUNGLE_OPEN = "Jungle Open"
+JUNGLE_CLOSE = "Jungle Close"
+JUNGLE_MAXIMIZE = "Jungle Maximize"
+JUNGLE_MINIMIZE = "Jungle Minimize"
+JUNGLE_RESTOREDOWN = "Jungle Restore Down"
+JUNGLE_RESTOREUP = "Jungle Restore Up"
+JUNGLE_ERROR = "Jungle Error"
+JUNGLE_MENUCOMMAND = "Jungle Menu Command"
+JUNGLE_MENUPOPUP = "Jungle Menu Popup"
+ROBOTZ_RECYCLE = "Robotz Recycle"
+ROBOTZ_DEFAULT = "Robotz Default"
+ROBOTZ_WINDOWSSTART = "Robotz Windows Start"
+ROBOTZ_WINDOWSEXIT = "Robotz Windows Exit"
+ROBOTZ_CRITICALSTOP = "Robotz Critical Stop"
+ROBOTZ_QUESTION = "Robotz Question"
+ROBOTZ_EXCLAMATION = "Robotz Exclamation"
+ROBOTZ_ASTERISK = "Robotz Asterisk"
+ROBOTZ_OPEN = "Robotz Open"
+ROBOTZ_CLOSE = "Robotz Close"
+ROBOTZ_MAXIMIZE = "Robotz Maximize"
+ROBOTZ_MINIMIZE = "Robotz Minimize"
+ROBOTZ_RESTOREDOWN = "Robotz Restore Down"
+ROBOTZ_RESTOREUP = "Robotz Restore Up"
+ROBOTZ_ERROR = "Robotz Error"
+ROBOTZ_MENUCOMMAND = "Robotz Menu Command"
+ROBOTZ_MENUPOPUP = "Robotz Menu Popup"
+UTOPIA_RECYCLE = "Utopia Recycle"
+UTOPIA_DEFAULT = "Utopia Default"
+UTOPIA_WINDOWSSTART = "Utopia Windows Start"
+UTOPIA_WINDOWSEXIT = "Utopia Windows Exit"
+UTOPIA_CRITICALSTOP = "Utopia Critical Stop"
+UTOPIA_QUESTION = "Utopia Question"
+UTOPIA_EXCLAMATION = "Utopia Exclamation"
+UTOPIA_ASTERISK = "Utopia Asterisk"
+UTOPIA_OPEN = "Utopia Open"
+UTOPIA_CLOSE = "Utopia Close"
+UTOPIA_MAXIMIZE = "Utopia Maximize"
+UTOPIA_MINIMIZE = "Utopia Minimize"
+UTOPIA_RESTOREDOWN = "Utopia Restore Down"
+UTOPIA_RESTOREUP = "Utopia Restore Up"
+UTOPIA_ERROR = "Utopia Error"
+UTOPIA_MENUCOMMAND = "Utopia Menu Command"
+UTOPIA_MENUPOPUP = "Utopia Menu Popup"
+BEETHO_RMI = "Beethoven's 5th Symphony"
+CLAIRE_RMI = "Debussy's Claire de Lune"
+DANCEO_RMI = "Dance of the Sugar-Plum Fairy"
+FURELI_RMI = "Beethoven's Fur Elise"
+HALLOF_RMI = "In the Hall of the Mountain King"
+MOZART_RMI = "Mozart's Symphony No. 40"
+BACHSB_RMI = "Bach's Brandenburg Concerto No. 3"
+ENTER_DESC      = "Accessories\Entertainment"
+PLUS98_DESC     = "Microsoft Plus! 98"             
+WEBCD_DESC      = "Deluxe CD Player"
+CDPlayer_Desc   = "CD Player"
+CDPlayer_ShortDesc = "CDPlayer"
+CDPlayer_tip    = "Plays audio CDs."
+V_CDA="CD Audio Track"
+V_SOUND_PLAY="&Play"
+CD_Only_MSMCIMfgName="Microsoft MCI"
+V_MCIVISCA="VISCA VCR Device (Media Control)"
+V_MCIPIONR="PIONEER LaserDisc Device (Media Control)"
+PUI_VERSION         = "4,90,1,1"
+PUI_DESC_MMOPT      = "Windows Setup - Sound Schemes"
+PUI_DESC_CDPLAYER   = "Windows Setup - CD Player"
+CDPlayer_TOOLTIP    = "Plays audio compact discs (CDs)."

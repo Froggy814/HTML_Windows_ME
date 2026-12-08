@@ -1,0 +1,157 @@
+;
+; General Characteristics
+;
+[General]
+DebugFlag=0
+AppTitle=Integrated Trial Version Setup
+ReturnAfterLaunch=1
+SoundWithReturn=1
+DemosAtSameLevel=1
+TaskbarAdjust=1
+
+;09Sep99 Ensure "BitmapDir" can handle relative pathing
+
+BitmapDir=..\images\products
+SoundDir=..\sounds\
+
+
+;
+; Incoming Splash Screen
+;
+[SplashIn]
+UsingSplashIn=0
+BlackBackground=0
+Image=splash.jpg
+TitlebarAdjust=0
+UsingButtons=0
+;OKButton=ok_up.bmp,ok_dwn.bmp,,59,194
+;QuitButton=quit_up.bmp,quit_dwn.bmp,,200,200
+;
+; Outgoing Splash Screen
+;
+[SplashOut]
+UsingSplashOut=0
+BlackBackground=0
+Image=black.dib
+TitlebarAdjust=0
+
+;--------------------------------------
+; Sound Section
+; There should always be a Splash sound.  At the very least, play SILENCE.WAV,
+; to turn off any sound that might still be playing from a previous application.
+;
+[Sound]
+Splash=silence.wav
+Main=main.wav
+BtnDown="Utopia Close.wav"
+;BtnUp="Utopia Close.wav"
+;Demo=demo.wav
+;Exit="Musica Close.wav"
+
+;-----------------------------------------------------------------
+; Main Screen
+;
+[Main]
+Image=trialscr.bmp
+nButtons=8
+Button0=texitbtn.bmp,   ,       550,10,32,32,     end
+
+Button1=gSocbtn.bmp,    ,        25, 75,280,70,      ior, Demos\soccer\MSIFDEMO.exe,
+Button2=gPandbtn.bmp,   ,        330,75,294,57,      ior, Demos\pandora\pandemo.exe,
+Button3=tsampbtn.bmp,   ,        175,4,48,43,        ios, sampler.exe
+Button4=gmcmbtn.bmp,    ,        50,  325,178,71,    ior, Demos\mcm\msmcm.exe,
+Button5=gpinbtn.bmp,    ,        225,180,176,136,   ior, Demos\pinball\mspinbal.exe,
+Button6=gpuzzbtn.bmp,   ,        420,325,204,71,     ior, Demos\puzz\MSPuzzle.exe,
+Button7=tmsbtn.bmp,     ,        497,442,120,20,     web, http://www.microsoft.com
+
+
+;Text   ---- zone ----    -- capt. --  ---- One or two text fields ---
+Text0 = 585, 13, 50 ,25,  "Exit",      "Exit the Trial Version Installation program."
+
+  Text1 = ,,,,   ,   "Install the International Football trial version now!",  "Play the International Football trial version now!"
+  Text2 = ,,,,   ,   "Install the Pandora's Box trial version now!",      "Play the Pandora's Box trial version now!"
+  Text3= 225, 12, 225, 25,  "Interactive CD Sampler",   "Install the Interactive CD Sampler now!",   "Run the Interactive CD Sampler now!"
+  Text4 = ,,,,   ,   "Install the Motocross Madness trial version now!",  "Play the Motocross Madness trial version now!"
+  Text5 = ,,,,   ,   "Install the Pinball Arcade trial version now!",     "Play the Pinball Arcade trial version now!"
+  Text6 = ,,,,   ,   "Install the Puzzle Collection trial version now!",  "Play the Puzzle Collection trial version now!"
+  Text7= ,,,,   ,   "Visit the Microsoft Web Site!",
+
+
+;Rollover sets font characteristics for all rollover, caption and IOR labels
+;   Align: 0=left, 1=right, 2=center
+;   Border: 0=no border, 1=border  [to see if zones are overlapping]
+;
+; rollover  zone -----------,  fntsz,  align, border, colorRGB---,   fontname----  defaulttext
+; rollover=300,250,250,100,    12,     0,     0,      255,255,255,   "Impact"
+; Rollover=350,200,250,100,    14,     1,     0,      255,0,0,       "Copperplate Gothic Bold"
+Rollover = 10,420,440,60,      12,     0,     0,      255,255,255,   "Arial Black",     "Roll your mouse over the buttons!"
+
+;Install-Or-Run Registry Keys tell if product is installed
+; field0  = EXE name (not needed unless the path in fld3 does not contain an EXE)
+; field1 = arguments for the EXE
+; field2 = optional working directory -- only needed if different from EXE's
+; field3  = entire Registry path glommed together (quotes only needed with spaces)
+; field4 = optional text to be removed from the path in fld3's data
+;          (used to convert an uninstall path to the EXE path.)
+;
+iorkey1 = msif2000.exe,         ,, "HKEY_LOCAL_MACHINE\Software\Microsoft\Microsoft Games\International Football 2000 Trial Version\1.0\AppPath"
+
+iorkey2 = Pandora.exe,          ,, "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Games\Pandora's Box Trial\Path"
+
+iorkey3= ..\sampler.Exe, ,, "HKEY_CURRENT_USER\Software\VB and VBA Program Settings\Interactive CD Sampler\Runtime\Installed"
+
+iorkey4 = mcm.exe,              ,, "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Games\Motocross Madness Trial\1.0\HardDriveRootPath"
+
+iorkey5 = launcher.exe,         ,, "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Games\Pinball Arcade Trial Version\1.0\EXE Path"
+
+iorkey6 = ratpoker.exe,         ,, "HKEY_LOCAL_MACHINE\Software\Microsoft\Microsoft Games\Puzzle Collection Trial\AppPath"
+
+
+;******************************
+;Not Used for this version
+;******************************
+;  iorkey1 = MSBBDemo.exe,         ,, "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Games\Baseball 2000 Trial\Path"
+;  iorkey2 = cc3trial.exe,         ,, "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Games\Close Combat\3.00 Demo\Path"
+;  iorkey11= midtrial.exe,         ,, "HKEY_LOCAL_MACHINE\Software\Microsoft\Microsoft Games\Midtown Madness Demo\Path"
+;  iorkey12= release\nba2000t.exe, ,, "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Games\Inside Drive Trial\Path"
+;  iorkey13= Golfdemo.exe,  ,, "HKLM\SOFTWARE\Microsoft\Microsoft Games\Golf '99\Version 1.0 Demo\Path"
+;  iorkey14= LS2000.exe,    ,, "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\App Paths\LS2000.exe\Path"
+;iorkey4 = Monsterx.exe,         ,, "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Games\Monster Truck Madness\2.00Trial\Path"
+iorkey5 = nflfever.exe,         ,, "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Games\NFL Fever 2000 Trial\Path"
+
+
+;
+; "default" language = US English
+; No setting is necessary for default
+;
+[CurrentLanguage]
+;language=deutsch
+;language=francais
+;language=italian
+;language=espanol
+
+[Message1]
+default=Please insert the CD.
+deutsch=Legen Sie bitte die CD ein.
+francais=Veullez insérer le CD.
+italian=Per cortesia inserire il CD.
+espanol=Por favor, inserte el CD.
+
+[msgSoundCard]
+default="This program requires a working sound card."
+
+[msgColorDepth]
+default="In order to run this program, you must set your display driver to "
+
+[msgMoneyCaption]
+default=Money 99
+espanol=Dinero 99
+
+;*******************
+; Additional Trials
+;*******************
+Button1=gAgeXbtn.bmp, agex.wav,       60,180,179,103,   ior, Demos\ageX\msaoex.exe,
+Text1 = ,,,,               ,       "Install Age of Empires",        "Run Age of Empires Now!"
+iorkey1 = empiresx.exe,  ,, "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Games\Age of Empires Expansion Trial\1.00\AppPath"
+
+

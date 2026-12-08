@@ -1,0 +1,209 @@
+[Version]
+Signature="$CHICAGO$"
+Class=MEDIA
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+provider=%MSFT%
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+DriverVer=03/29/2000
+[Manufacturer]
+%ALIMfgName%=AvanceLogicInc
+[ControlFlags]
+ExcludeFromSelect = *
+[AvanceLogicInc]
+%WDM_ALS120.DeviceDesc% =WDM_ALS120, ISAPNP\ALS0120_DEV0000
+%ALS_FMSYN.DeviceDesc%  =ALS_FMSYN,  ISAPNP\ALS0120_DEV0001
+%ALS_GAME.DeviceDesc%   =ALS_GAME,   ISAPNP\ALS0120_DEV0002
+%MS_MPU401.DeviceDesc%  =MS_MPU401,  ISAPNP\ALS0120_DEV0003
+[DestinationDirs]
+DefaultDestDir       = 10,system32\drivers 
+WDM_ALS120.CopyList  = 10,system32\drivers 
+ALS_FMSYN.CopyList   = 10,system32\drivers 
+MS_MPU401.CopyList   = 10,system32\drivers 
+JoyStick.CopyList    = 11                  
+JoyStick.DeleteList  = 11                  
+[PreCopySection]
+HKR,,NoSetupUI,,1
+[WDM_ALS120]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+CopyFiles=WDM_ALS120.CopyList
+AddReg=WDM_ALS120.AddReg
+KnownFiles = AVA.KnownFiles
+DriverVer=03/29/2000
+[WDM_ALS120.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,WDM_ALS.Interface.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,WDM_ALS.Interface.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,WDM_ALS.Interface.Wave
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Topology%,WDM_ALS.Interface.Topology
+[WDM_ALS.Interface.Wave]
+AddReg=WDM_ALS.Interface.Wave.AddReg
+[WDM_ALS.Interface.Wave.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%WDM_ALS.Wave.szPname%
+[WDM_ALS.Interface.Topology]
+AddReg=WDM_ALS.Interface.Topo.AddReg
+[WDM_ALS.Interface.Topo.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%WDM_ALS.Topology.szPname%
+[ALS_FMSYN]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+CopyFiles=ALS_FMSYN.CopyList
+AddReg=ALS_FMSYN.AddReg
+KnownFiles = AVA.KnownFiles
+DriverVer=03/29/2000
+[ALS_FMSYN.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_FMSynth%,WDM.Interface.FMSynth
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_FMSynth%,WDM.Interface.FMSynth
+[MS_MPU401]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration, WDMAUDIO.MPU401
+[MS_MPU401.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_UART%,WDM.Interface.UART
+[WDM.Interface.FMSynth]
+AddReg=WDM.Interface.FMSynth.AddReg
+[WDM.Interface.FMSynth.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%WDM.FMSynth.szPname%
+[WDM.Interface.UART]
+AddReg=WDM.Interface.UART.AddReg
+[WDM.Interface.UART.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%WDM.UART.szPname%
+[ALS_GAME]
+CopyFiles=JoyStick.CopyList
+DelFiles=JoyStick.DeleteList
+AddReg=JOYSTICK.AddReg,STICK_Dev.AddReg,PreCopySection,STICK.AddReg
+KnownFiles = AVAJoy.KnownFiles
+DriverVer=03/29/2000
+[WDM_ALS120.AddReg]
+HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
+HKR,,Driver,,alswdm.sys
+HKR,,NTMPDriver,,"alswdm.sys,sbemul.sys"
+HKR,Drivers,SubClasses,,"wave,midi,mixer"
+HKR,Drivers\wave\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\wave\wdmaud.drv,Description,,%WDM_ALS120.DeviceDesc%
+HKR,Drivers\midi\wdmaud.drv,Description,,%SW_SYNTH%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%WDM_ALS120.DeviceDesc%
+[ALS_FMSYN.AddReg]
+HKR,,AssociatedFilters,,"wdmaud"
+HKR,,Driver,,alsfm.sys
+HKR,,NTMPDriver,,alsfm.sys
+HKR,Drivers,SubClasses,,"midi,mixer"
+HKR,Drivers\midi\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv,Description,,%ALS_FMSYNTH%
+[JOYSTICK.AddReg]
+HKR,,Devloader,0,mmdevldr.vxd
+HKR,Drivers,MIGRATED,0,0
+HKR,Drivers\joystick,,0,
+[STICK_Dev.AddReg]
+HKR,Drivers\joystick\msjstick.drv,Description,0,%ALS_GAME.DeviceDesc%
+[STICK.AddReg]
+HKR,,Driver,0,vjoyd.vxd
+HKR,Drivers\joystick\msjstick.drv,Driver,0,msjstick.drv
+HKR,Drivers,SubClasses,0,joystick
+[WDM_ALS120.CopyList]
+alswdm.sys
+[ALS_FMSYN.CopyList]
+alsfm.sys
+[MS_MPU401.CopyList]
+msmpu401.sys
+[JoyStick.CopyList]
+msjstick.drv
+vjoyd.vxd
+[JoyStick.DeleteList]
+msjstick.drv
+vjoyd.vxd
+[AVA.KnownFiles]
+ALSFM.SYS.4.90 = safe,backup
+ALSWDM.SYS.4.90 = safe,backup
+[AVAJoy.KnownFiles]
+vjoyd.vxd = safe,backup
+[ALS_GAME.NTX86]
+Include=gameport.inf
+Needs=Standard_Port.NT
+[WDM_ALS120.NTX86]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+CopyFiles=WDM_ALS120.CopyList
+AddReg=WDM_ALS120.AddReg
+DriverVer=03/29/2000
+[ALS_FMSYN.NTX86]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+CopyFiles=ALS_FMSYN.CopyList
+AddReg=ALS_FMSYN.AddReg
+DriverVer=03/29/2000
+[MS_MPU401.NTX86]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration, WDMAUDIO.MPU401
+[WDM_ALS120.NTX86.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,WDM_ALS.Interface.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,WDM_ALS.Interface.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,WDM_ALS.Interface.Wave
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Topology%,WDM_ALS.Interface.Topology
+[ALS_FMSYN.NTX86.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_FMSynth%,WDM.Interface.FMSynth
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_FMSynth%,WDM.Interface.FMSynth
+[MS_MPU401.NTX86.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_UART%,WDM.Interface.UART
+[WDM_ALS120.NTX86.Services]
+AddService = wdmals,  0x00000002, wdmals_Service_Inst
+[ALS_FMSYN.NTX86.Services]
+AddService = als_fm,  0x00000002, als_fm_Service_Inst
+[ALS_GAME.NTX86.SERVICES]
+AddService = gameenum,0x00000002,GamePort_Service_Inst
+[MS_MPU401.NTX86.Services]
+include= wdmaudio.inf
+needs  = wdmaudio.mpu401.services
+[wdmals_Service_Inst]
+DisplayName    = %als120.SvcDesc%
+ServiceType    = 1                  
+StartType      = 3                  
+ErrorControl   = 1                  
+ServiceBinary  = %10%\system32\drivers\alswdm.sys
+[als_fm_Service_Inst]
+DisplayName    = %als_fm.SvcDesc%
+ServiceType    = 1                  
+StartType      = 3                  
+ErrorControl   = 1                  
+ServiceBinary  = %10%\system32\drivers\alsfm.sys
+[GamePort_Service_Inst]
+DisplayName    = %gameport.SvcDesc%
+ServiceType    = 1                  
+StartType      = 3                  
+ErrorControl   = 0                  
+ServiceBinary  = %12%\gameenum.sys
+LoadOrderGroup = Extended Base
+[Strings]
+MSFT="Microsoft"
+SW_SYNTH="Software Wave-Table MIDI Synthesizer"
+MS_MPU401="Microsoft Generic MPU401 (WDM)"
+ALS_FMSYNTH="ALI FM Synthesis"
+ALIMfgName="Avance Logic, Inc."
+WDM_ALS120.DeviceDesc="ALI 3D Enh Sound PnP (WDM)"
+ALS_FMSYN.DeviceDesc="ALI FM Synthesis (WDM)"
+ALS_GAME.DeviceDesc="ALI Game port"
+MS_MPU401.DeviceDesc="ALI MPU401 Driver (WDM)"
+WDM_ALS.Wave.szPname="Avance Logic Sound"
+WDM_ALS.Topology.szPname="Avance Logic Mixer"
+WDM.UART.szPname="Avance MPU-401"
+WDM.FMSynth.szPname="Avance FM Synthesizer"
+MediaCategories="SYSTEM\CurrentControlSet\Control\MediaCategories"
+KSCATEGORY_AUDIO="{6994AD04-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_RENDER="{65E8773E-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_CAPTURE="{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSNAME_Wave="Wave"
+KSNAME_UART="UART"
+KSNAME_FMSynth="FMSynth"
+KSNAME_Topology="Topology"
+als120.SvcDesc = "WDM Miniport Driver for Avance Sound"
+als_fm.SvcDesc = "Microsoft OPL3 Miniport Driver (WDM)"
+gameport.SvcDesc = "Game Port Enumerator"
+Proxy.CLSID = "{17CCA71B-ECD7-11D0-B908-00A0C9223196}"

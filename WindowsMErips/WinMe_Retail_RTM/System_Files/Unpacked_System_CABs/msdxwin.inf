@@ -1,0 +1,883 @@
+[version]
+Layoutfile=layout.inf, layout1.inf, layout2.inf
+Signature="$CHICAGO$"
+SetupClass=BASE
+[Manufacturer]
+[BaseWinOptions]
+Directx.reg
+[Directx.reg]
+CopyFiles=copy.fil, dxcopy.inf, dxdiag.copy, dxdiag.help.copy, gm.copy, DirectX.Copy
+AddReg=dxadd.reg
+DelReg=del.reg
+DelFiles=del.sys.fil,del.win.fil,del.prog.fil,del.dxdiag.help.fil
+UpdateInis=Del.dir
+[DestinationDirs]
+dxcopy.inf       = 17       
+copy.fil         = 11       
+del.sys.fil      = 11
+del.win.fil      = 10       
+gm.copy          = 10,system32\drivers
+del.prog.fil     = 28700,%DirectX%\setup
+Del.dir          = 10
+dxdiag.copy      = 11
+DefaultDestDir   = 11 
+DirectX.Copy     = 11
+dxdiag.help.copy    = 18 
+del.dxdiag.help.fil = 18
+[copy.fil]
+d3dim700.dll
+dx7vb.dll
+dsound.dll
+dsound.vxd
+d3dim.dll
+d3dpmesh.dll
+d3dramp.dll
+d3dref.dll
+d3drm.dll
+d3dxof.dll
+ddhelp.exe
+ddraw.dll
+ddraw.vxd
+ddraw16.dll
+ddrawex.dll
+dxapi.sys
+dplayx.dll
+dpmodemx.dll
+dpwsockx.dll
+dplaysvr.exe
+dpvoice.dll
+dpvhelp.exe
+dpvsetup.exe
+dplay.dll
+dpwsock.dll
+dpserial.dll
+dinput.dll
+dinput.vxd
+joy.cpl
+gcdef.dll
+gchand.dll
+msjstick.drv
+vjoyd.vxd
+msanalog.vxd
+joyhid.vxd
+dmband.dll
+dmcompos.dll
+dmime.dll
+dmloader.dll
+dmstyle.dll
+dmsynth.dll
+dmusic.dll
+dmusic16.dll
+dmusic32.dll
+dsound3d.dll
+pid.dll
+dpvvox.dll
+dpvacm.dll
+[gm.copy]
+gm.dls,gm16.dls
+gmreadme.txt
+gameenum.sys
+hidgame.sys
+[dxdiag.copy]
+dxdiag.exe
+[dxdiag.help.copy]
+dxdiag.chm
+[dxcopy.inf]
+msdxwin.inf
+[DirectX.Copy]
+ddhelp.exe
+ddraw.dll
+ddraw16.dll
+dplay.dll
+dpserial.dll
+dpwsock.dll
+dsound.dll
+dsound.vxd
+[dxadd.reg]
+HKLM,"%D3D%"
+HKLM,"%D3D%\Drivers\Ramp Emulation"
+HKLM,"%D3D%\Drivers\Ramp Emulation","Base",,"ramp"
+HKLM,"%D3D%\Drivers\Ramp Emulation","Description",,"Microsoft Direct3D Mono(Ramp) Software Emulation"
+HKLM,"%D3D%\Drivers\Ramp Emulation",GUID,1,20,6b,08,f2,9f,25,cf,11,a3,1a,00,aa,00,b9,33,56
+HKLM,"%D3D%\Drivers\RGB Emulation"
+HKLM,"%D3D%\Drivers\RGB Emulation","Base",,"rgb"
+HKLM,"%D3D%\Drivers\RGB Emulation","Description",,"Microsoft Direct3D RGB Software Emulation"
+HKLM,"%D3D%\Drivers\RGB Emulation",GUID,1,60,5c,66,a4,73,26,cf,11,a3,1a,00,aa,00,b9,33,56
+HKLM,"%D3D%\Drivers\Direct3D HAL"
+HKLM,"%D3D%\Drivers\Direct3D HAL","Base",,"hal"
+HKLM,"%D3D%\Drivers\Direct3D HAL","Description",,"Microsoft Direct3D Hardware acceleration through Direct3D HAL"
+HKLM,"%D3D%\Drivers\Direct3D HAL",GUID,1,e0,3d,e6,84,aa,46,cf,11,81,6f,00,00,c0,20,15,6e
+HKLM,"%DX6EIL%\8 bit Luminance","ddpf",,"00020000 0  8 ff 0 0 0"
+HKLM,"%DX6EIL%\16 bit Luminance Alpha","ddpf",,"00020001 0 16 ff 0 0 ff00"
+HKLM,"%DX6EIL%\16 bit Bump DuDv","ddpf",,"00080000 0 16 ff ff00 0 0"
+HKLM,"%DX6EIL%\16 bit BumpLum DuDv","ddpf",,"000C0000 0 16 1f 3e0 fc00 0"
+HKLM,"%DX6EIL%\24 bit BumpLum DuDv","ddpf",,"000C0000 0 24 ff ff00 ff0000 0"
+HKCR,Direct3DRM,,,"Direct3DRM Object"
+HKCR,Direct3DRM\CLSID,,,{4516EC41-8F20-11d0-9B6D-0000C0781BC3}
+HKCR,CLSID\{4516EC41-8F20-11d0-9B6D-0000C0781BC3},,,"Direct3DRM Object"
+HKCR,CLSID\{4516EC41-8F20-11d0-9B6D-0000C0781BC3}\InprocServer32,,,d3drm.dll
+HKCR,CLSID\{4516EC41-8F20-11d0-9B6D-0000C0781BC3}\InprocServer32,"ThreadingModel",,"Both"
+HKCR,DirectXFile,,,"DirectXFile Object"
+HKCR,DirectXFile\CLSID,,,{4516EC43-8F20-11D0-9B6D-0000C0781BC3}
+HKCR,CLSID\{4516EC43-8F20-11D0-9B6D-0000C0781BC3},,,"DirectXFile Object"
+HKCR,CLSID\{4516EC43-8F20-11D0-9B6D-0000C0781BC3}\InprocServer32,,,"d3dxof.dll"
+HKCR,DirectDraw,,,"DirectDraw Object"
+HKCR,DirectDraw\CLSID,,,{D7B70EE0-4340-11CF-B063-0020AFC2CD35}
+HKCR,CLSID\{D7B70EE0-4340-11CF-B063-0020AFC2CD35},,,"DirectDraw Object"
+HKCR,CLSID\{D7B70EE0-4340-11CF-B063-0020AFC2CD35}\InprocServer32,,,ddraw.dll
+HKCR,CLSID\{D7B70EE0-4340-11CF-B063-0020AFC2CD35}\InprocServer32,"ThreadingModel",,"Both"
+HKCR,DirectDraw7,,,"DirectDraw7 Object"
+HKCR,DirectDraw7\CLSID,,,{3C305196-50DB-11D3-9CFE-00C04FD930C5}
+HKCR,CLSID\{3C305196-50DB-11D3-9CFE-00C04FD930C5},,,"DirectDraw7 Object"
+HKCR,CLSID\{3C305196-50DB-11D3-9CFE-00C04FD930C5}\InprocServer32,,,ddraw.dll
+HKCR,CLSID\{3C305196-50DB-11D3-9CFE-00C04FD930C5}\InprocServer32,"ThreadingModel",,"Both"
+HKCR,DirectDrawClipper,,,"DirectDraw Clipper Object"
+HKCR,DirectDrawClipper\CLSID,,,{593817A0-7DB3-11CF-A2DE-00AA00B93356}
+HKCR,CLSID\{593817A0-7DB3-11CF-A2DE-00AA00B93356},,,"DirectDraw Clipper Object"
+HKCR,CLSID\{593817A0-7DB3-11CF-A2DE-00AA00B93356}\InprocServer32,,,ddraw.dll
+HKCR,CLSID\{593817A0-7DB3-11CF-A2DE-00AA00B93356}\InprocServer32,"ThreadingModel",,"Both"
+HKCR,DirectSound,,,"DirectSound Object"
+HKCR,DirectSound\CLSID,,,%DS.CLSID%
+HKCR,CLSID\%DS.CLSID%,,,"DirectSound Object"
+HKCR,CLSID\%DS.CLSID%\InprocServer32,,,"dsound.dll"
+HKCR,CLSID\%DS.CLSID%\InprocServer32,ThreadingModel,,"Both"
+HKCR,DirectSoundCapture,,,"DirectSoundCapture Object"
+HKCR,DirectSoundCapture\CLSID,,,%DSC.CLSID%
+HKCR,CLSID\%DSC.CLSID%,,,"DirectSoundCapture Object"
+HKCR,CLSID\%DSC.CLSID%\InprocServer32,,,"dsound.dll"
+HKCR,CLSID\%DSC.CLSID%\InprocServer32,ThreadingModel,,"Both"
+HKCR,DirectPlay,,,"DirectPlay Object"
+HKCR,DirectPlay\CLSID,,,{D1EB6D20-8923-11d0-9D97-00A0C90A43CB}
+HKCR,CLSID\{D1EB6D20-8923-11d0-9D97-00A0C90A43CB},,,"DirectPlay Object"
+HKCR,CLSID\{D1EB6D20-8923-11d0-9D97-00A0C90A43CB}\InprocServer32,,,%11%\dplayx.dll
+HKCR,CLSID\{D1EB6D20-8923-11d0-9D97-00A0C90A43CB}\InprocServer32,"ThreadingModel",,"Both"
+HKCR,DirectPlayLobby,,,"DirectPlayLobby Object"
+HKCR,DirectPlayLobby\CLSID,,,{2FE8F810-B2A5-11d0-A787-0000F803ABFC}
+HKCR,CLSID\{2FE8F810-B2A5-11d0-A787-0000F803ABFC},,,"DirectPlayLobby Object"
+HKCR,CLSID\{2FE8F810-B2A5-11d0-A787-0000F803ABFC}\InprocServer32,,,%11%\dplayx.dll
+HKCR,CLSID\{2FE8F810-B2A5-11d0-A787-0000F803ABFC}\InprocServer32,"ThreadingModel",,"Both"
+HKCR,DirectPlayVoice,,,"DirectPlayVoice Object"
+HKCR,DirectPlayVoice\CLSID,,,{948CE83B-C4A2-44B3-99BF-279ED8DA7DF5}
+HKCR,CLSID\{948CE83B-C4A2-44B3-99BF-279ED8DA7DF5},,,"DirectPlayVoice Object"
+HKCR,CLSID\{948CE83B-C4A2-44B3-99BF-279ED8DA7DF5}\InprocServer32,,,dpvoice.dll
+HKCR,CLSID\{948CE83B-C4A2-44B3-99BF-279ED8DA7DF5}\InprocServer32,"ThreadingModel",,"Both"
+HKCR,DirectPlayVoice,,,"DirectPlayVoice ACM Provider Object"
+HKCR,DirectPlayVoice\CLSID,,,{C0170539-0032-46bf-9223-A2463F000562}
+HKCR,CLSID\{C0170539-0032-46bf-9223-A2463F000562},,,"DirectPlayVoice ACM Provider Object"
+HKCR,CLSID\{C0170539-0032-46bf-9223-A2463F000562}\InprocServer32,,,dpvacm.dll
+HKCR,CLSID\{C0170539-0032-46bf-9223-A2463F000562}\InprocServer32,"ThreadingModel",,"Both"
+HKCR,DirectPlayVoice,,,"DirectPlayVoice Voxware Provider Object"
+HKCR,DirectPlayVoice\CLSID,,,{227AA2C1-ABFC-4a32-85A5-1E6265E02B48}
+HKCR,CLSID\{227AA2C1-ABFC-4a32-85A5-1E6265E02B48},,,"DirectPlayVoice Voxware Provider Object"
+HKCR,CLSID\{227AA2C1-ABFC-4a32-85A5-1E6265E02B48}\InprocServer32,,,dpvvox.dll
+HKCR,CLSID\{227AA2C1-ABFC-4a32-85A5-1E6265E02B48}\InprocServer32,"ThreadingModel",,"Both"
+HKLM,"%DPVCP%\DPVACM",,0,"{C0170539-0032-46bf-9223-A2463F000562}"
+HKLM,"%DPVCP%\DPVVOX",,0,"{227AA2C1-ABFC-4a32-85A5-1E6265E02B48}"
+HKLM,"%DPAPP%\DirectPlay Voice Chat (Retrofit)","Guid" ,0,"{d08922ef-59c1-48c8-90da-e6bc275d5c8d}"
+HKLM,"%DPAPP%\DirectPlay Voice Chat (Retrofit)","File" ,0,"dpvhelp.exe"
+HKLM,"%DPAPP%\DirectPlay Voice Chat (Retrofit)","CommandLine" ,0,"/L /S /SC06"
+HKLM,"%DPAPP%\DirectPlay Voice Chat (Retrofit)","Path" ,0,"%11%"
+HKLM,"%DPAPP%\DirectPlay Voice Chat (Retrofit)","CurrentDirectory" ,0,"%11%"
+HKLM,"%DPAPP%\DirectPlay Voice Chat (Retrofit)","DescriptionA" ,0,"DirectPlay Voice Chat (Retrofit)"
+HKLM,"%DPAPP%\DirectPlay Voice Chat (Retrofit)","DescriptionW" ,0,"DirectPlay Voice Chat (Retrofit)"
+HKLM,"%DPAPP%\DirectPlay Voice Chat (Retrofit)","dwFlags",65537,02,00,00,80
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "GUID",0,"{D7954361-5A0B-11d3-9BE4-525400D985E7}"
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "FramesPerBuffer",65537,a,0,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "TrailFrames",65537,1,0,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "Timeout",65537,5a,0,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "FrameLength",65537,60,0,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "FrameLength8Khz",65537,d0,2,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "FrameLength11Khz",65537,e1,3,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "FrameLength22Khz",65537,c2,7,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "FrameLength44Khz",65537,84,f,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "MaxBitsPerSec",65537,58,21,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "Flags",65537,0,0,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "MinConnect",65537,1,0,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "InnerQueueSize",65537,40,0,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "MaxWatermark",65537,20,0,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "MaxQueueSize",65537,a,0,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "Name",0,"DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)"
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)", "Description",0,"DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)"
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)\Format", "Rate",65537,40,1f,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)\Format", "Bits",65537,1,0,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)\Format", "Channels",65537,1,0,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)\Format", "Tag",65537,22,0,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)\Format", "AvgPerSec",65537,2b,4,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)\Format", "BlockAlign",65537,20,0,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)\Format", "cbsize",65537,20,0,0,0
+HKLM,"%DPVCPACM%\DSP Group TrueSpeech(TM) (8.000 kHz, 1 Bit, Mono)\Format", "cbdata",1,1,0,f0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "GUID",0,"{24768C60-5A0D-11d3-9BE4-525400D985E7}"
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "FramesPerBuffer",65537,a,0,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "TrailFrames",65537,1,0,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "Timeout",65537,50,0,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "FrameLength",65537,82,0,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "FrameLength8Khz",65537,80,2,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "FrameLength11Khz",65537,72,3,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "FrameLength22Khz",65537,e4,6,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "FrameLength44Khz",65537,c8,d,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "MaxBitsPerSec",65537,c8,32,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "Flags",65537,0,0,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "MinConnect",65537,1,0,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "InnerQueueSize",65537,40,0,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "MaxWatermark",65537,20,0,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "MaxQueueSize",65537,a,0,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "Name",0,"GSM 6.10 (8.000 kHz, Mono)"
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)", "Description",0,"GSM 6.10 (8.000 kHz, Mono)"
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)\Format", "Rate",65537,40,1f,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)\Format", "Bits",65537,0,0,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)\Format", "Channels",65537,1,0,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)\Format", "Tag",65537,31,0,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)\Format", "AvgPerSec",65537,59,6,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)\Format", "BlockAlign",65537,41,0,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)\Format", "cbsize",65537,2,0,0,0
+HKLM,"%DPVCPACM%\GSM 6.10 (8.000 kHz, Mono)\Format", "cbdata",1,40,1
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "GUID",0,"{699B52C1-A885-46a8-A308-97172419ADC7}"
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "FramesPerBuffer",65537,a,0,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "TrailFrames",65537,1,0,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "Timeout",65537,3f,0,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "FrameLength",65537,0,1,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "FrameLength8Khz",65537,f4,1,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "FrameLength11Khz",65537,b2,2,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "FrameLength22Khz",65537,64,5,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "FrameLength44Khz",65537,c8,a,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "MaxBitsPerSec",65537,0,80,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "Flags",65537,0,0,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "MinConnect",65537,1,0,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "InnerQueueSize",65537,40,0,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "MaxWatermark",65537,20,0,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "MaxQueueSize",65537,a,0,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "Name",0,"Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)"
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)", "Description",0,"Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)"
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)\Format", "Rate",65537,40,1f,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)\Format", "Bits",65537,4,0,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)\Format", "Channels",65537,1,0,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)\Format", "Tag",65537,2,0,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)\Format", "AvgPerSec",65537,0,10,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)\Format", "BlockAlign",65537,0,1,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)\Format", "cbsize",65537,20,0,0,0
+HKLM,"%DPVCPACM%\Microsoft ADPCM (8.000 kHz, 4 Bit, Mono)\Format", "cbdata",1,f4,1,7,0,0,1,0,0,0,2,0,ff,0,0,0,0,c0,0,40,0,f0,0,0,0,cc,1,30,ff,88,1,18,ff
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "GUID",0,"{8DE12FD4-7CB3-48ce-A7E8-9C47A22E8AC5}"
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "FramesPerBuffer",65537,a,0,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "TrailFrames",65537,1,0,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "Timeout",65537,32,0,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "FrameLength",65537,8a,1,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "FrameLength8Khz",65537,8a,1,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "FrameLength11Khz",65537,1f,2,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "FrameLength22Khz",65537,3e,4,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "FrameLength44Khz",65537,7c,8,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "MaxBitsPerSec",65537,0,fa,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "Flags",65537,0,0,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "MinConnect",65537,1,0,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "InnerQueueSize",65537,40,0,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "MaxWatermark",65537,20,0,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "MaxQueueSize",65537,a,0,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "Name",0,"No Codec - PCM (8.000 kHz, 8 Bit, Mono)"
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)", "Description",0,"No Codec - PCM (8.000 kHz, 8 Bit, Mono)"
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)\Format", "Rate",65537,40,1f,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)\Format", "Bits",65537,8,0,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)\Format", "Channels",65537,1,0,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)\Format", "Tag",65537,1,0,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)\Format", "AvgPerSec",65537,40,1f,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)\Format", "BlockAlign",65537,1,0,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)\Format", "cbsize",65537,20,0,0,0
+HKLM,"%DPVCPACM%\PCM (8.000 kHz, 8 Bit, Mono)\Format", "cbdata",1,f4,1,7,0,0,1,0,0,0,2,0,ff,0,0,0,0,c0,0,40,0,f0,0,0,0,cc,1,30,ff,88,1,18,ff
+HKCR,DIRECT.DIRECTX6.0,,,"DirectX6"
+HKCR,DIRECT.DIRECTX6.0\CLSID,,,{E1211353-8E94-11D1-8808-00C04FC2C602}
+HKCR,CLSID\{E1211353-8E94-11D1-8808-00C04FC2C602},,,"DirectX6"
+HKCR,CLSID\{E1211353-8E94-11D1-8808-00C04FC2C602}\InprocServer32,,,%11%\dx7vb.dll
+HKCR,CLSID\{E1211353-8E94-11D1-8808-00C04FC2C602}\InprocServer32,"ThreadingModel",,"both"
+HKCR,CLSID\{E1211353-8E94-11D1-8808-00C04FC2C602}\ProgID,,,"DIRECT.DirectX6.0"
+HKCR,CLSID\{E1211353-8E94-11D1-8808-00C04FC2C602}\VersionIndependentProgID,,,"DIRECT.DirectX6.0"
+HKCR,TYPELIB\{E1211242-8E94-11D1-8808-00C04FC2C602}\1.0,,,"DirectX 7 for Visual Basic Type Library"
+HKCR,TYPELIB\{E1211242-8E94-11D1-8808-00C04FC2C602}\1.0\0\win32,,,%11%\dx7vb.dll
+HKCR,TYPELIB\{E1211242-8E94-11D1-8808-00C04FC2C602}\1.0\FLAGS,,,"0"
+HKLM,SOFTWARE\CLASSES\Interface\{FAFA35B0-8B72-11D2-90B2-00C04FC2C602},,,"DirectXEvent"
+HKLM,SOFTWARE\CLASSES\Interface\{FAFA35B0-8B72-11D2-90B2-00C04FC2C602}\ProxyStubClsid,,,"{00020424-0000-0000-C000-000000000046}"
+HKLM,SOFTWARE\CLASSES\Interface\{FAFA35B0-8B72-11D2-90B2-00C04FC2C602}\ProxyStubClsid32,,,"{00020424-0000-0000-C000-000000000046}"
+HKLM,SOFTWARE\CLASSES\Interface\{FAFA35B0-8B72-11D2-90B2-00C04FC2C602}\TypeLib,,,"{E1211242-8E94-11D1-8808-00C04FC2C602}"
+HKLM,SOFTWARE\CLASSES\Interface\{FAFA35B0-8B72-11D2-90B2-00C04FC2C602}\TypeLib,"version",,"1.0"
+HKLM,"Software\Microsoft\DirectPlay"
+HKLM,"%DP2%"
+HKLM,"%DP2%\%SP_SERIAL%"
+HKLM,"%DP2%\%SP_SERIAL%","Guid",,"{0F1D6860-88D9-11cf-9C4E-00A0C905425E}"
+HKLM,"%DP2%\%SP_SERIAL%","Path",,"%11%\dpmodemx.dll"
+HKLM,"%DP2%\%SP_SERIAL%","dwReserved1",1,00,00,00,00
+HKLM,"%DP2%\%SP_SERIAL%","dwReserved2",1,00,00,00,00
+HKLM,"%DP2%\%SP_SERIAL%","DescriptionA",,"%DESCA_SERIAL%"
+HKLM,"%DP2%\%SP_SERIAL%","DescriptionW",,"%DESCW_SERIAL%"
+HKLM,"%DP2%\%SP_SERIAL%\Address Types\{F2F0CE00-E0AF-11cf-9C4E-00A0C905425E}"
+HKLM,"%DP2%\%SP_MODEM%"
+HKLM,"%DP2%\%SP_MODEM%","Guid",,"{44EAA760-CB68-11cf-9C4E-00A0C905425E}"
+HKLM,"%DP2%\%SP_MODEM%","Path",,"%11%\dpmodemx.dll"
+HKLM,"%DP2%\%SP_MODEM%","dwReserved1",1,00,00,00,00
+HKLM,"%DP2%\%SP_MODEM%","dwReserved2",1,00,00,00,00
+HKLM,"%DP2%\%SP_MODEM%","DescriptionA",,"%DESCA_MODEM%"
+HKLM,"%DP2%\%SP_MODEM%","DescriptionW",,"%DESCW_MODEM%"
+HKLM,"%DP2%\%SP_MODEM%\Address Types\{78EC89A0-E0AF-11cf-9C4E-00A0C905425E}"
+HKLM,"%DP2%\%SP_MODEM%\Address Types\{F6DCC200-A2FE-11d0-9C4F-00A0C905425E}"
+HKLM,"%DP2%\%SP_TCP%"
+HKLM,"%DP2%\%SP_TCP%","Guid",,"{36E95EE0-8577-11cf-960C-0080C7534E82}"
+HKLM,"%DP2%\%SP_TCP%","Path",,%11%\"dpwsockx.dll"
+HKLM,"%DP2%\%SP_TCP%","dwReserved1",1,F4,01,00,00
+HKLM,"%DP2%\%SP_TCP%","dwReserved2",1,00,00,00,00
+HKLM,"%DP2%\%SP_TCP%","DescriptionA",,"%DESCA_TCP%"
+HKLM,"%DP2%\%SP_TCP%","DescriptionW",,"%DESCW_TCP%"
+HKLM,"%DP2%\%SP_TCP%\Address Types\{C4A54DA0-E0AF-11cf-9C4E-00A0C905425E}"
+HKLM,"%DP2%\%SP_IPX%"
+HKLM,"%DP2%\%SP_IPX%","Guid",,"{685BC400-9D2C-11cf-A9CD-00AA006886E3}"
+HKLM,"%DP2%\%SP_IPX%","Path",,%11%\"dpwsockx.dll"
+HKLM,"%DP2%\%SP_IPX%","dwReserved1",1,32,00,00,00
+HKLM,"%DP2%\%SP_IPX%","dwReserved2",1,00,00,00,00
+HKLM,"%DP2%\%SP_IPX%","DescriptionA",,"%DESCA_IPX%"
+HKLM,"%DP2%\%SP_IPX%","DescriptionW",,"%DESCW_IPX%"
+HKLM,"%DP%\{5146ab8cb6b1ce11920c00aa006c4972}"
+HKLM,"%DP%\{5146ab8cb6b1ce11920c00aa006c4972}","Path",,"%11%\dpwsock.dll"
+HKLM,"%DP%\{5146ab8cb6b1ce11920c00aa006c4972}","Description",,"%IPX_DESC%"
+HKLM,"%DP%\{5146ab8cb6b1ce11920c00aa006c4972}\Players"
+HKLM,"%DP%\{5146ab8cb6b1ce11920c00aa006c4972}\Sessions"
+HKLM,"%DP%\{5246ab8cb6b1ce11920c00aa006c4972}"
+HKLM,"%DP%\{5246ab8cb6b1ce11920c00aa006c4972}","Path",,"%11%\dpserial.dll"
+HKLM,"%DP%\{5246ab8cb6b1ce11920c00aa006c4972}","Description",,"%MOD_DESC%"
+HKLM,"%DP%\{5246ab8cb6b1ce11920c00aa006c4972}\Players"
+HKLM,"%DP%\{5246ab8cb6b1ce11920c00aa006c4972}\Sessions"
+HKLM,"%DP%\{5046ab8cb6b1ce11920c00aa006c4972}"
+HKLM,"%DP%\{5046ab8cb6b1ce11920c00aa006c4972}","Path",,"%11%\dpwsock.dll"
+HKLM,"%DP%\{5046ab8cb6b1ce11920c00aa006c4972}","Description",,"%TCP_DESC%"
+HKLM,"%DP%\{5046ab8cb6b1ce11920c00aa006c4972}\Players"
+HKLM,"%DP%\{5046ab8cb6b1ce11920c00aa006c4972}\Sessions"
+HKCR,CLSID\{25E609E0-B259-11CF-BFC7-444553540000}\,,,%DIOBJECT%
+HKCR,CLSID\{25E609E0-B259-11CF-BFC7-444553540000}\InProcServer32,,,"%11%\dinput.dll"
+HKCR,CLSID\{25E609E0-B259-11CF-BFC7-444553540000}\InProcServer32,ThreadingModel,,"Both"
+HKCR,CLSID\{25E609E1-B259-11CF-BFC7-444553540000}\,,,%DIDEVOBJECT%
+HKCR,CLSID\{25E609E1-B259-11CF-BFC7-444553540000}\InProcServer32,,,"%11%\dinput.dll"
+HKCR,CLSID\{25E609E1-B259-11CF-BFC7-444553540000}\InProcServer32,ThreadingModel,,"Both"
+HKCR,CLSID\{92187326-72B4-11d0-A1AC-0000F8026977}\,,,%GCCPL_DEFAULT%
+HKCR,CLSID\{92187326-72B4-11d0-A1AC-0000F8026977}\ProgID,,,%GCCPL_HANDLER%
+HKCR,CLSID\{92187326-72B4-11d0-A1AC-0000F8026977}\InProcHandler32,,,"%11%\gchand.dll"
+HKCR,CLSID\{92187326-72B4-11d0-A1AC-0000F8026977}\InProcServer32,,,"%11%\gcdef.dll"
+HKCR,CLSID\{92187326-72B4-11d0-A1AC-0000F8026977}\InProcServer32,ThreadingModel,,"Apartment"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Controls Folder",,,
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Controls Folder\Joystick",,,
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Controls Folder\Joystick\shellex",,,
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Controls Folder\Joystick\shellex\PropertySheetHandlers",,,
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Controls Folder\Joystick\shellex\PropertySheetHandlers\Default Extension",,,"{92187326-72B4-11d0-A1AC-0000F8026977}"
+HKLM, "System\CurrentControlSet\control\MediaProperties\PrivateProperties\Joystick\OEM\Standard Gameport",OEMName,,%STD_GAMEPORT%
+HKLM, "System\CurrentControlSet\control\MediaProperties\PrivateProperties\Joystick\OEM\Standard Gameport",OEMCallout,,"msanalog.vxd"
+HKLM, "System\CurrentControlSet\control\MediaProperties\PrivateProperties\Joystick\OEM\Standard Gameport",OEMData,1,00,00,00,0c,00,00,00,00
+HKLM, "System\CurrentControlSet\control\MediaProperties\PrivateProperties\Joystick\OEM\Standard Gameport",PollFlags,3,01,00,00,00
+HKLM,"System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\T1T2WithoutAdapter",OEMData,1,40,8,0,0,4,0,0,0
+HKLM,"System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\T1T2WithoutAdapter",OEMName,0,%TMT1_NOADAPT%
+HKLM,"System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\T1T2WithAdapter",OEMData,1,40,0,0,0,4,0,0,0
+HKLM,"System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\T1T2WithAdapter",OEMName,0,%TMT1_ADAPT%
+HKLM,"System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\LogitechThunderPad",OEMName,,"%V_JOY_LOGITECH_1%"
+HKLM,"System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\LogitechThunderPad",OEMData,1, 20, 0, 0, 0, 4, 0, 0, 0
+HKLM,"System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\LogitechWingMan",OEMName,,"%V_JOY_LOGITECH_2%"
+HKLM,"System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\LogitechWingMan",OEMData,1, 1, 0, 0, 0, 2, 0, 0, 0
+HKLM,"System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\LogitechWingManExtreme",OEMName,,"%V_JOY_LOGITECH_3%"
+HKLM,"System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\LogitechWingManExtreme",OEMData,1, a, 0, 0, 0, 4, 0, 0, 0
+HKLM,"System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\LogitechWingManLight",OEMName,,"%V_JOY_LOGITECH_4%"
+HKLM,"System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\LogitechWingManLight",OEMData,1, 0, 0, 0, 0, 2, 0, 0, 0
+HKLM,"System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\VID_045E&PID_0007","Flags1",1,04,00,00,00
+HKLM,"System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\VID_045E&PID_0008","Flags1",1,04,00,00,00
+HKLM,"System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\VID_045E&PID_000E","Flags1",1,04,00,00,00
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\ScorchedPlanet,"Name" ,0,"SPLANETW.EXE"
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\ScorchedPlanet,"ID"   ,1,69,04,4C,32
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\ScorchedPlanet,"Flags",1,02,00,00,00
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\NHLPowerPlay,"Name" ,0,"PP96.EXE"
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\NHLPowerPlay,"ID"   ,1,ff,3f,bf,31
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\NHLPowerPlay,"Flags",1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\Bug!,"Name" ,0,"BUG!.EXE"
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\Bug!,"ID"   ,1,3d,62,09,32
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\Bug!,"Flags",1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\Savage,"Name" ,0,"SAVAGE32.EXE"
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\Savage,"ID"   ,1,00,87,65,31
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\Savage,"Flags",1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\DemolitionDerby2,"Name" ,0,"DD2.EXE"
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\DemolitionDerby2,"ID"   ,1,44,83,88,32
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\DemolitionDerby2,"Flags",1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\MortalKombat3,"Name" ,0,"MK3W.EXE"
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\MortalKombat3,"ID"   ,1,fc,6d,e7,31
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\MortalKombat3,"Flags",1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\SilentThunder,"Name" ,0,"A10SIM.EXE"
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\SilentThunder,"ID"   ,1,5d,20,35,56
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\SilentThunder,"Flags",1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\ThirdDimension,"Name" ,0,"t3rd.EXE"
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\ThirdDimension,"ID"   ,1,bf,81,7f,32
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\ThirdDimension,"Flags",1,04,00,00,00
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\NortonSystemInfo,"Name",0,"SI32.EXE"
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\NortonSystemInfo,"ID"   ,1,29,ea,63,32
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\NortonSystemInfo,"Flags",1,04,00,00,00
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\ZiffDavisQualityBenchmark,"Name",0,"BEND3DIM.EXE"
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\ZiffDavisQualityBenchmark,"ID"   ,1,6d,5b,4d,33
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\ZiffDavisQualityBenchmark,"Flags",1,04,00,00,00
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\ZiffDavisWinMarkBenchmark,"Name",0,"WBD3D.EXE"
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\ZiffDavisWinMarkBenchmark,"ID"   ,1,46,fc,4b,33
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\ZiffDavisWinMarkBenchmark,"Flags",1,04,00,00,00
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\Terracide,"Name",0,"TERAWIN.EXE"
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\Terracide,"ID"   ,1,66,cb,95,33
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\Terracide,"Flags",1,04,00,00,00
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\MsGolf98,"Name" ,0,"game.exe"
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\MsGolf98,"ID"   ,1,0D,EA,1A,35
+HKLM,SOFTWARE\Microsoft\DirectDraw\Compatibility\MsGolf98,"Flags",1,20,00,00,00
+HKCR,CLSID\{4FD2A832-86C8-11d0-8FCA-00C04FD9189D},,,"DirectDrawEx Object"
+HKCR,CLSID\{4FD2A832-86C8-11d0-8FCA-00C04FD9189D}\InprocServer32,,,ddrawex.dll
+HKCR,CLSID\{4FD2A832-86C8-11d0-8FCA-00C04FD9189D}\InprocServer32,"ThreadingModel",,"Both"
+HKLM,"%DSAppHack%\HOCKEY.EXE32348F190017A800",,,"EA Sports NHL 97"
+HKLM,"%DSAppHack%\HOCKEY.EXE32348F190017A800",DSAPPHACKID_PADCURSORS,1,3c,00,00,00
+HKLM,"%DSAppHack%\NHL98.EXE340F99AF001CF800",,,"EA Sports NHL 98"
+HKLM,"%DSAppHack%\NHL98.EXE340F99AF001CF800",DSAPPHACKID_PADCURSORS,1,28,00,00,00
+HKLM,"%DSAppHack%\TPLAYW.EXE31F3EE2D0011D600",,,"EA Sports Triple Play 97"
+HKLM,"%DSAppHack%\TPLAYW.EXE31F3EE2D0011D600",DSAPPHACKID_PADCURSORS,1,28,00,00,00
+HKLM,"%DSAppHack%\TP98_R.EXE3372E28300165C00",,,"EA Sports Triple Play 98"
+HKLM,"%DSAppHack%\TP98_R.EXE3372E28300165C00",DSAPPHACKID_PADCURSORS,1,28,00,00,00
+HKLM,"%DSAppHack%\TP99_R.EXE350265F8001AD000",,,"EA Sports Triple Play 99"
+HKLM,"%DSAppHack%\TP99_R.EXE350265F8001AD000",DSAPPHACKID_PADCURSORS,1,28,00,00,00
+HKLM,"%DSAppHack%\NBAWIN.EXE3299791300186200",,,"EA Sports NBA Live 97"
+HKLM,"%DSAppHack%\NBAWIN.EXE3299791300186200",DSAPPHACKID_PADCURSORS,1,28,00,00,00
+HKLM,"%DSAppHack%\NBAWIN.EXE343FC9AF001FF400",,,"EA Sports NBA Live 98"
+HKLM,"%DSAppHack%\NBAWIN.EXE343FC9AF001FF400",DSAPPHACKID_PADCURSORS,1,28,00,00,00
+HKLM,"%DSAppHack%\FIFAWIN.EXE32665883000F2200",,,"EA Sports FIFA 97"
+HKLM,"%DSAppHack%\FIFAWIN.EXE32665883000F2200",DSAPPHACKID_PADCURSORS,1,28,00,00,00
+HKLM,"%DSAppHack%\FIFAWIN.EXE325FC5F4000F2200",,,"EA Sports FIFA 97 (JPN)"
+HKLM,"%DSAppHack%\FIFAWIN.EXE325FC5F4000F2200",DSAPPHACKID_PADCURSORS,1,3c,00,00,00
+HKLM,"%DSAppHack%\FIFARTWC.EXE345FB52D00183C00",,,"EA Sports FIFA 98"
+HKLM,"%DSAppHack%\FIFARTWC.EXE345FB52D00183C00",DSAPPHACKID_PADCURSORS,1,28,00,00,00
+HKLM,"%DSAppHack%\NFS.EXE31C4F35C00105000",,,"EA Sports The Need for Speed"
+HKLM,"%DSAppHack%\NFS.EXE31C4F35C00105000",DSAPPHACKID_RETURNWRITEPOS,1,07,00,00,00
+HKLM,"%DSAppHack%\NFS.EXE325328050011CC00",,,"EA Sports The Need for Speed (JPN)"
+HKLM,"%DSAppHack%\NFS.EXE325328050011CC00",DSAPPHACKID_RETURNWRITEPOS,1,07,00,00,00
+HKLM,"%DSAppHack%\NFS2SEN.EXE34270ABA000DBC00",,,"EA Sports The Need for Speed II SE"
+HKLM,"%DSAppHack%\NFS2SEN.EXE34270ABA000DBC00",DSAPPHACKID_PADCURSORS,1,28,00,00,00
+HKLM,"%DSAppHack%\NFS2SEA.EXE342709E1000EE200",,,"EA Sports The Need for Speed II SE (3Dfx)"
+HKLM,"%DSAppHack%\NFS2SEA.EXE342709E1000EE200",DSAPPHACKID_PADCURSORS,1,28,00,00,00
+HKLM,"%DSAppHack%\ANDRETTI.EXE34492A63000BEA00",,,"Andretti Racing"
+HKLM,"%DSAppHack%\ANDRETTI.EXE34492A63000BEA00",DSAPPHACKID_MODIFYCSBFAILURE,1,1e,00,78,88
+HKLM,"%DSAppHack%\MAGESLAY.EXE34146DD300112000",,,"Mageslayer"
+HKLM,"%DSAppHack%\MAGESLAY.EXE34146DD300112000",DSAPPHACKID_DISABLEDEVICE,1,04,00,00,00
+HKLM,"%DSAppHack%\NUKEPC.EXE3431F0600011515C",,,"Nuclear Strike"
+HKLM,"%DSAppHack%\NUKEPC.EXE3431F0600011515C",DSAPPHACKID_PADCURSORS,1,0a,00,00,00
+HKLM,"%DSAppHack%\DD2H.EXE328882C500092DF8",,,"Destruction Derby 2 (High Resolution)"
+HKLM,"%DSAppHack%\DD2H.EXE328882C500092DF8",DSAPPHACKID_DISABLEDEVICE,1,04,00,00,00
+HKLM,"%DSAppHack%\DD2.EXE3288834400092BF0",,,"Destruction Derby 2 (Low Resolution)"
+HKLM,"%DSAppHack%\DD2.EXE3288834400092BF0",DSAPPHACKID_DISABLEDEVICE,1,04,00,00,00
+HKLM,"%DSAppHack%\LEGACY.EXE347B57D00006D200",,,"Legacy of Time"
+HKLM,"%DSAppHack%\LEGACY.EXE347B57D00006D200",DSAPPHACKID_RETURNWRITEPOS,1,07,00,00,00
+HKLM,"%DSAppHack%\TIME32.EXE33EE7C1E000D8400",,,"Where in Time is Carmen Sandiego?"
+HKLM,"%DSAppHack%\TIME32.EXE33EE7C1E000D8400",DSAPPHACKID_RETURNWRITEPOS,1,07,00,00,00
+HKLM,"%DSAppHack%\FIFAWC.EXE35320039001AE400",,,"EA Sports FIFA World Cup 98"
+HKLM,"%DSAppHack%\FIFAWC.EXE35320039001AE400",DSAPPHACKID_PADCURSORS,1,28,00,00,00
+HKLM,"%DSAppHack%\GAMEMAIN.EXE35C90A8A00223C00",,,"EA Sports Tiger Woods 99"
+HKLM,"%DSAppHack%\GAMEMAIN.EXE35C90A8A00223C00",DSAPPHACKID_PADCURSORS,1,28,00,00,00
+HKLM,"%DSAppHack%\UNREAL.EXE355F016600006000",,,"Unreal"
+HKLM,"%DSAppHack%\UNREAL.EXE355F016600006000",DSAPPHACKID_SMOOTHWRITEPOS,1,01,00,00,00,50,00,00,00
+HKLM,"%DSAppHack%\Pre-May 2000 QuickTime",,,"QuickTime Player"
+HKLM,"%DSAppHack%\Pre-May 2000 QuickTime",DSAPPHACKID_RETURNWRITEPOS,1,04,00,00,00
+HKLM,"%DSAppHack%\Pre-May 2000 QuickTime",DSAPPHACKID_DEVACCEL,1,0E,00,00,00,04,00,00,00
+HKLM,"%DSAppHack%\COMI.EXE343E94BC00076400",,,"Curse of Monkey Island"
+HKLM,"%DSAppHack%\COMI.EXE343E94BC00076400",DSAPPHACKID_DEVACCEL,1,0E,00,00,00,04,00,00,00
+HKLM,"%DSAppHack%\CMMOVIE.EXE37D906F40000B000",,,"ChessMaster Movie Player Helper"
+HKLM,"%DSAppHack%\CMMOVIE.EXE37D906F40000B000",DSAPPHACKID_RETURNWRITEPOS,1,04,00,00,00
+HKLM,"%DSAppHack%\MILLIONAIRE.EXE3810774800022000",,,"Who Wants to be a Millionaire"
+HKLM,"%DSAppHack%\MILLIONAIRE.EXE3810774800022000",DSAPPHACKID_DISABLEDEVICE,1,04,00,00,00
+HKLM,"%DSAppHack%\ENGINESTART.EXE38E0BE8400020000",,,"Who Wants to be a Millionaire (2nd Edition)"
+HKLM,"%DSAppHack%\ENGINESTART.EXE38E0BE8400020000",DSAPPHACKID_DISABLEDEVICE,1,04,00,00,00
+HKLM,"%DX%"
+HKLM,"%DX%","Version",,"4.07.01.3000"
+HKLM,"%DX%","RC",,"1"
+HKCR,CLSID\{636B9F10-0C7D-11D1-95B2-0020AFDC7421},,,"DirectMusic"
+HKCR,CLSID\{636B9F10-0C7D-11D1-95B2-0020AFDC7421}\InProcServer32,,,"%11%\DMUSIC.DLL"
+HKCR,CLSID\{636B9F10-0C7D-11D1-95B2-0020AFDC7421}\InprocServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{636B9F10-0C7D-11D1-95B2-0020AFDC7421}\ProgID,,,"Microsoft.DirectMusic.1"
+HKCR,CLSID\{636B9F10-0C7D-11D1-95B2-0020AFDC7421}\VersionIndependentProgID,,,"Microsoft.DirectMusic"
+HKCR,Microsoft.DirectMusic,,,"DirectMusic"
+HKCR,Microsoft.DirectMusic\CLSID,,,"{636B9F10-0C7D-11D1-95B2-0020AFDC7421}"
+HKCR,Microsoft.DirectMusic\CurVer,,,"Microsoft.DirectMusic.1"
+HKCR,Microsoft.DirectMusic.1,,,"DirectMusic"
+HKCR,Microsoft.DirectMusic.1\CLSID,,,"{636B9F10-0C7D-11D1-95B2-0020AFDC7421}"
+HKCR,CLSID\{480FF4B0-28B2-11D1-BEF7-00C04FBF8FEF},,,"DirectMusicCollection"
+HKCR,CLSID\{480FF4B0-28B2-11D1-BEF7-00C04FBF8FEF}\InProcServer32,,,"%11%\DMUSIC.DLL"
+HKCR,CLSID\{480FF4B0-28B2-11D1-BEF7-00C04FBF8FEF}\InprocServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{480FF4B0-28B2-11D1-BEF7-00C04FBF8FEF}\ProgID,,,"Microsoft.DirectMusicCollection.1"
+HKCR,CLSID\{480FF4B0-28B2-11D1-BEF7-00C04FBF8FEF}\VersionIndependentProgID,,,"Microsoft.DirectMusicCollection"
+HKCR,Microsoft.DirectMusicCollection,,,"DirectMusicCollection"
+HKCR,Microsoft.DirectMusicCollection\CLSID,,,"{480FF4B0-28B2-11D1-BEF7-00C04FBF8FEF}"
+HKCR,Microsoft.DirectMusicCollection\CurVer,,,"Microsoft.DirectMusicCollection.1"
+HKCR,Microsoft.DirectMusicCollection.1,,,"DirectMusicCollection"
+HKCR,Microsoft.DirectMusicCollection.1\CLSID,,,{480FF4B0-28B2-11D1-BEF7-00C04FBF8FEF}
+HKCR,CLSID\{58C2B4D0-46E7-11D1-89AC-00A0C9054129},,,"DirectMusicSynth"
+HKCR,CLSID\{58C2B4D0-46E7-11D1-89AC-00A0C9054129}\InProcServer32,,,"%11%\DMSYNTH.DLL"
+HKCR,CLSID\{58C2B4D0-46E7-11D1-89AC-00A0C9054129}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{58C2B4D0-46E7-11D1-89AC-00A0C9054129}\ProgID,,,"Microsoft.DirectMusicSynth.1"
+HKCR,CLSID\{58C2B4D0-46E7-11D1-89AC-00A0C9054129}\VersionIndependentProgID,,,"Microsoft.DirectMusicSynth"
+HKCR,Microsoft.DirectMusicSynth,,,"DirectMusicSynth"
+HKCR,Microsoft.DirectMusicSynth\CLSID,,,"{58C2B4D0-46E7-11D1-89AC-00A0C9054129}"
+HKCR,Microsoft.DirectMusicSynth\CurVer,,,"Microsoft.DirectMusicSynth.1"
+HKCR,Microsoft.DirectMusicSynth.1,,,"DirectMusicSynth"
+HKCR,Microsoft.DirectMusicSynth.1\CLSID,,,"{58C2B4D0-46E7-11D1-89AC-00A0C9054129}"
+HKCR,CLSID\{AEC17CE3-A514-11D1-AFA6-00AA0024D8B6},,,"DirectMusicSynthSink"
+HKCR,CLSID\{AEC17CE3-A514-11D1-AFA6-00AA0024D8B6}\InProcServer32,,,"%11%\DMSYNTH.DLL"
+HKCR,CLSID\{AEC17CE3-A514-11D1-AFA6-00AA0024D8B6}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{AEC17CE3-A514-11D1-AFA6-00AA0024D8B6}\ProgID,,,"Microsoft.DirectMusicSynthSink.1"
+HKCR,CLSID\{AEC17CE3-A514-11D1-AFA6-00AA0024D8B6}\VersionIndependentProgID,,,"Microsoft.DirectMusicSynthSink"
+HKCR,Microsoft.DirectMusicSynthSink,,,"DirectMusicSynthSink"
+HKCR,Microsoft.DirectMusicSynthSink\CLSID,,,"{AEC17CE3-A514-11D1-AFA6-00AA0024D8B6}"
+HKCR,Microsoft.DirectMusicSynthSink\CurVer,,,"Microsoft.DirectMusicSynthSink.1"
+HKCR,Microsoft.DirectMusicSynthSink.1,,,"DirectMusicSynthSink"
+HKCR,Microsoft.DirectMusicSynthSink.1\CLSID,,,"{AEC17CE3-A514-11D1-AFA6-00AA0024D8B6}"
+HKCR,CLSID\{D2AC2892-B39B-11D1-8704-00600893B1BD},,,"DirectMusicLoader"
+HKCR,CLSID\{D2AC2892-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMLOADER.DLL"
+HKCR,CLSID\{D2AC2892-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC2892-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicLoader.1"
+HKCR,CLSID\{D2AC2892-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicLoader"
+HKCR,Microsoft.DirectMusicLoader,,,"DirectMusicLoader"
+HKCR,Microsoft.DirectMusicLoader\CLSID,,,"{D2AC2892-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicLoader\CurVer,,,"Microsoft.DirectMusicLoader.1"
+HKCR,Microsoft.DirectMusicLoader.1,,,"DirectMusicLoader"
+HKCR,Microsoft.DirectMusicLoader.1\CLSID,,,"{D2AC2892-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{3F037241-414E-11D1-A7CE-00A0C913F73C},,,"DirectMusicSection"
+HKCR,CLSID\{3F037241-414E-11D1-A7CE-00A0C913F73C}\InProcServer32,,,"%11%\DMSTYLE.DLL"
+HKCR,CLSID\{3F037241-414E-11D1-A7CE-00A0C913F73C}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{3F037241-414E-11D1-A7CE-00A0C913F73C}\ProgID,,,"Microsoft.DirectMusicSection.1"
+HKCR,CLSID\{3F037241-414E-11D1-A7CE-00A0C913F73C}\VersionIndependentProgID,,,"Microsoft.DirectMusicSection"
+HKCR,Microsoft.DirectMusicSection,,,"DirectMusicSection"
+HKCR,Microsoft.DirectMusicSection\CLSID,,,"{3F037241-414E-11D1-A7CE-00A0C913F73C}"
+HKCR,Microsoft.DirectMusicSection\CurVer,,,"Microsoft.DirectMusicSection.1"
+HKCR,Microsoft.DirectMusicSection.1,,,"DirectMusicSection"
+HKCR,Microsoft.DirectMusicSection.1\CLSID,,,"{3F037241-414E-11D1-A7CE-00A0C913F73C}"
+HKCR,CLSID\{D2AC288A-B39B-11D1-8704-00600893B1BD},,,"DirectMusicStyle"
+HKCR,CLSID\{D2AC288A-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMSTYLE.DLL"
+HKCR,CLSID\{D2AC288A-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC288A-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicStyle.1"
+HKCR,CLSID\{D2AC288A-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicStyle"
+HKCR,Microsoft.DirectMusicStyle,,,"DirectMusicStyle"
+HKCR,Microsoft.DirectMusicStyle\CLSID,,,"{D2AC288A-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicStyle\CurVer,,,"Microsoft.DirectMusicStyle.1"
+HKCR,Microsoft.DirectMusicStyle.1,,,"DirectMusicStyle"
+HKCR,Microsoft.DirectMusicStyle.1\CLSID,,,"{D2AC288A-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC288B-B39B-11D1-8704-00600893B1BD},,,"DirectMusicChordTrack"
+HKCR,CLSID\{D2AC288B-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMSTYLE.DLL"
+HKCR,CLSID\{D2AC288B-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC288B-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicChordTrack.1"
+HKCR,CLSID\{D2AC288B-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicChordTrack"
+HKCR,Microsoft.DirectMusicChordTrack,,,"DirectMusicChordTrack"
+HKCR,Microsoft.DirectMusicChordTrack\CLSID,,,"{D2AC288B-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicChordTrack\CurVer,,,"Microsoft.DirectMusicChordTrack.1"
+HKCR,Microsoft.DirectMusicChordTrack.1,,,"DirectMusicChordTrack"
+HKCR,Microsoft.DirectMusicChordTrack.1\CLSID,,,"{D2AC288B-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC288C-B39B-11D1-8704-00600893B1BD},,,"DirectMusicCommandTrack"
+HKCR,CLSID\{D2AC288C-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMSTYLE.DLL"
+HKCR,CLSID\{D2AC288C-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC288C-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicCommandTrack.1"
+HKCR,CLSID\{D2AC288C-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicCommandTrack"
+HKCR,Microsoft.DirectMusicCommandTrack,,,"DirectMusicCommandTrack"
+HKCR,Microsoft.DirectMusicCommandTrack\CLSID,,,"{D2AC288C-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicCommandTrack\CurVer,,,"Microsoft.DirectMusicCommandTrack.1"
+HKCR,Microsoft.DirectMusicCommandTrack.1,,,"DirectMusicCommandTrack"
+HKCR,Microsoft.DirectMusicCommandTrack.1\CLSID,,,"{D2AC288C-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC288D-B39B-11D1-8704-00600893B1BD},,,"DirectMusicStyleTrack"
+HKCR,CLSID\{D2AC288D-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMSTYLE.DLL"
+HKCR,CLSID\{D2AC288D-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC288D-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicStyleTrack.1"
+HKCR,CLSID\{D2AC288D-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicStyleTrack"
+HKCR,Microsoft.DirectMusicStyleTrack,,,"DirectMusicStyleTrack"
+HKCR,Microsoft.DirectMusicStyleTrack\CLSID,,,"{D2AC288D-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicStyleTrack\CurVer,,,"Microsoft.DirectMusicStyleTrack.1"
+HKCR,Microsoft.DirectMusicStyleTrack.1,,,"DirectMusicStyleTrack"
+HKCR,Microsoft.DirectMusicStyleTrack.1\CLSID,,,"{D2AC288D-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC288E-B39B-11D1-8704-00600893B1BD},,,"DirectMusicMotifTrack"
+HKCR,CLSID\{D2AC288E-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMSTYLE.DLL"
+HKCR,CLSID\{D2AC288E-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC288E-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicMotifTrack.1"
+HKCR,CLSID\{D2AC288E-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicMotifTrack"
+HKCR,Microsoft.DirectMusicMotifTrack,,,"DirectMusicMotifTrack"
+HKCR,Microsoft.DirectMusicMotifTrack\CLSID,,,"{D2AC288E-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicMotifTrack\CurVer,,,"Microsoft.DirectMusicMotifTrack.1"
+HKCR,Microsoft.DirectMusicMotifTrack.1,,,"DirectMusicMotifTrack"
+HKCR,Microsoft.DirectMusicMotifTrack.1\CLSID,,,"{D2AC288E-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC2897-B39B-11D1-8704-00600893B1BD},,,"DirectMusicAuditionTrack"
+HKCR,CLSID\{D2AC2897-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMSTYLE.DLL"
+HKCR,CLSID\{D2AC2897-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC2897-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicAuditionTrack.1"
+HKCR,CLSID\{D2AC2897-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicAuditionTrack"
+HKCR,Microsoft.DirectMusicAuditionTrack,,,"DirectMusicAuditionTrack"
+HKCR,Microsoft.DirectMusicAuditionTrack\CLSID,,,"{D2AC2897-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicAuditionTrack\CurVer,,,"Microsoft.DirectMusicAuditionTrack.1"
+HKCR,Microsoft.DirectMusicAuditionTrack.1,,,"DirectMusicAuditionTrack"
+HKCR,Microsoft.DirectMusicAuditionTrack.1\CLSID,,,"{D2AC2897-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC2898-B39B-11D1-8704-00600893B1BD},,,"DirectMusicMuteTrack"
+HKCR,CLSID\{D2AC2898-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMSTYLE.DLL"
+HKCR,CLSID\{D2AC2898-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC2898-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicMuteTrack.1"
+HKCR,CLSID\{D2AC2898-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicMuteTrack"
+HKCR,Microsoft.DirectMusicMuteTrack,,,"DirectMusicMuteTrack"
+HKCR,Microsoft.DirectMusicMuteTrack\CLSID,,,"{D2AC2898-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicMuteTrack\CurVer,,,"Microsoft.DirectMusicMuteTrack.1"
+HKCR,Microsoft.DirectMusicMuteTrack.1,,,"DirectMusicMuteTrack"
+HKCR,Microsoft.DirectMusicMuteTrack.1\CLSID,,,"{D2AC2898-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC2881-B39B-11D1-8704-00600893B1BD},,,"DirectMusicPerformance"
+HKCR,CLSID\{D2AC2881-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMIME.DLL"
+HKCR,CLSID\{D2AC2881-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC2881-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicPerformance.1"
+HKCR,CLSID\{D2AC2881-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicPerformance"
+HKCR,Microsoft.DirectMusicPerformance,,,"DirectMusicPerformance"
+HKCR,Microsoft.DirectMusicPerformance\CLSID,,,"{D2AC2881-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicPerformance\CurVer,,,"Microsoft.DirectMusicPerformance.1"
+HKCR,Microsoft.DirectMusicPerformance.1,,,"DirectMusicPerformance"
+HKCR,Microsoft.DirectMusicPerformance.1\CLSID,,,"{D2AC2881-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC2882-B39B-11D1-8704-00600893B1BD},,,"DirectMusicSegment"
+HKCR,CLSID\{D2AC2882-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMIME.DLL"
+HKCR,CLSID\{D2AC2882-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC2882-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicSegment.1"
+HKCR,CLSID\{D2AC2882-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicSegment"
+HKCR,Microsoft.DirectMusicSegment,,,"DirectMusicSegment"
+HKCR,Microsoft.DirectMusicSegment\CLSID,,,"{D2AC2882-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicSegment\CurVer,,,"Microsoft.DirectMusicSegment.1"
+HKCR,Microsoft.DirectMusicSegment.1,,,"DirectMusicSegment"
+HKCR,Microsoft.DirectMusicSegment.1\CLSID,,,"{D2AC2882-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC2883-B39B-11D1-8704-00600893B1BD},,,"DirectMusicSegmentState"
+HKCR,CLSID\{D2AC2883-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMIME.DLL"
+HKCR,CLSID\{D2AC2883-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC2883-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicSegmentState.1"
+HKCR,CLSID\{D2AC2883-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicSegmentState"
+HKCR,Microsoft.DirectMusicSegmentState,,,"DirectMusicSegmentState"
+HKCR,Microsoft.DirectMusicSegmentState\CLSID,,,"{D2AC2883-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicSegmentState\CurVer,,,"Microsoft.DirectMusicSegmentState.1"
+HKCR,Microsoft.DirectMusicSegmentState.1,,,"DirectMusicSegmentState"
+HKCR,Microsoft.DirectMusicSegmentState.1\CLSID,,,"{D2AC2883-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC2884-B39B-11D1-8704-00600893B1BD},,,"DirectMusicGraph"
+HKCR,CLSID\{D2AC2884-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMIME.DLL"
+HKCR,CLSID\{D2AC2884-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC2884-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicGraph.1"
+HKCR,CLSID\{D2AC2884-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicGraph"
+HKCR,Microsoft.DirectMusicGraph,,,"DirectMusicGraph"
+HKCR,Microsoft.DirectMusicGraph\CLSID,,,"{D2AC2884-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicGraph\CurVer,,,"Microsoft.DirectMusicGraph.1"
+HKCR,Microsoft.DirectMusicGraph.1,,,"DirectMusicGraph"
+HKCR,Microsoft.DirectMusicGraph.1\CLSID,,,"{D2AC2884-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC2885-B39B-11D1-8704-00600893B1BD},,,"DirectMusicTempoTrack"
+HKCR,CLSID\{D2AC2885-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMIME.DLL"
+HKCR,CLSID\{D2AC2885-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC2885-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicTempoTrack.1"
+HKCR,CLSID\{D2AC2885-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicTempoTrack"
+HKCR,Microsoft.DirectMusicTempoTrack,,,"DirectMusicTempoTrack"
+HKCR,Microsoft.DirectMusicTempoTrack\CLSID,,,"{D2AC2885-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicTempoTrack\CurVer,,,"Microsoft.DirectMusicTempoTrack.1"
+HKCR,Microsoft.DirectMusicTempoTrack.1,,,"DirectMusicTempoTrack"
+HKCR,Microsoft.DirectMusicTempoTrack.1\CLSID,,,"{D2AC2885-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC2886-B39B-11D1-8704-00600893B1BD},,,"DirectMusicSeqTrack"
+HKCR,CLSID\{D2AC2886-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMIME.DLL"
+HKCR,CLSID\{D2AC2886-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC2886-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicSeqTrack.1"
+HKCR,CLSID\{D2AC2886-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicSeqTrack"
+HKCR,Microsoft.DirectMusicSeqTrack,,,"DirectMusicSeqTrack"
+HKCR,Microsoft.DirectMusicSeqTrack\CLSID,,,"{D2AC2886-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicSeqTrack\CurVer,,,"Microsoft.DirectMusicSeqTrack.1"
+HKCR,Microsoft.DirectMusicSeqTrack.1,,,"DirectMusicSeqTrack"
+HKCR,Microsoft.DirectMusicSeqTrack.1\CLSID,,,"{D2AC2886-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC2887-B39B-11D1-8704-00600893B1BD},,,"DirectMusicSysExTrack"
+HKCR,CLSID\{D2AC2887-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMIME.DLL"
+HKCR,CLSID\{D2AC2887-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC2887-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicSysExTrack.1"
+HKCR,CLSID\{D2AC2887-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicSysExTrack"
+HKCR,Microsoft.DirectMusicSysExTrack,,,"DirectMusicSysExTrack"
+HKCR,Microsoft.DirectMusicSysExTrack\CLSID,,,"{D2AC2887-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicSysExTrack\CurVer,,,"Microsoft.DirectMusicSysExTrack.1"
+HKCR,Microsoft.DirectMusicSysExTrack.1,,,"DirectMusicSysExTrack"
+HKCR,Microsoft.DirectMusicSysExTrack.1\CLSID,,,"{D2AC2887-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC2888-B39B-11D1-8704-00600893B1BD},,,"DirectMusicTimeSigTrack"
+HKCR,CLSID\{D2AC2888-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMIME.DLL"
+HKCR,CLSID\{D2AC2888-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC2888-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicTimeSigTrack.1"
+HKCR,CLSID\{D2AC2888-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicTimeSigTrack"
+HKCR,Microsoft.DirectMusicTimeSigTrack,,,"DirectMusicTimeSigTrack"
+HKCR,Microsoft.DirectMusicTimeSigTrack\CLSID,,,"{D2AC2888-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicTimeSigTrack\CurVer,,,"Microsoft.DirectMusicTimeSigTrack.1"
+HKCR,Microsoft.DirectMusicTimeSigTrack.1,,,"DirectMusicTimeSigTrack"
+HKCR,Microsoft.DirectMusicTimeSigTrack.1\CLSID,,,"{D2AC2888-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC288F-B39B-11D1-8704-00600893B1BD},,,"DirectMusicChordMap"
+HKCR,CLSID\{D2AC288F-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMCOMPOS.DLL"
+HKCR,CLSID\{D2AC288F-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC288F-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicChordMap.1"
+HKCR,CLSID\{D2AC288F-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicChordMap"
+HKCR,Microsoft.DirectMusicChordMap,,,"DirectMusicChordMap"
+HKCR,Microsoft.DirectMusicChordMap\CLSID,,,"{D2AC288F-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicChordMap\CurVer,,,"Microsoft.DirectMusicChordMap.1"
+HKCR,Microsoft.DirectMusicChordMap.1,,,"DirectMusicChordMap"
+HKCR,Microsoft.DirectMusicChordMap.1\CLSID,,,"{D2AC288F-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC2890-B39B-11D1-8704-00600893B1BD},,,"DirectMusicComposer"
+HKCR,CLSID\{D2AC2890-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMCOMPOS.DLL"
+HKCR,CLSID\{D2AC2890-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC2890-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicComposer.1"
+HKCR,CLSID\{D2AC2890-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicComposer"
+HKCR,Microsoft.DirectMusicComposer,,,"DirectMusicComposer"
+HKCR,Microsoft.DirectMusicComposer\CLSID,,,"{D2AC2890-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicComposer\CurVer,,,"Microsoft.DirectMusicComposer.1"
+HKCR,Microsoft.DirectMusicComposer.1,,,"DirectMusicComposer"
+HKCR,Microsoft.DirectMusicComposer.1\CLSID,,,"{D2AC2890-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D2AC2896-B39B-11D1-8704-00600893B1BD},,,"DirectMusicChordMapTrack"
+HKCR,CLSID\{D2AC2896-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMCOMPOS.DLL"
+HKCR,CLSID\{D2AC2896-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC2896-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicChordMapTrack.1"
+HKCR,CLSID\{D2AC2896-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicChordMapTrack"
+HKCR,Microsoft.DirectMusicChordMapTrack,,,"DirectMusicChordMapTrack"
+HKCR,Microsoft.DirectMusicChordMapTrack\CLSID,,,"{D2AC2896-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicChordMapTrack\CurVer,,,"Microsoft.DirectMusicChordMapTrack.1"
+HKCR,Microsoft.DirectMusicChordMapTrack.1,,,"DirectMusicChordMapTrack"
+HKCR,Microsoft.DirectMusicChordMapTrack.1\CLSID,,,"{D2AC2896-B39B-11D1-8704-00600893B1BD}"
+HKCR,CLSID\{D30BCC65-60E8-11D1-A7CE-00A0C913F73C},,,"DirectMusicTemplate"
+HKCR,CLSID\{D30BCC65-60E8-11D1-A7CE-00A0C913F73C}\InProcServer32,,,"%11%\DMCOMPOS.DLL"
+HKCR,CLSID\{D30BCC65-60E8-11D1-A7CE-00A0C913F73C}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D30BCC65-60E8-11D1-A7CE-00A0C913F73C}\ProgID,,,"Microsoft.DirectMusicTemplate.1"
+HKCR,CLSID\{D30BCC65-60E8-11D1-A7CE-00A0C913F73C}\VersionIndependentProgID,,,"Microsoft.DirectMusicTemplate"
+HKCR,Microsoft.DirectMusicTemplate,,,"DirectMusicTemplate"
+HKCR,Microsoft.DirectMusicTemplate\CLSID,,,"{D30BCC65-60E8-11D1-A7CE-00A0C913F73C}"
+HKCR,Microsoft.DirectMusicTemplate\CurVer,,,"Microsoft.DirectMusicTemplate.1"
+HKCR,Microsoft.DirectMusicTemplate.1,,,"DirectMusicTemplate"
+HKCR,Microsoft.DirectMusicTemplate.1\CLSID,,,"{D30BCC65-60E8-11D1-A7CE-00A0C913F73C}"
+HKCR,CLSID\{F17E8672-C3B4-11D1-870B-00600893B1BD},,,"DirectMusicSignPostTrack"
+HKCR,CLSID\{F17E8672-C3B4-11D1-870B-00600893B1BD}\InProcServer32,,,"%11%\DMCOMPOS.DLL"
+HKCR,CLSID\{F17E8672-C3B4-11D1-870B-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{F17E8672-C3B4-11D1-870B-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicSignPostTrack.1"
+HKCR,CLSID\{F17E8672-C3B4-11D1-870B-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicSignPostTrack"
+HKCR,Microsoft.DirectMusicSignPostTrack,,,"DirectMusicSignPostTrack"
+HKCR,Microsoft.DirectMusicSignPostTrack\CLSID,,,"{F17E8672-C3B4-11D1-870B-00600893B1BD}"
+HKCR,Microsoft.DirectMusicSignPostTrack\CurVer,,,"Microsoft.DirectMusicSignPostTrack.1"
+HKCR,Microsoft.DirectMusicSignPostTrack.1,,,"DirectMusicSignPostTrack"
+HKCR,Microsoft.DirectMusicSignPostTrack.1\CLSID,,,"{F17E8672-C3B4-11D1-870B-00600893B1BD}"
+HKCR,CLSID\{79BA9E00-B6EE-11D1-86BE-00C04FBF8FEF},,,"DirectMusicBand"
+HKCR,CLSID\{79BA9E00-B6EE-11D1-86BE-00C04FBF8FEF}\InProcServer32,,,"%11%\DMBAND.DLL"
+HKCR,CLSID\{79BA9E00-B6EE-11D1-86BE-00C04FBF8FEF}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{79BA9E00-B6EE-11D1-86BE-00C04FBF8FEF}\ProgID,,,"Microsoft.DirectMusicBand.1"
+HKCR,CLSID\{79BA9E00-B6EE-11D1-86BE-00C04FBF8FEF}\VersionIndependentProgID,,,"Microsoft.DirectMusicBand"
+HKCR,Microsoft.DirectMusicBand,,,"DirectMusicBand"
+HKCR,Microsoft.DirectMusicBand\CLSID,,,"{79BA9E00-B6EE-11D1-86BE-00C04FBF8FEF}"
+HKCR,Microsoft.DirectMusicBand\CurVer,,,"Microsoft.DirectMusicBand.1"
+HKCR,Microsoft.DirectMusicBand.1,,,"DirectMusicBand"
+HKCR,Microsoft.DirectMusicBand.1\CLSID,,,"{79BA9E00-B6EE-11D1-86BE-00C04FBF8FEF}"
+HKCR,CLSID\{D2AC2894-B39B-11D1-8704-00600893B1BD},,,"DirectMusicBandTrack"
+HKCR,CLSID\{D2AC2894-B39B-11D1-8704-00600893B1BD}\InProcServer32,,,"%11%\DMBAND.DLL"
+HKCR,CLSID\{D2AC2894-B39B-11D1-8704-00600893B1BD}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,CLSID\{D2AC2894-B39B-11D1-8704-00600893B1BD}\ProgID,,,"Microsoft.DirectMusicBandTrack.1"
+HKCR,CLSID\{D2AC2894-B39B-11D1-8704-00600893B1BD}\VersionIndependentProgID,,,"Microsoft.DirectMusicBandTrack"
+HKCR,Microsoft.DirectMusicBandTrack,,,"DirectMusicBandTrack"
+HKCR,Microsoft.DirectMusicBandTrack\CLSID,,,"{D2AC2894-B39B-11D1-8704-00600893B1BD}"
+HKCR,Microsoft.DirectMusicBandTrack\CurVer,,,"Microsoft.DirectMusicBandTrack.1"
+HKCR,Microsoft.DirectMusicBandTrack.1,,,"DirectMusicBandTrack"
+HKCR,Microsoft.DirectMusicBandTrack.1\CLSID,,,"{D2AC2894-B39B-11D1-8704-00600893B1BD}"
+HKLM,Software\Microsoft\DirectMusic\SoftwareSynths\{58C2B4D0-46E7-11D1-89AC-00A0C9054129},"Description",,"Microsoft Software Synthesizer"
+HKLM,Software\Microsoft\DirectMusic,"GMFilePath",,"%10%\system32\drivers\gm.dls"
+HKLM,Software\Microsoft\DirectMusic\Defaults,"DefaultOutputport",,"{58C2B4D0-46E7-11D1-89AC-00A0C9054129}"
+HKLM,"Software\Microsoft\Shared Tools\MSInfo\Tools\DxDiag","",,"%DXDIAGTOOL%"
+HKLM,"Software\Microsoft\Shared Tools\MSInfo\Tools\DxDiag","command",,"%11%\dxdiag.exe"
+HKLM,"Software\Microsoft\Shared Tools\MSInfo\Tools\DxDiag","description",,"%RUN_DXDIAG%"
+HKLM,"%DX6EIL%\8 bit Luminance","ddpf",,"00020000 0  8 ff 0 0 0"
+HKLM,"%DX6EIL%\16 bit Luminance Alpha","ddpf",,"00020001 0 16 ff 0 0 ff00"
+HKLM,"%DX6EIL%\16 bit Bump DuDv","ddpf",,"00080000 0 16 ff ff00 0 0"
+HKLM,"%DX6EIL%\16 bit BumpLum DuDv","ddpf",,"000C0000 0 16 1f 3e0 fc00 0"
+HKLM,"%DX6EIL%\24 bit BumpLum DuDv","ddpf",,"000C0000 0 24 ff ff00 ff0000 0"
+HKCR,CLSID\{EEC6993A-B3FD-11D2-A916-00C04FB98638},,0,"Microsoft USB Physical Interface Device"
+HKCR,CLSID\{EEC6993A-B3FD-11D2-A916-00C04FB98638}\InProcServer32,,0,"%11%\pid.dll"
+HKCR,CLSID\{EEC6993A-B3FD-11D2-A916-00C04FB98638}\InProcServer32,ThreadingModel,0,Both
+HKLM,"Software\Microsoft\DirectPlay\Compatibility\Formula1-97J D3D","Name",,"F197D3D.EXE"
+HKLM,"Software\Microsoft\DirectPlay\Compatibility\Formula1-97J D3D","ID",1,ca,f5,e5,35
+HKLM,"Software\Microsoft\DirectPlay\Compatibility\Formula1-97J D3D","Flags",1,01,00,00,00
+HKLM,"Software\Microsoft\DirectPlay\Compatibility\Formula1-97J Glide","Name",,"F197W.EXE"
+HKLM,"Software\Microsoft\DirectPlay\Compatibility\Formula1-97J Glide","ID",1,62,f5,e5,35
+HKLM,"Software\Microsoft\DirectPlay\Compatibility\Formula1-97J Glide","Flags",1,01,00,00,00
+[del.reg]
+HKLM,"Software\Microsoft\Reality Lab\4.0"
+HKLM,"Software\Microsoft\Direct3D\4.0"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\DirectXDrivers"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run","MGA Diagnostic"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run","cwcdschk.exe"
+HKLM,"%KEY_CHKVER%" ,d3dhalf.dll
+HKLM,"%KEY_CHKVER%" ,d3drampf.dll
+HKLM,"%KEY_CHKVER%" ,d3drg16f.dll
+HKLM,"%KEY_CHKVER%" ,d3drg24f.dll
+HKLM,"%KEY_CHKVER%" ,d3drg24x.dll
+HKLM,"%KEY_CHKVER%" ,d3drg32f.dll
+HKLM,"%KEY_CHKVER%" ,d3drg32x.dll
+HKLM,"%KEY_CHKVER%" ,d3drg55x.dll
+HKLM,"%KEY_CHKVER%" ,d3drg56x.dll
+HKLM,"%KEY_CHKVER%" ,d3drg8f.dll
+HKLM,"%KEY_CHKVER%" ,d3drg8x.dll
+HKLM,"%KEY_CHKVER%" ,d3drgbf.dll
+HKLM,"%KEY_CHKVER%" ,d3drgbxf.dll
+HKLM,"%KEY_CHKVER%" ,d3drm16f.dll
+HKLM,"%KEY_CHKVER%" ,d3drm24f.dll
+HKLM,"%KEY_CHKVER%" ,d3drm32f.dll
+HKLM,"%KEY_CHKVER%" ,d3drm8f.dll
+HKLM,"%D3D%\Drivers\MMX Emulation"
+HKLM,"%DP%\{2056f7675e57cf11aaf900aa006c4972}"
+HKLM,"%DP%\{2056f7675e57cf11aaf900aa006c4972}","Path"
+HKLM,"%DP%\{2056f7675e57cf11aaf900aa006c4972}","Description"
+HKLM,"%DP%\{2056f7675e57cf11aaf900aa006c4972}\Players"
+HKLM,"%DP%\{2056f7675e57cf11aaf900aa006c4972}\Sessions"
+[del.sys.fil]
+dpsocket.dll
+[del.win.fil]
+msjstick.drv,,,1
+vjoyd.vxd,,,1
+[del.prog.fil]
+dxinfo.exe,,,1
+dxtool.exe,,,1
+dxdiag.exe,,,1
+dxdiag.hlp,,,1
+dxdiag.cnt,,,1
+Devnode1.dll,,,1
+Devnode2.dll,,,1
+dsetup.dll,,,1
+dsetup16.dll,,,1
+dsetup32.dll,,,1
+dxsetup.exe,,,1
+[del.dxdiag.help.fil]
+dxdiag.chi,,,1
+[Del.dir]
+wininit.ini, DIRNUL,,"%11%\dxbackup=1"
+[Strings]
+D3D        = "Software\Microsoft\Direct3D"
+DX6EIL     = "Software\Microsoft\Direct3D\DX6TextureEnumInclusionList"
+DP2        = "Software\Microsoft\DirectPlay\Service Providers"
+DP         = "Software\Microsoft\DirectPlay\Services"
+DPV        = "Software\Microsoft\DirectPlay\Voice"
+DPAPP      = "Software\Microsoft\DirectPlay\Applications"
+DX         = "Software\Microsoft\DirectX"
+KEY_CHKVER = "System\CurrentControlSet\control\SessionManager\CheckVerDLLs"
+SP_SERIAL  = "Serial Connection For DirectPlay"
+SP_MODEM   = "Modem Connection For DirectPlay"
+SP_TCP     = "Internet TCP/IP Connection For DirectPlay"
+SP_IPX     = "IPX Connection For DirectPlay"
+DPVCPACM   = "Software\Microsoft\DirectPlay\Voice\Compression Providers\DPVACM"
+DPVCP      = "Software\Microsoft\DirectPlay\Voice\Compression Providers"
+DirectX    = "DirectX"
+Msft       = "Microsoft"
+RunOnce    = "Software\Microsoft\Windows\CurrentVersion\Runonce"
+DS.CLSID   = "{47D4D946-62E8-11cf-93BC-444553540000}"
+DSC.CLSID  = "{B0210780-89CD-11d0-AF08-00A0C925CD16}"
+DS.HKCU    = "Software\Microsoft\Multimedia\DirectSound"
+DS.HKLM    = "System\CurrentControlSet\Control\MediaResources\DirectSound"
+DSAppHack  = "System\CurrentControlSet\Control\MediaResources\DirectSound\Application Compatibility"
+DESCA_SERIAL = "Serial Connection For DirectPlay"
+DESCA_MODEM  = "Modem Connection For DirectPlay"
+DESCA_TCP    = "Internet TCP/IP Connection For DirectPlay"
+DESCA_IPX    = "IPX Connection For DirectPlay"
+DESCW_SERIAL = "Serial Connection For DirectPlay"
+DESCW_MODEM  = "Modem Connection For DirectPlay"
+DESCW_TCP    = "Internet TCP/IP Connection For DirectPlay"
+DESCW_IPX    = "IPX Connection For DirectPlay"
+IPX_DESC   = "WinSock IPX Connection For DirectPlay"
+MOD_DESC   = "Modem Connection For DirectPlay"
+TCP_DESC   = "WinSock TCP Connection For DirectPlay"
+DXDIAGTOOL = "DirectX Diagnostic Tool"
+RUN_DXDIAG = "Runs DirectX Diagnostic Tool"
+DIOBJECT        = "Microsoft DirectInput Object"
+DIDEVOBJECT     = "Microsoft DirectInputDevice Object"
+GCCPL_DEFAULT   = "Game Controllers CPL Shell Extension Default Property Sheets"
+GCCPL_HANDLER   = "Game Controllers CPL Handler"
+STD_GAMEPORT    = "Standard Gameport"
+TMT1_NOADAPT    = "Thrustmaster Formula T1/T2 without adapter"
+TMT1_ADAPT      = "Thrustmaster Formula T1/T2 with adapter"
+V_JOY_LOGITECH_1 = "Logitech ThunderPad"
+V_JOY_LOGITECH_2 = "Logitech WingMan"
+V_JOY_LOGITECH_3 = "Logitech WingMan Extreme"
+V_JOY_LOGITECH_4 = "Logitech WingMan Light"

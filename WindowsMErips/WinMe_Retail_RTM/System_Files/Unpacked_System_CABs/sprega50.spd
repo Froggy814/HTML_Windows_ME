@@ -1,0 +1,408 @@
+*PPD-Adobe: "4.2"
+*% SPREGA50.spd: Simplified form of SPREGA50.ppd
+*LanguageEncoding: ISOLatin1
+*Product: "(Splash Regal v5.0)"
+*PSVersion: "(2017.102) 0"
+*ModelName: "Splash Regal v5.0"
+*NickName: "Splash Regal v5.0"
+*ShortNickName: "Xerox Regal with Splash RIP"
+*PCFileName: "SPREGA50.PPD"
+*LanguageLevel: "2"
+*ColorDevice: True
+*FreeVM: "4460000"
+*Password: "0"
+*ExitServer: "
+ count 0 eq
+ { false } { true exch startjob } ifelse
+ not { 
+     (WARNING: Cannot modify initial VM.) =
+     (Missing or invalid password.) =
+     (Please contact the author of this software.) = flush quit
+     } if
+"
+*End
+*DefaultResolution: 400dpi
+*?Resolution: "
+  save
+    currentpagedevice /HWResolution get
+    0 get
+    (          ) cvs print
+    (dpi)
+    = flush
+  restore
+"
+*End
+*ScreenFreq: "400.0"
+*ScreenAngle: "0.0"
+*UIConstraints: *InputSlot Tray1 *PageSize A4FullBleed
+*UIConstraints: *InputSlot Tray2 *PageSize A4FullBleed
+*UIConstraints: *InputSlot Tray3 *PageSize A4FullBleed
+*UIConstraints: *InputSlot Tray1 *PageSize LetterFullBleed
+*UIConstraints: *InputSlot Tray2 *PageSize LetterFullBleed
+*UIConstraints: *InputSlot Tray3 *PageSize LetterFullBleed
+*UIConstraints: *InputSlot Tray1 *PageRegion A4FullBleed
+*UIConstraints: *InputSlot Tray2 *PageRegion A4FullBleed
+*UIConstraints: *InputSlot Tray3 *PageRegion A4FullBleed
+*UIConstraints: *InputSlot Tray1 *PageRegion LetterFullBleed
+*UIConstraints: *InputSlot Tray2 *PageRegion LetterFullBleed
+*UIConstraints: *InputSlot Tray3 *PageRegion LetterFullBleed
+*UIConstraints: *InputSlot Tray1 *SP_GA_BypassOptions
+*UIConstraints: *InputSlot Tray2 *SP_GA_BypassOptions
+*UIConstraints: *InputSlot Tray3 *SP_GA_BypassOptions
+*UIConstraints: *SP_E_ColorModel Gray  *SP_AA_RGBColorCorEnabled True
+*UIConstraints: *SP_E_ColorModel Gray  *SP_DA_CMYKPressColorEnabled True
+*UIConstraints: *SP_AA_RGBColorCorEnabled True *SP_E_ColorModel Gray
+*UIConstraints: *SP_DA_CMYKPressColorEnabled True *SP_E_ColorModel Gray 
+*OpenUI *PageSize: PickOne
+*OrderDependency: 160 DocumentSetup *PageSize
+*DefaultPageSize: LetterL
+*PageSize LetterL/Letter LEF: "/letterL where {letterL pop} if"
+*PageSize Letter/Letter SEF: "/letter where {letter pop} if"
+*PageSize Tabloid: "/11x17 where {11x17 pop} if"
+*PageSize Legal: "/legal where {legal pop} if"
+*PageSize Legal13: "/legal13 where {legal13 pop} if"
+*PageSize 9x12: "/9x12 where {9x12 pop} if"
+*PageSize 8x10L/8x10 LEF: "/8x10L where {8x10L pop} if"
+*PageSize LetterFullBleed/Letter Bleed On Oversize: "/LetterBleed where {LetterBleed pop} if"
+*PageSize A4L/A4 LEF: "/a4L where {a4L pop} if"
+*PageSize A4/A4 SEF: "/a4 where {a4 pop} if"
+*PageSize A3: "/a3 where {a3 pop} if"
+*PageSize B4: "/b4 where {b4 pop} if"
+*PageSize B5L/B5 LEF: "/b5L where {b5L pop} if"
+*PageSize B5/B5 SEF: "/b5 where {b5 pop} if"
+*PageSize 215mmx315mm: "/215x315 where {215x315 pop} if"
+*PageSize A4FullBleed/A4 Bleed On Oversize: "/A4Bleed where {A4Bleed pop} if"
+*?PageSize: "
+ save
+   currentpagedevice /PageSize get aload pop
+   2 copy gt {exch} if
+   (Unknown)
+  16 dict
+   dup [792 612] (LetterL) put
+   dup [612 792] (Letter) put
+   dup [792 1224] (Tabloid) put
+   dup [612 1008] (Legal) put
+   dup [612 936] (Legal13) put
+   dup [648 864] (9x12) put
+   dup [720 576] (8x10L) put
+   dup [635 845] (LetterFullBleed) put
+   dup [842 595] (A4L) put
+   dup [595 842] (A4) put
+   dup [842 1191] (A3) put
+   dup [728 1032] (B4) put
+   dup [729 516] (B5L) put
+   dup [516 729] (B5) put
+   dup [609 893] (215mm x 315mm) put
+   dup [618 895] (A4FullBleed) put
+ { exch aload pop 4 index sub abs 5 le exch
+   5 index sub abs 5 le and
+      {exch pop exit} {pop} ifelse
+   } bind forall
+   = flush pop pop
+restore
+"
+*End
+*CloseUI:	*PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 160 AnySetup *PageRegion
+*DefaultPageRegion: LetterL
+*PageRegion LetterL/Letter LEF: "/letterL where {letterL pop} if"
+*PageRegion Letter/Letter SEF: "statusdict/lettertray known {statusdict/lettertray get exec} if"
+*PageRegion Tabloid: "statusdict/11x17tray known {statusdict/11x17tray get exec} if"
+*PageRegion Legal: "statusdict/legaltray known {statusdict/legaltray get exec} if"
+*PageRegion Legal13: "/legal13 where {legal13 pop} if"
+*PageRegion 9x12: "/9x12 where {9x12 pop} if"
+*PageRegion 8x10L: "/8x10L where {8x10L pop} if"
+*PageRegion LetterFullBleed/Letter Bleed On Oversize: "/LetterBleed where {LetterBleed pop} if"
+*PageRegion A4L/A4 LEF: "/a4L where {a4L pop} if"
+*PageRegion A4/A4 SEF: "statusdict/a4tray known {statusdict/a4tray get exec} if"
+*PageRegion A3: "statusdict/a3tray known {statusdict/a3tray get exec} if"
+*PageRegion B4: "/b4 where {b4 pop} if"
+*PageRegion B5L/B5 LEF: "/b5L where {b5L pop} if"
+*PageRegion B5/B5 SEF: "statusdict/b5tray known {statusdict/b5tray get exec} if"
+*PageRegion 215mmx315mm: "/215x315 where {215x315 pop} if"
+*PageRegion A4FullBleed/A4 Bleed On Oversize: "/A4Bleed where {A4Bleed pop} if"
+*CloseUI:	*PageRegion
+*DefaultImageableArea: LetterL
+*ImageableArea LetterL/Letter LEF: "25 11 601 781"
+*ImageableArea Letter/Letter SEF: "11 11 601 766"
+*ImageableArea Tabloid: "11 11 781 1198"
+*ImageableArea Legal: "11 11 601 983"
+*ImageableArea Legal13: "11 11 601 910"
+*ImageableArea 9x12: "11 11 637 838"
+*ImageableArea 8x10L: "25 11 565 709"
+*ImageableArea LetterFullBleed/Letter Bleed On Oversize: "11 26 624 819"
+*ImageableArea A4/A4 SEF: "11 11 584 816"
+*ImageableArea A4L/A4 LEF: "25 11 584 831"
+*ImageableArea A3: "11 11 831 1165"
+*ImageableArea B4: "11 11 717 1006"
+*ImageableArea B5/B5 SEF: "11 11 505 703"
+*ImageableArea B5L/B5 LEF: "25 11 505 717"
+*ImageableArea 215mmx315mm: "11 11 598 867"
+*ImageableArea A4FullBleed/A4 Bleed On Oversize: "11 26 607 869"
+*?ImageableArea: "
+   save
+    /cvp { (                ) cvs print ( ) print } bind def
+    /upperright {10000 mul floor 10000 div} bind def
+    /lowerleft {10000 mul ceiling 10000 div} bind def
+    newpath clippath pathbbox
+    4 -2 roll exch 2 {lowerleft cvp} repeat
+    exch 2 {upperright cvp} repeat flush
+   restore
+   "
+*End
+*DefaultPaperDimension: LetterL
+*PaperDimension LetterL/Letter LEF: "612 792"
+*PaperDimension Letter/Letter SEF: "611 792"
+*PaperDimension Tabloid: "792 1224"
+*PaperDimension Legal: "612 1008"
+*PaperDimension Legal13: "612 936"
+*PaperDimension 9x12: "648 864"
+*PaperDimension 8x10L: "576 720"
+*PaperDimension LetterFullBleed/Letter Bleed On Oversize: "635 845"
+*PaperDimension A4/A4 SEF: "596 842"
+*PaperDimension A4L/A4 LEF: "595 842"
+*PaperDimension A3: "842 1191"
+*PaperDimension B4: "729 1032"
+*PaperDimension B5/B5 SEF: "516 729"
+*PaperDimension B5L/B5 LEF: "515 729"
+*PaperDimension 215mmx315mm: "609 893"
+*PaperDimension A4FullBleed/A4 Bleed On Oversize: "618 895"
+*RequiresPageRegion	All:	True
+*OpenUI *InputSlot/Tray Selection: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: AutoSelect
+*InputSlot AutoSelect/Auto Select: "%%SPLASH: Tray Automatic"
+*InputSlot Tray1/Tray 1: "%%SPLASH: Tray1"
+*InputSlot Tray2/Tray 2: "%%SPLASH: Tray2"
+*InputSlot Tray3/Tray 3: "%%SPLASH: Tray3"
+*InputSlot BypassTray/Bypass Tray: "%%SPLASH: Tray Bypass"
+*?InputSlot: "
+save
+  4 dict
+  dup /0 (Tray1) put
+  dup /1 (Tray2) put
+  dup /2 (Tray3) put
+  dup /3 (BypassTray) put
+  currentpagedevice /InputAttributes get
+  dup /Priority known
+  { /Priority get 0 get (      ) cvs cvn get }
+  {
+    dup length 1 eq
+    { {pop} forall (       ) cvs cvn get }
+    { pop pop (Unknown) } ifelse
+  } ifelse
+  = flush
+restore
+"
+*End
+*CloseUI: *InputSlot
+*OpenUI *SP_GA_BypassOptions/Bypass Tray Options: PickOne
+*OrderDependency: 80 DocumentSetup *SP_GA_BypassOptions
+*DefaultSP_GA_BypassOptions: None
+*SP_GA_BypassOptions None/Off: ""
+*SP_GA_BypassOptions Normal/Normal (Paper or Transparency): "%%SPLASH: Bypass 0"
+*SP_GA_BypassOptions Thick/Heavy Weight Paper: 				"%%SPLASH: Bypass 1"
+*SP_GA_BypassOptions Interleave/Transparency Interleave: 	"%%SPLASH: Bypass 3"
+*SP_GA_BypassOptions Transparency/Oversize Transparency: 	"%%SPLASH: Bypass 2"
+*CloseUI: *SP_GA_BypassOptions
+*OpenUI *SP_Sorter/Use Sorter: Boolean
+*OrderDependency: 97 DocumentSetup *SP_Sorter
+*DefaultSP_Sorter: False
+*SP_Sorter True/Yes: 	"%%SPLASH: Sorter on"
+*SP_Sorter False/No: 	"%%SPLASH: Sorter off"
+*CloseUI: *SP_Sorter
+*OpenUI *SP_N_Collate/Collate: Boolean
+*OrderDependency: 90 DocumentSetup *SP_N_Collate
+*DefaultSP_N_Collate: False
+*SP_N_Collate True/Yes: 		"%%SPLASH: Collate on"
+*SP_N_Collate False/No: 		"%%SPLASH: Collate off"
+*CloseUI: *SP_N_Collate
+*OpenUI *SP_GB_ReverseOrder/Reverse Page Order: Boolean
+*OrderDependency: 95 DocumentSetup *SP_GB_ReverseOrder
+*DefaultSP_GB_ReverseOrder: False
+*SP_GB_ReverseOrder True/Yes: 	"%%SPLASH: PageOrder Reverse"
+*SP_GB_ReverseOrder False/No: 	"%%SPLASH: PageOrder Forward"
+*CloseUI: *SP_GB_ReverseOrder
+*OpenUI *SP_E_ColorModel/Color Model: PickOne
+*OrderDependency: 65 DocumentSetup *SP_E_ColorModel
+*DefaultSP_E_ColorModel: Color32
+*SP_E_ColorModel Color32/Color (4 Pass): "%%SPLASH: ColorModel CMYK"
+*SP_E_ColorModel Gray/Grayscale (1 Pass): "%%SPLASH: ColorModel Gray"
+*CloseUI: *SP_E_ColorModel
+*OpenUI *SP_F_PrinterMode/Printer Mode: PickOne
+*OrderDependency: 70 DocumentSetup *SP_F_PrinterMode
+*DefaultSP_F_PrinterMode: Contone
+*SP_F_PrinterMode Contone/Contone: 		"%%SPLASH: Screening off"
+*SP_F_PrinterMode Screened/Screened: 	"%%SPLASH: Screening on"
+*CloseUI: *SP_F_PrinterMode
+*OpenUI *SP_AA_RGBColorCorEnabled/RGB Monitor Color Correction: Boolean
+*OrderDependency: 20 DocumentSetup *SP_AA_RGBColorCorEnabled
+*SP_AA_RGBColorCorEnabled True/Enabled: "%%SPLASH: CorrectRGB on"
+*SP_AA_RGBColorCorEnabled False/Disabled: "%%SPLASH: CorrectRGB off"
+*DefaultSP_AA_RGBColorCorEnabled: False
+*CloseUI: *SP_AA_RGBColorCorEnabled
+*OpenUI *SP_AB_RGBRenderingStyle/RGB Rendering Style: PickOne
+*OrderDependency: 25 DocumentSetup *SP_AB_RGBRenderingStyle
+*DefaultSP_AB_RGBRenderingStyle: Photographic
+*SP_AB_RGBRenderingStyle Graphics/Graphics: "%%SPLASH: RenderingStyle 1"
+*SP_AB_RGBRenderingStyle Photographic/Photographic: "%%SPLASH: RenderingStyle 2"
+*CloseUI: *SP_AB_RGBRenderingStyle
+*OpenUI *SP_B_RGBGamma/RGB Gamma: PickOne
+*OrderDependency: 30 DocumentSetup *SP_B_RGBGamma
+*DefaultSP_B_RGBGamma: Normal
+*SP_B_RGBGamma LIghtest/Lightest (1.0): 	"%%SPLASH: Gamma 1"
+*SP_B_RGBGamma Light/Light (1.4): 		"%%SPLASH: Gamma 2"
+*SP_B_RGBGamma Normal/Normal (1.8): 		"%%SPLASH: Gamma 3"
+*SP_B_RGBGamma Dark/Dark (2.2): 		"%%SPLASH: Gamma 4"
+*SP_B_RGBGamma Darkest/Darkest (2.6): 		"%%SPLASH: Gamma 5"
+*CloseUI: *SP_B_RGBGamma
+*OpenUI *SP_C_RGBWhitepoint/RGB Whitepoint: PickOne
+*OrderDependency: 40 DocumentSetup *SP_C_RGBWhitepoint
+*DefaultSP_C_RGBWhitepoint: D65
+*SP_C_RGBWhitepoint D50/More Yellow (D50 Proofing): "%%SPLASH: WhitePoint 1"
+*SP_C_RGBWhitepoint D65/Normal (D65):  				"%%SPLASH: WhitePoint 2"
+*SP_C_RGBWhitepoint 9300/More Blue (9300): 			"%%SPLASH: WhitePoint 3"
+*CloseUI: *SP_C_RGBWhitepoint
+*OpenUI *SP_DA_CMYKPressColorEnabled/CMYK Press Color Correction: Boolean
+*OrderDependency: 50 DocumentSetup *SP_DA_CMYKPressColorEnabled
+*SP_DA_CMYKPressColorEnabled True/Enabled: "%%SPLASH: CorrectCMYK on"
+*SP_DA_CMYKPressColorEnabled False/Disabled: "%%SPLASH: CorrectCMYK off"
+*DefaultSP_DA_CMYKPressColorEnabled: False
+*CloseUI: *SP_DA_CMYKPressColorEnabled
+*OpenUI *SP_DB_CMYKPressProfile/CMYK Press Profile: PickOne
+*OrderDependency: 55 DocumentSetup *SP_DB_CMYKPressProfile
+*DefaultSP_DB_CMYKPressProfile: None
+*SP_DB_CMYKPressProfile SWOP/SWOP: "%%SPLASH: PressProfile 1"
+*SP_DB_CMYKPressProfile Euroscale/Euroscale: "%%SPLASH: PressProfile 2"
+*SP_DB_CMYKPressProfile Enhanced/Enhanced: "%%SPLASH: PressProfile 3"
+*SP_DB_CMYKPressProfile Custom1/Custom1: "%%SPLASH: PressProfile 1001"
+*SP_DB_CMYKPressProfile Custom2/Custom2: "%%SPLASH: PressProfile 1002"
+*SP_DB_CMYKPressProfile Custom3/Custom3: "%%SPLASH: PressProfile 1003"
+*SP_DB_CMYKPressProfile Custom4/Custom4: "%%SPLASH: PressProfile 1004"
+*SP_DB_CMYKPressProfile Custom5/Custom5: "%%SPLASH: PressProfile 1005"
+*SP_DB_CMYKPressProfile Custom6/Custom6: "%%SPLASH: PressProfile 1006"
+*SP_DB_CMYKPressProfile Custom7/Custom7: "%%SPLASH: PressProfile 1007"
+*SP_DB_CMYKPressProfile Custom8/Custom8: "%%SPLASH: PressProfile 1008"
+*SP_DB_CMYKPressProfile Custom9/Custom9: "%%SPLASH: PressProfile 1009"
+*SP_DB_CMYKPressProfile Custom10/Custom10: "%%SPLASH: PressProfile 1010"
+*CloseUI: *SP_DB_CMYKPressProfile
+*OpenUI *SP_DA_SpotColorEnabled/Composite Spot Color: Boolean
+*OrderDependency: 50 DocumentSetup *SP_DA_SpotColorEnabled
+*SP_DA_SpotColorEnabled True/Enabled: "%%SPLASH: CompositeSpot on"
+*SP_DA_SpotColorEnabled False/Disabled:"%%SPLASH: CompositeSpot off"
+*DefaultSP_DA_SpotColorEnabled: False
+*CloseUI: *SP_DA_SpotColorEnabled
+*OpenUI *SP_L_SpoolOptions/Spool Options: PickOne
+*OrderDependency: 10 DocumentSetup *SP_L_SpoolOptions
+*DefaultSP_L_SpoolOptions: Delete
+*SP_L_SpoolOptions Delete/Print and Delete: 	"%%SPLASH: Spool Delete"
+*SP_L_SpoolOptions PrintSave/Print and Save: 	"%%SPLASH: Spool Save"
+*SP_L_SpoolOptions SpoolHold/Send and Hold: 	"%%SPLASH: Spool Hold"
+*CloseUI: *SP_L_SpoolOptions
+*OpenUI *SP_J_Separations/Separations Processing: PickOne
+*OrderDependency: 110 DocumentSetup *SP_J_Separations
+*DefaultSP_J_Separations: Automatic
+*SP_J_Separations Automatic/Automatic: 		"%%SPLASH: Seps Auto"
+*SP_J_Separations None/Disabled: 			"%%SPLASH: Seps None"
+*SP_J_Separations QuarkXPress/QuarkXPress Style: 	"%%SPLASH: Seps Quark"
+*SP_J_Separations PageMaker/PageMaker Style: 		"%%SPLASH: Seps PageMaker"
+*SP_J_Separations Freehand/Freehand Style: 		"%%SPLASH: Seps FreeHand"
+*SP_J_Separations Canvas/Canvas Style: 			"%%SPLASH: Seps Canvas"
+*CloseUI: *SP_J_Separations
+*OpenUI *SP_H_ImageType/Original Image Type: PickOne
+*OrderDependency: 100 DocumentSetup *SP_H_ImageType
+*DefaultSP_H_ImageType: Photo
+*SP_H_ImageType Photo/Photographic: 				"%%SPLASH: OriginalType Photo"
+*SP_H_ImageType Map/Text/Graphics/Line Art: 		"%%SPLASH: OriginalType Text"
+*CloseUI: *SP_H_ImageType
+*OpenUI *SP_H_PrintStyle/Printing Style: PickOne
+*OrderDependency: 100 DocumentSetup *SP_H_PrintStyle
+*DefaultSP_H_PrintStyle: FavorText
+*SP_H_PrintStyle FavorImage/Favor Image: 	"%%SPLASH: PrintingStyle Image"
+*SP_H_PrintStyle FavorText/Favor Text: 		"%%SPLASH: PrintingStyle Text"
+*CloseUI: *SP_H_PrintStyle
+*OpenUI *SP_M_ContPrint/Document Mode: Boolean
+*OrderDependency: 140 DocumentSetup *SP_M_ContPrint
+*DefaultSP_M_ContPrintP: False
+*SP_M_ContPrint False/Disabled: "%%SPLASH: DocumentMode off"
+*SP_M_ContPrint True/Enabled: 	"%%SPLASH: DocumentMode on"
+*CloseUI: *SP_M_ContPrint
+*OpenUI *SP_M_CONTROL_STRIP/Print Control Strip: Boolean
+*OrderDependency: 140 DocumentSetup *SP_M_CONTROL_STRIP
+*DefaultSP_M_CONTROL_STRIP: False
+*SP_M_CONTROL_STRIP False/Disabled: "%%SPLASH: ControlStrip off"
+*SP_M_CONTROL_STRIP True/Enabled: "%%SPLASH: ControlStrip on"
+*CloseUI: *SP_M_CONTROL_STRIP
+*OpenUI *SP_M_PROGRESSIVES/Print Progressives: Boolean
+*OrderDependency: 140 DocumentSetup *SP_M_PROGRESSIVES
+*DefaultSP_M_PROGRESSIVES: False
+*SP_M_PROGRESSIVES False/Disabled: "%%SPLASH: Progressives off"
+*SP_M_PROGRESSIVES True/Enabled: "%%SPLASH: Progressives on"
+*CloseUI: *SP_M_PROGRESSIVES
+*OpenUI *SP_M_AutoBlack/Auto Grayscale Detection: Boolean
+*OrderDependency: 140 DocumentSetup *SP_M_AutoBlack
+*DefaultSP_M_AutoBlack: True
+*SP_M_AutoBlack False/Disabled: "%%SPLASH: AutoBlackDetect off"
+*SP_M_AutoBlack True/Enabled: 	"%%SPLASH: AutoBlackDetect on"
+*CloseUI: *SP_M_AutoBlack
+*OpenUI *SP_I_Sharpness/Sharpness: PickOne
+*OrderDependency: 105 DocumentSetup *SP_I_Sharpness
+*DefaultSP_I_Sharpness: Normal
+*SP_I_Sharpness Softest/Softest:	"%%SPLASH: Sharpness 1"
+*SP_I_Sharpness Soft/Soft:			"%%SPLASH: Sharpness 2"
+*SP_I_Sharpness Normal/Normal:		"%%SPLASH: Sharpness 3"
+*SP_I_Sharpness Sharp/Sharp:		"%%SPLASH: Sharpness 4"
+*SP_I_Sharpness Sharpest/Sharpest:	"%%SPLASH: Sharpness 5"
+*CloseUI: *SP_I_Sharpness
+*OpenUI *SP_K_SaveTIFF/Save As TIFF: PickOne
+*OrderDependency: 120 DocumentSetup *SP_K_SaveTIFF
+*DefaultSP_K_SaveTIFF: NoSave
+*SP_K_SaveTIFF NoSave/Off: "%%SPLASH: SaveAsTIFF off"
+*SP_K_SaveTIFF Save400/400 dpi: "%%SPLASH: SaveAsTIFF on
+%%SPLASH: SaveAsDPI 400"
+*SP_K_SaveTIFF Save200/200 dpi: "%%SPLASH: SaveAsTIFF on
+%%SPLASH: SaveAsDPI 200"
+*SP_K_SaveTIFF Save72/72 dpi: 	"%%SPLASH: SaveAsTIFF on
+%%SPLASH: SaveAsDPI 72"
+*CloseUI: *SP_K_SaveTIFF
+*CloseGroup: SplashOptions
+*DefaultOutputBin: OnlyOne
+*JobPatchFile 10: "%%SPLASH: Version 5.0"
+*End
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)" Standard Disk
+*Font AvantGarde-BookOblique: Standard "(001.002)" Standard Disk
+*Font AvantGarde-Demi: Standard "(001.003)" Standard Disk
+*Font AvantGarde-DemiOblique: Standard "(001.003)" Standard Disk
+*Font Bookman-Demi: Standard "(001.003)" Standard Disk
+*Font Bookman-DemiItalic: Standard "(001.003)" Standard Disk
+*Font Bookman-Light: Standard "(001.003)" Standard Disk
+*Font Bookman-LightItalic: Standard "(001.003)" Standard Disk
+*Font Courier: Standard "(002.003)" Standard Disk
+*Font Courier-Bold: Standard "(002.003)" Standard Disk
+*Font Courier-BoldOblique: Standard "(002.003)" Standard Disk
+*Font Courier-Oblique: Standard "(002.003)" Standard Disk
+*Font Helvetica: Standard "(001.006)" Standard Disk
+*Font Helvetica-Bold: Standard "(001.007)" Standard Disk
+*Font Helvetica-BoldOblique: Standard "(001.007)" Standard Disk
+*Font Helvetica-Narrow: Standard "(001.006)" Standard Disk
+*Font Helvetica-Narrow-Bold: Standard "(001.007)" Standard Disk
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007)" Standard Disk
+*Font Helvetica-Narrow-Oblique: Standard "(001.006)" Standard Disk
+*Font Helvetica-Oblique: Standard "(001.006)" Standard Disk
+*Font NewCenturySchlbk-Bold: Standard "(001.008)" Standard Disk
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.006)" Standard Disk
+*Font NewCenturySchlbk-Italic: Standard "(001.005)" Standard Disk
+*Font NewCenturySchlbk-Roman: Standard "(001.006)" Standard Disk
+*Font Palatino-Bold: Standard "(001.005)" Standard Disk
+*Font Palatino-BoldItalic: Standard "(001.005)" Standard Disk
+*Font Palatino-Italic: Standard "(001.005)" Standard Disk
+*Font Palatino-Roman: Standard "(001.005)" Standard Disk
+*Font Times-Bold: Standard "(001.007)" Standard Disk
+*Font Times-BoldItalic: Standard "(001.009)" Standard Disk
+*Font Times-Italic: Standard "(001.007)" Standard Disk
+*Font Times-Roman: Standard "(001.007)" Standard Disk
+*Font Symbol: Special "(001.007)" Special Disk
+*Font ZapfChancery-MediumItalic: Standard "(001.006)" Standard Disk
+*Font ZapfDingbats: Special "(001.004)" Special Disk

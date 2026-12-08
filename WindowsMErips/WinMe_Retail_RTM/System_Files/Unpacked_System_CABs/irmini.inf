@@ -1,0 +1,448 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature=$CHICAGO$
+Class=Net
+Provider=%Microsoft%
+DriverVer=06/08/2000
+[DestinationDirs]
+DefaultDestDir=11
+IRMINI_CopyFiles=11
+[Manufacturer]
+%StdSerialIRDevice%=MS_Devices
+%Toshiba%=Toshiba_Devices
+[MS_Devices]
+%StandardExpl%=IRMINI_Install,IRMINI
+%IrPnPCOMPort%=IRMINI_Install_PnP, *PNP0511
+%IrPnPCOMPort_old%=IRMINI_Install_PnP_old, *PNP0510
+[Toshiba_Devices]
+%TosuCOMPort%=IRMINI_Install_PnP, *TOS7009
+[IBM_Devices]
+%*IBM0002.DeviceDesc% = IRMINI_Install_PnP,		*IBM0002
+%*IBM0034.DeviceDesc% = IRMINI_Install_PnP,	 	*IBM0034
+[ACTiSYS_Devices]
+%ACTiSYS_200L.DevDesc%= ACTiSYS_200L,   SIRAct200
+%ACTiSYS_220L.DevDesc%= ACTiSYS_220L,   SIRAct220
+%ACTiSYS_220LPlus.DevDesc%=ACTiSYS_220LPlus,SIRAct220Plus
+[AMP_Devices]
+%AMP.DevDesc%         = AMP,    	SIRAmp
+[Adaptec_Devices]
+%Adaptec.DevDesc%         = Adaptec,    	SIRAdaptec
+[ESI_Devices]
+%ESI_9680.DevDesc%    = ESI_9680,    	SIRESI9680
+[Parallax_Devices]
+%Parallax.DevDesc%    = Parallax,    	SIRParallax
+[Tekram_Devices]
+%Tekram.DevDesc%      = Tekram,    	SIRTekram
+[Puma_Devices]
+%Puma.DevDesc%        = Puma,    	SIRPuma
+[Temic_Devices]
+%Temic.DevDesc%       = Temic,    	SIRTemic
+[Girbil_Devices]
+%Girbil.DevDesc%       = Girbil,    	SIRGirbil
+[IRMINI_Install]
+DeviceID=IRMINI
+CopyFiles=IRMINI_CopyFiles
+AddReg=IRMINI_AddReg, IRMINI_NonPnP_AddReg, IRMINI.reg
+MaxInstance=1
+DriverVer=06/08/2000
+[IRMINI.reg]
+HKR,,DriverDesc,0,%StandardExpl%
+HKR,Ndi,DeviceID,,IRMINI
+HKR,,AdapterName,0,IRMINI
+HKR,NDIS,LogDriverName,0,IRMINI
+HKR,Ndi\Install,,0,IRMINI
+HKR,Ndi\params\_MaxConnectRate,ParamDesc,,%MaxConnectRate%
+HKR,Ndi\params\_MaxConnectRate,flag,1,20,00,00,00
+HKR,Ndi\params\_MaxConnectRate,default,,"115200"
+HKR,Ndi\params\_MaxConnectRate,type,,enum
+HKR,Ndi\params\_MaxConnectRate\enum,"115200",,"115200"
+HKR,Ndi\params\_MaxConnectRate\enum,"57600",," 57600"
+HKR,Ndi\params\_MaxConnectRate\enum,"38400",," 38400"
+HKR,Ndi\params\_MaxConnectRate\enum,"19200",," 19200"
+HKR,Ndi\params\_MaxConnectRate\enum,"9600",,"  9600"
+HKR,Ndi\params\InfraredTransceiverType,ParamDesc,,%InfraredTransceiver%
+HKR,Ndi\params\InfraredTransceiverType,flag,1,20,00,00,00
+HKR,Ndi\params\InfraredTransceiverType,default,,0
+HKR,Ndi\params\InfraredTransceiverType,type,,enum
+HKR,Ndi\params\InfraredTransceiverType\enum,"0",,%GenericInfraredPort%
+HKR,Ndi\params\InfraredTransceiverType\enum,"1",,%ACTiSYS_200L.DevDesc%
+HKR,Ndi\params\InfraredTransceiverType\enum,"2",,%ACTiSYS_220L.DevDesc%
+HKR,Ndi\params\InfraredTransceiverType\enum,"3",,%Adaptec.DevDesc%
+HKR,Ndi\params\InfraredTransceiverType\enum,"4",,%AMP.DevDesc%
+HKR,Ndi\params\InfraredTransceiverType\enum,"5",,%ESI_9680.DevDesc%
+HKR,Ndi\params\InfraredTransceiverType\enum,"6",,%Parallax.DevDesc%
+HKR,Ndi\params\InfraredTransceiverType\enum,"7",,%Tekram.DevDesc%
+HKR,Ndi\params\InfraredTransceiverType\enum,"9",,%ACTiSYS_220LPlus.DevDesc%
+HKR,Ndi\params\InfraredTransceiverType\enum,"10",,%Girbil.DevDesc%
+HKR,Ndi\params\InfraredTransceiverType\enum,"12",,%Puma.DevDesc%
+[ACTiSYS_200L]
+DeviceID=SIRAct200
+CopyFiles=IRMINI_CopyFiles
+AddReg=IRMINI_AddReg, IRMINI_NonPnP_AddReg, ACTiSYS_200L.reg
+MaxInstance=1
+[ACTiSYS_200L.reg]
+HKR,,DriverDesc,0,%ACTiSYS_200L.DevDesc%
+HKR,Ndi,DeviceID,,SIRAct200
+HKR,,AdapterName,0,SIRAct200
+HKR,NDIS,LogDriverName,0,SIRAct200
+HKR,Ndi\Install,,0,ACTiSYS_200L
+HKR,,InfraredTransceiverType,0,"1"
+HKR,Ndi\params\_MaxConnectRate,ParamDesc,,%MaxConnectRate%
+HKR,Ndi\params\_MaxConnectRate,flag,1,20,00,00,00
+HKR,Ndi\params\_MaxConnectRate,default,,"115200"
+HKR,Ndi\params\_MaxConnectRate,type,,enum
+HKR,Ndi\params\_MaxConnectRate\enum,"115200",,"115200"
+HKR,Ndi\params\_MaxConnectRate\enum,"57600",," 57600"
+HKR,Ndi\params\_MaxConnectRate\enum,"38400",," 38400"
+HKR,Ndi\params\_MaxConnectRate\enum,"19200",," 19200"
+HKR,Ndi\params\_MaxConnectRate\enum,"9600",,"  9600"
+[ACTiSYS_220L]
+DeviceID=SIRAct220
+CopyFiles=IRMINI_CopyFiles
+AddReg=IRMINI_AddReg, IRMINI_NonPnP_AddReg, ACTiSYS_220L.reg
+MaxInstance=1
+[ACTiSYS_220L.reg]
+HKR,,DriverDesc,0,%ACTiSYS_220L.DevDesc%
+HKR,Ndi,DeviceID,,SIRAct220
+HKR,,AdapterName,0,SIRAct220
+HKR,NDIS,LogDriverName,0,SIRAct220
+HKR,Ndi\Install,,0,ACTiSYS_220L
+HKR,,InfraredTransceiverType,0,"2"
+HKR,Ndi\params\_MaxConnectRate,ParamDesc,,%MaxConnectRate%
+HKR,Ndi\params\_MaxConnectRate,flag,1,20,00,00,00
+HKR,Ndi\params\_MaxConnectRate,default,,"115200"
+HKR,Ndi\params\_MaxConnectRate,type,,enum
+HKR,Ndi\params\_MaxConnectRate\enum,"115200",,"115200"
+HKR,Ndi\params\_MaxConnectRate\enum,"57600",," 57600"
+HKR,Ndi\params\_MaxConnectRate\enum,"19200",," 19200"
+HKR,Ndi\params\_MaxConnectRate\enum,"9600",,"  9600"
+[ACTiSYS_220LPlus]
+DeviceID=SIRAct220Plus
+CopyFiles=IRMINI_CopyFiles
+AddReg=IRMINI_AddReg, IRMINI_NonPnP_AddReg, ACTiSYS_220LPlus.reg
+MaxInstance=1
+[ACTiSYS_220LPlus.reg]
+HKR,,DriverDesc,0,%ACTiSYS_220LPlus.DevDesc%
+HKR,Ndi,DeviceID,,SIRAct220Plus
+HKR,,AdapterName,0,SIRAct220Plus
+HKR,NDIS,LogDriverName,0,SIRAct220Plus
+HKR,Ndi\Install,,0,ACTiSYS_220LPlus
+HKR,,InfraredTransceiverType,0,"9"
+HKR,Ndi\params\_MaxConnectRate,ParamDesc,,%MaxConnectRate%
+HKR,Ndi\params\_MaxConnectRate,flag,1,20,00,00,00
+HKR,Ndi\params\_MaxConnectRate,default,,"115200"
+HKR,Ndi\params\_MaxConnectRate,type,,enum
+HKR,Ndi\params\_MaxConnectRate\enum,"115200",,"115200"
+HKR,Ndi\params\_MaxConnectRate\enum,"57600",," 57600"
+HKR,Ndi\params\_MaxConnectRate\enum,"38400",," 38400"
+HKR,Ndi\params\_MaxConnectRate\enum,"19200",," 19200"
+HKR,Ndi\params\_MaxConnectRate\enum,"9600",,"  9600"
+[AMP]
+DeviceID=SIRAmp
+CopyFiles=IRMINI_CopyFiles
+AddReg=IRMINI_AddReg, IRMINI_NonPnP_AddReg, AMP.reg
+MaxInstance=1
+[AMP.reg]
+HKR,,DriverDesc,0,%AMP.DevDesc%
+HKR,Ndi,DeviceID,,SIRAmp
+HKR,,AdapterName,0,SIRAmp
+HKR,NDIS,LogDriverName,0,SIRAmp
+HKR,Ndi\Install,,0,AMP
+HKR,,InfraredTransceiverType,0,"4"
+HKR,Ndi\params\_MaxConnectRate,ParamDesc,,%MaxConnectRate%
+HKR,Ndi\params\_MaxConnectRate,flag,1,20,00,00,00
+HKR,Ndi\params\_MaxConnectRate,default,,"115200"
+HKR,Ndi\params\_MaxConnectRate,type,,enum
+HKR,Ndi\params\_MaxConnectRate\enum,"115200",,"115200"
+HKR,Ndi\params\_MaxConnectRate\enum,"57600",," 57600"
+HKR,Ndi\params\_MaxConnectRate\enum,"38400",," 38400"
+HKR,Ndi\params\_MaxConnectRate\enum,"19200",," 19200"
+HKR,Ndi\params\_MaxConnectRate\enum,"9600",,"  9600"
+[ESI_9680]
+DeviceID=SIRESI9680
+CopyFiles=IRMINI_CopyFiles
+AddReg=IRMINI_AddReg, IRMINI_NonPnP_AddReg, ESI.reg
+MaxInstance=1
+[ESI.reg]
+HKR,,DriverDesc,0,%ESI_9680.DevDesc%
+HKR,Ndi,DeviceID,,SIRESI9680
+HKR,,AdapterName,0,SIRESI9680
+HKR,NDIS,LogDriverName,0,SIRESI9680
+HKR,Ndi\Install,,0,ESI
+HKR,,InfraredTransceiverType,0,"5"
+HKR,Ndi\params\_MaxConnectRate,ParamDesc,,%MaxConnectRate%
+HKR,Ndi\params\_MaxConnectRate,flag,1,20,00,00,00
+HKR,Ndi\params\_MaxConnectRate,default,,"115200"
+HKR,Ndi\params\_MaxConnectRate,type,,enum
+HKR,Ndi\params\_MaxConnectRate\enum,"115200",,"115200"
+HKR,Ndi\params\_MaxConnectRate\enum,"19200",," 19200"
+HKR,Ndi\params\_MaxConnectRate\enum,"9600",,"  9600"
+[Parallax]
+DeviceID=SIRParallax
+CopyFiles=IRMINI_CopyFiles
+AddReg=IRMINI_AddReg, IRMINI_NonPnP_AddReg, Parallax.reg
+MaxInstance=1
+[Parallax.reg]
+HKR,,DriverDesc,0,%Parallax.DevDesc%
+HKR,Ndi,DeviceID,,SIRParallax
+HKR,,AdapterName,0,SIRParallax
+HKR,NDIS,LogDriverName,0,SIRParallax
+HKR,Ndi\Install,,0,Parallax
+HKR,,InfraredTransceiverType,0,"6"
+HKR,Ndi\params\_MaxConnectRate,ParamDesc,,%MaxConnectRate%
+HKR,Ndi\params\_MaxConnectRate,flag,1,20,00,00,00
+HKR,Ndi\params\_MaxConnectRate,default,,"115200"
+HKR,Ndi\params\_MaxConnectRate,type,,enum
+HKR,Ndi\params\_MaxConnectRate\enum,"115200",,"115200"
+HKR,Ndi\params\_MaxConnectRate\enum,"57600",," 57600"
+HKR,Ndi\params\_MaxConnectRate\enum,"38400",," 38400"
+HKR,Ndi\params\_MaxConnectRate\enum,"19200",," 19200"
+HKR,Ndi\params\_MaxConnectRate\enum,"9600",,"  9600"
+[Tekram]
+DeviceID=SIRTekram
+CopyFiles=IRMINI_CopyFiles
+AddReg=IRMINI_AddReg, IRMINI_NonPnP_AddReg, Tekram.reg
+MaxInstance=1
+[Tekram.reg]
+HKR,,DriverDesc,0,%Tekram.DevDesc%
+HKR,Ndi,DeviceID,,SIRTekram
+HKR,,AdapterName,0,SIRTekram
+HKR,NDIS,LogDriverName,0,SIRTekram
+HKR,Ndi\Install,,0,Tekram
+HKR,,InfraredTransceiverType,0,"7"
+HKR,Ndi\params\_MaxConnectRate,ParamDesc,,%MaxConnectRate%
+HKR,Ndi\params\_MaxConnectRate,flag,1,20,00,00,00
+HKR,Ndi\params\_MaxConnectRate,default,,"115200"
+HKR,Ndi\params\_MaxConnectRate,type,,enum
+HKR,Ndi\params\_MaxConnectRate\enum,"115200",,"115200"
+HKR,Ndi\params\_MaxConnectRate\enum,"57600",," 57600"
+HKR,Ndi\params\_MaxConnectRate\enum,"38400",," 38400"
+HKR,Ndi\params\_MaxConnectRate\enum,"19200",," 19200"
+HKR,Ndi\params\_MaxConnectRate\enum,"9600",,"  9600"
+[Puma]
+DeviceID=SIRPuma
+CopyFiles=IRMINI_CopyFiles
+AddReg=IRMINI_AddReg, IRMINI_NonPnP_AddReg, Puma.reg
+MaxInstance=1
+[Puma.reg]
+HKR,,DriverDesc,0,%Puma.DevDesc%
+HKR,Ndi,DeviceID,,SIRPuma
+HKR,,AdapterName,0,SIRPuma
+HKR,NDIS,LogDriverName,0,SIRPuma
+HKR,Ndi\Install,,0,Puma
+HKR,,InfraredTransceiverType,0,"7"
+HKR,Ndi\params\_MaxConnectRate,ParamDesc,,%MaxConnectRate%
+HKR,Ndi\params\_MaxConnectRate,flag,1,20,00,00,00
+HKR,Ndi\params\_MaxConnectRate,default,,"115200"
+HKR,Ndi\params\_MaxConnectRate,type,,enum
+HKR,Ndi\params\_MaxConnectRate\enum,"115200",,"115200"
+HKR,Ndi\params\_MaxConnectRate\enum,"57600",," 57600"
+HKR,Ndi\params\_MaxConnectRate\enum,"38400",," 38400"
+HKR,Ndi\params\_MaxConnectRate\enum,"19200",," 19200"
+HKR,Ndi\params\_MaxConnectRate\enum,"9600",,"  9600"
+[Adaptec]
+DeviceID=SIRAdaptec
+CopyFiles=IRMINI_CopyFiles
+AddReg=IRMINI_AddReg, IRMINI_NonPnP_AddReg, Adaptec.reg
+MaxInstance=1
+[Adaptec.reg]
+HKR,,DriverDesc,0,%Adaptec.DevDesc%
+HKR,Ndi,DeviceID,,SIRAdaptec
+HKR,,AdapterName,0,SIRAdaptec
+HKR,NDIS,LogDriverName,0,SIRAdaptec
+HKR,Ndi\Install,,0,Adaptec
+HKR,,InfraredTransceiverType,0,"3"
+HKR,Ndi\params\_MaxConnectRate,ParamDesc,,%MaxConnectRate%
+HKR,Ndi\params\_MaxConnectRate,flag,1,20,00,00,00
+HKR,Ndi\params\_MaxConnectRate,default,,"115200"
+HKR,Ndi\params\_MaxConnectRate,type,,enum
+HKR,Ndi\params\_MaxConnectRate\enum,"115200",,"115200"
+HKR,Ndi\params\_MaxConnectRate\enum,"57600",," 57600"
+HKR,Ndi\params\_MaxConnectRate\enum,"38400",," 38400"
+HKR,Ndi\params\_MaxConnectRate\enum,"19200",," 19200"
+HKR,Ndi\params\_MaxConnectRate\enum,"9600",,"  9600"
+[Girbil]
+DeviceID=SIRGirbil
+CopyFiles=IRMINI_CopyFiles
+AddReg=IRMINI_AddReg, IRMINI_NonPnP_AddReg, Girbil.reg
+MaxInstance=1
+[Girbil.reg]
+HKR,,DriverDesc,0,%Girbil.DevDesc%
+HKR,Ndi,DeviceID,,SIRGirbil
+HKR,,AdapterName,0,SIRGirbil
+HKR,NDIS,LogDriverName,0,SIRGirbil
+HKR,Ndi\Install,,0,Girbil
+HKR,,InfraredTransceiverType,0,"10"
+HKR,Ndi\params\_MaxConnectRate,ParamDesc,,%MaxConnectRate%
+HKR,Ndi\params\_MaxConnectRate,flag,1,20,00,00,00
+HKR,Ndi\params\_MaxConnectRate,default,,"115200"
+HKR,Ndi\params\_MaxConnectRate,type,,enum
+HKR,Ndi\params\_MaxConnectRate\enum,"115200",,"115200"
+HKR,Ndi\params\_MaxConnectRate\enum,"57600",," 57600"
+HKR,Ndi\params\_MaxConnectRate\enum,"38400",," 38400"
+HKR,Ndi\params\_MaxConnectRate\enum,"19200",," 19200"
+HKR,Ndi\params\_MaxConnectRate\enum,"9600",,"  9600"
+[Temic]
+DeviceID=SIRTemic
+CopyFiles=IRMINI_CopyFiles
+AddReg=IRMINI_AddReg, IRMINI_NonPnP_AddReg, Temic.reg
+MaxInstance=1
+[Temic.reg]
+HKR,,DriverDesc,0,%Temic.DevDesc%
+HKR,Ndi,DeviceID,,SIRTemic
+HKR,,AdapterName,0,SIRTemic
+HKR,NDIS,LogDriverName,0,SIRTemic
+HKR,Ndi\Install,,0,Temic
+HKR,,InfraredTransceiverType,0,"11"
+HKR,Ndi\params\_MaxConnectRate,ParamDesc,,%MaxConnectRate%
+HKR,Ndi\params\_MaxConnectRate,flag,1,20,00,00,00
+HKR,Ndi\params\_MaxConnectRate,default,,"115200"
+HKR,Ndi\params\_MaxConnectRate,type,,enum
+HKR,Ndi\params\_MaxConnectRate\enum,"115200",,"115200"
+HKR,Ndi\params\_MaxConnectRate\enum,"57600",," 57600"
+HKR,Ndi\params\_MaxConnectRate\enum,"38400",," 38400"
+HKR,Ndi\params\_MaxConnectRate\enum,"19200",," 19200"
+HKR,Ndi\params\_MaxConnectRate\enum,"9600",,"  9600"
+[IRMINI_Install_PnP]
+DeviceID=*PNP0511
+CopyFiles=IRMINI_CopyFiles
+AddReg=IRMINI_AddReg, IRMINI_PnP_AddReg
+MaxInstance=1
+LogConfig=c14,c1a,c23,c2a,c34,c3a,c43,c4a,caa
+DriverVer=06/08/2000
+[IRMINI_Install_PnP_old]
+DeviceID=*PNP0510
+CopyFiles=IRMINI_CopyFiles
+AddReg=IRMINI_AddReg, IRMINI_PnP_old_AddReg
+MaxInstance=1
+LogConfig=c14,c1a,c23,c2a,c34,c3a,c43,c4a,caa
+DriverVer=06/08/2000
+[IRMINI_CopyFiles]
+irmini.sys
+[IRMINI_AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,MajorNdisVersion,1,04
+HKR,NDIS,MinorNdisVersion,1,00
+HKR,Ndi\Interfaces,DefUpper,0,"ndisirda"
+HKR,Ndi\Interfaces,UpperRange,0,"ndisirda"
+HKR,Ndi,CardType,0,FORCEENUM
+HKR,Ndi,NetType,,1
+HKR,Ndi,AdapterType,,"IrDA Infrared Miniport"
+HKR,Ndi,MaxInstance,,0  
+HKR,Ndi,NdiInstaller,,"ir_ndi.dll,IRWDM_NdiProc"
+HKR,Ndi\Compatibility,RequireAll,,"IRDA"
+HKR,Ndi,HelpText,0,%IRMINI_HELP%
+HKR,,DeviceVxDs,0,irmini.sys
+[IRMINI_PnP_AddReg]
+HKR,,DriverDesc,0,%IrPnPCOMPort%
+HKR,Ndi,DeviceID,,*PNP0511
+HKR,,AdapterName,0,*PNP0511
+HKR,NDIS,LogDriverName,0,*PNP0511
+HKR,Ndi\Install,,0,IRMINI_Install_PnP
+HKR,Ndi\params\_MaxConnectRate,ParamDesc,,%MaxConnectRate%
+HKR,Ndi\params\_MaxConnectRate,flag,1,20,00,00,00
+HKR,Ndi\params\_MaxConnectRate,default,,"115200"
+HKR,Ndi\params\_MaxConnectRate,type,,enum
+HKR,Ndi\params\_MaxConnectRate\enum,"115200",,"115200"
+HKR,Ndi\params\_MaxConnectRate\enum,"57600",," 57600"
+HKR,Ndi\params\_MaxConnectRate\enum,"38400",," 38400"
+HKR,Ndi\params\_MaxConnectRate\enum,"19200",," 19200"
+HKR,Ndi\params\_MaxConnectRate\enum,"9600",,"  9600"
+[IRMINI_PnP_old_AddReg]
+HKR,,DriverDesc,0,%IrPnPCOMPort_old%
+HKR,Ndi,DeviceID,,*PNP0510
+HKR,,AdapterName,0,*PNP0510
+HKR,NDIS,LogDriverName,0,*PNP0510
+HKR,Ndi\Install,,0,IRMINI_Install_PnP_old
+HKR,Ndi\params\_MaxConnectRate,ParamDesc,,%MaxConnectRate%
+HKR,Ndi\params\_MaxConnectRate,flag,1,20,00,00,00
+HKR,Ndi\params\_MaxConnectRate,default,,"115200"
+HKR,Ndi\params\_MaxConnectRate,type,,enum
+HKR,Ndi\params\_MaxConnectRate\enum,"115200",,"115200"
+HKR,Ndi\params\_MaxConnectRate\enum,"57600",," 57600"
+HKR,Ndi\params\_MaxConnectRate\enum,"38400",," 38400"
+HKR,Ndi\params\_MaxConnectRate\enum,"19200",," 19200"
+HKR,Ndi\params\_MaxConnectRate\enum,"9600",,"  9600"
+[IRMINI_NonPnP_AddReg]
+HKR,Ndi\params\Port,ParamDesc,,%SerialPort%
+HKR,Ndi\params\Port,flag,1,20,00,00,00
+HKR,Ndi\params\Port,default,,1
+HKR,Ndi\params\Port,type,,enum
+HKR,Ndi\params\Port\enum,"1",,"COM1"
+HKR,Ndi\params\Port\enum,"2",,"COM2"
+HKR,Ndi\params\Port\enum,"3",,"COM3"
+HKR,Ndi\params\Port\enum,"4",,"COM4"
+[c14]                   
+ConfigPriority=HARDRECONFIG
+IOConfig=3f8-3ff(3ff::)
+IRQConfig=S:4
+[c1a]                   
+ConfigPriority=HARDRECONFIG
+IOConfig=3f8-3ff(3ff::)
+IRQConfig=S:3,4,5,7,9,10,11,12,14,15
+[c23]                   
+ConfigPriority=HARDRECONFIG
+IOConfig=2f8-2ff(3ff::)
+IRQConfig=S:3
+[c2a]                   
+ConfigPriority=HARDRECONFIG
+IOConfig=2f8-2ff(3ff::)
+IRQConfig=S:3,4,5,7,9,10,11,12,14,15
+[c34]                   
+ConfigPriority=HARDRECONFIG
+IOConfig=3e8-3ef(3ff::)
+IRQConfig=S:4
+[c3a]                   
+ConfigPriority=HARDRECONFIG
+IOConfig=3e8-3ef(3ff::)
+IRQConfig=S:3,4,5,7,9,10,11,12,14,15
+[c43]                   
+ConfigPriority=HARDRECONFIG
+IOConfig=2e8-2ef(3ff::)
+IRQConfig=S:3,5
+[c4a]                   
+ConfigPriority=HARDRECONFIG
+IOConfig=2e8-2ef(3ff::)
+IRQConfig=S:3,4,5,7,9,10,11,12,14,15
+[caa]                   
+ConfigPriority=HARDRECONFIG
+IOConfig=8@100-ffff%fff8(3ff::)
+IRQConfig=S:3,4,5,7,9,10,11,12,14,15
+[Strings]
+IRMINI_HELP="An IrDA serial infrared device is a built-in COM port or external transceiver which transmits infrared pulses. This NDIS miniport driver installs as a network adapter and binds to the Fast IR protocol."
+V_CLASSNAME="Network adapters"
+Microsoft="Microsoft"
+ACTiSYS		    = "ACTiSYS"
+AMP		    = "AMP"
+ESI                 = "Extended Systems"
+IBM                 = "IBM"
+Parallax            = "Parallax"
+Tekram              = "Tekram"
+Puma                = "Puma Technologies"
+Temic               = "Vishay Telefunken"
+Girbil              = "Greenwich Instruments Ltd"
+Adaptec             = "Adaptec"
+Toshiba             = "Toshiba"
+StdSerialIRDevice="(Infrared COM port or dongle)"
+SerialPort="Serial Port"
+IRQ="IRQ"
+IOBase="I/O Base"
+InfraredTransceiver="Infrared Transceiver"
+GenericInfraredPort="Generic Infrared Port"
+ACTiSYS_200L.DevDesc= "ACTiSYS IR-200L Serial Infrared Device"
+ACTiSYS_220L.DevDesc= "ACTiSYS IR-220L Serial Infrared Device"
+ACTiSYS_220LPlus.DevDesc= "ACTiSYS IR-220L+ Serial Infrared Device"
+AMP.DevDesc         = "AMP PHASIR Serial Infrared Device"
+ESI_9680.DevDesc    = "ESI-9680 JetEye Serial Infrared Device"
+Parallax.DevDesc    = "Parallax PRA9500A Serial Infrared Device"
+Tekram.DevDesc      = "Tekram IRMate-210 Serial Infrared Device"
+Puma.DevDesc        = "Puma Serial Infrared Device"
+Temic.DevDesc       = "Vishay Telefunken TOIM3232 Serial Infrared Device"
+Girbil.DevDesc      = "Greenwich Instruments GIrBIL Serial Infrared Device"
+Adaptec.DevDesc    = "Adaptec AIRport 2000 Serial Infrared Device"
+StandardExpl="(Generic Infrared Serial Port or dongle)"
+MaxConnectRate="Maxiumum Connect Rate"
+IrPnPCOMPort="Serial Infrared Port"
+IrPnPCOMPort_old="Serial Infrared Port"
+TosuCOMPort="Toshiba Serial Infrared Port"

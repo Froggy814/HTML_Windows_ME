@@ -1,0 +1,116 @@
+;---------------------------------------------------------------------------
+; DiLink.Inf
+; ----------
+; DIVA for Windows 95 & 98 - ISDN interface protocol installation
+;
+; Copyright 1995-99, Eicon Technology
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Windows 95 file version
+;---------------------------------------------------------------------------
+
+[version]
+DriverVer=<<DRIVER_VER>>
+Signature="$Windows 95$"
+Class=NetTrans
+ClassGUID={4D36E975-E325-11CE-BFC1-08002BE10318}
+Provider=%V_MANUFACTURER%
+CatalogFile = dilink.cat
+
+[FileIdentification]
+OriginalFilename=dilink.inf
+
+;---------------------------------------------------------------------------
+; Manufacturer installation information, points to the first install section
+;---------------------------------------------------------------------------
+
+[Manufacturer]
+%V_MANUFACTURER%=DIVA_FOR_WIN95_IDI_PROTOCOL
+
+[DIVA_FOR_WIN95_IDI_PROTOCOL]
+%V_DiLink_DeviceDesc%= DILINK.Ndi, DiLink
+
+[ControlFlags]
+ExcludeFromSelect=DiLink
+
+;---------------------------------------------------------------------------
+; Primary network driver install section, defines the real working sections
+;---------------------------------------------------------------------------
+
+[DILINK.ndi]
+AddReg=DILINK.Setup
+DeviceID="DiLink"
+
+[DILINK.Setup]
+HKR,Ndi,NdiInstaller,,"DiNdi.Dll,DivaNdiProc"
+
+; How to install and remove
+HKR,Ndi\Install,,,	"DILINK.Install"
+HKR,Ndi\Remove,,,	"DILINK.Remove"
+
+; Basic network driver info
+HKR,Ndi,DeviceID,,	"DiLink"
+
+; This is displayed when the protocol is selected
+HKR,Ndi,HelpText,,	%V_DiLink_Help%
+
+; NDIS version info
+HKR,NDIS,LogDriverName,,	"DiLink"
+HKR,NDIS,MajorNdisVersion,1,	03
+HKR,NDIS,MinorNdisVersion,1,	0A
+
+; The upper and lower interfaces of our protocol
+HKR,Ndi\Interfaces,DefUpper,,	"DiLink"
+HKR,Ndi\Interfaces,UpperRange,,	"DiLink"
+HKR,Ndi\Interfaces,DefLower,,	"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,	"ndis3"
+
+;---------------------------------------------------------------------------
+; The real install and remove sections
+;---------------------------------------------------------------------------
+
+[DILINK.Install]
+AddReg=DILINK.AddReg
+
+[DILINK.Remove]
+DelFiles=DILINK.DelInf
+
+[DILINK.AddReg]
+HKR,,DriverDesc,,	%V_DiLink_DeviceDesc%
+
+;---------------------------------------------------------------------------
+; File Copy and remove information
+;---------------------------------------------------------------------------
+
+[DILINK.DelInf]
+DiLink.inf
+
+[DestinationDirs]
+DefaultDestDir  = 17 ;  "\Windows\Inf"
+DILINK.DelInf	= 17
+
+[SourceDisksNames]
+1=%V_Disk_Label1%,,,\windows\options\cabs\drivers
+
+[SourceDisksFiles]
+;Catalog File required for Microsoft certification
+dilink.cat	= 1
+
+
+;---------------------------------------------------------------------------
+; Constant and localizable strings
+;---------------------------------------------------------------------------
+
+[Strings]
+
+; Localizable strings
+
+V_Disk_Label1=      "DIVA for Windows 95 & 98 - Setup"
+
+V_MANUFACTURER=     "Eicon Technology"
+
+V_DiLink_DeviceDesc="Eicon ISDN Interface Protocol"
+
+V_DiLink_Help=      "ISDN interface protocol for access to arbitrary Eicon adapters."
+

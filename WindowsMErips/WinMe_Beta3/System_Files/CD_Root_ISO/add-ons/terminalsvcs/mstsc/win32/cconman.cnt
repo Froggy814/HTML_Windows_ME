@@ -1,0 +1,21 @@
+:Base cconman.hlp
+:Title Client Connection Manager
+1 Client Connection Manager
+2 Client Connection Manager Overview=OVERVIEW_CCONMAN
+1 How to...
+2 Create a new connection=CreateNewConnection
+2 Change an existing connection=ChangeExistingConnection
+2 Change the name of the server=ChangeServer
+2 Change the logon information=ChangeLogon
+2 Change the screen area=ChangeSize
+2 Open a connection full screen=FullScreen
+2 Use data compression=LowSpeed
+2 Turn on bitmap caching=CacheBitmaps
+2 Change the program to start=ChangeApp
+2 Change the connection icon=ChangeIcon
+2 Change the program group=ChangeProgramGroup
+2 Delete an existing connection=DeleteExistingConnection
+2 Make a shortcut to a connection=MakeShortcutConnection
+2 Export a connection to a file=ExportConnection
+2 Export all connections to a file=ExportAllConnections
+2 Import connections from a file=ImportingConnections

@@ -1,0 +1,70 @@
+[Version]
+Signature="$Chicago$"
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+[BaseWinOptions]
+InstallDRM
+[InstallDRM] 
+CopyFiles   =WMPCopy.Core, WMPCopy.System,WMPCopy.OS,WMPCopy.INF
+AddReg=DelayReg.OCX
+[DelayReg.OCX]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPDRM_Install_1",, "%11%\regsvr32 /s """%11%\drmstor.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPDRM_Install_2",, "%11%\regsvr32 /s """%11%\drmclien.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPDRM_Install_3",, "%11%\regsvr32 /s """%11%\asfsipc.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPDRM_Install_4",, "%11%\regsvr32 /s """%11%\drmv2clt.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPDRM_Install_5",, "%11%\regsvr32 /s """%11%\blackbox.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPDRM_Install_6",, "%11%\regsvr32 /s """%11%\msnetobj.dll""""
+[DefaultInstall.NT]
+CustomDestination=WMP.Destination
+CopyFiles   =WMPCopy.Core, WMPCopy.System,WMPCopy.OS,WMPCopy.INF
+RegisterOCXs=WMPOCX.Register
+AddReg=AddReg.Uninst
+[DefaultInstall.NT5]
+CustomDestination=WMP.Destination
+CopyFiles   =WMPCopy.System,WMPCopy.OS,WMPCopy.INF
+RegisterOCXs=WMPOCX.Register
+CatalogFile=drm.cat
+[Uninstall]
+RequiredEngine=setupapi
+CustomDestination=WMP.Destination
+DelFiles   =WMPCopy.System
+UnRegisterOCXs=WMPOCX.Register
+[WMP.Destination]
+[AddReg.Uninst]
+[DestinationDirs]
+WMPCopy.Core =30800
+WMPCopy.System=11
+WMPCopy.OS=11
+WMPCopy.INF=17
+[ProgramFilesDir]
+HKLM,"Software\Microsoft\Windows\CurrentVersion","ProgramFilesDir","","%24%\%PROGRAMFILES%"
+[WMPDirectory]
+HKLM,"%KEY_WMP%","Installation DirectoryLFN","","%49001%\%MP2_FOLDER%"
+[WMPOCX.Register]
+"%11%\drmstor.dll"
+"%11%\drmclien.dll"
+"%11%\asfsipc.dll"
+"%11%\drmv2clt.dll"
+"%11%\blackbox.dll"
+"%11%\msnetobj.dll"
+[WMPCopy.INF]
+drm.inf
+[WMPCopy.Plugin]
+npwmsdrm.dll,,,97
+npdrmv2.dll,,,97
+[WMPCopy.Core] 
+npwmsdrm.dll,,,97
+npdrmv2.dll,,,97
+[WMPCopy.System] 
+drmclien.dll,,,97
+asfsipc.dll,,,97
+drmstor.dll,,,97
+drmv2clt.dll,,,97
+blackbox.dll,,,97
+msnetobj.dll,,,97
+[WMPCopy.OS] 
+[Strings]
+KEY_WMP = "SOFTWARE\Microsoft\MediaPlayer"
+LANGUAGE="EN"
+MP2_FOLDER = "Windows Media Player"
+PROGRAMFILES = "Program Files"

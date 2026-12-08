@@ -1,0 +1,97 @@
+<HTML>
+<STYLE>
+	body	{font-size:12;}
+	div		{background-color:powderblue; padding: 8;}
+	span	{background-color:powderblue; padding: 8;}
+</STYLE>
+<SCRIPT LANGUAGE="JScript" SRC="wmploc.js"></SCRIPT>
+<SCRIPT LANGUAGE="JScript">
+	function Initialize()
+	{
+		idURL1.innerHTML = '<A HREF="' + L_URLHREF1 + '">' + L_URLTEXT1 + '</A>';
+		idURL2.innerHTML = '<A HREF="' + L_URLHREF2 + '">' + L_URLTEXT2 + '</A>';
+		idURL3.innerHTML = '<A HREF="' + L_URLHREF3 + '">' + L_URLTEXT3 + '</A>';
+	}
+</SCRIPT>
+<BODY onload="Initialize()">
+<DIV ID="ApplicationTitle">Windows Media Player Tour</DIV>
+<DIV ID="btnExitCaption">Exit</DIV>
+<DIV ID="btnBackToTourCaption">Back To Tour</DIV>
+<DIV ID="btnShowMeHowCaption">Play Video</DIV>
+<DIV ID="btnTourPlayCaption">Play Tour</DIV>
+<DIV ID="btnTourPauseCaption">Pause Tour</DIV>
+<DIV ID="btnAudioPlayCaption">Play Music</DIV>
+<DIV ID="btnAudioPauseCaption">Pause Music</DIV>
+<DIV ID="titleTimeElapsed">Time Remaining</DIV>
+<DIV ID="txtTopic1Title"><BR>Welcome</DIV>
+<DIV ID="txtTopic1Text">
+	<P>Microsoft&reg; Windows Media&trade; Player is a center for playing and organizing audio and video files on your computer and on the Internet. With Windows Media Player, you can:
+	<UL>
+	<LI> Find music, video, and radio stations on the Internet.
+	<LI> Play a music CD and copy it to your computer.
+	<LI> Change the way the player looks to match your mood.
+	<LI> Create a playlist of songs or videos that you want to play.
+	<LI> Copy music to your portable device.
+	</UL>
+	</P>
+		<SPAN CLASS="copyright">Copyright&copy; 2000 Microsoft Corporation.  All rights reserved.</SPAN>
+</DIV>
+<DIV ID="txtTopic2Title">Now <BR>Playing</DIV>
+<DIV ID="txtTopic2Text">
+	<P>You can watch videos or a visualization of the music you are playing using the Now Playing feature.</P>
+	<P>Visualizations are splashes of colors in geometric shapes and patterns that change to the beat of the music.</P>
+<P>Now Playing displays the name of the artist, the title of the audio track, and the current playlist. </P>	
+</DIV>
+<DIV ID="txtTopic3Title">Media <BR>Guide</DIV></H3>
+<DIV ID="txtTopic3Text">
+	<P>You can listen and watch audio and video files directly from the Internet or download them to your computer using Media Guide. Media Guide is like an electronic magazine; it is updated frequently with links to the latest movies, music, and video available on the Internet. </P>
+</DIV>
+<DIV ID="txtTopic4Title">CD <BR>Audio</DIV>
+<DIV ID="txtTopic4Text">
+	<P>Playing music CDs on your computer has never been easier. When you insert an audio CD into your CD drive, it automatically starts playing. Use the CD Audio feature to:</P>
+	<UL>
+	<LI>Display information about the CD you are listening to.
+	<LI>Get additional information from the Internet, such as reviews and other titles by the artist.
+	<LI>Create copies of CDs for your personal use.
+	<LI>Copy tracks from your CDs to your hard disk and then arrange the order however you like.
+	</UL>
+	<P>Click the <B><SPAN onclick="ShowMeHowEVENTonclick()" STYLE="cursor:hand">Play Video</SPAN></B> button below to view a demonstration of this feature.
+</DIV>	
+<DIV ID="txtTopic5Title">Media <BR>Library</DIV>
+<DIV ID="txtTopic5Text">
+	<P>Use Media Library to organize your media files. You can:
+	<UL>
+	<LI> Save links to files on your computer or on the Internet.
+	<LI> Create a playlist of your favorite audio and video content on your computer, your network, or the Internet.
+	<LI> Automatically separate your audio and video into categories, such as album title, artist name, genre, or author.
+	</UL>
+	<P>Click the <B><SPAN onclick="ShowMeHowEVENTonclick()" STYLE="cursor:hand">Play Video</SPAN></B> button below to view a demonstration of this feature.
+	</P>
+</DIV>
+<DIV ID="txtTopic6Title">Radio <BR>Tuner</DIV>
+<DIV ID="txtTopic6Text">
+	<P>You can find radio stations from around the world and in nearly every genre by using Radio Tuner. To find radio stations in a certain area, you can search by postal code or by the station's call letters. </P>
+	<P>If you have several radio stations that you like to listen to, you can create your own presets just as you would for the radio in your automobile. </P>
+	<P>Click the <B><SPAN onclick="ShowMeHowEVENTonclick()" STYLE="cursor:hand">Play Video</SPAN></B> button below to view a demonstration of this feature.
+</DIV>	
+<DIV ID="txtTopic7Title">Portable <BR>Device</DIV>
+<DIV ID="txtTopic7Text">
+	<P>Want to take your music with you? Windows Media Player makes it easy for you to transfer your media files to portable devices, such as pocket and handheld PCs, Compact Flash cards, and other devices.</P>
+</DIV>
+<DIV ID="txtTopic8Title">Skin <BR>Chooser</DIV>
+<DIV ID="txtTopic8Text">
+	<P>Create a new look for Windows Media Player and have some fun using the Skin Chooser feature. Applying a skin is like putting a mask on the player. Instead of the standard look, you can customize Windows Media Player to look like anything you want. Windows Media Player comes with more than 15 different skins, and additional skins are available from the Internet.</P>
+	<P>The Skin Chooser feature displays the list of available skins and a preview of what the skin looks like. To change a skin, select one from the list and click Apply Skins; it's that easy.
+	<P>Click the <B><SPAN onclick="ShowMeHowEVENTonclick()" STYLE="cursor:hand">Play Video</SPAN></B> button below to view a demonstration of this feature.
+</DIV>
+<DIV ID="txtTopic9Title"><BR>Resources</DIV>
+<DIV ID="txtTopic9Text">
+	<P>To learn more about using Windows Media Player, visit the following Web sites:
+	<UL>
+	<LI> <SPAN ID="idURL2"></SPAN>. Locate audio and video content on the Web, and learn more about Windows Media events. </LI>
+	<LI> <SPAN ID="idURL1"></SPAN>. Download the latest version of Microsoft Windows Media Player to play your media content.</LI>
+	<LI> <SPAN ID="idURL3"></SPAN>. Learn more about all of the products Microsoft has to offer. </LI>
+	</UL>
+</DIV>
+</BODY>
+</HTML>

@@ -1,0 +1,33 @@
+<HTML>
+	<HEAD>
+		<TITLE>Microsoft EPG Program Options</TITLE>
+	</HEAD>
+	<BODY
+		LEFTMARGIN=0
+		TOPMARGIN=0
+		BGCOLOR=BLACK
+	>
+		<OBJECT 
+			id=OptPan
+			classid="clsid:A74E7EFC-C3D2-11CF-8578-00805FE4809B"
+			BORDER=0
+			VSPACE=0
+			HSPACE=0
+			ALIGN=TOP
+			WIDTH=100%
+			HEIGHT=100%
+		>
+			<PARAM NAME="VerticalLayout" VALUE= 1>
+			<PARAM NAME="ButtonFontName" VALUE="Arial">
+                        <PARAM NAME="ButtonFontSize" VALUE="100">
+			<PARAM NAME="ButtonFontColor" VALUE= 45265586>
+			<PARAM NAME="ButtonBackColor" VALUE= 0>
+			<PARAM NAME="ButtonFontBold" VALUE=TRUE>
+			<PARAM NAME="ButtonFocusColor" VALUE= 50331392>
+			<PARAM NAME="ButtonDisabledColor" VALUE= 4144959>
+			<PARAM NAME="ButtonHotColor" VALUE= 16777215>
+			<PARAM NAME="ButtonWidth" VALUE=140>
+			<PARAM NAME="ButtonHeight" VALUE=25>
+		</OBJECT>
+	</BODY>
+</HTML>

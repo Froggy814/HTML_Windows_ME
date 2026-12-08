@@ -1,0 +1,110 @@
+*PSVersion: "(47.2) 0"
+*% X4700II.spd: Simplified form of X4700II.ppd
+*Product:   "Xerox 4700 II Postscript"
+*NickName:  "Xerox 4700 II PS"
+*ShortNickName:  "Xerox 4700 II XScript"
+*FreeVM: "1500000"
+*ColorDevice: True
+*Password: "0"
+*ExitServer: "
+  count 0 eq {
+    true  % no password on the stack
+  }{
+    dup   % potential password
+    statusdict /checkpassword get exec not
+  } ifelse
+  { 
+    quit  % no password or not valid.
+  } if
+  serverdict /exitserver get exec
+"
+*End
+*DefaultResolution: 300dpi
+*ScreenFreq: "37.5"
+*ScreenAngle: "45.0"
+*DefaultPageSize: Unknown
+*PageSize Letter: "statusdict /lettertray get exec"
+*PageSize Folio: "statusdict /foliotray get exec"
+*PageSize Legal: "statusdict /legaltray get exec"
+*PageSize Tabloid: "statusdict /tabloidtray get exec"
+*PageSize A4: "statusdict /a4tray get exec"
+*PageSize A3: "statusdict /a3tray get exec"
+*DefaultPageRegion: Unknown
+*PageRegion Letter: "letter"
+*PageRegion Folio: "folio"
+*PageRegion Legal: "legal"
+*PageRegion Tabloid: "tabloid"
+*PageRegion A4: "a4"
+*PageRegion A3: "a3"
+*DefaultImageableArea: Unknown
+*ImageableArea Letter: "31 10 589 782"
+*ImageableArea Folio: "10 31 602 913"
+*ImageableArea Legal: "10 31 602 985"
+*ImageableArea Tabloid: "10 31  782 1201"
+*ImageableArea A4: "31 10 572 832"
+*ImageableArea A3: "10 31 832 1167"
+*DefaultPaperDimension: Unknown
+*PaperDimension Letter: "612 792"
+*PaperDimension Folio: "612 936"
+*PaperDimension Legal: "612 1008"
+*PaperDimension Tabloid: "792 1224"
+*PaperDimension A4: "595 842"
+*PaperDimension A3: "842 1191"
+*DefaultInputSlot: AutoSelect
+*InputSlot AutoSelect: " "
+*InputSlot Upper: "0 statusdict /setpapertray get exec"
+*InputSlot Lower: "1 statusdict /setpapertray get exec"
+*InputSlot LargeCapacity: "
+   {2 statusdict /setpapertray get exec} stopped {pop pop} {pop} ifelse
+"
+*End
+*DefaultManualFeed: None
+*DefaultDuplex: None
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)"
+*Font AvantGarde-BookOblique: Standard "(001.002)"
+*Font AvantGarde-Demi: Standard "(001.003)"
+*Font AvantGarde-DemiOblique: Standard "(001.003)"
+*Font Bookman-Demi: Standard "(001.001)"
+*Font Bookman-DemiItalic: Standard "(001.001)"
+*Font Bookman-Light: Standard "(001.001)"
+*Font Bookman-LightItalic: Standard "(001.001)"
+*Font Courier: Standard "(001.004)"
+*Font Courier-Bold: Standard "(001.004)"
+*Font Courier-BoldOblique: Standard "(001.004)"
+*Font Courier-Oblique: Standard "(001.004)"
+*Font Helvetica: Standard "(001.002)"
+*Font Helvetica-Bold: Standard "(001.002)"
+*Font Helvetica-BoldOblique: Standard "(001.002)"
+*Font Helvetica-Narrow: Standard "(001.002)"
+*Font Helvetica-Narrow-Bold: Standard "(001.002)"
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.002)"
+*Font Helvetica-Narrow-Oblique: Standard "(001.002)"
+*Font Helvetica-Oblique: Standard "(001.002)"
+*Font NewCenturySchlbk-Bold: Standard "(001.006)"
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.004)"
+*Font NewCenturySchlbk-Italic: Standard "(001.003)"
+*Font NewCenturySchlbk-Roman: Standard "(001.004)"
+*Font Palatino-Bold: Standard "(001.002)"
+*Font Palatino-BoldItalic: Standard "(001.002)"
+*Font Palatino-Italic: Standard "(001.002)"
+*Font Palatino-Roman: Standard "(001.001)"
+*Font Symbol: Special "(001.003)"
+*Font Times-Bold: Standard "(001.002)"
+*Font Times-BoldItalic: Standard "(001.004)"
+*Font Times-Italic: Standard "(001.002)"
+*Font Times-Roman: Standard "(001.002)"
+*Font ZapfChancery-MediumItalic: Standard "(001.003)"
+*Font ZapfDingbats: Special "(001.002)"
+*OpenGroup: Finishing
+*OpenUI *Collate: Boolean
+*DefaultCollate: True
+*Collate True: ""
+*Collate False: ""
+*CloseUI: Collate
+*OpenUI *Jog/Job Offsetting: Boolean
+*DefaultJog: True
+*Jog True: ""
+*Jog False: ""
+*CloseUI: Jog
+*CloseGroup: Finishing

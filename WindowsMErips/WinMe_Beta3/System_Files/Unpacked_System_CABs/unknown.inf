@@ -1,0 +1,26 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Unknown
+ClassGUID={4d36e97e-e325-11ce-bfc1-08002be10318}
+Provider=%MS%
+DriverVer=03/29/2000
+[ClassInstall]
+AddReg=Unknown_Reg
+[Unknown_Reg]
+HKR,,,,%UnknownClassName%
+HKR,,Icon,,-18
+[ControlFlags]
+ExcludeFromSelect=*
+[Manufacturer]
+%ESS% = ESS
+[ESS]
+%PCI\VEN_125D&DEV_1978&CC_0780.DeviceDesc% = UnsupportedDev, PCI\VEN_125D&DEV_1978&CC_0780
+[UnsupportedDev]
+[UnsupportedDev.Services]
+AddService = , 0x00000002                 
+[Strings]
+MS                      = "Microsoft"
+UnknownClassName	= "Other devices"
+ESS = "ESS Technology, Inc."
+PCI\VEN_125D&DEV_1978&CC_0780.DeviceDesc = "Unsupported ESS Modem"

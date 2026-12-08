@@ -1,0 +1,71 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=Net
+provider=%V_MS%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_MANUF%=D-Link
+[D-Link]
+%PCMCIA.DeviceDesc%=PCMCIA.ndi, PCMCIA\D-Link-DE-660-FF54
+[PCMCIA.ndi]
+AddReg=PCMCIA.ndi.reg, DE660.ndi.reg, DE660.params.reg
+[PCMCIA.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\D-Link-DE-660-FF54"
+HKR,Ndi,CardType,,"PCMCIA"
+HKR,,AdapterType,,"2"
+[PCMCIA.LogConfig]
+ConfigPriority=HARDRECONFIG
+IRQConfig=3,4,5,9,10,11,15
+IOConfig=20@200-3FF%FFE0(3FF::)
+[DE660.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,de660.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"DE660"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"PCMCIA.ndis3"
+[PCMCIA.ndis3]
+CopyFiles=PCMCIA.ndis3.CopyFiles
+[PCMCIA.ndis3.CopyFiles]
+de660.sys
+[DestinationDirs]
+DefaultDestDir          =11     
+PCMCIA.ndis3.CopyFiles  =11
+[DE660.params.reg]
+HKR,,InterruptNumber,1,04,00,00,00
+HKR,,IOBaseAddress,1,02,00,00,00
+HKR,NDI\params\InterruptNumber,resc,1,04,00,00,00
+HKR,NDI\params\InterruptNumber,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\InterruptNumber,flag,1,60,00,00,00
+HKR,NDI\params\IoBaseAddress,resc,1,02,00,00,00
+HKR,NDI\params\IoBaseAddress,ParamDesc,,"I/O Base Address"
+HKR,NDI\params\IoBaseAddress,flag,1,20,00,00,00
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,NDI\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,NDI\params\NetworkAddress,optional,,1
+HKR,Ndi\params\FullDuplex,ParamDesc,,"Full Duplex"
+HKR,Ndi\params\FullDuplex,default,,0
+HKR,Ndi\params\FullDuplex,type,,enum
+HKR,Ndi\params\FullDuplex\enum,0,,"OFF"
+HKR,Ndi\params\FullDuplex\enum,1,,"ON "
+HKR,NDI\params\FullDuplex,flag,1,20,00,00,00
+HKR,Ndi\params\AutoNego,ParamDesc,,"Auto Negotiation"
+HKR,Ndi\params\AutoNego,default,,0
+HKR,Ndi\params\AutoNego,type,,enum
+HKR,Ndi\params\AutoNego\enum,0,,"OFF"
+HKR,Ndi\params\AutoNego\enum,1,,"ON "
+HKR,NDI\params\AutoNego,flag,1,20,00,00,00
+[Strings]
+V_MS="Microsoft"
+V_MANUF="D-Link Corporation"
+PCMCIA.DeviceDesc="D-Link DE-660 PCMCIA Adapter"

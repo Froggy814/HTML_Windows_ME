@@ -1,0 +1,1211 @@
+;============================================================
+;   ThinkPad 600/770 INF Install for Windows 95  
+;                                    Windows 98
+;                                    Windows NT4
+;                                    Windows NT2000
+;          Created 2-9-1998          Copyright IBM 1999
+;
+;   Revision 01.00.00 SAM 02-09-98 Original
+;            01.01.00 SAM 03-24-98 Merged with MWDSP437.INF
+;            01.02.00 SAM 04-09-98 Added Beta1 INI functions
+;            01.02.01 SAM 04-10-98 Added XilinxIt support
+;                                  This version was used in build 01
+;            01.03.00 SAM 04-13-98 Added Win NT support
+;                                  This version was used in build 02
+;            01.03.01 SAM 04-14-98 Added Win NT Riser Card support
+;            01.04.00 SAM 04-15-98 Removed Beta INIs. Added NT AutoStart.
+;            01.04.01 SAM 04-17-98 Moved mwmdmsvc.exe to install on NT only
+;            01.05.00 SAM 04-23-98 Removed Beta1 INI functions
+;                                  Added Start Menu Links
+;            01.06.00 SAM 05-08-98 Made several development changes.
+;                                  Used in build 07. Removed Beta.CopyFiles
+;                                  section. Removed MWHKCR section. Added
+;                                  Win95/98 Smart Install sections
+;            01.06.01 SAM 05-15-98 Added ,,,4 to some files so they will be
+;                                  force-copied over a fresh Win98 install
+;            01.06.02 SAM 05-20-98 Changed TS_DisableWTT to 0. Used in Build 08
+;            01.07.00 SAM 05-29-98 Added WDM support. Removed Folders.Ini for NT
+;                                  since this is done inside MWCI32 now. Added
+;                                  new Links.AddReg section for NT instead.
+;            01.08.00 SAM 06-11-98 Added more WDM stuff for NT5 and Win98
+;                                  Added ID= in Modem Versions section
+;            01.09.00 SAM 06-17-98 Fixed bug where Win95 nonWDM would install
+;                                  non-Stub mwmdmhlp.dll. Improved comments in
+;                                  WDM SWAP sections.
+;            01.09.01 SAM 06-23-98 Moved location of MWCI.DLL because we need to
+;                                  have it in the MANAGER directory for backup.
+;            01.10.00 SAM 06-26-98 Added VoiceView shortcut links to this file. We need
+;                                  to remove them from MWAVMDM.INF to avoid a race
+;                                  condition on faster machines
+;            01.10.01 SAM 07-01-98 Added more NT5 settings to work with ClassInstaller32
+;            01.11.00 SAM 07-28-98 Removed old PnP id so this will not install on SK1
+;                                  SK2 or TS1 machines under Win9x
+;            01.11.01 SAM 07-30-98 Added LegacyInstall switch for NT4 so we cannot
+;                                  install on oldPnP id machines under NT4. Also
+;                                  removed EN4236SP files
+;            01.11.02 SAM 07-30-98 Removed PCMDICTLIMIT and replaced with
+;                                  V90 and X2DICTLIMIT. Added V80THVALUE=6
+;            01.12.00 SAM 08-07-98 Added SilentInstall switch
+;            01.13.00 SAM 09-15-98 Enabled NT4 Legacy install by default
+;                                  Changed Release to 2.51 and result build number
+;                                  Changed Phases to 02.0
+;            02.00.00 SAM 09-25-98 Major structure changes. We now have
+;                                  more control over which machines each OS
+;                                  can install on.
+;            02.01.00 SAM 10-21-98 Removed Reminder App static files for the
+;                                  new Full AutoNLS dynamic version.
+;                                  Changed Phases to 02.1
+;            02.02.00 SAM 12-21-98 Changed Release to 2.60 and reset build number
+;
+;============================================================
+
+[Version]
+Signature="$CHICAGO$"
+Class=MwaveDSP
+ClassGUID={D7F98A40-EB63-11d1-AA5A-0004ACB6AED7}
+Provider=%IBM%
+
+[ControlFlags]
+ExcludeFromSelect=*IBM3760,BASE_437pnp,*IBM3731,Mwave\MwaveDSP_0437
+AllowLegacyInstallOnWin9x=0
+AllowLegacyInstallOnWinNT4=1
+AllowLegacyInstallOnWinNT5=1
+;*** Silent Install options (for WinNT4 installation only)
+;*** 0 = Normal install
+;*** 1 = Install files and auto-exit to desktop quietly
+;*** 2 = Install files and auto-reboot machine when done
+SilentInstallCodeForWinNT4=0
+
+[Manufacturer]
+%IBM%=IBM
+
+[IBM]
+; Disable the first two for WDMSWAP 1 of 2
+%Base_437.DeviceDesc%=NormalDSP,*IBM3760                  ; BIOS/ACPI Enumerated DSP old id (Non-WDM on Win98)
+%Base_437.DeviceDesc%=NormalDSP,*IBM3765                  ; BIOS/ACPI Enumerated DSP new id (Non-WDM on Win98)
+;%Base_437.DeviceDesc%=NormalDSPWDM,*IBM3760              ; BIOS/ACPI Enumerated DSP old id (WDM for Win98, breaks Win95)
+;%Base_437.DeviceDesc%=NormalDSPWDM,*IBM3765              ; BIOS/ACPI Enumerated DSP new id (WDM for Win98, breaks Win95)
+%Base_437.DeviceDesc%=NormalDSP,Mwave\MwaveDSP_0437       ; ISA-Force Enumerated DSP
+%Base_437pnp.DeviceDesc%=PnPCard,*IBM3731                 ; PnP ISA card (TKPnP)
+%Base_437.DeviceDescExt%=NonPnPCard,ROOT\MwaveBase_0437   ; Non PnP ISA Extender (use HW Wizard)
+
+;=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+; **********************************************************************
+; ***** Class Sections: These are called by the Hardware Wizards   *****
+; *****                 to install new classes and classinstallers *****
+; *****   Note: These sections are installed before the Custom     *****
+; *****         Install Sections described below                   *****
+; **********************************************************************
+[ClassInstall]
+; Win9x ClassInstall section
+; Disable the first two for WDMSWAP 2 of 2
+CopyFiles=Class16nonWDM.CopyFiles,Class16INF.CopyFiles,Win.Win9xnonWDM.CopyFiles,Manager.Win9xnonWDM.CopyFiles
+AddReg=Class16nonWDM.AddReg
+;CopyFiles=Class16WDM.CopyFiles,Class16INF.CopyFiles,Win.Win9xWDM.CopyFiles,Manager.Win9xWDM.CopyFiles,WinSys32Drv.WDM.CopyFiles
+;AddReg=Class16WDM.AddReg
+
+[ClassInstall32]
+; NT5 ClassInstall section
+CopyFiles=Class32.CopyFiles,Class32INF.CopyFiles
+AddReg=Class32.AddReg
+
+[Class16nonWDM.AddReg]
+HKR,,,0,%MwaveDSPClassName%
+HKR,,Icon,0,100
+HKR,,Installer,0,mwci.dll
+
+[Class16WDM.AddReg]
+HKR,,,0,%MwaveDSPClassName%
+HKR,,Icon,0,101
+HKR,,Installer,0,mwci.dll
+
+[Class32.AddReg]
+HKR,,,0,%MwaveDSPClassName%
+HKR,,Icon,0,102
+HKR,,Installer32,0,"mwci32.dll,ClassInstaller32"
+HKR,,OriginalSourcePath,0,%01%
+
+; ******************************************************************
+; ***** Custom Install sections called by our class installers *****
+; ******************************************************************
+[SK.Win98]
+CopyFiles=Manager.CopyFiles,Win.CopyFiles,WinSys.CopyFiles.win,Modem.CopyFiles
+AddReg=MwaveIni.AddReg,MwmWinIni.AddReg,SSConfig.AddReg,SmartInstall.98only.AddReg,SmartInstall.SK.AddReg
+; The FILEXFER.EXE app is not in Win98, so don't create the VView Links
+UpdateInis=Folders.Ini
+
+[TS.Win98]
+CopyFiles=Manager.CopyFiles,Win.CopyFiles,WinSys.CopyFiles.win,Modem.CopyFiles
+AddReg=MwaveIni.AddReg,MwmWinIni.AddReg,SSConfig.AddReg,SmartInstall.98only.AddReg,SmartInstall.TS.AddReg
+; The FILEXFER.EXE app is not in Win98, so don't create the VView Links
+UpdateInis=Folders.Ini
+
+[NoSmapi.Win98]
+CopyFiles=Manager.CopyFiles,Win.CopyFiles,WinSys.CopyFiles.win,Modem.CopyFiles
+AddReg=MwaveIni.AddReg,MwmWinIni.AddReg,SSConfig.AddReg,SmartInstall.98only.AddReg,SmartInstall.NoSMAPI.AddReg
+; The FILEXFER.EXE app is not in Win98, so don't create the VView Links
+UpdateInis=Folders.Ini
+
+[SK.Win95]
+CopyFiles=Manager.CopyFiles,Win.CopyFiles,WinSys.CopyFiles.win,Modem.CopyFiles
+AddReg=MwaveIni.AddReg,MwmWinIni.AddReg,SSConfig.AddReg,SmartInstall.95only.AddReg,SmartInstall.SK.AddReg
+UpdateInis=Folders.Ini,VView.Ini
+
+[TS.Win95]
+CopyFiles=Manager.CopyFiles,Win.CopyFiles,WinSys.CopyFiles.win,Modem.CopyFiles
+AddReg=MwaveIni.AddReg,MwmWinIni.AddReg,SSConfig.AddReg,SmartInstall.95only.AddReg,SmartInstall.TS.AddReg
+UpdateInis=Folders.Ini,VView.Ini
+
+[NoSmapi.Win95]
+CopyFiles=Manager.CopyFiles,Win.CopyFiles,WinSys.CopyFiles.win,Modem.CopyFiles
+AddReg=MwaveIni.AddReg,MwmWinIni.AddReg,SSConfig.AddReg,SmartInstall.95only.AddReg,SmartInstall.NoSMAPI.AddReg
+UpdateInis=Folders.Ini,VView.Ini
+
+[SK.WinNT4]
+CopyFiles=MwciCore.WinNT.CopyFiles,WinSys.WinNT4.CopyFiles,Manager.CopyFiles,Win.WinNT4.CopyFiles,Manager.WinNT4.CopyFiles,Win.CopyFiles,WinNT4Inf.CopyFiles,WinSys32.CopyFiles.nt,WinSys32Drv.nonWDM.CopyFiles,Modem.CopyFiles
+AddReg=MwaveIni.AddReg,MwmWinIni.AddReg,SSConfig.AddReg,Links.AddReg,SmartInstall.SK.AddReg,SmartInstall.NT4only.AddReg
+Reboot
+
+[TS.WinNT4]
+CopyFiles=MwciCore.WinNT.CopyFiles,WinSys.WinNT4.CopyFiles,Manager.CopyFiles,Win.WinNT4.CopyFiles,Manager.WinNT4.CopyFiles,Win.CopyFiles,WinNT4Inf.CopyFiles,WinSys32.CopyFiles.nt,WinSys32Drv.nonWDM.CopyFiles,Modem.CopyFiles
+AddReg=MwaveIni.AddReg,MwmWinIni.AddReg,SSConfig.AddReg,Links.AddReg,SmartInstall.TS.AddReg,SmartInstall.NT4only.AddReg
+Reboot
+
+[NoSmapi.WinNT4]
+CopyFiles=MwciCore.WinNT.CopyFiles,WinSys.WinNT4.CopyFiles,Manager.CopyFiles,Win.WinNT4.CopyFiles,Manager.WinNT4.CopyFiles,Win.CopyFiles,WinNT4Inf.CopyFiles,WinSys32.CopyFiles.nt,WinSys32Drv.nonWDM.CopyFiles,Modem.CopyFiles
+AddReg=MwaveIni.AddReg,MwmWinIni.AddReg,SSConfig.AddReg,BetaNTRiser.AddReg,Links.AddReg,SmartInstall.NoSMAPI.AddReg,SmartInstall.NT4only.AddReg
+Reboot
+
+[SK.WinNT5]
+CopyFiles=WinSys.WinNT5.CopyFiles,Manager.CopyFiles,Win.WinNT5.CopyFiles,Manager.WinNT5.CopyFiles,Win.CopyFiles,WinInf.CopyFiles.win,WinSys32.CopyFiles.nt,WinSys32Drv.WDM.CopyFiles,Modem.CopyFiles
+AddReg=MwaveIni.AddReg,MwmWinIni.AddReg,SSConfig.AddReg,SmartInstall.SK.AddReg,SmartInstall.NT5only.AddReg,Links.AddReg
+
+[TS.WinNT5]
+CopyFiles=WinSys.WinNT5.CopyFiles,Manager.CopyFiles,Win.WinNT5.CopyFiles,Manager.WinNT5.CopyFiles,Win.CopyFiles,WinInf.CopyFiles.win,WinSys32.CopyFiles.nt,WinSys32Drv.WDM.CopyFiles,Modem.CopyFiles
+AddReg=MwaveIni.AddReg,MwmWinIni.AddReg,SSConfig.AddReg,SmartInstall.TS.AddReg,SmartInstall.NT5only.AddReg,Links.AddReg
+
+[NoSmapi.WinNT5]
+CopyFiles=WinSys.WinNT5.CopyFiles,Manager.CopyFiles,Win.WinNT5.CopyFiles,Manager.WinNT5.CopyFiles,Win.CopyFiles,WinInf.CopyFiles.win,WinSys32.CopyFiles.nt,WinSys32Drv.WDM.CopyFiles,Modem.CopyFiles
+AddReg=MwaveIni.AddReg,MwmWinIni.AddReg,SSConfig.AddReg,SmartInstall.NoSMAPI.AddReg,SmartInstall.NT5only.AddReg,Links.AddReg
+
+[MwciCore.WinNT]
+CopyFiles=MwciCore.WinNT.CopyFiles
+
+; *************************************************
+; ***** Install sections called by OS Wizards *****
+; ************************************************************************************************
+; *****   Notes: -These sections are installed after the Custom Install Sections above       *****
+; *****          -AddReg Entries under [NormalDSP] are added to the device instance under    *****
+; *****           HLKM\System\CurrentControlSet\Services\Class\MwaveDSP                      *****
+; *****          -AddReg Entries under [NormalDSP.HW] are added to the device instance under *****
+; *****           HLKM\Enum\Mwave                                                            *****             
+;*************************************************************************************************
+[NormalDSP]
+; Install section for Win95 and Win98 (non WDM)
+AddReg=NormalDSP.AddReg
+
+[NormalDSPWDM]
+; Install section for Win98 only (WDM)
+AddReg=NormalDSPWDM.AddReg
+
+[NormalDSP.nt]
+; Install section for NT5 if WDM is not enabled for Win98
+AddReg=NormalDSP.NT5.AddReg
+
+[NormalDSPWDM.nt]
+; Install section for NT5 if WDM is enabled for Win98 (same content as [NormalDSP.nt])
+AddReg=NormalDSP.NT5.AddReg
+
+; ====== Subinstall sections for Win95 and Win98 (non WDM)
+[NormalDSP.HW]
+AddReg=NormalDSPHW.AddReg
+
+[NormalDSP.AddReg]
+HKR,,Enumerator,,*CONFIGMG
+HKR,,DevLoader,0,*CONFIGMG
+HKR,,MwaveCoreDriver,,mwave.vxd
+HKR,,EnumPropPages,,"MWCI.DLL,MWCIPropPages"
+HKR,,DspDriver,0,vmw50437.vxd
+HKR,,DeviceDriver,0,vmw50437.vxd
+HKR,LogicalDevices,NumberOfDevices,1,00
+
+[NormalDSPHW.AddReg]
+; *** The DeviceType Value will define this DSP resource type (value to be read from mwave.vxd)
+; *** 0 = dummy device
+; *** 1 = DSP device driver
+; *** 2 = DSP on test extender card
+HKR,,DeviceType,1,01
+HKR,,LoadModem,,"mwcloadw startdefaultsubsystem"
+HKR,,UnLoadModem,,"mwcloadw stopdefaultsubsystem"
+HKR,Child0000,HardwareID,,MF\MwaveModem437
+HKR,Child0000,ResourceMap,1,01,02
+HKR,Child0000,MFFlags,1,0C,00,00,00
+
+; ====== Subinstall sections for Win98 only (WDM)
+[NormalDSPWDM.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,0,"mwwdm.sys"
+HKR,,EnumPropPages,,"MWCI.DLL,MWCIPropPages"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","IsWdmVersion",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE","PowerPolicy",FLG_ADDREG_TYPE_SZ,"Debug"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\RunServices","IbmDspStartup",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\manager\mwsvcw98.exe"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce","IbmDspStartup",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\manager\mwsvcw98.exe /o"
+
+[NormalDSP.NT5.AddReg]
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","IsWdmVersion",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE","PowerPolicy",FLG_ADDREG_TYPE_SZ,"Debug"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce","ThinkPadModemCleanup",FLG_ADDREG_TYPE_SZ,"rundll32.exe mwci32.dll,HackUninstallForWin2000Upgrade"
+
+; ======= Install sections for the PnP Riser card *****
+[PnPCard]                 ; PnP ISA card (TKPnP) Install section
+AddReg=PnPCard.AddReg
+
+[PnPCard.HW]               ; PnP ISA card (TKPnP) .HW section
+Addreg=PnPCardHW.AddReg
+
+[PnPCard.AddReg]          ; PnP ISA card (TKPnP) AddReg section
+HKR,,DevLoader,,*CONFIGMG
+HKR,,DeviceDriver,,vmw50437.vxd
+
+[PnPCardHW.AddReg]    ; PnP ISA card (TKPnP) .HW AddReg section
+HKR,,DeviceType,1,02
+
+; ******************************************************
+; ***** Install sections for the nonPnP Riser card *****
+; ******************************************************
+
+[NonPnPCard]              ; Non PnP ISA Extender Install section
+AddReg=NonPnPCard.AddReg
+LogConfig=NonPnPCard.LogConfig0
+
+[NonPnPCard.HW]            ; Non PnP ISA Extender .HW section
+AddReg=NonPnPCardHW.AddReg  
+
+[NonPnPCard.AddReg]        ; Non PnP ISA Extender AddReg section
+HKR,,DevLoader,0,*CONFIGMG
+HKR,,DeviceDriver,0,vmw50437.vxd
+
+[NonPnPCardHW.AddReg]
+HKR,,DeviceType,1,02
+
+[NonPnPCard.LogConfig0]
+ConfigPriority=DESIRED
+IOConfig=10@140-14f%fff0(ffff::)
+
+;=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+; *****************************
+; ***** Services Sections *****
+; *****************************
+[WinNT4.Services]
+; Service section for NT4
+AddService=ThinkPadDSP,,ThinkPad_DSP_Service_Inst
+AddService=ThinkPadModemService,,ThinkPad_Modem_Service_Inst
+
+;[WinNT5.Services]
+; NT5 Modem Service. This is launched via the ClassInstaller32() in MWCI32.DLL
+; This section is used to start the modem in Instant mode. This feature
+; is not working yet.
+;AddService=ThinkPadModemService,,ThinkPad_Modem_Service_Inst
+
+[NormalDSP.nt.Services]
+; Service section for NT5 if WDM is not enabled for Win98
+AddService=ThinkPadDSP,2,ThinkPad_DSP_WDM_Service_Inst
+AddService=ThinkPadModemService,,ThinkPad_Modem_Service_Inst
+
+[NormalDSP.nt.Services]
+; Service section for NT5 if WDM is enabled for Win98 (same content as [NormalDSP.nt.Services])
+AddService=ThinkPadDSP,2,ThinkPad_DSP_WDM_Service_Inst
+AddService=ThinkPadModemService,,ThinkPad_Modem_Service_Inst
+
+[ThinkPad_DSP_Service_Inst]
+DisplayName=%NTThinkPadDSPService%
+; =======================
+;  ServiceTypes
+;      0x001=Kernel
+;      0x002=FileSystem
+;      0x010=Own
+;      0x020=Share
+;      0x100=Interactive (Needs Own or Share coreq)
+ServiceType=1
+; =======================
+;  StartTypes:
+;       0=Boot Start
+;       1=System Start
+;       2=Auto Start
+;       3=Demand Start
+;       4=Disabled
+StartType=0
+; =======================
+;  Error Control
+;       0=Ignore
+;       1=Normal
+;       2=Severe
+;       3=Critical
+ErrorControl=1
+; =======================
+ServiceBinary=%12%\mwave.sys
+LoadOrderGroup=Extended Base
+
+[ThinkPad_DSP_WDM_Service_Inst]
+DisplayName=%NTThinkPadDSPService%
+; =======================
+;  ServiceTypes
+;      0x001=Kernel
+;      0x002=FileSystem
+;      0x010=Own
+;      0x020=Share
+;      0x100=Interactive (Needs Own or Share coreq)
+ServiceType=1
+; =======================
+;  StartTypes:
+;       0=Boot Start
+;       1=System Start
+;       2=Auto Start
+;       3=Demand Start
+;       4=Disabled
+StartType=3
+; =======================
+;  Error Control
+;       0=Ignore
+;       1=Normal
+;       2=Severe
+;       3=Critical
+ErrorControl=1
+; =======================
+ServiceBinary=%12%\mwwdm.sys
+LoadOrderGroup=Extended Base
+
+[ThinkPad_Modem_Service_Inst]
+DisplayName=%NTThinkPadModemService%
+ServiceType=0x110
+StartType=2
+ErrorControl=1
+ServiceBinary=%10%\MWW32\MANAGER\MWMDMSVC.EXE
+LoadOrderGroup=Extended Base
+
+; ===========================================================================
+; *****************************
+; *****  Strings Section  *****
+; *****************************
+
+[Strings]
+
+; ===> These are the NLS strings and can be modified for NLS builds
+Disk1.description="ThinkPad Modem Diskette 1"
+Disk2.description="ThinkPad Modem Diskette 2"
+IBM="IBM Corporation"
+Base_437.DeviceDesc = "ThinkPad Digital Signal Processor"
+Base_437.DeviceDescExt = "Non-PnP ThinkPad ISA Extender"
+MwaveDSPClassName = "IBM Digital Signal Processors"
+Base_437pnp.DeviceDesc = "PnP ThinkPad ISA Extender"
+NTThinkPadDSPService="ThinkPad DSP Driver Service"
+NTThinkPadModemService="ThinkPad Modem Service"
+StartMenuFolder="ThinkPad Modem"
+CommandRefLink="Modem Command Reference"
+ModemLink="ThinkPad Modem"
+QuickTestLink="Modem QuickTest"
+ReadMeLink="Readme"
+ReminderLink="Modem Update Reminder"
+StartMenuStartupFolder="StartUp"
+CopyrightLink="ThinkPad Modem Copyright"
+CountrySelectLink="Country Selection Utility"
+GeneralHelpLink="General Help"
+
+; VoiceView 
+AccessoriesFolder="Accessories"
+SendToFolder="SendTo"
+FileTransferDesc="File Transfer"
+SendToPhoneDesc="Person On Phone"
+
+; ===> These are the NLS settings and can be modified for NLS builds
+Language="English"
+SKCountry="1"
+TSCountry="1"
+SKDisable_WTT="0"
+TSDisable_WTT="0"
+WTTLanguage="0"
+NOX2REFS="0"
+; The Reminder Application can be displayed in either 'table' or 'list' format
+ReminderAppDisplayFormat="table"
+
+; ============================================================
+; ===> Do not translate or modify any strings below this point
+; ============================================================
+
+MWROOT="MWW32"
+56KBPVersion="2.516"
+SKModemEnablerPhase="02.2"
+TSModemEnablerPhase="02.2"
+BlockModemEnabler="40"
+Installation="W32TPADR260"
+OEM="ThinkPad Modem 2.60   Build 38"
+Mwave_WorldWide_Modem="1.6"
+QTESTPARMS=""
+
+; ==========================================================================
+
+; **************************************
+; *****  File Destination Section  *****
+; **************************************
+
+[DestinationDirs]
+; Windows=25
+; Windows\System=11
+; Windows\System\Drivers=12
+; Windows\Inf=17
+; BootRoot=30
+DefaultDestDir=11
+Class16INF.CopyFiles=17
+Class16nonWDM.CopyFiles=11
+Class16WDM.CopyFiles=11
+Class32INF.CopyFiles=17
+Class32.CopyFiles=11
+Manager.CopyFiles=25,"%MWROOT%\manager"
+Manager.WinNT4.CopyFiles=25,"%MWROOT%\manager"
+Manager.WinNT5.CopyFiles=25,"%MWROOT%\manager"
+Manager.Win9xWDM.CopyFiles=25,"%MWROOT%\manager"
+Manager.Win9xnonWDM.CopyFiles=25,"%MWROOT%\manager"
+Win.WinNT4.CopyFiles=25
+Win.WinNT5.CopyFiles=25
+Win.Win9xWDM.CopyFiles=25
+Win.Win9xnonWDM.CopyFiles=25
+WinSys.WinNT4.CopyFiles = 11
+WinSys.WinNT5.CopyFiles = 11
+Modem.CopyFiles=25,"%MWROOT%\modem"
+MWCI32.CopyFiles.nt=11
+Win.CopyFiles=25
+WinNT4Inf.CopyFiles=17
+WinInf.CopyFiles.win=17
+WinSys.CopyFiles.win=11
+WinSys32.CopyFiles.nt=11
+WinSys32Drv.nonWDM.CopyFiles=12
+WinSys32Drv.WDM.CopyFiles=25,system32\drivers
+MwciCore.WinNT.CopyFiles=11
+
+; **********************************
+; *****  Source Disk Sections  *****
+; **********************************
+
+[SourceDisksNames]
+201=%Disk1.description%,"",0
+202=%Disk1.description%,"manager.cab",0
+203=%Disk2.description%,"modem.cab",0
+205=%Disk1.description%,"win.cab",0
+206=%Disk1.description%,"winsys.cab",0
+207=%Disk1.description%,"winsys32.cab",0
+
+
+[SourceDisksFiles]
+
+; Destination is \mww\manager
+init0437.dsp=202
+mei32api.dll=202
+meiw0439.dll=202
+meix0437.dsp=202
+modem.ico=202
+mwave.dll=202
+mwavesrv.dll=202
+mwbi0917.dsp=202
+mwcpyrt.exe=202
+mwmdmsvc.exe=202
+mwos3780.dsp=202
+mwrcov16.exe=202
+mwremind.exe=202
+mwssw32.exe=202
+mwsvcw98.exe=202
+mwwdmhlp.dll=202
+mwwdmhlp.stb=202
+pld0437.bin=202
+qtest32.exe=202
+qtestm32.dll=202
+readme.txt=202
+xilinxit.dll=202
+
+; Destination is \mww\modem
+agc8.dsp=203
+agc9.dsp=203
+agc9wt.dsp=203
+async.dsp=203
+c96441.dsp=203
+callerid.dsp=203
+callprog.dsp=203
+cancel.dsp=203
+cl1_hdlc.dsp=203
+class1.dsp=203
+class2.dsp=203
+class8.dsp=203
+class80.dsp=203
+dear1040.wtt=203
+disc.dsp=203
+dtmfr8.dsp=203
+dtmfrm.dsp=203
+fax01.dsp=203
+faxpmp17.dsp=203
+gain96.dsp=203
+gainwt.dsp=203
+gpc2pc.dsp=203
+gsm.dsp=203
+imaadpcm.dsp=203
+int0896.dsp=203
+int9608.dsp=203
+mhint.dsp=203
+mixer96.dsp=203
+mnp.dsp=203
+mnp5.dsp=203
+modem.dsp=203
+mwblw32.dll=203
+mwcnam32.dll=203
+mwcsw32.exe=203
+mwmlw32.dll=203
+mwmmem.prf=203
+mwmmw32.dll=203
+mwmpw32.dll=203
+mwmw32.dll=203
+;mwmwin.ini=203
+mwmwin.hlp=203
+mwwtt32.dll=203
+pc2gpc.dsp=203
+ramm.dsp=203
+rammv34.dsp=203
+router.dsp=203
+sildet.dsp=203
+spk076.dsp=203
+spk076m.dsp=203
+spkeec.dsp=203
+spkeecm.dsp=203
+spkmmtp.dsp=203
+spkvod.dsp=203
+stp08m.dsp=203
+stpvm.dsp=203
+str08ser.dsp=203
+strvm.dsp=203
+t30.dsp=203
+tigr1040.wtt=203
+tonegen.dsp=203
+uartdma.dsp=203
+v22.dsp=203
+v23.dsp=203
+v32bis.dsp=203
+v34.dsp=203
+v34pcmc.dsp=203
+v42.dsp=203
+v42bisn.dsp=203
+v8.dsp=203
+v80.dsp=203
+v80mac.dsp=203
+v90.dsp=203
+async2x.dsp=203
+vv_hdlc.dsp=203
+vv_prot.dsp=203
+
+; Destination is \windows
+mwcload.exe=205
+mwcloadw.exe=205
+mwclw32.dll=205
+
+; Destination is \windows\inf
+mwavmdm.inf=201
+mwtpdsp.inf=201
+mwmbatam.inf=201
+mdmmw437.inf=201
+mwremove.inf=201
+
+; Destination is \windows\system
+mwave.vxd=206
+mwci.dll=201
+mwcpa32.cpl=206
+vmw50437.vxd=206
+
+; Destination is \windows\system32
+; mwcpa32.cpl=201 already listed above
+mwsetupk.sys=201
+mwci32.dll=201
+mwcicore.dll=206
+
+; Destination is \windows\system32\drivers
+mwave.sys=207
+mwwdm.sys=207
+
+; ********************************
+; *****  File Copy Sections  *****
+; ********************************
+[Class16nonWDM.CopyFiles]
+mwci.dll,,,4
+vmw50437.vxd,,,4
+mwave.vxd,,,4
+
+[Class16WDM.CopyFiles]
+mwci.dll,,,4
+
+[Class16INF.CopyFiles]
+mwavmdm.inf,,,4
+mwtpdsp.inf,,,4
+mwmbatam.inf,,,4
+mwremove.inf,,,4
+
+[Class32.CopyFiles]
+mwci32.dll,,,4
+mwsetupk.sys,,,4
+
+[Class32INF.CopyFiles]
+mwavmdm.inf,,,4
+;mwtpdsp.inf,,,4
+mwmbatam.inf,,,4
+mwremove.inf,,,4
+
+[Manager.CopyFiles]
+; Destination is \mww\manager
+init0437.dsp
+mei32api.dll
+meiw0439.dll
+meix0437.dsp
+modem.ico
+mwave.dll
+mwavesrv.dll
+mwbi0917.dsp
+mwcpyrt.exe
+mwos3780.dsp
+mwrcov16.exe
+mwremind.exe
+mwssw32.exe
+pld0437.bin
+qtest32.exe
+qtestm32.dll
+xilinxit.dll
+
+[Manager.WinNT4.CopyFiles]
+mwmdmsvc.exe
+readme.txt
+
+[Manager.WinNT5.CopyFiles]
+mwmdmsvc.exe
+
+[Manager.Win9xWDM.CopyFiles]
+mwsvcw98.exe
+mwci.dll
+readme.txt
+
+[Manager.Win9xnonWDM.CopyFiles]
+mwci.dll
+readme.txt
+
+[Win.Win9xnonWDM.CopyFiles]
+mwwdmhlp.dll,mwwdmhlp.stb
+
+[Win.Win9xWDM.CopyFiles]
+mwwdmhlp.dll
+
+[Win.WinNT4.CopyFiles]
+mwwdmhlp.dll,mwwdmhlp.stb
+
+[Win.WinNT5.CopyFiles]
+mwwdmhlp.dll
+
+[WinSys.WinNT4.CopyFiles]
+mwcpa32.cpl,,,4
+
+[WinSys.WinNT5.CopyFiles]
+mwcpa32.dll,mwcpa32.cpl,,4
+
+[Modem.CopyFiles]
+; Destination is \mww\modem
+agc8.dsp
+agc9.dsp
+agc9wt.dsp
+async.dsp
+c96441.dsp
+callerid.dsp
+callprog.dsp
+cancel.dsp
+cl1_hdlc.dsp
+class1.dsp
+class2.dsp
+class8.dsp
+class80.dsp
+dear1040.wtt
+disc.dsp
+dtmfr8.dsp
+dtmfrm.dsp
+fax01.dsp
+faxpmp17.dsp
+gain96.dsp
+gainwt.dsp
+gpc2pc.dsp
+gsm.dsp
+imaadpcm.dsp
+int0896.dsp
+int9608.dsp
+mhint.dsp
+mixer96.dsp
+mnp.dsp
+mnp5.dsp
+modem.dsp
+mwblw32.dll
+mwcnam32.dll
+mwcsw32.exe
+mwmlw32.dll
+mwmmem.prf
+mwmmw32.dll
+mwmpw32.dll
+mwmw32.dll
+;mwmwin.ini
+mwmwin.hlp
+mwwtt32.dll
+pc2gpc.dsp
+ramm.dsp
+rammv34.dsp
+router.dsp
+sildet.dsp
+spk076.dsp
+spk076m.dsp
+spkeec.dsp
+spkeecm.dsp
+spkmmtp.dsp
+spkvod.dsp
+stp08m.dsp
+stpvm.dsp
+str08ser.dsp
+strvm.dsp
+t30.dsp
+tigr1040.wtt
+tonegen.dsp
+uartdma.dsp
+v22.dsp
+v23.dsp
+v32bis.dsp
+v34.dsp
+v34pcmc.dsp
+v42.dsp
+v42bisn.dsp
+v8.dsp
+v80.dsp
+v80mac.dsp
+v90.dsp
+async2x.dsp
+vv_hdlc.dsp
+vv_prot.dsp
+
+[Win.CopyFiles]
+; Destination is \windows
+mwcload.exe,,,4
+mwcloadw.exe,,,4
+mwclw32.dll,,,4
+
+[WinInf.CopyFiles.win]
+; Destination is \windows\inf
+mwavmdm.inf,,,4
+mwtpdsp.inf,,,4
+mwmbatam.inf,,,4
+mwremove.inf,,,4
+
+[WinNT4Inf.CopyFiles]
+mdmmw437.inf,,,4
+mwremove.inf,,,4
+
+[WinSys.CopyFiles.win]
+; Destination is \windows\system
+mwcpa32.cpl,,,4
+
+[WinSys32.CopyFiles.nt]
+mwci32.dll,,,4
+mwci.dll,,,4   ; this is for Win98 WDM installations
+mwsetupk.sys,,,4
+
+[WinSys32Drv.nonWDM.CopyFiles]
+; Destination is \windows\system32\drivers
+mwave.sys,,,4
+
+[WinSys32Drv.WDM.CopyFiles]
+; Destination is \windows\system32\drivers
+mwwdm.sys,,,4
+
+[MwciCore.WinNT.CopyFiles]
+mwcicore.dll,,,4
+
+;======================================================================
+;========================== Main INI file ============================
+;======================================================================
+
+[MwaveIni.AddReg]
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","",FLG_ADDREG_TYPE_SZ,""
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","VODCSD",FLG_ADDREG_TYPE_SZ,"No"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","56KBPSUPGRADE",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","56KBPVersion",FLG_ADDREG_TYPE_SZ,%56KBPVersion%
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","BlockModemEnabler",FLG_ADDREG_TYPE_SZ,%BlockModemEnabler%
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","INSTALLATION",FLG_ADDREG_TYPE_SZ,%Installation%
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","Language",FLG_ADDREG_TYPE_SZ,%Language%
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","OEM",FLG_ADDREG_TYPE_SZ,%OEM%
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","Mwave_WorldWide_Modem",FLG_ADDREG_TYPE_SZ,%Mwave_WorldWide_Modem%
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","MFG",FLG_ADDREG_TYPE_SZ,%IBM%
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","NOX2REFS",FLG_ADDREG_TYPE_SZ,%NOX2REFS%
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE","mwformat",FLG_ADDREG_TYPE_SZ,"255"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE","ROOT",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE","MWAVE_C",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE","COMMON",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE","OSNAME",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER\MWOS3780.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE","BIOS",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER\MWBI0917.DSP"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE","ModemServiceName",FLG_ADDREG_TYPE_SZ,ThinkPadModemService
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE","StartUpFilePath",FLG_ADDREG_TYPE_SZ,"%25%\MWCLOADW.EXE"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE","StartupCommandLine",FLG_ADDREG_TYPE_SZ," StartDefaultSubSystem"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE","ShutdownFilePath",FLG_ADDREG_TYPE_SZ,"%25%\MWCLOADW.EXE"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE","ShutdownCommandLine",FLG_ADDREG_TYPE_SZ," StopDefaultSubSystem"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE,BOARD","MEIO",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER\MEIW0439.DLL"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE,BOARD","MWOSINIT",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER\INIT0437.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE,BOARD","UDAAPLD",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER\PLD0437.BIN"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE,BOARD","board",FLG_ADDREG_TYPE_SZ,"MWAT-437"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE,BOARD","bus",FLG_ADDREG_TYPE_SZ,"ISA"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE,BOARD","buscapacity",FLG_ADDREG_TYPE_SZ,"1150000"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE,BOARD","memsize",FLG_ADDREG_TYPE_SZ,"32768"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE,BOARD","chip",FLG_ADDREG_TYPE_SZ,"MDSP3780"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE,BOARD","ips",FLG_ADDREG_TYPE_SZ,"39160800"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE,BOARD","MEIODSP",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER\MEIX0437.DSP"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","MW_COUNTRY_SELECT",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\MWCSW32.EXE"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","WTTversion",FLG_ADDREG_TYPE_SZ,"1040"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","Check_Dialing_Properties",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","Restart_Windows",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","UPDATE_DOS",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","WTTLanguage",FLG_ADDREG_TYPE_SZ,%WTTLanguage%
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","MW_Country_Select",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\modem\mwcsw32.exe"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\Voice Recognition","VoiceRECO",FLG_ADDREG_TYPE_SZ,"30percent"
+
+;======================================================================
+;========================== Modem INI file ============================
+;======================================================================
+
+[MwmwinIni.AddReg]
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","MEMFILE",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\MWMMEM.PRF"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","MAINFILE",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\MODEM.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","INTERP",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\C96441.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","INTERPF",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\GAIN96.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","V22FILE",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\V22.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","DATAPUMP1",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\V32BIS.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","V34",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\V34.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","MNP",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\MNP.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","MNP5",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\MNP5.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","ASYNC",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\ASYNC.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","V8",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\V8.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","V42",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\V42.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","V42BIS",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\V42BISN.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","CALLPROG",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\CALLPROG.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","FAXPMP",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\FAXPMP17.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","FAX01",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\FAX01.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","CLASS2",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\CLASS2.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","UARTDMA",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\UARTDMA.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","RAMMBASE",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\RAMM.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","RAMMV34",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\RAMMV34.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","GSM",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\GSM.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","SPKVOD",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\SPKVOD.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","SPKMMTP",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\SPKMMTP.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","ERROR",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\MWMERROR.LOG"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","CALLERID",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\CALLERID.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","CANCEL",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\CANCEL.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","DTMFR8",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\DTMFR8.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","DTMFRM",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\DTMFRM.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","GAINWT",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\GAINWT.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","AGC8",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\AGC8.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","AGC9",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\AGC9.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","AGC9WT",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\AGC9WT.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","SPK076",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\SPK076.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","SPKEEC",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\SPKEEC.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","SPK076M",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\SPK076M.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","SPKEECM",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\SPKEECM.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","CLASS8",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\CLASS8.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","DISC",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\DISC.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","INT9608",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\INT9608.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","INT0896",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\INT0896.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","MIX9",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\MIXER96.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","CL1_HDLC",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\CL1_HDLC.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","CLASS1",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\CLASS1.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","V23",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\V23.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","CLASS80",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\CLASS80.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","ROUTER",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\ROUTER.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","TONEGEN",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\TONEGEN.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","VV_PROT",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\VV_PROT.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","VV_HDLC",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\VV_HDLC.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","VV9608",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\INT9608.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","VV0896",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\INT0896.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","V80",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\V80.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","V80MAC",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\V80MAC.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","PC2GPC",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\PC2GPC.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","GPC2PC",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\GPC2PC.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","STP08M",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\STP08M.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","STR08M",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\STR08SER.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","STPVM",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\STPVM.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","STRVM",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\STRVM.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","T30",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\T30.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","MHINT",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\MHINT.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","SILENCEDET",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\SILDET.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","V32STUB",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\V32STUB.DSP"
+;HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","V34PCMC",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\V34PCMC.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","X2",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\V34PCMC.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","ADPCM",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\IMAADPCM.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","V90",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\V90.DSP"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\COMMFILE","ASYNC2X",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\ASYNC2X.DSP"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VERSIONS","MODEM",FLG_ADDREG_TYPE_SZ,"v4.0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VERSIONS","OEM",FLG_ADDREG_TYPE_SZ,"ThinkPad Enh."
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VERSIONS","STRINGPCM",FLG_ADDREG_TYPE_SZ,"56000"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VERSIONS","STRING336",FLG_ADDREG_TYPE_SZ,"33600"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VERSIONS","STRING288",FLG_ADDREG_TYPE_SZ,"28800"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VERSIONS","STRING144",FLG_ADDREG_TYPE_SZ,"14400"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VERSIONS","STRING2400",FLG_ADDREG_TYPE_SZ,"2400"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VERSIONS","ID",FLG_ADDREG_TYPE_SZ,"ThinkPad Modem"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\TYPES","TYPE0",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\TYPES","TYPE1",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\TYPES","TYPE2",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\TYPES","TYPE3",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\TYPES","TYPE4",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\TYPES","TYPE5",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\TYPES","TYPE20",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\TYPES","TYPE40",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\TYPES","TYPE60",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\TYPES","TYPE80",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\TYPES","TYPE100",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\TYPES","TYPE120",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\TYPES","TYPE140",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\TYPES","TYPE170",FLG_ADDREG_TYPE_SZ,"1"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","V42BIS",FLG_ADDREG_TYPE_SZ,"2048"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","V42",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","V42PRELOAD",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","MNP",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","DISCRIM",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","RAMM",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","ECBLOCKS",FLG_ADDREG_TYPE_SZ,"8"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","DYNASEGM",FLG_ADDREG_TYPE_SZ,"2"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","V34EM",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","PCM",FLG_ADDREG_TYPE_SZ,"9"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","NativeAudio",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","DRing",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","A8EACTION",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","DTMFHACK",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","CLASS0V80RESTORE",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","V32BISSTUB",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","V34RAD",FLG_ADDREG_TYPE_SZ,"2"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","USEV96",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","V80RAD",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","OVERVOLTTEST",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","MEIOTOGGLE",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","SlimBase",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\FEATURES","ASYNC2X",FLG_ADDREG_TYPE_SZ,"1"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\OPTIONS","MW17MIPS",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\OPTIONS","ALLSPEEDS",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\OPTIONS","FDXECUPP",FLG_ADDREG_TYPE_SZ,"4"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\OPTIONS","56KWARNING",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\OPTIONS","PERCTTPCM",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\OPTIONS","WAKEONRING",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\OPTIONS","NODSPIRQ",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\OPTIONS","V80PCM",FLG_ADDREG_TYPE_SZ,"0"
+;HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\OPTIONS","PCMDICTLIMIT",FLG_ADDREG_TYPE_SZ,"1024"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\OPTIONS","X2DICTLIMIT",FLG_ADDREG_TYPE_SZ,"512"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\OPTIONS","V90DICTLIMIT",FLG_ADDREG_TYPE_SZ,"1024"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\OPTIONS","V80THVALUE",FLG_ADDREG_TYPE_SZ,"6"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\OPTIONS","V90TOV34",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\OPTIONS","WTCHANGEOPT",FLG_ADDREG_TYPE_SZ,"1"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\STARTUP","SPEED",FLG_ADDREG_TYPE_SZ,"64000"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\STARTUP","HIDDEN",FLG_ADDREG_TYPE_SZ,"1"
+;HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\STARTUP","SB_SPEED",FLG_ADDREG_TYPE_SZ,"14400"
+;HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\STARTUP","SBP_SPEED",FLG_ADDREG_TYPE_SZ,"14400"
+;HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\STARTUP","SYNTH_SPEED",FLG_ADDREG_TYPE_SZ,"64000"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\STARTUP","VOD_SPEED",FLG_ADDREG_TYPE_SZ,"33600"
+;HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\STARTUP","MPEG_SPEED",FLG_ADDREG_TYPE_SZ,"14400"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\STARTUP","VTD_SPEED",FLG_ADDREG_TYPE_SZ,"14400"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VOD","MICGAIN",FLG_ADDREG_TYPE_SZ,"335"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\DEBUG","POPUPS",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\DEBUG","SPECIALATA",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\DEBUG","UARTBOOST",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\DEBUG","AMPFTODATA",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\DEBUG","V42BGUESS",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\DEBUG","VVCANCEL",FLG_ADDREG_TYPE_SZ,"1"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VOICE","Audio",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VOICE","MWCM",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VOICE","EECAudio",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VOICE","AGCGoal",FLG_ADDREG_TYPE_SZ,"40"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\SPEAKERPHONE","SampleRate",FLG_ADDREG_TYPE_SZ,"44100"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\WINDOW","TITLE",FLG_ADDREG_TYPE_SZ,"ThinkPad Modem"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\WINDOW","OLDPOPUPS",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\WINDOW","SPDCONUPDT",FLG_ADDREG_TYPE_SZ,"0"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","TestProgram",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER\QTEST32.EXE %QTESTPARMS%"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","UninstallINFFile",FLG_ADDREG_TYPE_SZ,"%17%\MWREMOVE.INF"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","UninstallDir1",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MWQUERY"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","UninstallDir2",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","UninstallDir3",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\V90TEMP"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","UninstallDir4",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","UninstallDir5",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","MoveFileFrom1",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER\MWMDMSVC.EXE"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","MoveFileTo1",FLG_ADDREG_TYPE_SZ,"%25%\MWMDMSVC.EXE"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","mwformat",FLG_ADDREG_TYPE_SZ,"255"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","OriginalSourcePath",FLG_ADDREG_TYPE_SZ,"%01%"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","ReminderAppDisplayFormat",FLG_ADDREG_TYPE_SZ,"%ReminderAppDisplayFormat%"
+  
+;======================================================================
+;====================  Subsystem Configurations  ======================
+;======================================================================
+
+[SSConfig.AddReg]
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations","",FLG_ADDREG_TYPE_SZ,"mainmodem"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\Applications\Modem","ApplicationDirectory",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM"
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\Applications\Modem","CommandLine",FLG_ADDREG_TYPE_SZ,""
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\Applications\Modem","Description",FLG_ADDREG_TYPE_SZ,"Mwave Modem"
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\Applications\Modem","FilePath",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\MWMW32.DLL"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\Applications\XilinxIt","ApplicationDirectory",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER"
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\Applications\XilinxIt","CommandLine",FLG_ADDREG_TYPE_SZ,""
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\Applications\XilinxIt","Description",FLG_ADDREG_TYPE_SZ,"Xilinx PLD Progamming Feature"
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\Applications\XilinxIt","FilePath",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER\XILINXIT.DLL"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\MainModem","AutoLoadApplets",FLG_ADDREG_TYPE_SZ,"modem"
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\MainModem","CommandLine",FLG_ADDREG_TYPE_SZ,""
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\MainModem","Description",FLG_ADDREG_TYPE_SZ,"Main Modem Configuration"
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\MainModem","FilePath",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER\MWSSW32.EXE"
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\MainModem","SubsystemDirectory",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\MainModemPLD","AutoLoadApplets",FLG_ADDREG_TYPE_SZ,"modem,xilinxit"
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\MainModemPLD","CommandLine",FLG_ADDREG_TYPE_SZ,""
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\MainModemPLD","Description",FLG_ADDREG_TYPE_SZ,"Main Modem Configuration with PLD programming feature"
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\MainModemPLD","FilePath",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER\MWSSW32.EXE"
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations\MainModemPLD","SubsystemDirectory",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER"
+
+;===========================================================
+;====================  WDM Additions  ======================
+;===========================================================
+
+;[WDM98Beta.AddReg]
+; This is still used by Win98 WDM mode only
+;HKLM,"SOFTWARE\IBM\IBMDSP\Information","SmartInstall detected machine ",FLG_ADDREG_TYPE_SZ,"N/A"
+;HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","DATABASE",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\DEAR1040.WTT"
+;HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VOICE","EECTones",FLG_ADDREG_TYPE_SZ,"0"
+;HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","SKModemEnablerPhase",FLG_ADDREG_TYPE_SZ,%SKModemEnablerPhase%
+;HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","Disable_WTT",FLG_ADDREG_TYPE_SZ,%SKDisable_WTT%
+;HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","Country",FLG_ADDREG_TYPE_SZ,%TSCountry%
+;HKLM,"SOFTWARE\IBM\IBMDSP\Information","SmartInstall detected OS ",FLG_ADDREG_TYPE_SZ,"N/A- should be NT5"
+
+[BetaNTRiser.AddReg]
+; This section hardcodes the DSP resources for a riser card on NT4
+; 0x00010001=FLG_ADDREG_TYPE_DWORD | FLG_ADDREG_TYPE_BIN
+HKLM,"SYSTEM\CurrentControlSet\Services\ThinkPadDSP\Parameters\Device0","CrystalDriverName",FLG_ADDREG_TYPE_SZ,"cs32ba11"
+HKLM,"SYSTEM\CurrentControlSet\Services\ThinkPadDSP\Parameters\Device0","IStoreSize",0x00010001,"0x00008000"
+HKLM,"SYSTEM\CurrentControlSet\Services\ThinkPadDSP\Parameters\Device0","DStoreSize",0x00010001,0x00008000
+HKLM,"SYSTEM\CurrentControlSet\Services\ThinkPadDSP\Parameters\Device0","Ips",0x00010001,"0x02558BE0"
+HKLM,"SYSTEM\CurrentControlSet\Services\ThinkPadDSP\Parameters\Device0","UartIrq",0x00010001,"0x00000003"
+HKLM,"SYSTEM\CurrentControlSet\Services\ThinkPadDSP\Parameters\Device0","UartPort",0x00010001,"0x000002F8"
+HKLM,"SYSTEM\CurrentControlSet\Services\ThinkPadDSP\Parameters\Device0","DspDma",0x00010001,"0x00000007"
+HKLM,"SYSTEM\CurrentControlSet\Services\ThinkPadDSP\Parameters\Device0","DspIrq",0x00010001,"0x0000000A"
+HKLM,"SYSTEM\CurrentControlSet\Services\ThinkPadDSP\Parameters\Device0","DspPort",0x00010001,"0x00000130"
+HKLM,"SYSTEM\CurrentControlSet\Services\ThinkPadDSP\Parameters\Device0","BaseAddressConfigPort",0x00010001,"0x00000140"
+HKLM,"SYSTEM\CurrentControlSet\Services\ThinkPadDSP\Parameters\Device0","DspEnabled",0x00010001,"0x00000001"
+HKLM,"SYSTEM\CurrentControlSet\Services\ThinkPadDSP\Parameters\Device0","CardType",0x00010001,"0x00000002"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\MWAVE,BOARD","UDAAPLD",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MANAGER\PLD0437.BIN"
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations","",FLG_ADDREG_TYPE_SZ,"mainmodempld"
+
+;=========================================================================
+;====================  Machine Detection Additions  ======================
+;=========================================================================
+
+[SmartInstall.NoSMAPI.AddReg]
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","SmartInstall detected machine ",FLG_ADDREG_TYPE_SZ,"Riser Card"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","DATABASE",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\DEAR1040.WTT"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VOICE","EECTones",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","SKModemEnablerPhase",FLG_ADDREG_TYPE_SZ,%SKModemEnablerPhase%
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","Disable_WTT",FLG_ADDREG_TYPE_SZ,%SKDisable_WTT%
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","Country",FLG_ADDREG_TYPE_SZ,%SKCountry%
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run","Modem Update Reminder",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\manager\mwremind.exe autorun"
+
+[SmartInstall.SK.AddReg]
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","SmartInstall detected machine ",FLG_ADDREG_TYPE_SZ,"Shark"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","DATABASE",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\DEAR1040.WTT"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VOICE","EECTones",FLG_ADDREG_TYPE_SZ,"0"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","SKModemEnablerPhase",FLG_ADDREG_TYPE_SZ,%SKModemEnablerPhase%
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","Disable_WTT",FLG_ADDREG_TYPE_SZ,%SKDisable_WTT%
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","Country",FLG_ADDREG_TYPE_SZ,%TSCountry%
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run","Modem Update Reminder",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\manager\mwremind.exe autorun"
+
+[SmartInstall.TS.AddReg]
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","SmartInstall detected machine ",FLG_ADDREG_TYPE_SZ,"Tigershark"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","DATABASE",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\MODEM\TIGR1040.WTT"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI\VOICE","EECTones",FLG_ADDREG_TYPE_SZ,"1"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\INSTALL","TSModemEnablerPhase",FLG_ADDREG_TYPE_SZ,%TSModemEnablerPhase%
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","Disable_WTT",FLG_ADDREG_TYPE_SZ,%TSDisable_WTT%
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI\WORLDTRADE","Country",FLG_ADDREG_TYPE_SZ,%TSCountry%
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run","Modem Update Reminder",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\manager\mwremind.exe autorun"
+
+;====================================================================
+;====================  OS Detection Additions  ======================
+;====================================================================
+
+[SmartInstall.95only.AddReg]
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","SmartInstall detected OS ",FLG_ADDREG_TYPE_SZ,"Windows 95"
+;HKLM,"System\CurrentControlSet\Services\Class\MwaveDSP","Icon",FLG_ADDREG_TYPE_SZ,"100"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link05 Location",FLG_ADDREG_TYPE_SZ,%ReadMeLink%
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link05 ActionFile",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\manager\readme.txt"
+
+[SmartInstall.98only.AddReg]
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","SmartInstall detected OS ",FLG_ADDREG_TYPE_SZ,"Windows 98"
+;HKLM,"System\CurrentControlSet\Services\Class\MwaveDSP","Icon",FLG_ADDREG_TYPE_SZ,"100"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link05 Location",FLG_ADDREG_TYPE_SZ,%ReadMeLink%
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link05 ActionFile",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\manager\readme.txt"
+
+[SmartInstall.NT4only.AddReg]
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","SmartInstall detected OS ",FLG_ADDREG_TYPE_SZ,"Windows NT4"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link05 Location",FLG_ADDREG_TYPE_SZ,%ReadMeLink%
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link05 ActionFile",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\manager\readme.txt"
+
+[SmartInstall.NT5only.AddReg]
+HKLM,"SOFTWARE\IBM\IBMDSP\Information","SmartInstall detected OS ",FLG_ADDREG_TYPE_SZ,"Windows 2000 - Beta 3"
+
+;=============================================================
+;====================  Links Additions  ======================
+;=============================================================
+
+[Links.AddReg]
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Folder Name",FLG_ADDREG_TYPE_SZ,%StartMenuFolder%
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link01 Location",FLG_ADDREG_TYPE_SZ,%ModemLink%
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link01 ActionFile",FLG_ADDREG_TYPE_SZ,"%25%\mwcloadw"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link01 ActionArgs",FLG_ADDREG_TYPE_SZ,"loadapplet:modem"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link01 UseIcon",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\manager\modem.ico"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link02 Location",FLG_ADDREG_TYPE_SZ,%QuickTestLink%
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link02 ActionFile",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\manager\qtest32.exe"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link03 Location",FLG_ADDREG_TYPE_SZ,%CountrySelectLink%
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link03 ActionFile",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\modem\mwcsw32.exe"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link04 Location",FLG_ADDREG_TYPE_SZ,%CommandRefLink%
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link04 ActionFile",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\modem\mwmwin.hlp"
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link06 Location",FLG_ADDREG_TYPE_SZ,%ReminderLink%
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\MainLinks","Link06 ActionFile",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\manager\mwremind.exe"
+
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\StartupLinks","Link01 Location",FLG_ADDREG_TYPE_SZ,%CopyrightLink%
+HKLM,"SOFTWARE\IBM\IBMDSP\Information\StartupLinks","Link01 ActionFile",FLG_ADDREG_TYPE_SZ,"%25%\%MWROOT%\manager\mwcpyrt.exe"
+
+[Folders.Ini]
+%25%\setup.ini, progman.groups,, "group7=%StartMenuFolder%,1"
+%25%\setup.ini, group7,, """%ModemLink%"",%25%\mwcloadw.exe loadapplet:modem,%25%\%MWROOT%\manager\modem.ico"
+%25%\setup.ini, group7,, """%QuickTestLink%"",%25%\%MWROOT%\manager\qtest32.exe"
+%25%\setup.ini, group7,, """%CountrySelectLink%"",%25%\%MWROOT%\modem\mwcsw32.exe"
+%25%\setup.ini, group7,, """%CommandRefLink%"",%25%\%MWROOT%\modem\mwmwin.hlp"
+%25%\setup.ini, group7,, """%ReadMeLink%"",%25%\%MWROOT%\manager\readme.txt"
+%25%\setup.ini, group7,, """%ReminderLink%"",%25%\%MWROOT%\manager\mwremind.exe"
+
+%25%\setup.ini, progman.groups,, "group8=%StartMenuStartupFolder%,1"
+%25%\setup.ini, group8,, """%CopyrightLink%"",%25%\%MWROOT%\manager\mwcpyrt.exe"
+
+[VView.Ini]
+%25%\setup.ini, progman.groups,, "group9="%AccessoriesFolder%""         ;Accessories Folder
+%25%\setup.ini, group9,, """%FileTransferDesc%"", filexfer.exe"         ;Creates 'File Transfer' link
+%25%\setup.ini, progman.groups,, "SendTo=""..\..\%SendToFolder%"""      ;SendTo Folder
+%25%\setup.ini, SendTo,,"""%SendToPhoneDesc%"", filexfer.exe"           ;Creates 'Person on Phone' link
+

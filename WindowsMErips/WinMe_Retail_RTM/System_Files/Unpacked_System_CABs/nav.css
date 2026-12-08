@@ -1,0 +1,55 @@
+/*
+** Copyright (c) 2000 Microsoft Corporation
+*/
+
+/* ****************************** Navigation Bar styles ************************************* */
+.navitem{
+	font-family:Tahoma;	
+	font-size:8pt;		
+	cursor:hand;
+	background-color:#CCCCCC;	
+}
+
+.navmargin{	   
+	margin-left: 0;
+	margin-right: 0;
+	margin-top: 0;
+	margin-bottom: 0;  	        
+}	
+
+.wh-nitem{
+	font-family:Tahoma;			
+	font-size:8pt;		
+	font-weight:bold;
+	color:#FFFFFF;
+	cursor:hand;
+	background-color:#339933;			
+}
+
+.ge-nitem{
+	font-family:Tahoma;			
+	font-size:8pt;		
+	font-weight:bold;
+	color:#FFFFFF;
+	cursor:hand;
+	background-color:#3366CC;	
+}
+
+.en-nitem{
+	font-family:Tahoma;			
+	font-size:8pt;		
+	font-weight:bold;
+	color:#FFFFFF;
+	cursor:hand;
+	background-color:#FF6600;	
+	
+}
+
+.in-nitem{
+	font-family:Tahoma;			
+	font-size:8pt;		
+	font-weight:bold;
+	color:#FFFFFF;
+	cursor:hand;
+	background-color:#FFCC00;	
+}

@@ -1,0 +1,72 @@
+[version]
+Signature   = "$Windows NT$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+provider    = %MSFT%
+LayoutFile  = layout.inf, layout1.inf, layout2.inf
+DriverVer=03/29/2000, 5.0.0.2
+[Manufacturer]
+%V_TOSHIBA% = TOSHIBA
+[ControlFlags]
+ExcludeFromSelect     = PCMCIA\TOSHIBA-LANC200A-8658, \
+		        PCMCIA\TOSHIBA-LANC200A-9A63, \
+                        PCMCIA\TOSHIBA-LANCT00A-109D, \
+		        PCMCIA\TOSHIBA-LANCT00A-8E04, \
+		        PCMCIA\TOSHIBA-J31PCTP1-634C, \
+		        PCMCIA\TOSHIBA-J31PCTP1-B950
+[TOSHIBA]
+%*TOSHIBA.DeviceDesc% = ToshPCCard.ndi, PCMCIA\TOSHIBA-LANC200A-8658
+%*TOSHIBA.DeviceDesc% = ToshPCCard.ndi, PCMCIA\TOSHIBA-LANC200A-9A63
+%*TOSHIBA.DeviceDesc% = ToshPCCard.ndi, PCMCIA\TOSHIBA-LANCT00A-109D
+%*TOSHIBA.DeviceDesc% = ToshPCCard.ndi, PCMCIA\TOSHIBA-LANCT00A-8E04
+%*TOSHIBA.DeviceDesc% = ToshPCCard.ndi, PCMCIA\TOSHIBA-J31PCTP1-634C
+%*TOSHIBA.DeviceDesc% = ToshPCCard.ndi, PCMCIA\TOSHIBA-J31PCTP1-B950
+[ToshPCCard.ndi.NT]
+AddReg          = TSBMCE.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = TSBMCE.CopyFiles
+DriverVer=03/29/2000
+[ToshPCCard.ndi.NT.Services]
+AddService = TSBMCE, 2, TSBMCE.AddService, TSBMCE.AddEventLog
+[TSBMCE.CopyFiles]
+TSBMCE.sys,,,2
+[ToshPCCard.ndi.NT.LogConfigOverride]
+LogConfig=Toshiba.LogConfigOverride
+[Toshiba.LogConfigOverride]
+IRQConfig    = 3,4,5,7,9,10
+IOConfig     = 20@200-3FF%FFE0
+MEMConfig    = 8000@A0000-EFFFF%FFFF8000
+PcCardConfig = 10:C0(W)
+[TSBMCE.reg]
+HKR, ,                         CardType,   0, "1"
+HKR, Ndi,                      Service,    0, "TSBMCE"
+HKR, Ndi\Interfaces,           UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces,           LowerRange, 0, "ethernet"
+HKR, NDI\params\LinkTest,      ParamDesc,  0, %LinkTest%
+HKR, NDI\params\LinkTest,      type,       0, "enum"
+HKR, NDI\params\LinkTest,      default,    0, "0"
+HKR, NDI\params\LinkTest\enum, 0,          0, %Yes%
+HKR, NDI\params\LinkTest\enum, 1,          0, %No%
+[TSBMCE.AddService]
+DisplayName     = %TSBMCE.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\TSBMCE.sys
+LoadOrderGroup  = NDIS
+[TSBMCE.AddEventLog]
+AddReg = TSBMCE.AddEventLog.reg
+[TSBMCE.AddEventLog.reg]
+HKR,, EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll"
+HKR,, TypesSupported,   0x00010001, 7
+[DestinationDirs]
+TSBMCE.CopyFiles = 12
+[strings]
+MSFT                    = "Microsoft"
+V_Toshiba               = "Toshiba"
+LinkTest                = "Link Test"
+Yes                     = "Yes"
+No                      = "No"
+*TOSHIBA.DeviceDesc     = "Toshiba PC-Card Ether Adapter"
+TSBMCE.Service.DispName = "Toshiba PC-Card Ether Adapter Driver"

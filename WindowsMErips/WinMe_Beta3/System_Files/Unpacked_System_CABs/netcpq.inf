@@ -1,0 +1,149 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Net
+ClassGUID={4d36e972-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_COMPAQ%=COMPAQ
+[COMPAQ]
+%*pnp8133.DeviceDesc%=*pnp8133.ndi, *pnp8133 
+%*CPQA060.DeviceDesc%=*CPQA060.ndi, *CPQA060 
+%*CPQA0E3.DeviceDesc%=*CPQA0E3.ndi, *CPQA0E3 
+[*pnp8133.ndi]
+AddReg=*pnp8133.ndi.reg,595.ndi.reg
+lOGcONFIG=*pnp8133.LogConfig
+[*pnp8133.ndi.reg]
+HKR,Ndi,DeviceID,,"*pnp8133"
+[*pnp8133.LogConfig]
+IRQConfig=3,5,9,10,11
+IOConfig=10@200-3FF%FFF0(3FF::)
+ConfigPriority=HARDRECONFIG
+[*CPQA060.ndi]
+AddReg=*CPQA060.ndi.reg,595.ndi.reg
+lOGcONFIG=*CPQA060.LogConfig
+[*CPQA060.ndi.reg]
+HKR,Ndi,DeviceID,,"*CPQA060"
+[*CPQA060.LogConfig]
+IRQConfig=3,5,9,10,11
+IOConfig=10@200-3FF%FFF0(3FF::)
+ConfigPriority=HARDRECONFIG
+[*CPQA0E3.ndi]
+AddReg=*CPQA0E3.ndi.reg,setp3.ndi.reg
+LogConfig=*CPQA0E3.LogConfig
+[*CPQA0E3.ndi.reg]
+HKR,Ndi,DeviceID,,"*CPQA0E3"
+HKR,Ndi\params\Port_Type,ParamDesc,,"%CPQA0E3_PARAM_PORTTYPE%
+HKR,Ndi\params\Port_Type,optional,,0
+HKR,Ndi\params\Port_Type,default,,1
+HKR,Ndi\params\Port_Type,type,,enum
+HKR,Ndi\params\Port_Type\enum,1,,%PARAM_EPP%
+HKR,Ndi\params\Port_Type\enum,0,,%PARAM_PS2BIDIR%
+HKR,Ndi\params\Cable_Type,ParamDesc,,"%CPQA0E3_PARAM_CABLETYPE%
+HKR,Ndi\params\Cable_Type,optional,,0
+HKR,Ndi\params\Cable_Type,default,,0
+HKR,Ndi\params\Cable_Type,type,,enum
+HKR,Ndi\params\Cable_Type\enum,0,,%PARAM_AUTO%
+HKR,Ndi\params\Cable_Type\enum,2,,%PARAM_RJ45%
+HKR,Ndi\params\Cable_Type\enum,1,,%PARAM_COAX%
+HKR,Ndi\params\Disable_Link,ParamDesc,,"%CPQA0E3_PARAM_DISABLELINK%
+HKR,Ndi\params\Disable_Link,optional,,0
+HKR,Ndi\params\Disable_Link,default,,16
+HKR,Ndi\params\Disable_Link,type,,enum
+HKR,Ndi\params\Disable_Link\enum,0,,%PARAM_YES%
+HKR,Ndi\params\Disable_Link\enum,16,,%PARAM_NO%
+[*CPQA0E3.LogConfig]
+IRQConfig=15
+ConfigPriority=HARDRECONFIG
+[595.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,epro.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"EPRO"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"EPRO$"
+HKR,NDIS\NDIS2,FileName,,"epro.dos"
+HKR,NDIS\ODI,DriverName,,"eproodi"
+HKR,NDIS\ODI,FileName,,"eproodi.com"
+HKR,Ndi\Interfaces,DefUpper,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis2,ndis3,odi"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"595.ndis3"
+HKR,Ndi\Install,ndis2,,"595.ndis2"
+HKR,,INTERRUPT,1,04,00,00,00
+HKR,,IOADDRESS,1,02,00,00,00
+HKR,NDI\params\INTERRUPT,resc,1,04,00,00,00
+HKR,Ndi\params\INTERRUPT,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\INTERRUPT,flag,1,30,00,00,00
+HKR,Ndi\params\ioaddress,resc,1,02,00,00,00
+HKR,Ndi\params\ioaddress,ParamDesc,,"I/O Base Address"
+HKR,NDI\params\ioaddress,flag,1,30,00,00,00
+[595.ndis3]
+CopyFiles=epro.ndis3.CopyFiles
+[epro.ndis3.CopyFiles]
+epro.vxd
+[595.ndis2]
+CopyFiles=595.ndis2.CopyFiles
+[595.ndis2.CopyFiles]
+epro.dos
+[595.odi]
+CopyFiles=epro.odi.CopyFiles
+[epro.odi.CopyFiles]
+eproodi.com
+[setp3.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,cpqndis3.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"CPQNDIS3"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"CPQNDIS$"
+HKR,NDIS\NDIS2,FileName,,"cpqndis.dos"
+HKR,NDIS\ODI,DriverName,,"CPQODI"
+HKR,NDIS\ODI,FileName,,"cpqodi.com"
+HKR,Ndi\Interfaces,DefUpper,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis2,ndis3,odi"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"setp3.ndis3"
+HKR,Ndi\Install,ndis2,,"setp3.ndis2"
+HKR,Ndi\Install,odi,,"setp3.odi"
+[setp3.ndis3]
+CopyFiles=setp3.ndis3.CopyFiles
+[setp3.ndis3.CopyFiles]
+cpqndis3.vxd
+[setp3.ndis2]
+CopyFiles=setp3.ndis2.CopyFiles
+[setp3.ndis2.CopyFiles]
+cpqndis.dos
+[setp3.odi]
+CopyFiles=setp3.odi.CopyFiles
+[setp3.odi.CopyFiles]
+cpqpodi.com
+[DestinationDirs]
+DefaultDestDir              =11 
+595.ndis2.CopyFiles         =26 
+epro.odi.CopyFiles          =26
+epro.ndis3.CopyFiles        =11
+setp3.ndis3.CopyFiles      =11
+setp3.ndis2.CopyFiles      =26 
+setp3.odi.CopyFiles        =26
+[strings]
+V_MS="Microsoft"
+V_COMPAQ="Compaq"
+*pnp8133.DeviceDesc="Compaq Ethernet 16E Controller"
+*CPQA060.DeviceDesc="Compaq Elite Ethernet Controller"
+*CPQA0E3.DeviceDesc="Compaq Contura Integrated Ethernet Controller"
+PARAM_PS2BIDIR="PS/2 BIDIRECTIONAL"
+PARAM_EPP="EPP"
+CPQA0E3_PARAM_PORTTYPE="PORT MODE"
+PARAM_AUTO="AUTO"
+PARAM_RJ45="RJ45"
+PARAM_COAX="COAX"
+CPQA0E3_PARAM_CABLETYPE="CABLE TYPE"
+PARAM_YES="YES"
+PARAM_NO="NO"
+CPQA0E3_PARAM_DISABLELINK="DISABLE LINK"

@@ -1,0 +1,65 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[DestinationDirs]
+WINPOPUP.Win.Copy = 25    
+WINPOPUP.HLP.Copy = 18    
+winapps.del.files   = 25    
+[Optional Components]
+Winpopup
+[Winpopup]
+OptionDesc  = %Winpopup_DESC%
+Tip         = %WINPOPUP_TIP%
+Parent      = DiskToolTop
+CopyFiles   = WINPOPUP.Win.Copy, WINPOPUP.HLP.Copy 
+UpdateInis  = WINPOPUP.Inis
+AddReg      = WINPOPUP.install.reg
+InstallType = 0             
+IconIndex   = 11            
+Uninstall   = WINPOPUP_remove
+DelFiles    = winapps.del.files
+PerUserInstall = Winpopup.pui
+[WINPOPUP_remove]
+DelFiles    = WINPOPUP.Win.Copy
+AddReg      = WINPOPUP.remove.reg
+UpdateInis  = WINPOPUP.Rem.Inis
+PerUserInstall = Winpopup.remove.pui
+[winapps.del.files]
+winpopup.hlp
+[WINPOPUP.Win.Copy]
+winpopup.exe
+[WINPOPUP.HLP.Copy]
+winpopup.cnt
+winpopup.hlp
+[Winpopup.pui]
+GUID = "PerUser_Winpopup_Inis"
+DisplayName = %PUI_DESC_WINPOPUP%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Winpopup_Inis 64 %17%\winpopup.inf"
+DontAsk = 2
+[PerUser_Winpopup_Inis]
+UpdateInis  = WINPOPUP.Inis
+[Winpopup.remove.pui]
+GUID = "PerUser_Winpopup_Inis"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Winpopup_Inis_remove 64 %17%\winpopup.inf"
+[PerUser_Winpopup_Inis_remove]
+UpdateInis  = WINPOPUP.Rem.Inis
+[WINPOPUP.Inis]
+setup.ini, progman.groups,, "group1=%StartUp_DESC%"         
+setup.ini, group1,, """%Winpopup_Desc%"", WINPOPUP.EXE,,, winpopup"       
+[WINPOPUP.Rem.Inis]
+setup.ini, progman.groups,, "group1=%StartUp_DESC%"         
+setup.ini, group1,, """%Winpopup_Desc%"""                      
+[WINPOPUP.install.reg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\winpopup,Installed,,"1"
+[WINPOPUP.remove.reg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\winpopup,Installed,,"0"
+[Strings]
+WINPOPUP_TIP     = "Sends and receives popup messages on a network."
+StartUp_DESC       = "Startup"
+Winpopup_Desc    = "WinPopup"
+PUI_VERSION         = "4,90,1,1"
+PUI_DESC_WINPOPUP   = "Windows Setup - WinPopup"

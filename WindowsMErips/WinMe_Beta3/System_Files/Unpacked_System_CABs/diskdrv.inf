@@ -1,0 +1,28 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=DiskDrive
+ClassGUID={4d36e967-e325-11ce-bfc1-08002be10318}
+Provider=%Msft%
+DriverVer=03/29/2000
+[ClassInstall]
+Addreg=DiskReg
+ClassOrder=CLASS_ORDER_STORAGE
+[DiskReg]
+HKR,,,,%DiskClassName%
+HKR,,EnumPropPages,,"iosclass.dll,EnumPropPages"
+HKR,,SilentInstall,,1
+HKR,,NoInstallClass,,1
+HKR,,Icon,,"3"
+[Manufacturer]
+%MSFT%=Generic.Devices
+[Generic.Devices]
+%GenDiskDesc%=GenDiskInstall,GenDisk
+[GenDiskInstall]
+Addreg=ForceMPCopy
+[ForceMPCopy]
+HKR,,NoSetupUI,,1
+[Strings]
+Msft="(Standard disk drives)"
+DiskClassName="Disk drives"
+GenDiskDesc="Disk drive"

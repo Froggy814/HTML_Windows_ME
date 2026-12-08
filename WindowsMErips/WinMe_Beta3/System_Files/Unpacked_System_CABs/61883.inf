@@ -1,0 +1,50 @@
+[Version]
+signature="$CHICAGO$"
+Class=61883
+ClassGuid={7EBEFBC0-3200-11d2-B4C2-00A0C9697D07}
+Provider=%Msft%
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+DriverVer=03/29/2000
+[DestinationDirs]
+defaultdestdir=10,system32\drivers
+61883Class.CopyFiles=10,system32\drivers
+[ClassInstall32]
+Addreg=61883ClassReg
+[ClassInstall]
+Addreg=61883ClassReg
+ClassOrder=CLASS_ORDER_SYSTEM
+[61883ClassReg]
+HKR,,,,%61883ClassName%
+HKR,,Icon,,-21
+[Manufacturer]
+%MicrosoftMfg%=Microsoft
+[Microsoft]
+%61883Class.DeviceDesc%=61883_Unit,,1394\A02D&10000
+%61883Class.DeviceDesc%=61883_Unit,,1394\A02D&10001
+[61883_Unit]
+AddReg=61883_Unit.AddReg
+CopyFiles=61883_Unit.CopyFiles
+DriverVer=03/29/2000
+[61883_Unit.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,61883.sys
+[61883_Unit.NT]
+AddReg=61883_Unit.AddReg
+CopyFiles=61883_Unit.CopyFiles
+DriverVer=03/29/2000
+[61883_Unit.CopyFiles]
+61883.sys
+[61883_Unit.NT.Services]
+AddService = 61883, 2, 61883_Unit.ServiceInstall
+[61883_Unit.ServiceInstall]
+DisplayName = %61883_Unit.ServiceDesc%
+ServiceType   = 1
+StartType     = 0
+ErrorControl  = 1
+ServiceBinary = %12%\61883.sys
+[Strings]
+Msft="Microsoft"
+61883ClassName="61883 Device Class"
+MicrosoftMfg="Microsoft"
+61883Class.DeviceDesc="61883 Class Bus Device"
+61883_Unit.ServiceDesc="61883 Unit Device"

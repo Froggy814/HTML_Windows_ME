@@ -1,0 +1,79 @@
+*Product: "(Microtek TrueLaser)"
+*% MT_TI101.spd: Simplified form of MT_TI101.ppd
+*PSVersion: "(47.0) 1"
+*NickName: "Microtek TrueLaser"
+*TTRasterizer: TrueImage
+*ColorDevice: False
+*AcceptsTrueType: True
+*TrueImageDevice: True
+*Password: "0"
+*ExitServer: "serverdict begin exitserver"
+*FreeVM: "317072"
+*DefaultResolution: 300dpi
+*ScreenFreq: "60.0"
+*ScreenAngle: "45.0"
+*DefaultPageSize: Letter
+*PageSize Letter: "statusdict begin lettertray end"
+*PageSize Legal: "statusdict begin legaltray end"
+*PageSize A4: "statusdict begin a4tray end"
+*PageSize B5: "statusdict begin b5tray end"
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion Legal: "legal"
+*PageRegion A4: "a4"
+*PageRegion B5: "b5"
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "16 15 597 776 "
+*ImageableArea Legal: "65 43 546 966 "
+*ImageableArea A4: "16 15 575 827 "
+*ImageableArea B5: "23 17 500 710 "
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension A4: "595 842"
+*PaperDimension B5: "516 729"
+*DefaultOutputBin: Upper
+*DefaultInputSlot: OnlyOne
+*DefaultManualFeed: False
+*?ManualFeed: "statusdict /manualfeed get
+ {(True)}{(False)}ifelse = flush"
+*End
+*ManualFeed True: "statusdict begin /manualfeed true store end"
+*ManualFeed False: "statusdict begin /manualfeed false store end"
+*DefaultDuplex: None
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)" Standard Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.002)" Standard Standard ROM
+*Font AvantGarde-Demi: Standard "(001.003)" Standard Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.003)" Standard Standard ROM
+*Font Bookman-Demi: Standard "(001.003S)" Standard Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.003S)" Standard Standard ROM
+*Font Bookman-Light: Standard "(001.003S)" Standard Standard ROM
+*Font Bookman-LightItalic: Standard "(001.003S)" Standard Standard ROM
+*Font Courier: Standard "(002.003)" Standard Standard ROM
+*Font Courier-Bold: Standard "(002.003)" Standard Standard ROM
+*Font Courier-BoldOblique: Standard "(002.003)" Standard Standard ROM
+*Font Courier-Oblique: Standard "(002.003)" Standard Standard ROM
+*Font Helvetica: Standard "(001.006S)" Standard Standard ROM
+*Font Helvetica-Bold: Standard "(001.007S)" Standard Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.007S)" Standard Standard ROM
+*Font Helvetica-Narrow: Standard "(001.006S)" Standard Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.007S)" Standard Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007S)" Standard Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.006S)" Standard Standard ROM
+*Font Helvetica-Oblique: Standard "(001.006S)" Standard Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.008S)" Standard Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.006S)" Standard Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.005S)" Standard Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.006S)" Standard Standard ROM
+*Font Palatino-Bold: Standard "(001.005S)" Standard Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.005S)" Standard Standard ROM
+*Font Palatino-Italic: Standard "(001.005S)" Standard Standard ROM
+*Font Palatino-Roman: Standard "(001.005S)" Standard Standard ROM
+*Font Symbol: Special "(001.007S)" Special Special ROM
+*Font Times-Bold: Standard "(001.007S)" Standard Standard ROM
+*Font Times-BoldItalic: Standard "(001.009S)" Standard Standard ROM
+*Font Times-Italic: Standard "(001.007S)" Standard Standard ROM
+*Font Times-Roman: Standard "(001.007S)" Standard Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.006)" Standard Standard ROM
+*Font ZapfDingbats: Special "(001.004S)" Special Special ROM

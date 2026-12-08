@@ -1,0 +1,166 @@
+*PPD-Adobe: "4.2" 
+*% AGSL5SF1.spd: Simplified form of AGSL5SF1.ppd
+*PCFileName: "AGSl5SF1.PPD"
+*LanguageEncoding: ISOLatin1
+*Product: "(AGFA SelectSet 5000)"
+*PSVersion: "(52.3) 320"
+*ShortNickName: "AGFA-SelectSet 5000SF v52.3"
+*ModelName: "AGFA-SelectSet5000SF"
+*NickName: "AGFA-SelectSet5000SF v52.3"
+*FreeVM: "2453510"
+*LanguageLevel: "1"
+*ColorDevice: False
+*Password: "0"
+*ExitServer: "
+  count 0 eq {  % is the password on the stack?
+    true 
+  }{
+    dup	% potential password
+    statusdict begin checkpassword end not 
+  } ifelse 
+  {  %  if no password or not valid 
+    (WARNING : Cannot perform the exitserver command.) = 
+    (Password supplied is not valid.) = 
+    (Please contact the author of this software.) = flush
+    quit 
+  } if 
+  serverdict begin exitserver
+"
+*End
+*DefaultResolution: 2400dpi
+*SetResolution 1200dpi: " statusdict begin 1200 setresolution end "
+*SetResolution 2400dpi: " statusdict begin 2400 setresolution end "
+*SetResolution 3600dpi: " statusdict begin 3600 setresolution end "
+*?Resolution: "
+save
+  initgraphics
+  0 0 moveto currentpoint matrix defaultmatrix transform
+  0 72 lineto currentpoint matrix defaultmatrix transform
+  3 -1 roll sub dup mul
+  3 1 roll exch sub dup mul
+  add sqrt round cvi
+  (          ) cvs print (dpi) = flush
+restore
+"
+*End
+*ScreenFreq: "133.0"
+*ScreenAngle: "45.0"
+*DefaultPageSize: Letter
+*PageSize Letter: "letter"
+*PageSize Legal: "legal"
+*PageSize Note: "note"
+*PageSize Tabloid: "11x17"
+*PageSize LARGE: "1130 1584 1 statusdict /setpage get exec"
+*PageSize A3: "a3"
+*PageSize A4: "a4"
+*PageSize A5: "a5"
+*PageSize B5: "b5"
+*PageSize Letter.Transverse: "Letter"
+*PageSize Legal.Transverse: "Legal"
+*PageSize A4.Transverse: "A4"
+*PageSize A5.Transverse: "A5"
+*PageSize B5.Transverse: "B5"
+*?PageSize: "
+ save 
+   /d0 5 dict def d0 begin
+     /420_595 (A5.Transverse) def
+     /516_729 (B5.Transverse) def
+     /596_842 (A4.Transverse) def
+     /612_792 (Letter.Transverse) def
+	 /612_1008 (Legal.Transverse) def
+   end
+   /d1 8 dict def d1 begin
+     /596_420 (A5) def
+     /729_516 (B5) def
+     /792_612 (Letter) def
+     /842_596 (A4) def
+     /1008_612 (Legal) def
+     /842_1191 (A3) def
+     /792_1224 (Tabloid) def
+	 /1584_1130 (LARGE) def
+   end
+   statusdict begin pageparams end
+   4 1 roll pop
+   /high exch 10 string cvs dup length /hlen exch def def
+   /wide exch 10 string cvs def
+   /key hlen 1 add wide length add string def
+   key 0 high putinterval 
+   key hlen (_) putinterval
+   key hlen 1 add wide putinterval
+   0 eq {d0}{d1}ifelse
+   key cvn {get}stopped {(Unknown)}if
+   = flush
+   restore
+"
+*End
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion Legal: "legal"
+*PageRegion Note: "note"
+*PageRegion Tabloid: "11x17"
+*PageRegion LARGE: "1130 1584 1 statusdict /setpage get exec"
+*PageRegion A3: "a3"
+*PageRegion A4: "a4"
+*PageRegion A5: "a5"
+*PageRegion B5: "b5"
+*PageRegion Letter.Transverse: "Letter"
+*PageRegion Legal.Transverse:  "Legal"
+*PageRegion A4.Transverse: "A4"
+*PageRegion A5.Transverse: "A5"
+*PageRegion B5.Transverse: "B5"
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "0 0 612 792 "
+*ImageableArea Legal: "0 0 612 1008 "
+*ImageableArea Note: "0 0 612 792 "
+*ImageableArea Tabloid: "0 0 792 1224 "
+*ImageableArea LARGE: "0 0 1130 1584"
+*ImageableArea A3: "0 0 842 1191 "
+*ImageableArea A4: "0 0 596 842  "
+*ImageableArea A5: "0 0 420 596  "
+*ImageableArea B5: "0 0 516 729  "
+*ImageableArea Letter.Transverse: "0 0 612 792 "
+*ImageableArea Legal.Transverse:  "0 0 612 1008"
+*ImageableArea A4.Transverse: "0 0 596 842 "
+*ImageableArea A5.Transverse: "0 0 420 596 "
+*ImageableArea B5.Transverse: "0 0 516 729 "
+*?ImageableArea: "
+ save /cvp { cvi (            ) cvs print ( ) print } bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {ceiling cvp} repeat
+  exch 2 {floor cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792 "
+*PaperDimension Legal: "612 1008"
+*PaperDimension Note: "612 792"
+*PaperDimension Tabloid: "792 1224"
+*PaperDimension LARGE: "1130 1584"
+*PaperDimension A3: "842 1191"
+*PaperDimension A4: "596 842 "
+*PaperDimension A5: "420 596 "
+*PaperDimension B5: "516 729 "
+*PaperDimension Letter.Transverse:"612 792 "
+*PaperDimension Legal.Transverse: "612 1008"
+*PaperDimension A4.Transverse: "596 842 "
+*PaperDimension A5.Transverse: "420 596 "
+*PaperDimension B5.Transverse: "516 729 "
+*DefaultOutputBin: Upper
+*DefaultInputSlot: None
+*DefaultManualFeed: False
+*DefaultDuplex: None
+*DefaultFont: Courier
+*Font Courier: Standard "(001.004)"
+*Font Courier-Bold: Standard "(001.004)"
+*Font Courier-BoldOblique: Standard "(001.004)"
+*Font Courier-Oblique: Standard "(001.004)"
+*Font Helvetica: Standard "(001.002)"
+*Font Helvetica-Bold: Standard "(001.002)"
+*Font Helvetica-BoldOblique: Standard "(001.002)"
+*Font Helvetica-Oblique: Standard "(001.002)"
+*Font Symbol: Special "(001.003)"
+*Font Times-Bold: Standard "(001.002)"
+*Font Times-BoldItalic: Standard "(001.004)"
+*Font Times-Italic: Standard "(001.002)"
+*Font Times-Roman: Standard "(001.002)"

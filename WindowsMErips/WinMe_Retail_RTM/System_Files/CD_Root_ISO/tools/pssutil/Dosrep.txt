@@ -1,0 +1,66 @@
+-------------------------------------------------
+          Microsoft Windows Millennium
+            README for Dosrep.exe
+	        December 1999           
+-------------------------------------------------
+
+(c) Copyright Microsoft Corporation, 1999
+
+This document provides complementary or late-breaking information to supplement the Microsoft Windows Millennium documentation.
+
+
+--------------------------------------------
+HOW TO USE THIS DOCUMENT
+--------------------------------------------
+
+To view Dosrep.txt on-screen in Notepad, maximize the Notepad window.
+
+To print Dosrep.txt, open it in Notepad or another word processor, and then on the File menu, click Print.
+
+----------------
+CONTENTS
+----------------
+Overview
+Submitting a Useful Report
+Excluding Files to the Report
+Include Extra Files to the Report
+Sending Report
+
+Overview
+------------
+The Dos Report Tool is used by support and development engineers to make Windows more robust by fixing the problems you report. When you submit a report, the tool takes a snapshot of your computer settings and selected system and application files. 
+
+Submitting a Useful Report
+--------------------------
+1.	Enter Correct Tracking Information
+
+Tracking information consists of your first and last name, e-mail, and phone.
+
+2.	Problem Title
+
+Enter in an accurate, one sentence description of the problem that will serve as a title.
+
+3.	Describe the Problem
+
+To describe the problem type a brief description of the problem, including the exact title and text of any error messages you see.  Describe what you expected to happen as well as what actually occurred.  List and number the detailed steps required to duplicate the problem. 
+
+4.	Enter a File Path 
+
+The DOS Report Tool automatically selects all files listed in DOSREP.INI to copy. To include only required files in the report, press enter to accept default path and file name.  The DOS Report Tool automatically includes all your computer's system settings in the report.   If you tried to fix the problem before creating and saving a report, the system settings in the report won't reflect the state of your computer when the problem occurred. If possible, restore the original settings, and reproduce the problem before you submit the report. 
+
+Exclude Files From the Report
+-----------------------------------
+To exclude files from a report edit the [Files] section of the DOSREP.INI.  Exclusion can be accomplished by placing a semi-colon in front of the desired file path and name.  Once DOSREP.INI is saved your changes will be reflected the next time DOSREP is run.
+
+Include Extra Files to the Report
+---------------------------------------
+To add files to the report that are not included by default, edit the [Files] section of the DOSREP.INI.  Valid entries must contain path and file name.
+
+Sending Report
+-------------------
+To submit a report requires a modem accessible outside of windows, you will need an Internet Service Provider (ISP) account that supports both Point-to-Point Protocol (PPP) and Password Authentication Protocol (PAP).  If the above is not available, you can choose to create and save a report local to your system.
+
+DOS Report tool does not work with Windows-only modems, PCMCIA modems, or ISDN.
+
+
+

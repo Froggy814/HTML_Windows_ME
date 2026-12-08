@@ -1,0 +1,210 @@
+<HTML XMLNS:helpcenter>
+
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+
+<public:component>
+
+<public:attach event="ondocumentready"              onevent="try { onDocumentReady(); } catch(e) {}" />
+<public:attach event="onload"          for="window" onevent="try { onLoad();          } catch(e) {}" />
+<public:attach event="onunload"        for="window" onevent="try { onUnload();        } catch(e) {}" />
+
+</public:component>
+
+<BODY>
+    <DIV ID=idContainer>
+        <DIV ID=tblTopTable>
+          <TABLE CLASS=IndentSmall BORDER=0 CELLSPACING=1 CELLPADDING=1>
+              <TR>
+                 <TD valign=bottom height=30px>
+                    <DIV ID=Page_SubHeading_Description class=Taxonomy-Leaves-NoIndent>
+                      Help is available for the following products.  Please select the product and vendor from which you want support.
+                    </DIV>
+                 </TD>
+              </TR>
+          </TABLE>
+          <BR>
+        </DIV>
+
+        <TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0 CLASS=Content-TopContainer>
+        <TR HEIGHT="100%">
+           <TD ID=colLeft VALIGN=top WIDTH="450px">
+             <DIV ID=scroll class=Content-ExpandWithVerticalScroll>
+                <!--
+                %%%%
+                %%%% Contents Area
+                %%%%
+                -->
+                <DIV CLASS=IndentSmall>
+               	<TABLE BORDER=0 CELLSPACING=1 CELLPADDING=1>
+
+                    <!--
+                    %%%%
+                    %%%% Contact Support
+                    %%%%
+                    -->
+                	<TR>
+                		<TD valign=bottom>
+                			<DIV ID=Contact_Support_Text Class=MiddleHeading>Contact Support</DIV>
+                		</TD>
+                	</TR>
+                	<TR>
+                	  <TD>
+                		<TABLE id=tblVendor name=tblVendor border=0 cellpadding=1 width="100%" align=left></TABLE>
+                		<!- this section will be built in on body load ->
+                	  </TD>
+                	</TR>
+                	<TR>
+
+                    <!--
+                    %%%%
+                    %%%% Support Communities
+                    %%%%
+                    -->
+                	<TR>
+                		<TD valign=bottom height=35px>
+                			<DIV ID=MoreResources_Heading_Text class=MiddleHeading valign=bottom>Support Communities</DIV>
+                		</TD>
+                	</TR>
+                	<TR>
+                	  <TD>
+                		 <A class=Taxonomy-Leaves-NoIndent tabIndex=200 ID="MSN_Forums_Link" href="hcp://system/Forums.htm" Target="HelpCtrContents">
+                		   <IMG  ID="MSN_Forums_Img" border=0 src="images/msn.gif">
+                		   <ID ID="MSN_Forums_Text"><SPAN>MSN Computing Central Forums</SPAN></ID>
+                		 </A>
+                		 <DIV CLASS=SideTextSmall ID="MSN_ComputingForum_Tip">
+                		   MSN Computing Central's forums serve people who want to stay current on computing news and products. These forums provide a place to solve technical problems and share or develop ideas.
+                		 </DIV>
+                	  </TD>
+                	</TR>
+                	<TR>
+                	  <TD>
+                		<A class=Taxonomy-Leaves-NoIndent tabIndex=200 ID="MSN_Computing_Link" href="hcp://system/MessageBoard.htm" Target="HelpCtrContents">
+                		  <IMG  ID="MSN_Computing_Img" border=0 src="images/msn.gif">
+                		  <ID ID="MSN_Computing_Text"><SPAN>MSN Computing Central Message Boards</SPAN></ID>
+                		</A>
+                		<DIV Class=SideTextSmall ID="MSN_Computing_Tip">
+                		  MSN Computing Central's Message Boards are where experts and beginners trade tips, get answers, buying advice, and tech support.
+                		</DIV>
+                	  </TD>
+                	</TR>
+
+                    <!--
+                    %%%%
+                    %%%% More Resources
+                    %%%%
+                    -->
+                	<TR>
+                	  <TD VALIGN=BOTTOM HEIGHT=35px>
+                		<DIV ID=MoreResources_Heading_Text class=MiddleHeading valign=bottom>More resources</DIV>
+                	  </TD>
+                	</TR>
+                	<TR>
+                		<TD>
+                			<DIV class=Taxonomy-Leaves>
+                			   <A tabIndex=200 ID=Check_Status_Link href=status.htm>
+                				 <DIV ID=Check_Status_Txt>Check Status...</DIV>
+                			   </A>
+                			</DIV>
+                			<DIV class=Taxonomy-Leaves>
+                			   <A tabIndex=200 ID=Check_Closed_Link href=statusClosed.htm>
+                				 <DIV ID=Check_Closed_Txt>Review resolved incidents...</DIV>
+                			   </A>
+                			</DIV>
+                			<DIV class=Taxonomy-Leaves>
+                			   <A tabIndex=200 id=YouCanAlso_SysInfo_Link title="View System Info" href="hcp://system/sysinfo/msinfo.htm">
+                				 <DIV ID=YouCanAlso_SysInfo_Text>View System Information</DIV>
+                			   </A>
+                			</DIV
+                		</TD>
+                	</TR>
+               </TABLE>
+               </DIV>
+             </DIV>
+           </TD>
+           <TD ID=colMiddle align=middle WIDTH=8px>
+              <DIV ID=colMiddleHandle class=Content-MiddleHandle>&nbsp;</DIV>
+           </TD>
+           <TD ID=colRight HEIGHT="100%" align=right valign=top>
+               <helpcenter:hideshow ID=idResize WIDTH=100%></helpcenter:hideshow>
+               <IFRAME tabIndex=2000 ID=idRightPane NAME="HelpCtrContents" SRC="hcp://system/ContentViewer.htm" CLASS=Content-BottomContainer></IFRAME>
+           </TD>
+           <TD ID=colFarRight WIDTH=16px>
+              &nbsp
+           </TD>
+        </TR>
+        </TABLE>
+    </DIV>
+</BODY>
+
+<SCRIPT ID=Script1_Noloc SRC="hcp://system/scripts/Taxonomy.js"></SCRIPT>
+<SCRIPT ID=Script2_Noloc SRC="hcp://system/scripts/FrameCtrl.js"></SCRIPT>
+<SCRIPT ID=Script3_Noloc SRC="hcp://system/scripts/Separator.js"></SCRIPT>
+
+<script>
+
+var oResize    = idResize;  // The print/resize buttons group.
+var oTblVendor = tblVendor; // The Vendors' table.
+
+/////////////////////////////////////////////////////////////////////////////
+
+element.appendChild(idContainer);
+
+Drag_Init( colMiddleHandle, colLeft );
+
+/////////////////////////////////////////////////////////////////////////////
+
+function onDocumentReady()
+{
+    oResize.Init( element, [ "tblTopTable", "colLeft", "colMiddle", "colFarRight" ], [], "colRight" );
+
+    VENDOR_BuildPage();
+}
+
+function onLoad()
+{
+    FrameCtrl_Initialize();
+}
+
+function onUnload()
+{
+    FrameCtrl_Passivate();
+}
+
+////////////////////////////////////////////////////////////////////////////////
+
+function VENDOR_BuildPage()
+{
+    var safreg = pchealth.Channels;
+    var elemRow;
+    var elemCell;
+    var strInnerHTML;
+
+    for(safreg.MoveFirst(); !safreg.EOF; safreg.MoveNext())
+    {
+        var strVendorName  = safreg.VendorName;
+        var strVendorIcon  = safreg.VendorIcon;
+        var strDescription = safreg.ProductDescription;
+        var strVendorUrl   = safreg.SupportUrl;
+
+
+        strInnerHTML = "<A class=Taxonomy-Leaves-NoIndent tabIndex=200 href=\"" + strVendorUrl + "\">";
+
+        if(strVendorIcon != "")
+        {
+            strInnerHTML += "<img border=0 src=\"" + strVendorIcon + "\">";
+        }
+
+        strInnerHTML += Common_EscapeHTMLTag(strVendorName) + "</A></DIV>";
+        strInnerHTML += "<DIV CLASS=SideTextSmall>" + Common_EscapeHTMLTag(strDescription) + "<BR>";
+
+        elemRow            = oTblVendor.insertRow();
+        elemCell           = elemRow.insertCell();
+        elemCell.valign    = "top";
+        elemCell.width     = "11%";
+        elemCell.innerHTML = strInnerHTML;
+    }
+}
+
+</script>

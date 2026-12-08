@@ -1,0 +1,201 @@
+[Version]
+Signature="$CHICAGO$"
+Class=MEDIA
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+provider=%MSFT%
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+DriverVer=06/08/2000
+[Manufacturer]
+%MfgName%=CREATIVE
+[ControlFlags]
+ExcludeFromSelect = *
+[CREATIVE]
+%ES1371.DeviceDesc%=ES1371,PCI\VEN_1274&DEV_1371&SUBSYS_13711274   
+%ES1371.DeviceDesc%=ES1371,PCI\VEN_1274&DEV_1371&SUBSYS_4f438086   
+%ES1371.DeviceDesc%=ES1371,PCI\VEN_1274&DEV_1371&SUBSYS_52438086   
+%ES1371.DeviceDesc%=ES1371,PCI\VEN_1274&DEV_1371&SUBSYS_57538086   
+%ES1371.DeviceDesc%=ES1371,PCI\VEN_1274&DEV_1371&SUBSYS_42498086   
+%ES1371.DeviceDesc%=ES1371,PCI\VEN_1274&DEV_1371&SUBSYS_424c8086   
+%ES1371.DeviceDesc%=ES1371,PCI\VEN_1274&DEV_1371&SUBSYS_425a8086   
+%ES1371.DeviceDesc%=ES1371,PCI\VEN_1274&DEV_1371&SUBSYS_464a8086   
+%ES1371.DeviceDesc%=ES1371,PCI\VEN_1274&DEV_1371                   
+%ES1370.DeviceDesc%=ES1370,PCI\VEN_1274&DEV_5000                   
+[STUB_DEVICE]
+[ES1371]
+AlsoInstall=ks.registration(ks.inf),wdmaudio.registration(wdmaudio.inf)
+CopyFiles=ES1371.CopyList
+AddReg=ES1371.AddReg,NAMES.AddReg
+KnownFiles = ENS.KnownFiles
+DriverVer=06/08/2000
+[ES1370]
+AlsoInstall=ks.registration(ks.inf),wdmaudio.registration(wdmaudio.inf)
+CopyFiles=ES1370.CopyList
+AddReg=ES1370.AddReg,NAMES.AddReg
+KnownFiles = ENS.KnownFiles
+DriverVer=06/08/2000
+[ES1371.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,       W_ES1371.Interface.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,      W_ES1371.Interface.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,     W_ES1371.Interface.Wave
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Topology%,   W_ES1371.Interface.Topology
+AddInterface=%KSCATEGORY_TOPOLOGY%,%KSNAME_Topology%,W_ES1371.Interface.Topology
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_UART%,       W_ES1371.Interface.UART
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_UART%,      W_ES1371.Interface.UART
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_UART%,     W_ES1371.Interface.UART
+[ES1370.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,       W_ES1370.Interface.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,      W_ES1370.Interface.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,     W_ES1370.Interface.Wave
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Topology%,   W_ES1370.Interface.Topology
+AddInterface=%KSCATEGORY_TOPOLOGY%,%KSNAME_Topology%,W_ES1370.Interface.Topology
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_UART%,       W_ES1370.Interface.UART
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_UART%,      W_ES1370.Interface.UART
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_UART%,     W_ES1370.Interface.UART
+[W_ES1371.Interface.Wave]
+AddReg=W_ES1371.Interface.Wave.AddReg
+[W_ES1371.Interface.Wave.AddReg]
+HKR,,FriendlyName,,%W_ES1371.Wave.szPname%
+HKR,,CLSID,,%Proxy.CLSID%
+[W_ES1370.Interface.Wave]
+AddReg=W_ES1370.Interface.Wave.AddReg
+[W_ES1370.Interface.Wave.AddReg]
+HKR,,FriendlyName,,%W_ES1370.Wave.szPname%
+HKR,,CLSID,,%Proxy.CLSID%
+[W_ES1371.Interface.Topology]
+AddReg=W_ES1371.Interface.Topo.AddReg
+[W_ES1371.Interface.Topo.AddReg]
+HKR,,FriendlyName,,%W_ES1371.Topology.szPname%
+[W_ES1370.Interface.Topology]
+AddReg=W_ES1370.Interface.Topo.AddReg
+[W_ES1370.Interface.Topo.AddReg]
+HKR,,FriendlyName,,%W_ES1370.Topology.szPname%
+[W_ES1371.Interface.UART]
+AddReg=W_ES1371.I.UART.AddReg
+[W_ES1371.I.UART.AddReg]
+HKR,,FriendlyName,,%W_ES1371.UART.szPname%
+HKR,,CLSID,,%Proxy.CLSID%
+[W_ES1370.Interface.UART]
+AddReg=W_ES1370.I.UART.AddReg
+[W_ES1370.I.UART.AddReg]
+HKR,,FriendlyName,,%W_ES1370.UART.szPname%
+HKR,,CLSID,,%Proxy.CLSID%
+[ES1371.AddReg]
+HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
+HKR,,Driver,,es1371mp.sys
+HKR,,NTMPDriver,,"es1371mp.sys,sbemul.sys"
+HKR,Drivers,SubClasses,,"wave,midi,mixer"
+HKR,Drivers\wave\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\wave\wdmaud.drv, Description,,%*ES1371.DeviceDesc%
+HKR,Drivers\midi\wdmaud.drv, Description,,%*ES1371.DeviceDesc%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%*ES1371.DeviceDesc%
+[ES1370.AddReg]
+HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
+HKR,,Driver,,es1370mp.sys
+HKR,,NTMPDriver,,"es1370mp.sys,sbemul.sys"
+HKR,Drivers,SubClasses,,"wave,midi,mixer"
+HKR,Drivers\wave\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\wave\wdmaud.drv, Description,,%*ES1370.DeviceDesc%
+HKR,Drivers\midi\wdmaud.drv, Description,,%*ES1370.DeviceDesc%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%*ES1370.DeviceDesc%
+[DestinationDirs]
+ES1371.CopyList         = 10,system32\drivers 
+ES1370.CopyList         = 10,system32\drivers 
+[ES1371.CopyList]
+es1371mp.sys
+[ES1370.CopyList]
+es1370mp.sys
+[ENS.KnownFiles]
+[STUB_DEVICE.NTX86]
+[STUB_DEVICE.NTX86.SERVICES]
+AddService=,0x2
+[ES1371.NTX86]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+CopyFiles=ES1371.CopyList
+AddReg=ES1371.AddReg,NAMES.AddReg
+DriverVer=06/08/2000
+[ES1370.NTX86]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+CopyFiles=ES1370.CopyList
+AddReg=ES1370.AddReg,NAMES.AddReg
+DriverVer=06/08/2000
+[ES1371.NTX86.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,       W_ES1371.Interface.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,      W_ES1371.Interface.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,     W_ES1371.Interface.Wave
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Topology%,   W_ES1371.Interface.Topology
+AddInterface=%KSCATEGORY_TOPOLOGY%,%KSNAME_Topology%,W_ES1371.Interface.Topology
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_UART%,       W_ES1371.Interface.UART
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_UART%,      W_ES1371.Interface.UART
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_UART%,     W_ES1371.Interface.UART
+[ES1370.NTX86.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,       W_ES1370.Interface.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,      W_ES1370.Interface.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,     W_ES1370.Interface.Wave
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Topology%,   W_ES1370.Interface.Topology
+AddInterface=%KSCATEGORY_TOPOLOGY%,%KSNAME_Topology%,W_ES1370.Interface.Topology
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_UART%,       W_ES1370.Interface.UART
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_UART%,      W_ES1370.Interface.UART
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_UART%,     W_ES1370.Interface.UART
+[ES1371.NTX86.Services]
+AddService = es1371,  0x00000002, es1371_Service_Inst
+[ES1370.NTX86.Services]
+AddService = ES1370,  0x00000002, ES1370_Service_Inst
+[es1371_Service_Inst]
+DisplayName    = %ES1371.SvcDesc%
+ServiceType    = 1                  
+StartType      = 3                  
+ErrorControl   = 1                  
+ServiceBinary  = %10%\system32\drivers\es1371mp.sys
+[ES1370_Service_Inst]
+DisplayName    = %ES1370.SvcDesc%
+ServiceType    = 1                  
+StartType      = 3                  
+ErrorControl   = 1                  
+ServiceBinary  = %10%\system32\drivers\ES1370MP.sys
+[NAMES.AddReg]
+HKLM,%MediaCategories%\%SBPCIGUID.PhoneVolume%,Name,,%SBPCIFNAME.PhoneVolume%
+HKLM,%MediaCategories%\%SBPCIGUID.PhoneVolume%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%SBPCIGUID.PhoneMute%,Name,,%SBPCIFNAME.PhoneMute%
+HKLM,%MediaCategories%\%SBPCIGUID.PhoneMute%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%SBPCIGUID.RecordControls%,Name,,%SBPCIFNAME.RecordControl%
+HKLM,%MediaCategories%\%SBPCIGUID.RecordControls%,Display,1,00,00,00,00
+[Strings]
+MSFT="Microsoft"
+MfgName="Creative Technology Ltd."
+ES1371.DeviceDesc="Creative AudioPCI (ES1371,ES1373) (WDM)"
+*ES1371.DeviceDesc="Creative AudioPCI (ES1371,ES1373) (WDM)"
+ES1370.DeviceDesc="Creative AudioPCI (ES1370), SB PCI 64/128 (WDM)"
+*ES1370.DeviceDesc="Creative AudioPCI (ES1370), SB PCI 64/128 (WDM)"
+W_ES1371.Wave.szPname="Creative Sound Blaster PCI"
+W_ES1371.Topology.szPname="Creative Sound Blaster PCI"
+W_ES1371.UART.szPname="Creative MPU401"
+W_ES1370.Wave.szPname="Creative Sound Blaster PCI"
+W_ES1370.Topology.szPname="Creative Sound Blaster PCI"
+W_ES1370.UART.szPname="Creative MPU401"
+*MS.MPU401.DeviceDesc="Microsoft MPU Audio Driver(WDM)"
+MediaCategories="SYSTEM\CurrentControlSet\Control\MediaCategories"
+WDM_MIDI="WDM-based Device"
+Proxy.CLSID        ="{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+KSCATEGORY_AUDIO   ="{6994AD04-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_RENDER  ="{65E8773E-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_CAPTURE ="{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_TOPOLOGY="{DDA54A40-1E4C-11D1-A050-405705C10000}"
+KSNAME_Wave="Wave"
+KSNAME_UART="UART"
+KSNAME_Topology="Topology"
+KSNAME_Wavetable="Wavetable"
+WDM.UART.szPname="SBPCI MPU-401"
+ES1371.SvcDesc = "Creative AudioPCI (ES1371,ES1373) (WDM)"
+ES1370.SvcDesc = "Creative AudioPCI (ES1370), SB PCI 64/128 (WDM)"
+SBPCIGUID.PhoneVolume     ="{381CE89E-F873-40c9-A33B-D00ABB39A709}"
+SBPCIGUID.PhoneMute       ="{F5083FF2-4F53-4879-8A4D-E55D7ADAD7E1}"
+SBPCIGUID.RecordControls  ="{A1A92EBE-8345-4174-9150-81BD83C1CAD0}"
+SBPCIFNAME.PhoneVolume     ="Phone Volume"
+SBPCIFNAME.PhoneMute       ="Phone Mute"
+SBPCIFNAME.RecordControl   ="Recording Control"

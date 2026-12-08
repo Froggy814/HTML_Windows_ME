@@ -1,0 +1,60 @@
+[Version]
+Signature="$Chicago$"
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+[BaseWinOptions]
+InstallSkins
+[InstallSkins] 
+RequiredEngine=setupapi
+AddReg=setskindir, AddReg.Rename
+CopyFiles   =Copy.Skin,Copy.INF
+[DestinationDirs]
+Copy.Skin =30800,Skins
+Copy.INF=17
+[setskindir]
+HKLM,"%KEY_WMP%","SkinsDir",0,"%30800%\Skins"
+[Copy.INF]
+skins.inf
+[Strings]
+KEY_WMP = "SOFTWARE\Microsoft\MediaPlayer"
+LANGUAGE="EN"
+MP2_FOLDER = "Windows Media Player"
+PROGRAMFILES = "Program Files"
+[Copy.Skin] 
+Classic.wmz 
+HEADSP~1.WMZ 
+MINIPL~1.WMZ 
+Optik.wmz 
+Roundlet.wmz 
+Rusty.wmz 
+Toothy.wmz 
+Canvas.wmz 
+Heart.wmz 
+Pyrite.wmz 
+Splat.wmz 
+WinME.wmz 
+[AddReg.Rename]  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_0", , ,"%30800%\Skins"  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_0", "Classic.wmz",,"Classic.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_1", , ,"%30800%\Skins"  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_1", "HEADSP~1.WMZ",,"Headspace.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_2", , ,"%30800%\Skins"  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_2", "MINIPL~1.WMZ",,"Miniplayer.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_3", , ,"%30800%\Skins"  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_3", "Optik.wmz",,"Optik.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_4", , ,"%30800%\Skins"  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_4", "Roundlet.wmz",,"Roundlet.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_5", , ,"%30800%\Skins"  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_5", "Rusty.wmz",,"Rusty.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_6", , ,"%30800%\Skins"  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_6", "Toothy.wmz",,"Toothy.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_7", , ,"%30800%\Skins"  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_7", "Canvas.wmz",,"Canvas.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_8", , ,"%30800%\Skins"  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_8", "Heart.wmz",,"Heart.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_9", , ,"%30800%\Skins"  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_9", "Pyrite.wmz",,"Pyrite.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_10", , ,"%30800%\Skins"  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_10", "Splat.wmz",,"Splat.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_11", , ,"%30800%\Skins"  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_11", "WinME.wmz",,"WinME.wmz" 

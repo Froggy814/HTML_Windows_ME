@@ -1,0 +1,30 @@
+[version]
+signature  = "$CHICAGO$"
+SetupClass = BASE
+LayoutFile = layout.inf, layout1.inf
+ ********************************************************************
+[DefaultInstall]
+[BaseWinOptions]
+Filecopy
+[Filecopy]
+CopyFiles    = MigW98sr1.copy
+AddReg       = MigW98sr1.addreg
+PerUserInstall = MSN.Clean.PerUser
+[DestinationDirs]
+MigW98sr1.copy  = 25
+[MigW98sr1.copy]
+msnmgsr1.exe
+deletefi.ini
+[MigW98sr1.addreg]
+HKLM,%KEY_RUNONCE%,"msnmgsr1",,"%25%\msnmgsr1.exe"
+[MSN.Clean.PerUser]
+GUID = ">PerUser_MSN_Clean"
+DisplayName = %PUI_DESC_MSNCLEAN%
+Version = %PUI_VERSION%
+Locale=*
+IsInstalled = 1
+StubPath = "%25%\msnmgsr1.exe"
+[Strings]
+KEY_RUNONCE      = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+PUI_VERSION = "4,10,1,1"
+PUI_DESC_MSNCLEAN = "MSN-Migration"

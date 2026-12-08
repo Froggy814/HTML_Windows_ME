@@ -1,0 +1,82 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=NetClient
+ClassGUID={4d36e973-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_BW%=BW
+[BW]
+%BWNFS30.DeviceDesc%=   BWNFS30.ndi,    BWNFS30
+[ControlFlags]
+ExcludeFromSelect=BWNFS30
+[BWNFS30.ndi]
+AddReg=BWNFS30.ndi.reg
+DeviceID=BWNFS30
+[BWNFS30.ndi.reg]
+HKR,Ndi,NetworkProvider3,,"BWNET"
+HKR,Ndi,DeviceID,,BWNFS30
+HKR,Ndi,NdiInstaller,,"netdi.dll,ThirdPartyClientNdiProc"
+HKR,Ndi\Interfaces,DefUpper,,"winnet31"
+HKR,Ndi\Interfaces,UpperRange,,"winnet31,multinet31"
+HKR,Ndi\Interfaces,ExcludeAny,,"winnet31,multinet31"
+HKR,Ndi\Install,winnet31,,"BWNFS30.inst"
+HKR,Ndi\Remove ,winnet31,,"BWNFS30.rmv"
+HKR,Ndi\Install,multinet31,,"BWNFS30.inst"  
+HKR,Ndi\Remove ,multinet31,,"BWNFS30.rmv"   
+[BWNFS30.inst]
+AddReg=BWNFS.addreg,WNPP32.addreg,RMNET.Addreg
+CopyFiles=BWNFS.copyfiles,WNPP32.copyfiles
+UpdateInis=BWNFS.inis
+[BWNFS30.rmv]
+DelReg=BWNFS.delreg,WNPP32.delreg,RMNET.Delreg
+[BWNFS.inis]
+system.ini,386Enh,,"TimerCriticalSection=1000"
+system.ini,386Enh,,"UniqueDOSPSP=TRUE"
+system.ini,386Enh,,"PSPIncrement=5"
+[BWNFS.addreg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",BWNET
+HKLM,"SYSTEM\CurrentControlSet\Services\BWNET\NetworkProvider",Name,,"BW-NFS"
+HKLM,"SYSTEM\CurrentControlSet\Services\BWNET\NetworkProvider",ProviderPath,,"bwnet.drv"
+HKLM,"SYSTEM\CurrentControlSet\Services\BWNET\NetworkProvider",Description,,"BW-NFS Network File System"
+HKLM,"SYSTEM\CurrentControlSet\Services\BWNET\NetworkProvider",NetID,1,00,00,00,00
+HKLM,"SYSTEM\CurrentControlSet\Services\BWNET\NetworkProvider",Windows31DLL,1,01,00,00,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\BWDOSNET",StaticVxD,,"bwdosnet.386"
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\BWDOSNET",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\BWDOSNET",NetClean,1,1
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\BWREDIR",StaticVxD,,"bwredir.386"
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\BWREDIR",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\BWREDIR",NetClean,1,1
+[BWNFS.delreg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",BWNET
+HKLM,"SYSTEM\CurrentControlSet\Services\BWNET"
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\BWDOSNET"
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\BWREDIR"
+[BWNFS.copyfiles]
+bwnet.drv,,,16
+bwdosnet.386,,,16
+bwredir.386,,,16
+[WNPP32.addreg]
+HKLM,"System\CurrentControlSet\Control\Print\Providers\WinNet Print Provider",Name,,"wnpp32.dll"
+[WNPP32.copyfiles]
+wnpp32.dll
+[RMNET.Addreg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Setup",KeepRMDrivers,1,01
+[RMNET.Delreg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Setup",KeepRMDrivers
+HKLM,"System\CurrentControlSet\Control\Print\Providers\WinNet Print Provider"
+[DestinationDirs]
+BWNFS.copyfiles     = 11    
+WNPP32.copyfiles    = 11    
+[SourceDisksNames]
+32=%DSK_BWNFS%,    "", 0001
+[SourceDisksFiles]
+bwnet.drv       =32,,1024
+bwdosnet.386    =32,,1024
+bwredir.386     =32,,1024
+[strings]
+V_MS="Microsoft"
+V_BW="Beame and Whiteside (BW)"
+DSK_BWNFS=              "BW-NFS Windows driver disk"
+BWNFS30.DeviceDesc=     "BW-NFS Network File System (versions 3.0c)"

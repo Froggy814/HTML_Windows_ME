@@ -1,0 +1,114 @@
+App Version	970.0. 2195 													
+App Name	Terminal Services Client													
+Frame Bitmap														
+Frame Caption	Terminal Services Client Setup													
+Dialog Caption Base	Terminal Services Client													
+About Box String	Terminal Services Client Setup\n\nCopyright (C) 1997 Microsoft Corporation.													
+Check Modules														
+Check Modules2														
+MSAPPS Mode	local													
+Inf File Name	mstsc.inf													
+Maximum Object ID	2000													
+Floppy Mode Root Object ID	2:1													
+Maintenance Mode Root Object ID	100													
+Batch Mode Root Object ID	2:1													
+Suppress Serial Number Dialog														
+Setup Version	1.20.0.1705													
+														
+ObjID	Install During Batch Mode	Title	Descr	Type	Data	BMP Id	Vital	Shared	Dir Chang	Dest Dir	Check Dir	Installed By Us		
+														
+														
+1		MSTSCAppSearch		AppSearch	%p\Terminal Services Client,,,128,yes,no,									
+														
+2	yes	Floppy Install		AppMainDlg	101 : 25 50					%1				
+														
+25				CustomAction	"COMMON98.DLL,LicenseDlg,MSTSC Files;eula.txt"									
+														
+														
+														
+50				CustomAction	"COMMON98.DLL,FindRegTcp"									
+														
+	=== Test Install Modes (mainstf.etf) ===													
+														
+100	yes		Setup will install all of the Terminal Services client components in the specified destination folder.	CustomDlg	120 125 150 200 205 210 215 250 275 300  750 755 765 770 875 885 1000 1010 1080 1100 1200 1300 1400	common98.dll,102				%D				
+														
+101	yes		Setup will install all of the Terminal Services client components in the specified destination folder.	Group	120 125 150 200 205 210 215 250 275 300  750 755 765 770 875 885 1000 1010 1080 1100 1200 1300 1400	common98.dll,102				%D				
+
+120				CustomAction	"COMMON98.DLL,IsAdministrator"									
+
+125				RemoveFile	"MSTSC Remove,mstsc.exe"					%D				
+														
+150				CopySection	"MSTSC Files"					%D				
+														
+200				CopySection	"General Files"					%D\setup				
+														
+205				CustomAction	"COMMON98.DLL, RemoveOldPaths"									
+														
+210				CustomAction	"COMMON98.DLL,IsCheckBuild"									
+														
+215				Depend	210 ? 225									
+														
+225				CopySection	"DEBUG Files"									
+														
+250				AddRegData	"LOCAL,Software\Microsoft\Windows\CurrentVersion\Uninstall\Terminal Server Client, UninstallString,%s\setup\Setup.exe,REG_SZ"									
+														
+275				AddRegData	"LOCAL,Software\Microsoft\Windows\CurrentVersion\Uninstall\Terminal Server Client, DisplayName,Terminal Services Client,REG_SZ"									
+														
+300				AddRegData	"CURRENT,Software\Microsoft\Terminal Server Client"									
+														
+750				CustomAction	"COMMON98.DLL,GetWindowsPathFromReg,""Programs, True"""									
+														
+755				CustomAction	"COMMON98.DLL,DetectAdminPrivileges"									
+														
+765				CustomAction	"Common98.dll, InstallInCurUser"									
+														
+770				Depend	765 ? 775 785 795  800 : 805 815 825 850									
+														
+775				AddProgmanItem	"Terminal Services Client, Terminal Services Client, %s\mstsc.exe, %s"					%D				
+														
+785				AddProgmanItem	"Terminal Services Client, Client Connection Manager, %s\conman.exe, %s"					%D				
+														
+795				AddProgmanItem	"Terminal Services Client, Uninstall, %s\setup\setup.exe, %s\setup"					%D				
+														
+800				CustomAction	"COMMON98.DLL,GetObjDatafromObject,775"									
+														
+805				InstallShortcut	"%150\mstsc.exe,Terminal Services Client<Terminal Services Client>,%150,,,,"					%750\Terminal Services Client				
+														
+815				InstallShortcut	"%150\conman.exe,Client Connection Manager<Client Connection Manager>,%150,,,,"					%750\Terminal Services Client				
+														
+825				InstallShortcut	"%200\setup.exe,Uninstall<Uninstall>,%200,,,,"					%750\Terminal Services Client				
+														
+850				CustomAction	"COMMON98.DLL,GetDstDirfromObject,805"									
+														
+875				CustomAction	"COMMON98.DLL,SaveSourcePath"					%s				
+														
+885				CustomAction	"COMMON98.DLL,ImportRemotes"					%D				
+														
+1000				CustomAction	"COMMON98.DLL,SetAcmeForeGround"									
+														
+1010				CustomAction	"COMMON98.DLL,RegisterCNSFileType"									
+														
+1080				CustomAction	"COMMON98.DLL,CleanUp,""%s\\eula.txt"""					%D				
+														
+1100				WriteTableFile	"setup.stf"					%d\setup				
+
+1200				Group	1201 1202 1203					%D				
+1201				AddRegData	"LOCAL,Software\Microsoft\Terminal Server Client\IME Mapping Table\JPN,msime95.ime,imejp.ime,REG_SZ"									
+1202				AddRegData	"LOCAL,Software\Microsoft\Terminal Server Client\IME Mapping Table\JPN,msime97.ime,imejp.ime,REG_SZ"									
+1203				AddRegData	"LOCAL,Software\Microsoft\Terminal Server Client\IME Mapping Table\JPN,imejp98.ime,imejp.ime,REG_SZ"									
+
+1300				Group	1301 1302 1303					%D				
+1301				AddRegData	"LOCAL,Software\Microsoft\Terminal Server Client\IME Mapping Table\KOR,msime95.ime,imekr98u.ime,REG_SZ"									
+1302				AddRegData	"LOCAL,Software\Microsoft\Terminal Server Client\IME Mapping Table\KOR,msime95k.ime,imekr98u.ime,REG_SZ"									
+1303				AddRegData	"LOCAL,Software\Microsoft\Terminal Server Client\IME Mapping Table\KOR,msuni95k.ime,imekr98u.ime,REG_SZ"									
+
+1400				Group	1401 1402 1403 1404 1405 1406 1407 1408					%D				
+1401				AddRegData	"LOCAL,Software\Microsoft\Terminal Server Client\IME Mapping Table\CHS,winxpy.ime,winpy.ime,REG_SZ"									
+1402				AddRegData	"LOCAL,Software\Microsoft\Terminal Server Client\IME Mapping Table\CHS,winxsp.ime,winsp.ime,REG_SZ"									
+1403				AddRegData	"LOCAL,Software\Microsoft\Terminal Server Client\IME Mapping Table\CHS,winxzm.ime,winzm.ime,REG_SZ"									
+1404				AddRegData	"LOCAL,Software\Microsoft\Terminal Server Client\IME Mapping Table\CHS,winnm.ime,wingb.ime,REG_SZ"									
+1405				AddRegData	"LOCAL,Software\Microsoft\Terminal Server Client\IME Mapping Table\CHS,wincha.ime,pintlgnt.ime,REG_SZ"									
+1406				AddRegData	"LOCAL,Software\Microsoft\Terminal Server Client\IME Mapping Table\CHS,winpho.ime,pintlgnt.ime,REG_SZ"									
+1407				AddRegData	"LOCAL,Software\Microsoft\Terminal Server Client\IME Mapping Table\CHS,winbx.ime,pintlgnt.ime,REG_SZ"									
+1408				AddRegData	"LOCAL,Software\Microsoft\Terminal Server Client\IME Mapping Table\CHS,winxbx.ime,pintlgnt.ime,REG_SZ"									
+

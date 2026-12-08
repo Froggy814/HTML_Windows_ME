@@ -1,0 +1,302 @@
+*PPD-Adobe:  "4.0"
+*% QMS3225.spd: Simplified form of QMS3225.ppd
+*PCFileName: "QMS3225.PPD"
+*Product: "(QMS 3225 Print System)"
+*PSVersion: "(2011.22) 17"
+*NickName: "QMS 3225 Print System"
+*ModelName: "QMS 3225 Print System"
+*LanguageLevel: "2"
+*FreeVM: "486838"
+*ColorDevice: True
+*Password: "0"
+*ExitServer: "
+ count 0 eq
+ { false } { true exch startjob } ifelse
+ not { 
+     (WARNING : Cannot perform the exitserver command.) = 
+     (Password supplied is not valid.) = 
+     (Please contact the author of this software.) = flush quit
+     } if
+"
+*End
+*ScreenFreq: "60.0"
+*ScreenAngle: "45.0"
+*OpenGroup:  PaperHandling
+*OpenUI *Resolution: PickOne
+*OrderDependency: 10 AnySetup *Resolution
+*DefaultResolution: 300dpi
+*Resolution 300dpi: "1 dict dup /HWResolution [300 300] put setpagedevice"
+*Resolution 400dpi: "1 dict dup /HWResolution [400 400] put setpagedevice"
+*?Resolution: "
+  save
+    currentpagedevice /HWResolution get
+    0 get
+    (          ) cvs print
+    (dpi)
+    = flush
+  restore
+"
+*End
+*CloseUI: *Resolution
+*OpenUI *PageSize: PickOne
+*OrderDependency: 20 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter: "
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Legal: "
+    2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Tabloid: "
+    2 dict dup /PageSize [792 1224] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Executive: "
+    2 dict dup /PageSize [522 757] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize A3: "
+    2 dict dup /PageSize [842 1191] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize A4: "
+    2 dict dup /PageSize [596 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize A5: "
+    2 dict dup /PageSize [420 595] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize B4: "
+    2 dict dup /PageSize [729 1032] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize B5: "
+    2 dict dup /PageSize [516 729] put dup /ImagingBBox null put setpagedevice"
+*End
+*?PageSize: "
+ save
+   currentpagedevice /PageSize get aload pop
+   2 copy gt {exch} if 
+   (Unknown) 
+   6 dict
+   dup [612 792] (Letter) put
+   dup [612 1008] (Legal) put
+   dup [792 1224] (Tabloid) put
+   dup [522 757] (Executive) put
+   dup [842 1191] (A3) put
+   dup [596 842] (A4) put
+   dup [420 595] (A5) put
+   dup [729 1032] (B4) put
+   dup [516 729] (B5) put
+ { exch aload pop 4 index sub abs 5 le exch 
+   5 index sub abs 5 le and 
+      {exch pop exit} {pop} ifelse
+   } bind forall
+   = flush pop pop
+restore 
+"
+*End
+*CloseUI: *PageSize
+*DefaultPageRegion: Letter
+*PageRegion Letter: "
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Legal: "
+    2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Tabloid: "
+    2 dict dup /PageSize [792 1224] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Executive: "
+    2 dict dup /PageSize [522 757] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A3: "
+    2 dict dup /PageSize [842 1191] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A4: "
+    2 dict dup /PageSize [596 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A5: "
+    2 dict dup /PageSize [420 595] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion B4: "
+    2 dict dup /PageSize [729 1032] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion B5: "
+    2 dict dup /PageSize [516 729] put dup /ImagingBBox null put setpagedevice"
+*End
+*CloseUI: *PageRegion
+*OpenUI *PaperTray: PickOne
+*OrderDependency: 30 AnySetup *PaperTray
+*DefaultPaperTray: Letter
+*PaperTray Letter: "statusdict begin lettertray end"
+*PaperTray Legal: "statusdict begin legaltray end"
+*PaperTray Tabloid: "statusdict begin 11x17tray end"
+*PaperTray Executive: "statusdict begin executivetray end"
+*PaperTray A3: "statusdict begin a3tray end"
+*PaperTray A4: "statusdict begin a4tray end"
+*PaperTray A5: "statusdict begin a5tray end"
+*PaperTray B4: "statusdict begin b4tray end"
+*PaperTray B5: "statusdict begin b5tray end"
+*?PaperTray: "
+ save statusdict begin
+  20 dict begin
+   /letter (Letter) def 
+   /legal (Legal) def
+   /11x17 (Tabloid) def 
+   /executivepage (Executive) def
+   /a3 (A3) def 
+   /a4 (A4) def
+   /a5 (A5) def 
+   /b4 (B4) def
+   /b5 (B5) def 
+   papersize pop
+   {load exec} stopped not{= flush}if
+  end
+ end restore
+"
+*End
+*CloseUI: *PaperTray
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "12 12 600 780 "
+*ImageableArea Legal: "12 12 601 996 "
+*ImageableArea Tabloid: "12 12 780 1212 "
+*ImageableArea Executive: "12 12 528 745 "
+*ImageableArea A3: "12 12 829 1178 "
+*ImageableArea A4: "12 12 583 829 "
+*ImageableArea A5: "12 13 407 583 "
+*ImageableArea B4: "12 12 716 1019 "
+*ImageableArea B5: "12 12 503 716 "
+*?ImageableArea: "
+ save /cvp { cvi (            ) cvs print ( ) print } bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {ceiling cvp} repeat
+  exch 2 {floor cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension Tabloid: "792 1224"
+*PaperDimension Executive: "540 756"
+*PaperDimension A3: "842 1191"
+*PaperDimension A4: "596 842"
+*PaperDimension A5: "420 596"
+*PaperDimension B4: "729 1032"
+*PaperDimension B5: "516 729"
+*OpenUI *OutputBin: PickOne
+*OrderDependency: 25 AnySetup *OutputBin
+*DefaultOutputBin: Upper
+*OutputBin Upper: "statusdict begin 1 setoutputtray end"
+*OutputBin Lower: "statusdict begin 2 setoutputtray end"
+*OutputBin Side: "statusdict begin 3 setoutputtray end"
+*OutputBin Any: "statusdict begin -1 setoutputtray end"
+*CloseUI: *OutputBin
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 15 AnySetup *InputSlot
+*DefaultInputSlot: Upper
+*InputSlot Upper: "statusdict begin 1 setpapertray end"
+*InputSlot Lower: "statusdict begin 2 setpapertray end"
+*InputSlot LargeCapacity: "statusdict begin 3 setpapertray end"
+*?InputSlot: "
+ save statusdict begin
+  5 dict begin
+   /1 (Upper) def
+   /2 (Lower) def
+   /3 (LargeCapacity) def
+   papertray
+     {( ) cvs cvn load exec} stopped not{= flush}if
+  end
+ end restore
+"
+*End
+*CloseUI: *InputSlot
+*OpenUI *ManualFeed: Boolean
+*OrderDependency: 20 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*?ManualFeed: "
+  save
+    currentpagedevice /ManualFeed get
+    {(True)}{(False)}ifelse = flush
+  restore"
+*ManualFeed True: "1 dict dup /ManualFeed true put setpagedevice"
+*ManualFeed False: "1 dict dup /ManualFeed false put setpagedevice"
+*End
+*CloseUI: *ManualFeed
+*OpenUI *Duplex: PickOne
+*OrderDependency: 40 AnySetup *Duplex
+*DefaultDuplex: None
+*Duplex None: "statusdict begin false setduplexmode false settumble end"
+*Duplex DuplexNoTumble: "statusdict begin true setduplexmode false settumble end"
+*Duplex DuplexTumble: "statusdict begin true setduplexmode true settumble end"
+*?Duplex: "
+statusdict begin
+duplexmode
+{ tumble
+  { (DuplexTumble) }
+  { (DuplexNoTumble) }
+  ifelse
+}
+{ (None)}
+ifelse
+= flush
+end
+"
+*End
+*CloseUI: *Duplex
+*OpenUI *TraySwitch: Boolean
+*OrderDependency: 50 AnySetup *TraySwitch
+*DefaultTraySwitch: False
+*TraySwitch True: "1 dict dup /TraySwitch true put setpagedevice"
+*TraySwitch False: "1 dict dup /TraySwitch false put setpagedevice"
+*?TraySwitch: "
+save
+  currentpagedevice /TraySwitch get
+  {(True)}{(False)}ifelse = flush
+restore
+"
+*End
+*CloseUI: *TraySwitch
+*CloseGroup: PaperHandling
+*DefaultFont: Courier
+*Font AGaramond-Bold: Standard "(001.000)"
+*Font AGaramond-BoldItalic: Standard "(001.000)"
+*Font AGaramond-Italic: Standard "(001.000)"
+*Font AGaramond-Regular: Standard "(001.000)"
+*Font AGaramond-Semibold: Standard "(001.000)"
+*Font AGaramond-SemiboldItalic: Standard "(001.000)"
+*Font AvantGarde-Book: Standard "(001.002)"
+*Font AvantGarde-BookOblique: Standard "(001.002)"
+*Font AvantGarde-Demi: Standard "(001.003)"
+*Font AvantGarde-DemiOblique: Standard "(001.003)"
+*Font Bookman-Demi: Standard "(001.001)"
+*Font Bookman-DemiItalic: Standard "(001.001)"
+*Font Bookman-Light: Standard "(001.001)"
+*Font Bookman-LightItalic: Standard "(001.001)"
+*Font Courier: Standard "(002.003)"
+*Font Courier-Bold: Standard "(002.003)"
+*Font Courier-BoldOblique: Standard "(002.003)"
+*Font Courier-Oblique: Standard "(002.003)"
+*Font Helvetica: Standard "(001.006)"
+*Font Helvetica-Bold: Standard "(001.007)"
+*Font Helvetica-BoldOblique: Standard "(001.007)"
+*Font Helvetica-Condensed: Standard "(001.001)"
+*Font Helvetica-Condensed-Bold: Standard "(001.002)"
+*Font Helvetica-Condensed-BoldObl: Standard "(001.002)"
+*Font Helvetica-Condensed-Oblique: Standard "(001.001)"
+*Font Helvetica-Narrow: Standard "(001.006)"
+*Font Helvetica-Narrow-Bold: Standard "(001.007)"
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007)"
+*Font Helvetica-Narrow-Oblique: Standard "(001.006)"
+*Font Helvetica-Oblique: Standard "(001.006)"
+*Font NewCenturySchlbk-Bold: Standard "(001.006)"
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.004)"
+*Font NewCenturySchlbk-Italic: Standard "(001.003)"
+*Font NewCenturySchlbk-Roman: Standard "(001.004)"
+*Font Palatino-Bold: Standard "(001.002)"
+*Font Palatino-BoldItalic: Standard "(001.002)"
+*Font Palatino-Italic: Standard "(001.002)"
+*Font Palatino-Roman: Standard "(001.001)"
+*Font Symbol: Special "(001.007)"
+*Font Times-Bold: Standard "(001.007)"
+*Font Times-BoldItalic: Standard "(001.009)"
+*Font Times-Italic: Standard "(001.007)"
+*Font Times-Roman: Standard "(001.007)"
+*Font ZapfChancery-MediumItalic: Standard "(001.003)"
+*Font ZapfDingbats: Special "(001.002)"

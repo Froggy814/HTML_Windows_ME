@@ -1,0 +1,544 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[DestinationDirs]
+msbase_sys_files   = 11    
+msbase_cpq_del     = 25,CPQWIN  
+msbase_cpqdos_del  = 24,CPQDOS  
+msbase_win_del     = 25    
+msbase_inf_del	   = 17		
+W2kMig             = 10,upginfs
+[BaseWinOptions]
+msbase
+[msbase]
+CopyFiles  = msbase_sys_files, W2kMig
+DelFiles   = msbase_cpq_del, msbase_cpqdos_del, msbase_win_del, msbase_inf_del
+UpdateInis = msbase.inis, Win31FileSysOff.ini
+DelReg     = msbase.delreg, toshiba.delreg
+AddReg     = msbase.reg, Win31FileSysOff.reg
+[W2kMig]
+migdb.add
+[msbase_sys_files]
+redir32.exe
+digsig.dll
+newdev.dll
+dcache.bin
+[msbase.inis]
+win.ini,Compatibility,,"_3DPC=0x00400000"
+win.ini,Compatibility,,"_BNOTES=0x224000"
+win.ini,Compatibility,,"_LNOTES=0x00100000"
+win.ini,Compatibility,,"ACAD=0x8000"
+win.ini,Compatibility,,"ACT!=0x400004"
+win.ini,Compatibility,,"ACROBAT=0x04000000"
+win.ini,Compatibility,,"AD=0x10000000"
+win.ini,Compatibility,,"ADW30=0x10000000"
+win.ini,Compatibility,,"ALARMMGR=0x0040000"
+win.ini,Compatibility,,"ALDSETUP=0x00400000"
+win.ini,Compatibility,,"AMIPRINT=0x04000000"
+win.ini,Compatibility,,"AMIPRO=0x04000010"
+win.ini,Compatibility,,"APORIA=0x0100"
+win.ini,Compatibility,,"APPROACH=0x0004"
+win.ini,Compatibility,,"BALER=0x08000000"
+win.ini,Compatibility,,"BMAPP=0x0004"
+win.ini,Compatibility,,"CASMONEY=0x00200000"
+win.ini,Compatibility,,"CAVOIDE=0x00200000"
+win.ini,Compatibility,,"CCMAIL=0x00200000"
+win.ini,Compatibility,,"CCMCWFY=0x80"
+win.ini,Compatibility,,"CHARISMA=0x2000"
+win.ini,Compatibility,,"CONFIG=0x00400000"
+win.ini,Compatibility,,"CORELDRW=0x48000"
+win.ini,Compatibility,,"CORELPNT=0x08000000"
+win.ini,Compatibility,,"COSTAR=0x0004"
+win.ini,Compatibility,,"CP=0x0040"
+win.ini,Compatibility,,"CROSSTIE=0x00000400"
+win.ini,Compatibility,,"DARCH=0x80"
+win.ini,Compatibility,,"DESIGNER=0x00002000"
+win.ini,Compatibility,,"DIRECTOR=0x00800000"
+win.ini,Compatibility,,"DPLANNER=0x00200000"
+win.ini,Compatibility,,"DRAW=0x2000"
+win.ini,Compatibility,,"DS40=0x8000"
+win.ini,Compatibility,,"DTWIN20=0x00000400"
+win.ini,Compatibility,,"EAP=0x0004"
+win.ini,Compatibility,,"ED=0x00010000"
+win.ini,Compatibility,,"EXCEL=0x1000"
+win.ini,Compatibility,,"EXPASTRO=0x04000000"
+win.ini,Compatibility,,"EXTYPWND=0x00200000"
+win.ini,Compatibility,,"FAXVIEW=0x04000000"
+win.ini,Compatibility,,"FAXWORKS=0x00000400"
+win.ini,Compatibility,,"FH4=0x00E08000"
+win.ini,Compatibility,,"FLW2=0x8000"
+win.ini,Compatibility,,"FMPRO=0x00200000"
+win.ini,Compatibility,,"FREEHAND=0x8000"
+win.ini,Compatibility,,"FULLTEXT=0x20000000"
+win.ini,Compatibility,,"GIFTMAKE=0x20000000"
+win.ini,Compatibility,,"GUIDE=0x1000"
+win.ini,Compatibility,,"HDW=0x04800000"
+win.ini,Compatibility,,"HGW=0x8000"
+win.ini,Compatibility,,"HGW2EXE=0x8000"
+win.ini,Compatibility,,"HGW3EXE=0x8000"
+win.ini,Compatibility,,"HPOLNK08=0x00400000"
+win.ini,Compatibility,,"HJDRAW=0x00400000"
+win.ini,Compatibility,,"IDAPICFG=0x00400000"
+win.ini,Compatibility,,"IDRAW=0x04008000"
+win.ini,Compatibility,,"ILLUSTRATOR=0x8000"
+win.ini,Compatibility,,"IMPROV2=0x00000000"
+win.ini,Compatibility,,"INFOCENT=0x04000000"
+win.ini,Compatibility,,"INSIGHT=0x00000400"
+win.ini,Compatibility,,"INSTAL1=0x00400000"
+win.ini,Compatibility,,"INSTALL=0x00400000"
+win.ini,Compatibility,,"INTERMIS=0x10000000"
+win.ini,Compatibility,,"IS20INST=0x00000000"
+win.ini,Compatibility,,"IVIHEALT=0x00400000"
+win.ini,Compatibility,,"JEOPARDY=0x00200000"
+win.ini,Compatibility,,"JW=0x00000000"
+win.ini,Compatibility,,"KALOAD2=0x00400000"
+win.ini,Compatibility,,"KEYCAD=0x8000"
+win.ini,Compatibility,,"LE_ADMIN=0x00400000"
+win.ini,Compatibility,,"LUI=0x20000000"
+win.ini,Compatibility,,"MAILSPL=0x10000000"
+win.ini,Compatibility,,"MAKER=0x00200000"
+win.ini,Compatibility,,"MAPS1=0x04008022"
+win.ini,Compatibility,,"MATH=0x00000001"
+win.ini,Compatibility,,"MAVIS=0x00200000"
+win.ini,Compatibility,,"MCOURIER=0x0800"
+win.ini,Compatibility,,"MFWIN20=0x02000000"
+win.ini,Compatibility,,"MILESV3=0x1000"
+win.ini,Compatibility,,"MILESV40=0x4"
+win.ini,Compatibility,,"MOZART=0x40000000"
+win.ini,Compatibility,,"MSARTIST=0x00100000"
+win.ini,Compatibility,,"MSBHUMAN=0x4"
+win.ini,Compatibility,,"MSREMIND=0x10000000"
+win.ini,Compatibility,,"MVIEWER2=0x40200000"
+win.ini,Compatibility,,"MYINV=0x00200000"
+win.ini,Compatibility,,"MYST=0x08000000"
+win.ini,Compatibility,,"NAFTA1=0x4008022"
+win.ini,Compatibility,,"NBAMW4V4=0x04000000"
+win.ini,Compatibility,,"NETSET2=0x0100"
+win.ini,Compatibility,,"NDITEST=0x00400000"
+win.ini,Compatibility,,"NOTES=0x200000"
+win.ini,Compatibility,,"NOTSHELL=0x0001"
+win.ini,Compatibility,,"OPERATOR=0x02000000"
+win.ini,Compatibility,,"OUTPOST=0x00000000"
+win.ini,Compatibility,,"OWLAPP=0x00400000"
+win.ini,Compatibility,,"PACKRAT=0x0800"
+win.ini,Compatibility,,"PAINTER=0x00000000"
+win.ini,Compatibility,,"PAWC8DC3=0x00400000"
+win.ini,Compatibility,,"PAWIN=0x4"
+win.ini,Compatibility,,"PEACHW=0x04800004"
+win.ini,Compatibility,,"PIXIE=0x0040"
+win.ini,Compatibility,,"PLANIT=0x0004"
+win.ini,Compatibility,,"PLANNER=0x2000"
+win.ini,Compatibility,,"PLUS=0x1000"
+win.ini,Compatibility,,"PM4=0xA000"
+win.ini,Compatibility,,"PM5APP=0x8000"
+win.ini,Compatibility,,"PP4=0x00000000"
+win.ini,Compatibility,,"PR2=0x2000"
+win.ini,Compatibility,,"PRINTHLP=0x0004"
+win.ini,Compatibility,,"QAPLUSW=0x0004"
+win.ini,Compatibility,,"QLIIFAX=0x00400000"
+win.ini,Compatibility,,"QUAKE=0x80"
+win.ini,Compatibility,,"QW=0x08000000"
+win.ini,Compatibility,,"RELAY=0x20000000"
+win.ini,Compatibility,,"REM=0x8022"
+win.ini,Compatibility,,"RR2CD=0x00200000"
+win.ini,Compatibility,,"RX=0x00000400"
+win.ini,Compatibility,,"RXL=0x00000400"
+win.ini,Compatibility,,"SETUP=0x00000000"
+win.ini,Compatibility,,"SIDEKICK=0x0004"
+win.ini,Compatibility,,"SLEEPER=0x10000000"
+win.ini,Compatibility,,"SOL=0x00400000"
+win.ini,Compatibility,,"SPCB=0x04008000"
+win.ini,Compatibility,,"SPORTJEP=0x00200000"
+win.ini,Compatibility,,"SPWIN20=0x00400000"
+win.ini,Compatibility,,"ST2=0x4008022"
+win.ini,Compatibility,,"STRAUSS=0x40000000"
+win.ini,Compatibility,,"STRAV=0x40000000"
+win.ini,Compatibility,,"SCHUBERT=0x40000000"
+win.ini,Compatibility,,"SSBWIN=0x00200000"
+win.ini,Compatibility,,"SWCWIN=0x00800004"
+win.ini,Compatibility,,"TCVWIN=0x00200000"
+win.ini,Compatibility,,"TCW=0x00400000"
+win.ini,Compatibility,,"TCWIN=0x0004"
+win.ini,Compatibility,,"TERRAIN=0x00400000"
+win.ini,Compatibility,,"TISETUP=0x00200000"
+win.ini,Compatibility,,"TL6=0x08000000"
+win.ini,Compatibility,,"TME=0x0100"
+win.ini,Compatibility,,"TMSWIN=0x20000000"
+win.ini,Compatibility,,"TMTWIN=0x00200000"
+win.ini,Compatibility,,"TMTWINCD=0x00200000"
+win.ini,Compatibility,,"TOUCHUP=0x00400000"
+win.ini,Compatibility,,"TURBOTAX=0x00080000"
+win.ini,Compatibility,,"VB=0x0200"
+win.ini,Compatibility,,"VEWINFIL=0x00400000"
+win.ini,Compatibility,,"VISIO=0x00000004"
+win.ini,Compatibility,,"VISIOHM=0x00000004"
+win.ini,Compatibility,,"VISION=0x0040"
+win.ini,Compatibility,,"W4GL=0x4000"
+win.ini,Compatibility,,"W4GLR=0x4000"
+win.ini,Compatibility,,"WGW=0x00440000"
+win.ini,Compatibility,,"WIN2WRS=0x1210"
+win.ini,Compatibility,,"WINCIM=0x4"
+win.ini,Compatibility,,"WINLINK=0x20000000"
+win.ini,Compatibility,,"WINPHONE=0x0004"
+win.ini,Compatibility,,"WINSIM=0x2000"
+win.ini,Compatibility,,"WINTACH=0x00200000"
+win.ini,Compatibility,,"WORDSCAN=0x02200000"
+win.ini,Compatibility,,"WPWINFIL=0x00000006"
+win.ini,Compatibility,,"WPWIN60=0x00000400"
+win.ini,Compatibility,,"WPWIN61=0x02000400"
+win.ini,Compatibility,,"WSETUP=0x00200000"
+win.ini,Compatibility,,"XPRESS=0x00000008"
+win.ini,Compatibility,,"ZETA01=0x00400000"
+win.ini,Compatibility,,"ZIFFBOOK=0x00200000"
+win.ini,Compatibility32,,"CLWORKS=0x00A00000"
+win.ini,Compatibility32,,"MCAD=0x00600000"
+win.ini,Compatibility32,,"PHOTOSHP=0x00208000"
+win.ini,Compatibility32,,"PODW=0x00200000"
+win.ini,Compatibility32,,"SPSSWIN=0x00200000"
+win.ini,Compatibility32,,"TYPSTRY2=0x00200000"
+win.ini,Compatibility32,,"V32VM20=0x02000000"
+win.ini,Compatibility32,,"VISIO=0x00000000"
+win.ini,Compatibility32,,"VISIOHM=0x00000000"
+win.ini,Compatibility32,,"WINPHONE=0x00000004"
+win.ini,Compatibility32,,"WRDART32=0x00400000"
+win.ini,Compatibility32,,"SHELL=0x80000000"
+win.ini,Compatibility32,,"USTATION=0x80000000"
+win.ini,Compatibility95,,"_INS0432=0x00080000"
+win.ini,Compatibility95,,"_INS5176=0x00080000"
+win.ini,Compatibility95,,"_INS576=0x00080000"
+win.ini,Compatibility95,,"_INS5576=0x00080000"
+win.ini,Compatibility95,,"BLUELIGH=0x00080000"
+win.ini,Compatibility95,,"FREEICLI=0x00080000"
+win.ini,Compatibility95,,"HPFIUI=0x00080000"
+win.ini,Compatibility95,,"LAPLINK=0x00080000"
+win.ini,Compatibility95,,"LAUNCH=0x00080000"
+win.ini,Compatibility95,,"LEXBCES=0x00080000"
+win.ini,Compatibility95,,"MNGREG32=0x00080000"
+win.ini,Compatibility95,,"SA6REG=0x00080000"
+win.ini,Compatibility95,,"SETUP=0x00080000"
+win.ini,Compatibility95,,"SETUP2=0x00080000"
+win.ini,Compatibility95,,"WEBEX=0x00100000"
+win.ini,Compatibility95,,"CHAOS OV=0x80000000"
+win.ini,Compatibility95,,"CONF=0x00000002"
+win.ini,Compatibility95,,"MSDEV=0x00000002"
+win.ini,Compatibility95,,"IMAGE32=0x80000000"
+win.ini,Compatibility95,,"INST32=0x80000000"
+win.ini,ModuleCompatibility,,"ACEROOBE=0x0004"
+win.ini,ModuleCompatibility,,"AIRNFM=0x0002"
+win.ini,ModuleCompatibility,,"ALDNCD=0x0002"
+win.ini,ModuleCompatibility,,"AMRES=0x0002"
+win.ini,ModuleCompatibility,,"ATM=0x0002"
+win.ini,ModuleCompatibility,,"ARCHANGEL=0x0002"
+win.ini,ModuleCompatibility,,"CSNOV=0x0002"
+win.ini,ModuleCompatibility,,"DEFDEMO=0x0002"
+win.ini,ModuleCompatibility,,"DIBWND=0x0002"
+win.ini,ModuleCompatibility,,"DIB=0x0002"
+win.ini,ModuleCompatibility,,"DS=0x0001"
+win.ini,ModuleCompatibility,,"EMLIB=0x0002"
+win.ini,ModuleCompatibility,,"EMSAVE=0x0002"
+win.ini,ModuleCompatibility,,"FH4=0x0002"
+win.ini,ModuleCompatibility,,"GEDIT=0x0002"
+win.ini,ModuleCompatibility,,"GEORGE=0x0002"
+win.ini,ModuleCompatibility,,"GVBSETUP=0x0002"
+win.ini,ModuleCompatibility,,"HRWCD=0x0002"
+win.ini,ModuleCompatibility,,"ISLFAXPR=0x0002"
+win.ini,ModuleCompatibility,,"KIDDESK=0x0002"
+win.ini,ModuleCompatibility,,"KIDSTYPE=0x0000"
+win.ini,ModuleCompatibility,,"KNPS=0x0002"
+win.ini,ModuleCompatibility,,"LIONKING=0x0002"
+win.ini,ModuleCompatibility,,"MAUI_DRV=0x0002"
+win.ini,ModuleCompatibility,,"MGXWMF=0x0002"
+win.ini,ModuleCompatibility,,"MEMMAP=0x0002"
+win.ini,ModuleCompatibility,,"MSARTIST=0x0002"
+win.ini,ModuleCompatibility,,"MSCRWRTR=0x0002"
+win.ini,ModuleCompatibility,,"MSCUISTF=0x0001"
+win.ini,ModuleCompatibility,,"MVIEWER2=0x0002"
+win.ini,ModuleCompatibility,,"MWAVSCAN=0x0002"
+win.ini,ModuleCompatibility,,"MYINV=0x0002"
+win.ini,ModuleCompatibility,,"OLESVR=0x0002"
+win.ini,ModuleCompatibility,,"PDOXWIN=0x0002"
+win.ini,ModuleCompatibility,,"PLANIT=0x0002"
+win.ini,ModuleCompatibility,,"PP3=0x0002"
+win.ini,ModuleCompatibility,,"PP4=0x0002"
+win.ini,ModuleCompatibility,,"PPPP=0x0002"
+win.ini,ModuleCompatibility,,"PXDSRV2=0x0002"
+win.ini,ModuleCompatibility,,"REVIEWRT=0x0002"
+win.ini,ModuleCompatibility,,"ROULETTE=0x0002"
+win.ini,ModuleCompatibility,,"RRIRJ=0x0002"
+win.ini,ModuleCompatibility,,"RR1=0x0002"
+win.ini,ModuleCompatibility,,"RR2CD=0x0002"
+win.ini,ModuleCompatibility,,"STL_DLG=0x0002"
+win.ini,ModuleCompatibility,,"TECO=0x0001"
+win.ini,ModuleCompatibility,,"TER=0x0002"
+win.ini,ModuleCompatibility,,"TLW0LOC=0x0002"
+win.ini,ModuleCompatibility,,"TMSWIN=0x0002"
+win.ini,ModuleCompatibility,,"USA=0x0002"
+win.ini,ModuleCompatibility,,"VOICE=0x0002"
+win.ini,ModuleCompatibility,,"WFXVIEW=0x0004"
+win.ini,ModuleCompatibility,,"WINFORM=0x0002"
+win.ini,ModuleCompatibility,,"WPWIN61=0x0002"
+win.ini, windows, "load=*", "~SetupTemp~=*",3
+win.ini, windows,, "load="
+win.ini, windows, "~SetupTemp~=*", "load=",3
+win.ini, windows, "run=*", "~SetupTemp1~=*",3
+win.ini, windows,, "run="
+win.ini, windows, "~SetupTemp1~=*", "run=",3
+qtw.ini,Video,,"Optimize=Driver"
+[msbase.delreg]
+HKLM,%KEY_CHKVER%
+HKLM,%KEY_WARNVER%
+HKLM,%KEY_HACKINIS%
+HKLM,%KEY_KNOWNDLLS%
+HKLM,%KEY_KNOWN16%
+HKCR,MSWorks.Sheet.3\Shell\PrintTo
+[toshiba.delreg]
+HKLM,Enum\BIOS\*TOS700C
+HKLM,Enum\BIOS\*TOS7011
+HKLM,Enum\MODEMWAVE
+HKLM,Software\Microsoft\Windows\CurrentVersion\Run,NAPopup
+[msbase.reg]
+HKLM,%KEY_KNOWNDLLS%,DIGSIG,2,DIGSIG.DLL
+HKLM,%KEY_KNOWNDLLS%,KERNEL32,,KERNEL32.DLL
+HKLM,%KEY_KNOWNDLLS%,USER32,,USER32.DLL
+HKLM,%KEY_KNOWNDLLS%,GDI32,,GDI32.DLL
+HKLM,%KEY_KNOWNDLLS%,WOW32,,WOW32.DLL
+HKLM,%KEY_KNOWNDLLS%,WINMM,,WINMM.DLL
+HKLM,%KEY_KNOWNDLLS%,WINNT,,WINNT.DLL
+HKLM,%KEY_KNOWNDLLS%,RPCRT4,,RPCRT4.DLL
+HKLM,%KEY_KNOWNDLLS%,ADVAPI32,,ADVAPI32.DLL
+HKLM,%KEY_KNOWNDLLS%,COMDLG32,,COMDLG32.DLL
+HKLM,%KEY_KNOWNDLLS%,CRTDLL,,CRTDLL.DLL
+HKLM,%KEY_KNOWNDLLS%,SHELL32,,SHELL32.DLL
+HKLM,%KEY_KNOWNDLLS%,SHSCRAP,,SHSCRAP.DLL
+HKLM,%KEY_KNOWNDLLS%,LZ32,,LZ32.DLL
+HKLM,%KEY_KNOWNDLLS%,OLECLI32,,OLECLI32.DLL
+HKLM,%KEY_KNOWNDLLS%,OLESVR32,,OLESVR32.DLL
+HKLM,%KEY_KNOWNDLLS%,VERSION,,VERSION.DLL
+HKLM,%KEY_KNOWNDLLS%,COMCTL32,,COMCTL32.DLL
+HKLM,%KEY_KNOWNDLLS%,MSNP32,,MSNP32.DLL
+HKLM,%KEY_KNOWNDLLS%,NWNP32,,NWNP32.DLL
+HKLM,%KEY_KNOWNDLLS%,MPR,,MPR.DLL
+HKLM,%KEY_KNOWNDLLS%,MPRSERV,,MPRSERV.DLL
+HKLM,%KEY_KNOWNDLLS%,MSSHRUI,,MSSHRUI.DLL
+HKLM,%KEY_KNOWNDLLS%,MSNET32,,MSNET32.DLL
+HKLM,%KEY_KNOWNDLLS%,NWNET32,,NWNET32.DLL
+HKLM,%KEY_KNOWNDLLS%,MSPWL32,,MSPWL32.DLL
+HKLM,%KEY_KNOWNDLLS%,OLE32,,OLE32.DLL
+HKLM,%KEY_KNOWNDLLS%,OLEAUT32,,OLEAUT32.DLL
+HKLM,%KEY_KNOWNDLLS%,OLEDLG,,OLEDLG.DLL
+HKLM,%KEY_KNOWNDLLS%,OLETHK32,,OLETHK32.DLL
+HKLM,%KEY_KNOWNDLLS%,NETBIOS,,NETBIOS.DLL
+HKLM,%KEY_KNOWNDLLS%,MSAB32,,MSAB32.DLL
+HKLM,%KEY_KNOWNDLLS%,NWAB32,,NWAB32.DLL
+HKLM,%KEY_KNOWNDLLS%,SVRAPI,,SVRAPI.DLL
+HKLM,%KEY_KNOWNDLLS%,CHOOSUSR,,CHOOSUSR.DLL
+HKLM,%KEY_KNOWNDLLS%,MSSHRUI,,MSSHRUI.DLL
+HKLM,%KEY_KNOWNDLLS%,SYNCUI,,SYNCUI.DLL
+HKLM,%KEY_KNOWNDLLS%,LINKINFO,,LINKINFO.DLL
+HKLM,%KEY_KNOWNDLLS%,MSVCRT20,,MSVCRT20.DLL
+HKLM,%KEY_KNOWNDLLS%,MSVCRT,,MSVCRT.DLL
+HKLM,%KEY_KNOWNDLLS%,RICHED32,,RICHED32.DLL
+HKLM,%KEY_KNOWNDLLS%,WINSPOOL,,WINSPOOL.DRV
+HKLM,%KEY_KNOWNDLLS%,MFC30,,MFC30.DLL
+HKLM,%KEY_KNOWNDLLS%,MFCUIA32,,MFCUIA32.DLL
+HKLM,%KEY_KNOWNDLLS%,MFCANS32,,MFCANS32.DLL
+HKLM,%KEY_KNOWNDLLS%,NTDLL,,NTDLL.DLL
+HKLM,%KEY_KNOWNDLLS%,RASAPI32,,RASAPI32.DLL
+HKLM,%KEY_KNOWNDLLS%,TAPI32,,TAPI32.DLL
+HKLM,%KEY_KNOWNDLLS%,UMDM32,,UMDM32.DLL
+HKLM,%KEY_KNOWN16%,TOOLHELP.DLL,,TOOLHELP.DLL
+HKLM,%KEY_KNOWN16%,COMPOBJ.DLL,,COMPOBJ.DLL
+HKLM,%KEY_KNOWN16%,STORAGE.DLL,,STORAGE.DLL
+HKLM,%KEY_KNOWN16%,OLE2.DLL,,OLE2.DLL
+HKLM,%KEY_KNOWN16%,OLE2DISP.DLL,,OLE2DISP.DLL
+HKLM,%KEY_KNOWN16%,TYPELIB.DLL,,TYPELIB.DLL
+HKLM,%KEY_KNOWN16%,WIN87EM.DLL,,WIN87EM.DLL
+HKLM,%KEY_KNOWN16%,OLE2NLS.DLL,,OLE2NLS.DLL
+HKLM,%KEY_KNOWN16%,COMMDLG.DLL,,COMMDLG.DLL
+HKLM,%KEY_KNOWN16%,COMMCTRL.DLL,,COMMCTRL.DLL
+HKLM,%KEY_KNOWN16%,LZEXPAND.DLL,,LZEXPAND.DLL
+HKLM,%KEY_KNOWN16%,VER.DLL,,VER.DLL
+HKLM,%KEY_KNOWN16%,OLESVR.DLL,,OLESVR.DLL
+HKLM,%KEY_KNOWN16%,OLECLI.DLL,,OLECLI.DLL
+HKLM,%KEY_KNOWN16%,UNIDRV.DLL,,UNIDRV.DLL
+HKLM,%KEY_KNOWN16%,HPPCL.DRV,,HPPCL.DRV
+HKLM,%KEY_KNOWN16%,FINSTALL.DLL,,FINSTALL.DLL
+HKLM,%KEY_KNOWN16%,WINOA386.MOD,,WINOA386.MOD
+HKLM,%KEY_KNOWN16%,VGAFULL.3GR,,VGAFULL.3GR
+HKLM,%KEY_KNOWN16%,MMSYSTEM.DLL,,MMSYSTEM.DLL
+HKLM,%KEY_KNOWN16%,DIBENG.DLL,,DIBENG.DLL
+HKLM,%KEY_KNOWN16%,SHELL.DLL,,SHELL.DLL
+HKLM,%KEY_KNOWN16%,MSVIDEO.DLL,,MSVIDEO.DLL
+HKLM,%KEY_KNOWN16%,MCIAVI.DRV,,MCIAVI.DRV
+HKLM,System\CurrentControlSet\Control\FileSystem\NoVolTrack,"STAC disk",1,1f,00,cd,13,cd,14,cd,01,cd,03
+HKLM,System\CurrentControlSet\Control\FileSystem\NoVolTrack,"DAK acct disk",1,03,00,50,56,42,41,43,4b,55,50
+HKLM,System\CurrentControlSet\Control\FileSystem\NoVolTrack,"IBM thinkpad disk",1,03,00,49,42,4d,20,35,20,33,79
+HKLM,System\CurrentControlSet\Control\FileSystem\NoVolTrack,"ROMPAQ flash disk",1,03,00,4d,53,44,4f,53,35,33,79
+HKLM,System\CurrentControlSet\Control\FileSystem\NoVolTrack,"ROMPAQ diag disk",1,03,00,4d,53,44,4f,53,35,33,7a
+HKLM,System\CurrentControlSet\Control\FileSystem\NoVolTrack,"IBM flash disk",1,03,00,49,42,4d,20,35,20,33,66
+HKLM,System\CurrentControlSet\Control\FileSystem,AsyncFileCommit,1,0
+HKLM,%KEY_DOSOPTS%\DOSSettings,,,
+HKLM,%KEY_DOSOPTS%\DOSSettings,Flags,1,07,00,00,00
+HKLM,%KEY_DOSOPTS%\DOSSettings,Order,1,00,00,00,09
+HKLM,%KEY_DOSOPTS%\DOSSettings,"Config.Sys",,"DOS=HIGH,UMB"
+HKLM,%KEY_DOSOPTS%\Himem,,,
+HKLM,%KEY_DOSOPTS%\Himem,Flags,1,07,00,00,00
+HKLM,%KEY_DOSOPTS%\Himem,Order,1,00,00,00,10
+HKLM,%KEY_DOSOPTS%\Himem,"Config.Sys",,"Device=%%WINBOOTDIR%%\Himem.Sys"
+HKLM,%KEY_DOSOPTS%\EMS,,,"%EMS_DESC%"
+HKLM,%KEY_DOSOPTS%\EMS,TipText,,"%EMS_TIP_DESC%"
+HKLM,%KEY_DOSOPTS%\EMS,Flags,1,1B,00,00,00
+HKLM,%KEY_DOSOPTS%\EMS,Order,1,00,00,00,11
+HKLM,%KEY_DOSOPTS%\EMS,StdOption,1,02,00,00,00
+HKLM,%KEY_DOSOPTS%\EMS,"Config.Sys",,"DeviceHigh=%%WINDIR%%\EMM386.Exe"
+HKLM,%KEY_DOSOPTS%\Mouse,,,"%Mouse_DESC%"
+HKLM,%KEY_DOSOPTS%\Mouse,TipText,,"%Mouse_Tip_DESC%"
+HKLM,%KEY_DOSOPTS%\Mouse,Flags,1,21,00,00,00
+HKLM,%KEY_DOSOPTS%\Mouse,Order,1,00,00,00,12
+HKLM,%KEY_DOSOPTS%\Mouse,StdOption,1,01,00,00,00
+HKLM,%KEY_DOSOPTS%\Smartdrv,,,"%Cache_DESC%"
+HKLM,%KEY_DOSOPTS%\Smartdrv,TipText,,"%Cache_Tip_DESC%"
+HKLM,%KEY_DOSOPTS%\Smartdrv,Flags,1,02,00,00,00
+HKLM,%KEY_DOSOPTS%\Smartdrv,Order,1,00,00,00,13
+HKLM,%KEY_DOSOPTS%\Smartdrv,"Autoexec.Bat",,"LoadHigh %%WINDIR%%\SmartDrv"
+HKLM,%KEY_DOSOPTS%\Doskey,,,"%Doskey_DESC%"
+HKLM,%KEY_DOSOPTS%\Doskey,TipText,,"%Doskey_Tip_DESC%"
+HKLM,%KEY_DOSOPTS%\Doskey,Flags,1,02,00,00,00
+HKLM,%KEY_DOSOPTS%\Doskey,Order,1,00,00,00,14
+HKLM,%KEY_DOSOPTS%\Doskey,"Autoexec.Bat",,"LoadHigh %%WINDIR%%\Command\DOSKey"
+HKLM,%KEY_DOSOPTS%\Lock,,,"%DirectAcc_DESC%"
+HKLM,%KEY_DOSOPTS%\Lock,TipText,,"%DA_Tip_DESC%"
+HKLM,%KEY_DOSOPTS%\Lock,Flags,1,02,00,00,00
+HKLM,%KEY_DOSOPTS%\Lock,Order,1,00,00,00,15
+HKLM,%KEY_DOSOPTS%\Lock,StdOption,1,10,00,00,00
+HKLM,%KEY_DOSOPTS%\Lock,"Autoexec.Bat",,"Lock"
+HKLM,%KEY_DOSOPTS%\Net,,,"%Net_DESC%"
+HKLM,%KEY_DOSOPTS%\Net,TipText,,"%Net_Tip_DESC%"
+HKLM,%KEY_DOSOPTS%\Net,Flags,1,00,00,00,00
+HKLM,%KEY_DOSOPTS%\Net,Order,1,00,00,00,16
+HKLM,%KEY_DOSOPTS%\Net,StdOption,1,08,00,00,00
+HKLM,%KEY_DOSOPTS%\CD-ROM,,,"%CD_DESC%"
+HKLM,%KEY_DOSOPTS%\CD-ROM,TipText,,"%CD_Tip_DESC%"
+HKLM,%KEY_DOSOPTS%\CD-ROM,Flags,1,00,00,00,00
+HKLM,%KEY_DOSOPTS%\CD-ROM,Order,1,00,00,00,17
+HKLM,%KEY_DOSOPTS%\CD-ROM,StdOption,1,04,00,00,00
+HKLM,%KEY_DOSOPTS%\Vesa,,,"%Vesa_DESC%"
+HKLM,%KEY_DOSOPTS%\Vesa,TipText,,"%Vesa_Tip_DESC%"
+HKLM,%KEY_DOSOPTS%\Vesa,Flags,1,00,00,00,00
+HKLM,%KEY_DOSOPTS%\Vesa,Order,1,00,00,00,18
+HKLM,%KEY_DOSOPTS%\Vesa,StdOption,1,40,00,00,00
+HKLM,%KEY_HACKINIS%,BS94.INI,,"OPTIONS$MENUPATTERN$0"
+HKLM,%KEY_HACKINIS%,WIN.INI,,"COMPATIBILITY$INSTALL$0x00400000"
+HKLM,%KEY_HACKINIS%,QTW.INI,,"Video$Optimize$Driver"
+HKLM,SYSTEM\CurrentControlSet\Control\Shutdown,SetupProgramRan,1,0x02
+HKLM,SYSTEM\CurrentControlSet\Control\Shutdown,FastReboot,,0
+HKLM,Software\Microsoft\Windows\CurrentVersion,ProgramFilesDir,,"%24%\%Program_Files%"
+HKLM,Software\Microsoft\Windows\CurrentVersion,CommonFilesDir,,"%24%\%Program_Files%\%Common_Files%"
+HKLM,%KEY_CFGMGR%,DeepSleep,65537,1
+[msbase_win_del]
+cwc_ccc.ini
+[msbase_inf_del]
+rfmfkbd.inf
+ideatapi.inf
+vnulld.inf
+acerhid.inf
+[msbase_cpqdos_del]
+loadall.bat
+saveall.bat
+diskmakr.exe
+[msbase_cpq_del]
+audio.dll
+audio.hlp
+cpqcm.sys
+cpqcomm.hlp
+cpqcommm.dll
+cpqevent.386
+cpqevent.exe
+cpqsys.dll
+cpumem.dll
+cpumem.hlp
+csw.exe
+csw.hlp
+cswaudio.dll
+cswaudio.hlp
+cswcomm.dll
+cswcomm.hlp
+cswcomm.hlp
+cswcpu.dll
+cswcpu.hlp
+cswinput.dll
+cswinput.hlp
+cswisa.dll
+cswisa.hlp
+cswpci.dll
+cswpci.hlp
+cswpcmci.dll
+cswpcmci.hlp
+cswres.dll
+cswstor.dll
+cswstor.hlp
+cswsys.dll
+cswvideo.dll
+cswvideo.dll
+cswvideo.hlp
+input.dll
+input.hlp
+pcmcia.dll
+pcmcia.hlp
+ssmgr.exe
+sschk.exe
+sscpy.exe
+ssrecov.exe
+storage.dll
+storage.hlp
+video.dll
+video.hlp
+wincpqsu.exe
+wincpqsu.hlp
+[SetupWin31FileSys]
+UpdateCfgSys = Win31FileSysOff.cfg
+UpdateAutoBat= Win31FileSysOff.auto
+[SetupNoWin31FileSysCB]
+UpdateCfgSys = Win31FileSysOff.cfg
+UpdateAutoBat= Win31FileSysOff.auto
+[SetupNoWin31FileSys]
+UpdateCfgSys = Win31FileSysOff.cfg
+UpdateAutoBat= Win31FileSysOff.auto
+[Win31FileSysOff.ini]
+[Win31FileSysOff.reg]
+HKLM, System\CurrentControlSet\Control\FileSystem,Win31FileSystem,1,0
+[Win31FileSysOff.cfg]
+DevDelete = image.exe     
+DevDelete = ndd.exe       
+[Win31FileSysOff.auto]
+CmdDelete = image        
+CmdDelete = ndd          
+CmdNeedLock=ps1pfile     
+CmdNeedLock=ibmpfile     
+[Strings]
+KEY_KNOWNDLLS     = "SYSTEM\CurrentControlSet\Control\SessionManager\KnownDLLs"
+KEY_KNOWN16       = "SYSTEM\CurrentControlSet\Control\SessionManager\Known16DLLs"
+KEY_CHKVER        = "SYSTEM\CurrentControlSet\Control\SessionManager\CheckVerDLLs"
+KEY_WARNVER       = "SYSTEM\CurrentControlSet\Control\SessionManager\WarnVerDLLs"
+KEY_HACKINIS      = "SYSTEM\CurrentControlSet\Control\SessionManager\HackIniFiles"
+KEY_DOSOPTS       = "Software\Microsoft\Windows\CurrentVersion\MS-DOSOptions"
+KEY_CFGMGR        = "System\CurrentControlSet\Services\VxD\CONFIGMG"
+EMS_DESC        = "Expanded Memory (EMS)"
+EMS_TIP_DESC    = "Loads the EMM386 driver to provide expanded memory and upper memory blocks (UMBs)."
+Mouse_DESC      = "Mouse"
+Mouse_Tip_DESC  = "Provides mouse support for MS-DOS-based programs."
+Cache_DESC      = "Disk Cache"
+Cache_Tip_DESC  = "Loads the SmartDrv disk cache program to improve disk I/O performance."
+Doskey_DESC     = "MS-DOS Command Line Editor (Doskey)"
+Doskey_Tip_DESC = "Provides convenient command-line editing and recall functions."
+DirectAcc_DESC  = "Direct Disk Access"
+DA_Tip_DESC     = "Enables MS-DOS-based programs to directly modify disk data structures."
+Net_DESC        = "Network"
+Net_Tip_DESC    = "Enables MS-DOS-based programs to connect to network drives and printers."
+CD_DESC         = "CD-ROM"
+CD_Tip_DESC     = "Enables MS-DOS-based programs to access CD-ROM drives."
+Vesa_DESC       = "Vesa Display Driver"
+Vesa_Tip_DESC   = "Enables MS-DOS-based programs access to advanced graphics capabilities."
+Program_Files   = "Program Files"
+Common_Files    = "Common Files"

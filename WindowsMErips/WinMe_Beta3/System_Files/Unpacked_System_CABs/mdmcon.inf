@@ -1,0 +1,86 @@
+[Version]
+Signature="$CHICAGO$"
+Class=Modem
+ClassGUID={4D36E96D-E325-11CE-BFC1-08002BE10318}
+Provider=%String0%
+DriverVer=03/29/2000
+[ControlFlags]
+ExcludeFromSelect=WDM_MODEM\CONX01MDM
+ExcludeFromSelect=WDM_MODEM\CONX02MDM
+ExcludeFromSelect=WDM_MODEM\CONX03MDM
+ExcludeFromSelect=WDM_MODEM\CONX04MDM
+ExcludeFromSelect=WDM_MODEM\CONX05MDM
+ExcludeFromSelect=WDM_MODEM\CONX06MDM
+ExcludeFromSelect=WDM_MODEM\CONX07MDM
+ExcludeFromSelect=WDM_MODEM\CONX08MDM
+ExcludeFromSelect=WDM_MODEM\CONX09MDM
+[Manufacturer]
+%String0%=Microsoft
+%String0%=Conexant
+[Conexant]
+%CISModem% =  Glob01, WDM_MODEM\CONX01MDM
+%AZTModem3%  = Glob02, WDM_MODEM\CONX02MDM            
+%AZTModem7%  = Glob03, WDM_MODEM\CONX03MDM            
+%AZTModem9%  = Glob09, WDM_MODEM\CONX09MDM            
+%SupModem% =  Glob04, WDM_MODEM\CONX04MDM		
+%GVCModem% =  Glob05, WDM_MODEM\CONX05MDM		
+%HCFModem%  = Glob06,WDM_MODEM\CONX06MDM
+%HCFModem%  = Glob07, WDM_MODEM\CONX07MDM
+%ELSA1% = Glob08, WDM_MODEM\CONX08MDM
+[Glob01]
+include=mdmgl011.inf,mdmgl015.inf
+AddReg=mdmgl011.Basic,mdmgl011.AdaptiveAnswer,mdmgl011.Modem_HW,mdmgl011.OEMCIS,mdmgl011.Modem_HWCIS,mdmgl011.CountryCIS,mdmgl015.CountryCIS
+[Glob02]
+Include=mdmgl011.inf
+AddReg=mdmgl011.Basic,mdmgl011.AdaptiveAnswer,mdmgl011.Modem_HW,mdmgl011.OEM, mdmgl011.Country
+[Glob03]
+include=mdmgl011.inf
+AddReg=mdmgl011.Basic,mdmgl011.AdaptiveAnswer, mdmgl011.Modem_HW,mdmgl011.OEM,mdmgl011.Country
+[Glob04]
+include=mdmgl011.inf,mdmgl016.inf,mdmgl017.inf
+AddReg=mdmgl011.Basic,mdmgl011.AdaptiveAnswer,mdmgl011.Modem_HW,mdmgl016.OEMDI,mdmgl016.Modem_HWDI,mdmgl016.CountryDI,mdmgl017.CountryDI
+[Glob05]
+include=mdmgl011.inf,mdmgl018.inf,mdmgl019.inf
+AddReg=mdmgl011.Basic,mdmgl011.AdaptiveAnswer,mdmgl011.Modem_HW,mdmgl018.OEMGVC,mdmgl019.Modem_HWGVC,mdmgl018.CountryGVC,mdmgl019.CountryGVC
+[Glob06]
+include=mdmgl011.inf,mdmgl019.inf
+AddReg=mdmgl011.Basic, mdmgl011.AdaptiveAnswer,mdmgl011.Modem_HW, mdmgl019.OEMSony, mdmgl019.CountrySony
+[Glob07]
+Include=mdmgl011.inf
+AddReg=mdmgl011.Basic,mdmgl011.AdaptiveAnswer, mdmgl011.Modem_HW, mdmgl011.OEM, mdmgl011.Country
+[Glob08]
+include=mdmgl011.inf
+AddReg=mdmgl011.Basic,mdmgl011.AdaptiveAnswer, mdmgl011.Modem_HW, mdmgl011.OEM, mdmgl011.Country
+[Glob09]
+Include=mdmgl011.inf
+AddReg=mdmgl011.Basic,mdmgl011.AdaptiveAnswer,mdmgl011.Modem_HW,mdmgl011.OEM, mdmgl011.Country
+[Strings]
+String0 	= "Microsoft"
+CISModem	= "CIS 5614 International series V.90 Modem"
+Author 		= "Microsoft"
+ServiceName 	= "Winacpci"
+Winacpci_root   = "SYSTEM\CurrentControlSet\Services\Winacpci"
+Mfg 		= "Conexant"
+HCFModem 	= "HCF 56K PCI Modem"
+OEM_STRING 	= "HCF 56K PCI Modem"
+GMI_Value	= "Rockwell"				
+GMM_Value	= "HCF V.90/56K Data,Fax PCI Modem" 	
+GMR_Value	= "1.0"					
+GOI_Value	= ""					
+GSN_Value	= ""					
+FMI_Value	= "Rockwell"				
+FMM_Value	= "HCF V.90/56K Data,Fax PCI Modem"	
+FMR_Value	= "1.0"					
+CIS      	= "CIS"
+AZT      	= "Aztech Systems"
+SUP     	= "Diamond Multimedia"
+SupModem	= "SupraExpress 56i PRO"
+GVC		= "GVC"
+GVCModem	= "GVC 1156IV+ International series V.90 Modem"
+AZTModem3  	= "MDP3858V-U Data Fax Modem"
+AZTModem7  	= "MDP3858-U Data Fax Modem"
+AZTModem9       = "MDP3900V-U Data Fax Modem"
+SonyModem   	= "Rockwell 56k PCI Modem"
+Sony        	= "Sony"
+ELSA		= "ELSA GmbH"
+ELSA1           = "ELSA MicroLink 56K PCI Modem"

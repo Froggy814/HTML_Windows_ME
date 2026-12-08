@@ -1,0 +1,104 @@
+       ----------------------------------------------
+             Microsoft Windows Millennium Edition
+          README for Internet Printing Protocol (IPP)
+                          March 2000           
+       ----------------------------------------------
+
+         (c) Copyright Microsoft Corporation, 2000
+
+
+This document provides complementary or late-breaking 
+information to supplement the Microsoft Windows Millennium 
+Edition (Windows ME) documentation.
+
+
+------------------------
+HOW TO USE THIS DOCUMENT
+------------------------
+
+To view IPP CD Text.txt on-screen in Notepad, maximize the 
+Notepad window.
+
+To print IPP CD Text.txt, open it in Notepad or another word 
+processor, and then on the File menu, click Print.
+
+
+--------
+CONTENTS
+--------
+
+PRINTING WITH INTERNET PRINTING PROTOCOL
+
+INSTALLING THE INTERNET PRINTING PROTOCOL CLIENT
+
+USING THE INTERNET PRINTING PROTOCOL CLIENT
+
+
+========================================
+PRINTING WITH INTERNET PRINTING PROTOCOL
+========================================
+
+If you want to install an Internet Printing Protocol (IPP) 
+client, it is available from the Add-Ons folder of the 
+Windows ME CD. 
+
+The IPP client supports the industry-standard IPP 1.0 protocol 
+and allows you to print over the Internet. With the IPP client, 
+your computer running Windows ME can print to any IPP-enabled 
+printer or to a printer running on a Windows 2000 print server 
+over the Internet. 
+
+The Microsoft IPP 1.0 client uses standard Internet protocols 
+(HTTP on TCP port 80), so you do not have to change your proxy 
+or firewall configuration. If you can browse to the print server, 
+you can also use IPP to print to it.
+
+
+================================================
+INSTALLING THE INTERNET PRINTING PROTOCOL CLIENT
+================================================
+
+To install the IPP client:
+
+1. Double-click IPPClient.exe.
+
+2. Click OK to restart your computer.
+
+
+===========================================
+USING THE INTERNET PRINTING PROTOCOL CLIENT
+===========================================
+
+You can connect to a printer through IPP in two ways:
+
+To connect from a browser:
+
+1. In your browser, go to the URL of the printer you want 
+   to connect to. 
+
+   If you are connecting to a printer on a Windows 2000 print 
+   server, you can go to http://servername/printers to browse 
+   through a list of all the printers on that server, then 
+   click the name of the printer you want to connect to.
+
+2. Under Printer Actions, click Connect.
+
+
+To connect from the Add Printer wizard:
+
+1. Click Start, point to Settings, and then click Printers.
+
+2. Click Add Printer, and then click Next.
+
+3. Click Network Printer, and then click Next.
+
+4. Type the URL of the printer (for example, 
+   http://servername/printers/myprinter), and then click Next.
+
+5. Select the manufacturer and model of the printer you are 
+   connecting to, and then click Next.
+
+6 Click Yes to print a test page if desired, and then click 
+  Next.
+
+7. Click Finish.

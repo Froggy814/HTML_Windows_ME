@@ -1,0 +1,745 @@
+*PPD-Adobe: "4.3"
+*% EFXJX404.spd: Simplified form of EFXJX404.ppd
+*PCFileName: "EFXJX404.PPD"
+*LanguageEncoding: ISOLatin1
+*Product: "(Fiery XJ DocuColor 40)"
+*PSVersion: "(2017.103) 1"
+*ModelName: "Fiery XJ DocuColor 40 Color Server v2017.103"
+*ShortNickName: "Xerox DocuColor40 with XJ+4.2"
+*NickName: "Fiery XJ DocuColor 40 Color Server v2017.103"
+*UIConstraints: *Slipsheet True *InputSlot Tray3
+*UIConstraints: *InputSlot Tray3 *Slipsheet True
+*UIConstraints: *Sorter True *Slipsheet True
+*UIConstraints: *Slipsheet True *Sorter True
+*UIConstraints: *MediaType Thick *InputSlot Tray1
+*UIConstraints: *MediaType Transparent *InputSlot Tray1
+*UIConstraints: *MediaType Interleaved *InputSlot Tray1
+*UIConstraints: *MediaType Film *InputSlot Tray1
+*UIConstraints: *MediaType Thick *InputSlot Tray2
+*UIConstraints: *MediaType Transparent *InputSlot Tray2
+*UIConstraints: *MediaType Interleaved *InputSlot Tray2
+*UIConstraints: *MediaType Film *InputSlot Tray2
+*UIConstraints: *MediaType Thick *InputSlot Tray3
+*UIConstraints: *MediaType Transparent *InputSlot Tray3
+*UIConstraints: *MediaType Interleaved *InputSlot Tray3
+*UIConstraints: *MediaType Film *InputSlot Tray3
+*UIConstraints: *MediaType Transparent *EFDuplex True
+*UIConstraints: *MediaType Interleaved *EFDuplex True
+*UIConstraints: *MediaType Film *EFDuplex True
+*UIConstraints: *EFDuplex True *MediaType Transparent
+*UIConstraints: *EFDuplex True *MediaType Interleaved
+*UIConstraints: *EFDuplex True *MediaType Film
+*UIConstraints: *MediaType Transparent *EFTumble True
+*UIConstraints: *EFTumble True *MediaType Transparent
+*UIConstraints: *MediaType Transparent *EFTumble False
+*UIConstraints: *EFTumble False *MediaType Transparent
+*UIConstraints: *EFDuplex False *EFTumble False
+*UIConstraints: *EFTumble False *EFDuplex False 
+*UIConstraints: *EFDuplex False *EFTumble True
+*UIConstraints: *EFTumble True *EFDuplex False 
+*FreeVM: "16632226"
+*VMOption None/Standard: "16632226"
+*LanguageLevel: "2"
+*ColorDevice: True
+*ScreenFreq: "100"
+*ScreenAngle: "50"
+*Password: "0"
+*ExitServer: "
+   count 0 eq
+   { false } { true exch startjob } ifelse
+   not { (WARNING: Cannot modify initial VM.) =
+            (Missing or invalid password.) =
+            (Please contact the author of this software.) = flush quit
+          } if
+"
+*End
+*DefaultResolution: 400dpi
+*?Resolution: "
+save
+  initgraphics
+  0 0 moveto currentpoint matrix defaultmatrix transform
+  0 72 lineto currentpoint matrix defaultmatrix transform
+  3 -1 roll sub dup mul
+  3 1 roll exch sub dup mul
+  add sqrt round cvi
+  (          ) cvs print (dpi) = flush
+restore
+"
+*End
+*OrderDependency: 70.0 AnySetup *EFPrange
+*OrderDependency: 80.0 AnySetup *EFScale
+*OrderDependency: 05.0 AnySetup *FRAME_MODE
+*OpenUI *EFCompression/Compression    :PickOne
+*OrderDependency: 05.0 AnySetup *EFCompression
+*DefaultEFCompression: SCDefault
+*EFCompression SCDefault/Printer's Default: ""
+*EFCompression False/Off: "(setrendertype ADOBE) 128 string 
+	/EFI_CODEV /ProcSet findresource /externalcommand get exec pop pop
+	(setpackingmode PLANAR) 128 string 
+	/EFI_CODEV /ProcSet findresource /externalcommand get exec pop pop
+	<<>>setpagedevice"
+*End
+*EFCompression True/On: "(setrendertype AREND) 128 string 
+	/EFI_CODEV /ProcSet findresource /externalcommand get exec pop pop
+	(setpackingmode INTERLEAVED) 128 string 
+	/EFI_CODEV /ProcSet findresource /externalcommand get exec pop pop
+	<<>>setpagedevice"
+*End
+*?EFCompression: "(True) = flush"
+*CloseUI: *EFCompression
+*OpenUI *OutputOrder/Page Order    :PickOne
+*OrderDependency: 12.0 AnySetup *OutputOrder
+*DefaultOutputOrder: Normal
+*OutputOrder Normal/Forward:" userdict /XJXsetprintorder known 
+	{ 0 XJXsetprintorder } 
+	{ (printerinfo PrintOrder 0) =string 
+		FieryXJdict /ExtCmdGetExec get exec { pop } if } ifelse  "
+*End
+*OutputOrder Reverse/Reverse:" userdict /XJXsetprintorder known 
+	{ 1 XJXsetprintorder } 
+	{ (printerinfo PrintOrder 1) =string 
+		FieryXJdict /ExtCmdGetExec get exec { pop } if } ifelse  "
+*End
+*CloseUI: *OutputOrder
+*OpenUI *EFDuplex/Duplex    :Boolean
+*OrderDependency: 50.0 AnySetup *EFDuplex
+*DefaultEFDuplex: False
+*EFDuplex True/On: " << /Duplex true /Policies << /Duplex 0 >>  >> setpagedevice"
+*EFDuplex False/Off: "<< /Duplex false /Policies << /Duplex 1 >> >> setpagedevice"
+*?EFDuplex: "{currentpagedevice /Duplex get } stopped { (False) } 
+	     { {(True)} {(False)} ifelse } ifelse = flush"
+*End
+*CloseUI: *EFDuplex
+*OpenUI *EFTumble/Page Turn    :PickOne
+*OrderDependency: 50.0 AnySetup *EFTumble
+*DefaultEFTumble: None
+*EFTumble None/None: ""
+*EFTumble False/Top-Top: " << /Tumble false >> setpagedevice "
+*EFTumble True/Top-Bottom: " << /Tumble true >> setpagedevice "
+*?EFTumble: "{currentpagedevice /Tumble get } stopped { (False) } 
+	     { {(True)} {(False)} ifelse } ifelse = flush"
+*End
+*CloseUI: *EFTumble
+*OpenUI *Collate/Collation    : Boolean
+*OrderDependency: 50.0 AnySetup *Collate
+*DefaultCollate: True
+*Collate True/Collated:    "<< /Collate true>> setpagedevice"
+*Collate False/Uncollated: "<< /Collate false>> setpagedevice"
+*?Collate: "{currentpagedevice /Collate get } stopped { (False) } 
+	     { {(True)} {(False)} ifelse } ifelse = flush"
+*End
+*CloseUI: *Collate
+*OpenUI *Slipsheet/Slip Sheet    :Boolean
+*OrderDependency: 12.0 AnySetup *Slipsheet
+*DefaultSlipsheet: False
+*Slipsheet True/On:" userdict /XJXsetSlipSheet known 
+	{ 1 XJXsetSlipSheet } 
+	{ (printerinfo SlipSheet 1) =string 
+		FieryXJdict /ExtCmdGetExec get exec { pop } if } ifelse  "
+*End
+*Slipsheet False/Off:" userdict /XJXsetSlipSheet known 
+	{ 0 XJXsetSlipSheet } 
+	{ (printerinfo SlipSheet 0) =string 
+		FieryXJdict /ExtCmdGetExec get exec { pop } if } ifelse  "
+*End
+*CloseUI: *Slipsheet
+*OpenUI *Sorter/Sorter    :PickOne
+*OrderDependency: 40.0 AnySetup *Sorter
+*DefaultSorter: SFDefault
+*Sorter SFDefault/Printer's Default: ""
+*Sorter True/On: "(printerinfo sortmode 1) =string
+		FieryXJdict /ExtCmdGetExec get exec { pop } if "
+*End
+*Sorter False/Off: "(printerinfo sortmode 0) =string
+		FieryXJdict /ExtCmdGetExec get exec { pop } if "
+*End
+*CloseUI: *Sorter
+*OpenUI *EFStapler/Stapler    :PickOne
+*OrderDependency: 40.0 AnySetup *EFStapler
+*DefaultEFStapler: Off
+*EFStapler Off/Off: "(printerinfo staplemode 0) =string
+		FieryXJdict /ExtCmdGetExec get exec { pop } if "
+*End
+*EFStapler On/On: "(printerinfo staplemode 1) =string
+		FieryXJdict /ExtCmdGetExec get exec { pop } if "
+*End
+*CloseUI: *EFStapler
+*OpenUI *EFCopierMode/Copier Mode    :PickOne
+*OrderDependency: 40.0 AnySetup *EFCopierMode
+*DefaultEFCopierMode: TextInh
+*EFCopierMode TextInh/Text Enhancement: " userdict /XJXsetmapmode known 
+	{ 2 XJXsetmapmode } 
+	{ (printerinfo setmapmode 2) =string 
+		FieryXJdict /ExtCmdGetExec get exec { pop } if } ifelse "
+*End
+*EFCopierMode Photo/Photo: " userdict /XJXsetmapmode known 
+	{ 0 XJXsetmapmode } 
+	{ (printerinfo setmapmode 0) =string 
+		FieryXJdict /ExtCmdGetExec get exec { pop } if } ifelse "
+*End
+*EFCopierMode Map/Map: " userdict /XJXsetmapmode known
+	{ 1 XJXsetmapmode } 
+	{ (printerinfo setmapmode 1) =string 
+		FieryXJdict /ExtCmdGetExec get exec { pop } if } ifelse "
+*End
+*CloseUI: *EFCopierMode
+*OpenUI *EFColorModel/Color Mode    :PickOne
+*OrderDependency: 15.0 AnySetup *EFColorModel 
+*DefaultEFColorModel: CMYK
+*EFColorModel CMYK/CMYK: " userdict /setcolorbundle known 
+	{ << /ColorMode /CMYK >> setcolorbundle }
+	{ << /ProcessColorModel /DeviceCMYK >> setpagedevice } ifelse "
+*End
+*EFColorModel Gray/Grayscale: " userdict /setcolorbundle known
+	{ << /ColorMode /Grayscale /Compression /Disabled >> setcolorbundle }
+	{ << /ProcessColorModel /DeviceGray >> setpagedevice } ifelse "
+*End
+*?EFColorModel: " currentpagedevice /ProcessColorModel get /DeviceCMYK eq {(CMYK)}{(Gray)} ifelse == "
+*CloseUI: *EFColorModel
+*OpenUI *EFOverprint/Combine Separations    :Boolean
+*OrderDependency: 40.0 AnySetup *EFOverprint
+*DefaultEFOverprint: False
+*EFOverprint True/On: " userdict /XJXsetoverprint known 
+	{ 1 XJXsetoverprint } 
+	{ (printerinfo overprint 1) =string 
+		FieryXJdict /ExtCmdGetExec get exec { pop } if } ifelse 
+		 userdict /setcolorbundle known
+	{ << /ColorMode /Grayscale /Compression /Disabled >> setcolorbundle }
+	{ << /ProcessColorModel /DeviceGray >> setpagedevice } ifelse "
+*End
+*EFOverprint False/Off: " userdict /XJXsetoverprint known 
+	{ 0 XJXsetoverprint } 
+	{ (printerinfo overprint 0) =string 
+		FieryXJdict /ExtCmdGetExec get exec { pop } if } ifelse "
+*End
+*CloseUI: *EFOverprint
+*OrderDependency: 20.0 AnySetup *DEFPAPERSIZE
+*OrderDependency: 25.0 AnySetup *CONVPAPERSIZE
+*OrderDependency: 30.0 AnySetup *COVPGATEND
+*OrderDependency: 35.0 AnySetup *COURIERSUBST
+*OrderDependency: 40.0 AnySetup *PSERROR
+*OrderDependency: 20.0 AnySetup *USEBYPASSTRAY
+*OrderDependency: 21.0 AnySetup *DefChkHPBlack
+*OpenUI *MediaType/Media Type    :PickOne
+*OrderDependency: 50.0 AnySetup *MediaType
+*DefaultMediaType: Plain
+*MediaType Plain/Plain Paper: " userdict /setcolorbundle known
+	{ << /MediaType /Plain >> setcolorbundle 1 XJXsetmediatype } if"
+*End
+*MediaType Thick/Thick Paper:  " userdict /setcolorbundle known
+	{ << /MediaType /Thick >> setcolorbundle 2 XJXsetmediatype } if"
+*End
+*MediaType Transparent/Transparency: " userdict /setcolorbundle known
+	{ << /MediaType /Transparent >> setcolorbundle 3 XJXsetmediatype } if"
+*End
+*MediaType Interleaved/Interleaved: " userdict /setcolorbundle known
+	{ << /MediaType /Interleaved >> setcolorbundle 4 XJXsetmediatype  } if"
+*End
+*MediaType Film/Opaque Film:	" userdict /setcolorbundle known
+	{ << /MediaType /Film >> setcolorbundle 5 XJXsetmediatype } if"
+*End
+*?MediaType: " userdict /setcolorbundle known { 
+	currentcolorbundle /MediaType get =string cvs == } if"
+*End
+*CloseUI: *MediaType
+*OpenUI *EFColorRendDict/Rendering Style    :PickOne
+*OrderDependency: 60.0 AnySetup *EFColorRendDict
+*DefaultEFColorRendDict: Photographic
+*EFColorRendDict Photographic/Photographic: " userdict /setcolorbundle known
+	{ << /ColorRendering /Photographic >> setcolorbundle }
+  	{ /DefaultColorRendering 
+	   currentpagedevice /DeviceRenderingInfo 
+	   		get /ValuesPerColorComponent get 2 eq 
+   	   { /HTPreferredColorRendering } { /PreferredColorRendering } ifelse
+   		/ColorRendering findresource
+    	 /ColorRendering defineresource setcolorrendering
+	} ifelse "
+*End
+*EFColorRendDict Presentation/Presentation: " userdict /setcolorbundle known
+	{ << /ColorRendering /Presentation >> setcolorbundle }
+	{ /DefaultColorRendering 
+	   currentpagedevice /DeviceRenderingInfo 
+	   		get /ValuesPerColorComponent get 2 eq 
+   	   { /HTBusinessColorRendering } { /BusinessColorRendering } ifelse
+   	    /ColorRendering findresource
+    	 /ColorRendering defineresource setcolorrendering
+    } ifelse "
+*End
+*EFColorRendDict Monitor/Monitor: " userdict /setcolorbundle known
+	{ << /ColorRendering /Monitor >> setcolorbundle }
+	{ /DefaultColorRendering 
+	   currentpagedevice /DeviceRenderingInfo 
+	   		get /ValuesPerColorComponent get 2 eq 
+   	   { /HTMonitorColorRendering } { /MonitorColorRendering } ifelse
+   	    /ColorRendering findresource
+    	 /ColorRendering defineresource setcolorrendering
+    } ifelse "
+*End
+*EFColorRendDict Solid/Solid Color: " userdict /setcolorbundle known
+	{ << /ColorRendering /Solid >> setcolorbundle }
+	{ /DefaultColorRendering 
+	   currentpagedevice /DeviceRenderingInfo 
+	   		get /ValuesPerColorComponent get 2 eq 
+   	   { /HTColorimetricColorRendering } { /ColorimetricColorRendering } ifelse
+   	    /ColorRendering findresource
+    	 /ColorRendering defineresource setcolorrendering
+    } ifelse "
+*End
+*?EFColorRendDict: " userdict /setcolorbundle known
+	{ currentcolorbundle /ColorRendering get =string cvs == } if "
+*End
+*EFColorRendDict None/None: ""
+*CloseUI: *EFColorRendDict
+*OpenUI *EFBrightness/Brightness    :PickOne
+*OrderDependency: 55.0 AnySetup *EFBrightness
+*DefaultEFBrightness: 00.00
+*EFBrightness +0.24/85%  Lightest: " {dup 180 mul sin 0.15 mul add } bind
+	userdict /ColorAdjust known 
+	{  dup dup dup ColorAdjust /coloradjust get exec }
+	{  { /Dummy1 exec /Dummy2 exec } bind dup 2 currenttransfer put
+	   dup 0 4 -1 roll put settransfer } ifelse "
+*End
+*EFBrightness +0.16/90%  Lighter: 	" {dup 180  mul sin 0.10 mul add } bind
+	userdict /ColorAdjust known 
+	{  dup dup dup ColorAdjust /coloradjust get exec }
+	{  { /Dummy1 exec /Dummy2 exec } bind dup 2 currenttransfer put
+	   dup 0 4 -1 roll put settransfer } ifelse "
+*End
+*EFBrightness +0.08/95%  Light: 	" {dup 180  mul sin 0.05 mul add } bind
+	userdict /ColorAdjust known 
+	{  dup dup dup ColorAdjust /coloradjust get exec }
+	{  { /Dummy1 exec /Dummy2 exec } bind dup 2 currenttransfer put
+	   dup 0 4 -1 roll put settransfer } ifelse "
+*End
+*EFBrightness 00.00/100% Normal: 	" {} settransfer "
+*EFBrightness -0.08/105% Dark: 	" {dup 180  mul sin -0.05 mul add } bind
+	userdict /ColorAdjust known 
+	{  dup dup dup ColorAdjust /coloradjust get exec }
+	{  { /Dummy1 exec /Dummy2 exec } bind dup 2 currenttransfer put
+	   dup 0 4 -1 roll put settransfer } ifelse "
+*End
+*EFBrightness -0.16/110% Darker: 	" {dup 180  mul sin -0.10 mul add } bind
+	userdict /ColorAdjust known 
+	{  dup dup dup ColorAdjust /coloradjust get exec }
+	{  { /Dummy1 exec /Dummy2 exec } bind dup 2 currenttransfer put
+	   dup 0 4 -1 roll put settransfer } ifelse "
+*End
+*EFBrightness -0.24/115% Darkest:	" {dup 180  mul sin -0.15 mul add } bind
+	userdict /ColorAdjust known 
+	{  dup dup dup ColorAdjust /coloradjust get exec }
+	{  { /Dummy1 exec /Dummy2 exec } bind dup 2 currenttransfer put
+	   dup 0 4 -1 roll put settransfer } ifelse "
+*End
+*CloseUI: *EFBrightness
+*OpenUI *EFCalibrationFly/Calibration/Simulation    :PickOne
+*OrderDependency: 60.0 AnySetup *EFCalibrationFly
+*DefaultEFCalibrationFly: CurrentGoal
+*EFCalibrationFly CurrentGoal/Printer's Default : ""
+*EFCalibrationFly DocuColor40/DocuColor 40: " userdict /setcolorbundle known
+    { 
+       userdict /setcalibrationtype known {
+          (.Copier) userdict /setcalibrationtype get exec
+          << /Calibration /Calib >> setcolorbundle 
+       } if
+     } if"
+*End
+*EFCalibrationFly SWOP/SWOP-Coated: " userdict /setcolorbundle known
+    { 
+       userdict /setcalibrationtype known {
+          (.SWOP-Coated) userdict /setcalibrationtype get exec
+          << /Calibration /Calib >> setcolorbundle 
+       } if
+     } if"
+*End
+*EFCalibrationFly DIC/DIC: " userdict /setcolorbundle known
+    { 
+       userdict /setcalibrationtype known {
+          (.DIC) userdict /setcalibrationtype get exec
+          << /Calibration /Calib >> setcolorbundle 
+       } if
+     } if"
+*End
+*EFCalibrationFly Euroscale/Euroscale: " userdict /setcolorbundle known
+    { 
+       userdict /setcalibrationtype known {
+          (.Euroscale) userdict /setcalibrationtype get exec
+          << /Calibration /Calib >> setcolorbundle 
+       } if
+     } if"
+*End
+*EFCalibrationFly Linear/Linear: " userdict /setcolorbundle known
+    { 
+       userdict /setcalibrationtype known {
+          (.Linear) userdict /setcalibrationtype get exec
+          << /Calibration /Calib >> setcolorbundle 
+       } if
+     } if"
+*End
+*EFCalibrationFly Custom1/Custom-1: " userdict /setcolorbundle known
+    { 
+       userdict /setcalibrationtype known {
+          (.Custom-1) userdict /setcalibrationtype get exec
+          << /Calibration /Calib >> setcolorbundle 
+       } if
+     } if"
+*End
+*EFCalibrationFly Custom2/Custom-2: " userdict /setcolorbundle known
+    { 
+       userdict /setcalibrationtype known {
+          (.Custom-2) userdict /setcalibrationtype get exec
+          << /Calibration /Calib >> setcolorbundle 
+       } if
+     } if"
+*End
+*EFCalibrationFly None/None: " userdict /setcolorbundle known
+    { 
+       userdict /setcalibrationtype known {
+          (.None) userdict /setcalibrationtype get exec
+          << /Calibration /Calib >> setcolorbundle 
+       } if
+     } if"
+*End
+*CloseUI: *EFCalibrationFly
+*OpenUI *EFRaster/Save Fast Reprint    : Boolean
+*OrderDependency: 65.0 AnySetup *EFRaster
+*DefaultEFRaster: False
+*EFRaster True/On: " userdict /XJXsetraster known
+	{ 1 XJXsetraster }
+	{ (printerinfo StoreRaster 1) =string
+		FieryXJdict /ExtCmdGetExec get exec { pop } if } ifelse  "
+*End
+*EFRaster False/Off: " userdict /XJXsetraster known
+	{ 0 XJXsetraster }
+	{ (printerinfo StoreRaster 0) =string
+		FieryXJdict /ExtCmdGetExec get exec { pop } if } ifelse  "
+*End
+*CloseUI: *EFRaster
+*OpenUI *EFHPBlack/Black Detection    : Boolean
+*OrderDependency: 40 AnySetup *EFHPBlack
+*DefaultEFHPBlack: True
+*EFHPBlack False/Off: " userdict /XJXsethpblack known
+              { 0 XJXsethpblack }
+              { (printerinfo CheckHPBlack 0) =string
+                FieryXJdict /ExtCmdGetExec get exec { pop } if } ifelse "
+*End
+*EFHPBlack True/On: " userdict /XJXsethpblack known
+              { 1 XJXsethpblack }
+              { (printerinfo CheckHPBlack 1) =string
+                FieryXJdict /ExtCmdGetExec get exec { pop } if } ifelse "
+*End
+*CloseUI: *EFHPBlack
+*OpenUI *PageSize/Page Size    :PickOne
+*OrderDependency: 90.0 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter/Letter: " userdict /setcolorbundle known
+	{ << /PageSize /Letter >> setcolorbundle }
+	{ << /PageSize [612 792] /MediaType null 
+			/InputAttributes << 0 << /PageSize [612 792] /MediaType null >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageSize A4/A4: " userdict /setcolorbundle known
+	{ << /PageSize /A4 >> setcolorbundle }
+	{ << /PageSize [595 842] /MediaType null 
+			/InputAttributes << 0 << /PageSize [595 842] /MediaType null >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageSize A6/A6: " userdict /setcolorbundle known
+	{ << /PageSize /A6 >> setcolorbundle } { a6 } ifelse "
+*End
+*PageSize SEFISOB5/SEF B5: " userdict /setcolorbundle known
+	{ << /PageSize /SEFB5 >> setcolorbundle }
+	{ << /PageSize [499 709] /MediaType (ShortEdgeFeed)
+			/InputAttributes << 0 << /PageSize [499 709] /MediaType (ShortEdgeFeed) >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageSize ISOB5/B5: " userdict /setcolorbundle known
+	{ << /PageSize /B5 >> setcolorbundle }
+	{ << /PageSize [499 709] /MediaType null
+			/InputAttributes << 0 << /PageSize [499 709] /MediaType null >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageSize SEF8x10/SEF 8x10: " userdict /setcolorbundle known
+	{ << /PageSize /SEF8x10 >> setcolorbundle }
+	{ << /PageSize [576 720] /MediaType (ShortEdgeFeed)
+			/InputAttributes << 0 << /PageSize [576 720] /MediaType (ShortEdgeFeed) >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageSize 8x10/8x10: " userdict /setcolorbundle known
+	{ << /PageSize /8x10 >> setcolorbundle }
+	{ << /PageSize [576 720] /MediaType null 
+			/InputAttributes << 0 << /PageSize [576 720] /MediaType null >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageSize SEFA4/SEF A4: " userdict /setcolorbundle known 
+	{ << /PageSize /SEFA4 >> setcolorbundle }
+	{ << /PageSize [595 842] /MediaType (ShortEdgeFeed) 
+			/InputAttributes << 0 << /PageSize [595 842] /MediaType (ShortEdgeFeed) >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageSize SEFLet/SEF Letter: " userdict /setcolorbundle known
+	{ << /PageSize /SEFLetter >> setcolorbundle }
+	{ << /PageSize [612 792] /MediaType (ShortEdgeFeed) 
+			/InputAttributes << 0 << /PageSize [612 792] /MediaType (ShortEdgeFeed) >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageSize Legal13/Legal 13: " userdict /setcolorbundle known
+	{ << /PageSize /Legal13 >> setcolorbundle } { legal13 } ifelse "
+*End
+*PageSize Legal/Legal: " userdict /setcolorbundle known
+	{ << /PageSize /Legal >> setcolorbundle } { legal } ifelse "
+*End
+*PageSize 9x11/9x11: " userdict /setcolorbundle known
+	{ << /PageSize /9x11 >> setcolorbundle } { 9x11 } ifelse "
+*End
+*PageSize 9x12/9x12: " userdict /setcolorbundle known
+	{ << /PageSize /9x12 >> setcolorbundle } { 9x12 } ifelse "
+*End
+*PageSize Docupac/Docupac: " userdict /setcolorbundle known
+	{ << /PageSize /Docupac >> setcolorbundle } { Docupac } ifelse "
+*End
+*PageSize ISOB4/B4: " userdict /setcolorbundle known
+	{ << /PageSize /B4 >> setcolorbundle } { b4 } ifelse "
+*End
+*PageSize Tabloid/11x17: " userdict /setcolorbundle known
+	{ << /PageSize /11x17 >> setcolorbundle } { 11x17 } ifelse "
+*End
+*PageSize A3/A3: " userdict /setcolorbundle known
+	{ << /PageSize /A3 >> setcolorbundle } { a3 } ifelse "
+*End
+*PageSize TabloidExtra/12x18: " userdict /setcolorbundle known
+    { << /PageSize /12x18 >> setcolorbundle } { 12x18 } ifelse "
+*End
+*PageSize 216x330/216x330 mm: " userdict /setcolorbundle known
+	{ << /PageSize /216x330mm >> setcolorbundle } { legal13 } ifelse "
+*End
+*PageSize 216x356/216x356 mm: " userdict /setcolorbundle known
+	{ << /PageSize /216x356mm >> setcolorbundle } { legal } ifelse "
+*End
+*?PageSize: "  
+	save currentpagedevice /PageSize get aload pop
+   2 copy gt {exch} if (Unknown) 
+   20 dict
+   dup [297 420] (A6) put
+   dup [499 709] (SEFISOB5) put
+   dup [499 708] (ISOB5) put
+   dup [576 720] (SEF8x10) put
+   dup [576 721] (8x10) put
+   dup [595 843] (SEFA4) put
+   dup [595 842] (A4) put
+   dup [612 793] (SEFLet) put
+   dup [612 792] (Letter) put
+   dup [612 936] (Legal13) put
+   dup [612 1008] (Legal) put
+   dup [648 792] (9x11) put
+   dup [648 864] (9x12) put
+   dup [684 842] (Docupac) put
+   dup [709 1001] (ISOB4) put
+   dup [792 1224] (Tabloid) put
+   dup [842 1191] (A3) put
+   dup [864 1296] (TabloidExtra) put
+   dup [612 937] (216x330) put
+   dup [612 1009] (216x356) put
+   { exch aload pop 4 index sub abs 5 le exch 5 index sub abs 5 le and
+      { exch pop exit } { pop } ifelse
+   } bind forall = flush pop pop
+   restore"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion    :PickOne
+*OrderDependency: 95.0 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter/Letter: " userdict /setcolorbundle known
+	{ << /PageSize /Letter >> setcolorbundle }
+	{ << /PageSize [612 792] /MediaType null 
+			/InputAttributes << 0 << /PageSize [612 792] /MediaType null >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageRegion A4/A4: " userdict /setcolorbundle known
+	{ << /PageSize /A4 >> setcolorbundle }
+	{ << /PageSize [595 842] /MediaType null 
+			/InputAttributes << 0 << /PageSize [595 842] /MediaType null >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageRegion A6/A6: " userdict /setcolorbundle known
+	{ << /PageSize /A6 >> setcolorbundle } { a6 } ifelse "
+*End
+*PageRegion SEFISOB5/SEF B5: " userdict /setcolorbundle known
+	{ << /PageSize /SEFB5 >> setcolorbundle }
+	{ << /PageSize [499 709] /MediaType (ShortEdgeFeed)
+			/InputAttributes << 0 << /PageSize [499 709] /MediaType (ShortEdgeFeed) >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageRegion ISOB5/B5: " userdict /setcolorbundle known
+	{ << /PageSize /B5 >> setcolorbundle }
+	{ << /PageSize [499 709] /MediaType null
+			/InputAttributes << 0 << /PageSize [499 709] /MediaType null >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageRegion SEF8x10/SEF 8x10: " userdict /setcolorbundle known
+	{ << /PageSize /SEF8x10 >> setcolorbundle }
+	{ << /PageSize [576 720] /MediaType (ShortEdgeFeed)
+			/InputAttributes << 0 << /PageSize [576 720] /MediaType (ShortEdgeFeed) >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageRegion 8x10/8x10: " userdict /setcolorbundle known
+	{ << /PageSize /8x10 >> setcolorbundle }
+	{ << /PageSize [576 720] /MediaType null 
+			/InputAttributes << 0 << /PageSize [576 720] /MediaType null >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageRegion SEFA4/SEF A4: " userdict /setcolorbundle known 
+	{ << /PageSize /SEFA4 >> setcolorbundle }
+	{ << /PageSize [595 842] /MediaType (ShortEdgeFeed) 
+			/InputAttributes << 0 << /PageSize [595 842] /MediaType (ShortEdgeFeed) >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageRegion SEFLet/SEF Letter: " userdict /setcolorbundle known
+	{ << /PageSize /SEFLetter >> setcolorbundle }
+	{ << /PageSize [612 792] /MediaType (ShortEdgeFeed) 
+			/InputAttributes << 0 << /PageSize [612 792] /MediaType (ShortEdgeFeed) >> >> >> setpagedevice
+	} ifelse "
+*End
+*PageRegion Legal13/Legal 13: " userdict /setcolorbundle known
+	{ << /PageSize /Legal13 >> setcolorbundle } { legal13 } ifelse "
+*End
+*PageRegion Legal/Legal: " userdict /setcolorbundle known
+	{ << /PageSize /Legal >> setcolorbundle } { legal } ifelse "
+*End
+*PageRegion 9x11/9x11: " userdict /setcolorbundle known
+	{ << /PageSize /9x11 >> setcolorbundle } { 9x11 } ifelse "
+*End
+*PageRegion 9x12/9x12: " userdict /setcolorbundle known
+	{ << /PageSize /9x12 >> setcolorbundle } { 9x12 } ifelse "
+*End
+*PageRegion Docupac/Docupac: " userdict /setcolorbundle known
+	{ << /PageSize /Docupac >> setcolorbundle } { Docupac } ifelse "
+*End
+*PageRegion ISOB4/B4: " userdict /setcolorbundle known
+	{ << /PageSize /B4 >> setcolorbundle } { b4 } ifelse "
+*End
+*PageRegion Tabloid/11x17: " userdict /setcolorbundle known
+	{ << /PageSize /11x17 >> setcolorbundle } { 11x17 } ifelse "
+*End
+*PageRegion A3/A3: " userdict /setcolorbundle known
+	{ << /PageSize /A3 >> setcolorbundle } { a3 } ifelse "
+*End
+*PageRegion TabloidExtra/12x18: " userdict /setcolorbundle known
+    { << /PageSize /12x18 >> setcolorbundle } { 12x18 } ifelse "
+*End
+*PageRegion 216x330/216x330 mm: " userdict /setcolorbundle known
+	{ << /PageSize /216x330mm >> setcolorbundle } { legal13 } ifelse "
+*End
+*PageRegion 216x356/216x356 mm: " userdict /setcolorbundle known
+	{ << /PageSize /216x356mm >> setcolorbundle } { legal } ifelse "
+*End
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Letter/Letter: "8 9 604 783"
+*ImageableArea A4/A4: "8 9 587 833"
+*ImageableArea A6/A6: "9 8 288 412"
+*ImageableArea SEFISOB5/SEF B5: "9 8 490 701"
+*ImageableArea ISOB5/B5: "8 9 491 700"
+*ImageableArea SEF8x10/SEF 8x10: "9 8 567 712"
+*ImageableArea 8x10/8x10: "8 9 568 711"
+*ImageableArea SEFA4/SEF A4: "9 8 586 834"
+*ImageableArea SEFLet/SEF Letter: "9 8 603 784"
+*ImageableArea Legal13/Legal 13:  "9 8 603 928"
+*ImageableArea Legal/Legal: "9 8 603 1000"
+*ImageableArea 9x11/9x11: "9 8 639 784"
+*ImageableArea 9x12/9x12: "9 8 639 856"
+*ImageableArea Docupac/Docupac: "9 8 675 834"
+*ImageableArea ISOB4/B4: "9 8 700 993"
+*ImageableArea Tabloid/11x17: "9 8 783 1216"
+*ImageableArea A3/A3: "9 8 833 1183"
+*ImageableArea TabloidExtra/12x18: "9 8 855 1288"
+*ImageableArea 216x330/216x330 mm:  "9 8 603 929"
+*ImageableArea 216x356/216x356 mm:  "9 8 603 1001"
+*?ImageableArea: "
+ save /cvp { cvi (            ) cvs print ( ) print } bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {ceiling cvp} repeat
+  exch 2 {floor cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter/Letter: "612 792"
+*PaperDimension A4/A4: "595 842"
+*PaperDimension A6/A6: "297 420"
+*PaperDimension SEFISOB5/SEF B5: "499 709"
+*PaperDimension ISOB5/B5: "499 708"
+*PaperDimension SEF8x10/SEF 8x10: "576 720"
+*PaperDimension 8x10/8x10: "576 721"
+*PaperDimension SEFA4/SEF A4: "595 843"
+*PaperDimension SEFLet/SEF Letter: "612 793"
+*PaperDimension Legal13/Legal 13: "612 936"
+*PaperDimension Legal/Legal: "612 1008"
+*PaperDimension 9x11/9x11: "648 792"
+*PaperDimension 9x12/9x12: "648 864"
+*PaperDimension Docupac/Docupac: "684 842"
+*PaperDimension ISOB4/B4: "709 1001"
+*PaperDimension Tabloid/11x17: "792 1224"
+*PaperDimension A3/A3: "842 1191"
+*PaperDimension TabloidExtra/12x18: "864 1296"
+*PaperDimension 216x330/216x330 mm: "612 937"
+*PaperDimension 216x356/216x356 mm: "612 1009"
+*RequiresPageRegion All: True
+*OpenUI *InputSlot/Paper Source    : PickOne
+*OrderDependency: 20.0 AnySetup *InputSlot
+*DefaultInputSlot: AutoSelect
+*InputSlot AutoSelect/Auto Select: "  (printerinfo trayselect -1) =string 
+		FieryXJdict /ExtCmdGetExecget exec {pop} if "
+*End
+*InputSlot Tray1/Tray 1: " (printerinfo trayselect 1) =string 
+		FieryXJdict /ExtCmdGetExecget exec {pop} if "
+*End
+*InputSlot Tray2/Tray 2: " (printerinfo trayselect 2) =string 
+		FieryXJdict /ExtCmdGetExecget exec {pop} if "
+*End
+*InputSlot Tray3/Tray 3: " (printerinfo trayselect 3) =string 
+		FieryXJdict /ExtCmdGetExecget exec {pop} if "
+*End
+*InputSlot TrayManual/Bypass Tray: " (printerinfo trayselect 4) =string 
+		FieryXJdict /ExtCmdGetExecget exec {pop} if "
+*End
+*CloseUI: *InputSlot
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)" Standard Disk
+*Font AvantGarde-BookOblique: Standard "(001.002)" Standard Disk
+*Font AvantGarde-Demi: Standard "(001.003)" Standard Disk
+*Font AvantGarde-DemiOblique: Standard "(001.003)" Standard Disk
+*Font Bookman-Demi: Standard "(001.001)" Standard Disk
+*Font Bookman-DemiItalic: Standard "(001.001)" Standard Disk
+*Font Bookman-Light: Standard "(001.001)" Standard Disk
+*Font Bookman-LightItalic: Standard "(001.001)" Standard Disk
+*Font Courier: Standard "(002.002)" Standard Disk
+*Font Courier-Bold: Standard "(002.002)" Standard Disk
+*Font Courier-BoldOblique: Standard "(002.002)" Standard Disk
+*Font Courier-Oblique: Standard "(002.002)" Standard Disk
+*Font Helvetica: Standard "(001.006)" Standard Disk
+*Font Helvetica-Bold: Standard "(001.007)" Standard Disk
+*Font Helvetica-BoldOblique: Standard "(001.007)" Standard Disk
+*Font Helvetica-Condensed: Standard "(001.001)" Standard Disk
+*Font Helvetica-Condensed-Bold: Standard "(001.002)" Standard Disk
+*Font Helvetica-Condensed-BoldObl: Standard "(001.002)" Standard Disk
+*Font Helvetica-Condensed-Oblique: Standard "(001.001)" Standard Disk
+*Font Helvetica-Oblique: Standard "(001.006)" Standard Disk
+*Font Helvetica-Narrow: Standard "(001.001)" Standard Disk
+*Font Helvetica-Narrow-Bold: Standard "(001.002)" Standard Disk
+*Font Helvetica-Narrow-BoldObl: Standard "(001.002)" Standard Disk
+*Font Helvetica-Narrow-Oblique: Standard "(001.001)" Standard Disk
+*Font NewCenturySchlbk-Bold: Standard "(001.008)" Standard Disk
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.006)" Standard Disk
+*Font NewCenturySchlbk-Italic: Standard "(001.005)" Standard Disk
+*Font NewCenturySchlbk-Roman: Standard "(001.006)" Standard Disk
+*Font Palatino-Bold: Standard "(001.005)" Standard Disk
+*Font Palatino-BoldItalic: Standard "(001.005)" Standard Disk
+*Font Palatino-Italic: Standard "(001.005)" Standard Disk
+*Font Palatino-Roman: Standard "(001.005)" Standard Disk
+*Font Symbol: Special "(001.003)" Special Disk
+*Font Times-Bold: Standard "(001.007)" Standard Disk
+*Font Times-BoldItalic: Standard "(001.009)" Standard Disk
+*Font Times-Italic: Standard "(001.007)" Standard Disk
+*Font Times-Roman: Standard "(001.007)" Standard Disk
+*Font ZapfChancery-MediumItalic: Standard "(001.003)" Standard Disk
+*Font ZapfDingbats: Special "(001.002)" Special Disk

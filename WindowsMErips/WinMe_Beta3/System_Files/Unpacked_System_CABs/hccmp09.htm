@@ -1,0 +1,100 @@
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+
+<public:component>
+
+<public:property name="root" value=""/>
+
+<public:attach event="onpropertychange" onevent="onPropertyChange()"                    />
+
+<public:attach event="oncontentready"   onevent="try { onContentReady(); } catch(e) {}" />
+
+</public:component>
+
+<BODY>
+	<TABLE ID=idOuterTable BORDER=0 CELLSPACING=1 CELLPADDING=1>
+    <TR>
+        <TD valign=bottom height=40px>
+            <DIV ID=idTitle class=TopHeadingBig></DIV>
+        </TD>
+    </TR>
+    <TR>
+        <TD>
+            <TABLE id=tblTaxonomy WIDTH="100%" BORDER=0 CELLSPACING=1 CELLPADDING=1>
+            </TABLE>
+        </TD>
+    </TR>
+    </TABLE>
+</BODY>
+
+<SCRIPT ID=Script1_Noloc SRC="hcp://system/scripts/Common.js"></SCRIPT>
+<SCRIPT ID=Script2_Noloc SRC="hcp://system/scripts/Taxonomy.js"></SCRIPT>
+
+<script>
+
+
+var oTbl      = idOuterTable;
+var oTblTaxo  = tblTaxonomy;
+var oTitle    = idTitle;
+var fResetTab = false;
+
+element.appendChild(idOuterTable);
+oTitle.innerHTML = element.title;
+
+
+function onContentReady()
+{
+	var qrc_Taxonomy;
+
+    try
+    {
+        qrc_Taxonomy = pchealth.QueryTaxonomy( element.root ? element.root : "" );
+    }
+    catch(e)
+    {
+        qrc_Taxonomy = null;
+    }
+
+    Taxonomy_Display( qrc_Taxonomy, null, null, null, oTblTaxo, null, null );
+}
+
+function onPropertyChange()
+{
+    switch( event.propertyName )
+    {
+	case "title":
+		oTitle.innerHTML = element.title;
+		break;
+
+	case "root":
+		Init();
+		break;
+
+	case "tabIndex":
+		if(fResetTab)
+		{
+			fResetTab = false;
+			return;
+		}
+
+		if(element.tabIndex != -1)
+		{
+			var tags   = oTblTaxo.all.tags( "A" );
+			var lCount = tags.length;
+		    for(var i=0; i<lCount; i++)
+	    	{
+    	    	tags[i].tabIndex = element.tabIndex;
+			}
+	
+			//
+			// We need to reset the outside property, but this fires a new 'onPropertyChange' event, that should be killed.
+			//
+			fResetTab             = true;
+			element.tabIndex      = -1;
+		}
+        break;
+    }
+}
+
+</script>

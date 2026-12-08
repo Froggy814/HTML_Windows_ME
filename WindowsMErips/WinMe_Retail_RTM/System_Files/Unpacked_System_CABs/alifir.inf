@@ -1,0 +1,47 @@
+[Version]
+Signature=$CHICAGO$
+Class=Net
+Provider=%AcerLabs%
+LayoutFile= layout.inf, layout1.inf, layout2.inf
+DriverVer=06/08/2000
+[DestinationDirs]
+DefaultDestDir=11
+ALi_CopyFiles=11
+[Manufacturer]
+%AcerLabs%=ALi_Devices
+[ALi_Devices]
+%ALi5123FR.DeviceDesc%=ALi.ndi, *ALI5123 
+[ALi.ndi]
+DeviceID=ALI5123
+CopyFiles=ALi_CopyFiles
+AddReg=ALi_AddReg,ALi5123FR_AddReg,Help_Addreg
+MaxInstance=1
+DriverVer=06/08/2000
+[ALi_CopyFiles]
+alifir.sys,alifir.sys
+[ALi_AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,0,ALifir.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,MajorNdisVersion,1,04
+HKR,NDIS,MinorNdisVersion,1,00
+HKR,NDI\Interfaces,DefUpper,0,"ndisirda"
+HKR,NDI\Interfaces,UpperRange,0,"ndisirda"
+HKLM,System\CurrentControlSet\Services\VxD\ISAPNP,RDPOverRide,3,74,02
+HKR,NDI,AdapterType,,"IrDA Infrared Miniport"
+HKR,NDI,NdiInstaller,,"ir_ndi.dll,IRWDM_NdiProc"
+HKR,Ndi\Compatibility,RequireAll,,"IRDA"
+[ALi5123FR_AddReg]
+HKR,NDI,DeviceID,,ALI5123
+HKR,,AdapterName,0,MS$5123FR
+HKR,,CardType,1,12,00,00,00
+HKR,NDIS,LogDriverName,0,5123FR
+HKR,,DriverDesc,0,%ALi5123FR.DeviceDesc%
+[Help_Addreg]
+HKR,NDI,HelpText,0,%IRMINI_HELP%
+[Strings]
+IRMINI_HELP="The ALi Fast Infrared Controller is a fast IrDA infrared port.  It can be used to establish wireless serial and network links to other computers."
+disk1Name="Infra-Red driver Disk 1"
+UpperInterface="ndis3,ndis4"
+ALi5123FR.DeviceDesc="ALi Fast Infrared Controller"
+AcerLabs="Acer Labs Inc."

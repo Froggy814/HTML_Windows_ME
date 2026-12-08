@@ -1,0 +1,97 @@
+[Version]
+LayoutFile   = Layout.inf, Layout1.inf, Layout2.inf
+signature    = "$CHICAGO$"
+Class        = Image
+ClassGUID    = {6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider     = %Msft%
+DriverVer=06/08/2000, 1.0.0
+[DestinationDirs]
+DefaultDestDir       = 11
+Umax.DSC.UserFiles   = 11
+Umax.DSC.KernelFiles = 10,System32\Drivers
+[ControlFlags]
+ExcludeFromSelect=*
+[Manufacturer]
+%MfgName%=Models
+[Models]
+%USB\VID_1606&PID_2010.DeviceDesc%=Umax.DSC.Dev,USB\VID_1606&PID_2010
+%USB\VID_1606&PID_2020.DeviceDesc%=Umax.DSC1000.Dev,USB\VID_1606&PID_2020
+[Umax.DSC.Dev]
+Include= sti.inf
+Needs= STI.USBSection
+SubClass      = StillImage
+DeviceType    = 2
+DeviceSubType = 0x1
+Capabilities  = 0x31
+DeviceData    = Umax.DSC.DeviceData
+AddReg        = Umax.DSC.AddReg
+CopyFiles     = Umax.DSC.KernelFiles,Umax.DSC.UserFiles
+ICMProfiles   = "sRGB Color Space Profile.icm"
+Events        = Umax.DSC.Events
+DelReg        = Umax.DSC.AddReg
+DelFiles      = Umax.DSC.KernelFiles,Umax.DSC.UserFiles
+UninstallSection= Umax.DSC.Remove
+DriverVer=06/08/2000
+[Umax.DSC.Remove]
+DelFiles      = Umax.DSC.KernelFiles,Umax.DSC.UserFiles
+DelReg        = Umax.DSC.AddReg
+[Umax.DSC.AddReg]
+HKR,,HardwareConfig,1,1
+HKR,,USDClass,,"{D2CCB1E2-F0DB-11D2-B882-0080C85A171E}"
+HKCR,CLSID\{D2CCB1E2-F0DB-11D2-B882-0080C85A171E},,,"Umax DSC USD"
+HKCR,CLSID\{D2CCB1E2-F0DB-11D2-B882-0080C85A171E}\InProcServer32,,,%11%\UmaxCam.dll
+HKCR,CLSID\{D2CCB1E2-F0DB-11D2-B882-0080C85A171E}\InProcServer32,ThreadingModel,,Apartment
+[Umax.DSC.DeviceData]
+Server      = local
+UI DLL      = sti.dll
+UI Class ID = {D2CCB1E2-F0DB-11D2-B882-0080C85A171E}
+[Umax.DSC.Events]
+DownloadButton = "%DownloadButton%",{67FA55C1-8962-11D2-A9D3-00A0C90637D0},*
+[Umax.DSC.KernelFiles]
+[Umax.DSC.UserFiles]
+UmaxCam.dll
+[Umax.DSC.Dev.Services]
+Addservice = Umax.DSC, 0x00000002, Umax.DSC.AddService
+[Umax.DSC.AddService]
+DisplayName    = %USB\VID_1606&PID_2010.DeviceDesc%
+ServiceType    = 1                  
+StartType      = 2                  
+ErrorControl   = 1                  
+ServiceBinary  = %10%\System32\Drivers\USBSCAN.SYS
+LoadOrderGroup = Base
+[Umax.DSC1000.Dev]
+Include= sti.inf
+Needs= STI.USBSection
+SubClass      = StillImage
+DeviceType    = 2
+DeviceSubType = 0x1
+Capabilities  = 0x31
+DeviceData    = Umax.DSC1000.DeviceData
+AddReg        = Umax.DSC.AddReg
+CopyFiles     = Umax.DSC.KernelFiles,Umax.DSC.UserFiles
+ICMProfiles   = "sRGB Color Space Profile.icm"
+Events        = Umax.DSC.Events
+DelReg        = Umax.DSC.AddReg
+DelFiles      = Umax.DSC.KernelFiles,Umax.DSC.UserFiles
+UninstallSection= Umax.DSC.Remove
+DriverVer=06/08/2000
+[Umax.DSC1000.DeviceData]
+Server      = local
+UI DLL      = sti.dll
+UI Class ID = {D2CCB1E2-F0DB-11D2-B882-0080C85A171E}
+[Umax.DSC1000.Dev.Services]
+Addservice = Umax.DSC1000, 0x00000002, Umax.DSC1000.AddService
+[Umax.DSC1000.AddService]
+DisplayName    = %USB\VID_1606&PID_2020.DeviceDesc%
+ServiceType    = 1                  
+StartType      = 2                  
+ErrorControl   = 1                  
+ServiceBinary  = %10%\System32\Drivers\USBSCAN.SYS
+LoadOrderGroup = Base
+[Strings]
+MfgName        = "UMAX Data Systems Inc."
+UmaxData       = "UMAX Data Systems Inc."
+Msft           = "Microsoft"
+DownloadButton = "Download Button Press"
+USB\VID_1606&PID_2010.DeviceDesc="UMAX AstraCam Digital Camera"
+USB\VID_1606&PID_2020.DeviceDesc="UMAX AstraCam 1000 Digital Camera"

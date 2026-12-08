@@ -1,0 +1,42 @@
+[Version]
+signature="$CHICAGO$"
+Class=MEDIA
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider=%Msft%
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+DriverVer=03/29/2000
+[DestinationDirs]
+ATIXBAR.CopyDrivers=10,system32\drivers  
+[Manufacturer]
+%MS%=MS
+[MS]
+%atixbar.DeviceDesc%=atixbar.Device,DISPLAY\ATIXBAR
+[atixbar.Device]
+Include  =  ks.inf, kscaptur.inf
+Needs    =  KS.Registration,KSCAPTUR.Registration
+AddReg   =  ATIXBAR.addreg
+CopyFiles=  ATIXBAR.CopyDrivers
+KnownFiles= ATIXBAR.KnownFiles
+DriverVer=03/29/2000
+[ATIXBAR.CopyDrivers]
+atixbar.sys,,,32
+[ATIXBAR.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,atixbar.sys
+HKR,,PageOutWhenUnopened,3,01
+[ATIXBAR.KnownFiles]
+atixbar.sys=safe
+ativxbxx.sys = Keep
+[atixbar.Device.Interfaces]
+AddInterface={a799a801-a46d-11d0-a18c-00a02401dcd4},"GLOBAL",Crossbar,
+[Crossbar]
+AddReg=Crossbar.AddReg
+[Crossbar.AddReg]
+HKR,,CLSID,,{71F96460-78F3-11d0-A18C-00A0C9118956}
+HKR,,FriendlyName,,%atixbar.Crossbar%
+[Strings]
+Msft="ATI"
+MS="ATI"
+captureClassName="Sound, video and game controllers"
+atixbar.DeviceDesc="ATIXBar, ATI WDM Video Audio Crossbar"
+atixbar.Crossbar="ATI Crossbar"

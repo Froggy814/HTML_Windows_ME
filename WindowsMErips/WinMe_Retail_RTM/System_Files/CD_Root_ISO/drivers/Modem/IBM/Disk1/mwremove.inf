@@ -1,0 +1,330 @@
+
+;============================================================
+;   ThinkPad 770 INF UnInstall for Windows 9x/NT
+;   Created 2-9-1998          Copyright IBM 1998
+;
+;   Revision 01.00.00 SAM 04-17-98 Original
+;            01.01.00 SAM 06-23-98 Many updates for WDM
+;            01.02.00 SAM 07-01-98 Added VView removal
+;            01.02.01 SAM 07-09-98 Added reminder files
+;            01.03.00 SAM 03-23-99 Added mdmmw437.inf
+;                                  Added mwrcov16.exe
+;
+;============================================================
+
+[Version]
+Signature="$CHICAGO$"
+Class=MwaveDSP
+Provider=%IBM%
+
+;=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+; *****************************
+; ***** UnInstall Section *****
+; *****************************
+
+[Danger95]
+DelFiles=Manager.DelFiles,Win.DelFiles,WinInf.DelFiles.win,WinSys32Drv.DelFiles,Modem.DelFiles
+DelReg=Common.DelReg
+AddReg=Delete95.AddReg
+UpdateInis=Folders.Ini,VView.Ini
+
+[Danger95Post]
+DelFiles=WinSys.DelFiles.win
+DelReg=CommonPost.DelReg
+AddReg=Delete95.AddReg
+UpdateInis=Folders.Ini,VView.Ini
+
+[DangerNT]
+DelFiles=Manager.DelFiles,Manager.DelFiles.nt,Win.DelFiles,WinInf.DelFiles.nt,WinSys32.DelFiles.nt,WinSys32Drv.DelFiles,Modem.DelFiles
+DelReg=Common.DelReg,NT5.DelReg
+
+[DangerNTPost]
+DelFiles=Win.DelFiles,WinSys32.DelFiles.nt
+DelReg=CommonPost.DelReg
+
+;=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+; *****************************
+; ***** Services Sections *****
+; *****************************
+[DangerNT.Services]
+DelService=ThinkPadDSP
+DelService=ThinkPadModemService
+
+; ===========================================================================
+; *****************************
+; *****  Strings Section  *****
+; *****************************
+
+[Strings]
+
+; ===> These are the NLS strings and can be modified for NLS builds
+IBM="IBM Corporation"
+IBM2="IBM CorporationMWTPDSP.inf"
+NTThinkPadDSPService="ThinkPad DSP Driver Service"
+NTThinkPadModemService="ThinkPad Modem Service"
+StartMenuFolder="ThinkPad Modem"
+CommandRefLink="Modem Command Reference"
+ModemLink="ThinkPad Modem"
+QuickTestLink="Modem QuickTest"
+StartMenuStartupFolder="StartUp"
+CopyrightLink="ThinkPad Modem Copyright"
+CountrySelectLink="Country Selection Utility"
+GeneralHelpLink="General Help"
+ReadMeLink="ReadMe"
+ReminderLink="Modem Update Reminder"
+
+; VoiceView 
+AccessoriesFolder="Accessories"
+SendToFolder="SendTo"
+FileTransferDesc="File Transfer"
+SendToPhoneDesc="Person On Phone"
+
+; NLS Team: Copy this from MWAVMDM.INF file
+ModemINF_IBM = "IBM"
+ModemINF_MwaveModem = "ThinkPad Modem"
+
+; ============================================================
+; ===> Do not translate or modify any strings below this point
+; ============================================================
+
+MWROOT="MWW32"
+
+; ===========================================================================
+; **************************************
+; *****  File Destination Section  *****
+; **************************************
+
+[DestinationDirs]
+; Windows=25
+; Windows\System=11
+; Windows\System\Drivers=12
+; Windows\Inf=17
+; BootRoot=30
+DefaultDestDir=11
+CommonPost.DelFiles=17
+Manager.DelFiles=25,"%MWROOT%\manager"
+Manager.DelFiles.nt=25,"%MWROOT%\manager"
+Modem.DelFiles=25,"%MWROOT%\modem"
+Query.DelFiles=25,"%MWROOT%\mwquery"
+Win.DelFiles=25
+WinInf.DelFiles.nt=17
+WinInf.DelFiles.win=17
+WinSys.DelFiles.win=11
+WinSys32.DelFiles.nt=11
+WinSys32Drv.DelFiles=12
+
+; **********************************
+; *****  File Delete Sections  *****
+; **********************************
+
+[Manager.DelFiles]
+; WINDOWS\MWW32\MANAGER
+en4236sp.exe
+en4236sp.txt
+init0437.dsp
+mei32api.dll,,,0x00010000
+meiw0439.dll,,,0x00010000
+meix0437.dsp
+modem.ico
+mwave.dll,,,0x00010000
+mwavesrv.dll,,,0x00010000
+mwbi0917.dsp
+mwci.dll,,,0x00010000
+mwcpyrt.exe
+mwhelp.gid
+mwhelp.hlp
+mwmdmsvc.exe,,,0x00010000
+mwmerror.log
+mwos3780.dsp
+mwremind.exe,,,0x00010000
+mwremind.txt,,,0x00010000
+mwremind.ts,,,0x00010000
+mwremind.sk,,,0x00010000
+mwssw32.exe,,,0x00010000
+mwsvcw98.exe,,,0x00010000
+pld0437.bin
+qtest32.exe
+qtestm32.dll
+readme.txt
+xilinxit.dll
+
+[Manager.DelFiles.nt]
+; WINDOWS\MWW32\MANAGER
+mwrcov16.exe,,,0x00010000
+
+[Modem.DelFiles]
+; WINDOWS\MWW32\MODEM
+agc8.dsp
+agc9.dsp
+agc9wt.dsp
+async.dsp
+async2x.dsp
+c96441.dsp
+callerid.dsp
+callprog.dsp
+cancel.dsp
+cl1_hdlc.dsp
+class1.dsp
+class2.dsp
+class8.dsp
+class80.dsp
+dear1040.wtt
+disc.dsp
+dtmfr8.dsp
+dtmfrm.dsp
+fax01.dsp
+faxpmp17.dsp
+gain96.dsp
+gainwt.dsp
+gpc2pc.dsp
+gsm.dsp
+imaadpcm.dsp
+int0896.dsp
+int9608.dsp
+mhint.dsp
+mixer96.dsp
+mnp.dsp
+mnp5.dsp
+modem.dsp
+mwblw32.dll,,,0x00010000
+mwcnam32.dll,,,0x00010000
+mwcsw32.exe,,,0x00010000
+mwmerror.log
+mwmlw32.dll,,,0x00010000
+mwmmem.prf
+mwmmw32.dll,,,0x00010000
+mwmpw32.dll,,,0x00010000
+mwmw32.dll,,,0x00010000
+mwmwin.gid
+mwmwin.hlp
+mwwtt32.dll,,,0x00010000
+pc2gpc.dsp
+ramm.dsp
+rammv34.dsp
+router.dsp
+sildet.dsp
+spk076.dsp
+spk076m.dsp
+spkeec.dsp
+spkeecm.dsp
+spkmmtp.dsp
+spkvod.dsp
+stp08m.dsp
+stpvm.dsp
+str08ser.dsp
+strvm.dsp
+t30.dsp
+tigr1040.wtt
+tonegen.dsp
+uartdma.dsp
+v22.dsp
+v23.dsp
+v32bis.dsp
+v34.dsp
+v34pcmc.dsp
+v42.dsp
+v42bisn.dsp
+v8.dsp
+v80.dsp
+v80mac.dsp
+v90.dsp
+vv_hdlc.dsp
+vv_prot.dsp
+
+[Win.DelFiles]
+; WINDOWS
+mwcload.exe,,,0x00010000
+mwcloadw.exe,,,0x00010000
+mwclw32.dll,,,0x00010000
+mwmdmsvc.exe,,,0x00010000
+mwwdmhlp.dll,,,0x00010000
+
+[WinInf.DelFiles.win]
+; WINDOWS\INF
+mwavmdm.inf
+mwtpdsp.inf
+mwmbatam.inf
+drvidx.bin
+
+[WinInf.DelFiles.nt]
+; WINDOWS\INF
+mdmmw430.inf
+mdmmw437.inf
+mwavmdm.inf
+mwtpdsp.inf
+mwmbatam.inf
+
+[WinSys.DelFiles.win]
+; WINDOWS\SYSTEM
+mwci.dll,,,0x00010000
+mwave.vxd
+vmw50437.vxd
+
+[WinSys32.DelFiles.nt]
+; WINDOWS\SYSTEM32
+mwci.dll,,,0x00010000
+mwcpa32.cpl,,,0x00010000
+mwsetupk.sys,,,0x00010000
+mwcicore.dll,,,0x00010000
+
+[WinSys32Drv.DelFiles]
+; WINDOWS\SYSTEM32\DRIVERS
+mwave.sys,,,0x00010000
+mwwdm.sys,,,0x00010000
+
+; *****************************
+; *****  AddReg Sections  *****
+; *****************************
+
+[Delete95.AddReg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\DeleteFiles\KillOtherINF,,,"%17%\OTHER"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\DeleteFiles\KillOtherINF,"junk.xx1",,"%IBM%MWTPDSP.INF"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\DeleteFiles\KillOtherINF,"junk.xx2",,"%IBM%MWTPDSPN.INF"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\DeleteFiles\KillOtherINF,"junk.xx3",,"%IBM%IBMCOR~1.INF"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\DeleteFiles\KillOtherINF,"junk.xx4",,"%IBM%IBMCOR~2.INF"
+
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\DeleteFiles\KillCPA,,,"%11%"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\DeleteFiles\KillCPA,"junk.xx5",,"MWCPA95.CPL"
+                
+; *****************************
+; *****  DelReg Sections  *****
+; *****************************
+
+[Common.DelReg]
+HKLM,"SOFTWARE\IBM\IBMDSP\MWAVE.INI"
+HKLM,"SOFTWARE\IBM\IBMDSP\MWMWIN.INI"
+HKLM,"SOFTWARE\IBM\IBMDSP\SubSystemConfigurations"
+HKLM,"System\CurrentControlSet\Services\Class\MwaveDSP"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\RunServices","IbmDspStartup"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run","Modem Update Reminder"
+HKCR,"Software\IBM\Mwave"
+
+[CommonPost.DelReg]
+HKLM,"SOFTWARE\IBM\IBMDSP\Information"
+
+[NT5.DelReg]
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Unimodem\DeviceSpecific\%ModemINF_MwaveModem%::%ModemINF_IBM%::%ModemINF_IBM%"
+
+; ********************************
+; *****  UpdateIni Sections  *****
+; ********************************
+
+[Folders.Ini]
+%25%\setup.ini, progman.groups,, "group9=%StartMenuFolder%"
+%25%\setup.ini, group9,, """%ModemLink%"""
+%25%\setup.ini, group9,, """%QuickTestLink%"""
+%25%\setup.ini, group9,, """%CountrySelectLink%"""
+%25%\setup.ini, group9,, """%GeneralHelpLink%"""
+%25%\setup.ini, group9,, """%CommandRefLink%"""
+%25%\setup.ini, group9,, """%ReadMeLink%"""
+%25%\setup.ini, group9,, """%ReminderLink%""
+
+%25%\setup.ini, progman.groups,, "group8=%StartMenuStartupFolder%"
+%25%\setup.ini, group8,, """%CopyrightLink%"""
+
+[VView.Ini]
+%25%\setup.ini, progman.groups,, "group3="%AccessoriesFolder%""         ;Accessories Folder
+%25%\setup.ini, group3,, """%FileTransferDesc%"""                       ;Removes 'File Transfer' link
+%25%\setup.ini, progman.groups,, "SendTo=""..\..\%SendToFolder%"""      ;SendTo Folder
+%25%\setup.ini, SendTo,,"""%SendToPhoneDesc%"""                         ;Removes 'Person on Phone' link
+

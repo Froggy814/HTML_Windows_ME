@@ -1,0 +1,66 @@
+[Version]
+Signature   = "$Windows NT$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %Msft%
+LayoutFile  = layout.inf, layout1.inf, layout2.inf
+DriverVer=06/08/2000
+[Manufacturer]
+%NGR%=NGR
+[ControlFlags]
+ExcludeFromSelect = PCI\VEN_1011&DEV_0019&SUBSYS_21001385
+[NGR]
+%FA510.DeviceDesc% = FA510.ndi, PCI\VEN_1011&DEV_0019&SUBSYS_21001385
+[FA510.ndi.NTX86]
+Characteristics = 0x84
+BusType         = 5
+AddReg          = FA510.reg
+CopyFiles       = FA510ND5.SYS.Copyfiles
+DriverVer=06/08/2000
+[FA510.ndi.NTX86.Services]
+AddService      = FA510ND5, 2, FA510ND5.Service, FA510ND5.EventLog
+[FA510.reg]
+HKR, Ndi,                                   Service,        0, "FA510ND5"
+HKR, Ndi\Interfaces,                        LowerRange,     0, "ethernet"
+HKR, Ndi\Interfaces,                        UpperRange,     0, "ndis5"
+HKR, ,                                      MediaType,      0, "1"
+HKR, ,                                      AdapterType,    0, "5"
+HKR, Ndi\params\ReceiveBuffers,             ParamDesc,      0, %ReceiveBuffers%
+HKR, Ndi\params\ReceiveBuffers,             default,        0, "30"
+HKR, Ndi\params\ReceiveBuffers,             type,           0, "enum"
+HKR, Ndi\params\ReceiveBuffers\enum,        "8",            0, " 8"
+HKR, Ndi\params\ReceiveBuffers\enum,        "10",           0, "16"
+HKR, Ndi\params\ReceiveBuffers\enum,        "20",           0, "32"
+HKR, Ndi\params\ReceiveBuffers\enum,        "30",           0, "48"
+HKR, Ndi\params\ReceiveBuffers\enum,        "40",           0, "64"
+HKR, Ndi\params\TransmitBuffers,            ParamDesc,      0, %TransmitBuffers%
+HKR, Ndi\params\TransmitBuffers,             default,        0, "10"
+HKR, Ndi\params\TransmitBuffers,             type,           0, "enum"
+HKR, Ndi\params\TransmitBuffers\enum,        "8",            0, " 8"
+HKR, Ndi\params\TransmitBuffers\enum,        "10",           0, "16"
+HKR, Ndi\params\TransmitBuffers\enum,        "20",           0, "32"
+HKR, Ndi\params\TransmitBuffers\enum,        "30",           0, "48"
+HKR, Ndi\params\TransmitBuffers\enum,        "40",           0, "64"
+[FA510ND5.Service]
+DisplayName     = %FA510ND5.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\FA510ND5.sys
+LoadOrderGroup  = NDIS
+[FA510ND5.SYS.Copyfiles]
+FA510ND5.sys,,,2
+[FA510ND5.EventLog]
+AddReg = FA510ND5.AddEventLog.reg
+[FA510ND5.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll"
+HKR, , TypesSupported,   0x00010001, 7
+[DestinationDirs]
+FA510ND5.SYS.Copyfiles = 12
+[Strings]
+Msft                    = "Microsoft"
+NGR                     = "NETGEAR"
+ReceiveBuffers          = "Receive Buffers"
+TransmitBuffers         = "Transmit Buffers"
+FA510.DeviceDesc       = "NETGEAR FA510 Fast Ethernet CardBus Card"
+FA510ND5.Service.DispName = "NETGEAR FA510 Fast Ethernet CardBus Card Driver"

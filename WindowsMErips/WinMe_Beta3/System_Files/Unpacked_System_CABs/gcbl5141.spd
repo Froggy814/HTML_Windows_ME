@@ -1,0 +1,181 @@
+*PPD-Adobe: "4.0"
+*% GCBL5141.spd: Simplified form of GCBL5141.ppd
+*PCFileName: "GCBL5141.PPD"
+*Product: "(Business LaserPrinter)"
+*PSVersion: "(51.4) 1"
+*ModelName: "GCC Business LaserPrinter v51.4"
+*NickName: "GCC Business LaserPrinter v51.4"
+*LanguageLevel: 1
+*FreeVM: "411514"
+*VMOption 2Meg/Standard: "411514"
+*VMOption 4Meg: "2411514"
+*OpenGroup: InstallableOptions
+*OpenUI *Option1/Memory Configuration: PickOne
+*DefaultOption1: None
+*Option1 None/Basic Memory: ""
+*Option1 4Meg/Memory Upgrade to 4Meg: ""
+*CloseUI: *Option1
+*CloseGroup: InstallableOptions
+*UIConstraints: *Option1 None *VMOption
+*UIConstraints: *Option1 4Meg *VMOption None
+*ColorDevice: False
+*Password: "0"
+*ExitServer: "
+count 0 eq {  % is the password on the stack?
+true
+}{
+dup % potential password
+statusdict /checkpassword get exec not
+} ifelse
+{  %  if no password or not valid
+(WARNING : Cannot perform the exitserver command.) =
+(Password supplied is not valid.) =
+(Please contact the author of this software.) = flush
+quit
+} if
+serverdict /exitserver get exec
+"
+*End
+*DefaultResolution: 300dpi
+*?Resolution: "
+save
+initgraphics
+matrix defaultmatrix dup
+0 get dup mul exch 1 get dup mul add sqrt
+72 mul round cvi
+(          ) cvs print (dpi) = flush
+restore
+"
+*End
+*ScreenFreq: "60.0"
+*ScreenAngle: "45.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter: "statusdict /lettertray get exec"
+*PageSize LetterSmall: "statusdict/lettertray get exec lettersmall"
+*PageSize Legal: "statusdict /legaltray get exec"
+*PageSize Statement: "statusdict /statementtray get exec"
+*PageSize A4: "statusdict /a4tray get exec"
+*PageSize A4Small: "statusdict /a4tray get exec a4small"
+*PageSize A5: "statusdict /a5tray get exec"
+*PageSize B5: "statusdict /b5tray get exec"
+*?PageSize: "
+save
+20 dict
+dup /letter (Letter) put
+dup /legal (Legal) put
+dup /a4 (A4) put
+dup /a5 (A5) put
+dup /b5 (B5) put
+dup /statement (Statement) put
+dup /lettersmall (LetterSmall) put
+dup /a4small (A4Small) put
+statusdict /papersize get exec
+3 1 roll  {get} stopped {(Unknown)}if
+exch  not { print (.Transverse) }if
+= flush
+restore
+"
+*End
+*CloseUI: *PageSize
+*OpenUI  *PageRegion: PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion Legal: "legal"
+*PageRegion A4: "a4"
+*PageRegion A5: "a5"
+*PageRegion B5: "b5"
+*PageRegion Statement: "statement"
+*PageRegion LetterSmall: "lettersmall"
+*PageRegion A4Small: "a4small"
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "16.08 15.12 595.68 776.88 "
+*ImageableArea Legal: "16.08 15.1201 595.68 992.88 "
+*ImageableArea A4: "13.44 14.6401 581.52 827.52 "
+*ImageableArea A5: "12.0 12.24 407.28 583.2 "
+*ImageableArea B5: "12.2401 12.48 503.52 716.16 "
+*ImageableArea Statement: "11.76 14.6401 384.0 597.6 "
+*ImageableArea LetterSmall: "29.52 30.48 582.24 761.76 "
+*ImageableArea A4Small: "28.8 30.48 566.16 811.44 "
+*?ImageableArea: "
+save
+/cvp { (                ) cvs print ( ) print } bind def
+/upperright {10000 mul floor 10000 div} bind def
+/lowerleft {10000 mul ceiling 10000 div} bind def
+newpath clippath pathbbox
+4 -2 roll exch 2 {lowerleft cvp} repeat
+exch 2 {upperright cvp} repeat flush
+restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension A4: "595 842"
+*PaperDimension A5: "420 595"
+*PaperDimension B5: "516 729"
+*PaperDimension Statement: "396 612"
+*PaperDimension LetterSmall: "612 792"
+*PaperDimension A4Small: "595 842"
+*OpenUI *ManualFeed: Boolean
+*OrderDependency: 20 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*ManualFeed True: "statusdict /manualfeed true put"
+*ManualFeed False: "statusdict /manualfeed false put"
+*?ManualFeed: "
+save
+statusdict /manualfeed get
+{(True)}{(False)}ifelse = flush
+restore
+"
+*End
+*CloseUI: *ManualFeed
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 20 AnySetup *InputSlot 
+*DefaultInputSlot: Cassette
+*InputSlot Cassette: ""
+*CloseUI: *InputSlot
+*DefaultOutputBin:  OnlyOne
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.001)" Standard
+*Font AvantGarde-BookOblique: Standard "(001.001)" Standard
+*Font AvantGarde-Demi: Standard "(001.001)" Standard
+*Font AvantGarde-DemiOblique: Standard "(001.001)" Standard
+*Font Bookman-Demi: Standard "(001.001)" Standard
+*Font Bookman-DemiItalic: Standard "(001.001)" Standard
+*Font Bookman-Light: Standard "(001.001)" Standard
+*Font Bookman-LightItalic: Standard "(001.001)" Standard
+*Font Courier: Standard "(001.004)" Standard
+*Font Courier-Bold: Standard "(001.004)" Standard
+*Font Courier-BoldOblique: Standard "(001.004)" Standard
+*Font Courier-Oblique: Standard "(001.004)" Standard
+*Font Helvetica: Standard "(001.001)" Standard
+*Font Helvetica-Bold: Standard "(001.001)" Standard
+*Font Helvetica-BoldOblique: Standard "(001.001)" Standard
+*Font Helvetica-Condensed: Standard "(001.001)" Standard
+*Font Helvetica-Condensed-Bold: Standard "(001.001)" Standard
+*Font Helvetica-Condensed-BoldObl: Standard "(001.001)" Standard
+*Font Helvetica-Condensed-Oblique: Standard "(001.001)" Standard
+*Font Helvetica-Narrow: Standard "(001.001)" Standard
+*Font Helvetica-Narrow-Bold: Standard "(001.001)" Standard
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.001)" Standard
+*Font Helvetica-Narrow-Oblique: Standard "(001.001)" Standard
+*Font Helvetica-Oblique: Standard "(001.001)" Standard
+*Font NewCenturySchlbk-Bold: Standard "(001.002)" Standard
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.001)" Standard
+*Font NewCenturySchlbk-Italic: Standard "(001.001)" Standard
+*Font NewCenturySchlbk-Roman: Standard "(001.002)" Standard
+*Font Palatino-Bold: Standard "(001.001)" Standard
+*Font Palatino-BoldItalic: Standard "(001.001)" Standard
+*Font Palatino-Italic: Standard "(001.002)" Standard
+*Font Palatino-Roman: Standard "(001.001)" Standard
+*Font Symbol: Special "(001.001)" Special
+*Font Times-Bold: Standard "(001.001)" Standard
+*Font Times-BoldItalic: Standard "(001.001)" Standard
+*Font Times-Italic: Standard "(001.001)" Standard
+*Font Times-Roman: Standard "(001.001)" Standard
+*Font ZapfChancery-MediumItalic: Standard "(001.002)" Standard
+*Font ZapfDingbats: Special "(001.000)" Special

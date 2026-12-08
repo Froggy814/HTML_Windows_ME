@@ -1,0 +1,85 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Net
+ClassGUID={4d36e972-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=06/08/2000
+[Manufacturer]
+%V_PPP%=PPPMAC
+[PPPMAC]
+%*pnp8387.DeviceDesc%=PPPMAC.ndi, *PNP8387   
+[ControlFlags]
+ExcludeFromSelect=*PNP8387
+[PPPMAC.ndi]
+AddReg=PPPMAC.ndi.reg
+DeviceID=*PNP8387
+MaxInstance=2
+DriverVer=06/08/2000
+[PPPMAC.ndi.reg]
+HKR,Ndi,DeviceID,,"*PNP8387"
+HKR,Ndi,NetType,,1
+HKR,,AdapterName,,"MS$PPP"
+HKR,Ndi,NdiInstaller,,"pppndi.dll,PPPNdiProc"
+HKR,Ndi,CardType,,"FORCEENUM"
+HKR,Ndi\params\Logging,ParamDesc,,%PPP_PARAM_LOGGING%
+HKR,Ndi\params\Logging,default,,0
+HKR,Ndi\params\Logging,type,,enum
+HKR,Ndi\params\Logging\enum,"0",,%PARM_NO%
+HKR,Ndi\params\Logging\enum,"1",,%PARM_YES%
+HKR,Ndi\params\IPXHeaderCompression,ParamDesc,,%PPP_PARAM_IPXHEADERCOMPRESSION%
+HKR,Ndi\params\IPXHeaderCompression,default,,1
+HKR,Ndi\params\IPXHeaderCompression,type,,enum
+HKR,Ndi\params\IPXHeaderCompression\enum,"0",,%PARM_NO%
+HKR,Ndi\params\IPXHeaderCompression\enum,"1",,%PARM_YES%
+HKR,Ndi\params\PointToPointIP,ParamDesc,,%PPP_PARAM_POINTTOPOINTIP%
+HKR,Ndi\params\PointToPointIP,default,,1
+HKR,Ndi\params\PointToPointIP,type,,enum
+HKR,Ndi\params\PointToPointIP\enum,"0",,%PARM_NO%
+HKR,Ndi\params\PointToPointIP\enum,"1",,%PARM_YES%
+HKR,Ndi\params\IPMTU,ParamDesc,,%PPP_PARAM_IP_MTU%
+HKR,Ndi\params\IPMTU,default,,0
+HKR,Ndi\params\IPMTU,type,,enum
+HKR,Ndi\params\IPMTU\enum,"0",,%PARM_MTU_AUTO%
+HKR,Ndi\params\IPMTU\enum,"1500",,%PARM_MTU_LARGE%
+HKR,Ndi\params\IPMTU\enum,"1000",,%PARM_MTU_MEDIUM%
+HKR,Ndi\params\IPMTU\enum,"576",,%PARM_MTU_SMALL%
+HKR,NDIS,LogDriverName,,"PPPMAC"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"vcomm"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"vcomm"
+HKR,Ndi\Install,,,"PPPMAC.Install"
+HKR,Ndi,HelpText,,%PPPMAC_HELP%
+[PPPMAC.Install]
+AddReg=PPPMAC.AddReg
+CopyFiles=PPPMAC.CopyFiles
+[PPPMAC.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,,DeviceVxDs,,pppmac.vxd
+HKR,,SLOWNET,1,01
+HKR,,REDIRSESSIONTIMEOUT,1,F0
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\PPP\CPList","Shiva SPAP Auth CP",,"spap.vxd"
+[PPPMAC.CopyFiles]
+[PPPMAC.Ndi.Copy]
+[DestinationDirs]
+PPPMAC.Ndi.Copy        = 11 
+PPPMAC.CopyFiles       = 11 
+[strings]
+V_MS="Microsoft"
+V_PPP="Microsoft"
+*pnp8387.DeviceDesc="Dial-Up Adapter"
+PPPMAC_HELP="The Dial-Up Adapter lets your computer connect to PPP, RAS and Netware Connect dial up servers using a modem or ISDN device."
+PPP_PARAM_LOGGING="Record a log file"
+PPP_PARAM_IPXHEADERCOMPRESSION="Use IPX header compression"
+PPP_PARAM_POINTTOPOINTIP="Enable Point To Point IP"
+PPP_PARAM_IP_MTU="IP Packet Size"
+PARM_MTU_AUTO="Automatic"
+PARM_MTU_LARGE="Large"
+PARM_MTU_MEDIUM="Medium"
+PARM_MTU_SMALL="Small"
+PARM_YES="Yes"
+PARM_NO="No"

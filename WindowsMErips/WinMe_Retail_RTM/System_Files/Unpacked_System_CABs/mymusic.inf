@@ -1,0 +1,25 @@
+[Version]
+Signature="$Chicago$"
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+[BaseWinOptions]
+InstallWMPlaylist
+[InstallWMPlaylist] 
+CopyFiles   =Copy.MyMusic
+AddReg=setmymusicdir
+[DestinationDirs]
+Copy.MyMusic =30800
+WMP.Dir   = 30800
+[setmymusicdir]
+HKLM,"%KEY_WMP%\Setup","PlaylistName",,"%PLAYLIST_NAME%"
+[Copy.MyMusic] 
+beck.asf
+beck.bmp
+beck.asx
+[Strings]
+KEY_WMP = "SOFTWARE\Microsoft\MediaPlayer"
+MYMUSICSTR = "My Music"
+MP2_FOLDER = "Windows Media Player"
+LANGUAGE="EN"
+PROGRAMFILES = "Program Files"
+PLAYLIST_NAME = "Sample Playlist"

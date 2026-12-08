@@ -1,0 +1,13 @@
+:Base Mstsc.hlp
+:Title Microsoft Terminal Services Client Help
+1 Overview of 32-bit Terminal Services Client
+2 Overview of 32-bit Terminal Services Client=OVERVIEW_MSTSC
+1 How to....
+2 Connect to Terminal Services=HowToConnectToServer
+2 Check the Terminal Services Client version=CheckClientNumber
+2 Use Shortcut Keys=ShortcutKeys
+2 Cut and paste from the client window into an application running locally=CutPaste
+2 Print to your local printer from applications running on the Terminal server=PrintLocal
+2 Close the Client=CloseClient
+2 Disconnect without ending a session=HowToDisconnect
+2 Log off and end a session=HowToEndSession

@@ -1,0 +1,1239 @@
+
+
+; BIOSINFO.INF
+
+; Copyright (c) 1993-1995, Microsoft Corporation
+
+[Version]
+Signature="$CHICAGO$"
+Provider=%ms%
+DriverVer=03/29/2000
+
+[Strings]
+ms="Microsoft"
+;
+;------------------------------------------------------------------------------
+; List of BIOSes which we ID for individual workarounds.
+[MachineIDBios]
+;Bad PCI IRQ routing table machines
+ApricotLS550
+ApricotTrent
+ASTAscentiaASeries
+CompaqArmada11
+CompaqArmada11A
+CompaqArmada11B
+CompaqArmada11C
+CompaqArmada11D
+DellGXproA02
+DellGXproA06
+Fujitsu530T
+PackardBell119
+IntelRuby
+MitsubishiNoteAL
+;Bad Real mode call machines
+AwardBiosv10A
+AwardBiosV451PG
+;Bad Protected mode call machines
+;Bad 32bit APM S5 
+AwardBiosBADAPMS5
+;Turn off parity on these machines
+CompaqDeskProXL
+; Machines with USB not wired
+CompaqArmadaJ2
+HitachiFlora
+; Machine where we dont want to force query remove of root devices
+UltraHiNoteII203
+UltraHiNoteII204
+UltraHiNoteII205
+UltraHiNoteII206
+UltraHiNoteII207
+UltraHiNoteII208
+UltraHiNoteII209
+UltraHiNoteII210
+;
+IBMBios_TP380D
+IBMBios_TP380XD
+IBMBios_TP760XD
+IBMBios_TP760ED
+IBMBios_TP760EL
+;
+IBMBios_TP530CS
+IBMBios_TP760C
+IBMBios_TP535
+IBMBios_TP560E
+IBMBios_TP365X
+IBMBios_TP560X1
+IBMBios_TP560X2
+IBMBios_TP770
+IBMBios_TP600
+IBMBios_SHARK2
+;
+HPBios_OB30001.0
+HPBios_OB30001.1
+; Machines where CBC dont work (PCIC only)
+PanasonicCF61
+PanasonicCF61A
+PanasonicCF62
+Panasonic10
+Panasonic11
+Panasonic12
+;
+TITravelMate6xxx
+TITravelMate6xxx.1
+TITravelMate6xxx.2
+;
+HitachiCBNMI.1
+HitachiCBNMI.2
+HitachiCBNMI.3
+HitachiCBNMI.4
+; ISA IRQs cannot be shared on these machines
+ToshibaSantaClara1
+ToshibaSantaClara2
+ToshibaOldACPI
+; Disable BX Workaround
+IBMHatteras
+
+[ApricotLS550]
+date="<=",11,18,96
+search=f000,0,ffff,S,"Apricot Computers Limited"
+search=f000,0,ffff,S,"BIOS Version 0.02"
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+
+[ApricotTrent]
+date="<",8,1,97
+search=f000,0,ffff,S,"Apricot Computers Limited"
+search=f000,0,ffff,S,"BIOS Version 7"
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+
+[ASTAscentiaASeries]
+date="=",09,03,96
+memory=f000,b499,S,"Phoenix NoteBIOS Version 4.05 02F"
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+
+[CompaqArmada11]
+date="=",08,11,97
+memory=f000,dc45,S,"Version 1.1"
+memory=f000,dc69,S,"Compaq Computer Corporation"
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+
+[CompaqArmada11A]
+date="=",05,17,97
+memory=f000,0772,S,"Version 1.1"
+memory=f000,0796,S,"Compaq Computer Corporation"
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+
+[CompaqArmada11B]
+date="=",09,30,97
+memory=f000,0F32,S,"Version 1.1"
+memory=f000,0F36,S,"Compaq Computer Corporation"
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+
+[CompaqArmada11C]
+date="=",09,18,97
+memory=f000,ffe4,S,"S "
+memory=f000,e02e,S,"COMPAQ Computer Corporation"
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+
+[CompaqArmada11D]
+date="=",11,01,97
+memory=f000,ffe4,S,"S "
+memory=f000,e02e,S,"COMPAQ Computer Corporation"
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+
+[DellGXproA02]
+memory=f000,b8b8,S,"Version 1.10 A02"
+memory=f000,b8cc,S,"OptiPlex GXpro 200"
+date="=",05,20,96
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+
+[DellGXproA06]
+memory=f000,b818,S,"Version 1.10 A06"
+memory=f000,b82c,S,"OptiPlex GXpro 200"
+date="=",01,28,97
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+
+[Fujitsu530T]
+date="<=",06,26,97
+memory=f000,9698,S,"Version 4.05"
+search=f000,0,ffff,S,"Fujitsu"
+search=f000,0,ffff,S,"YELLOWST"
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+
+[PackardBell119]
+date="=",05,15,96
+memory=f000,7c66,S,"AGOURA release 1.19"
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+
+[IntelRuby]
+search=f000,0,ffff,S,"Intel Corporation"
+search=f000,0,ffff,S,"RU430HX"
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+
+[MitsubishiNoteAL]
+memory=f000,df10,B,54,73,50,E9,55,31,30
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+
+[AwardBiosv10A]
+date="<=",07,22,97
+memory=f000,02B4,S,"AWARD SOFTWARE"
+install=BAD_PCI_REAL_MODE_CALL_INSTALL
+
+[AwardBiosV451PG]
+date="<=",04,23,97
+memory=f000,e061,S,"Award Modular BIOS v4.51PG"
+install=BAD_PCI_REAL_MODE_CALL_INSTALL
+
+[AwardBiosBADAPMS5]
+memory=f000,e061,S,"Award Modular BIOS v4.51PG"
+install=BAD_32BIT_APM_S5_INSTALL
+
+[CompaqDeskProXL]
+memory=f000,ffea,S,"COMPAQ"
+memory=f000,ffe4,S,"W"
+memory=f000,ffe6,B,04
+install=PCI_TURN_OFF_PARITY_INSTALL
+
+[BAD_PCI_IRQ_ROUTING_INSTALL]
+AddReg=BadPCIIrqRoutingTable
+
+[BadPCIIrqRoutingTable]
+HKLM,System\CurrentControlSet\Services\VxD\PCI,Attributes,1,01,00,00,00
+
+[BAD_PCI_PROT_MODE_CALL_INSTALL]
+AddReg=BadProtectedModeCall
+
+[BadProtectedModeCall]
+HKLM,System\CurrentControlSet\Services\VxD\PCI,Attributes,1,02,00,00,00
+
+[BAD_PCI_REAL_MODE_CALL_INSTALL]
+AddReg=BadRealModeCall
+
+[BadRealModeCall]
+HKLM,System\CurrentControlSet\Services\VxD\PCI,Attributes,1,04,00,00,00
+
+[BAD_32BIT_APM_S5_INSTALL]
+addreg=AddregBadAPMS5
+
+[AddregBadAPMS5]
+HKLM,System\CurrentControlSet\Services\VxD\VPOWERD,Skip32BitAPMS5,1,01
+
+[PCI_TURN_OFF_PARITY_INSTALL]
+AddReg=PCITurnOffParity
+
+[PCITurnOffParity]
+HKLM,System\CurrentControlSet\Services\VxD\PCI,Attributes,1,08,00,00,00
+
+[CompaqArmadaJ2]
+memory=f000,ffe4,S,"J2"
+memory=f000,ffe8,S,"03COMPAQ"
+install=IGNORE_PIIX4_USB_INSTALL
+
+[HitachiFlora]
+search=f000,0,ffff,S,"Hitachi"
+search=f000,0,ffff,S,"Version Formal Release"
+nextmatch=22,S,"H"
+install=IGNORE_ITE_USB_INSTALL
+
+[UltraHiNoteII203]
+memory=f000,f18c,S,"SystemSoft BIOS for Digital HiNote Ultra II Version 2.03"
+date="=",01,19,96
+install=ULTRAHINOTEII_RUNONCE_INST
+
+[UltraHiNoteII204]
+memory=f000,f18c,S,"SystemSoft BIOS for Digital HiNote Ultra II Version 2.04"
+date="=",01,19,96
+install=ULTRAHINOTEII_RUNONCE_INST
+
+[UltraHiNoteII205]
+memory=f000,f18c,S,"SystemSoft BIOS for Digital HiNote Ultra II Version 2.05"
+date="=",01,19,96
+install=ULTRAHINOTEII_RUNONCE_INST
+
+[UltraHiNoteII206]
+memory=f000,f18c,S,"SystemSoft BIOS for Digital HiNote Ultra II Version 2.06"
+date="=",01,19,96
+install=ULTRAHINOTEII_RUNONCE_INST
+
+[UltraHiNoteII207]
+memory=f000,f18c,S,"SystemSoft BIOS for Digital HiNote Ultra II Version 2.07"
+date="=",01,19,96
+install=ULTRAHINOTEII_RUNONCE_INST
+
+[UltraHiNoteII208]
+memory=f000,f18c,S,"SystemSoft BIOS for Digital HiNote Ultra II Version 2.08"
+date="=",01,19,96
+install=ULTRAHINOTEII_RUNONCE_INST
+
+[UltraHiNoteII209]
+memory=f000,f18c,S,"SystemSoft BIOS for Digital HiNote Ultra II Version 2.09"
+date="=",01,19,96
+install=ULTRAHINOTEII_RUNONCE_INST
+
+[UltraHiNoteII210]
+memory=f000,f18c,S,"SystemSoft BIOS for Digital HiNote Ultra II Version 2.10"
+date="=",01,19,96
+install=ULTRAHINOTEII_RUNONCE_INST
+
+[ULTRAHINOTEII_RUNONCE_INST]
+AddReg=ULTRAHINOTEII_RUNONCE
+
+[ULTRAHINOTEII_RUNONCE]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Runonce","Ultra HiNote II Workaround",,"RunDLL setupx.dll,InstallHinfSection ULTRAHINOTEII_NOFORCEDD3_INST 0 biosinfo.inf"
+
+[ULTRAHINOTEII_NOFORCEDD3_INST]
+AddReg=ULTRAHINOTEII_NOFORCEDD3
+
+[ULTRAHINOTEII_NOFORCEDD3]
+HKLM,System\CurrentControlSet\Services\Class\Display\0000,NoForcedD3,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\Class\Display\0001,NoForcedD3,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\Class\Display\0002,NoForcedD3,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\Class\Display\0003,NoForcedD3,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\Class\Display\0004,NoForcedD3,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\Class\Display\0005,NoForcedD3,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\Class\Display\0006,NoForcedD3,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\Class\Display\0007,NoForcedD3,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\Class\hdc\0000,NoForcedD3,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\Class\hdc\0001,NoForcedD3,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\Class\hdc\0002,NoForcedD3,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\Class\hdc\0003,NoForcedD3,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\Class\hdc\0004,NoForcedD3,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\Class\hdc\0005,NoForcedD3,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\Class\hdc\0006,NoForcedD3,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\Class\hdc\0007,NoForcedD3,1,01,00,00,00
+
+[IBMBios_TP380D]
+memory=f000,16,S,"IBM CORPORATION "
+memory=f000,ffe0,B,25
+memory=f000,ffe1,B,00
+install=POWER_OVERRIDE_INSTALL
+
+[IBMBios_TP380XD]
+memory=f000,16,S,"IBM CORPORATION "
+memory=f000,ffe0,B,2C
+memory=f000,ffe1,B,00
+install=POWER_OVERRIDE_INSTALL
+
+[IBMBios_TP760XD]
+memory=f000,16,S,"IBM CORPORATION "
+memory=f000,ffe0,B,21
+memory=f000,ffe1,B,00
+memory=fff9,0000,S,"TP-DOCK1"
+install=POWER_OVERRIDE_INSTALL
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+install=BRIDGE_FORCE_D3_INSTALL
+
+[IBMBios_TP760ED]
+memory=f000,16,S,"IBM CORPORATION "
+memory=f000,ffe0,B,18
+memory=f000,ffe1,B,00
+memory=fff9,0000,S,"TP-DOCK1"
+install=POWER_OVERRIDE_INSTALL
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+install=BRIDGE_FORCE_D3_INSTALL
+
+[IBMBios_TP760EL]
+memory=f000,16,S,"IBM CORPORATION "
+memory=f000,ffe0,B,11
+memory=f000,ffe1,B,00
+memory=fff9,0000,S,"TP-DOCK1"
+install=POWER_OVERRIDE_INSTALL
+install=BAD_PCI_IRQ_ROUTING_INSTALL
+install=BRIDGE_FORCE_D3_INSTALL
+
+[IBMBios_TP530CS]
+memory=f000,16,S,"IBM CORPORATION "
+memory=f000,ffe0,B,0B
+memory=f000,ffe1,B,00
+install=POWER_OVERRIDE_INSTALL
+
+[IBMBios_TP760C]
+memory=f000,16,S,"IBM CORPORATION "
+memory=f000,ffe0,B,0E
+memory=f000,ffe1,B,00
+install=POWER_OVERRIDE_INSTALL
+
+[IBMBios_TP535]
+memory=f000,16,S,"IBM CORPORATION "
+memory=f000,ffe0,B,19
+memory=f000,ffe1,B,00
+install=POWER_OVERRIDE_INSTALL
+
+[IBMBios_TP560E]
+memory=f000,16,S,"IBM CORPORATION "
+memory=f000,ffe0,B,1A
+memory=f000,ffe1,B,00
+install=POWER_OVERRIDE_INSTALL
+
+[IBMBios_TP365X]
+memory=f000,16,S,"IBM CORPORATION "
+memory=f000,ffe0,B,1C
+memory=f000,ffe1,B,00
+install=POWER_OVERRIDE_INSTALL
+
+[IBMBios_TP560X1]
+memory=f000,16,S,"IBM CORPORATION "
+memory=f000,ffe0,B,26
+memory=f000,ffe1,B,00
+install=POWER_OVERRIDE_INSTALL
+install=REM_USB_FORCE_D3
+
+[IBMBios_TP560X2]
+memory=f000,16,S,"IBM CORPORATION "
+memory=f000,ffe0,B,2B
+memory=f000,ffe1,B,00
+install=REM_USB_FORCE_D3
+
+[IBMBios_TP770]
+memory=f000,16,S,"IBM CORPORATION "
+memory=f000,ffe0,B,27
+memory=f000,ffe1,B,00
+install=POWER_OVERRIDE_INSTALL_D2
+install=BRIDGE_FORCE_D3_INSTALL
+install=REM_USB_FORCE_D3
+
+[IBMBios_TP600]
+memory=f000,16,S,"IBM CORPORATION "
+memory=f000,ffe0,B,2D
+memory=f000,ffe1,B,00
+install=POWER_OVERRIDE_INSTALL
+install=BRIDGE_FORCE_D3_INSTALL
+install=REM_USB_FORCE_D3
+
+[IBMBios_SHARK2]
+memory=f000,16,S,"IBM CORPORATION "
+memory=f000,ffe0,B,2E
+memory=f000,ffe1,B,00
+install=BRIDGE_FORCE_D3_INSTALL
+install=REM_USB_FORCE_D3
+
+[HPBios_OB30001.0]
+memory=f000,48bb,S,"HP OmniBook 3000"
+memory=f000,73be,S,"10/01/97"
+install=POWER_OVERRIDE_INSTALL
+
+[HPBios_OB30001.1]
+memory=f000,48bb,S,"HP OmniBook 3000"
+memory=f000,73be,S,"12/17/97"
+install=POWER_OVERRIDE_INSTALL
+
+[PanasonicCF61]
+search=f000,0,ffff,S,"CF-61"
+install=DONT_ENUM_CBC_INSTALL
+
+[PanasonicCF61A]
+search=f000,0,ffff,S,"CF61A"
+install=DONT_ENUM_CBC_INSTALL
+
+[PanasonicCF62]
+search=f000,0,ffff,S,"CF-62"
+install=DONT_ENUM_CBC_INSTALL
+
+[Panasonic10]
+search=f000,0,ffff,S,"$SPO"
+nextmatch=7,B,10
+install=DONT_ENUM_CBC_INSTALL
+
+[Panasonic11]
+search=f000,0,ffff,S,"$SPO"
+nextmatch=7,B,11
+install=DONT_ENUM_CBC_INSTALL
+
+[Panasonic12]
+search=f000,0,ffff,S,"$SPO"
+nextmatch=7,B,12
+install=DONT_ENUM_CBC_INSTALL
+
+[POWER_OVERRIDE_INSTALL]
+AddReg=POWER_OVERRIDE_ADDREG
+
+[POWER_OVERRIDE_INSTALL_D2]
+AddReg=POWER_OVERRIDE_ADDREG_D2
+
+[POWER_OVERRIDE_ADDREG]
+HKLM,System\CurrentControlSet\Services\VxD\VDD,PowerOverrideFlags,1,02,00,00,00
+
+[POWER_OVERRIDE_ADDREG_D2]
+HKLM,System\CurrentControlSet\Services\VxD\VDD,PowerOverrideFlags,1,06,00,00,00
+
+[IGNORE_PIIX4_USB_INSTALL]
+AddReg=IGNORE_PIIX4_USB_ADDREG
+
+[IGNORE_PIIX4_USB_ADDREG]
+HKLM,System\CurrentControlSet\Services\USB,DisablePIIXUsb,1,00,00,00,00
+HKLM,System\CurrentControlSet\Services\VxD\PCI,71128086,1,00,00,00,10
+
+[IGNORE_ITE_USB_INSTALL]
+AddReg=IGNORE_ITE_USB_ADDREG
+
+[IGNORE_ITE_USB_ADDREG]
+HKLM,System\CurrentControlSet\Services\VxD\PCI,12341283,1,00,00,00,10
+
+[REM_USB_FORCE_D3]
+DelReg=FORCE_LOW_POWER_STATE_DELREG
+
+[FORCE_LOW_POWER_STATE_DELREG]
+HKLM,System\CurrentControlSet\Services\Class\USB,ForceLowPowerState
+
+[BRIDGE_FORCE_D3_INSTALL]
+AddReg=FORCE_DOCK_DEVICE_REMOVAL
+
+[FORCE_DOCK_DEVICE_REMOVAL]
+HKLM,System\CurrentControlSet\Services\VxD\PCI,RemoveDockOnSuspend,1,01,00,00,00
+
+[DONT_ENUM_CBC_INSTALL]
+AddReg=DONT_ENUM_CBC
+
+[DONT_ENUM_CBC]
+HKLM,System\CurrentControlSet\Services\VxD\BIOS,DontRemovePCIC,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\VxD\PCI,04661180,1,08,00,01,00
+
+[TITravelMate6xxx]
+memory=f000,641f,S,"TravelMate"
+memory=f000,5208,S,"Phoenix NoteBIOS 4.0 v2.02.2"
+install=TILow16MOnlyReg
+
+[TITravelMate6xxx.1]
+memory=f000,60b8,S,"TravelMate"
+memory=f000,4271,S,"Phoenix NoteBIOS 4.0 v1.01.17"
+install=TILow16MOnlyReg
+
+[TITravelMate6xxx.2]
+memory=f000,5f26,S,"TravelMate"
+memory=f000,40d7,S,"Phoenix NoteBIOS 4.0 V1.03.02"
+install=TILow16MOnlyReg
+
+[TILow16MOnlyReg]
+AddReg=TILow16MOnly
+
+[TILow16MOnly]
+HKLM,System\CurrentControlSet\Services\VxD\CBSS\Hacks,TILow16MOnly,3,02,00,00,00
+
+[HitachiCBNMI.1]
+search=f000,0,ffff,S,"Hitachi"
+memory=f000,ff62,S,"1."
+memory=f000,ff66,S,"JA"
+install=CBNMIReg
+
+[HitachiCBNMI.2]
+search=f000,0,ffff,S,"Hitachi"
+memory=f000,ff62,S,"1."
+memory=f000,ff66,S,"JB"
+install=CBNMIReg
+
+[HitachiCBNMI.3]
+search=f000,0,ffff,S,"Hitachi"
+memory=f000,ff62,S,"1."
+memory=f000,ff66,S,"JC"
+install=CBNMIReg
+
+[HitachiCBNMI.4]
+search=f000,0,ffff,S,"Hitachi"
+memory=f000,ff62,S,"1."
+memory=f000,ff66,S,"JD"
+install=CBNMIReg
+
+[ToshibaSantaClara1]
+memory=f000,e010,S,"TOSHIBA"
+memory=f000,e008,S,"v"
+pointer=f000,,e000,,9,">=",B,31
+pointer=f000,,e000,,9,"<=",B,36
+memory=f000,e00a,S,"."
+install=NO_ISA_IRQ_SHARING_INSTALL
+
+[ToshibaSantaClara2]
+memory=f000,e010,S,"TOSHIBA"
+memory=f000,e008,S,"V"
+pointer=f000,,e000,,9,">=",B,31
+pointer=f000,,e000,,9,"<=",B,36
+memory=f000,e00a,S,"."
+install=NO_ISA_IRQ_SHARING_INSTALL
+
+[NO_ISA_IRQ_SHARING_INSTALL]
+AddReg=NO_ISA_IRQ_SHARING_ADDREG
+
+[NO_ISA_IRQ_SHARING_ADDREG]
+HKLM,System\CurrentControlSet\Services\VxD\CONFIGMG,DontShareISAIRQs,3,01,00,00,00
+
+[ToshibaOldACPI]
+AcpiOemId="DSDT","TOSHIB"
+AcpiOemRevision="<","DSDT",19981101
+install=AMLIOldSleep
+
+[AMLIOldSleep]
+AddReg=AMLIOldSleep.AddReg
+
+[AMLIOldSleep.AddReg]
+HKLM,System\CurrentControlSet\Services\ACPI\Parameters,AMLIHackFlags,3,01,00,00,00
+
+[IBMHatteras]
+AcpiOemId="FACP", "IBM   "
+AcpiOemTableId="FACP","CDTPWSNU"
+install=DisableBXWorkAround
+
+[DisableBXWorkAround]
+AddReg=DisableBXWorkAround.AddReg
+
+[DisableBXWorkAround.AddReg]
+HKLM,System\CurrentControlSet\Services\ACPI\Parameters,EnableBXWorkAround,3,00
+
+[CBNMIReg]
+AddReg=CBNMI
+
+[CBNMI]
+HKLM,System\CurrentControlSet\Services\VxD\CBSS\Hacks,TINMIErrata,3,01,00,00,00
+;
+;------------------------------------------------------------------------------
+; BIOSes incompatible with Windows
+[BadPnpBios]
+AMIPnpBios1
+AMIPnpBios2
+AMIPnpBios3
+ToshibaT2100PnpBios
+ToshibaT2150PnpBios
+ToshibaT2400PnpBios
+ToshibaT2450PnpBios
+ToshibaT3600PnpBios
+ToshibaT4850PnpBios
+ToshibaT4900PnpBios
+ToshibaGT450PnpBios1
+ToshibaGT450PnpBios2
+ToshibaGT450PnpBios3
+ToshibaGT450PnpBios4
+ToshibaGT450PnpBios5
+IBMThinkPadPnpBios1
+IBMThinkPadPnpBios2
+IBMThinkPadPnpBios3
+IBMThinkPadPnpBios4
+ASTPnpBios1
+ASTPnpBios2
+AwardPnpBios
+AwardPnpBios450G
+AwardPnpBios450PG
+AptivaPnpBios1
+AptivaPnpBios2
+AptivaPnpBios3
+AptivaPnpBios4
+MachPnpBios
+SloopPnpBios
+IBMJPnpBios1
+IBMJPnpBios2
+AeroPnpBios1
+AeroPnpBios2
+ApricotPnpBios1
+ApricotPnpBios2
+NecPowermatePnpBios
+DecStation400PnpBios
+ConturaPnpBios1
+ConturaPnpBios2
+ConturaPnpBios3
+SurePathPnpBios
+AcerPnpBios
+TravelMate5000PnpBios
+ZeosPnpBios
+TulipPnpBios
+MicronPnpBios14
+MicronPnpBios13
+MicronPnpBios12
+MicronPnpBios11
+MicronPnpBios10
+MicronPnpBios9
+MicronPnpBios8
+InsightPnpBios
+HPVectraPnpBios
+HPVectraPnpBios16
+DECVenturisPnpBios
+DELLPhoenix110
+DECSystemSoft203
+DECSystemSoft209
+DECSystemSoft210
+
+[AMIPnpBios1]
+memory=f000,0,S,"AMIBIOSC07/25/94"
+
+[AMIPnpBios2]
+memory=f000,8000,S,"AMIBIOS W 05 10 "
+date="<",4,2,95
+
+[AMIPnpBios3]
+memory=f000,8000,S,"AMIBIOS W 04 20 "
+date="<",4,2,95
+
+[ToshibaT2100PnpBios]
+memory=f000,e010,S,"TOSHIBA"
+memory=f000,e000,S,"T2100"
+memory=f000,e008,S,"V1."
+pointer=f000,,e00b,,0,"<",S,"4"
+
+[ToshibaT2150PnpBios]
+memory=f000,e010,S,"TOSHIBA"
+memory=f000,e000,S,"T2150"
+memory=f000,e008,S,"V1."
+pointer=f000,,e00b,,0,"<",S,"4"
+
+[ToshibaT2400PnpBios]
+memory=f000,e010,S,"TOSHIBA"
+memory=f000,e000,S,"T2400"
+memory=f000,e008,S,"V1."
+pointer=f000,,e00b,,0,"<",S,"5"
+
+[ToshibaT2450PnpBios]
+memory=f000,e010,S,"TOSHIBA"
+memory=f000,e000,S,"T2450"
+memory=f000,e008,S,"V1."
+pointer=f000,,e00b,,0,"<",S,"3"
+
+[ToshibaT3600PnpBios]
+memory=f000,e010,S,"TOSHIBA"
+memory=f000,e000,S,"T3600"
+memory=f000,e008,S,"V1."
+pointer=f000,,e00b,,0,"<",S,"3"
+
+[ToshibaT4850PnpBios]
+memory=f000,e010,S,"TOSHIBA"
+memory=f000,e000,S,"T4850"
+memory=f000,e008,S,"V1."
+pointer=f000,,e00b,,0,"<",S,"5"
+
+[ToshibaT4900PnpBios]
+memory=f000,e010,S,"TOSHIBA"
+memory=f000,e000,S,"T4900"
+memory=f000,e008,S,"V1."
+pointer=f000,,e00b,,0,"<",S,"5"
+
+[ToshibaGT450PnpBios1]
+memory=f000,e000,S,"J-3100"
+memory=f000,fffa,B,BD
+memory=f000,e008,S,"V1."
+pointer=f000,,e00b,,0,"<",S,"5"
+
+[ToshibaGT450PnpBios2]
+memory=f000,e000,S,"J-3100"
+memory=f000,fffa,B,B8
+memory=f000,e008,S,"V1."
+pointer=f000,,e00b,,0,"<",S,"5"
+
+[ToshibaGT450PnpBios3]
+memory=f000,e000,S,"J-3100"
+memory=f000,fffa,B,B7
+memory=f000,e008,S,"V1."
+pointer=f000,,e00b,,0,"<",S,"5"
+
+[ToshibaGT450PnpBios4]
+memory=f000,e000,S,"J-3100"
+memory=f000,fffa,B,B6
+memory=f000,e008,S,"V1."
+pointer=f000,,e00b,,0,"<",S,"5"
+
+[ToshibaGT450PnpBios5]
+memory=f000,e000,S,"J-3100"
+memory=f000,fffa,B,B4
+memory=f000,e008,S,"V1."
+pointer=f000,,e00b,,0,"<",S,"5"
+
+[IBMThinkPadPnpBios1]
+pmode=B,55,8b,ec,9c,fa,66,53,66,50,83,c5,06
+
+[IBMThinkPadPnpBios2]
+memory=f000,0,S,"91G0439 (C) COPYRIGHT IBM CORPORATION"
+memory=f000,e000,S,"        COPR. IBM"
+date="<",6,1,95
+
+[IBMThinkPadPnpBios3]
+memory=f000,0,S,"91G0718 (C) COPYRIGHT IBM CORPORATION"
+memory=f000,e000,S,"        COPR. IBM"
+date="<",6,1,95
+
+[IBMThinkPadPnpBios4]
+memory=f000,0,S,"91G0437 (C) COPYRIGHT IBM CORPORATION"
+memory=f000,e000,S,"        COPR. IBM"
+date="<",6,1,95
+
+[ASTPnpBios1]
+pmode=B,50,66,50,66,0f,02,46,00
+
+[ASTPnpBios2]
+memory=F000,E062,S,"A S T BIOS"
+oemid="!=",AST0D81
+date="<",5,1,95
+
+[AwardPnpBios]
+date="=",11,20,96
+memory=f000,2B3C,S,"AWARD SOFTWARE"
+
+[AwardPnpBios450G]
+memory=f000,e061,S,"Award Modular BIOS v4.50G"
+
+[AwardPnpBios450PG]
+memory=f000,e061,S,"Award Modular BIOS v4.50PG"
+
+[AptivaPnpBios1]
+memory=f000,0,S,"11H2336"
+memory=ffff,5,S,"11/01/94"
+
+[AptivaPnpBios2]
+memory=f000,0,S,"65G4210"
+memory=ffff,5,S,"08/16/94"
+
+[AptivaPnpBios3]
+memory=f000,0,S,"65G4182"
+memory=ffff,5,S,"07/14/94"
+
+[AptivaPnpBios4]
+memory=f000,0,S,"65G4172"
+memory=ffff,5,S,"06/20/94"
+
+[MachPnpBios]
+memory=f000,10,S,"((CC))  CCOOPPYYRRIIGGHHTT  IIBBMM  CCOORRPPOORRAATTIIOONN"
+pointer=f000,,f000,d0,0,"=",S,"N1KT"
+pointer=f000,,f000,d0,4,"<",S,"62"
+
+[SloopPnpBios]
+memory=f000,10,S,"((CC))  CCOOPPYYRRIIGGHHTT  IIBBMM  CCOORRPPOORRAATTIIOONN"
+pointer=f000,,f000,d0,0,"=",S,"LEKT"
+pointer=f000,,f000,d0,4,"<",S,"52"
+
+[IBMJPnpBios1]
+memory=f000,10,S,"((CC))  CCOOPPYYRRIIGGHHTT  IIBBMM  CCOORRPPOORRAATTIIOONN"
+pointer=f000,,f000,d0,0,"=",S,"K1"
+pointer=f000,,f000,d0,4,"<",S,"11"
+
+[IBMJPnpBios2]
+memory=f000,10,S,"((CC))  CCOOPPYYRRIIGGHHTT  IIBBMM  CCOORRPPOORRAATTIIOONN"
+pointer=f000,,f000,d0,0,"=",S,"K2"
+pointer=f000,,f000,d0,4,"<",S,"10"
+
+[AeroPnpBios1]
+compaqid=020C
+date="<",4,1,95
+
+[AeroPnpBios2]
+compaqid=020D
+date="<",4,1,95
+
+[ApricotPnpBios1]
+search=f000,0,ffff,S,"SurePath BIOS Version 1.3"
+pointer=f000,,f000,d0,0,"=",B,00,00,00,00,00,00,00,00,00
+search=e000,0,ffff,S,"7th December 1994"
+
+[ApricotPnpBios2]
+search=f000,0,ffff,S,"SurePath BIOS Version 1.3"
+pointer=f000,,f000,d0,0,"=",B,00,00,00,00,00,00,00,00,00
+search=e000,0,ffff,S,"30th March 1995"
+
+[NecPowermatePnpBios]
+memory=f000,af8d,S,"PhoenixBIOS Version 4.04.3 "
+memory=f000,e020,S,"Phoenix NuBIOSB"
+date="<=",11,23,94
+
+[DecStation400PnpBios]
+memory=f000,bb23,S,"PhoenixBIOS Version 4.04.G "
+memory=e000,9383,S,"5337228 Rev. X4"
+memory=f000,e020,S,"Phoenix NuBIOSB"
+date="<=",10,6,94
+
+[ConturaPnpBios1]
+compaqid=0240
+date="<",1,12,95
+
+[ConturaPnpBios2]
+compaqid=0244
+date="<",1,12,95
+
+[ConturaPnpBios3]
+compaqid=0248
+date="<",1,12,95
+
+[SurePathPnpBios]
+search=f000,0,ffff,S,"SurePath"
+rmpmsame
+
+[AcerPnpBios]
+memory=f000,e000,S,"ACER"
+rmpmsame
+
+[TravelMate5000PnpBios]
+memory=f000,800,S,"Copyright 1985-1994  Phoenix Technologies Ltd"
+search=f000,0,ffff,S,"Phoenix NoteBIOS"
+search=f000,0,ffff,S,"v 1.03 for Intel Pent"
+
+[ZeosPnpBios]
+search=e000,0,ffff,S,"ZEOS International Ltd"
+search=e000,0,ffff,S,"Pantera  453-0030-0"
+
+[TulipPnpBios]
+memory=f000,e020,S,"Phoenix NuBIOSB"
+search=f000,0,ffff,S,"Tulip"
+memory=f000,7592,S,"PhoenixBIOS Version 4.04"
+date="<",4,2,95
+
+[MicronPnpBios14]
+search=f000,0,ffff,S,"PhoenixBIOS"
+search=f000,0,ffff,S,"M54Pi-N 14"
+
+[MicronPnpBios13]
+search=f000,0,ffff,S,"PhoenixBIOS"
+search=f000,0,ffff,S,"M54Pi-N 13"
+
+[MicronPnpBios12]
+search=f000,0,ffff,S,"PhoenixBIOS"
+search=f000,0,ffff,S,"M54Pi-N 12"
+
+[MicronPnpBios11]
+search=f000,0,ffff,S,"PhoenixBIOS"
+search=f000,0,ffff,S,"M54Pi-N 11"
+
+[MicronPnpBios10]
+search=f000,0,ffff,S,"PhoenixBIOS"
+search=f000,0,ffff,S,"M54Pi-N 10"
+
+[MicronPnpBios9]
+search=f000,0,ffff,S,"PhoenixBIOS"
+search=f000,0,ffff,S,"M54Pi-N 9"
+
+[MicronPnpBios8]
+search=f000,0,ffff,S,"PhoenixBIOS"
+search=f000,0,ffff,S,"M54Pi-N 8"
+
+[InsightPnpBios]
+memory=f000,e020,S,"Phoenix NuBIOSB"
+memory=f000,923c,S,"Si54P AIO V1.2"
+memory=f000,91d8,S,"PhoenixBIOS Version 4.04"
+date="<",4,2,95
+
+[HPVectraPnpBios]
+memory=f000,30,S,"HPDxxxxA"
+memory=f000,1ab,S,"Version  GK.05.02 HP VECTRA"
+memory=f000,e03d,S,"Phoenix"
+date="<",5,1,95
+
+[HPVectraPnpBios16]
+date="=",01,31,95
+memory=f000,189,S,"Version QGP.00.16 HP VECTRA VE4/100"
+
+[DECVenturisPnpBios]
+date="=",11,1,94
+search=e000,0,ffff,S,"Venturis"
+search=e000,0,ffff,S,"Digital"
+
+[DELLPhoenix110]
+memory=f000,bdd2,S,"Phoenix ROM BIOS PLUS Version 1.10 A11"
+date="=",01,09,96
+
+[DECSystemSoft203]
+memory=f000,f18c,S,"SystemSoft BIOS for Digital HiNote Ultra II Version 2.03"
+date="=",01,19,96
+
+[DECSystemSoft209]
+memory=f000,f18c,S,"SystemSoft BIOS for Digital HiNote Ultra II Version 2.09"
+date="=",01,19,96
+
+[DECSystemSoft210]
+memory=f000,f18c,S,"SystemSoft BIOS for Digital HiNote Ultra II Version 2.10"
+date="=",01,19,96
+;
+;------------------------------------------------------------------------------
+;
+[BadACPIBios]
+;ACPI BIOSes incompatible with Windows
+DellInspiron3500
+
+[DellInspiron3500]
+AcpiOemId="RSDT","Dell  "
+AcpiOemTableId="RSDT","I 3500 "
+AcpiOemRevision="==","RSDT",07CF011A
+
+;------------------------------------------------------------------------------
+; ACPI BIOSes compatible with Windows
+[GoodACPIBios]
+CompaqArmada19
+CompaqCapone
+IntelAtlanta
+ToshibaSantaClara
+
+[CompaqArmada19]
+AcpiOemId="RSDT","COMPAQ"
+AcpiOemTableId="FACP","CPQB033 "
+AcpiOemRevision=">=","FACP",1
+AcpiCreatorRevision=">=","RSDT",1
+
+[CompaqCapone]
+AcpiOemId="RSDT","COMPAQ"
+AcpiOemTableId="FACP","CAPONE  "
+AcpiOemRevision=">=","FACP",1
+AcpiCreatorRevision=">=","RSDT",0
+
+[IntelAtlanta]
+AcpiOemId="FACP","INTEL "
+AcpiOemTableId="FACP","ATLANTA "
+AcpiOemRevision=">=","FACP",0
+AcpiCreatorRevision=">=","FACP",F4240
+AcpiCreatorRevision=">=","RSDT",1000000
+
+[ToshibaSantaClara]
+AcpiOemId="RSDT","TOSHIB"
+AcpiOemTableId="FACP","750     "
+AcpiOemRevision=">=","FACP",970814
+AcpiCreatorRevision=">=","RSDT",4010000
+;
+;------------------------------------------------------------------------------
+;
+[ApmNoLoad]
+DECpcVer100
+DECpcVer101
+DECpcVer102
+DigitalHiNoteUltra2000
+AMIBios1
+AMIBios2
+AMIBios3
+Ultra
+WyseForte
+Zenon
+AST900N
+Canon150
+ATT3150
+ColorBook1
+ColorBook2
+AustinDSTN
+Acer760
+DellOptiplex
+CompaqDeskpro
+CompaqPresario
+ToshibaInfinia
+AcerAPM
+FujitsuAPM
+Award450
+FujitsuAPMH0
+FujitsuAPMH2
+HPOmnibookXE2
+
+[DECpcVer100]
+memory=f000,bd0e,S,"Digital"
+memory=f000,bce4,S,"1.00"
+
+[DECpcVer101]
+memory=f000,c0cd,S,"Digital"
+memory=f000,c0a3,S,"1.01"
+
+[DECpcVer102]
+memory=f000,c0b5,S,"Digital"
+memory=f000,c0aa,S,"1.02"
+
+[DigitalHiNoteUltra2000]
+date="=",03,28,96
+memory=f000,d09e,S,"SystemSoft Version 1.28 for Digital HiNote Ultra 2000"
+
+[AMIBios1]
+memory=f000,8100,S,"AMIBIOS"
+memory=f000,813A,S,"07/08/94"
+
+[AMIBios2]
+memory=f000,8100,S,"AMIBIOS"
+memory=f000,813A,S,"07/08/1994"
+
+[AMIBios3]
+memory=f000,0C10,S,"BIOS Version 1.00.03.DB0"
+date="=",4,12,96
+apmversion="<",102
+
+[Ultra]
+memory=f000,a63c,S,"Phoenix"
+memory=f000,c065,S,"1.01"
+
+[WyseForte]
+memory=f000,e760,S,"Scalable ROM BIOS Version 4.00"
+
+[Zenon]
+memory=f000,f184,S,"SystemSoft"
+memory=f000,f1a3,S,"1.01"
+
+[AST900N]
+memory=f000,0442,S,"AST Ascentia 900N"
+
+[Canon150]
+memory=f000,d35c,S,"A486 Version 1.03"
+date="=",1,1,94
+
+[ATT3150]
+memory=f000,f000,S,"486SX-N3935"
+
+[ColorBook1]
+search=f000,3b00,1500,S,"Gateway ColorBook"
+apmversion="=",100
+
+[ColorBook2]
+search=f000,3b00,1500,S,"Gateway ColorBook"
+apmversion=">",100
+memory=f000,e060,S,"SystemSoft"
+memory=f000,e08a,S,"1.01"
+
+[AustinDSTN]
+memory=f000,ae3e,S,"Version 1.31 WD 722 NotePro+ DSTN"
+apmversion="=",100      
+
+[Acer760]                               
+memory=f000,13c3,S,"BIOS V2.0"
+memory=f000,4e4f,S,"Acer"
+
+[DellOptiplex]
+search=f000,0,ffff,S,"OptiPlex "
+apmversion="<",102
+
+[CompaqDeskpro]
+search=f000,0,ffff,S,"Compaq Deskpro"
+apmversion="<",102
+
+[CompaqPresario]
+search=f000,0,ffff,S,"Compaq Presario"
+date="=",7,22,97
+
+[ToshibaInfinia]
+memory=f000,e010,S,"TOSHIBA"
+search=f000,0,ffff,S,".DH08"
+date="<",1,24,97
+
+[AcerAPM]
+search=f000,0,ffff,S,"BIOS3.0 R01-A4 F3"
+
+[FujitsuAPM]
+apmversion="=",101
+search=f000,0,ffff,S,"PhoenixBIOS Version 4.04"
+search=f000,0,ffff,S,"DEVEL0GV"
+
+[FujitsuAPMH0]
+apmversion="=",101
+search=f000,0,ffff,S,"PhoenixBIOS Version 4.04"
+search=f000,0,ffff,S,"DEVEL00J"
+
+[FujitsuAPMH2]
+apmversion="=",101
+search=f000,0,ffff,S,"PhoenixBIOS Version 4.04"
+search=f000,0,ffff,S,"DEVEL04K"
+
+[HPOmnibookXE2]
+memory=f000,3d36,S,"HP OmniBook XE2"
+memory=f000,606a,S,"PhoenixBIOS 4.0 Release 6.0"
+date"=",10,10,99
+
+[Award450]
+date="=",03,26,96
+apmversion="=",101
+search=f000,0,ffff,S,"Award Modular BIOS v4.50PG"
+
+[NoDisDevPM]
+PhoenixAll
+
+[PhoenixAll]
+search=f000,0,ffff,S,"Phoenix"
+
+[BadSuspend]
+DecVP700
+Tecra750
+ToshibaPhoenix
+Hitachi
+Dell410
+DellOptiplexGX1
+DellOptiPlexG1
+DellDimensionL466
+HPOmnibook3000
+IntelSE2
+
+[DecVP700]
+date="=",01,23,98
+memory=f000,e842,S,"102"
+search=f000,0,ffff,S,"Digital HiNote VP 700 Series"
+
+[Tecra750]
+memory=f000,e000,S,"750CDT  v6.30   TOSHIBA"
+
+[ToshibaPhoenix]
+memory=f000,e010,S,"TOSHIBA"
+memory=f000,4127,S,"PhoenixBIOS 4.0 Release 6.0"
+date="<",08,22,97
+
+[Hitachi]
+date="=",3,28,96
+memory=f000,0010,S,"Hitachi"
+
+[Dell410]
+memory=f000,0008,S,"DELL    WS 410"
+
+[DellOptiplexGX1]
+memory=f000,beb2,S,"Phoenix ROM BIOS PLUS Version 1.10 A04"
+memory=f000,bedc,S,"OptiPlex GX1"
+
+[DellOptiPlexG1]
+memory=f000,be62,S,"Phoenix ROM BIOS PLUS Version 1.10 A07"
+memory=f000,be8c,S,"OptiPlex G1"
+date="=",08,04,99
+
+[DellDimensionL466]
+memory=f000,11e8,S,"Dell Dimension L466c"
+memory=f000,f400,S,"AMIBIOS"
+memory=f000,f410,S,"03/01/99"
+
+[HPOmnibook3000]
+memory=f000,48bb,S,"HP OmniBook 3000"
+memory=f000,73be,S,"12/17/97"
+
+[IntelSE2]
+memory=e000,fba3,S,"4S4EB2X0.86A.0019.P12"
+memory=f000,fff5,S,"06/21/99"
+memory=f000,4a7a,S,"PhoenixBIOS 4.0 Release 6.0"
+
+;
+;------------------------------------------------------------------------------
+;
+[Apm10]
+;
+;------------------------------------------------------------------------------
+;
+[ApmNoPoll]
+IBMThinkpad500
+Lexbook
+Winbook1
+ATTGlobal200
+
+[IBMThinkpad500]
+memory=f000,da4a,S,"IBM 486SLC2"
+memory=f000,d250,S,"1.03-17.3"
+date="=",4,19,90
+
+[Lexbook]
+memory=f000,c72f,S,"A486 Version 1.03"
+date="=",7,5,94
+
+[Winbook]
+memory=f000,d209,S,"A486 Version 1.03"
+date="=",4,19,90
+
+[ATTGlobal200]
+memory=f000,b90b,S,"AT&T Globalyst 200S"
+date="=",6,10,94
+
+
+[ApmMenuUndocked]
+CompaqPortable
+CompaqLTE5X00
+
+[CompaqPortable]
+compaqid=00D0,00D1,00D8,00DC,00E8,00E9,00EA,00EC,00FC
+
+[CompaqLTE5X00]
+memory=f000,e010,S,"BIOS SystemSoft for COMPAQ LTE 5000"
+;
+;------------------------------------------------------------------------------
+;
+[ApmMenuDisabled]
+Aska1
+Aska2
+
+[Aska1]
+memory=f000,e010,S,"TOSHIBA"
+memory=f000,e000,S,"J-3100"
+apmversion="=",100
+
+[Aska2]
+memory=f000,e010,S,"TOSHIBA"
+memory=f000,e000,S,"J3100"
+apmversion="=",100
+

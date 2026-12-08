@@ -1,0 +1,55 @@
+[Version] 
+Signature   = "$Chicago$" 
+LayoutFile=layout.inf, layout1.inf, layout2.inf 
+SetupClass=BASE  
+[BaseWinOptions]  
+Installacelpacm  
+[Installacelpacm] 
+CopyFiles  = CopyFiles.DLL, CopyINF 
+DelFiles=Files.Clean 
+UpdateInis = UpdateInis.95, UpdateDMO.Ini 
+AddReg     = AddReg,AddReg.95,AddReg.NT, AddUninst, OCX.Register 
+DelReg     = Reg.Del 
+[DefaultInstall.NT] 
+CopyFiles  = CopyFiles.DLL, CopyINF 
+DelFiles=Files.Clean 
+RegisterOCXs     = OCX.Register 
+AddReg     = AddReg,AddReg.NT, AddUninst 
+DelReg     = Reg.Del 
+UpdateInis = UpdateDMO.Ini 
+[Uninstall] 
+DelFiles  = CopyFiles.DLL 
+UnRegisterOCXs     = OCX.Register 
+DelReg     = DelReg 
+UpdateInis = DelInis.95 
+[DestinationDirs] 
+CopyFiles.DLL        = 11  
+DefaultDestDir       = 11  
+Files.Clean    = 11 
+CopyINF    = 17 
+[UpdateInis.95]  
+system.ini, drivers32,, "msacm.sl_anet=sl_anet.acm" 
+[UpdateDMO.Ini]  
+[DelInis.95]  
+system.ini, drivers32,, "msacm.sl_anet" 
+WMCodec.ini, ACMCodecDrivers,, "msacm.sl_anet" 
+[AddUninst] 
+HKCR, "Software\Microsoft\Multimedia\Components\Installed\codec_acelpacm\Uninstall", "InstallFile",2, "%17%\acelpacm.inf" 
+HKCR, "Software\Microsoft\Multimedia\Components\Installed\codec_acelpacm\Uninstall", "InstallType",, "advinf" 
+[AddReg] 
+[AddReg.NT] 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32", "msacm.sl_anet",, "sl_anet.acm" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\drivers.desc", "sl_anet.acm",, "Sipro Lab Telecom Audio Codec" 
+[AddReg.95] 
+[DelReg] 
+HKLM, "SYSTEM\CurrentControlSet\Control\MediaResources\icm\msacm.sl_anet" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32", "msacm.sl_anet" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\drivers.desc", "sl_anet.acm" 
+[Reg.Del] 
+[OCX.Register] 
+[CopyFiles.DLL] 
+sl_anet.acm,,,97 
+[CopyINF] 
+acelpacm.inf 
+[Files.Clean] 
+[Strings] 

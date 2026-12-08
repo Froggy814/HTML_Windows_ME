@@ -1,0 +1,472 @@
+*PPD-Adobe: "4.2"
+*% LEX4079P.spd: Simplified form of LEX4079P.ppd
+*PCFileName: "LEX4079P.PPD"
+*Product: "(Lexmark Color Jetprinter 4079 plus)"
+*PSVersion: "( )"
+*ModelName: "Lexmark Color Jetprinter 4079 plus"
+*ShortNickName: "Lexmark Color 4079 plus PS"
+*NickName: "Lexmark Color 4079 plus PS"
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *Option1/Printer Memory: PickOne
+*DefaultOption1: 4Meg
+*Option1 4Meg/4 Mb Printer Memory:  ""
+*Option1 6Meg/6 Mb Printer Memory:  ""
+*Option1 8Meg/8 Mb Printer Memory:  ""
+*Option1 12Meg/12 Mb Printer Memory:  ""
+*Option1 20Meg/20 Mb Printer Memory:  ""
+*Option1 36Meg/36 Mb Printer Memory:  ""
+*CloseUI: *Option1
+*OpenUI *Option2/Printer Hard Disk: Boolean
+*DefaultOption2: False
+*Option2 False/Not Installed: ""
+*Option2 True/Installed: ""
+*CloseUI: *Option2
+*CloseGroup: InstallableOptions
+*UIConstraints: *MediaType Standard *MediaWeight
+*LanguageLevel: "2"
+*Protocols: PJL
+*TTRasterizer: Type42
+*FreeVM: "2940928"
+*ColorDevice: True
+*Password: "0"
+*ExitServer: "
+ count 0 eq   % is the password on the stack?
+ { true }
+ { dup        % potential password
+   statusdict /checkpassword get exec not
+ } ifelse
+ {  %  if no password or not valid
+   (WARNING : Cannot perform the exitserver command.) =
+   (Password supplied is not valid.) =
+   (Please contact the author of this software.) = flush
+   quit
+ } if
+ serverdict /exitserver get exec
+ "
+*End
+*JCLBegin: "<1B>%-12345X@PJL JOB<0A>"
+*JCLToPSInterpreter: "@PJL ENTER LANGUAGE = Postscript <0A>"
+*JCLEnd: "<1B>%-12345X@PJL EOJ <0A><1B>%-12345X"
+*DefaultResolution: 360dpi
+*Resolution 360dpi: ""
+*?Resolution: "
+ save
+  currentpagedevice /HWResolution get 0 get
+  (     ) cvs print (dpi) = flush  
+  restore
+ "
+*End
+*ScreenFreq: "60.0"
+*ScreenAngle: "24.0"
+*OpenUI *MediaColor/Print Quality: PickOne
+*OrderDependency: 10 AnySetup *MediaColor
+*DefaultMediaColor: None
+*MediaColor None/Printer Setting: ""
+*MediaColor Draft/Draft: "1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /PrintMethod 3 put put setpagedevice"
+*MediaColor Transparency/Transparency: "1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /PrintMethod 5 put put setpagedevice"
+*MediaColor Quality/Quality: "1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /PrintMethod 1 put put setpagedevice"
+*MediaColor PauseMode/Pause Mode: "1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /PrintMethod 4 put put setpagedevice"
+*MediaColor BoldBlack/Bold Black: "1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /PrintMethod 2 put put setpagedevice"
+*?MediaColor: "
+ save statusdict begin
+ [(Quality) (BoldBlack) (Draft) (PauseMode) (Transparency)]
+ printmethod 1 sub get = flush
+ end
+ restore"
+*End
+*CloseUI: *MediaColor
+*OpenUI *MediaType/Screening: PickOne
+*OrderDependency: 10 AnySetup *MediaType
+*DefaultMediaType: None
+*MediaType None/Printer Setting: ""
+*MediaType Standard/Standard: "1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /Screening 1 put put setpagedevice"
+*MediaType Enhanced/Enhanced: "1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /Screening 2 put put setpagedevice"
+*MediaType ColorGrade/ColorGrade: "1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /Screening 3 put put setpagedevice"
+*?MediaType: "
+ save statusdict begin
+ [(Standard) (Enhanced) (ColorGrade)] screening 1 sub get = flush
+ end
+ restore"
+*End
+*CloseUI: *MediaType
+*OpenUI *MediaWeight/Color Balance: PickOne
+*OrderDependency: 10 AnySetup *MediaWeight
+*DefaultMediaWeight: None
+*MediaWeight None/Printer Setting: ""
+*MediaWeight Off/Off: "1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ColorBalance 0 put put setpagedevice" 
+*MediaWeight CoatedPaper/Coated Paper: "1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ColorBalance 1 put put setpagedevice" 
+*MediaWeight PlainPaper/Plain Paper: "1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ColorBalance 2 put put setpagedevice" 
+*MediaWeight Transparency/Transparency: "1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ColorBalance 3 put put setpagedevice" 
+*?MediaWeight: "
+ save statusdict begin
+ [(None) (CoatedPaper) (PlainPaper) (Transparency)]
+ colorbalance get = flush
+ end
+ restore"
+*End
+*CloseUI: *MediaWeight
+*OpenUI *OutputMode/Blue Adjust: PickOne
+*OrderDependency: 10 AnySetup *OutputMode
+*DefaultOutputMode: PrinterSetting
+*OutputMode PrinterSetting/Printer Setting: ""
+*OutputMode Off/Off: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /BlueAdjust 0 put put setpagedevice" 
+*End
+*OutputMode Painted/Line Art & Text: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /BlueAdjust 1 put put setpagedevice" 
+*End
+*OutputMode Images/Images: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /BlueAdjust 2 put put setpagedevice" 
+*End
+*OutputMode All/All: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /BlueAdjust 3 put put setpagedevice" 
+*End
+*CloseUI: *OutputMode
+*OpenUI *ImageDiffusion/Image Diffusion: PickOne
+*OrderDependency: 10 AnySetup *ImageDiffusion
+*DefaultImageDiffusion: None
+*ImageDiffusion None/Printer Setting: ""
+*ImageDiffusion True/On: "1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageDiffusion true put put setpagedevice"
+*ImageDiffusion False/Off: "1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageDiffusion false put put setpagedevice"
+*?ImageDiffusion: "
+ save statusdict begin
+ [(Off) (On)] imagediffusion 1 sub get = flush
+ end
+ restore"
+*End
+*CloseUI: *ImageDiffusion
+*OpenUI *PBrightness/Image Brightness: PickOne
+*OrderDependency: 10 AnySetup *PBrightness
+*DefaultPBrightness: PrinterSetting
+*PBrightness PrinterSetting/Printer Setting: ""
+*PBrightness -100: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness -100 put put setpagedevice"
+*End
+*PBrightness -90: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness -90 put put setpagedevice"
+*End
+*PBrightness -80: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness -80 put put setpagedevice"
+*End
+*PBrightness -70: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness -70 put put setpagedevice"
+*End
+*PBrightness -60: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness -60 put put setpagedevice"
+*End
+*PBrightness -50: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness -50 put put setpagedevice"
+*End
+*PBrightness -40: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness -40 put put setpagedevice"
+*End
+*PBrightness -30: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness -30 put put setpagedevice"
+*End
+*PBrightness -20: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness -20 put put setpagedevice"
+*End
+*PBrightness -10: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness -10 put put setpagedevice"
+*End
+*PBrightness 0: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness 0 put put setpagedevice"
+*End
+*PBrightness +10: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness 10 put put setpagedevice"
+*End
+*PBrightness +20: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness 20 put put setpagedevice"
+*End
+*PBrightness +30: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness 30 put put setpagedevice"
+*End
+*PBrightness +40: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness 40 put put setpagedevice"
+*End
+*PBrightness +50: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness 50 put put setpagedevice"
+*End
+*PBrightness +60: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness 60 put put setpagedevice"
+*End
+*PBrightness +70: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness 70 put put setpagedevice"
+*End
+*PBrightness +80: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness 80 put put setpagedevice"
+*End
+*PBrightness +90: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness 90 put put setpagedevice"
+*End
+*PBrightness +100: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageBrightness 100 put put setpagedevice"
+*End
+*CloseUI: *PBrightness
+*OpenUI *PContrast/Image Contrast: PickOne
+*OrderDependency: 10 AnySetup *PContrast
+*DefaultPContrast: PrinterSetting
+*PContrast PrinterSetting/Printer Setting: ""
+*PContrast -100: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast -100 put put setpagedevice"
+*End
+*PContrast -90: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast -90 put put setpagedevice"
+*End
+*PContrast -80: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast -80 put put setpagedevice"
+*End
+*PContrast -70: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast -70 put put setpagedevice"
+*End
+*PContrast -60: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast -60 put put setpagedevice"
+*End
+*PContrast -50: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast -50 put put setpagedevice"
+*End
+*PContrast -40: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast -40 put put setpagedevice"
+*End
+*PContrast -30: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast -30 put put setpagedevice"
+*End
+*PContrast -20: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast -20 put put setpagedevice"
+*End
+*PContrast -10: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast -10 put put setpagedevice"
+*End
+*PContrast 0: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast 0 put put setpagedevice"
+*End
+*PContrast +10: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast 10 put put setpagedevice"
+*End
+*PContrast +20: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast 20 put put setpagedevice"
+*End
+*PContrast +30: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast 30 put put setpagedevice"
+*End
+*PContrast +40: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast 40 put put setpagedevice"
+*End
+*PContrast +50: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast 50 put put setpagedevice"
+*End
+*PContrast +60: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast 60 put put setpagedevice"
+*End
+*PContrast +70: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast 70 put put setpagedevice"
+*End
+*PContrast +80: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast 80 put put setpagedevice"
+*End
+*PContrast +90: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast 90 put put setpagedevice"
+*End
+*PContrast +100: "
+ 1 dict dup /DeviceRenderingInfo 2 dict dup /Type 93 put dup /ImageContrast 100 put put setpagedevice"
+*End
+*CloseUI: *PContrast
+*LandscapeOrientation: Plus90
+*OpenUI *PageSize:  PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter/Letter: "
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Legal/Legal: "
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize B5/B5: "
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [516 729] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize A4/A4: "
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Executive/Executive: "
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [522 756] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize A3/A3: "
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [842 1188] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Tabloid/Tabloid: "
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [792 1224] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Oversize/Oversize 11.7 x 22 in: "
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [842 1584] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Comm10/C10 Envelope: " 
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [684 297] put dup /ImagingBBox null put setpagedevice
+ 683 0 translate 90 rotate"
+*End
+*PageSize DL/DL Envelope: " 
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [624 312] put dup /ImagingBBox null put setpagedevice
+ 623 0 translate 90 rotate"
+*End
+*?PageSize: "
+ save statusdict begin
+   10 dict begin
+   /letter (Letter) def
+   /legal (Legal) def
+   /b5 (B5) def
+   /a4 (A4) def
+   /executivepage (Executive) def
+   /a3 (A3) def
+   /11x17 (Tabloid) def
+   /11.7x22 (Oversize) def
+   /4.125x9.5envelope (Envelope.297.684/C10 Envelope) def
+   /110x220envelope (Envelope.312.624/DL Envelope) def
+   defaultpagesize pop
+   { load exec } stopped not
+	   {= flush}
+	   {(Unknown) = flush}
+   ifelse
+   end             %temp
+ end             %statusdict
+ restore
+ "
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion:  PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter/Letter: "
+ 2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Legal/Legal: "
+ 2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion B5/B5: "
+ 2 dict dup /PageSize [516 729] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A4/A4: "
+ 2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Executive/Executive: "
+ 2 dict dup /PageSize [522 756] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A3/A3: "
+ 2 dict dup /PageSize [842 1188] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Tabloid/Tabloid: "
+ 2 dict dup /PageSize [792 1224] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Oversize/Oversize 11.7 x 22 in: "
+ 2 dict dup /PageSize [842 1584] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Comm10/C10 Envelope: " 
+ 2 dict dup /PageSize [684 297] put dup /ImagingBBox null put setpagedevice
+ 683 0 translate 90 rotate"
+*End
+*PageRegion DL/DL Envelope: "
+ 2 dict dup /PageSize [624 312] put dup /ImagingBBox null put setpagedevice
+ 623 0 translate 90 rotate"
+*End
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Letter/Letter:                   "12 27 603 781"
+*ImageableArea Legal/Legal:                     "12 26 603 997"
+*ImageableArea B5/B5:                           "12 28 507 716"
+*ImageableArea A4/A4:                           "11 26 587 831"
+*ImageableArea Executive/Executive:             "12 30 512 745"
+*ImageableArea A3/A3:                           "12 29 832 1177"
+*ImageableArea Tabloid/Tabloid:                 "12 24 782 1213"
+*ImageableArea Oversize/Oversize 11.7 x 22 in:  "12 24 832 1574"
+*ImageableArea Comm10/C10 Envelope:             "11 12 265 675"
+*ImageableArea DL/DL Envelope:                  "10 12 291 613"
+*?ImageableArea: "
+ save
+   /cvp { cvi (            ) cvs print ( ) print } bind def
+   newpath clippath pathbbox
+   4 -2 roll exch 2 {ceiling cvp} repeat
+    exch 2 {floor cvp} repeat flush
+ restore
+ "
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter/Letter:                    "612 792"
+*PaperDimension Legal/Legal:                      "612 1008"
+*PaperDimension B5/B5:                            "516 729"
+*PaperDimension A4/A4:                            "595 842"
+*PaperDimension Executive/Executive:              "522 756"
+*PaperDimension A3/A3:                            "842 1188"
+*PaperDimension Tabloid/Tabloid:                  "792 1224"
+*PaperDimension Oversize/Oversize 11.7 x 22 in:   "842 1584"
+*PaperDimension Comm10/C10 Envelope:              "297 684"
+*PaperDimension DL/DL Envelope:                   "312 624"
+*OpenUI *InputSlot:  PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Unknown
+*InputSlot Upper: "
+ 1 dict dup /ManualFeed false put setpagedevice
+ currentpagedevice /InputAttributes get 0 get setpagedevice
+ 1 dict dup /InputAttributes 1 dict dup /Priority [0] put put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 7 put put setpagedevice"
+*End
+*CloseUI: *InputSlot
+*DefaultOutputBin: OnlyOne
+*OutputBin OnlyOne: ""
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.000)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.000)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.000)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.000)" Standard ROM
+*Font Bookman-Demi: Standard "(001.000)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.000)" Standard ROM
+*Font Bookman-Light: Standard "(001.000)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.000)" Standard ROM
+*Font Courier: Standard "(001.000)" Standard ROM
+*Font Courier-Bold: Standard "(001.000)" Standard ROM
+*Font Courier-Oblique: Standard "(001.000)" Standard ROM
+*Font Courier-BoldOblique: Standard "(001.000)" Standard ROM
+*Font Helvetica: Standard "(001.000)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.000)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.000)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.000)" Standard ROM
+*Font Helvetica-Light: Standard "(001.000)" Standard ROM
+*Font Helvetica-LightOblique: Standard "(001.000)" Standard ROM
+*Font Helvetica-Black: Standard "(001.000)" Standard ROM
+*Font Helvetica-BlackOblique: Standard "(001.000)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.000)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.000)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.000)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.000)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.000)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.000)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.000)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.000)" Standard ROM
+*Font Palatino-Roman: Standard "(001.000)" Standard ROM
+*Font Palatino-Bold: Standard "(001.000)" Standard ROM
+*Font Palatino-Italic: Standard "(001.000)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.000)" Standard ROM
+*Font Symbol: Special "(001.000)" Special ROM
+*Font Times-Roman: Standard "(001.000)" Standard ROM
+*Font Times-Bold: Standard "(001.000)" Standard ROM
+*Font Times-Italic: Standard "(001.000)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.000)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.000)" Standard ROM
+*Font ZapfDingbats: Special "(001.000)" Special ROM

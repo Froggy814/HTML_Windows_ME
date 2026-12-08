@@ -1,0 +1,270 @@
+[Version]
+Signature="$Chicago$"
+LayoutFile=LAYOUT.INF, layout1.inf, layout2.inf
+SetupClass=BASE
+[DestinationDirs]
+CopySysFiles.Core=11
+[BaseWinOptions]
+DXMEDIA
+[DXMEDIA]
+AddReg=AddRegSec
+DelReg=DelRegSec
+CopyFiles=CopySysFiles.Core
+[DefaultInstall]
+AddReg=AddRegSec
+DelReg=DelRegSec
+CopyFiles=CopySysFiles.Core
+[Install.Update]
+AddReg=AddRegSec
+DelReg=DelRegSec
+CopyFiles=CopySysFiles.Core
+[Install.OSR]
+AddReg=AddRegSec
+DelReg=DelRegSec
+CopyFiles=CopySysFiles.Core
+[CopySysFiles.Core]
+amstream.dll,,,35
+devenum.dll,,,35
+qcap.dll,,,35
+qedit.dll,,,35
+qedwipes.dll,,,35
+qdv.dll,,,35
+mciqtz32.dll,,,35
+danim.dll,,,35
+quartz.dll,,,35
+qcut.dll,,,35
+qdvd.dll,,,35
+actmovie.exe,,,35
+mpg2splt.ax,,,35
+vidx16.dll,,,35
+mciqtz.drv,,,35
+quartz.vxd,,,35
+lmrt.dll,,,35
+lmrtrend.dll,,,35
+[AddRegSec]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.1",,"regsvr32.exe /s %11%\devenum.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.2",,"regsvr32.exe /s %11%\quartz.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.4",,"regsvr32.exe /s %11%\qdvd.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.5",,"regsvr32.exe /s %11%\qdv.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.6",,"regsvr32.exe /s %11%\qcap.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.7",,"regsvr32.exe /s %11%\amstream.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.8",,"regsvr32.exe /s %11%\danim.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.9",,"regsvr32.exe /s %11%\mpg2splt.ax"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.10",,"regsvr32.exe /s %11%\lmrt.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.11",,"regsvr32.exe /s %11%\lmrtrend.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.12",,"regsvr32.exe /s %11%\qedit.dll" 
+HKCR,CLSID\{060AF76C-68DD-11D0-8FC1-00C04FD9189D},,,"Seeking"
+HKCR,CLSID\{060AF76C-68DD-11D0-8FC1-00C04FD9189D}\InprocServer32,,,"%11%\quartz.dll"
+HKCR,CLSID\{060AF76C-68DD-11D0-8FC1-00C04FD9189D}\InprocServer32,"ThreadingModel",,"Both"
+HKCR,CLSID\{E436EBB7-524F-11CE-9F53-0020AF0BA770},,,"IPersistMoniker Plug-In Distributor"
+HKCR,CLSID\{E436EBB7-524F-11CE-9F53-0020AF0BA770}\InprocServer32,,,"%11%\quartz.dll"
+HKCR,CLSID\{E436EBB7-524F-11CE-9F53-0020AF0BA770}\InprocServer32,"ThreadingModel",,"Both"
+HKCR,Interface\{05589FA2-C356-11CE-BF01-00AA0055595A},,,"IActiveMovie"
+HKCR,Interface\{05589FA2-C356-11CE-BF01-00AA0055595A}\ProxyStubClsid,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{05589FA2-C356-11CE-BF01-00AA0055595A}\ProxyStubClsid32,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{05589FA2-C356-11CE-BF01-00AA0055595A}\TypeLib,,,"{05589FA0-C356-11CE-BF01-00AA0055595A}"
+HKCR,Interface\{05589FA3-C356-11CE-BF01-00AA0055595A},,,"DActiveMovieEvents"
+HKCR,Interface\{05589FA3-C356-11CE-BF01-00AA0055595A}\ProxyStubClsid,,,"{00020420-0000-0000-C000-000000000046}"
+HKCR,Interface\{05589FA3-C356-11CE-BF01-00AA0055595A}\ProxyStubClsid32,,,"{00020420-0000-0000-C000-000000000046}"
+HKCR,Interface\{05589FA3-C356-11CE-BF01-00AA0055595A}\TypeLib,,,"{05589FA0-C356-11CE-BF01-00AA0055595A}"
+HKCR,Interface\{56a868b3-0ad4-11ce-b03a-0020af0ba770},,,"IBasicAudio"
+HKCR,Interface\{56a868b3-0ad4-11ce-b03a-0020af0ba770}\Distributor,,,"{e436ebb4-524f-11ce-9f53-0020af0ba770}"
+HKCR,Interface\{56a868b4-0ad4-11ce-b03a-0020af0ba770},,,"IVideoWindow"
+HKCR,Interface\{56a868b4-0ad4-11ce-b03a-0020af0ba770}\Distributor,,,"{e436ebb4-524f-11ce-9f53-0020af0ba770}"
+HKCR,Interface\{56a868b5-0ad4-11ce-b03a-0020af0ba770},,,"IBasicVideo"
+HKCR,Interface\{56a868b5-0ad4-11ce-b03a-0020af0ba770}\Distributor,,,"{e436ebb4-524f-11ce-9f53-0020af0ba770}"
+HKCR,Interface\{56a868b7-0ad4-11ce-b03a-0020af0ba770},,,"IQueueCommand"
+HKCR,Interface\{56a868b7-0ad4-11ce-b03a-0020af0ba770}\Distributor,,,"{e436ebb4-524f-11ce-9f53-0020af0ba770}"
+HKCR,Interface\{56a868ac-0ad4-11ce-b03a-0020af0ba770},,,"IResourceManager"
+HKCR,Interface\{56a868ac-0ad4-11ce-b03a-0020af0ba770}\Distributor,,,"{e436ebb4-524f-11ce-9f53-0020af0ba770}"
+HKCR,Interface\{0000010b-0000-0000-C000-000000000046},,,"IPersistFile"
+HKCR,Interface\{0000010b-0000-0000-C000-000000000046}\Distributor,,,"{e436ebb7-524f-11ce-9f53-0020af0ba770}"
+HKCR,Interface\{79eac9c9-baf9-11ce-8c82-00aa004ba90b},,,"IPersistMoniker"
+HKCR,Interface\{79eac9c9-baf9-11ce-8c82-00aa004ba90b}\Distributor,,,"{e436ebb7-524f-11ce-9f53-0020af0ba770}"
+HKCR,gopher,"Source Filter",,"%CLSID_URLSource%"
+HKCR,ftp,"Source Filter",,"%CLSID_URLSource%"
+HKCR,file,"Source Filter",,"%CLSID_URLSource%"
+HKCR,http,"Source Filter",,"%CLSID_URLSource%"
+HKCR,https,"Source Filter",,"%CLSID_URLSource%"
+HKCR,gopher,"Source Filter",,"%CLSID_URLSource%"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.au",,,"%CLSID_AMCLSID%"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.wav",,,"%CLSID_AMCLSID%"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.aif",,,"%CLSID_AMCLSID%"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.aiff",,,"%CLSID_AMCLSID%"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.aifc",,,"%CLSID_AMCLSID%"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.mid",,,"%CLSID_AMCLSID%"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.rmi",,,"%CLSID_AMCLSID%"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.avi",,,"%CLSID_AMCLSID%"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.qt",,,"%CLSID_AMCLSID%"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.mpg",,,"%CLSID_AMCLSID%"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.mp2",,,"%CLSID_AMCLSID%"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.mpe",,,"%CLSID_AMCLSID%"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.mpeg",,,"%CLSID_AMCLSID%"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.m1v",,,"%CLSID_AMCLSID%"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.mpa",,,"%CLSID_AMCLSID%"
+HKCR,"AMOVIE.ActiveMovie Control.1","EditFlags",1,00,00,01,00
+HKCR,"AMOVIE.ActiveMovieControl.1","EditFlags",1,00,00,01,00
+HKCR,TypeLib\{05589FA0-C356-11CE-BF01-00AA0055595A}\1.0,,,"Microsoft ActiveMovie Control"
+HKCR,TypeLib\{05589FA0-C356-11CE-BF01-00AA0055595A}\1.0\FLAGS,,,"0"
+HKCR,TypeLib\{05589FA0-C356-11CE-BF01-00AA0055595A}\1.0\0,,,""
+HKCR,TypeLib\{05589FA0-C356-11CE-BF01-00AA0055595A}\1.0\0\win32,,,"%11%\msdxm.ocx"
+HKCR,TypeLib\{05589FA0-C356-11CE-BF01-00AA0055595A}\1.0\HELPDIR,,,"%11%"
+HKCR,TypeLib\%CLSID_STDOLE32_TYPELIB%\1.0\0\win32,,,"%11%\stdole32.tlb"
+HKCR,TypeLib\%CLSID_STDOLE32_TYPELIB%\1.0\FLAGS,,,"1"
+HKCR,TypeLib\%LIBID_QuartzTypeLib%\1.0\0\win32,,,"%11%\quartz.dll"
+HKCR,TypeLib\{05589FA0-C356-11CE-BF01-00AA0055595A}\2.0,,,"Microsoft ActiveMovie Control"
+HKCR,TypeLib\{05589FA0-C356-11CE-BF01-00AA0055595A}\2.0\FLAGS,,,"0"
+HKCR,TypeLib\{05589FA0-C356-11CE-BF01-00AA0055595A}\2.0\0,,,""
+HKCR,TypeLib\{05589FA0-C356-11CE-BF01-00AA0055595A}\2.0\0\win32,,,"%11%\amcompat.tlb"
+HKCR,TypeLib\{05589FA0-C356-11CE-BF01-00AA0055595A}\2.0\HELPDIR,,,"%11%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1System%","0",,"0, 16, FFFFFFFFF100010001800001FFFFFFFF, 000001BA2100010001800001000001BB"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1System%","Source Filter",,"%CLSID_AsyncSource%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1VideoCD%","0",,"0, 4, , 52494646, 8, 8, , 43445841666D7420, 36, 20, FFFFFFFF00000000FFFFFFFFFFFFFFFFFFFFFFFF, 646174610000000000FFFFFFFFFFFFFFFFFFFF00"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1VideoCD%","Source Filter",,"%CLSID_AsyncSource%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1Video%","0",,"0, 4, , 000001B3"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1Video%","Source Filter",,"%CLSID_AsyncSource%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1Audio%","0",,"0, 3, FFFC04, FFFC00"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1Audio%","Source Filter",,"%CLSID_AsyncSource%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1Audio%","1",,"0, 3, FFFC0C, FFFC08"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1Audio%","2",,"0, 3, FFFE04, FFFA00"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1Audio%","3",,"0, 3, FFFE0C, FFFA08"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1Audio%","4",,"0, 10, FFFFFFFF000000000000, 494433030080808080"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_QTMovie%","0",,"4, 4, , 6d646174"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_QTMovie%","Source Filter",,"%CLSID_AsyncSource%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_QTMovie%","1",,"4, 4, , 6d6f6f76"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_WAVE%","0",,"0,4,,52494646,8,4,,57415645"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_WAVE%","Source Filter",,"%CLSID_AsyncSource%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_AU%","0",,"0,4,,2e736e64"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_AU%","Source Filter",,"%CLSID_AsyncSource%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_AIFF%","0",,"0,4,,464f524d,8,4,,41494646"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_AIFF%","1",,"0,4,,464f524d,8,4,,41494643"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_AIFF%","Source Filter",,"%CLSID_AsyncSource%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_AVI%","0",,"0,4,,52494646,8,4,,41564920"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_AVI%","Source Filter",,"%CLSID_AsyncSource%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaType_MIDI%","0",,"0,4,,52494646,8,4,,524D4944"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaType_MIDI%","Source Filter",,"%CLSID_AsyncSource%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaType_MIDI%","1",,"0,4,,4D546864"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaType_Text%","0",,"0,4,,4C595249"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaType_Text%","1",,"0,4,,6C797269"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaType_Text%","Source Filter",,"%CLSID_AsyncSource%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MultFile%","0",,"0,4,,3b4d554c"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MultFile%","Source Filter",,"%CLSID_AsyncSource%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_SAMI%","0",,"0,4,,3C53414d"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_SAMI%","Source Filter",,"%CLSID_AsyncSource%"
+HKCR,"MIME\Database\Content Type\video/avi","CLSID",,"%CLSID_AMControlObject%"
+HKCR,"MIME\Database\Content Type\audio/x-wav","CLSID",,"%CLSID_AMControlObject%"
+HKLM,Software\Microsoft\Multimedia\ActiveMovie
+[DelRegSec]
+HKLM,Software\Microsoft\Internet Explorer\MediaTypeClass
+HKLM,Software\Microsoft\Windows\CurrentVersion\Uninstall\ActiveMovie
+HKLM,Software\Microsoft\Windows\CurrentVersion\Run,"ActiveMovie File Extensions"
+[Save.Reg.For.Uninstall]
+HKLM,Software\Microsoft\Internet Explorer\MediaTypeClass
+HKLM,Software\Microsoft\Windows\CurrentVersion\Uninstall\ActiveMovie
+HKLM,Software\Microsoft\Windows\CurrentVersion\Run,"ActiveMovie File Extensions"
+HKCR,CLSID\{060AF76C-68DD-11D0-8FC1-00C04FD9189D}
+HKCR,CLSID\{E436EBB7-524F-11CE-9F53-0020AF0BA770}
+HKCR,Interface\{05589FA2-C356-11CE-BF01-00AA0055595A}
+HKCR,Interface\{56a868b3-0ad4-11ce-b03a-0020af0ba770}
+HKCR,Interface\{0000010b-0000-0000-C000-000000000046}
+HKCR,Interface\{79eac9c9-baf9-11ce-8c82-00aa004ba90b}
+HKCR,gopher,"Source Filter"
+HKCR,ftp,"Source Filter"
+HKCR,file,"Source Filter"
+HKCR,http,"Source Filter"
+HKCR,https,"Source Filter"
+HKCR,gopher,"Source Filter"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings"
+HKCR,"AMOVIE.ActiveMovie Control.1","EditFlags"
+HKCR,"AMOVIE.ActiveMovieControl.1","EditFlags
+HKCR,TypeLib\{05589FA0-C356-11CE-BF01-00AA0055595A}\1.0
+HKCR,TypeLib\%CLSID_STDOLE32_TYPELIB%\1.0\0\win32
+HKCR,TypeLib\%CLSID_STDOLE32_TYPELIB%\1.0\FLAGS
+HKCR,TypeLib\%LIBID_QuartzTypeLib%\1.0\0\win32
+HKCR,TypeLib\{05589FA0-C356-11CE-BF01-00AA0055595A}\2.0
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1System%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1VideoCD%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1Video%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_MPEG1Audio%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_QTMovie%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_WAVE%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_AU%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_AIFF%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaSubtype_AVI%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaType_MIDI%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MediaType_Text%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_MultFile%"
+HKCR,"Media Type\%CLSID_MediaType_Stream%\%CLSID_SAMI%"
+HKCR,"MIME\Database\Content Type\video/avi"
+HKCR,"MIME\Database\Content Type\audio/x-wav"
+HKLM,Software\Microsoft\Multimedia\ActiveMovie
+[UndoIn.Uninstall]
+regsvr32.exe /u /s %11%\devenum.dll
+regsvr32.exe /u /s %11%\quartz.dll
+regsvr32.exe /u /s %11%\qdvd.dll
+regsvr32.exe /u /s %11%\qdv.dll
+regsvr32.exe /u /s %11%\qcap.dll
+regsvr32.exe /u /s %11%\amstream.dll
+regsvr32.exe /u /s %11%\danim.dll
+regsvr32.exe /u /s %11%\mpg2splt.ax
+regsvr32.exe /u /s %11%\lmrt.dll
+regsvr32.exe /u /s %11%\lmrtrend.dll
+regsvr32.exe /u /s %11%\qedit.dll
+[Uninstall.Update]
+Addreg=Register.DLL
+[Register.DLL]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.13",,"regsvr32.exe /s %11%\devenum.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.14",,"regsvr32.exe /s %11%\quartz.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.15",,"regsvr32.exe /s %11%\qdvd.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.16",,"regsvr32.exe /s %11%\qdv.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.17",,"regsvr32.exe /s %11%\qcap.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.18",,"regsvr32.exe /s %11%\amstream.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.19",,"regsvr32.exe /s %11%\danim.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.20",,"regsvr32.exe /s %11%\mpg2splt.ax"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.21",,"regsvr32.exe /s %11%\lmrt.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.22",,"regsvr32.exe /s %11%\lmrtrend.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"DXMRT2.23",,"regsvr32.exe /s %11%\qedit.dll"
+[Strings]
+"AMCLSID"="05589fa1-c356-11ce-bf01-00aa0055595a"
+"DXMedia"="Software\Microsoft\Multimedia\DirectXMedia"
+"EXTLIST"="Software\Microsoft\Multimedia\DirectXMedia\Extensions"
+"BACKUPLIST"="Software\Microsoft\Multimedia\DirectXMedia\BackupFiles"
+"MCISupport"="Software\Microsoft\Multimedia\DirectXMedia\MCI.Support"
+"CLSID_AMControlObject"="{05589fa1-c356-11ce-bf01-00aa0055595a}"
+"CLSID_AMCLSID"="clsid:05589fa1-c356-11ce-bf01-00aa0055595a"
+"CLSID_AsyncSource"="{E436EBB5-524F-11CE-9F53-0020AF0BA770}"
+"CLSID_MediaSubtype_AIFF"="{e436eb8d-524f-11ce-9f53-0020af0ba770}"
+"CLSID_MediaSubtype_AU"="{e436eb8c-524f-11ce-9f53-0020af0ba770}"
+"CLSID_MediaSubtype_AVI"="{e436eb88-524f-11ce-9f53-0020af0ba770}"
+"CLSID_MediaSubtype_DRAW_CFCC"="{43434643-0000-0010-8000-00AA00389B71}"
+"CLSID_MediaSubtype_DRAW_IJPG"="{47504A49-0000-0010-8000-00AA00389B71}"
+"CLSID_MediaSubtype_DRAW_MJPG"="{47504A4D-0000-0010-8000-00AA00389B71}"
+"CLSID_MediaSubtype_DRAW_Plum"="{6D756C50-0000-0010-8000-00AA00389B71}"
+"CLSID_MediaSubtype_DRAW_TVMJ"="{4A4D5654-0000-0010-8000-00AA00389B71}"
+"CLSID_MediaSubtype_DRAW_WAKE"="{454B4157-0000-0010-8000-00AA00389B71}"
+"CLSID_MediaSubtype_MPEG1Audio"="{e436eb87-524f-11ce-9f53-0020af0ba770}"
+"CLSID_MediaSubtype_Mpeg1Packet"="{E436EB80-524F-11CE-9F53-0020AF0BA770}"
+"CLSID_MediaSubtype_Mpeg1Payload"="{E436EB81-524F-11CE-9F53-0020AF0BA770}"
+"CLSID_MediaSubtype_MPEG1System"="{e436eb84-524f-11ce-9f53-0020af0ba770}"
+"CLSID_MediaSubtype_MPEG1Video"="{e436eb86-524f-11ce-9f53-0020af0ba770}"
+"CLSID_MediaSubtype_MPEG1VideoCD"="{e436eb85-524f-11ce-9f53-0020af0ba770}"
+"CLSID_MediaSubtype_QTMovie"="{e436eb89-524f-11ce-9f53-0020af0ba770}"
+"CLSID_MediaSubtype_RGB4"="{E436EB79-524F-11CE-9F53-0020AF0BA770}"
+"CLSID_MediaSubtype_RGB8"="{E436EB7A-524F-11CE-9F53-0020AF0BA770}"
+"CLSID_MediaSubtype_WAVE"="{e436eb8b-524f-11ce-9f53-0020af0ba770}"
+"CLSID_MediaType_Audio"="{73647561-0000-0010-8000-00AA00389B71}"
+"CLSID_MediaType_MIDI"="{7364696D-0000-0010-8000-00AA00389B71}"
+"CLSID_MediaType_NULL"="{00000000-0000-0000-0000-000000000000}"
+"CLSID_MediaType_Stream"="{e436eb83-524f-11ce-9f53-0020af0ba770}"
+"CLSID_MediaType_Video"="{73646976-0000-0010-8000-00AA00389B71}"
+"CLSID_MultFile"="{D51BD5A3-7548-11cf-A520-0080C77EF58A}"
+"CLSID_MediaType_Text"="{73747874-0000-0010-8000-00AA00389B71}"
+"CLSID_SAMI"="{33FACFE0-A9BE-11d0-A520-00A0D10129C0}"
+"CLSID_STDOLE32_TYPELIB"="{00020430-0000-0000-C000-000000000046}"
+"CLSID_URLSource"="{E436EBB6-524F-11CE-9F53-0020AF0BA770}"
+"LIBID_QuartzTypeLib"="{56a868b0-0ad4-11ce-b03a-0020af0ba770}"
+"LOCALIZED_DESC_SOUND"="Sound Clip"
+"LOCALIZED_DESC_WAVE"="Wave Sound"
+"LOCALIZED_DESC_MIDI"="MIDI Sequence"
+"LOCALIZED_DESC_VIDEO"="Video Clip"
+"LOCALIZED_DESC_MOVIE"="Movie Clip"

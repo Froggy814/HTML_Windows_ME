@@ -1,0 +1,126 @@
+*Product: "(IBM Personal Page Printer II)"
+*% IBM31514.spd: Simplified form of IBM31514.ppd
+*PSVersion: "(51.4) 0"
+*NickName: "IBM Personal Page Printer II-31"
+*ColorDevice: False
+*Password: "0"
+*ExitServer: "
+  count 0 eq {  % is the password on the stack?
+    true
+  }{
+    dup	% potential password
+    statusdict begin checkpassword end not
+  } ifelse
+  {  %  if no password or not valid
+    (WARNING : Cannot perform the exitserver command.) =
+    (Password supplied is not valid.) =
+    (Please contact the author of this software.) = flush
+    quit
+  } if
+  serverdict begin exitserver
+"
+*End
+*DefaultResolution: 300dpi
+*?Resolution: "
+save
+  initgraphics
+  0 0 moveto currentpoint matrix defaultmatrix transform
+  0 72 lineto currentpoint matrix defaultmatrix transform
+  3 -1 roll sub dup mul
+  3 1 roll exch sub dup mul
+  add sqrt round cvi
+  (          ) cvs print (dpi) = flush
+restore
+"
+*End
+*ScreenFreq: "60.0"
+*ScreenAngle: "45.0"
+*DefaultPageSize: Letter
+*PageSize Letter: "statusdict begin lettertray end"
+*PageSize Legal: "statusdict begin legaltray end"
+*PageSize Statement: "statusdict begin statementtray end"
+*PageSize A4: "statusdict begin a4tray end"
+*PageSize A5: "statusdict begin a5tray end"
+*PageSize B5: "statusdict begin b5tray end"
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion Legal: "legal"
+*PageRegion A4: "a4"
+*PageRegion A5: "a5"
+*PageRegion B5: "b5"
+*PageRegion Statement: "statement"
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "17 16 595 776 "
+*ImageableArea Legal: "17 16 595 992 "
+*ImageableArea A4: "14 15 581 827 "
+*ImageableArea A5: "12 13 407 583 "
+*ImageableArea B5: "13 13 503 716 "
+*ImageableArea Statement: "12 15 384 597 "
+*?ImageableArea: "
+ save /cvp { cvi (            ) cvs print ( ) print } bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {ceiling cvp} repeat
+  exch 2 {floor cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension A4: "595 842"
+*PaperDimension A5: "420 595"
+*PaperDimension B5: "516 729"
+*PaperDimension Statement: "396 612"
+*DefaultInputSlot: None
+*DefaultOutputBin: OnlyOne
+*DefaultDuplex: None
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)"
+*Font AvantGarde-BookOblique: Standard "(001.002)"
+*Font AvantGarde-Demi: Standard "(001.003)"
+*Font AvantGarde-DemiOblique: Standard "(001.003)"
+*Font Bookman-Demi: Standard "(001.001)"
+*Font Bookman-DemiItalic: Standard "(001.001)"
+*Font Bookman-Light: Standard "(001.001)"
+*Font Bookman-LightItalic: Standard "(001.001)"
+*Font Courier: Standard "(001.004)"
+*Font Courier-Bold: Standard "(001.004)"
+*Font Courier-BoldOblique: Standard "(001.004)"
+*Font Courier-Oblique: Standard "(001.004)"
+*Font Emulatorfont: Special "(001.000)"
+*Font Emulatorfont-Bold: Special "(001.000)"
+*Font Garamond-Bold: Standard "(001.001)"
+*Font Garamond-BoldItalic: Standard "(001.002)"
+*Font Garamond-Light: Standard "(001.002)"
+*Font Garamond-LightItalic: Standard "(001.002)"
+*Font Helvetica: Standard "(001.002)"
+*Font Helvetica-Black: Standard "(001.001)"
+*Font Helvetica-BlackOblique: Standard "(001.001)"
+*Font Helvetica-Bold: Standard "(001.002)"
+*Font Helvetica-BoldOblique: Standard "(001.002)"
+*Font Helvetica-Light: Standard "(001.002)"
+*Font Helvetica-LightOblique: Standard "(001.002)"
+*Font Helvetica-Narrow: Standard "(001.002)"
+*Font Helvetica-Narrow-Bold: Standard "(001.002)"
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.002)"
+*Font Helvetica-Narrow-Oblique: Standard "(001.002)"
+*Font Helvetica-Oblique: Standard "(001.002)"
+*Font Korinna-Bold: Standard "(001.001)"
+*Font Korinna-KursivBold: Standard "(001.003)"
+*Font Korinna-KursivRegular: Standard "(001.003)"
+*Font Korinna-Regular: Standard "(001.001)"
+*Font NewCenturySchlbk-Bold: Standard "(001.006)"
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.004)"
+*Font NewCenturySchlbk-Italic: Standard "(001.003)"
+*Font NewCenturySchlbk-Roman: Standard "(001.004)"
+*Font Palatino-Bold: Standard "(001.002)"
+*Font Palatino-BoldItalic: Standard "(001.002)"
+*Font Palatino-Italic: Standard "(001.002)"
+*Font Palatino-Roman: Standard "(001.001)"
+*Font Symbol: Special "(001.003)"
+*Font Times-Bold: Standard "(001.002)"
+*Font Times-BoldItalic: Standard "(001.004)"
+*Font Times-Italic: Standard "(001.002)"
+*Font Times-Roman: Standard "(001.002)"
+*Font ZapfChancery-MediumItalic: Standard "(001.003)"
+*Font ZapfDingbats: Special "(001.002)"

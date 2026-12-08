@@ -1,0 +1,32 @@
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+
+<public:component lightweight >
+
+<public:attach event="onclick" onevent="onClick();" />
+
+</public:component lightweight >
+
+
+<SCRIPT>
+
+function onClick()
+{
+	try
+	{
+		if(pchealth.HelpSession.IsNavigating())
+		{
+		    event.cancelBubble = true;
+	    	event.returnValue  = false;
+	    	return false;
+		}
+	}
+	catch(e)
+	{
+	}
+
+	return true;
+}
+
+</SCRIPT>

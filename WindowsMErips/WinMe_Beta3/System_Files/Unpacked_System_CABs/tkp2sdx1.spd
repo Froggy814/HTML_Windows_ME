@@ -1,0 +1,389 @@
+*PPD-Adobe: "4.2"
+*% TKP2SDX1.spd: Simplified form of TKP2SDX1.ppd
+*LanguageEncoding: ISOLatin1
+*PCFileName: "TKP2SDX1.PPD"
+*Product: "(Phaser IISDX)"
+*PSVersion: "(2013.102) 2"
+*ModelName: "Tektronix Phaser IISDX"
+*NickName: "Tektronix Phaser IISDX"
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *InstalledMemory/Memory Configuration: PickOne
+*DefaultInstalledMemory: None
+*InstalledMemory None/Standard 16 MB RAM: ""
+*InstalledMemory 20Meg/20 MB Total RAM: ""
+*InstalledMemory 32Meg/32 MB Total RAM: ""
+*InstalledMemory 36Meg/36 MB Total RAM: ""
+*InstalledMemory 48Meg/48 MB Total RAM: ""
+*InstalledMemory 52Meg/52 MB Total RAM: ""
+*InstalledMemory 64Meg/64 MB Total RAM: ""
+*CloseUI: *InstalledMemory
+*OpenUI *Option1/Optional Ethernet Card: Boolean
+*DefaultOption1: False
+*Option1 True/Installed: ""
+*Option1 False/Not Installed: ""
+*CloseUI: *Option1
+*OpenUI *Option2/Optional Hard Drive: Boolean
+*DefaultOption2: False
+*Option2 True/Installed: ""
+*Option2 False/Not Installed: ""
+*CloseUI: *Option2
+*CloseGroup: InstallableOptions
+*LanguageLevel: "2"
+*Protocols: BCP
+*FreeVM: "1070632"
+*VMOption None/Standard 16 MB: "1070632"
+*VMOption 20Meg/20 MB Upgrade: "1029632"
+*VMOption 32Meg/32 MB Upgrade: "2692608"
+*VMOption 36Meg/36 MB Upgrade: "3429888"
+*VMOption 48Meg/48 MB Upgrade: "5592576"
+*VMOption 52Meg/52 MB Upgrade: "6321664"
+*VMOption 64Meg/64 MB Upgrade: "8492544"
+*TTRasterizer: Type42
+*ColorDevice: True
+*Password: "()" 
+*ExitServer: "
+ count 0 eq
+ { false } { true exch startjob } ifelse
+ not { 
+     (WARNING: Cannot modify initial VM.) =
+     (Missing or invalid password.) =
+     (Please contact the author of this software.) = flush quit
+     } if
+"
+*End
+*DefaultResolution: 300dpi
+*Resolution 300dpi: "1 dict dup /HWResolution [300 300] put setpagedevice"
+*?Resolution: "
+  save
+    currentpagedevice /HWResolution get
+    0 get
+    (          ) cvs print
+    (dpi)
+    = flush
+  restore
+"
+*End
+*ScreenFreq: "300.0"
+*ScreenAngle: "0.0"
+*OpenUI *InputSlot: OnlyOne
+*OrderDependency: 10 AnySetup *InputSlot
+*DefaultInputSlot: Cassette
+*InputSlot Cassette: ""
+*CloseUI: *InputSlot
+*DefaultOutputBin:  OnlyOne
+*OpenUI *PageSize: PickOne
+*OrderDependency: 20 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter/Letter: "
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Legal/Legal: "
+    2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize A4/A4: "
+    2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize A4.Special/A4 Special: "
+    2 dict dup /PageSize [595 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*?PageSize: "
+ save
+   currentpagedevice /PageSize get aload pop
+   2 copy gt {exch} if 
+   (Unknown) 
+  4 dict
+   dup [612 792] (Letter) put
+   dup [612 1008] (Legal) put
+   dup [595 842] (A4) put
+   dup [595 1008] (A4.Special) put
+   { exch aload pop 4 index sub abs 5 le exch 
+   5 index sub abs 5 le and 
+      {exch pop exit} {pop} ifelse
+   } bind forall
+   = flush pop pop
+restore 
+"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion:  PickOne
+*OrderDependency: 30 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter/Letter: "
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Legal/Legal: "
+    2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A4/A4: "
+    2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A4.Special/A4 Special: "
+    2 dict dup /PageSize [595 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*CloseUI: *PageRegion
+*DefaultImageableArea:  Letter
+*ImageableArea Letter/Letter: "14.16 84.3601 597.84 707.88"
+*ImageableArea Legal/Legal: "14.16 115.32 597.84 892.92"
+*ImageableArea A4/A4: "13.4779 83.1449 581.798 758.745"
+*ImageableArea A4.Special/A4 Special: "13.4779 97.3201 581.798 910.92"
+*?ImageableArea: "
+   save
+    /cvp { (                ) cvs print ( ) print } bind def
+    /upperright {10000 mul floor 10000 div} bind def
+    /lowerleft {10000 mul ceiling 10000 div} bind def
+    newpath clippath pathbbox
+    4 -2 roll exch 2 {lowerleft cvp} repeat
+    exch 2 {upperright cvp} repeat flush
+   restore
+   "
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter/Letter: "612 792"
+*PaperDimension Legal/Legal: "612 1008"
+*PaperDimension A4/A4: "595 842"
+*PaperDimension A4.Special/A4 Special: "595 1008"
+*OpenUI *MediaType:  PickOne
+*OrderDependency: 40 AnySetup *MediaType
+*DefaultMediaType: Slider
+*MediaType Slider: "1 dict dup /MediaType (Slider) put setpagedevice"
+*MediaType Paper: "1 dict dup /MediaType (Paper) put setpagedevice"
+*MediaType Transparency: "1 dict dup /MediaType (Transparency) put setpagedevice"
+*?MediaType: "
+  save
+    currentpagedevice /MediaType
+     {get} stopped
+       {pop pop (Unknown)} {dup null eq {pop (Unknown)} if} ifelse
+    = flush
+  restore
+"
+*End
+*CloseUI: *MediaType
+*RequiresPageRegion All: True
+*JobPatchFile 1: "mark {
+true setpacking userdict begin /TCdict 32 dict begin /CurrentColorsDict 5 dict
+begin /DeviceGray { currentcolor setgray currentcolor dup dup } bind def
+/DeviceRGB { currentcolor } bind def /DeviceCMYK { currentcolor setcmykcolor
+currentcolor } bind def /CIEBasedA { currentcolor dup dup } bind def
+/CIEBasedABC { currentcolor } bind def currentdict end def /CIEAspace [
+/CIEBasedA << /WhitePoint [ 0.9505 1.0 1.0890 ] /MatrixLMN [ 0.4124 0.2126
+0.0193 0.3576 0.7152 0.1192 0.1805 0.0722 0.9505 ] >> ] def /CIEABCspace [
+/CIEBasedABC << /WhitePoint [ 0.9505 1.0 1.0890 ] /MatrixLMN [ 0.4124 0.2126
+0.0193 0.3576 0.7152 0.1192 0.1805 0.0722 0.9505 ] >> ] def /setupcolorspace {
+currentcolorspace 0 get dup /DeviceRGB eq { pop TCdict /CIEABCspace get
+setcolorspace }{ dup /DeviceGray eq { pop TCdict /CIEAspace get setcolorspace }{
+/Indexed eq { currentcolorspace dup 1 get dup /DeviceRGB eq { pop dup 1 TCdict
+/CIEABCspace get put setcolorspace }{ /DeviceGray eq { dup 1 TCdict /CIEAspace
+get put setcolorspace }{ setcolorspace } ifelse } ifelse } if } ifelse } ifelse
+} bind def /ImageDecodes 3 dict begin 1 [ 0 1 ] def 3 [ 0 1 0 1 0 1 ] def 4 [ 0
+1 0 1 0 1 0 1 ] def currentdict end def /ImageDict 11 dict begin /ImageType 1
+def /Interpolate false def currentdict end def /TCspaces 3 dict begin 1 { TCdict
+/CIEAspace get setcolorspace } def 3 { TCdict /CIEABCspace get setcolorspace }
+def 4 { TCdict /CIEABCspace get setcolorspace } def currentdict end def
+/TCstring 1 string def /CMYKmultiple { TCdict /ImageSource get dup 0 get exec
+exch dup 1 get exec exch dup 2 get exec exch 3 get exec dup length 3 mul dup
+TCdict /TCstring get length eq { pop }{ TCdict exch /TCstring exch string put }
+ifelse TCdict /TCstring get 0 1 3 index length 1 sub { 5 index 1 index get 5
+index 2 index get 5 index 3 index get 5 index 4 index get 4 1 roll 3 index add
+dup 255 gt { pop 255 } if 255 exch sub 4 1 roll 2 index add dup 255 gt { pop 255
+} if 255 exch sub 4 1 roll 1 index add dup 255 gt { pop 255 } if 255 exch sub 4
+1 roll pop 4 index 4 index 3 mul 3 getinterval dup 2 3 index put dup 1 4 index
+put 0 4 index put pop pop pop pop } for 5 1 roll pop pop pop pop } bind def
+/CMYKsingle { TCdict /ImageSource get exec dup length 4 idiv 3 mul dup TCdict
+/TCstring get length eq { pop }{ TCdict exch /TCstring exch string put } ifelse
+TCdict /TCstring get 0 1 3 index length 4 div 1 sub { 2 index 1 index 4 mul 4
+getinterval dup 0 get exch dup 1 get exch dup 2 get exch 3 get 4 1 roll 3 index
+add dup 255 gt { pop 255 } if 255 exch sub 4 1 roll 2 index add dup 255 gt { pop
+255 } if 255 exch sub 4 1 roll 1 index add dup 255 gt { pop 255 } if 255 exch
+sub 4 1 roll pop 4 index 4 index 3 mul 3 getinterval dup 2 3 index put dup 1 4
+index put 0 4 index put pop pop pop pop } for exch pop } bind def /UseCIE false
+def currentdict end def /setgray { TCdict /UseCIE get { TCdict /CIEAspace get
+setcolorspace systemdict /setcolor get exec }{ systemdict /setgray get exec }
+ifelse } bind def /setrgbcolor { TCdict /UseCIE get { TCdict /CIEABCspace get
+setcolorspace systemdict /setcolor get exec }{ systemdict /setrgbcolor get exec
+} ifelse } bind def /sethsbcolor { TCdict /UseCIE get { gsave systemdict
+/sethsbcolor get exec systemdict /currentrgbcolor get exec grestore TCdict
+/CIEABCspace get setcolorspace systemdict /setcolor get exec }{ systemdict
+/sethsbcolor get exec } ifelse } bind def /setcmykcolor { TCdict /UseCIE get {
+gsave systemdict /setcmykcolor get exec systemdict /currentrgbcolor get exec
+grestore TCdict /CIEABCspace get setcolorspace systemdict /setcolor get exec }{
+systemdict /setcmykcolor get exec } ifelse } bind def /setcolor { TCdict /UseCIE
+get { TCdict /setupcolorspace get exec } if systemdict /setcolor get exec } bind
+def /currentgray { TCdict /UseCIE get { currentcolorspace 0 get TCdict
+/CurrentColorsDict get exch get exec gsave systemdict /setrgbcolor get exec
+systemdict /currentgray get exec grestore }{ systemdict /currentgray get exec }
+ifelse } bind def /currentrgbcolor { TCdict /UseCIE get { currentcolorspace 0
+get TCdict /CurrentColorsDict get exch get exec }{ systemdict /currentrgbcolor
+get exec } ifelse } bind def /currenthsbcolor { TCdict /UseCIE get {
+currentcolorspace 0 get TCdict /CurrentColorsDict get exch get exec gsave
+systemdict /setrgbcolor get exec systemdict /currenthsbcolor get exec grestore
+}{ systemdict /currenthsbcolor get exec } ifelse } bind def /currentcmykcolor {
+TCdict /UseCIE get { currentcolorspace 0 get TCdict /CurrentColorsDict get exch
+get exec gsave systemdict /setrgbcolor get exec systemdict /currentcmykcolor get
+exec grestore }{ systemdict /currentcmykcolor get exec } ifelse } bind def
+/setscreen { .99999 .99999 2 index exec pop .99999 -.99999 2 index exec pop
+-.99999 .99999 2 index exec pop -.99999 -.99999 2 index exec pop pop pop pop }
+bind def /setcolorscreen { 12 { pop } repeat } bind def /sethalftone { pop }
+bind def /settransfer { pop } bind def /setcolortransfer { pop pop pop } bind
+def /setblackgeneration { pop } bind def /setundercolorremoval { pop } bind def
+/colorimage { TCdict /UseCIE get { TCdict begin /ncomps exch def ImageDict begin
+/Decode TCdict /ImageDecodes get ncomps get def /MultipleDataSources exch def
+MultipleDataSources { ncomps array astore } if /DataSource exch def /ImageMatrix
+exch def /BitsPerComponent exch def /Height exch def /Width exch def end ncomps
+3 eq { CIEABCspace setcolorspace }{ ncomps 1 eq { CIEAspace setcolorspace }{
+ImageDict /BitsPerComponent get 8 ne { /DeviceCMYK setcolorspace }{ CIEABCspace
+setcolorspace ImageDict /Decode [ 0 1 0 1 0 1 ] put /ImageSource ImageDict
+/DataSource get def ImageDict /DataSource ImageDict /MultipleDataSources get {
+/CMYKmultiple }{ /CMYKsingle } ifelse load put ImageDict /MultipleDataSources
+false put } ifelse } ifelse } ifelse end TCdict /ImageDict get systemdict /image
+get exec }{ systemdict /colorimage get exec } ifelse } bind def /image { TCdict
+/UseCIE get { dup type /dicttype eq { TCdict /setupcolorspace get exec }{ TCdict
+begin ImageDict begin /DataSource exch def /ImageMatrix exch def
+/BitsPerComponent exch def /Height exch def /Width exch def /Decode [ 0 1 ] def
+/MultipleDataSources false def end CIEAspace setcolorspace end TCdict /ImageDict
+get } ifelse } if systemdict /image get exec } bind def end false setpacking
+} stopped cleartomark"
+*End
+*OpenUI *TekColor/Color Adjustment: PickOne
+*OrderDependency: 50 AnySetup *TekColor
+*DefaultTekColor: AdjustBlue/Adjust Printed Blue
+*TekColor AdjustBlue/Adjust Printed Blue: "mark {
+% Blue table
+TCdict begin
+  /Adjustment (Adjust Printed Blue) def
+  /UseCIE true def
+end
+5 dict begin
+  /ColorRenderingType 1 def
+  /WhitePoint [ 0.9505 1.0000 1.0890 ] def
+  /MatrixLMN [ 3.2410 -0.9692  0.0556
+              -1.5374  1.8760 -0.2040
+              -0.4986  0.0416  1.0570 ] def
+  /TransformPQR [{} {} {}] def
+  /RenderTable  [ 6 6 6 [ <
+0000000010320021660032990043cc0054ff0033000036330043650051980063cb0076ff
+0066000066330069660074980084cb0098fe009900009933009966009b9900a8cb00bafe
+00cc0000cc3300cc6600cc9900cecc00dcfe00ff0000ff3300ff6600ff9900ffcc00ffff><
+3300003101332805651f0b981513cb0c1dff3333003232322e38642a4297264fcb215fff
+3366003366333368663070982c7ecb298ffe339900339933339966339b9931aaca31bcfe
+33cc0033cc3333cc6633cc9933cfcb33dffe33ff0033ff3333ff6633ff9933ffcc33ffff><
+6600006600336300665500984700cb3503fe6633006633336433665c3697523cca4646fe
+666600666633666666616a985c75ca5784fe669900669933669966669b9962a6ca5fb6fe
+66cc0066cc3366cc6666cc9965cfcb65defe66ff0066ff3366ff6666ff9966ffcc66ffff><
+9900009900339900669300997f00cb6d00fe9933009933339933669532988533ca7737fe
+9966009966339966669766988d6bca8474fe999900999933999966999999939fca8eaafe
+99cc0099cc3399cc6699cc9999cecc96dbfe99ff0099ff3399ff6699ff9999ffcc99ffff><
+cc0000cc0033cc0066cc0099c600ccb400fecc3300cc3333cc3366cc3399c732cbb631fe
+cc6600cc6633cc6666cc6699c866cbba68fecc9900cc9933cc9966cc9999c999cbc09efe
+cccc00cccc33cccc66cccc99cbcbcbc7d2feccff00ccff33ccff66ccff99ccffccccffff><
+ff0000ff0033ff0066ff0099ff00ccff00ffff3300ff3333ff3366ff3399ff33ccff33ff
+ff6600ff6633ff6666ff6699ff66ccff66ffff9900ff9933ff9966ff9999ff99ccff99ff
+ffcc00ffcc33ffcc66ffcc99ffccccffccffffff00ffff33ffff66ffff99ffffccffffff>
+    ] 3 {} {} {} ] def
+currentdict end setcolorrendering
+} stopped cleartomark"
+*End
+*TekColor SimulateDisplay/Simulate Display: "mark {
+% Simulate Display
+TCdict begin
+  /Adjustment (Simulate Display) def
+  /UseCIE true def
+end
+5 dict begin
+  /ColorRenderingType 1 def
+  /WhitePoint [ 0.9505 1.0000 1.0890 ] def
+  /MatrixLMN [ 3.2410 -0.9692  0.0556
+              -1.5374  1.8760 -0.2040
+              -0.4986  0.0416  1.0570 ] def
+  /TransformPQR [{} {} {}] def
+  /RenderTable  [ 6 6 6 [ <
+00000002143705276a07399c0a4bce0c5dff0d370d10373410526a12669c1579ce178bff
+1a6a1a1d6a42206a641d8b9c1fa0ce22b3ff279c272a9c4f2c9c722f9c932ac1ce2cd7ff
+33ce3336ce5b38ce7f3bcea13dcec239f6ff3fff3f42ff6745ff8c47ffaf4affd04cfff0><
+370000330d37301a6a2d279c333cce3850ff373700373737394a6a3c5c9c3e6ece4180ff
+3d6a0c446a44466a6746859c4998ce4babff479c19509c50539c75559c9753bcce55d1ff
+52ce255dce5d5fce8262cea464cec55ff2ff5eff3169ff696bff8e6effb170ffd373fff3><
+6a00006a0b6a641a6a60279c5d33ce5a3fff6a37006a373767446a64509c615dce6974ff
+6a6a006a6a376a6a6a6d7d9c6f8fce72a1ff6e9c0c709c43779c77799c9a79b7ce7ccaff
+76ce187bce5083ce8386cea788cec886edff80ff2586ff5c8fff8f92ffb494ffd697fff6><
+9c00009c0b7198189c93279c9033ce8d3fff9c37009c37379c419c96509c935dce9069ff
+9c6a009c6a379c6a6a99779c9683ce938fff9c9c009c9c379c9c6a9c9c9c9fafcea1c0ff
+9fce0ca0ce43a3ce77a9cea9abcecbabe8ffa6ff18a8ff4fadff83b5ffb5b7ffd8bafff9><
+ce0000ce0b73cd15cec624cec133cebe3fffce3700ce3737ce41a1ca4ecec45dcec169ff
+ce6a00ce6a37ce6a6ace74cec883cec58fffce9c00ce9c37ce9c6ace9c9ccba9cec8b5ff
+cece00cece37cece6acece9ccececed0e0ffd0ff0cd1ff43d2ff76d4ffa9daffdadcfffc><
+ff0000ff0b74ff15d9fa22fff431ffef3fffff3700ff3737ff41a3fe4bfff75afff269ff
+ff6a00ff6a37ff6a6aff74d2fb81fff58fffff9c00ff9c37ff9c6aff9c9cfea6fff8b5ff
+ffce00ffce37ffce6affce9cffcecefbdaffffff00ffff37ffff6affff9cffffceffffff>
+    ] 3 {} {} {} ] def
+currentdict end setcolorrendering
+} stopped cleartomark"
+*End
+*TekColor Monochrome/Monochrome: "mark {
+% Monochrome
+TCdict begin
+  /Adjustment (Monochrome) def
+  /UseCIE true def
+end
+5 dict begin
+  /ColorRenderingType 1 def
+  /WhitePoint [ 0.9505 1.0000 1.0890 ] def
+  /MatrixLMN [ 3.2410 -0.9692  0.0556
+              -1.5374  1.8760 -0.2040
+              -0.4986  0.0416  1.0570 ] def
+  /TransformPQR [{} {} {}] def
+  /RenderTable  [ 2 2 2 [ <0000001c1c1c979797b3b3b3><4c4c4c686868e3e3e3ffffff>
+    ] 3 {} {} {} ] def
+currentdict end setcolorrendering
+} stopped cleartomark"
+*End
+*TekColor UsePrinterSetting/Use Printer Setting: "mark {
+TCdict /Adjustment (Use Printer Settings) put
+} stopped cleartomark"
+*End
+*?TekColor: "save {
+  TCdict /Adjustment get
+} stopped {(Unknown)} if
+= flush
+restore"
+*End
+*CloseUI: *TekColor
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.002)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.003)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.003)" Standard ROM
+*Font Bookman-Demi: Standard "(001.003)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.003)" Standard ROM
+*Font Bookman-Light: Standard "(001.003)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.003)" Standard ROM
+*Font Courier: Standard "(002.003)" Standard ROM
+*Font Courier-Bold: Standard "(002.003)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002.003)" Standard ROM
+*Font Courier-Oblique: Standard "(002.003)" Standard ROM
+*Font Helvetica: Standard "(001.006)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.007)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.007)" Standard ROM
+*Font Helvetica-Condensed: Standard "(001.001)" Standard ROM
+*Font Helvetica-Condensed-Bold: Standard "(001.002)" Standard ROM
+*Font Helvetica-Condensed-BoldObl: Standard "(001.002)" Standard ROM
+*Font Helvetica-Condensed-Oblique: Standard "(001.001)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.006)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.007)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.006)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.006)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.008)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.006)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.005)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.006)" Standard ROM
+*Font Palatino-Bold: Standard "(001.005)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.005)" Standard ROM
+*Font Palatino-Italic: Standard "(001.005)" Standard ROM
+*Font Palatino-Roman: Standard "(001.005)" Standard ROM
+*Font Symbol: Special "(001.007)" Special ROM
+*Font Times-Bold: Standard "(001.007)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.009)" Standard ROM
+*Font Times-Italic: Standard "(001.007)" Standard ROM
+*Font Times-Roman: Standard "(001.007)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.006)" Standard ROM
+*Font ZapfDingbats: Special "(001.004)" Special ROM

@@ -1,0 +1,83 @@
+<html>
+    <head>
+        <title>out of box experience</title>
+        <link rel="stylesheet" type="text/css" href="regstyl.css">
+    </head>
+
+  <body topmargin=0 leftmargin=0 TABINDEX=-1 style="background-color: #D4DFFF; background-position: bottom center;  background-repeat: no-repeat; background-image: url(../images/watrmrk2.gif);overflow:visible;"
+onload="window.parent.RegDialRdy_LoadMe();">
+
+    <SPAN style="z-index:-99;position:absolute;left:0px;top:0px;width:100%;height:60px;background-color:white">
+    </SPAN>
+
+    <table border=0 cellpadding=0 cellspacing=0 width="100%" height="100%"><tr>
+    <td id=leftmargincell width=40>
+    </td>
+    <td valign=middle class="text-primary">
+
+    <TABLE border=0 style="width:167px;height:60px;">
+      <TD align=center> <IMG align=center ID=MSLogo src="../images/logo.png" alt=""> </TD>
+    </TABLE>
+        <p>
+        <br><br>
+        <span class="title"><ID id="drdyoem_1">Preparing to Register Online</ID></span> <br>
+        <br>
+        <span id=RegDialReadyIntro class="text-primary"><ID id="drdyoem_2a">Windows Welcome will now dial a toll-free telephone number to register your new computer with Microsoft. </id></span>
+        &nbsp;<span class="text-primary"><ID id="drdyoem_2b">Click <b>Next</b> to begin dialing.</id></span> <br>
+        <br>
+        <span class="emphasis-lesser"><ID id="drdyoem_3">This call will be free of charge.</id></span>
+        <br>
+        <br></P>
+
+        <span id="DialRdy_ctrl1" style="visibility:hidden">
+        <p><span class="text-primary"><ID id="drdyoem_4">To proceed, provide the information below and click <b>Next</b>. To continue without dialing on your telephone line, click <b>Skip</b>.</id></span></p>
+        <p><span class="text-primary"><ID id="drdyoem_8">Select the country/region where you are now.  Click the down arrow, or press the ALT + &quot;DOWN ARROW&quot; keys to view the list of regions.</id></span><br>
+
+        <select id=selCountry TABINDEX=2>
+            <script language="javascript">
+            document.write(window.parent.external.Tapi.get_AllCountryName);
+            </script>
+        </select>
+        </p>
+        <p><span class="text-primary"><ID id="drdyoem_11">Enter your telephone area code. (e.g., 425 in 425-555-1212).<id></span><br>
+        <input id=edtAreaCode TABINDEX=2 type="text" name="textfield" size="7" maxlength="7" onkeypress="window.parent.KeyPressIsNumeric();"></p>
+
+        <span id="PulseToneDialing" style="visibility:hidden">
+        <LABEL TABINDEX=-1 ACCESSKEY="T" id=Tapi_TOUCHTONE for="radioTouchToneYes">Do you have <U>t</U>ouch tone service?</label>
+        <input TABINDEX=3 type="radio" name=TouchTone checked id=radioTouchToneYes>
+        <LABEL TABINDEX=-1 id="Tapi_TOUCHTONE_YES" for="radioTouchToneYes">Yes</LABEL>
+        <input TABINDEX=3 type="radio" name=TouchTone  id=radioTouchToneNo>
+        <LABEL TABINDEX=-1 id="Tapi_TOUCHTONE_NO" for="radioTouchToneNo">No</LABEL>
+        </span>
+
+        <p>&nbsp;</p>
+        </span>
+
+<br><br>
+
+
+<table border=0 class="buttonposition4">
+    <tr>
+  <td width=99%>
+  </td>
+  <td>
+   <BUTTON ID="btnSkip" class="buttons" TABINDEX=2 ACCESSKEY="S"> <u>S</u>kip </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnBack" class="buttons" TABINDEX=3 ACCESSKEY="B"> <u>B</u>ack </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnNext" class="buttons" TABINDEX=4 ACCESSKEY="N"> <u>N</u>ext </BUTTON>
+  </td>
+    </tr>
+</table>
+
+</td>
+<td id=rightmargincell width=40>
+</td></tr>
+</table>
+
+
+
+    </body>
+</html>

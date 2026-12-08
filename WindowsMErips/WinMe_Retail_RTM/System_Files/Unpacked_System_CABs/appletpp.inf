@@ -1,0 +1,582 @@
+[version]
+LayoutFile= layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+SetupClass=PLUSPACK
+[DestinationDirs]
+netwatch.Win.Copy       = 25    
+netwatch.Win.Del        = 25    
+netwatch.HLP.Copy       = 18    
+Sysmon.Win.Copy         = 25    
+Sysmon.HLP.Copy         = 18    
+Tour.sys.files          = 11    
+Tour.win.files          = 25    
+Tour.hlp.files          = 18    
+Register_PPApplets.Copy = 17    
+OnlineUG.Hlp            = 18    
+CharMap.Win.Copy        = 25    
+Sysmeter.Win.Copy       = 25    
+Sysmeter.Sys.Copy       = 11    
+online.files.user       = 28720
+online.files.icons      = 28720
+online.del.files        = 25,HyperTrm   
+online.files.sys        = 11    
+online.files.hlp        = 18    
+Dialer.Shared.Copy      = 25    
+Dialer.HLP.Copy         = 18    
+ZipFldr.Files.Sys       = 11    
+Online.ttf.Copy         = 20
+[BaseWinOptions]
+Register_PPApplets
+Tour_remove
+OnlineUG_remove
+OldLinks_Remove
+[Register_PPApplets]
+AddReg=Register_PPApplets.AddReg
+CopyFiles=Register_PPApplets.Copy
+[Register_PPApplets.Copy]
+appletpp.inf
+[Register_PPApplets.AddReg]
+HKLM,%KEY_OPTIONAL%,"Msonline",,"msonline"
+HKLM,%KEY_OPTIONAL%\msonline,INF,,"appletpp.inf"
+HKLM,%KEY_OPTIONAL%\msonline,Section,,"msonline"
+HKLM,%KEY_OPTIONAL%\msonline,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"Dialer",,"Dialer"
+HKLM,%KEY_OPTIONAL%\Dialer,INF,,"appletpp.inf"
+HKLM,%KEY_OPTIONAL%\Dialer,Section,,"Dialer"
+HKLM,%KEY_OPTIONAL%\Dialer,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"sysmon",,"sysmon"
+HKLM,%KEY_OPTIONAL%\sysmon,INF,,"appletpp.inf"
+HKLM,%KEY_OPTIONAL%\sysmon,Section,,"sysmon"
+HKLM,%KEY_OPTIONAL%\sysmon,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"sysmeter",,"sysmeter"
+HKLM,%KEY_OPTIONAL%\sysmeter,INF,,"appletpp.inf"
+HKLM,%KEY_OPTIONAL%\sysmeter,Section,,"sysmeter"
+HKLM,%KEY_OPTIONAL%\sysmeter,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"netwatch",,"netwatch"
+HKLM,%KEY_OPTIONAL%\netwatch,INF,,"appletpp.inf"
+HKLM,%KEY_OPTIONAL%\netwatch,Section,,"netwatch"
+HKLM,%KEY_OPTIONAL%\netwatch,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"CharMap",,"CharMap"
+HKLM,%KEY_OPTIONAL%\CharMap,INF,,"appletpp.inf"
+HKLM,%KEY_OPTIONAL%\CharMap,Section,,"CharMap"
+HKLM,%KEY_OPTIONAL%\CharMap,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"ZipFldr",,"ZipFldr"
+HKLM,%KEY_OPTIONAL%\ZipFldr,INF,,"appletpp.inf"
+HKLM,%KEY_OPTIONAL%\ZipFldr,Section,,"ZipFldr"
+HKLM,%KEY_OPTIONAL%\ZipFldr,Installed,,"0"
+[Optional Components]
+sysmon
+ZipFldr
+sysmeter
+netwatch
+CharMap
+msonline
+Dialer
+[msonline]
+OptionDesc  = %MSOLOPT_DESC%
+Tip         = %MSOLOPT_TIP%
+Parent      = CommApps
+CopyFiles   = online.files.user, online.files.hlp, online.ttf.copy
+DelFiles    = online.del.files, online.files.sys, online.files.icons
+UpdateInis  = online.links, ttf.ini
+AddReg      = online.install.reg, online.addreg, online.remove.ht
+DelReg      = online.delreg
+InstallType = 0
+IconIndex   = 35              
+Uninstall   = msonline_remove
+PerUserInstall = online.links.pui
+[msonline_remove]
+DelFiles    = online.files.user, online.files.sys, online.files.hlp, online.ttf.copy
+UpdateInis  = online.links.remove, ttf.ini.remove
+AddReg      = online.remove.reg
+DelReg      = online.addreg
+PerUserInstall = online.links.pui.remove
+[ZipFldr]
+OptionDesc     = %ZIPFLDR_DESC%
+Tip            = %ZIPFLDR_TIP%
+CopyFiles      = ZipFldr.Files.Sys
+AddReg         = ZipFldr.Reg.Add, ZipFldr.Register
+Uninstall      = ZipFldr.Remove
+InstallType    = 0               
+Parent         = DiskToolTop
+IconIndex      = 103
+Reboot         = 1
+[ZipFldr.Remove]
+Addreg             = ZipFldr.UnRegister
+Reboot             = 1
+[ZipFldr.Register]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"ZIPFLDR",,"regsvr32.exe /s %11%\zipfldr.dll"
+[ZipFldr.Files.Sys]
+zipfldr.dll
+dzip32.dll
+dunzip32.dll
+[ZipFldr.Reg.Add]
+HKLM,%KEY_OPTIONAL%\ZipFldr,Installed,,"1"
+[ZipFldr.UnRegister]
+HKLM,%KEY_OPTIONAL%\ZipFldr,Installed,,"0"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"ZIPFLDRUNREG",,"regsvr32.exe /s /u %11%\zipfldr.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"ZIPFLDRUNINST",,"RunDll %11%\setupx.dll,InstallHinfSection ZipFldr.DelFiles 0 %17%\appletpp.inf"
+[ZipFldr.DelFiles]
+DelFiles=ZipFldr.Files.Sys
+[sysmon]
+OptionDesc  = %SYSMONOpt_DESC%
+Tip         = %SYSMON_TIP%
+Parent      = DiskToolTop
+CopyFiles   = Sysmon.Win.Copy, Sysmon.HLP.Copy
+UpdateInis  = Sysmon.Inis
+AddReg      = Sysmon.install.reg
+InstallType = 0               
+IconIndex   = 48              
+Uninstall   = Sysmon_remove
+PerUserInstall = Sysmon.Inis.pui
+[Sysmon_remove]
+DelFiles    = Sysmon.Win.Copy, Sysmon.HLP.Copy
+AddReg      = Sysmon.remove.reg
+UpdateInis  = Sysmon.Rem.Inis
+PerUserInstall = Sysmon.Rem.Inis.pui
+[sysmeter]
+OptionDesc  = %SYSMETEROpt_DESC%
+Tip         = %SYSMETER_TIP%
+Parent      = DiskToolTop
+CopyFiles   = Sysmeter.Win.Copy, Sysmeter.Sys.Copy
+UpdateInis  = Sysmeter.Inis
+AddReg      = Sysmeter.install.reg
+InstallType = 0               
+IconIndex   = 48              
+Uninstall   = Sysmeter_remove
+PerUserInstall = Sysmeter.Inis.pui
+[Sysmeter_remove]
+DelFiles    = Sysmeter.Win.Copy, Sysmeter.Sys.Copy
+AddReg      = Sysmeter.remove.reg
+UpdateInis  = Sysmeter.Rem.Inis
+PerUserInstall = Sysmeter.Rem.Inis.pui
+[netwatch]
+OptionDesc  = %NETWATCHopt_DESC%
+Tip         = %NETWATCH_TIP%
+Parent      = DiskToolTop
+CopyFiles   = netwatch.Win.Copy, netwatch.HLP.Copy
+DelFiles    = netwatch.Win.Del
+UpdateInis  = netwatch.Inis
+AddReg      = netwatch.install.reg
+InstallType = 0               
+IconIndex   = 46               
+Uninstall   = netwatch_remove
+PerUserInstall = netwatch.Inis.pui
+[netwatch_remove]
+DelFiles    = netwatch.Win.Copy, netwatch.HLP.Copy
+AddReg      = netwatch.remove.reg
+UpdateInis  = netwatch.Rem.Inis
+PerUserInstall = netwatch.Rem.Inis.pui
+[Tour_remove]
+DelFiles    = Tour.sys.files, Tour.win.files, Tour.hlp.files
+AddReg      = Tour.remove.reg
+DelReg      = Tour.remove.delreg
+[OnlineUG_remove]
+DelFiles    = OnlineUG.Hlp
+AddReg      = OnlineUG.remove.reg
+[OldLinks_Remove]
+UpdateInis  = OldLinks.inis
+PerUserInstall = appletpp.systools.pui
+[appletpp.systools.pui]
+GUID = "PerUserOldLinks"
+DisplayName = %PUI_DESC_APPLETPP_OLDLINKS%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUserOldLinks 64 %17%\appletpp.inf"
+[PerUserOldLinks]
+UpdateInis  = OldLinks.inis
+[OldLinks.inis]
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"
+setup.ini, group11,, """%SysMon_Desc_OLD%"""
+setup.ini, group11,, """%SysMeter_Desc_OLD%"""
+[CharMap]
+OptionDesc  = %CharMapOpt_DESC%
+Tip         = %CharMap_TIP%
+Parent      = DiskToolTop
+CopyFiles   = CharMap.Win.Copy
+UpdateInis  = CharMap.Inis
+AddReg      = CharMap.install.reg
+InstallType = 0               
+IconIndex   = 44               
+Uninstall   = CharMap_remove
+PerUserInstall = CharMap.Inis.pui
+[CharMap_remove]
+DelFiles    = CharMap.Win.Copy
+AddReg      = CharMap.remove.reg
+UpdateInis  = CharMap.Rem.Inis
+PerUserInstall = CharMap.Rem.Inis.pui
+[QVplus_remove]
+AddReg      = QVplus.remove.reg
+[Dialer]
+OptionDesc  = %DialerOpt_DESC%
+Tip         = %Dialer_TIP%
+Parent      = CommApps     
+CopyFiles   = Dialer.Shared.Copy, Dialer.HLP.Copy
+UpdateInis  = Dialer.Inis
+AddReg      = Dialer.install.reg
+InstallType = 14              
+IconIndex   = 47              
+Uninstall   = Dialer_remove
+PerUserInstall = Dialer.inis.pui
+[Dialer_remove]
+DelFiles    = Dialer.Shared.Copy, Dialer.HLP.Copy
+AddReg      = Dialer.remove.reg
+UpdateInis  = Dialer.links.remove
+PerUserInstall = Dialer.inis.pui.remove
+[Dialer.Shared.Copy]
+dialer.exe
+[Dialer.HLP.Copy]
+DIALER.CNT
+DIALER.HLP
+[Dialer.inis.pui.remove]
+GUID = "PerUser_Dialer_Inis"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Dialer_Inis_remove 64 %17%\appletpp.inf"
+[PerUser_Dialer_Inis_remove]
+UpdateInis  = Dialer.links.remove
+[Dialer.inis.pui]
+GUID = "PerUser_Dialer_Inis"
+DisplayName = %PUI_DESC_DIALER%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Dialer_Inis 64 %17%\appletpp.inf"
+DontAsk = 2
+[PerUser_Dialer_Inis]
+UpdateInis  = Dialer.Inis
+[Dialer.Inis]
+setup.ini, progman.groups,, "Comm_Group=%APPS_DESC%\%COMM_DESC%"   
+setup.ini, progman.groups,, "Group4=%APPS_DESC%"
+setup.ini, Comm_Group,, """%Dialer_Desc%"", """"""DIALER.EXE"""""",,,,,,""%DIALER_TOOLTIP%"""    
+setup.ini, Group4,, """%Dialer_Desc%"""            
+setup.ini, Group4,, """%Dialer_ShortDesc%"""       
+[Dialer.install.reg]
+HKLM,%KEY_OPTIONAL%\Dialer,Installed,,"1"
+[Dialer.links.remove]
+setup.ini, progman.groups,, "Comm_Group=%APPS_DESC%\%COMM_DESC%"   
+setup.ini, Comm_Group,, """%Dialer_Desc%"""        
+setup.ini, Comm_Group,, """%Dialer_ShortDesc%"""   
+[Dialer.remove.reg]
+HKLM,%KEY_OPTIONAL%\Dialer,Installed,,"0"
+[online.files.user]
+hypertrm.exe,,,32
+hypertrm.dll,,,32
+hticons.dll,,,32
+[Online.ttf.Copy]
+arialals.ttf
+arialalt.ttf
+[online.files.icons]
+at&tma~1.ht
+mcimai~1.ht
+compus~1.ht
+[online.del.files]
+hypertrm.exe
+[online.files.sys]
+hypertrm.dll
+hticons.dll
+[online.files.hlp]
+hypertrm.cnt
+hypertrm.hlp
+[online.links.pui]
+GUID = "PerUser_Onlinelnks_Inis"
+DisplayName = %PUI_DESC_ONLINE_LINKS%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Onlinelnks_Inis 64 %17%\appletpp.inf"
+DontAsk = 2
+[PerUser_Onlinelnks_Inis]
+UpdateInis  = online.links
+[online.links.pui.remove]
+GUID = "PerUser_Onlinelnks_Inis"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Onlinelnks_Inis_remove 64 %17%\appletpp.inf"
+[PerUser_Onlinelnks_Inis_remove]
+UpdateInis  = online.links.remove
+[online.links]
+setup.ini, progman.groups,, "Comm_Group=%APPS_DESC%\%COMM_DESC%"               
+setup.ini, progman.groups,, "Group4=%APPS_DESC%"
+setup.ini, Comm_Group,, """%HypTrm_Desc%"", ""%24%\%PROGRAMF%\%ACCESSOR%\%HYPERTER%\HYPERTRM.EXE""
+setup.ini, Group4,, """%HypTrm_Desc%"""           
+setup.ini, Group4,, """%HypTrm_ShortDesc%"""      
+[online.links.remove]
+setup.ini, progman.groups,, "Comm_Group=%APPS_DESC%\%COMM_DESC%"  
+setup.ini, Comm_Group,, """%HypTrm_Desc%"""       
+setup.ini, Comm_Group,, """%HypTrm_ShortDesc%"""  
+[ttf.ini]
+win.ini,fonts,,"Arial Alternative Regular=ARIALALT.TTF"
+win.ini,fonts,,"Arial Alternative Symbol=ARIALALS.TTF"
+[ttf.ini.remove]
+win.ini,fonts,,"Arial Alternative Regular=ARIALALT.TTF"
+win.ini,fonts,,"Arial Alternative Symbol=ARIALALS.TTF"
+[online.delreg]
+HKCR,htfile\shell\dial  
+[online.addreg]
+HKCR,.ht,,,htfile
+HKCR,htfile,,,"%HypTrm_File%"
+HKCR,htfile\DefaultIcon,,,%%1
+HKCR,htfile\shell\connect\command,,,"%24%\%PROGRAMF%\%ACCESSOR%\%HYPERTER%\HYPERTRM.EXE /d %%1"
+HKCR,htfile\shell\connect,,,%CONNECT%
+HKCR,htfile\shell,,,connect
+HKCR,htfile\shell\open\command,,,"%24%\%PROGRAMF%\%ACCESSOR%\%HYPERTER%\HYPERTRM.EXE %%1"
+HKCR,htfile\shellex\PropertySheetHandlers\TermPage,,,{1B53F360-9A1B-1069-930C-00AA0030EBC8}
+HKCR,htfile\shellex\IconHandler,,,{88895560-9AA2-1069-930E-00AA0030EBC8}
+HKCR,CLSID\{1B53F360-9A1B-1069-930C-00AA0030EBC8},,,"HyperTerminal Connection Page Ext"
+HKCR,CLSID\{1B53F360-9A1B-1069-930C-00AA0030EBC8}\InProcServer32,,,"%24%\%PROGRAMF%\%ACCESSOR%\%HYPERTER%\hypertrm.dll"
+HKCR,CLSID\{1B53F360-9A1B-1069-930C-00AA0030EBC8}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,CLSID\{88895560-9AA2-1069-930E-00AA0030EBC8},,,"HyperTerminal Icon Ext"
+HKCR,CLSID\{88895560-9AA2-1069-930E-00AA0030EBC8}\InProcServer32,,,"%24%\%PROGRAMF%\%ACCESSOR%\%HYPERTER%\hticons.dll"
+HKCR,CLSID\{88895560-9AA2-1069-930E-00AA0030EBC8}\InProcServer32,ThreadingModel,,"Apartment"
+HKLM,%KEY_RENAME%\Hypertrm,,,"%24%\%PROGRAMF%\%ACCESSOR%\%HYPERTER%"
+HKLM,%KEY_RENAME%\Hypertrm,hypertrm.dll,,"hypertrm.dll,2"
+HKLM,%KEY_RENAME%\Hypertrm,hticons.dll,,"hticons.dll,2"
+HKLM,%KEY_RENAME%\Win,,2,"%25%"
+HKLM,%KEY_RENAME%\Win,HyperTrm,,"%OldHyperTerminal%"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\HYPERTRM.EXE",,,"%24%\%PROGRAMF%\%ACCESSOR%\%HYPERTER%\HYPERTRM.EXE"
+[online.install.reg]
+HKLM,%KEY_OPTIONAL%\msonline,Installed,,"1"
+[online.remove.reg]
+HKLM,%KEY_OPTIONAL%\msonline,Installed,,"0"
+HKLM,%KEY_DEL%\Hypertrm,,,"%24%\%PROGRAMF%\%ACCESSOR%\%HYPERTER%"
+HKLM,%KEY_DEL%\Hypertrm,hypertrm.dll,,"hypertrm.dll"
+HKLM,%KEY_DEL%\Hypertrm,hticons.dll,,"hticons.dll"
+[online.remove.ht]
+HKLM,%KEY_DEL%\Hypertrm,at&t.ht,,"%HyperTrm_ATT%.ht"
+HKLM,%KEY_DEL%\Hypertrm,cis.ht,,"%HyperTrm_CIS%.ht"
+HKLM,%KEY_DEL%\Hypertrm,mci.ht,,"%HyperTrm_MCI%.ht"
+[Sysmon.Win.Copy]
+sysmon.exe
+[Sysmon.HLP.Copy]
+sysmon.cnt
+sysmon.hlp
+[Sysmon.Inis.pui]
+GUID = "PerUser_Sysmon_Inis"
+DisplayName = %PUI_DESC_SYSMON%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Sysmon_Inis 64 %17%\appletpp.inf"
+DontAsk = 2
+[PerUser_Sysmon_Inis]
+UpdateInis = Sysmon.Inis
+[Sysmon.Rem.Inis.pui]
+GUID = "PerUser_Sysmon_Inis"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Sysmon_Inis_remove 64 %17%\appletpp.inf"
+[PerUser_Sysmon_Inis_remove]
+UpdateInis  = Sysmon.Rem.Inis
+[Sysmon.Inis]
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"            
+setup.ini, group11,, """%SysMon_Desc%"", SYSMON.EXE,,, sysmon,,%SysMon_ShortDesc%"   
+[Sysmon.Rem.Inis]
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"         
+setup.ini, group11,, """%SysMon_Desc%"""                       
+setup.ini, group11,, """%SysMon_ShortDesc%"""                       
+[Sysmon.install.reg]
+HKLM,%KEY_OPTIONAL%\sysmon,Installed,,"1"
+[Sysmon.remove.reg]
+HKLM,%KEY_OPTIONAL%\sysmon,Installed,,"0"
+[Sysmeter.Win.Copy]
+rsrcmtr.exe
+[Sysmeter.Sys.Copy]
+rsrc16.dll
+rsrc32.dll
+[Sysmeter.Inis.pui]
+GUID = "PerUser_Sysmeter_Inis"
+DisplayName = %PUI_DESC_SYSMETER%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Sysmeter_Inis 64 %17%\appletpp.inf"
+DontAsk = 2
+[PerUser_Sysmeter_Inis]
+UpdateInis  = Sysmeter.Inis
+[Sysmeter.Rem.Inis.pui]
+GUID = "PerUser_Sysmeter_Inis"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Sysmeter_Rem_Inis 64 %17%\appletpp.inf"
+[PerUser_Sysmeter_Rem_Inis]
+UpdateInis  = Sysmeter.Rem.Inis
+[Sysmeter.Inis]
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"     
+setup.ini, group11,, """%SysMeter_Desc%"", rsrcmtr.exe,,,,,%SysMeter_ShortDesc%"   
+[Sysmeter.Rem.Inis]
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"     
+setup.ini, group11,, """%SysMeter_Desc%"""                
+setup.ini, group11,, """%SysMeter_ShortDesc%"""                
+[Sysmeter.install.reg]
+HKLM,%KEY_OPTIONAL%\sysmeter,Installed,,"1"
+[Sysmeter.remove.reg]
+HKLM,%KEY_OPTIONAL%\sysmeter,Installed,,"0"
+[netwatch.Win.Copy]
+netwatch.exe
+[netwatch.HLP.Copy]
+netwatch.cnt
+netwatch.hlp
+[netwatch.Win.Del]
+netwatch.hlp
+[netwatch.Inis.pui]
+GUID = "PerUser_netwatch_Inis"
+DisplayName = %PUI_DESC_NETWATCH%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_netwatch_Inis 64 %17%\appletpp.inf"
+DontAsk = 2
+[PerUser_netwatch_Inis]
+UpdateInis  = netwatch.Inis
+[netwatch.Rem.Inis.pui]
+GUID = "PerUser_netwatch_Inis"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_netwatch_Rem_Inis 64 %17%\appletpp.inf"
+[PerUser_netwatch_Rem_Inis]
+UpdateInis  = netwatch.Rem.Inis
+[netwatch.Inis]
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"         
+setup.ini, group11,, """%Net_Watcher_Desc%"", NETWATCH.EXE,,, netwatch,,%Net_Watcher_ShortDesc%"       
+[netwatch.Rem.Inis]
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"         
+setup.ini, group11,, """%Net_Watcher_Desc%"""                 
+setup.ini, group11,, """%Net_Watcher_ShortDesc%"""                 
+[netwatch.install.reg]
+HKLM,%KEY_OPTIONAL%\netwatch,Installed,,"1"
+[netwatch.remove.reg]
+HKLM,%KEY_OPTIONAL%\netwatch,Installed,,"0"
+[Tour.sys.files]
+tourani.dll
+TOURSTR.DLL
+TOURUTIL.DLL
+[Tour.win.files]
+TOUR.EXE
+[Tour.hlp.files]
+w_tour.cnt
+[VB.reg.shared]
+HKLM,%KEY_RUNONCE%\Setup,"%HelpInit_Desc%",,"%25%\winhlp32.exe -g windows.hlp"
+[Tour.remove.reg]
+HKLM,%KEY_OPTIONAL%\tour,Installed,,"0"
+[Tour.remove.delreg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SETUP,TourPath,,"tour.exe"
+[OnlineUG.Hlp]
+overview.hlp
+DRAGDROP.AVI
+EXPLORER.AVI
+MOVEWIN.AVI
+SCROLL.AVI
+SIZEWIN.AVI
+TASKSWCH.AVI
+FIND.AVI
+CLOSEWIN.AVI
+PASTE.AVI
+WHATSON.AVI
+[OnlineUG.remove.reg]
+HKLM,%KEY_OPTIONAL%\OnlineUG,Installed,,"0"
+[CharMap.Win.Copy]
+charmap.exe
+[CharMap.Inis.pui]
+GUID = "PerUser_CharMap_Inis"
+DisplayName = %PUI_DESC_CHARMAP%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_CharMap_Inis 64 %17%\appletpp.inf"
+DontAsk = 2
+[PerUser_CharMap_Inis]
+UpdateInis  = CharMap.Inis
+[CharMap.Rem.Inis.pui]
+GUID = "PerUser_CharMap_Inis"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_CharMap_Rem_Inis 64 %17%\appletpp.inf"
+[PerUser_CharMap_Rem_Inis]
+UpdateInis  = CharMap.Rem.Inis
+[CharMap.Inis]
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"    
+setup.ini, progman.groups,, "group4=%APPS_DESC%"         
+setup.ini, group11,, """%CharMap_Desc%"", """"""CHARMAP.EXE"""""",,,,,,""%CHARMAP_TOOLTIP%"""       
+setup.ini, group4,, """%CharMap_Desc%"""                 
+setup.ini, group4,, """%CharMap_ShortDesc%"""            
+[CharMap.Rem.Inis]
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"    
+setup.ini, group11,, """%CharMap_Desc%"""                
+setup.ini, group11,, """%CharMap_ShortDesc%"""           
+[CharMap.install.reg]
+HKLM,%KEY_OPTIONAL%\CharMap,Installed,,"1"
+[CharMap.remove.reg]
+HKLM,%KEY_OPTIONAL%\CharMap,Installed,,"0"
+[QVplus.remove.reg]
+HKLM,"SOFTWARE\SCC\Viewer Technology\MS1",verify
+[Strings]
+KEY_OPTIONAL   = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_RENAME     = "Software\Microsoft\Windows\CurrentVersion\RenameFiles"
+KEY_DEL        = "Software\Microsoft\Windows\CurrentVersion\DeleteFiles"
+KEY_RUNONCE    = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+KEY_PLUS98      = "SOFTWARE\Microsoft\Plus!98"
+ZIPFLDR_DESC          = "Compressed Folders"
+ZIPFLDR_TIP           = "Integrates the ability to view and create ZIP files with the Windows Explorer."
+GAMES_DESC0           = "Games"
+GAMES_TIP             = "Includes FreeCell, Hearts, Minesweeper, and Solitaire games."
+Minesweeper_Desc      = "Minesweeper"
+Minesweeper_ShortDesc = "WinMine"
+Hearts_Desc           = "Classic Hearts"
+FreeCell_Desc         = "FreeCell"
+Sol_Desc              = "Classic Solitaire"
+Sol_ShortDesc         = "Solitair"
+Spider_Desc           = "Spider Solitaire"
+Spider_SFN            = "Spider"
+OLD_GAMES_DESC        = "Accessories\Games"           
+Games_WIN31           = "" 
+FreeCell_WIN31        = "" 
+Hearts_WIN31          = "" 
+MineSweeper_WIN31     = "" 
+Net_Watcher_Desc      = "Net Watcher"
+Net_Watcher_ShortDesc = "Net-Wtch"
+SysMon_Desc        = "System Monitor"
+SysMon_Desc_OLD    = "Old System Monitor"     
+SysMon_ShortDesc   = "Sysmon"
+SYSMETEROpt_DESC   = "System Resource Meter"
+SYSMETER_TIP       = "Displays system resource levels."
+SysMeter_Desc      = "Resource Meter"
+SysMeter_Desc_OLD  = "Old Resource Meter"     
+SysMeter_ShortDesc = "ResMeter"
+TOUR_DESC         = "Windows 98 Tour"
+TOUR_TIP          = "Teaches you a few basics of Windows 98 to get you up and running quickly."
+OnlineUG_DESC     = "Online User's Guide"
+OnlineUG_TIP      = "Online version of the Windows 98 User's Guide"
+SYSMONOpt_DESC    = "System Monitor"
+SYSMON_TIP        = "Provides tools for monitoring system performance."
+NETWATCHopt_DESC  = "Net Watcher" 
+NETWATCH_TIP      = "Monitors your network server and connections."
+CharMapOpt_DESC   = "Character Map"
+CharMap_TIP       = "Inserts symbols and characters into documents."
+CharMap_Desc      = "Character Map"
+CharMap_ShortDesc = "Charmap"
+QVplus_DESC       = "Quick View, extra"
+QVplus_TIP        = "Additional viewers to preview documents without opening them."
+HelpInit_Desc     = "Windows Help"
+PROGRAMF          = "Progra~1"          
+ACCESSOR          = "Access~1"          
+APPS_DESC         = "Accessories"
+COMM_DESC         = "Communications"
+SYSTOOLS_DESC     = "Accessories\System Tools"    
+SYSTEM            = "System"            
+PLUS!             = "Plus!"             
+HyperTerminal     = "HyperTerminal"
+HypTrm_Desc       = "HyperTerminal"
+HypTrm_ShortDesc  = "Hypertrm"
+HypTrm_File       = "HyperTerminal File"
+HyperTrm_ATT      = "AT&T Mail"
+HyperTrm_CIS      = "CompuServe"
+HyperTrm_MCI      = "MCI Mail"
+CONNECT           = "&Connect"
+MSOLOPT_DESC      = "HyperTerminal"
+MSOLOPT_TIP       = "Provides a connection to other computers and online services via a modem."
+HYPERTER          = "Hypert~1"          
+OldHyperTerminal  = "Old HyperTrm Folder (see release notes)" 
+DialerOpt_DESC    = "Phone Dialer"
+Dialer_TIP        = "Enables you to use your computer to dial a phone through a modem."
+DIALER_DESC       = "Phone Dialer"
+Dialer_ShortDesc  = "Dialer"
+PUI_VERSION       = "4,90,1,1"
+PUI_DESC_APPLETPP_OLDLINKS = "Windows Setup - More Applets"
+PUI_DESC_DIALER            = "Windows Setup - Phone Dialer"
+PUI_DESC_ONLINE_LINKS      = "Windows Setup - HyperTerminal"
+PUI_DESC_SYSMON            = "Windows Setup - System Monitor"
+PUI_DESC_SYSMETER          = "Windows Setup - System Meter"
+PUI_DESC_NETWATCH          = "Windows Setup - Netwatch"
+PUI_DESC_CHARMAP           = "Windows Setup - Character Map"
+PUI_DESC_WINGAMES          = "Windows Setup - Games"
+DIALER_TOOLTIP             = "Makes voice or video calls to other computers and enables video conferencing."
+CHARMAP_TOOLTIP            = "Places special characters into your documents."

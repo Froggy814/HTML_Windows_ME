@@ -1,0 +1,46 @@
+[Version]
+LayoutFile=layout.inf,layout1.inf,layout2.inf
+Signature="$CHICAGO$"
+Class=MEDIA
+provider=%USR%
+DriverVer=06/08/2000
+[ClassInstall]
+Addreg=Class.AddReg
+ClassOrder=CLASS_ORDER_MEDIA
+[Class.AddReg]
+HKR,,,,%MediaClassName%
+HKR,,Icon,,"-1"
+HKR,,Installer,,mmci.dll
+[Manufacturer]
+%MfgName%=USR
+[USR]
+%USR.DeviceDesc%=USRVOICE, MODEMWAVE\U.S._Robotics_56k_Voice_Pro_USB
+%USR.DeviceDesc%=USRVOICE, MODEMWAVE\U.S._Robotics_56k_Voice_Pro_USB_#2
+[PreCopySection]
+HKR,,NoSetupUI,,1
+[DestinationDirs]
+MSSERWAVE.CopyList = 11 
+[USRVOICE]
+AddReg=MSSERWAVE.AddReg, USRVOICE.AddReg
+DriverVer=06/08/2000
+[MSSERWAVE.CopyList]
+serwave.vxd,,
+serwvdrv.drv,,
+vmodctl.dll,,
+[USRVOICE.AddReg]
+HKR,Drivers\wave\serwvdrv.drv,Description,,%USR.DeviceDesc%
+HKR,Config,XformModule,  , "umdmxfrm.dll"
+HKR,Config,XformID,     1, 04, 00, 00, 00
+HKR,Config,WaveDevices,  1, 02, 00
+[MSSERWAVE.AddReg]
+HKR,,DevLoader,,mmdevldr.vxd
+HKR,Drivers,MIGRATED,,0
+HKR,Drivers\wave,,,
+HKR,,Driver,,serwave.vxd
+HKR,Drivers\wave\serwvdrv.drv,Driver,,serwvdrv.drv
+HKR,Drivers,SubClasses,,"wave"
+[Strings]
+USR="3Com Corporation"
+MfgName="3Com Corporation"
+USR.DeviceDesc="U.S. Robotics Voice Serial Wave Device"
+MediaClassName="Sound, video and game controllers"

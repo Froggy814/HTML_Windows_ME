@@ -1,0 +1,42 @@
+[version]
+signature="$CHICAGO$"
+SetupClass=Base
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+
+[BaseWinOptions]
+RegAXA
+
+; Dest dirs need to keep these for future reference.
+[DestinationDirs]
+AV.app.Files            =11
+AXA.INF.Copy		=17
+
+;installation targets
+[RegAXA]
+AddReg=AV.Uninst.Reg,Register.Danim
+CopyFiles=Av.app.files,AXA.INF.Copy
+
+[AV.Uninst.Reg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","MemphisDA1",,"regsvr32 %11%\datime.dll /s"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","MemphisDA2",,"regsvr32 %11%\Daxctle.ocx /s"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\910","MemphisDA9",0,"rundll32 %11%\msjava.dll,JavaPkgMgr_Install %11%\dajava.cab,0,4,10,0610,0,14"
+
+[Register.Danim]
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{283807B5-2C60-11D0-A31D-00AA00B92C03}",,,"%DefaultName%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{283807B5-2C60-11D0-A31D-00AA00B92C03}","ComponentID",,"DirectAnimation"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{283807B5-2C60-11D0-A31D-00AA00B92C03}","IsInstalled",1,01,00,00,00
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{283807B5-2C60-11D0-A31D-00AA00B92C03}","Locale",,"%LocaleID%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{283807B5-2C60-11D0-A31D-00AA00B92C03}","Version",,%Version%
+
+[Av.App.Files]
+datime.dll,,,33
+Daxctle.ocx,,,33
+dajava.cab
+
+[AXA.INF.Copy]
+axa.inf
+
+[Strings]
+DefaultName = "DirectAnimation"
+LocaleID = "EN"
+Version =  "6,01,05,0124"

@@ -1,0 +1,966 @@
+[Version]
+Signature="$Chicago$"
+AdvancedINF=2.5
+[LocaleMapping]
+L0407,14,L0c07
+L0407,145,L1407
+L0407,147,L1007
+L0407,223,L0807
+L0409,103,L2409
+L0409,12,L0c09
+L0409,124,L2009
+L0409,124,L2409
+L0409,18,L2409
+L0409,183,L1409
+L0409,2,L2409
+L0409,20,L2409
+L0409,202,L2409
+L0409,207,L2409
+L0409,209,L1c09
+L0409,218,L2409
+L0409,22,L2409
+L0409,225,L2409
+L0409,242,L0809
+L0409,248,L2409
+L0409,252,L2409
+L0409,39,L1009
+L0409,56,L2409
+L0409,63,L2409
+L0409,65,L2409
+L0409,68,L1809
+L0409,91,L2409
+L040c,147,L140c
+L040c,21,L080c
+L040c,223,L100c
+L040c,39,L0c0c
+L0410,223,L0810
+L0413,21,L0813
+L0816,32,L0416
+L0c0a,187,L280a
+L0c0a,202,L500a
+L0c0a,99,L100a
+L0c0a,106,L480a
+L0c0a,11,L2c0a
+L0c0a,166,L080a
+L0c0a,182,L4c0a
+L0c0a,185,L3c0a
+L0c0a,192,L180a
+L0c0a,246,L380a
+L0c0a,249,L200a
+L0c0a,26,L400a
+L0c0a,46,L340a
+L0c0a,51,L240a
+L0c0a,54,L140a
+L0c0a,65,L1c0a
+L0c0a,66,L300a
+L0c0a,72,L440a
+[ContentSec]
+ListOptions=Content
+DefaultOption=%Default_Content%
+[Content]
+2	=	%NAME_2%
+3	=	%NAME_3%
+4	=	%NAME_4%
+5	=	%NAME_5%
+6	=	%NAME_6%
+7	=	%NAME_7%
+8	=	%NAME_8%
+9	=	%NAME_9%
+10	=	%NAME_10%
+11	=	%NAME_11%
+12	=	%NAME_12%
+14	=	%NAME_14%
+17	=	%NAME_17%
+18	=	%NAME_18%
+19	=	%NAME_19%
+20	=	%NAME_20%
+21	=	%NAME_21%
+22	=	%NAME_22%
+23	=	%NAME_23%
+24	=	%NAME_24%
+25	=	%NAME_25%
+26	=	%NAME_26%
+27	=	%NAME_27%
+28	=	%NAME_28%
+29	=	%NAME_29%
+30	=	%NAME_30%
+32	=	%NAME_32%
+34	=	%NAME_34%
+35	=	%NAME_35%
+37	=	%NAME_37%
+38	=	%NAME_38%
+39	=	%NAME_39%
+40	=	%NAME_40%
+41	=	%NAME_41%
+42	=	%NAME_42%
+43	=	%NAME_43%
+44	=	%NAME_44%
+45	=	%NAME_45%
+46	=	%NAME_46%
+49	=	%NAME_49%
+50	=	%NAME_50%
+51	=	%NAME_51%
+54	=	%NAME_54%
+55	=	%NAME_55%
+56	=	%NAME_56%
+57	=	%NAME_57%
+59	=	%NAME_59%
+61	=	%NAME_61%
+62	=	%NAME_62%
+63	=	%NAME_63%
+65	=	%NAME_65%
+66	=	%NAME_66%
+67	=	%NAME_67%
+68	=	%NAME_68%
+69	=	%NAME_69%
+70	=	%NAME_70%
+71	=	%NAME_71%
+72	=	%NAME_72%
+73	=	%NAME_73%
+75	=	%NAME_75%
+77	=	%NAME_77%
+78	=	%NAME_78%
+80	=	%NAME_80%
+81	=	%NAME_81%
+84	=	%NAME_84%
+86	=	%NAME_86%
+87	=	%NAME_87%
+88	=	%NAME_88%
+89	=	%NAME_89%
+90	=	%NAME_90%
+91	=	%NAME_91%
+93	=	%NAME_93%
+94	=	%NAME_94%
+98	=	%NAME_98%
+99	=	%NAME_99%
+100	=	%NAME_100%
+101	=	%NAME_101%
+103	=	%NAME_103%
+104	=	%NAME_104%
+106	=	%NAME_106%
+108	=	%NAME_108%
+109	=	%NAME_109%
+110	=	%NAME_110%
+111	=	%NAME_111%
+113	=	%NAME_113%
+114	=	%NAME_114%
+116	=	%NAME_116%
+117	=	%NAME_117%
+118	=	%NAME_118%
+119	=	%NAME_119%
+121	=	%NAME_121%
+122	=	%NAME_122%
+124	=	%NAME_124%
+125	=	%NAME_125%
+126	=	%NAME_126%
+127	=	%NAME_127%
+129	=	%NAME_129%
+130	=	%NAME_130%
+131	=	%NAME_131%
+133	=	%NAME_133%
+134	=	%NAME_134%
+136	=	%NAME_136%
+137	=	%NAME_137%
+138	=	%NAME_138%
+139	=	%NAME_139%
+140	=	%NAME_140%
+141	=	%NAME_141%
+142	=	%NAME_142%
+143	=	%NAME_143%
+145	=	%NAME_145%
+146	=	%NAME_146%
+147	=	%NAME_147%
+148	=	%NAME_148%
+149	=	%NAME_149%
+152	=	%NAME_152%
+154	=	%NAME_154%
+156	=	%NAME_156%
+157	=	%NAME_157%
+158	=	%NAME_158%
+159	=	%NAME_159%
+160	=	%NAME_160%
+162	=	%NAME_162%
+163	=	%NAME_163%
+164	=	%NAME_164%
+165	=	%NAME_165%
+166	=	%NAME_166%
+167	=	%NAME_167%
+168	=	%NAME_168%
+173	=	%NAME_173%
+174	=	%NAME_174%
+175	=	%NAME_175%
+176	=	%NAME_176%
+177	=	%NAME_177%
+178	=	%NAME_178%
+180	=	%NAME_180%
+181	=	%NAME_181%
+182	=	%NAME_182%
+183	=	%NAME_183%
+185	=	%NAME_185%
+187	=	%NAME_187%
+190	=	%NAME_190%
+191	=	%NAME_191%
+192	=	%NAME_192%
+193	=	%NAME_193%
+194	=	%NAME_194%
+195	=	%NAME_195%
+196	=	%NAME_196%
+197	=	%NAME_197%
+198	=	%NAME_198%
+199	=	%NAME_199%
+200	=	%NAME_200%
+201	=	%NAME_201%
+202	=	%NAME_202%
+203	=	%NAME_203%
+204	=	%NAME_204%
+205	=	%NAME_205%
+206	=	%NAME_206%
+207	=	%NAME_207%
+208	=	%NAME_208%
+209	=	%NAME_209%
+210	=	%NAME_210%
+212	=	%NAME_212%
+213	=	%NAME_213%
+214	=	%NAME_214%
+215	=	%NAME_215%
+216	=	%NAME_216%
+217	=	%NAME_217%
+218	=	%NAME_218%
+219	=	%NAME_219%
+220	=	%NAME_220%
+221	=	%NAME_221%
+222	=	%NAME_222%
+223	=	%NAME_223%
+224	=	%NAME_224%
+225	=	%NAME_225%
+227	=	%NAME_227%
+228	=	%NAME_228%
+231	=	%NAME_231%
+232	=	%NAME_232%
+233	=	%NAME_233%
+234	=	%NAME_234%
+235	=	%NAME_235%
+236	=	%NAME_236%
+237	=	%NAME_237%
+238	=	%NAME_238%
+239	=	%NAME_239%
+240	=	%NAME_240%
+241	=	%NAME_241%
+242	=	%NAME_242%
+244	=	%NAME_244%
+245	=	%NAME_245%
+246	=	%NAME_246%
+247	=	%NAME_247%
+248	=	%NAME_248%
+249	=	%NAME_249%
+251	=	%NAME_251%
+252	=	%NAME_252%
+253	=	%NAME_253%
+254	=	%NAME_254%
+258	=	%NAME_258%
+259	=	%NAME_259%
+260	=	%NAME_260%
+261	=	%NAME_261%
+263	=	%NAME_263%
+264	=	%NAME_264%
+269	=	%NAME_269%
+15126	=	%NAME_15126%
+19618	=	%NAME_19618%
+21242	=	%NAME_21242%
+7299303	=	%NAME_7299303%
+[DVD_BPC]
+2	=	DVD_4_BPC_1
+3	
+4	
+5	=	DVD_5_BPC_1
+6	=	DVD_2_BPC_1
+7	=	DVD_5_BPC_1
+8	=	DVD_2_BPC_1
+9	
+10	=	DVD_1_BPC_1
+11	=	DVD_4_BPC_0
+12	=	DVD_4_BPC_1
+14	=	DVD_2_BPC_1
+17	=	DVD_2_BPC_1
+18	=	DVD_4_BPC_1
+19	=	DVD_5_BPC_1
+20	=	DVD_1_BPC_1
+21	=	DVD_2_BPC_1
+22	=	DVD_4_BPC_1
+23	=	DVD_5_BPC_1
+24	=	DVD_4_BPC_1
+25	=	DVD_2_BPC_1
+26	=	DVD_4_BPC_1
+27	=	DVD_3_BPC_1
+28	=	DVD_5_BPC_1
+29	=	DVD_5_BPC_1
+30	
+32	=	DVD_4_BPC_1
+34	=	DVD_5_BPC_1
+35	=	DVD_2_BPC_1
+37	=	DVD_3_BPC_1
+38	=	DVD_5_BPC_1
+39	=	DVD_1_BPC_1
+40	=	DVD_3_BPC_1
+41	=	DVD_5_BPC_1
+42	=	DVD_5_BPC_1
+43	=	DVD_5_BPC_1
+44	=	DVD_5_BPC_1
+45	=	DVD_6_BPC_1
+46	=	DVD_4_BPC_1
+49	=	DVD_5_BPC_1
+50	=	DVD_5_BPC_1
+51	=	DVD_4_BPC_1
+54	=	DVD_4_BPC_1
+55	=	DVD_5_BPC_1
+56	
+57	=	DVD_5_BPC_1
+59	=	DVD_2_BPC_1
+61	=	DVD_2_BPC_1
+62	=	DVD_5_BPC_1
+63	=	DVD_4_BPC_1
+65	=	DVD_4_BPC_1
+66	=	DVD_4_BPC_1
+67	=	DVD_2_BPC_1
+68	=	DVD_2_BPC_1
+69	=	DVD_5_BPC_1
+70	=	DVD_5_BPC_1
+71	=	DVD_5_BPC_1
+72	=	DVD_4_BPC_1
+73	=	DVD_5_BPC_1
+75	=	DVD_2_BPC_1
+77	=	DVD_2_BPC_1
+78	=	DVD_4_BPC_1
+80	
+81	=	DVD_2_BPC_1
+84	=	DVD_2_BPC_1
+86	=	DVD_5_BPC_1
+87	=	DVD_5_BPC_1
+88	=	DVD_5_BPC_1
+89	=	DVD_5_BPC_1
+90	=	DVD_2_BPC_1
+91	=	DVD_4_BPC_1
+93	=	DVD_2_BPC_1
+94	=	DVD_2_BPC_1
+98	=	DVD_2_BPC_1
+99	=	DVD_4_BPC_1
+100	=	DVD_5_BPC_1
+101	=	DVD_4_BPC_1
+103	
+104	=	DVD_3_BPC_1
+106	=	DVD_4_BPC_1
+108	=	DVD_2_BPC_1
+109	=	DVD_2_BPC_1
+110	=	DVD_2_BPC_1
+111	=	DVD_3_BPC_1
+113	=	DVD_5_BPC_1
+114	=	DVD_5_BPC_1
+116	
+117	=	DVD_2_BPC_1
+118	=	DVD_2_BPC_1
+119	=	DVD_5_BPC_1
+121	
+122	=	DVD_2_BPC_1
+124	=	DVD_4_BPC_1
+125	
+126	=	DVD_2_BPC_1
+127	=	DVD_1_BPC_1
+129	=	DVD_5_BPC_1
+130	=	DVD_5_BPC_1
+131	
+133	
+134	=	DVD_3_BPC_1
+136	=	DVD_2_BPC_1
+137	=	DVD_5_BPC_1
+138	=	DVD_3_BPC_1
+139	=	DVD_2_BPC_1
+140	=	DVD_5_BPC_1
+141	=	DVD_5_BPC_1
+142	=	DVD_5_BPC_1
+143	=	DVD_2_BPC_1
+145	=	DVD_2_BPC_1
+146	=	DVD_2_BPC_1
+147	=	DVD_2_BPC_1
+148	
+149	=	DVD_5_BPC_1
+152	=	DVD_5_BPC_1
+154	=	DVD_5_BPC_1
+156	=	DVD_5_BPC_1
+157	=	DVD_5_BPC_1
+158	=	DVD_2_BPC_1
+159	=	DVD_5_BPC_1
+160	=	DVD_5_BPC_1
+162	=	DVD_5_BPC_1
+163	=	DVD_2_BPC_1
+164	=	DVD_2_BPC_1
+165	=	DVD_5_BPC_1
+166	=	DVD_4_BPC_1
+167	=	DVD_3_BPC_1
+168	=	DVD_5_BPC_1
+173	=	DVD_5_BPC_1
+174	
+175	=	DVD_5_BPC_1
+176	=	DVD_2_BPC_1
+177	=	DVD_2_BPC_1
+178	=	DVD_5_BPC_1
+180	
+181	=	DVD_4_BPC_1
+182	=	DVD_4_BPC_1
+183	=	DVD_4_BPC_1
+185	
+187	=	DVD_4_BPC_1
+190	=	DVD_5_BPC_1
+191	=	DVD_2_BPC_1
+192	=	DVD_4_BPC_1
+193	=	DVD_2_BPC_1
+194	
+195	
+196	=	DVD_5_BPC_1
+197	=	DVD_2_BPC_1
+198	=	DVD_5_BPC_1
+199	
+200	=	DVD_2_BPC_1
+201	=	DVD_3_BPC_0
+202	=	DVD_1_BPC_1
+203	=	DVD_5_BPC_1
+204	=	DVD_5_BPC_1
+205	=	DVD_2_BPC_1
+206	=	DVD_1_BPC_1
+207	
+208	=	DVD_5_BPC_1
+209	=	DVD_2_BPC_1
+210	=	DVD_5_BPC_1
+212	=	DVD_2_BPC_1
+213	=	DVD_5_BPC_1
+214	=	DVD_2_BPC_1
+215	=	DVD_3_BPC_1
+216	=	DVD_5_BPC_1
+217	=	DVD_2_BPC_1
+218	
+219	
+220	=	DVD_2_BPC_1
+221	=	DVD_2_BPC_1
+222	
+223	=	DVD_2_BPC_1
+224	=	DVD_2_BPC_1
+225	=	DVD_4_BPC_1
+227	=	DVD_3_BPC_1
+228	=	DVD_5_BPC_1
+231	
+232	=	DVD_5_BPC_1
+233	=	DVD_5_BPC_1
+234	=	DVD_5_BPC_1
+235	=	DVD_2_BPC_1
+236	
+237	=	DVD_3_BPC_0
+238	=	DVD_5_BPC_1
+239	=	DVD_5_BPC_1
+240	=	DVD_5_BPC_1
+241	=	DVD_5_BPC_1
+242	=	DVD_2_BPC_1
+244	=	DVD_1_BPC_1
+245	=	DVD_5_BPC_1
+246	=	DVD_4_BPC_1
+247	=	DVD_5_BPC_1
+248	
+249	=	DVD_4_BPC_1
+251	=	DVD_3_BPC_1
+252	=	DVD_1_BPC_1
+253	=	DVD_2_BPC_1
+254	=	DVD_5_BPC_1
+258	=	DVD_1_BPC_1
+259	
+260	
+261	=	DVD_2_BPC_1
+263	=	DVD_5_BPC_1
+264	=	DVD_5_BPC_1
+269	=	DVD_2_BPC_1
+15126	=	DVD_2_BPC_1
+19618	=	DVD_2_BPC_1
+21242	=	DVD_1_BPC_1
+7299303	=	DVD_3_BPC_1
+[locale]
+0000=244
+0438=81
+0400=244
+0403=217
+0404=237
+0405=75
+0406=61
+0407=94
+0408=98
+408B=98
+408C=98
+408D=98
+0409=244
+040a=217
+040b=77
+040c=84
+040e=109
+0410=118
+0411=122
+0412=134
+0413=176
+0414=177
+0415=191
+0416=32
+0419=203
+041a=108
+041d=221
+041e=227
+041f=235
+0421=111
+0424=212
+042d=217
+042e=94
+0430=209
+0431=209
+0432=209
+0433=209
+0434=209
+0435=209
+0436=209
+0439=113
+043c=242
+0804=45
+0807=223
+0809=242
+080a=166
+080c=21
+0812=134
+0813=21
+0814=177
+0816=193
+081d=77
+083e=167
+0c04=104
+0c07=14
+0c09=12
+0c0a=217
+0c0c=39
+1004=215
+1009=39
+100a=99
+100c=223
+1407=223
+1409=183
+140a=54
+1809=68
+180a=192
+1c09=209
+1c0a=65
+2009=124
+200a=249
+240a=51
+2809=24
+280a=187
+2c09=225
+2c0a=11
+3409=201
+340a=46
+380a=246
+440a=72
+480a=106
+4c0a=182
+500a=202
+0401=205
+0402=35
+040D=117
+040F=110
+0418=200
+041b=143
+041c=6
+0420=190
+0422=241
+0423=29
+0425=70
+0426=140
+0427=141
+042a=251
+042c=5
+042f=19618
+0437=88
+0438=81
+043e=167
+043f=137
+0441=129
+0443=247
+0444=0
+0810=223
+081a=0
+0827=141
+0C01=67
+0c1a=0
+1007=147
+1401=0
+1404=45
+140c=147
+1801=159
+180c=158
+1C01=234
+2001=164
+2401=261
+2409=0
+2C01=126
+3001=139
+3009=264
+3401=136
+3801=224
+3C01=17
+3c0a=0
+4001=197
+9090=181
+9091=101
+9092=18
+9093=0
+9100=6
+9101=10
+9102=8
+9103=2
+042b=7
+9104=22
+9105=23
+9106=28
+9107=20
+9108=34
+400a=26
+9109=25
+9110=19
+9111=114
+9112=37
+9113=245
+9114=38
+9115=40
+9116=49
+9117=57
+9118=55
+9119=41
+9120=15126
+9122=50
+9123=43
+9124=119
+9126=59
+9127=62
+9128=63
+300a=66
+9129=69
+9130=71
+9131=73
+9132=78
+9133=87
+9134=86
+9135=89
+9136=90
+9137=93
+9138=91
+9139=100
+9140=196
+9141=15126
+9142=0
+9143=127
+9144=130
+9145=138
+9146=146
+9147=142
+9148=145
+9149=149
+9150=156
+9151=165
+9152=157
+9153=163
+9154=162
+9155=160
+9156=0
+9157=21242
+9158=152
+9159=168
+9160=27
+9161=254
+9162=178
+9163=173
+9164=175
+9165=198
+9166=204
+9167=214
+9168=233
+9169=205
+9170=210
+9171=208
+9172=213
+9173=216
+9174=42
+9175=206
+9177=220
+9178=228
+9179=239
+9180=232
+9181=238
+9182=240
+9183=252
+9184=253
+9185=258
+9186=269
+9187=44
+9188=263
+9189=7299303
+9190=154
+[DVD_0_BPC_0]
+[DVD_1_BPC_0]
+Addreg = DVD_Region_1, BPC_Region_0
+[DVD_2_BPC_0]
+Addreg = DVD_Region_2, BPC_Region_0
+[DVD_3_BPC_0]
+Addreg = DVD_Region_3, BPC_Region_0
+[DVD_4_BPC_0]
+Addreg = DVD_Region_4, BPC_Region_0
+[DVD_5_BPC_0]
+Addreg = DVD_Region_5, BPC_Region_0
+[DVD_6_BPC_0]
+Addreg = DVD_Region_6, BPC_Region_0
+[DVD_1_BPC_1]
+Addreg = DVD_Region_1, BPC_Region_1
+[DVD_2_BPC_1]
+Addreg = DVD_Region_2, BPC_Region_1
+[DVD_3_BPC_1]
+Addreg = DVD_Region_3, BPC_Region_1
+[DVD_4_BPC_1]
+Addreg = DVD_Region_4, BPC_Region_1
+[DVD_5_BPC_1]
+Addreg = DVD_Region_5, BPC_Region_1
+[DVD_6_BPC_1]
+Addreg = DVD_Region_6, BPC_Region_1
+[DVD_Region_1]
+HKLM, %CURRENT_VER%,%DVD_Region%,,"1"
+[DVD_Region_2]
+HKLM, %CURRENT_VER%,%DVD_Region%,,"2"
+[DVD_Region_3]
+HKLM, %CURRENT_VER%,%DVD_Region%,,"3"
+[DVD_Region_4]
+HKLM, %CURRENT_VER%,%DVD_Region%,,"4"
+[DVD_Region_5]
+HKLM, %CURRENT_VER%,%DVD_Region%,,"5"
+[DVD_Region_6]
+HKLM, %CURRENT_VER%,%DVD_Region%,,"6"
+[BPC_Region_0]
+HKLM, %CURRENT_VER%,%BPC_Region%,,"0"
+[BPC_Region_1]
+HKLM, %CURRENT_VER%,%BPC_Region%,,"1"
+[Strings]
+Default_Content="244"
+NAME_2	=	"Antigua and Barbuda"
+NAME_3	=	"Afghanistan"
+NAME_4	=	"Algeria"
+NAME_5	=	"Azerbaijan"
+NAME_6	=	"Albania"
+NAME_7	=	"Armenia"
+NAME_8	=	"Andorra"
+NAME_9	=	"Angola"
+NAME_10	=	"American Samoa"
+NAME_11	=	"Argentina"
+NAME_12	=	"Australia"
+NAME_14	=	"Austria"
+NAME_17	=	"Bahrain"
+NAME_18	=	"Barbados"
+NAME_19	=	"Botswana"
+NAME_20	=	"Bermuda"
+NAME_21	=	"Belgium"
+NAME_22	=	"Bahamas, The"
+NAME_23	=	"Bangladesh"
+NAME_24	=	"Belize"
+NAME_25	=	"Bosnia and Herzegovina"
+NAME_26	=	"Bolivia"
+NAME_27	=	"Myanmar"
+NAME_28	=	"Benin"
+NAME_29	=	"Belarus"
+NAME_30	=	"Solomon Islands"
+NAME_32	=	"Brazil"
+NAME_34	=	"Bhutan"
+NAME_35	=	"Bulgaria"
+NAME_37	=	"Brunei"
+NAME_38	=	"Burundi"
+NAME_39	=	"Canada"
+NAME_40	=	"Cambodia"
+NAME_41	=	"Chad"
+NAME_42	=	"Sri Lanka"
+NAME_43	=	"Congo"
+NAME_44	=	"Congo (DRC)"
+NAME_45	=	"China"
+NAME_46	=	"Chile"
+NAME_49	=	"Cameroon"
+NAME_50	=	"Comoros"
+NAME_51	=	"Colombia"
+NAME_54	=	"Costa Rica"
+NAME_55	=	"Central African Republic"
+NAME_56	=	"Cuba"
+NAME_57	=	"Cape Verde"
+NAME_59	=	"Cyprus"
+NAME_61	=	"Denmark"
+NAME_62	=	"Djibouti"
+NAME_63	=	"Dominica"
+NAME_65	=	"Dominican Republic"
+NAME_66	=	"Ecuador"
+NAME_67	=	"Egypt"
+NAME_68	=	"Ireland"
+NAME_69	=	"Equatorial Guinea"
+NAME_70	=	"Estonia"
+NAME_71	=	"Eritrea"
+NAME_72	=	"El Salvador"
+NAME_73	=	"Ethiopia"
+NAME_75	=	"Czech Republic"
+NAME_77	=	"Finland"
+NAME_78	=	"Fiji Islands"
+NAME_80	=	"Micronesia"
+NAME_81	=	"Faroe Islands"
+NAME_84	=	"France"
+NAME_86	=	"Gambia, The"
+NAME_87	=	"Gabon"
+NAME_88	=	"Georgia"
+NAME_89	=	"Ghana"
+NAME_90	=	"Gibraltar"
+NAME_91	=	"Grenada"
+NAME_93	=	"Greenland"
+NAME_94	=	"Germany"
+NAME_98	=	"Greece"
+NAME_99	=	"Guatemala"
+NAME_100	=	"Guinea"
+NAME_101	=	"Guyana"
+NAME_103	=	"Haiti"
+NAME_104	=	"Hong Kong S.A.R."
+NAME_106	=	"Honduras"
+NAME_108	=	"Croatia"
+NAME_109	=	"Hungary"
+NAME_110	=	"Iceland"
+NAME_111	=	"Indonesia"
+NAME_113	=	"India"
+NAME_114	=	"British Indian Ocean Territory"
+NAME_116	=	"Iran"
+NAME_117	=	"Israel"
+NAME_118	=	"Italy"
+NAME_119	=	"Côte d'Ivoire"
+NAME_121	=	"Iraq"
+NAME_122	=	"Japan"
+NAME_124	=	"Jamaica"
+NAME_125	=	"Jan Mayen"
+NAME_126	=	"Jordan"
+NAME_127	=	"Johnston Atoll"
+NAME_129	=	"Kenya"
+NAME_130	=	"Kyrgyzstan"
+NAME_131	=	"North Korea"
+NAME_133	=	"Kiribati"
+NAME_134	=	"Korea"
+NAME_136	=	"Kuwait"
+NAME_137	=	"Kazakhstan"
+NAME_138	=	"Laos"
+NAME_139	=	"Lebanon"
+NAME_140	=	"Latvia"
+NAME_141	=	"Lithuania"
+NAME_142	=	"Liberia"
+NAME_143	=	"Slovakia"
+NAME_145	=	"Liechtenstein"
+NAME_146	=	"Lesotho"
+NAME_147	=	"Luxembourg"
+NAME_148	=	"Libya"
+NAME_149	=	"Madagascar"
+NAME_152	=	"Moldova"
+NAME_154	=	"Mongolia"
+NAME_156	=	"Malawi"
+NAME_157	=	"Mali"
+NAME_158	=	"Monaco"
+NAME_159	=	"Morocco"
+NAME_160	=	"Mauritius"
+NAME_162	=	"Mauritania"
+NAME_163	=	"Malta"
+NAME_164	=	"Oman"
+NAME_165	=	"Maldives"
+NAME_166	=	"Mexico"
+NAME_167	=	"Malaysia"
+NAME_168	=	"Mozambique"
+NAME_173	=	"Niger"
+NAME_174	=	"Vanuatu"
+NAME_175	=	"Nigeria"
+NAME_176	=	"Netherlands, The"
+NAME_177	=	"Norway"
+NAME_178	=	"Nepal"
+NAME_180	=	"Nauru"
+NAME_181	=	"Suriname"
+NAME_182	=	"Nicaragua"
+NAME_183	=	"New Zealand"
+NAME_185	=	"Paraguay"
+NAME_187	=	"Peru"
+NAME_190	=	"Pakistan"
+NAME_191	=	"Poland"
+NAME_192	=	"Panama"
+NAME_193	=	"Portugal"
+NAME_194	=	"Papua New Guinea"
+NAME_195	=	"Palau"
+NAME_196	=	"Guinea-Bissau"
+NAME_197	=	"Qatar"
+NAME_198	=	"Reunion"
+NAME_199	=	"Marshall Islands"
+NAME_200	=	"Romania"
+NAME_201	=	"Philippines"
+NAME_202	=	"Puerto Rico"
+NAME_203	=	"Russia"
+NAME_204	=	"Rwanda"
+NAME_205	=	"Saudi Arabia"
+NAME_206	=	"Saint Pierre and Miquelon"
+NAME_207	=	"St. Kitts and Nevis"
+NAME_208	=	"Seychelles"
+NAME_209	=	"South Africa"
+NAME_210	=	"Senegal"
+NAME_212	=	"Slovenia"
+NAME_213	=	"Sierra Leone"
+NAME_214	=	"San Marino"
+NAME_215	=	"Singapore"
+NAME_216	=	"Somalia"
+NAME_217	=	"Spain"
+NAME_218	=	"St. Lucia"
+NAME_219	=	"Sudan"
+NAME_220	=	"Svalbard"
+NAME_221	=	"Sweden"
+NAME_222	=	"Syria"
+NAME_223	=	"Switzerland"
+NAME_224	=	"United Arab Emirates"
+NAME_225	=	"Trinidad and Tobago"
+NAME_227	=	"Thailand"
+NAME_228	=	"Tajikistan"
+NAME_231	=	"Tonga"
+NAME_232	=	"Togo"
+NAME_233	=	"São Tomé and Príncipe"
+NAME_234	=	"Tunisia"
+NAME_235	=	"Turkey"
+NAME_236	=	"Tuvalu"
+NAME_237	=	"Taiwan"
+NAME_238	=	"Turkmenistan"
+NAME_239	=	"Tanzania"
+NAME_240	=	"Uganda"
+NAME_241	=	"Ukraine"
+NAME_242	=	"United Kingdom"
+NAME_244	=	"United States"
+NAME_245	=	"Burkina Faso"
+NAME_246	=	"Uruguay"
+NAME_247	=	"Uzbekistan"
+NAME_248	=	"St. Vincent and the Grenadines"
+NAME_249	=	"Venezuela"
+NAME_251	=	"Vietnam"
+NAME_252	=	"Virgin Islands"
+NAME_253	=	"Vatican City"
+NAME_254	=	"Namibia"
+NAME_258	=	"Wake Island"
+NAME_259	=	"Samoa"
+NAME_260	=	"Swaziland"
+NAME_261	=	"Yemen"
+NAME_263	=	"Zambia"
+NAME_264	=	"Zimbabwe"
+NAME_269	=	"Yugoslavia"
+NAME_15126	=	"Man, Isle of"
+NAME_19618	=	"F.Y.R.O. Macedonia"
+NAME_21242	=	"Midway Islands"
+NAME_7299303	=	"East Timor"
+None_(None)="(None)"
+ChannelModes="012"
+JOBKEY      = "Software\Microsoft\Active Setup\jobs\job.IE4"
+BASEIE4     = "Internet Explorer 4.0 Web browser"
+CURRENT_VER = "Software\Microsoft\Windows\CurrentVersion"
+DVD_REGION  = "DVD_Region"
+BPC_REGION  = "BPC_Region"

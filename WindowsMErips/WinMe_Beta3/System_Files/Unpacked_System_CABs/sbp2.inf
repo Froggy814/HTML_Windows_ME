@@ -1,0 +1,52 @@
+[Version]
+Signature="$CHICAGO$"
+Class=SBP2
+ClassGuid={d48179be-ec20-11d1-b6b8-00c04fa372a7}
+Provider=%MSFT%
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+DriverVer=03/29/2000
+[ClassInstall]
+ClassOrder=CLASS_ORDER_1394
+[ClassInstall32]
+Addreg=SBP2_Class_addreg
+[SBP2_Class_addreg]
+HKR,,,0,%Sbp2ClassName%
+HKR,,NoInstallClass,,1
+HKR,,Icon,,-21
+[DestinationDirs]
+SBP2_CopyFiles=10,SYSTEM32\DRIVERS
+[Manufacturer]
+%GenManufacturer%=sbp2_device
+[sbp2_device]
+%1394\609E&10483.DeviceDesc%=sbp2_install,1394\609E&10483
+[sbp2_install]
+AddReg=sbp2_install.Addreg
+CopyFiles=sbp2_copyfiles 
+DriverVer=03/29/2000
+[sbp2_install.Addreg]
+HKR,,DevLoader,,*NTKERN
+HKR,,NTMPDriver,,sbp2port.sys
+[sbp2_copyfiles]
+sbp2port.sys
+ntmap.sys
+[sbp2_install.HW]
+AddReg=sbp2_filter
+[sbp2_filter]
+HKR,,upperfilters,0,"ntmap.sys"
+[sbp2_install.Services]
+AddService = sbp2port,2,sbp2_ServiceInstallSection
+[sbp2_ServiceInstallSection]
+DisplayName=%sbp2_ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\sbp2port.sys
+[ControlFlags]
+CopyFilesOnly=1394\609E&10483
+[Strings]
+MSFT="Microsoft"
+Sbp2ClassName="SBP2 IEEE 1394 Devices"
+sbp2_ServiceDesc="SBP-2 Transport/Protocol Filter Driver"
+GenManufacturer="IEEE 1394 SBP-2 Device Vendor"
+1394\609E&10483.DeviceDesc="SBP2 Compliant IEEE 1394 device"
+1394\SYMBIOS&SYM13FW250-DISK_DRIVE.DeviceDesc="Symbios IEEE 1394 SBP-2 Native Bridge Connected to a Disk Drive"

@@ -1,0 +1,99 @@
+    <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+    <html>
+    <head>
+
+        <title>out of box experience</title>
+        <LINK REL="stylesheet" TYPE="text/css" HREF="oobestyl.css">
+
+<script>
+
+function SetWelcomeImg() {
+
+  if(window.top.screen.width>800) {
+     WelcomeImg.style.top='379px'; 
+     WelcomeImg.style.left='282px';
+     WelcomeImg.src="../images/welcom10.png";
+     AgentPos.style.left= '70%';
+  } else {
+     WelcomeImg.src="../images/welcom8.png";
+  }
+
+  WelcomeImg.style.display="inline";
+
+}
+</script>
+
+    </head>
+
+
+  <body tabindex=-1  style="background-color:white; background-position: bottom center;  background-image: url(../images/watermrk.gif); background-repeat: no-repeat;overflow:visible;"
+        onkeypress="window.parent.Start_OnKeyPress();"
+
+        onload="SetWelcomeImg(); window.parent.Start_LoadMe();"
+        onunload="window.parent.Agent_Deactivate();" >
+
+
+
+    <table valign=middle border=0 cellpadding=0 cellspacing=0 width="100%" height="100%">
+
+    <tr>
+    <td ID=leftmargincell width=7%></td>
+    <td ID=maincell valign=middle class="text-primary">
+
+<span class="title">
+    <br><br><ID id=welc_s1>Welcome to Microsoft Windows</ID>
+</span>
+
+<IMG ID=WelcomeImg style="display:none; position:absolute; top:278px; left:200px;">
+
+<span ID=WelcomePageText style="display:none">
+    <br><br>
+    <!-- Note: script will prepend "a" or "an" to OEM name -->
+<!-- sentence may be changed at runtime -->
+  <span ID=welcome_namestr class="text-primary"><ID id=w21>Thank you </ID></SPAN><span ID=welc_s201  class="text-primary"><ID id=welc_21>for purchasing </ID></SPAN><SPAN ID="spanOEMName" class="text-primary"><ID id=txt_a>a</ID></SPAN><span ID=welc_str4 class="text-primary"><ID id=welc_s22> computer with Microsoft Windows Millennium Edition.</ID></span>
+
+  <br><br>
+
+  <span class="text-primary" id=AgentPos2><ID id=welc_s3>
+  During the next few minutes, you will be guided through a few steps to enable the Internet and multimedia capabilities of this computer.</ID>
+  </span>
+
+  <br><br>
+
+  <br><br>
+
+
+  <br><br>
+</span>
+
+<span ID=AgentPos class="text-primary" style="left:65%; top: 80%; position: absolute">
+</span>
+
+<script>
+ document.write(window.parent.g_ClickNextStr);
+</script>
+
+<table border=0 class="buttonposition4">
+ <tr>
+  <td width=99%>
+  </td>
+  <td>
+   <BUTTON ID=placeholder1 class="buttons" TABINDEX=-1 style="visibility:hidden"> S<u>k</u>ip </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID=placeholder2 class="buttons" TABINDEX=-1 style="visibility:hidden"> S<u>k</u>ip </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnNext" class="buttons" TABINDEX=4 ACCESSKEY="N"> <u>N</u>ext </BUTTON>
+  </td>
+ </tr>
+</table>
+    </td>
+
+    <td ID=rightmargincell width=7%>
+    </td></tr>
+    </table>
+
+    </body>
+    </html>

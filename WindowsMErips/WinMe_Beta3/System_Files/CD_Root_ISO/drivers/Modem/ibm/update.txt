@@ -1,0 +1,13 @@
+MWAVE Modem Driver - IBM ThinkPad Model 600E, 770X and 770Z
+-----------------------------------------------------------
+
+If you have one of these models please check the version of the 
+file "MWWTT32.DLL" on your system. If the Version is 2.60.36.0 or 
+older, you need to update your MWAVE modem driver.  
+
+Please update your driver before upgrading to Millennium Edition.
+
+To install:
+
+1.  Run the Setup.exe program located in the folder labeled Disk1.
+

@@ -1,0 +1,311 @@
+PLEASE NOTE: Not all products and/or services are available in all areas.
+
+
+
+    VISIT THE MICROSOFT WEB SITE AT 
+
+
+
+           http://www.microsoft.com/
+
+
+
+***********************************************
+Microsoft Interactive CD Sampler Credits
+***********************************************
+
+
+Producer:
+
+
+    CARINA WINTERS JACOBS
+
+
+Product Manager:
+
+    DON EDMOND
+    
+
+
+Associate Producer:
+
+    MARCY STRINGFELLOW
+    Microsoft Studios
+
+
+
+Creative Director:
+
+    LOU ZUMEK
+    Microsoft Studios
+
+
+
+3D Designer:
+
+    DARREK ROSEN
+    Microsoft Studios
+
+
+
+3D Models:
+
+    Viewpoint Digital
+
+
+
+3D Compositing:
+ 
+    JOHN DEUTSCHER
+    Microsoft Studios
+
+
+
+Original Score:
+
+    DAVE GROSS
+    Microsoft Studios
+
+
+
+Art Production && Localization:
+
+    PETER OGDEN
+    Mad Hat Design
+    Redmond, Washington
+
+
+
+Programming - Sampler Shell and Multimedia Components:
+
+    MIKE MILLER
+    Mike Miller Multimedia Services
+    Issaquah, Washington
+
+
+
+Programming - Integrated Trial Version and Autorun Applets:
+   
+    PHIL KRAMER
+    Propellerhead Productions
+    Seattle, Washington
+
+
+
+Testing:
+
+    BRAD BAKER && ANDREA JAGLA
+    Testing Testing 123
+    Bellevue, Washington
+and
+    NIKOLAUS LOESKEN
+    SHERRY GRESHAM
+    KEVIN LOESKEN
+ 
+
+
+Audio and Video Compression:
+
+    Digital Video Services
+    Microsoft Studios
+
+
+
+Product Video Direction:
+
+    DEANNA JOHNSON
+
+
+
+Product Video Creative Direction and Production:
+
+    DAN MOLVAR
+    Magic Hour, Inc.
+
+
+
+Dublin Localisation Team:
+
+    ELAYNE DEVLIN     (Media Producer/Director)
+    GERALD DONNELLY   (Visual Media Specialist)
+    JASON SHIRLEY     (Audio Engineer)
+    STEVE BELTON      (Audio Engineer)
+    SHANE CLARKE      (Video Engineer)
+    RAYMOND WALKER    (Technical Specialist) 
+and
+    WINDMILL LANE PICTURES   (Video Production)
+
+
+
+Much appreciation and thanks also goes to:
+
+Liz Corcoran, Colette Bottinelli, Sue Jones, 
+Susan Waters, Shaleen Pruitt, && Brett Luartes, 
+for their continuous patience and support.
+
+The many parties in the Microsoft Legal Department
+also for their patience and support.
+
+The many Product and Program Managers
+in the Microsoft Home && Retail Division
+for their contributions.
+
+Last, but not least, many thanks to the former producer
+of the Interactive CD Sampler, Bethann Martin, for her 
+many years of dedication and service to this product.
+
+
+
+*******************************************
+Copyright Information and legal notices:
+*******************************************
+
+© && (P) 1993 - 2000 Microsoft Corporation. All rights reserved.
+Microsoft, ActiveX, Advisor FYI, Age of Empires, The Age of Kings, Asheron's Call, Bookshelf, Close Combat, Direct 3D, DirectInput, DirectSound, DirectX, EasyBall, Encarta, Fighter Ace, Finty Flush, Fringer, FrontPage, Hotmail, IntelliMouse, Links, MapPoint, Midtown Madness, MoneyCentral, Money Insider, Monster Truck Madness, Motocross Madness, MS-DOS, MSN, Natural, Netwhos, Outlook, PhotoDraw, Picture It!, PowerPoint, Precision Racing, Quickshelf, Realmation, Revenge of Arcade, SideWinder, Slate, TutorAssist, Windows, Windows NetMeeting , the Windows logo, and Windows NT are either registered trademark or trademarks of Microsoft Corporation in the United States and/or other countries.
+
+
+Mechwarrior, Jedi Knight, Rainbow 6 and Scrabble are trademarks of their respective corporations. All rights reserved. 
+
+(C) 1999 Hallmark Cards, Inc. All rights reserved.
+Hallmark Connections is a trademark of Hallmark Licensing, Inc.
+
+© 1999 Expedia, Inc. 4200 150th Avenue NE, Redmond, WA 98052 U.S.A. All rights reserved. 
+
+Kodak and Kodak PhotoNet Online are trademarks of Kodak.
+PhotoNet is a trademark of Picture Vision, Inc. 
+
+Made with Macromedia is a trademark of Macromedia, Inc.
+
+American Yellow Pages(TM) (c) Copyright 1998 by American Business Information, Inc., 5711 So. - 86th Circle, Omaha, Nebraska 68126 (402) 593-4500.  All rights reserved.  
+
+Society articles derived from Culturgrams (c) 1996 Brigham Young University. All rights reserved.
+
+A Culturgram is a product of native commentary and original, expert analysis. Statistics are estimates and information is presented as a matter of opinion. While the editors strive for accuracy and detail, Culturgram readers are reminded that individual Culturgrams do not necessarily apply to all peoples of a nation.
+
+SPOTView satellite imagery (c) CNES/SPOT Image Corporation 1994
+
+Fractal compression technology for photo images by Iterated Systems.
+
+Indeo 3.1 video compression technology by Intel.
+
+Portions of animation, Flash and Shockwave Flash by Macromedia Copyright 1998 Macromedia, Inc. All rights reserved.
+
+United States Board on Geographic Names, Advisory Committee on Antarctic Names, United States Defense Mapping Agency, United States Department of Commerce, National Oceanic and Atmospheric Administration,     National Environmental Satellite, Data, and Information Service, National Geophysical Data Center, United States Geological Survey, National Mapping Division Eros Data Center
+
+** SideWinder Dual Strike **
+"Half-LifeTM  clips are provided by Sierra On-Line, Inc.  
+© 1998 Sierra On-Line Inc. and Valve L.L.C.  All rights reserved.  Half-Life is a trademark of Sierra On-Line, Inc."
+
+** SideWinder Force Feedback Joystick **
+   "MDK:  Mission Laguna BeachTM 
+   © 1997 Shiney Etneratinment, Inc.  MDK, Mission Laguna Beach, the MDK logo and all related characters are trademarks of Shiny Entertainment, Inc.  All rights reserved.  All other trademarks are property of their respective owners."
+   "Star Wars® Shadows of the EmpireTM:  Battle of HothTM
+   © 1997 Lucasfilm Ltd.  Star Wars is a registered trademark and Shadows of the Empire and Battle of Hoth are trademarks of Lucasfilm Ltd.  All rights reserved."
+
+** Scholastic's The Magic School Bus **
+   SCHOLASTIC, THE MAGIC SCHOOL BUS, and logos are registered trademarks of Scholastic Inc.  © 1999 Scholastic Inc.  Based on The Magic School Bus book series © Joanna Cole and Bruce Degen.  All rights reserved.
+
+   Scholastic's The Magic School Bus(tm) Explores the Ocean, Explores the Human Body, Explores Inside the Earth, Explores in the Age of the Dinosaurs,  Explores the Rainforest were designed and developed by Music Pen Inc. in conjunction with Microsoft Corporation and Scholastic Inc. for Microsoft. Music Pen and the Music Pen logo are trademarks of Music Pen Inc.
+
+** Microsoft Bookshelf 2000 **
+   The American Heritage Dictionary of the English Language, Third Edition Copyright © 1992 by Houghton Mifflin Company.
+   Electronic version licensed from Lernout && Hauspie Speech Products N.V. All rights reserved. 
+   The Original Roget’s Thesaurus of English Words and Phrases (Americanized Version) is licensed from Longman Group UK Limited. Copyright © 1994 by Longman Group UK Limited. All rights reserved.
+   The Columbia Dictionary of Quotations is licensed from Columbia University Press. Copyright © 1993, 1995, 1997, 1998 by Columbia University Press. All rights reserved.
+   Encarta Manual of Style and Usage Copyright © 1998 Microsoft Corporation. All rights reserved. Microsoft Press Computer and Internet Dictionary © && 1997, 1998 Microsoft Corporation. All rights reserved.
+   Portions, Microsoft Press Computer Dictionary, 3rd Edition, Copyright © 1997 by Microsoft Press. All rights reserved. 
+   Encarta Desk World Atlas © && 1995-1998 Microsoft Corporation. All rights reserved.
+   The Encarta 2000 New World Timeline © Copyright 1998, Helicon Publishing Ltd. All rights reserved.
+   The Encarta 2000 New World Almanac © Copyright 1998, Helicon Publishing Ltd. All rights reserved. 
+   Encarta Desk Encyclopedia Copyright © && 1998 Microsoft Corporation. All rights reserved.
+
+** Microsoft Encarta Africana **
+   Encarta Africana contains portions of the Dictionary of American Negro Biography by Rayford W. Logan and Michael R. Winston, editoors. Copyright(c) 1982 by Rayford W. Logan and Michael R. Winston. Reprinted by permission of W.W. Norton & Company, In.
+   LICENSE GRANTED BY INTELLECTUAL PROPERTIES MANAGEMENT, ATLANTA, GEORGIA, AS EXCLUSIVE LICENSOR OF THE KING ESTATE.
+   PBS is a registed trademark of the Public Broadcasting Service
+
+** Streets && Trips 2000 **
+** MapPoint 2000 **
+   © 1998 Navigation Technologies. All rights reserved.
+   NAVTECH and NAVTECH ON BOARD are trademarks of Navigation Technologies. 
+   © 1998 by Geographic Data Technology, Inc. All rights reserved. 
+   GDT is a trademark of Geographic Data Technology, Inc.
+   ZAGATSURVEY and ZAGAT are registered trademarks of Zagat Survey, LLC. Travel Guide database
+   © 1996-1998 by Moon Travel Handbooks, Inc. All rights reserved.
+   Woodall’s and the Woodall’s logo are registered trademarks of Woodall Publications Corporation. 
+   Business Listings provided by infoUSA Inc. © 1998. All rights reserved. 
+   © 1998 by Interstate America. All rights reserved.
+   Interstate America is a trademark and Exit Authority is a registered trademark of Interstate America.
+    Claritas and the Claritas logo are registered trademarks of Claritas, Inc., Arlington, VA.
+
+** Microsoft Baseball 2000** 
+   ® MLBPA. Official Licensee - Major League Baseball Players Association.
+   © MLB. Official Licensee - Major League Baseball Properties, Inc.
+   Major League Baseball trademarks and copyrights are used with permission of Major League Baseball Properties, Inc.
+   Wizbang!® is a registered trademark of Wizbang! Software Productions, Inc. All rights reserved.
+
+** NBA INSIDE DRIVE 2000 ** 
+   The NBA and individual NBA member team identifications used on or in this product are trademarks, copyrighted designs and other forms of intellectual property of NBA Properties, Inc. and the respective member teams and may not be used, in whole or in part, without the prior written consent of NBA Properties, Inc. © 1999 NBA Properties, Inc. All rights reserved.
+© 1999 by Capitol Records, Inc. All ights reserved. Spearhead appears courtesy of Capitol Records, Inc.
+
+   Next-generation AI delivers player and team performance based on stats and tendencies
+
+** NFL FEVER 2000 ** 
+   Officially Licensed Product of PLAYERS INC. The PLAYERS INC logo is a registered trademark of the NFL players.
+   © 1999 NFLP. Team names and logos are trademarks of the teams indicated. All other (NFL-related marks) are trademarks of the National Football League and NFL Properties.
+
+** Midtown Madness ** 
+   The Cadillac Trademarks (including the Eldorado Touring Coupe vehicle body designs) are used by Microsoft with the express written permission of General Motors.
+
+** Age of Empires **
+   Developed by Ensemble Studios Corporation for Microsoft Corporation. Genie engine technology © 1995, 1996, 1997, 1999 by Ensemble Studios Corporation. All rights reserved.
+
+** International Football **
+   © 1999 Rage Games Limited. All rights reserved.
+
+** Asheron's Call **
+   ©1996-1999 Turbine Entertainment Software Corporation. All rights reserved.
+   The Turbine logo is a trademark of Turbine Entertainment Software Corporation in the USA and other countries.
+
+** Flight Simulator 2000 **
+   Bombardier is a trademark of Bombardier Inc. and/or its subsidiaries. 
+   Cessna is a registered trademark of the Cessna Aircraft Company. 
+   FlightSafety International is a registered trademark of FlightSafety International. 
+   Bell is a registered trademark of Bell Helicopter Textron Inc. 
+   King Schools is a registered trademark of King Schools, Inc. 
+
+
+**********
+All information in this product is subject to change without notice. 
+
+Not all products and/or services are available in all areas. Please check with your local reseller for availability.
+
+This CD Sampler is provided for informational purposes only. 
+
+MICROSOFT MAKES NO WARRANTIES, EXPRESS OR IMPLIED, IN THIS CD SAMPLER.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+The End

@@ -1,0 +1,315 @@
+[Version]
+Signature      = "$Windows NT$"
+Class          = Net
+ClassGUID      = {4d36e972-e325-11ce-bfc1-08002be10318}
+DriverVer=03/29/2000, 2.55.15.00
+Provider       = %MSFT%
+LayoutFile     = layout.inf, layout1.inf, layout2.inf
+[Manufacturer]
+%Xircom%  = Xircom
+%Intel%   = Intel
+%Compaq%  = Compaq
+%Toshiba% = Toshiba
+%Legend%  = Legend
+%Generic% = Generic
+[ControlFlags.nt]
+ExcludeFromSelect = MF\XIRCOMCEM56_DEV1
+ExcludeFromSelect = MF\XIRCOMREM10_DEV1
+ExcludeFromSelect = MF\Compaqc550_DEV1
+ExcludeFromSelect = MF\INTELM16B_DEV1
+ExcludeFromSelect = MF\Toshiba_DEV1
+ExcludeFromSelect = MF\Legend_DEV1
+ExcludeFromSelect = MF\Portb_DEV1
+[Xircom]
+%net56.DevDesc% = net56, MF\XIRCOMCEM56_DEV1
+%rem10.DevDesc% = rem10, MF\XIRCOMREM10_DEV1
+[Intel]
+%M16B.DevDesc% = m16b, MF\INTELM16B_DEV1
+[Compaq]
+%c550.DevDesc% = c550, MF\CompaqC550_DEV1
+[Toshiba]
+%C21.DevDesc%  = C21, MF\Toshiba_DEV1
+[Legend]
+%LE56.DevDesc% = LE56, MF\Legend_DEV1
+[Generic]
+%genb.DevDesc% = genb, MF\Portb_DEV1
+[Strings]
+Xircom                 = "Xircom"
+Intel                  = "Intel"
+Compaq                 = "Compaq"
+Toshiba                = "Toshiba"
+Legend                 = "Legend"
+Generic                = "Generic"
+MSFT                   = "Microsoft"
+net56.DevDesc          = "Network of Xircom Ethernet 10/100 + Modem 56"
+net56.Service.DispName = "Xircom CreditCard 10/100 + Modem 56 Network Driver"
+rem10.DevDesc          = "Network of Xircom Ethernet + Modem 56"
+M16b.DevDesc           = "Intel EtherExpress (TM) PRO/100 LAN/Modem PC Card Adapter"
+m16b.Service.DispName  = "Intel EtherExpress PRO/100 LAN/Modem PC Card Network Driver"
+c550.DevDesc           = "Compaq Microcom 550 56k Modem + 10/100 Ethernet"
+c550.Service.DispName  = "Compaq Microcom 550 56k MOdem + 10/100 Ehernet Network Driver"
+C21.DevDesc            = "Toshiba Modem+Ethernet PC Card"
+c21.Service.DispName   = "Toshiba Modem+Ethernet PC Card Network Driver"
+LE56.DevDesc           = "Legend Easy 56k Modem+10-100 Ethernet+GSM Adapter"
+LE56.Service.DispName  = "Legend Easy 56k Modem+10-100 Ethernet+GSM Adapter Network Driver"
+genb.DevDesc           = "Ethernet 10/100 PC Card + 56Modem"
+genb.Service.DispName  = "Ethernet 10/100 PC Card + 56Modem Network Driver"
+Off                       = "Off"
+On                        = "On"
+DynLinkDetect             = "Dynamic Link Detect"
+EarlyTransmit             = "Early Transmit"
+Function                  = "Function(s)"
+NetModem                  = "Network & Modem"
+NetOnly                   = "Network only"
+ModemOnly                 = "Modem only"
+LineSpeed                 = "Line Speed"
+AutoDetect                = "Auto Detect"
+10Mbps                    = "10 Mbps"
+100Mbps                   = "100 Mbps"
+LineMode                  = "Line Mode"
+HalfDuplex                = "Half Duplex"
+FullDuplex                = "Full Duplex"
+LinkIntegrity             = "Link Integrity"
+Mode                      = "Mode"
+IOMode                    = "I/O Mode"
+MemMap                    = "Memory Mapped Mode"
+NetworkAddress            = "Network Address"
+TransmitBuf               = "Transmit Buffer Size"
+[net56.nt]
+AddReg          = net56.nt.reg, net56.params.reg, net56LINE.params.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = net56.nt.CopyFiles
+DriverVer=03/29/2000
+[rem10.nt]
+AddReg          = net56.nt.reg, net56.params.reg, rem10LINE.params.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = net56.nt.Copyfiles
+DriverVer=03/29/2000
+[m16b.nt]
+AddReg          = m16b.nt.reg, net56.params.reg, net56LINE.params.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = m16b.Copyfiles
+DriverVer=03/29/2000
+[c550.nt]
+AddReg          = c550.nt.reg, net56.params.reg, net56LINE.params.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = c550.Copyfiles
+DriverVer=03/29/2000
+[C21.nt]
+AddReg          = C21.nt.reg, net56.params.reg, net56LINE.params.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = c21.Copyfiles
+DriverVer=03/29/2000
+[LE56.nt]
+AddReg          = LE56.nt.reg, net56.params.reg, net56LINE.params.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = LE56.Copyfiles
+DriverVer=03/29/2000
+[genb.nt]
+AddReg          = genb.nt.reg, net56.params.reg, net56LINE.params.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = genb.Copyfiles
+DriverVer=03/29/2000
+[net56.nt.reg]
+HKR,    Ndi\Interfaces, DefUpper,           0, "ndis5"
+HKR,    Ndi\Interfaces, DefLower,           0, "ethernet"
+HKR,    Ndi\Interfaces, UpperRange,         0, "ndis5"
+HKR,    Ndi\Interfaces, LowerRange,         0, "ethernet"
+HKR,    Ndi,            Service,            0, "cem56"
+[m16b.nt.reg]
+HKR,    Ndi\Interfaces, DefUpper,           0, "ndis5"
+HKR,    Ndi\Interfaces, DefLower,           0, "ethernet"
+HKR,    Ndi\Interfaces, UpperRange,         0, "ndis5"
+HKR,    Ndi\Interfaces, LowerRange,         0, "ethernet"
+HKR,    Ndi,            Service,            0, "m16b"
+[c550.nt.reg]
+HKR,    Ndi\Interfaces, DefUpper,           0, "ndis5"
+HKR,    Ndi\Interfaces, DefLower,           0, "ethernet"
+HKR,    Ndi\Interfaces, UpperRange,         0, "ndis5"
+HKR,    Ndi\Interfaces, LowerRange,         0, "ethernet"
+HKR,    Ndi,            Service,            0, "c550"
+[C21.nt.reg]
+HKR,    Ndi\Interfaces, DefUpper,           0, "ndis5"
+HKR,    Ndi\Interfaces, DefLower,           0, "ethernet"
+HKR,    Ndi\Interfaces, UpperRange,         0, "ndis5"
+HKR,    Ndi\Interfaces, LowerRange,         0, "ethernet"
+HKR,    Ndi,            Service,            0, "c21"
+[LE56.nt.reg]
+HKR,    Ndi\Interfaces, DefUpper,           0, "ndis5"
+HKR,    Ndi\Interfaces, DefLower,           0, "ethernet"
+HKR,    Ndi\Interfaces, UpperRange,         0, "ndis5"
+HKR,    Ndi\Interfaces, LowerRange,         0, "ethernet"
+HKR,    Ndi,            Service,            0, "LE56"
+[genb.nt.reg]
+HKR,    Ndi\Interfaces, DefUpper,           0, "ndis5"
+HKR,    Ndi\Interfaces, DefLower,           0, "ethernet"
+HKR,    Ndi\Interfaces, UpperRange,         0, "ndis5"
+HKR,    Ndi\Interfaces, LowerRange,         0, "ethernet"
+HKR,    Ndi,            Service,            0, "genb"
+[net56.nt.Services]
+AddService      = cem56, 2, nt_Service, nt_EventLog
+[rem10.nt.Services]
+AddService      = cem56, 2, nt_Service, nt_EventLog
+[m16b.nt.Services]
+AddService      = m16b, 2, m16b.Service, m16b.EventLog
+[c550.nt.Services]
+AddService      = c550, 2, c550.Service, c550.EventLog
+[C21.nt.Services]
+AddService      = c21, 2, c21.Service, c21.EventLog
+[LE56.nt.Services]
+AddService      = LE56, 2, LE56.Service, LE56.EventLog
+[genb.nt.Services]
+AddService      = genb, 2, genb.Service, genb.EventLog
+[nt_Service]
+DisplayName    = %net56.Service.DispName%
+ServiceType    = 1    
+StartType      = 3    
+ErrorControl   = 1    
+ServiceBinary  = %12%\CEM56n5.sys
+LoadOrderGroup = NDIS
+[m16b.Service]
+DisplayName    = %m16b.Service.DispName%
+ServiceType    = 1    
+StartType      = 3    
+ErrorControl   = 1    
+ServiceBinary  = %12%\M16B5.sys
+LoadOrderGroup = NDIS
+[c550.Service]
+DisplayName    = %c550.Service.DispName%
+ServiceType    = 1    
+StartType      = 3    
+ErrorControl   = 1    
+ServiceBinary  = %12%\CPQ550n5.sys
+LoadOrderGroup = NDIS
+[c21.Service]
+DisplayName    = %c21.Service.DispName%
+ServiceType    = 1    
+StartType      = 3    
+ErrorControl   = 1    
+ServiceBinary  = %12%\c21n5.sys
+LoadOrderGroup = NDIS
+[LE56.Service]
+DisplayName    = %LE56.Service.DispName%
+ServiceType    = 1    
+StartType      = 3    
+ErrorControl   = 1    
+ServiceBinary  = %12%\LE56n5.sys
+LoadOrderGroup = NDIS
+[genb.Service]
+DisplayName    = %genb.Service.DispName%
+ServiceType    = 1    
+StartType      = 3    
+ErrorControl   = 1    
+ServiceBinary  = %12%\GENBn5.sys
+LoadOrderGroup = NDIS
+[nt_EventLog]
+AddReg = nt_AddEventLog
+[m16b.EventLog]
+AddReg =  m16b.AddEventLog.Reg
+[c550.EventLog]
+AddReg =  c550.AddEventLog.Reg
+[c21.EventLog]
+AddReg =  c21.AddEventLog.Reg
+[LE56.EventLog]
+AddReg =  LE56.AddEventLog.Reg
+[genb.EventLog]
+AddReg =  genb.AddEventLog.Reg
+[nt_AddEventLog]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\CEM56n5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[m16b.AddEventLog.Reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\m16b5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[c550.AddEventLog.Reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\cpq550n5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[c21.AddEventLog.Reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\c21n5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[LE56.AddEventLog.Reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\LE56n5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[genb.AddEventLog.Reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\GENBn5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[net56.params.reg]
+HKR,Ndi\Params\DynamicLinkDetect,     ParamDesc,        0, %DynLinkDetect%
+HKR,Ndi\Params\DynamicLinkDetect,     default,          0, "1"
+HKR,Ndi\Params\DynamicLinkDetect,     type,             0, "enum"
+HKR,Ndi\Params\DynamicLinkDetect\enum,"0",              0, %Off%
+HKR,Ndi\Params\DynamicLinkDetect\enum,"1",              0, %On%
+HKR, Ndi\params\EarlyTransmit,      ParamDesc,          0, %EarlyTransmit%
+HKR, Ndi\params\EarlyTransmit,      default,            0, "1"
+HKR, Ndi\params\EarlyTransmit,      type,               0, "enum"
+HKR, Ndi\params\EarlyTransmit\enum, "0",                0, %Off%
+HKR, Ndi\params\EarlyTransmit\enum, "1",                0, %On%
+HKR, Ndi\params\FunctionEnable,     ParamDesc,          0, %Function%
+HKR, Ndi\Params\FunctionEnable,     default,            0, "0"
+HKR, Ndi\Params\FunctionEnable,     type,               0, "enum"
+HKR, Ndi\params\FunctionEnable\enum,"0",                0, %NetModem%
+HKR, Ndi\params\FunctionEnable\enum,"1",                0, %NetOnly%
+HKR, Ndi\params\FunctionEnable\enum,"2",                0, %ModemOnly%
+HKR, Ndi\params\LinkIntegrity,      ParamDesc,          0, %LinkIntegrity%
+HKR, Ndi\params\LinkIntegrity,      default,            0, "1"
+HKR, Ndi\params\LinkIntegrity,      type,               0, "enum"
+HKR, Ndi\params\LinkIntegrity\enum, "0",                0, %Off%
+HKR, Ndi\params\LinkIntegrity\enum, "1",                0, %On%
+HKR, Ndi\params\Mode,               ParamDesc,          0, %Mode%
+HKR, Ndi\params\Mode,               default,            0, "0"
+HKR, Ndi\params\Mode,               type,               0, "enum"
+HKR, Ndi\params\Mode\enum,          0,                  0, %IOMode%
+HKR, Ndi\params\Mode\enum,          1,                  0, %MemMap%
+HKR, Ndi\params\NetworkAddress,     ParamDesc,          0, %NetworkAddress%
+HKR, Ndi\params\NetworkAddress,     default,            0, ""
+HKR, Ndi\params\NetworkAddress,     type,               0, "edit"
+HKR, Ndi\params\NetworkAddress,     LimitText,          0, 12
+HKR, Ndi\params\NetworkAddress,     UpperCase,          0, 1
+HKR, Ndi\params\NetworkAddress,     optional,           0, 1
+HKR, Ndi\params\TransmitBufferSize, ParamDesc,          0, %TransmitBuf%
+HKR, Ndi\params\TransmitBufferSize, default,            0, "11264"
+HKR, Ndi\params\TransmitBufferSize, type,               0, "word"
+HKR, Ndi\params\TransmitBufferSize, min,                0, 1024
+HKR, Ndi\params\TransmitBufferSize, max,                0, 29696
+HKR, Ndi\params\TransmitBufferSize, step,               0, 1024
+[net56LINE.params.reg]
+HKR, Ndi\params\LineSpeed,          ParamDesc,          0, %LineSpeed%
+HKR, Ndi\params\LineSpeed,          default,            0, "0"
+HKR, Ndi\params\LineSpeed,          type,               0, "enum"
+HKR, Ndi\params\LineSpeed\enum,     "0",                0, %AutoDetect%
+HKR, Ndi\params\LineSpeed\enum,     "1",                0, %10Mbps%
+HKR, Ndi\params\LineSpeed\enum,     "2",                0, %100Mbps%
+HKR, Ndi\params\LineMode,           ParamDesc,          0, %LineMode%
+HKR, Ndi\params\LineMode,           default,            0, "0"
+HKR, Ndi\params\LineMode,           type,               0, "enum"
+HKR, Ndi\params\LineMode\enum,      "0",                0, %AutoDetect%
+HKR, Ndi\params\LineMode\enum,      "1",                0, %HalfDuplex%
+HKR, Ndi\params\LineMode\enum,      "2",                0, %FullDuplex%
+[rem10LINE.params.reg]
+HKR, ,                              LineMode,           0, "1"
+HKR, ,                              LineSpeed,          0, "1"
+[net56.nt.CopyFiles]
+cem56n5.sys
+[m16b.CopyFiles]
+m16b5.sys,,,2
+[c550.CopyFiles]
+cpq550n5.sys,,,2
+[c21.CopyFiles]
+c21n5.sys,,,2
+[LE56.CopyFiles]
+le56n5.sys,,,2
+[genb.CopyFiles]
+genbn5.sys,,,2
+[DestinationDirs]
+net56.nt.CopyFiles  = 12
+m16b.CopyFiles  = 12
+c550.CopyFiles  = 12
+c21.CopyFiles = 12
+LE56.CopyFiles  = 12
+genb.CopyFiles  = 12

@@ -1,0 +1,80 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature="$CHICAGO$"
+Class=Net
+Provider=%V_MS%
+DriverVer=06/08/2000
+[Manufacturer]
+%V_Realtek%=Realtek
+[Realtek]
+%Rtl8129.DeviceDesc%=rtl8129.ndi,PCI\VEN_10EC&DEV_8129
+[rtl8129.ndi]
+AddReg=rtl8129.ndi.reg,rtlrtf.ndi.reg,pci129.ndi.reg
+DriverVer=06/08/2000
+[rtl8129.ndi.reg]
+HKR,Ndi,DeviceID,0,"PCI\VEN_10EC&DEV_8129"
+HKR,Ndi\Install,,0,rtl8129.install
+HKR,NDI\Params\Speed,flag,1,30,00,00,00
+HKR,Ndi\params\Speed,ParamDesc,0,"Link Speed"
+HKR,Ndi\params\Speed,type,0,enum
+HKR,Ndi\params\Speed,default,0,auto
+HKR,Ndi\params\Speed\enum,auto,0,"Auto Detect"
+HKR,Ndi\params\Speed\enum,10,0,"10 Mb/sec"
+HKR,Ndi\params\Speed\enum,100,0,"100 Mb/sec"
+[rtlrtf.ndi.reg]
+HKR,,DriverDesc,0,"Realtek RTL8129 PCI Fast Ethernet Controller"
+HKR,,DevLoader,0,*ndis
+HKR,,DeviceVxDs,0,rtl8129.sys
+HKR,,EnumPropPages,0,netdi.dll,EnumPropPages
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0a
+HKR,NDIS,LogDriverName,0,"RTFNT"
+HKR,NDIS\NDIS2,DriverName,0,"RTFND$"
+HKR,NDIS\NDIS2,FileName,0,"rtfnd.dos"
+HKR,NDIS\ODI,DriverName,0,"rtfodi"
+HKR,NDIS\ODI,FileName,0,"rtfodi.com"
+HKR,Ndi\Interfaces,DefLower,0,"ethernet"
+HKR,Ndi\Interfaces,LowerRange,0,"ethernet"
+HKR,Ndi\Interfaces,DefUpper,0,"ndis2,ndis3"
+HKR,Ndi\Interfaces,UpperRange,0,"ndis2,ndis3,odi"
+HKR,Ndi\Install,ndis3,0,"rtlrtf.ndis3"
+[pci129.ndi.reg]
+HKR,,InterruptNumber,1,04,00,00,00
+HKR,,IOBaseAddress,1,02,00,00,00
+HKR,NDI\params\InterruptNumber,resc,1,04,00,00,00
+HKR,Ndi\params\interruptNumber,ParamDesc,0,"Interrupt Level"
+HKR,NDI\params\InterruptNumber,flag,1,20,00,00,00
+HKR,NDI\params\IOBaseAddress,resc,1,02,00,00,00
+HKR,NDI\params\IOBaseAddress,ParamDesc,0,"I/O Base Address"
+HKR,NDI\params\IOBaseAddress,flag,1,20,00,00,00
+HKR,NDI\params\Interrupt,resc,1,04,00,00,00
+HKR,Ndi\params\interrupt,ParamDesc,0,"Interrupt Level"
+HKR,NDI\params\Interrupt,flag,1,10,00,00,00
+HKR,NDI\params\IOBase,resc,1,02,00,00,00
+HKR,NDI\params\IOBase,ParamDesc,0,"I/O Base Address"
+HKR,NDI\params\IOBase,flag,1,10,00,00,00
+[rtlrtf.ndis3]
+CopyFiles=rtlrtf.ndis3.CopyFiles
+DelFiles=rtl8129.DelFiles
+[rtlrtf.ndis3.CopyFiles]
+rtl8129.sys
+[rtl8129.DelFiles]
+drvidx.bin,,,1
+drvdata.bin,,,1
+[rtlrtf.ndis2]
+CopyFiles=rtlrtf.ndis2.CopyFiles
+[rtlrtf.ndis2.CopyFiles]
+rtfnd.dos,,,2
+[rtlrtf.odi]
+CopyFiles=ne2000.odi.CopyFiles
+[rtlrtf.odi.CopyFiles]
+rtfodi.com,,,2
+[DestinationDirs]
+DefaultDestDir              =11 
+rtlrtf.ndis3.CopyFiles      =11
+rtlrtf.ndis2.CopyFiles      =26 
+rtlrtf.odi.CopyFiles        =26
+[strings]
+V_MS="Microsoft"
+V_Realtek="Realtek"
+rtl8129.DeviceDesc="Realtek RTL8129 PCI Fast Ethernet"

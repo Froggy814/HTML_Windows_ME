@@ -1,0 +1,144 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[DestinationDirs]
+FAXCopyFilesWin		= 10		
+FAXDelAtInUninstal	= 10		
+FAXCopyFilesSys		= 11		
+FAXInf                  = 17
+FAXCopyFilesHelp	= 18		
+FAXCopyAppShared 	= 25 		
+Awfax.Copy              = 11            
+[BaseWinOptions]
+AWFAXinstallable
+[AWFAXinstallable]
+DelReg    = FAXReg.Remove
+[FAXReg.Remove]
+HKLM,%KEY_OPTIONAL%,msawfax
+HKLM,%KEY_OPTIONAL%\msawfax
+HKLM,%KEY_OPTIONAL%,Faxview
+HKLM,%KEY_OPTIONAL%\Faxview
+HKLM,%KEY_OPTIONAL%,FaxTop
+HKLM,%KEY_OPTIONAL%\FaxTop
+[FAXuninstall]
+DelFiles    = FAXCopyFilesWin, FAXCopyAppShared, FAXCopyFilesSys, FAXCopyFilesHelp, FAXDelAtInUninstal, FAXInf, Awfax.Copy
+UpdateInis  = FAXInis.Remove
+DelReg      = FaxReg.Old, FAXReg.Remove
+AddReg      = FAXRenameReg.Del, FAXPrintReg.Delete
+[FAXInis.Remove]
+setup.ini, progman.groups,, "SendTo=""..\..\%SendTo_Desc%"""    
+setup.ini, SendTo,,	"""%SendToFax_DESC%""",,		
+setup.ini, progman.groups,, "groupFax=%FAXApps_DESC%"		
+setup.ini, groupFax,, 	"""%FAXCOVER_Link_Desc%""",,		
+setup.ini, groupFax,, 	"""%SendNewFax%""",,			
+setup.ini, groupFax,, 	"""%CallaFaxService%""",,	
+setup.ini, groupFax,, 	"""%FaxCover%""",,
+setup.ini, groupFax,, 	"""%FaxPoll%""",, 
+setup.ini, groupFax,,	"""%Newfax%""",,
+setup.ini, progman.groups,, "SendToOld=""%SendTo_Desc%"""    
+setup.ini, group2,, 	"""%SendToFax_DESC%""",,		
+setup.ini, progman.groups,, "group2="				
+setup.ini, group2,, 	"""%Old_SendNewFax%""",,		
+setup.ini, group2,, 	"""%FAXDesc%"""				
+setup.ini, progman.groups,, 	"FaxLnk="			
+setup.ini, FaxLnk,, """%FAXDesc%"""				
+[FAXRenameReg.Del]
+HKLM,%KEY_DELFILES%\Fax,,,%10%
+HKLM,%KEY_DELFILES%\Fax,confdent.cpe,,"%CPE_1desc%.cpe" 
+HKLM,%KEY_DELFILES%\Fax,fyi.cpe,,"%CPE_2desc%.cpe"
+HKLM,%KEY_DELFILES%\Fax,urgent.cpe,,"%CPE_4desc%.cpe"
+HKLM,%KEY_DELFILES%\Fax,generic.cpe,,"%CPE_5desc%.cpe"
+HKLM,%KEY_DELFILES%\Fax,generic.cpe,,"%OLD_CPE_5desc%.cpe"
+[FAXPrintReg.Delete]
+HKLM,%KEY_RUNONCE%,FAXPrint,,"%11%\awadpr32.exe /D"
+[FaxReg.Old]
+HKCR,AwFaxvur.Document
+HKCR,Awcpe.Document
+HKCR,AWCPE.CoverPage
+[FAXReg.Remove]
+HKLM,Software\Microsoft\Exchange\Client\Extensions,"MicrosoftFax"
+HKLM,SOFTWARE\Microsoft\"At Work Fax"
+HKCU,Software\Microsoft\"At Work Fax"
+HKCR,.cpe
+HKCR,.cpd
+HKCR,FaxCover.Document
+HKLM,%KEY_UNINSTALL%\msawfax
+[FAXCopyAppShared]
+FaxCover.exe,,,1			
+[FAXCopyFilesHelp]
+awfax.cnt ,,,1			
+awfax.hlp,,,1			
+awprt.hlp,,,1			
+Faxcover.cnt ,,,1		
+Faxcover.hlp,,,1		
+[FAXCopyFilesSys]
+awbmsc32.dll,,,1			
+awbtrv32.dll,,,1			
+awcapi32.dll,,,1			
+awcl1_32.dll,,,1			
+awcl2_32.dll,,,1			
+awdevl16.dll,,,1			
+awdevl32.dll,,,1			
+awfaxp32.dll,,,1			
+awfext32.dll,,,1			
+awfmon32.dll,,,1			
+awfr32.dll,,,1				
+awfxab32.dll,,,1			
+awfxcg32.dll,,,1			
+awfxex32.exe ,,,1			
+awfxio32.dll,,,1			
+awfxrn32.dll,,,1			
+awlft332.dll,,,1			
+awlhut32.dll,,,1			
+awlinz32.dll,,,1			
+awlzrd32.dll,,,1			
+awnfax32.dll,,,1			
+awpwd32.dll,,,1				
+awramb32.dll,,,1			
+awrbae32.dll,,,1			
+awrndr32.dll,,,1			
+awschd32.dll,,,1			
+awsnto32.exe,,,1			
+awsrvr32.dll,,,1			
+awt30_32.dll,,,1			
+awutil32.dll,,,1			
+rndsrv32.dll,,,1			
+[FAXCopyFilesWin]
+confdent.cpe,,,1			
+fyi.cpe,,,1			
+generic.cpe,,,1			
+urgent.cpe,,,1			
+[FAXInf]
+awfax.inf,,,1
+[FAXDelAtInUninstal]
+awmodem.inf,,,1
+FaxCover.ini,,,1
+AWCPE.INI,,,1
+AWFAXVUR.INI,,,1
+faxview.exe,,,1
+[Awfax.Copy]
+awfxex32.exe,,,1
+awfxcg32.dll,,,1
+awkrnl32.dll,,,1
+[Strings]
+KEY_OPTIONAL   = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_DELFILES   = "Software\Microsoft\Windows\CurrentVersion\DeleteFiles"
+KEY_RUNONCE    = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+KEY_UNINSTALL  = "Software\Microsoft\Windows\CurrentVersion\Uninstall"
+FAXDesc			= "Microsoft Fax"
+FAXApps_DESC		= "Accessories\Fax"
+SendTo_DESC     	= "SendTo"    		
+SendToFax_DESC          = "Fax Recipient"
+FAXCOVER_Link_Desc	= "Cover Page Editor"
+CallaFaxService		= "Request a Fax"
+SendNewFax		= "Compose New Fax"
+FaxPoll			= "Request"
+Newfax			= "NewFax"
+FaxCover		= "FaxCover"
+CPE_1desc		= "Confidential!"
+CPE_2desc		= "For your information"
+CPE_4desc		= "Urgent!"
+CPE_5desc		= "Generic"
+OLD_CPE_5desc		= "General Purpose"
+Old_SendNewFax		= "Send New Fax"

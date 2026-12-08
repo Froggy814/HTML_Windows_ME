@@ -1,0 +1,9 @@
+[Version]
+Signature="$CHICAGO$"
+AdvancedINF=2.5
+[DefaultInstall]
+AddReg=StartHomePage
+[StartHomePage]
+HKCU,"Software\Microsoft\Internet Explorer\Main","First Home Page",,%InitHomePage%
+[Strings]
+InitHomePage="http://www.microsoft.com/isapi/redir.dll?prd=ie&pver=5.0&ar=runonce&plcid=1103&sba=retail"

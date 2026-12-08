@@ -1,0 +1,675 @@
+[Version]
+DriverVer=06/08/2000
+Signature=$CHICAGO$
+Class=WDM_MODEM
+ClassGuid={5740B2FA-6888-445b-8820-1845CEA717B2}
+Provider=%String0%
+LayoutFile=layout.inf,layout1.inf,layout2.inf
+[ClassInstall]
+Addreg=WDMClassInstall
+[WDMClassInstall]
+HKR,,Installer,,"modem.cpl, WdmEnum_ClassInstall"
+HKR,,,,%Enumerator%
+HKR,,Icon,,-25
+[DestinationDirs]
+DefaultDestDir=10
+WDM1.Drvrs=10,SYSTEM32\DRIVERS
+WDM2.Drvrs=10,SYSTEM32\DRIVERS
+WDM3.Drvrs=10,SYSTEM32\DRIVERS
+WDM.VxD=11
+[Manufacturer]
+%String0%=Microsoft
+%String0%=Conexant
+%String0%=Lucent
+[Strings]
+String0="Microsoft Corporation"
+String1="WDM Communication Device"
+Enumerator = "WDM Modem Enumerator"
+[ControlFlags]
+ExcludeFromSelect=PCI\VEN_127A&DEV_1003&SUBSYS_011713E0&REV_01
+ExcludeFromSelect=PCI\VEN_14F1&DEV_1033&SUBSYS_80121025&REV_08
+ExcludeFromSelect=PCI\VEN_14F1&DEV_1066&SUBSYS_4033122D&REV_08
+ExcludeFromSelect=PCI\VEN_127A&DEV_1023&SUBSYS_13031436&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_1003&SUBSYS_11031436&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_1005&SUBSYS_11051436&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_1002&SUBSYS_4017122D&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_1002&SUBSYS_094C1092&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_1003&SUBSYS_014713E0&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_1023&SUBSYS_024713E0&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_1003&SUBSYS_01C713E0&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_1023&SUBSYS_02C713E0&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_1005&SUBSYS_01B713E0&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_1005&SUBSYS_01D713E0&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_1002&SUBSYS_4005122D
+ExcludeFromSelect=PCI\VEN_127A&DEV_1005&SUBSYS_4010122D
+ExcludeFromSelect=PCI\VEN_127A&DEV_1005&SUBSYS_4016122D
+ExcludeFromSelect=PCI\VEN_127A&DEV_1005&SUBSYS_4006122D
+ExcludeFromSelect=PCI\VEN_127A&DEV_1005&SUBSYS_4015122D
+ExcludeFromSelect=PCI\VEN_127A&DEV_1002&SUBSYS_4002122D
+ExcludeFromSelect=PCI\VEN_127A&DEV_1002&SUBSYS_4007122D
+ExcludeFromSelect=PCI\VEN_127A&DEV_2005&SUBSYS_8044104D&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_2005&SUBSYS_8045104D&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_2005&SUBSYS_8055104D&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_2005&SUBSYS_8056104D&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_2005&SUBSYS_805A104D&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_2005&SUBSYS_805F104D&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_2005&SUBSYS_8074104D&REV_01
+ExcludeFromSelect=PCI\VEN_14F1&DEV_1036&SUBSYS_8067104D&REV_08
+ExcludeFromSelect=PCI\VEN_127A&DEV_1004&SUBSYS_15001048&REV_01
+ExcludeFromSelect=PCI\VEN_127A&DEV_1003&SUBSYS_10031436&REV_01
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_00011179
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_04401092
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0440&SUBSYS_044011C1
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_044111C1
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_044011C1
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0442&SUBSYS_044211C1
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0440&SUBSYS_80151033
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0440&SUBSYS_80471033
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_804D1033
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0440&SUBSYS_804F1033
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0449&SUBSYS_004113E0
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0440&SUBSYS_044113E0
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0449&SUBSYS_002013E0
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_041013E0
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_044013E0
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0440&SUBSYS_044013E0
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_042013E0
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0448&SUBSYS_004013E0
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0440&SUBSYS_4101122D
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_4100122D
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_0440141D
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0442&SUBSYS_04401668
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0442&SUBSYS_247113FC
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_98041416
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0440&SUBSYS_104A10CF
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0440&SUBSYS_105F10CF
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0440&SUBSYS_102C10CF
+ExcludeFromSelect=PCI\VEN_11C1&DEV_044A&SUBSYS_107210CF
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_04411468
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0449&SUBSYS_04491468
+ExcludeFromSelect=PCI\VEN_11C1&DEV_044A&SUBSYS_107210CF
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0449&SUBSYS_04401436
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0449&SUBSYS_04401468
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0448&SUBSYS_01311014
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0442&SUBSYS_0440149F
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_110D144F
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_04401668
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0442&SUBSYS_1104144F
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0440&SUBSYS_045013E0
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0448&SUBSYS_003013E0
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_F10213E0
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_80651033
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0440&SUBSYS_4102122D
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0442&SUBSYS_9300141B
+ExcludeFromSelect=PCMCIA\LT_WIN_MODEM-PC_CARD-6B47
+ExcludeFromSelect=PCMCIA\LT_WIN_MODEM_GLOBAL-PC_CARD-7F76
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0441&SUBSYS_00021179
+ExcludeFromSelect=PCI\VEN_11C1&DEV_044C&SUBSYS_1035144F
+[CONEXANT]
+%String1% = Modem08, PCI\VEN_127A&DEV_1004&SUBSYS_15001048&REV_01
+%String1% = Modem06, PCI\VEN_127A&DEV_2005&SUBSYS_8044104D&REV_01
+%String1% = Modem06, PCI\VEN_127A&DEV_2005&SUBSYS_8045104D&REV_01
+%String1% = Modem06, PCI\VEN_127A&DEV_2005&SUBSYS_8055104D&REV_01
+%String1% = Modem06, PCI\VEN_127A&DEV_2005&SUBSYS_8056104D&REV_01
+%String1% = Modem06, PCI\VEN_127A&DEV_2005&SUBSYS_805A104D&REV_01
+%String1% = Modem06, PCI\VEN_127A&DEV_2005&SUBSYS_805F104D&REV_01
+%String1% = Modem06, PCI\VEN_127A&DEV_2005&SUBSYS_8074104D&REV_01
+%String1% = Modem07, PCI\VEN_14F1&DEV_1036&SUBSYS_8067104D&REV_08
+%String1% = Modem05, PCI\VEN_127A&DEV_1003&SUBSYS_014713E0&REV_01
+%String1% = Modem05, PCI\VEN_127A&DEV_1023&SUBSYS_024713E0&REV_01
+%String1% = Modem05, PCI\VEN_127A&DEV_1003&SUBSYS_01C713E0&REV_01
+%String1% = Modem08, PCI\VEN_127A&DEV_1003&SUBSYS_011713E0&REV_01
+%String1% = Modem05, PCI\VEN_127A&DEV_1023&SUBSYS_02C713E0&REV_01
+%String1% = Modem05, PCI\VEN_127A&DEV_1005&SUBSYS_01B713E0&REV_01
+%String1% = Modem05, PCI\VEN_127A&DEV_1005&SUBSYS_01D713E0&REV_01
+%String1% = Modem04, PCI\VEN_127A&DEV_1002&SUBSYS_094C1092&REV_01
+%String1% = Modem01, PCI\VEN_127A&DEV_1023&SUBSYS_13031436&REV_01
+%String1% = Modem01, PCI\VEN_127A&DEV_1003&SUBSYS_11031436&REV_01
+%String1% = Modem01, PCI\VEN_127A&DEV_1003&SUBSYS_10031436&REV_01
+%String1% = Modem01, PCI\VEN_127A&DEV_1005&SUBSYS_11051436&REV_01
+%String1% = Modem02, PCI\VEN_127A&DEV_1005&SUBSYS_4010122D
+%String1% = Modem03, PCI\VEN_127A&DEV_1002&SUBSYS_4002122D
+%String1% = Modem09, PCI\VEN_14F1&DEV_1066&SUBSYS_4033122D&REV_08
+%String1% = Modem07, PCI\VEN_127A&DEV_1005&SUBSYS_1005127A&REV_01
+[Lucent]
+%String1%  = Aztech_WDM_DF, PCI\VEN_11C1&DEV_0441&SUBSYS_4100122D 
+%String1%  = Aztech_WDM_DSVD, PCI\VEN_11C1&DEV_0440&SUBSYS_4101122D 
+%String1%  = Aztech_WDM_DSVD, PCI\VEN_11C1&DEV_0440&SUBSYS_4102122D
+%String1%  = Compaq_WDM_DF12, PCI\VEN_11C1&DEV_0441&SUBSYS_04411468
+%String1%  = Compaq_WDM_DF13, PCI\VEN_11C1&DEV_0449&SUBSYS_04491468
+%String1%  = Compaq_WDM_DF16, PCI\VEN_11C1&DEV_0449&SUBSYS_B14D0E11
+%String1%  = Compaq_WDM_DF16, PCI\VEN_11C1&DEV_0449&SUBSYS_B14E0E11
+%String1%  = Compaq_WDM_DF14, PCI\VEN_11C1&DEV_0441&SUBSYS_0441144F
+%String1%  = Compaq_WDM_DF15, PCI\VEN_11C1&DEV_0449&SUBSYS_0449144F
+%String1%  = Compaq_WDM_DF17, PCI\VEN_11C1&DEV_044C&SUBSYS_00061468
+%String1%  = Compaq_WDM_DF17, PCI\VEN_11C1&DEV_044C&SUBSYS_00071468
+%String1%  = Diamond_WDM_DF, PCI\VEN_11C1&DEV_0441&SUBSYS_04401092 
+%String1%  = Fujitsu_WDM_DSVD1, PCI\VEN_11C1&DEV_0440&SUBSYS_104A10CF
+%String1%  = Fujitsu_WDM_DSVD2, PCI\VEN_11C1&DEV_0440&SUBSYS_105F10CF
+%String1%  = Fujitsu_WDM_DSVD3, PCI\VEN_11C1&DEV_0440&SUBSYS_102C10CF
+%String1%  = Fujitsu_WDM_DFV, PCI\VEN_11C1&DEV_044A&SUBSYS_107210CF
+%String1%  = GATEWAY_WDM_DF, PCI\VEN_11C1&DEV_0441&SUBSYS_042013E0 
+%String1%  = GATEWAY_WDM_DF, PCI\VEN_11C1&DEV_0449&SUBSYS_004113E0 
+%String1%  = GATEWAY_WDM_DSVD, PCI\VEN_11C1&DEV_0440&SUBSYS_045013E0
+%String1%  = GATEWAY_WDM_DSVD, PCI\VEN_11C1&DEV_0448&SUBSYS_003013E0
+%String1%  = Lucent_WDM_DF , PCMCIA\LT_WIN_MODEM-A3C4
+%String1%  = Lucent_WDM_DF , PCMCIA\LT_WIN_MODEM_GLOBAL-5B8F
+%String1%  = Lucent_WDM_NHS_DSVD, PCI\VEN_11C1&DEV_0440&SUBSYS_80471033
+%String1%  = Lucent_WDM_NHS_DSVD, PCI\VEN_11C1&DEV_0448&SUBSYS_80661033
+%String1%  = Lucent_WDM_NHS_DSVD, PCI\VEN_11C1&DEV_0440&SUBSYS_F10113E0 	
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0441
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0449
+%String1%  = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_0442
+%String1%  = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_044A
+%String1%  = Lucent_WDM_DSVD, PCI\VEN_11C1&DEV_0440
+%String1%  = Lucent_WDM_DSVD, PCI\VEN_11C1&DEV_0448
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0443
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0444
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0445
+%String1%  = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_0446
+%String1%  = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_0447
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_044B
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0441&SUBSYS_044111C1
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0441&SUBSYS_044011C1
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0441&SUBSYS_044013E0 
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0441&SUBSYS_041013E0
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0441&SUBSYS_0440141D 
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0449&SUBSYS_002013E0
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0441&SUBSYS_F10213E0  
+%String1%  = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_0442&SUBSYS_044211C1
+%String1%  = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_0442&SUBSYS_247113FC
+%String1%  = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_0442&SUBSYS_04401668
+%String1%  = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_0442&SUBSYS_0440149F
+%String1%  = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_0442&SUBSYS_1104144F
+%String1%  = Lucent_WDM_DSVD, PCI\VEN_11C1&DEV_0440&SUBSYS_044011C1
+%String1%  = Lucent_WDM_DSVD, PCI\VEN_11C1&DEV_0440&SUBSYS_044013E0 
+%String1%  = Lucent_WDM_DSVD, PCI\VEN_11C1&DEV_0448&SUBSYS_004013E0 
+%String1%  = Lucent_WDM_DSVD, PCI\VEN_11C1&DEV_0440&SUBSYS_044113E0 
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0449&SUBSYS_04401436
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0449&SUBSYS_04401468
+%String1%  = Lucent_WDM_DSVD, PCI\VEN_11C1&DEV_0448&SUBSYS_01311014
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0441&SUBSYS_110D144F
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0441&SUBSYS_04401668
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_044E&SUBSYS_044E11C1
+%String1% = Lucent_WDM_DSVD, PCI\VEN_11C1&DEV_0440&CC_0780
+%String1% = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0441&CC_0780
+%String1% = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_0442&CC_0780
+%String1% = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0443&CC_0780
+%String1% = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0444&CC_0780
+%String1% = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0445&CC_0780
+%String1% = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_0446&CC_0780
+%String1% = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_0447&CC_0780
+%String1% = Lucent_WDM_DSVD, PCI\VEN_11C1&DEV_0448&CC_0780
+%String1% = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0449&CC_0780
+%String1% = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_044A&CC_0780
+%String1% = Lucent_WDM_DF, PCI\VEN_11C1&DEV_044B&CC_0780
+%String1% = Lucent_WDM_DF, PCI\VEN_11C1&DEV_044C&CC_0780
+%String1% = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_044D&CC_0780
+%String1% = Lucent_WDM_DF, PCI\VEN_11C1&DEV_044E&CC_0780
+%String1% = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0450&CC_0780
+%String1% = Lucent_WDM_DSVD, PCI\VEN_11C1&DEV_0451&CC_0780
+%String1% = Lucent_WDM_DSVD, PCI\VEN_11C1&DEV_0452&CC_0780
+%String1% = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0453&CC_0780
+%String1% = Lucent_WDM_DF, PCI\VEN_11C1&DEV_0454&CC_0780
+%String1% = Lucent_WDM_DSVD, PCI\VEN_11C1&DEV_0455&CC_0780
+%String1% = Lucent_WDM_DSVD, PCI\VEN_11C1&DEV_0456&CC_0780
+%String1% = Lucent_WDM_DSVD, PCI\VEN_11C1&DEV_0457&CC_0780
+%String1% = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_0458&CC_0780
+%String1% = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_0459&CC_0780
+%String1% = Lucent_WDM_DFV, PCI\VEN_11C1&DEV_045A&CC_0780
+%String1%  = Multiwave_WDM_DF, PCI\VEN_11C1&DEV_0441&SUBSYS_98041416 
+%String1%  = NEC_WDM_DF, PCI\VEN_11C1&DEV_0441&SUBSYS_804D1033
+%String1%  = NEC_WDM_NHS_DSVD2, PCI\VEN_11C1&DEV_0440&SUBSYS_80151033
+%String1%  = NEC_WDM_NHS_DSVD3, PCI\VEN_11C1&DEV_0440&SUBSYS_804F1033
+%String1%  = NEC_WDM_DF1, PCI\VEN_11C1&DEV_0441&SUBSYS_80651033
+%String1%  = SAMSUNG_WDM_DSVD, PCI\VEN_11C1&DEV_0440&SUBSYS_2101144D
+%String1%  = SAMSUNG_WDM_DF, PCI\VEN_11C1&DEV_0442&SUBSYS_2104144D
+%String1%  = TOSHIBA_WDM_DF, PCI\VEN_11C1&DEV_0441&SUBSYS_00011179
+%String1%  = TOSHIBA_WDM_DSVD, PCI\VEN_11C1&DEV_0440&SUBSYS_00011179
+%String1% = ZOOM_WDM_DFV, PCI\VEN_11C1&DEV_0458&SUBSYS_9300141B
+%String1% = ZOOM_WDM_DFV, PCI\VEN_11C1&DEV_0442&SUBSYS_9300141B
+%String1%  = TOSHIBA_WDM_DF, PCI\VEN_11C1&DEV_0441&SUBSYS_00021179
+%String1%  = Lucent_WDM_DF ,PCMCIA\LT_WIN_MODEM-PC_CARD-6B47
+%String1%  = Lucent_WDM_DF ,PCMCIA\LT_WIN_MODEM_GLOBAL-PC_CARD-7F76
+%String1%  = Lucent_WDM_DF, PCI\VEN_11C1&DEV_044C&SUBSYS_1035144F
+[Modem01]
+CopyFiles=WDM1.Drvrs,WDM.VxD
+AddReg=Modem01WDM.Addreg
+DriverVer=06/08/2000
+[Modem01WDM.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"Winacpci.sys,ccport.sys"
+[Modem01.HW]
+AddReg=Modem01AddReg.HW
+[Modem01AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\CONX01MDM"
+[Modem02]
+CopyFiles=WDM1.Drvrs,WDM.VxD
+AddReg=Modem02WDM.Addreg
+DriverVer=06/08/2000
+[Modem02WDM.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"Winacpci.sys,ccport.sys"
+[Modem02.HW]
+AddReg=Modem02AddReg.HW
+[Modem02AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\CONX02MDM"
+[Modem03]
+CopyFiles=WDM1.Drvrs,WDM.VxD
+AddReg=Modem03WDM.Addreg
+DriverVer=06/08/2000
+[Modem03WDM.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"Winacpci.sys,ccport.sys"
+[Modem03.HW]
+AddReg=Modem03AddReg.HW
+[Modem03AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\CONX03MDM"
+[Modem04]
+CopyFiles=WDM1.Drvrs,WDM.VxD
+AddReg=Modem04WDM.Addreg
+DriverVer=06/08/2000
+[Modem04WDM.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"Winacpci.sys,ccport.sys"
+[Modem04.HW]
+AddReg=Modem04AddReg.HW
+[Modem04AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\CONX04MDM"
+[Modem05]
+CopyFiles=WDM1.Drvrs,WDM.VxD
+AddReg=Modem05WDM.Addreg
+DriverVer=06/08/2000
+[Modem05WDM.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"Winacpci.sys,ccport.sys"
+[Modem05.HW]
+AddReg=Modem05AddReg.HW
+[Modem05AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\CONX05MDM"
+[Modem06]
+CopyFiles=WDM1.Drvrs,WDM.VxD
+AddReg=Modem06WDM.Addreg
+DriverVer=06/08/2000
+[Modem06WDM.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"Winacpci.sys,ccport.sys"
+[Modem06.HW]
+AddReg=Modem06AddReg.HW
+[Modem06AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\CONX06MDM"
+[Modem07]
+CopyFiles=WDM1.Drvrs,WDM.VxD
+AddReg=Modem07WDM.Addreg
+DriverVer=06/08/2000
+[Modem07WDM.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"Winacpci.sys,ccport.sys"
+[Modem07.HW]
+AddReg=Modem07AddReg.HW
+[Modem07AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\CONX07MDM"
+[Modem08]
+CopyFiles=WDM1.Drvrs,WDM.VxD
+AddReg=Modem08WDM.Addreg
+DriverVer=06/08/2000
+[Modem08WDM.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"Winacpci.sys,ccport.sys"
+[Modem08.HW]
+AddReg=Modem08AddReg.HW
+[Modem08AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\CONX08MDM"
+[Modem09]
+CopyFiles=WDM1.Drvrs,WDM.VxD
+AddReg=Modem08WDM.Addreg
+DriverVer=06/08/2000
+[Modem09WDM.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"Winacpci.sys,ccport.sys"
+[Modem09.HW]
+AddReg=Modem09AddReg.HW
+[Modem09AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\CONX09MDM"
+[Aztech_WDM_DF]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=Aztech_WDM_DF.AddReg
+DriverVer=06/08/2000
+[Aztech_WDM_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Aztech_WDM_DF.HW]
+AddReg=Aztech_WDM_DFAddReg.HW
+[Aztech_WDM_DFAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Aztech_WDM_DF"
+[Aztech_WDM_DSVD]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=Aztech_WDM_DSVD.AddReg
+DriverVer=06/08/2000
+[Aztech_WDM_DSVD.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Aztech_WDM_DSVD.HW]
+AddReg=Aztech_WDM_DSVDAddReg.HW
+[Aztech_WDM_DSVDAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Aztech_WDM_DSVD"
+[Aztech_WDM_2]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=Aztech_WDM_2.AddReg
+[Aztech_WDM_2.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Aztech_WDM_2.HW]
+AddReg=Aztech_WDM_2AddReg.HW
+[Aztech_WDM_2AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Aztech_WDM_2"
+[Compaq_WDM_DF12]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=Compaq_WDM_DF12.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM_DF12.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM_DF12.HW]
+AddReg=Compaq_WDM_DF12AddReg.HW
+[Compaq_WDM_DF12AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF12"
+[Compaq_WDM_DF13]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=Compaq_WDM_DF13.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM_DF13.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM_DF13.HW]
+AddReg=Compaq_WDM_DF13AddReg.HW
+[Compaq_WDM_DF13AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF13"
+[Compaq_WDM_DF14]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=Compaq_WDM_DF14.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM_DF14.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM_DF14.HW]
+AddReg=Compaq_WDM_DF14AddReg.HW
+[Compaq_WDM_DF14AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF14"
+[Compaq_WDM_DF15]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=Compaq_WDM_DF15.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM_DF15.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM_DF15.HW]
+AddReg=Compaq_WDM_DF15AddReg.HW
+[Compaq_WDM_DF15AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF15"
+[Compaq_WDM_DF16]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=Compaq_WDM_DF16.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM_DF16.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM_DF16.HW]
+AddReg=Compaq_WDM_DF16AddReg.HW
+[Compaq_WDM_DF16AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF16"
+[Compaq_WDM_DF17]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=Compaq_WDM_DF17.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM_DF17.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM_DF17.HW]
+AddReg=Compaq_WDM_DF17AddReg.HW
+[Compaq_WDM_DF17AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF17"
+[Diamond_WDM_DF]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=Diamond_WDM_DF.AddReg
+DriverVer=06/08/2000
+[Diamond_WDM_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Diamond_WDM_DF.HW]
+AddReg=Diamond_WDM_DFAddReg.HW
+[Diamond_WDM_DFAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Diamond_WDM_DF"
+[FUJITSU_WDM_DSVD1]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=FUJITSU_WDM_DSVD1.AddReg
+DriverVer=06/08/2000
+[FUJITSU_WDM_DSVD1.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[FUJITSU_WDM_DSVD1.HW]
+AddReg=FUJITSU_WDM_DSVD1AddReg.HW
+[FUJITSU_WDM_DSVD1AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\FUJITSU_WDM_DSVD1"
+[FUJITSU_WDM_DSVD2]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=FUJITSU_WDM_DSVD2.AddReg
+DriverVer=06/08/2000
+[FUJITSU_WDM_DSVD2.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[FUJITSU_WDM_DSVD2.HW]
+AddReg=FUJITSU_WDM_DSVD2AddReg.HW
+[FUJITSU_WDM_DSVD2AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\FUJITSU_WDM_DSVD2"
+[FUJITSU_WDM_DSVD3]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=FUJITSU_WDM_DSVD3.AddReg
+DriverVer=06/08/2000
+[FUJITSU_WDM_DSVD3.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[FUJITSU_WDM_DSVD3.HW]
+AddReg=FUJITSU_WDM_DSVD3AddReg.HW
+[FUJITSU_WDM_DSVD3AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\FUJITSU_WDM_DSVD3"
+[FUJITSU_WDM_DFV]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=FUJITSU_WDM_DFV.AddReg
+DriverVer=06/08/2000
+[FUJITSU_WDM_DFV.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[FUJITSU_WDM_DFV.HW]
+AddReg=FUJITSU_WDM_DFVAddReg.HW
+[FUJITSU_WDM_DFVAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\FUJITSU_WDM_DFV"
+[GATEWAY_WDM_DF]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=GATEWAY_WDM_DF.AddReg
+DriverVer=06/08/2000
+[GATEWAY_WDM_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[GATEWAY_WDM_DF.HW]
+AddReg=GATEWAY_WDM_DFAddReg.HW
+[GATEWAY_WDM_DFAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\GATEWAY_WDM_DF"
+[GATEWAY_WDM_DSVD]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=GATEWAY_WDM_DSVD.AddReg
+DriverVer=06/08/2000
+[GATEWAY_WDM_DSVD.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[GATEWAY_WDM_DSVD.HW]
+AddReg=GATEWAY_WDM_DSVDAddReg.HW
+[GATEWAY_WDM_DSVDAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\GATEWAY_WDM_DSVD"
+[Lucent_WDM_DF]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=Lucent_WDM_DF.AddReg
+DriverVer=06/08/2000
+[Lucent_WDM_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Lucent_WDM_DF.HW]
+AddReg=Lucent_WDM_DFAddReg.HW
+[Lucent_WDM_DFAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Lucent_WDM_DF"
+[Lucent_WDM_DFV]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=Lucent_WDM_DFV.AddReg
+DriverVer=06/08/2000
+[Lucent_WDM_DFV.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Lucent_WDM_DFV.HW]
+AddReg=Lucent_WDM_DFVAddReg.HW
+[Lucent_WDM_DFVAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Lucent_WDM_DFV"
+[Lucent_WDM_NHS_DSVD]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=Lucent_WDM_NHS_DSVD.AddReg
+DriverVer=06/08/2000
+[Lucent_WDM_NHS_DSVD.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Lucent_WDM_NHS_DSVD.HW]
+AddReg=Lucent_WDM_NHS_DSVDAddReg.HW
+[Lucent_WDM_NHS_DSVDAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Lucent_WDM_NHS_DSVD"
+[Lucent_WDM_DSVD]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=Lucent_WDM_DSVD.AddReg
+DriverVer=06/08/2000
+[Lucent_WDM_DSVD.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Lucent_WDM_DSVD.HW]
+AddReg=Lucent_WDM_DSVDAddReg.HW
+[Lucent_WDM_DSVDAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Lucent_WDM_DSVD"
+[Multiwave_WDM_DF]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=Multiwave_WDM_DF.AddReg
+DriverVer=06/08/2000
+[Multiwave_WDM_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Multiwave_WDM_DF.HW]
+AddReg=Multiwave_WDM_DFAddReg.HW
+[Multiwave_WDM_DFAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Multiwave_WDM_DF"
+[NEC_WDM_DF]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=NEC_WDM_DF.AddReg
+DriverVer=06/08/2000
+[NEC_WDM_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[NEC_WDM_DF.HW]
+AddReg=NEC_WDM_DFAddReg.HW
+[NEC_WDM_DFAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\NEC_WDM_DF"
+[NEC_WDM_DF1]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=NEC_WDM_DF.AddReg
+DriverVer=06/08/2000
+[NEC_WDM_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[NEC_WDM_DF1.HW]
+AddReg=NEC_WDM_DF1AddReg.HW
+[NEC_WDM_DF1AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\NEC_WDM_DF1"
+[NEC_WDM_NHS_DSVD2]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=NEC_WDM_NHS_DSVD2.AddReg
+DriverVer=06/08/2000
+[NEC_WDM_NHS_DSVD2.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[NEC_WDM_NHS_DSVD2.HW]
+AddReg=NEC_WDM_NHS_DSVD2AddReg.HW
+[NEC_WDM_NHS_DSVD2AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\NEC_WDM_NHS_DSVD2"
+[NEC_WDM_NHS_DSVD3]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=NEC_WDM_NHS_DSVD3.AddReg
+DriverVer=06/08/2000
+[NEC_WDM_NHS_DSVD3.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[NEC_WDM_NHS_DSVD3.HW]
+AddReg=NEC_WDM_NHS_DSVD3AddReg.HW
+[NEC_WDM_NHS_DSVD3AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\NEC_WDM_NHS_DSVD3"
+[SAMSUNG_WDM_DF]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=SAMSUNG_WDM_DF.AddReg
+DriverVer=06/08/2000
+[SAMSUNG_WDM_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[SAMSUNG_WDM_DF.HW]
+AddReg=SAMSUNG_WDM_DFAddReg.HW
+[SAMSUNG_WDM_DFAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\SAMSUNG_WDM_DF"
+[SAMSUNG_WDM_DSVD]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=SAMSUNG_WDM_DSVD.AddReg
+DriverVer=06/08/2000
+[SAMSUNG_WDM_DSVD.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[SAMSUNG_WDM_DSVD.HW]
+AddReg=SAMSUNG_WDM_DSVDAddReg.HW
+[SAMSUNG_WDM_DSVDAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\SAMSUNG_WDM_DSVD"
+[TOSHIBA_WDM_DF]
+CopyFiles=WDM3.Drvrs,WDM.vxd
+AddReg=TOSHIBA_WDM_DF.AddReg
+DriverVer=06/08/2000
+[TOSHIBA_WDM_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmntt.sys,ccport.sys"
+[TOSHIBA_WDM_DF.HW]
+AddReg=TOSHIBA_WDM_DFAddReg.HW
+[TOSHIBA_WDM_DFAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\TOSHIBA_WDM_DF"
+[TOSHIBA_WDM_DSVD]
+CopyFiles=WDM3.Drvrs,WDM.vxd
+AddReg=TOSHIBA_WDM_DSVD.AddReg
+DriverVer=06/08/2000
+[TOSHIBA_WDM_DSVD.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmntt.sys,ccport.sys"
+[TOSHIBA_WDM_DSVD.HW]
+AddReg=TOSHIBA_WDM_DSVDAddReg.HW
+[TOSHIBA_WDM_DSVDAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\TOSHIBA_WDM_DSVD"
+[ZOOM_WDM_DFV]
+CopyFiles=WDM2.Drvrs,WDM.vxd
+AddReg=ZOOM_WDM_DFV.AddReg
+DriverVer=06/08/2000
+[ZOOM_WDM_DFV.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[ZOOM_WDM_DFV.HW]
+AddReg=ZOOM_WDM_DFVAddReg.HW
+[ZOOM_WDM_DFVAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\ZOOM_WDM_DFV"
+[WDM1.Drvrs]
+Winacpci.sys
+ccport.sys
+[WDM2.Drvrs]
+ltmdmnt.sys
+ccport.SYS
+[WDM3.Drvrs]
+Ltmdmntt.sys
+ccport.sys
+[WDM.VxD]
+wdmmdmld.vxd
+[PreCopySection]
+HKR,,NoSetupUI,,1

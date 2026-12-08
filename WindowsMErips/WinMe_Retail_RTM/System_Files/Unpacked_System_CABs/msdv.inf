@@ -1,0 +1,447 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider=%Msft%
+DriverVer=06/08/2000
+[ControlFlags]
+ExcludeFromSelect=*
+[Manufacturer]
+%Generic%=Generic
+%Canon%=Canon
+%JVC%=JVC
+%Panasonic%=Panasonic
+%Sharp%=Sharp
+%Sony%=Sony
+[DestinationDirs]
+DefaultDestDir=11               
+DVCR.DelDrivers=10,system
+DVCR.CopyDrivers=10,system32\drivers
+DVCR.CopyCODEC=11
+[Generic]
+%AVC\TYP_4.DeviceDesc%=DVCR.Generic,AVC\TYP_4                
+%AVC\CAMCORDER.DeviceDesc%=DVCR.Generic,AVC\CAMCORDER  
+[DVCR.Generic]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration
+AddReg=     DVCR.AddReg, DVCR.PinNames, DVCR.PlugIns
+UpdateInis= DVCR.UpdateIni
+DelFiles=   DVCR.DelDrivers
+CopyFiles=  DVCR.CopyDrivers, DVCR.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   DVCR.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[DVCR.Generic.NT]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration.NT
+AddReg=     DVCR.AddReg, DVCR.PinNames, DVCR.PlugIns
+UpdateInis= DVCR.UpdateIni
+CopyFiles=  DVCR.CopyDrivers, DVCR.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   DVCR.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[DVCR.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,msdv.sys
+HKR,,OkToHibernate,3,01
+HKR,,HardwareConfig,1,1
+HKR,,USDClass,,"{0527d1d0-88c2-11d2-82c7-00c04f8ec183}"
+[DVCR.Generic.Interfaces]
+AddInterface=%KSCATEGORY_VIDEO%,GLOBAL,     DVCR.Interface
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,   DVCR.Interface
+AddInterface=%KSCATEGORY_RENDER%,GLOBAL,    DVCR.Interface
+AddInterface=%KSCATEGORY_RENDER_EXT%,GLOBAL,DVCR.Interface
+[DVCR.Generic.NT.Interfaces]
+AddInterface=%KSCATEGORY_VIDEO%,GLOBAL,     DVCR.Interface
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,   DVCR.Interface
+AddInterface=%KSCATEGORY_RENDER%,GLOBAL,    DVCR.Interface
+AddInterface=%KSCATEGORY_RENDER_EXT%,GLOBAL,DVCR.Interface
+[DVCR.Interface]
+AddReg=DVCR.Intf.AddReg
+[DVCR.Intf.AddReg]
+HKR,,CLSID,,%ProxyVCap.CLSID%
+HKR,,FriendlyName,,%DVCR.Capture%
+HKR,,Description,, %DVCR.Capture%  
+[DVCR.Generic.NT.Services]
+AddService = MSDV,0x00000002,DVCR.ServiceInstall
+[Canon]
+%AVC\VEN_85.DeviceDesc%=DVCR.Canon,AVC\VEN_85                    
+%AVC\VEN_85&CAMCORDER.DeviceDesc%=DVCR.Canon,AVC\VEN_85&CAMCORDER        
+[DVCR.Canon]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration
+AddReg=     DVCR.AddReg, DVCR.PinNames, DVCR.PlugIns
+UpdateInis= DVCR.UpdateIni
+DelFiles=   DVCR.DelDrivers
+CopyFiles=  DVCR.CopyDrivers, DVCR.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   DVCR.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[DVCR.Canon.NT]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration.NT
+AddReg=     DVCR.AddReg, DVCR.PinNames, DVCR.PlugIns
+UpdateInis= DVCR.UpdateIni
+CopyFiles=  DVCR.CopyDrivers, DVCR.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   DVCR.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[DVCR.Canon.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,msdv.sys
+HKR,,OkToHibernate,3,01
+HKR,,HardwareConfig,1,1
+HKR,,USDClass,,"{0527d1d0-88c2-11d2-82c7-00c04f8ec183}"
+[DVCR.Canon.Interfaces]
+AddInterface=%KSCATEGORY_VIDEO%,GLOBAL,     DVCR.Canon.Interface
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,   DVCR.Canon.Interface
+AddInterface=%KSCATEGORY_RENDER%,GLOBAL,    DVCR.Canon.Interface
+AddInterface=%KSCATEGORY_RENDER_EXT%,GLOBAL,DVCR.Canon.Interface
+[DVCR.Canon.NT.Interfaces]
+AddInterface=%KSCATEGORY_VIDEO%,GLOBAL,     DVCR.Canon.Interface
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,   DVCR.Canon.Interface
+AddInterface=%KSCATEGORY_RENDER%,GLOBAL,    DVCR.Canon.Interface
+AddInterface=%KSCATEGORY_RENDER_EXT%,GLOBAL,DVCR.Canon.Interface
+[DVCR.Canon.Interface]
+AddReg=DVCR.Canon.Intf.AddReg
+[DVCR.Canon.Intf.AddReg]
+HKR,,CLSID,,%ProxyVCap.CLSID%
+HKR,,FriendlyName,,%DVCR.Capture%
+HKR,,Description,, %DVCR.Canon.Capture%
+[DVCR.Canon.NT.Services]
+AddService = MSDV,0x00000002,DVCR.ServiceInstall
+[JVC]
+%AVC\VEN_8088.DeviceDesc%=DVCR.JVC,AVC\VEN_8088                  
+%AVC\VEN_8088&TYP_4.DeviceDesc%=DVCR.JVC,AVC\VEN_8088&TYP_4          
+%AVC\VEN_8088&CAMCORDER.DeviceDesc%=DVCR.JVC,AVC\VEN_8088&CAMCORDER      
+[DVCR.JVC]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration
+AddReg=     DVCR.AddReg, DVCR.PinNames, DVCR.PlugIns
+UpdateInis= DVCR.UpdateIni
+DelFiles=   DVCR.DelDrivers
+CopyFiles=  DVCR.CopyDrivers, DVCR.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   DVCR.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[DVCR.JVC.NT]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration.NT
+AddReg=     DVCR.AddReg, DVCR.PinNames, DVCR.PlugIns
+UpdateInis= DVCR.UpdateIni
+CopyFiles=  DVCR.CopyDrivers, DVCR.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   DVCR.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[DVCR.JVC.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,msdv.sys
+HKR,,OkToHibernate,3,01
+HKR,,HardwareConfig,1,1
+HKR,,USDClass,,"{0527d1d0-88c2-11d2-82c7-00c04f8ec183}"
+[DVCR.JVC.Interfaces]
+AddInterface=%KSCATEGORY_VIDEO%,GLOBAL,     DVCR.JVC.Interface
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,   DVCR.JVC.Interface
+AddInterface=%KSCATEGORY_RENDER%,GLOBAL,    DVCR.JVC.Interface
+AddInterface=%KSCATEGORY_RENDER_EXT%,GLOBAL,DVCR.JVC.Interface
+[DVCR.JVC.NT.Interfaces]
+AddInterface=%KSCATEGORY_VIDEO%,GLOBAL,     DVCR.JVC.Interface
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,   DVCR.JVC.Interface
+AddInterface=%KSCATEGORY_RENDER%,GLOBAL,    DVCR.JVC.Interface
+AddInterface=%KSCATEGORY_RENDER_EXT%,GLOBAL,DVCR.JVC.Interface
+[DVCR.JVC.Interface]
+AddReg=DVCR.JVC.Intf.AddReg
+[DVCR.JVC.Intf.AddReg]
+HKR,,CLSID,,%ProxyVCap.CLSID%
+HKR,,FriendlyName,,%DVCR.Capture%
+HKR,,Description,, %DVCR.JVC.Capture%
+[DVCR.JVC.NT.Services]
+AddService = MSDV,0x00000002,DVCR.ServiceInstall
+[Sharp]
+%AVC\VEN_8001F.DeviceDesc%=DVCR.Sharp,AVC\VEN_8001F              
+%AVC\VEN_8001F&CAMCORDER.DeviceDesc%=DVCR.Sharp,AVC\VEN_8001F&CAMCORDER  
+[DVCR.Sharp]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration
+AddReg=     DVCR.AddReg, DVCR.PinNames, DVCR.PlugIns
+UpdateInis= DVCR.UpdateIni
+DelFiles=   DVCR.DelDrivers
+CopyFiles=  DVCR.CopyDrivers, DVCR.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   DVCR.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[DVCR.Sharp.NT]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration.NT
+AddReg=     DVCR.AddReg, DVCR.PinNames, DVCR.PlugIns
+UpdateInis= DVCR.UpdateIni
+CopyFiles=  DVCR.CopyDrivers, DVCR.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   DVCR.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[DVCR.Sharp.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,msdv.sys
+HKR,,OkToHibernate,3,01
+HKR,,HardwareConfig,1,1
+HKR,,USDClass,,"{0527d1d0-88c2-11d2-82c7-00c04f8ec183}"
+[DVCR.Sharp.Interfaces]
+AddInterface=%KSCATEGORY_VIDEO%,GLOBAL,     DVCR.Sharp.Interface
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,   DVCR.Sharp.Interface
+AddInterface=%KSCATEGORY_RENDER%,GLOBAL,    DVCR.Sharp.Interface
+AddInterface=%KSCATEGORY_RENDER_EXT%,GLOBAL,DVCR.Sharp.Interface
+[DVCR.Sharp.NT.Interfaces]
+AddInterface=%KSCATEGORY_VIDEO%,GLOBAL,     DVCR.Sharp.Interface
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,   DVCR.Sharp.Interface
+AddInterface=%KSCATEGORY_RENDER%,GLOBAL,    DVCR.Sharp.Interface
+AddInterface=%KSCATEGORY_RENDER_EXT%,GLOBAL,DVCR.Sharp.Interface
+[DVCR.Sharp.Interface]
+AddReg=DVCR.Sharp.Intf.AddReg
+[DVCR.Sharp.Intf.AddReg]
+HKR,,CLSID,,%ProxyVCap.CLSID%
+HKR,,FriendlyName,,%DVCR.Capture%
+HKR,,Description,, %DVCR.Sharp.Capture%
+[DVCR.Sharp.NT.Services]
+AddService = MSDV,0x00000002,DVCR.ServiceInstall
+[Panasonic]
+%AVC\VEN_8045.DeviceDesc%=DVCR.MEI,AVC\VEN_8045                  
+%AVC\VEN_8045&TYP_4.DeviceDesc%=DVCR.MEI,AVC\VEN_8045&TYP_4          
+%AVC\VEN_8045&CAMCORDER.DeviceDesc%=DVCR.MEI,AVC\VEN_8045&CAMCORDER      
+[DVCR.MEI]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration
+AddReg=     DVCR.MEI.AddReg, DVCR.PinNames, DVCR.PlugIns
+UpdateInis= DVCR.UpdateIni
+DelFiles=   DVCR.DelDrivers
+CopyFiles=  DVCR.CopyDrivers, DVCR.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   DVCR.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[DVCR.MEI.NT]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration.NT
+AddReg=     DVCR.MEI.AddReg, DVCR.PinNames, DVCR.PlugIns
+UpdateInis= DVCR.UpdateIni
+CopyFiles=  DVCR.CopyDrivers, DVCR.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   DVCR.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[DVCR.MEI.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,msdv.sys
+HKR,,OkToHibernate,3,01
+HKR,,HardwareConfig,1,1
+HKR,,USDClass,,"{0527d1d0-88c2-11d2-82c7-00c04f8ec183}"
+[DVCR.MEI.Interfaces]
+AddInterface=%KSCATEGORY_VIDEO%,GLOBAL,     DVCR.MEI.Interface
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,   DVCR.MEI.Interface
+AddInterface=%KSCATEGORY_RENDER%,GLOBAL,    DVCR.MEI.Interface
+AddInterface=%KSCATEGORY_RENDER_EXT%,GLOBAL,DVCR.MEI.Interface
+[DVCR.MEI.NT.Interfaces]
+AddInterface=%KSCATEGORY_VIDEO%,GLOBAL,     DVCR.MEI.Interface
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,   DVCR.MEI.Interface
+AddInterface=%KSCATEGORY_RENDER%,GLOBAL,    DVCR.MEI.Interface
+AddInterface=%KSCATEGORY_RENDER_EXT%,GLOBAL,DVCR.MEI.Interface
+[DVCR.MEI.Interface]
+AddReg=DVCR.MEI.Intf.AddReg
+[DVCR.MEI.Intf.AddReg]
+HKR,,CLSID,,%ProxyVCap.CLSID%
+HKR,,FriendlyName,,%DVCR.Capture%
+HKR,,Description,, %DVCR.MEI.Capture%
+[DVCR.MEI.NT.Services]
+AddService = MSDV,0x00000002,DVCR.ServiceInstall
+[Sony]
+%AVC\VEN_80046.DeviceDesc%=DVCR.Sony,AVC\VEN_80046               
+%AVC\VEN_80046&TYP_4.DeviceDesc%=DVCR.Sony,AVC\VEN_80046&TYP_4       
+%AVC\VEN_80046&CAMCORDER.DeviceDesc%=DVCR.Sony,AVC\VEN_80046&CAMCORDER   
+%AVC\VEN_80046&CAMCORDER.DeviceDesc%=DVCR.Sony,AVC\VEN_80146&CAMCORDER   
+[DVCR.Sony]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration
+AddReg=     DVCR.Sony.AddReg, DVCR.PinNames, DVCR.PlugIns
+UpdateInis= DVCR.UpdateIni
+DelFiles=   DVCR.DelDrivers
+CopyFiles=  DVCR.CopyDrivers, DVCR.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   DVCR.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[DVCR.Sony.NT]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration.NT
+AddReg=     DVCR.Sony.AddReg, DVCR.PinNames, DVCR.PlugIns
+UpdateInis= DVCR.UpdateIni
+CopyFiles=  DVCR.CopyDrivers, DVCR.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   DVCR.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[DVCR.Sony.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,msdv.sys
+HKR,,OkToHibernate,3,01
+HKR,,HardwareConfig,1,1
+HKR,,USDClass,,"{0527d1d0-88c2-11d2-82c7-00c04f8ec183}"
+[DVCR.Sony.Interfaces]
+AddInterface=%KSCATEGORY_VIDEO%,GLOBAL,     DVCR.Sony.Interface
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,   DVCR.Sony.Interface
+AddInterface=%KSCATEGORY_RENDER%,GLOBAL,    DVCR.Sony.Interface
+AddInterface=%KSCATEGORY_RENDER_EXT%,GLOBAL,DVCR.Sony.Interface
+[DVCR.Sony.NT.Interfaces]
+AddInterface=%KSCATEGORY_VIDEO%,GLOBAL,     DVCR.Sony.Interface
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,   DVCR.Sony.Interface
+AddInterface=%KSCATEGORY_RENDER%,GLOBAL,    DVCR.Sony.Interface
+AddInterface=%KSCATEGORY_RENDER_EXT%,GLOBAL,DVCR.Sony.Interface
+[DVCR.Sony.Interface]
+AddReg=DVCR.Sony.Intf.AddReg
+[DVCR.Sony.Intf.AddReg]
+HKR,,CLSID,,%ProxyVCap.CLSID%
+HKR,,FriendlyName,,%DVCR.Capture%
+HKR,,Description,, %DVCR.Sony.Capture%
+[DVCR.Sony.NT.Services]
+AddService = MSDV,0x00000002,DVCR.ServiceInstall
+[DVCR.DeviceData]
+Server=local
+UI DLL=sti.dll
+UI Class ID={5d8ef5a3-ac13-11d2-a093-00c04f72dc3c}
+[DVCR.PinNames]
+HKLM,%MediaCategories%\%GUID.DVVidOutput%,Name,,%Pin.DVVidOutput%
+HKLM,%MediaCategories%\%GUID.DVVidOutput%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.DVAVOutput%,Name,,%Pin.DVAVOutput%
+HKLM,%MediaCategories%\%GUID.DVAVOutput%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.DVAVInput%,Name,,%Pin.DVAVInput%
+HKLM,%MediaCategories%\%GUID.DVAVInput%,Display,1,00,00,00,00
+[DVCR.PlugIns]
+HKCR,CLSID\{B5730A90-1A2C-11cf-8C23-00AA006B6814},,,%PlugIn_IAMExtDevice%
+HKCR,CLSID\{B5730A90-1A2C-11cf-8C23-00AA006B6814}\InprocServer32,,,kswdmcap.ax
+HKCR,CLSID\{B5730A90-1A2C-11cf-8C23-00AA006B6814}\InprocServer32,ThreadingModel,,Both
+HKLM,System\CurrentControlSet\Control\MediaInterfaces\{B5730A90-1A2C-11cf-8C23-00AA006B6814},,,%PlugIn_IAMExtDevice%
+HKLM,System\CurrentControlSet\Control\MediaInterfaces\{B5730A90-1A2C-11cf-8C23-00AA006B6814},IID,1,90,0A,73,B5,2C,1A,cf,11,8C,23,00,AA,00,6B,68,14
+HKCR,CLSID\{A03CD5F0-3045-11cf-8C44-00AA006B6814},,,%PlugIn_IAMExtTransport%
+HKCR,CLSID\{A03CD5F0-3045-11cf-8C44-00AA006B6814}\InprocServer32,,,kswdmcap.ax
+HKCR,CLSID\{A03CD5F0-3045-11cf-8C44-00AA006B6814}\InprocServer32,ThreadingModel,,Both
+HKLM,System\CurrentControlSet\Control\MediaInterfaces\{A03CD5F0-3045-11cf-8C44-00AA006B6814},,,%PlugIn_IAMExtTransport%
+HKLM,System\CurrentControlSet\Control\MediaInterfaces\{A03CD5F0-3045-11cf-8C44-00AA006B6814},IID,1,F0,D5,3C,A0,45,30,cf,11,8C,44,00,AA,00,6B,68,14
+HKCR,CLSID\{9B496CE1-811B-11cf-8C77-00AA006B6814},,,%PlugIn_IAMTimecodeReader%
+HKCR,CLSID\{9B496CE1-811B-11cf-8C77-00AA006B6814}\InprocServer32,,,kswdmcap.ax
+HKCR,CLSID\{9B496CE1-811B-11cf-8C77-00AA006B6814}\InprocServer32,ThreadingModel,,Both
+HKLM,System\CurrentControlSet\Control\MediaInterfaces\{9B496CE1-811B-11cf-8C77-00AA006B6814},,,%PlugIn_IAMTimecodeReader%
+HKLM,System\CurrentControlSet\Control\MediaInterfaces\{9B496CE1-811B-11cf-8C77-00AA006B6814},IID,1,E1,6C,49,9B,1B,81,cf,11,8C,77,00,AA,00,6B,68,14
+HKCR,CLSID\{81e9dd62-78d5-11d2-b47e-006097b3391b},,,%PropPage_DVcrControl%
+HKCR,CLSID\{81e9dd62-78d5-11d2-b47e-006097b3391b}\InprocServer32,,,kswdmcap.ax
+HKCR,CLSID\{81e9dd62-78d5-11d2-b47e-006097b3391b}\InprocServer32,ThreadingModel,,Both
+HKLM,System\CurrentControlSet\Control\MediaSets\{B5730A90-1A2C-11cf-8C23-00AA006B6814}\PropertyPages\{81e9dd62-78d5-11d2-b47e-006097b3391b},,,%PropPage_DVcrControl%
+HKLM,System\CurrentControlSet\Control\MediaSets\{A03CD5F0-3045-11cf-8C44-00AA006B6814}\PropertyPages\{81e9dd62-78d5-11d2-b47e-006097b3391b},,,%PropPage_DVcrControl%
+HKLM,System\CurrentControlSet\Control\MediaSets\{9B496CE1-811B-11cf-8C77-00AA006B6814}\PropertyPages\{81e9dd62-78d5-11d2-b47e-006097b3391b},,,%PropPage_DVcrControl%
+[DVCR.UpdateIni]
+system.ini, drivers32,,"VIDC.UYVY=msyuv.dll"
+[DVCR.DelDrivers]
+ks.sys,,,1
+stream.sys,,,1
+msdv.sys,,,1
+[DVCR.CopyDrivers]
+msdv.sys
+stream.sys
+[DVCR.CopyCODEC]
+msyuv.dll
+[DVCR.ServiceInstall]
+DisplayName   = %DVCR.Capture%
+ServiceType   = %SERVICE_KERNEL_DRIVER%
+StartType     = %SERVICE_DEMAND_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %12%\msdv.sys
+[Strings]
+ProxyVCap.CLSID="{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+MediaCategories="System\CurrentControlSet\Control\MediaCategories"
+GUID.DVVidOutput="{5b21c540-7aee-11d1-883b-006097f05c70}"
+GUID.DVAVOutput="{5b21c541-7aee-11d1-883b-006097f05c70}"
+GUID.DVAVInput="{5b21c543-7aee-11d1-883b-006097f05c70}"
+KSCATEGORY_VIDEO=     "{6994AD05-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_CAPTURE=   "{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_RENDER=    "{65E8773E-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_RENDER_EXT="{cc7bfb41-f175-11d1-a392-00e0291f3959}"
+Pin.DVVidOutput="DV Vid Out"
+Pin.DVAVOutput="DV A/V Out"
+Pin.DVAVInput="DV A/V In"
+SERVICE_KERNEL_DRIVER=1
+SERVICE_DEMAND_START=3
+SERVICE_ERROR_NORMAL=1
+DVCR.Capture="Microsoft DV Camera and VCR"   
+Msft="Microsoft"
+Generic="Generic"
+Canon="Canon"
+JVC="JVC"
+Panasonic="Panasonic"
+Sharp="Sharp"
+Sony="Sony"
+DVCR.Canon.Capture="Canon DV Device"
+DVCR.MEI.Capture="Panasonic DV Device"
+DVCR.JVC.Capture="JVC DV Device"
+DVCR.Sharp.Capture="Sharp DV Device"
+DVCR.Sony.Capture="Sony DV Device"
+AVC\TYP_4.DeviceDesc="Generic DV Tape Recorder/Player"
+AVC\CAMCORDER.DeviceDesc="Generic DV Camcorder"
+AVC\VEN_85.DeviceDesc="Canon AV Device"
+AVC\VEN_85&CAMCORDER.DeviceDesc="Canon DV Camcorder"
+AVC\VEN_8088.DeviceDesc="JVC AV Device"
+AVC\VEN_8088&TYP_4.DeviceDesc="JVC DV Tape Recorder/Player"
+AVC\VEN_8088&CAMCORDER.DeviceDesc="JVC DV Camcorder"
+AVC\VEN_8045.DeviceDesc="Panasonic AV Device"
+AVC\VEN_8045&TYP_4.DeviceDesc="Panasonic DV Tape Recorder/Player"
+AVC\VEN_8045&CAMCORDER.DeviceDesc="Panasonic DV Camcorder"
+AVC\VEN_8001F.DeviceDesc="Sharp AV Device"
+AVC\VEN_8001F&CAMCORDER.DeviceDesc="Sharp DV Camcorder"
+AVC\VEN_80046.DeviceDesc="Sony AV Device"
+AVC\VEN_80046&TYP_4.DeviceDesc="Sony DV Tape Recorder/Player"
+AVC\VEN_80046&CAMCORDER.DeviceDesc="Sony DV Camcorder"
+PlugIn_IAMExtDevice="WDM Streaming IAMExtDevice Interface Handler"
+PlugIn_IAMExtTransport="WDM Streaming IAMExtTransport Interface Handler"
+PlugIn_IAMTimecodeReader="WDM Streaming IAMTimecodeReader Interface Handler"
+PropPage_DVcrControl="DVcrControl Property Page"

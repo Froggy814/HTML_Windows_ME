@@ -1,0 +1,33 @@
+     ------------------------------------------------------------
+                Microsoft Windows Millennium Edition
+         README for Cinemaster 1.2 Hardware-Based Decoder 
+                            June 2000       
+     ------------------------------------------------------------
+
+               (c) Copyright Microsoft Corporation, 2000
+
+
+------------------------
+HOW TO USE THIS DOCUMENT
+------------------------
+To view this document onscreen in Notepad, maximize the Notepad window.
+
+To print this document, open it in Notepad, click the File menu, and
+then click Print.
+
+
+The files in this folder are required should you have problems with 
+your Cinemaster 1.2 hardware-based decoder used with your DVD drive and player. 
+If you have such a decoder and you are experiencing problems starting your 
+computer, try the following procedure.
+
+To add these files to your system:
+
+  1. With the Windows Millennium Edition CD in the DVD drive, go to
+     the CINE12SE folder, located in the Drivers\DVD folder.
+  2. Copy the files Cinemst2.sys and Vdmindvd.sys to the windows\System32\Drivers 
+     folder.
+  3. Click Yes to replacing the files.
+  4. Click Start, click Shut Down, click Restart in the list, and then click OK.
+
+After restarting, you can resume using your DVD drive and player.

@@ -1,0 +1,134 @@
+[Version]
+Signature="$CHICAGO$"
+Class=MEDIA
+ClassGuid={4D36E96C-E325-11CE-BFC1-08002BE10318}
+Provider=%MSFT%
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+DriverVer=06/08/2000
+[Manufacturer]
+%MfgMsft%=Microsoft
+[Microsoft]
+%*PNPB007.DeviceDesc%=foghorn,*PNPB007
+[foghorn]
+include=ks.inf,WDMAUDIO.inf
+needs=KS.Registration,WDMAUDIO.Registration
+CopyFiles=foghorn.CopyFiles
+AddReg=foghorn.AddReg
+LogConfig=foghorn.LC1,foghorn.LC2,foghorn.LC3,foghorn.LC4,foghorn.LC5,foghorn.LC6
+KnownFiles = WSS.KnownFiles
+DriverVer=06/08/2000
+[foghorn.AddReg]
+HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
+HKR,,Driver,,foghorn.sys
+HKR,,NTMPDriver,,"foghorn.sys,sbemul.sys"
+HKR,Drivers,SubClasses,,"wave,midi,mixer"
+HKR,Drivers\wave\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\wave\wdmaud.drv, Description,,%*PNPB007.DeviceDesc%
+HKR,Drivers\midi\wdmaud.drv, Description,,%WDM_MIDI%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%*PNPB007.DeviceDesc%
+[DestinationDirs]
+foghorn.CopyFiles = 10,system32\drivers 
+[foghorn.CopyFiles]
+foghorn.sys
+[foghorn.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,  %KSNAME_Wave%,     foghorn.Interface
+AddInterface=%KSCATEGORY_RENDER%, %KSNAME_Wave%,     foghorn.Interface
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,     foghorn.Interface
+AddInterface=%KSCATEGORY_AUDIO%,  %KSNAME_Topology%, foghorn.Interface
+AddInterface=%KSCATEGORY_AUDIO%,  %KSNAME_FMSynth%,  foghorn.Interface
+AddInterface=%KSCATEGORY_RENDER%, %KSNAME_FMSynth%,  foghorn.Interface
+[foghorn.Interface]
+AddReg=foghorn.Interface.AddReg
+[foghorn.Interface.AddReg]
+HKR,,FriendlyName,,%*PNPB007.DeviceDesc%
+HKR,,CLSID,,%Proxy.CLSID%
+[foghorn.FactDef]
+ConfigPriority=NORMAL
+IOConfig=530-537
+IOConfig=388-38B
+IRQConfig=10
+DMAConfig=1
+DMAConfig=0
+[foghorn.NT.FactDef]
+ConfigPriority=NORMAL
+IOConfig=530-537
+IOConfig=388-38B
+IRQConfig=10
+DMAConfig=1
+DMAConfig=0
+[foghorn.LC1]
+ConfigPriority=NORMAL
+IOConfig=530-537,604-60B,E80-E87,F40-F47
+IRQConfig=7,9,10,11
+DMAConfig=0,1,3
+DMAConfig=0,1,3
+[foghorn.LC2]
+ConfigPriority=NORMAL
+IOConfig=530-537,604-60B,E80-E87,F40-F47
+IRQConfig=7,9,10,11
+DMAConfig=0,1,3
+[foghorn.LC3]
+ConfigPriority=NORMAL
+IOConfig=530-537,604-60B,E80-E87,F40-F47
+IOConfig=388-38B
+IRQConfig=7,9,10,11
+DMAConfig=0,1,3
+DMAConfig=0,1,3
+[foghorn.LC4]
+ConfigPriority=NORMAL
+IOConfig=530-537,604-60B,E80-E87,F40-F47
+IOConfig=388-38B
+IRQConfig=7,9,10,11
+DMAConfig=0,1,3
+[foghorn.LC5]
+ConfigPriority=HARDRECONFIG
+IOConfig=534-537,608-60B,E84-E87,F44-F47
+IRQConfig=7,9,10,11
+DMAConfig=0,1,3
+[foghorn.LC6]
+ConfigPriority=HARDRECONFIG
+IOConfig=534-537,608-60B,E84-E87,F44-F47
+IOConfig=388-38B
+IRQConfig=7,9,10,11
+DMAConfig=0,1,3
+[WSS.KnownFiles]
+[foghorn.NT]
+include=ks.inf,WDMAUDIO.inf
+needs=KS.Registration,WDMAUDIO.Registration
+CopyFiles=foghorn.CopyFiles
+AddReg=foghorn.AddReg
+LogConfig=foghorn.LC1,foghorn.LC2,foghorn.LC3,foghorn.LC4,foghorn.LC5,foghorn.LC6
+DriverVer=06/08/2000
+[foghorn.NT.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,   %KSNAME_Wave%,     foghorn.Interface
+AddInterface=%KSCATEGORY_CAPTURE%, %KSNAME_Wave%,     foghorn.Interface
+AddInterface=%KSCATEGORY_RENDER%,  %KSNAME_Wave%,     foghorn.Interface
+AddInterface=%KSCATEGORY_AUDIO%,   %KSNAME_Topology%, foghorn.Interface
+AddInterface=%KSCATEGORY_AUDIO%,   %KSNAME_FMSynth%,  foghorn.Interface
+AddInterface=%KSCATEGORY_RENDER%,  %KSNAME_FMSynth%,  foghorn.Interface
+[foghorn.NT.Services]
+AddService = foghorn,     0x00000002, foghorn.ServiceInstall
+[foghorn.ServiceInstall]
+DisplayName    = %*PNPB007.DeviceDesc%
+ServiceType    = %SERVICE_KERNEL_DRIVER%
+StartType      = %SERVICE_DEMAND_START%
+ErrorControl   = %SERVICE_ERROR_NORMAL%
+ServiceBinary  = %10%\system32\drivers\foghorn.sys
+[Strings]
+Proxy.CLSID=        "{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+KSCATEGORY_RENDER=  "{65E8773E-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_CAPTURE= "{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_AUDIO=   "{6994AD04-93EF-11D0-A3CC-00A0C9223196}"
+KSNAME_Wave     = "Wave"
+KSNAME_Topology = "Topology"
+KSNAME_FMSynth  = "FMSynth"
+SERVICE_KERNEL_DRIVER = 1
+SERVICE_SYSTEM_START  = 1
+SERVICE_DEMAND_START  = 3
+SERVICE_ERROR_NORMAL  = 1
+Msft="Microsoft"
+MfgMsft="Microsoft"
+*PNPB007.DeviceDesc="Windows Sound System Compatible (WDM)"
+WDM_MIDI="WDM-based MIDI Device"

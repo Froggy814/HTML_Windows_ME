@@ -1,0 +1,307 @@
+*PPD-Adobe: "4.0"
+*% U1200XL4.spd: Simplified form of U1200XL4.ppd
+*PCFileName: "U1200XL4.PPD"
+*Product: "(Unity 1200XL)"
+*PSVersion: "(47.0) 1"
+*ModelName: "Unity 1200XL"
+*NickName: "LaserMaster Unity 1200XL v47.0"
+*ShortNickName: "LaserMaster Unity 1200XL v47.0"
+*AcceptsTrueType: True
+*TrueImageDevice: True
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *Option1/Additional Cassette: Boolean
+*DefaultOption1: False
+*Option1 True/Installed: ""
+*Option1 False/Not Installed: ""
+*CloseUI: *Option1
+*OpenUI *Option2/MultiPurpose Feeder: Boolean
+*DefaultOption2: False
+*Option2 True/Installed: ""
+*Option2 False/Not Installed: ""
+*CloseUI: *Option2
+*CloseGroup: InstallableOptions
+*UIConstraints: *Option1 False *InputSlot AddlCassette
+*UIConstraints: *Option2 False *InputSlot MultiPurpose
+*UIConstraints: *Option2 False *PaperSize A3.ExtraLong
+*UIConstraints: *Option2 False *PaperSize Tabloid.Extra
+*UIConstraints: *Option2 False *PaperSize Oversize
+*UIConstraints: *Option2 False *PageRegion A3.ExtraLong
+*UIConstraints: *Option2 False *PageRegion Tabloid.Extra
+*UIConstraints: *Option2 False *PageRegion Oversize
+*FreeVM: "2210119"
+*LanguageLevel: "1"
+*ColorDevice: False
+*OpenUI *Resolution/Printer Resolution: PickOne
+*OrderDependency: 10 AnySetup *Resolution
+*DefaultResolution: 1200x600dpi
+*Resolution 1200x600dpi/1200x600 dpi: "statusdict begin false proofmode end"
+*Resolution 600x600dpi/600x600 dpi: "statusdict begin true proofmode end"
+*?Resolution: "
+	save
+		initgraphics
+		0 0 moveto currentpoint matrix defaultmatrix transform
+		0 72 lineto currentpoint matrix defaultmatrix transform
+		3 -1 roll sub dup mul
+		3 1 roll exch sub dup mul
+		add sqrt round cvi
+		0 0 moveto currentpoint matrix defaultmatrix transform
+		72 0 lineto currentpoint matrix defaultmatrix transform
+		3 -1 roll sub dup mul
+		3 1 roll exch sub dup mul
+		add sqrt round cvi
+		8 string cvs print (x) print 8 string cvs print (dpi) = flush
+	restore"
+*End
+*CloseUI: *Resolution
+*ScreenFreq: "85.0"
+*ScreenAngle: "45.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 20 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize A3: "a3"
+*PageSize A3.ExtraLong: "a3_extra"
+*PageSize A4: "a4"
+*PageSize A4.Small: "a4small"
+*PageSize A4.Transverse: "a4.transverse"
+*PageSize B4: "b4"
+*PageSize B5.Transverse: "b5.transverse"
+*PageSize Letter: "letter"
+*PageSize Letter.Small: "lettersmall"
+*PageSize Letter.Transverse: "letter.transverse"
+*PageSize Legal: "legal"
+*PageSize Tabloid: "11x17"
+*PageSize Tabloid.Extra: "tabloid_extra"
+*PageSize Oversize: "LMoversize"
+*PageSize Envelope#10: "com10envelope"
+*PageSize Envelope-DL: "dlenvelope"
+*?PageSize: "statusdict begin pagetype = end"
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 30 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion A3: "a3"
+*PageRegion A3.ExtraLong: "a3_extra"
+*PageRegion A4: "a4"
+*PageRegion A4.Small: "a4small"
+*PageRegion A4.Transverse: "a4.transverse"
+*PageRegion B4: "b4"
+*PageRegion B5.Transverse: "b5.transverse"
+*PageRegion Letter: "letter"
+*PageRegion Letter.Small: "lettersmall"
+*PageRegion Letter.Transverse: "letter.transverse"
+*PageRegion Legal: "legal"
+*PageRegion Tabloid: "11x17"
+*PageRegion Tabloid.Extra: "tabloid_extra"
+*PageRegion Oversize: "LMoversize"
+*PageRegion Envelope#10: "com10envelope"
+*PageRegion Envelope-DL: "dlenvelope"
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea A3: "18 19 824 1175 "
+*ImageableArea A3.ExtraLong: "0 -10 839 1201 "
+*ImageableArea A4: "15 10 580 832 "
+*ImageableArea A4.Small: "26 31 569 811 "
+*ImageableArea A4.Transverse: "10 15 585 827 "
+*ImageableArea B4: "18 18 711 1014 "
+*ImageableArea B5.Transverse: "21 10 500 715 "
+*ImageableArea Letter: "15 8 597 784 "
+*ImageableArea Letter.Small: "30 31 582 761 "
+*ImageableArea Letter.Transverse: "8 15 604 777"
+*ImageableArea Legal: "15 8 597 1000 "
+*ImageableArea Tabloid: "15 8 777 1216 "
+*ImageableArea Tabloid.Extra: "-10 -10 802 1234 "
+*ImageableArea Oversize: "0 36 839 1354 "
+*ImageableArea Envelope#10: "11 14 287 670 "
+*ImageableArea Envelope-DL: "4 4 308 620 "
+*?ImageableArea: "
+	save
+	newpath clippath pathbbox
+	4 -1 roll =
+	3 -1 roll =
+	exch = = flush
+	restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension A3: "841.89 1190.55"
+*PaperDimension A3.ExtraLong: "842 1191"
+*PaperDimension A4: "595.28 842"
+*PaperDimension A4.Small: "595.28 841.66"
+*PaperDimension A4.Transverse: "595.28 842.33"
+*PaperDimension B4: "729 1032"
+*PaperDimension B5.Transverse: "516 729"
+*PaperDimension Letter: "612 792"
+*PaperDimension Letter.Small: "612 791.66"
+*PaperDimension Letter.Transverse: "612 792.33"
+*PaperDimension Legal: "612 1008"
+*PaperDimension Tabloid: "792 1224"
+*PaperDimension Tabloid.Extra: "792 1224.33"
+*PaperDimension Oversize: "852 1368"
+*PaperDimension Envelope#10: "297 684"
+*PaperDimension Envelope-DL: "312 624"
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 15 AnySetup *InputSlot
+*DefaultInputSlot: AsCurrentSetup
+*InputSlot AsCurrentSetup: "statusdict begin lmdefaulttray setpapertray end"
+*InputSlot Main: "statusdict begin 1 setpapertray end"
+*InputSlot AddlCassette: "statusdict begin 2 setpapertray end"
+*InputSlot MultiPurpose: "statusdict begin 3 setpapertray end"
+*CloseUI: *InputSlot
+*RequiresPageRegion All: True
+*OpenUI *ManualFeed: Boolean
+*OrderDependency: 50 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*ManualFeed True: "statusdict begin /manualfeed true store end"
+*ManualFeed False: "statusdict begin /manualfeed false store end"
+*?ManualFeed: " 
+   save statusdict /ManualFeed get
+   {(True)} {(False)} ifelse = flush restore"
+*End
+*CloseUI: *ManualFeed
+*DefaultOutputBin: OnlyOne
+*DefaultDuplex: None
+*Password: "0"
+*ExitServer: "
+   count 0 eq
+   { false } { true exch startjob } ifelse
+   not { (WARNING: Cannot modify initial VM.) =
+            (Missing or invalid password.) =
+            (Please contact the author of this software.) = flush quit
+          } if"
+*End
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.003)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.003)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.003)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.003)" Standard ROM
+*Font Antiqua-Medium-DTC: Standard "(001.003)" Standard ROM
+*Font Antiqua-MediumItalic-DTC: Standard "(001.003)" Standard ROM
+*Font Antiqua-Regular-DTC: Standard "(001.003)" Standard ROM
+*Font Antiqua-RegularItalic-DTC: Standard "(001.003)" Standard ROM
+*Font Antiqua-Ultra-DTC: Standard "(001.003)" Standard ROM
+*Font Antiqua-UltraItalic-DTC: Standard "(001.003)" Standard ROM
+*Font Blippo-Black-DTC: Standard "(001.003)" Standard ROM
+*Font Bookman-Demi: Standard "(001.003)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.003)" Standard ROM
+*Font Bookman-Light: Standard "(001.003)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.003)" Standard ROM
+*Font Britannic-Bold-DTC: Standard "(001.003)" Standard ROM
+*Font Britannic-Light-DTC: Standard "(001.003)" Standard ROM
+*Font Britannic-Medium-DTC: Standard "(001.003)" Standard ROM
+*Font Broadway-DTC: Standard "(001.003)" Standard ROM
+*Font Brody-DTC: Standard "(001.003)" Standard ROM
+*Font BrushScript-DTC: Standard "(001.003)" Standard ROM
+*Font Clarendon-Bold-DTC: Standard "(001.003)" Standard ROM
+*Font Clarendon-Light-DTC: Standard "(001.003)" Standard ROM
+*Font Chaucer-DTC: Standard "(001.003)" Standard ROM
+*Font Clearface-Black-DTC: Standard "(001.003)" Standard ROM
+*Font Clearface-BlackItalic-DTC: Standard "(001.003)" Standard ROM
+*Font ClearfaceGothic-Bold-DTC: Standard "(001.003)" Standard ROM
+*Font ClearfaceGothic-Regular-DTC: Standard "(001.003)" Standard ROM
+*Font ClearfaceGothic-ExtraBold-DTC: Standard "(001.003)" Standard ROM
+*Font Clearface-Heavy-DTC: Standard "(001.003)" Standard ROM
+*Font Clearface-HeavyItalic-DTC: Standard "(001.003)" Standard ROM
+*Font Clearface-Regular-DTC: Standard "(001.003)" Standard ROM
+*Font Clearface-RegularItalic-DTC: Standard "(001.003)" Standard ROM
+*Font Courier: Standard "(001.003)" Standard ROM
+*Font Courier-Bold: Standard "(001.003)" Standard ROM
+*Font Courier-BoldOblique: Standard "(001.003)" Standard ROM
+*Font Courier-Oblique: Standard "(001.003)" Standard ROM
+*Font Cooper-Black-DTC: Standard "(001.003)" Standard ROM
+*Font Cooper-BlackItalic-DTC: Standard "(001.003)" Standard ROM
+*Font Copperplate-Bold-DTC: Standard "(001.003)" Standard ROM
+*Font Eurostile-Black-DTC: Standard "(001.003)" Standard ROM
+*Font Eurostile-Roman-DTC: Standard "(001.003)" Standard ROM
+*Font EurostileExtended-Black-DTC: Standard "(001.003)" Standard ROM
+*Font EurostileExtended-Roman-DTC: Standard "(001.003)" Standard ROM
+*Font FlareGothic-Bold-DTC: Standard "(001.003)" Standard ROM
+*Font FlareGothic-BoldItalic-DTC: Standard "(001.003)" Standard ROM
+*Font FlareGothic-Light-DTC: Standard "(001.003)" Standard ROM
+*Font FlareGothic-LightItalic-DTC: Standard "(001.003)" Standard ROM
+*Font FlareGothic-Regular-DTC: Standard "(001.003)" Standard ROM
+*Font FlareGothic-RegularItalic-DTC: Standard "(001.003)" Standard ROM
+*Font FrugalSans-Bold-DTC: Standard "(001.003)" Standard ROM
+*Font FrugalSans-Light-DTC: Standard "(001.003)" Standard ROM
+*Font FrugalSans-BoldItalic-DTC: Standard "(001.003)" Standard ROM
+*Font FrugalSans-LightItalic-DTC: Standard "(001.003)" Standard ROM
+*Font Garamond-Bold-DTC: Standard "(001.003)" Standard ROM
+*Font Garamond-BoldItalic-DTC: Standard "(001.003)" Standard ROM
+*Font Garamond-Book-DTC: Standard "(001.003)" Standard ROM
+*Font Garamond-BookItalic-DTC: Standard "(001.003)" Standard ROM
+*Font GaramondCondensed-BoldItalic-DTC: Standard "(001.003)" Standard ROM
+*Font GaramondCondensed-BookItalic-DTC: Standard "(001.003)" Standard ROM
+*Font GaramondCondensed-Bold-DTC: Standard "(001.003)" Standard ROM
+*Font GaramondCondensed-Book-DTC: Standard "(001.003)" Standard ROM
+*Font Goudy-Bold-DTC: Standard "(001.003)" Standard ROM
+*Font GoudyCatalogue-Italic-DTC: Standard "(001.003)" Standard ROM
+*Font Goudy-Heavyface-DTC: Standard "(001.003)" Standard ROM
+*Font Goudy-Light-DTC: Standard "(001.003)" Standard ROM
+*Font GoudyOldStyle-Regular-DTC: Standard "(001.003)" Standard ROM
+*Font GoudyOldStyle-RegularItalic-DTC: Standard "(001.003)" Standard ROM
+*Font Helvetica: Standard "(001.003)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.003)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.003)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.003)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.003)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.003)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.003)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.003)" Standard ROM
+*Font Hobo-DTC: Standard "(001.003)" Standard ROM
+*Font Kauflinn-DTC: Standard "(001.003)" Standard ROM
+*Font Korinna-Regular-DTC: Standard "(001.003)" Standard ROM
+*Font Korinna-RegularItalic-DTC: Standard "(001.003)" Standard ROM
+*Font Korinna-ExtraBold-DTC: Standard "(001.003)" Standard ROM
+*Font Korinna-ExtraBoldItalic-DTC: Standard "(001.003)" Standard ROM
+*Font Mariage-DTC: Standard "(001.003)" Standard ROM
+*Font MuralScript-DTC: Standard "(001.003)" Standard ROM
+*Font NewBaskerville-Bold-DTC: Standard "(001.003)" Standard ROM
+*Font NewBaskerville-BoldItalic-DTC: Standard "(001.003)" Standard ROM
+*Font NewBaskerville-Roman-DTC: Standard "(001.003)" Standard ROM
+*Font NewBaskerville-RomanItalic-DTC: Standard "(001.003)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.003)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.003)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.003)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.003)" Standard ROM
+*Font OldTowne-DTC: Standard "(001.003)" Standard ROM
+*Font Optimum-Bold-DTC: Standard "(001.003)" Standard ROM
+*Font Optimum-BoldItalic-DTC: Standard "(001.003)" Standard ROM
+*Font Optimum-Roman-DTC: Standard "(001.003)" Standard ROM
+*Font Optimum-RomanItalic-DTC: Standard "(001.003)" Standard ROM
+*Font Palatino-Bold: Standard "(001.003)" Standard ROM
+*Font Palatino-Italic: Standard "(001.003)" Standard ROM
+*Font Palatino-Roman: Standard "(001.003)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.003)" Standard ROM
+*Font Palton-Light-DTC: Standard "(001.003)" Standard ROM
+*Font ParkAvenue-DTC: Standard "(001.003)" Standard ROM
+*Font SansBlackCondensed-DTC: Standard "(001.003)" Standard ROM
+*Font SansBlackCondensed-Oblique-DTC: Standard "(001.003)" Standard ROM
+*Font SansLightExtended-DTC: Standard "(001.003)" Standard ROM
+*Font SansThinCondensed-Oblique-DTC: Standard "(001.003)" Standard ROM
+*Font SansThinCondensed-DTC: Standard "(001.003)" Standard ROM
+*Font SansExtraBlackCondensed-DTC: Standard "(001.003)" Standard ROM
+*Font SansExtended-Medium-DTC: Standard "(001.003)" Standard ROM
+*Font SansExtended-Regular-DTC: Standard "(001.003)" Standard ROM
+*Font SansExtended-RegularOblique-DTC: Standard "(001.003)" Standard ROM
+*Font Serpentine-Bold-DTC: Standard "(001.003)" Standard ROM
+*Font Souvenir-Demi-DTC: Standard "(001.003)" Standard ROM
+*Font Souvenir-DemiItalic-DTC: Standard "(001.003)" Standard ROM
+*Font Souvenir-Light-DTC: Standard "(001.003)" Standard ROM
+*Font Souvenir-LightItalic-DTC: Standard "(001.003)" Standard ROM
+*Font SquareSerif-Black-DTC: Standard "(001.003)" Standard ROM
+*Font SquareSerif-BlackItalic-DTC: Standard "(001.003)" Standard ROM
+*Font SquareSerif-Bold-DTC: Standard "(001.003)" Standard ROM
+*Font SquareSerif-BoldItalic-DTC: Standard "(001.003)" Standard ROM
+*Font SquareSerif-Light-DTC: Standard "(001.003)" Standard ROM
+*Font SquareSerif-LightItalic-DTC: Standard "(001.003)" Standard ROM
+*Font Symbol: Special "(001.003)" Special ROM
+*Font Times-BoldItalic: Standard "(001.003)" Standard ROM
+*Font Times-Bold: Standard "(001.003)" Standard ROM
+*Font Times-Italic: Standard "(001.003)" Standard ROM
+*Font Times-Roman: Standard "(001.003)" Standard ROM
+*Font UniversityRoman-DTC: Standard "(001.003)" Standard ROM
+*Font UniversityRoman-Bold-DTC: Standard "(001.003)" Standard ROM
+*Font Vivante-DTC: Standard "(001.003)" Standard ROM
+*Font Windsor-DTC: Standard "(001.003)" Standard ROM
+*Font Windsor-Bold-DTC: Standard "(001.003)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.003)" Standard ROM
+*Font ZapfDingbats: Special "(001.003)" Special ROM

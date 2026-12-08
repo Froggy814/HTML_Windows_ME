@@ -1,0 +1,235 @@
+*PPD-Adobe: "4.0"
+*% QMSCS210.spd: Simplified form of QMSCS210.ppd
+*PCFileName: "QMSCS210.PPD"
+*Product: "(QMS ColorScript 210)"
+*PSVersion: "(2011.22) 10"
+*ModelName: "QMS ColorScript 210"
+*NickName: "QMS ColorScript 210"
+*LanguageLevel: "2"
+*FreeVM: "439330"
+*ColorDevice: True
+*Password: "0"
+*ExitServer: "
+ count 0 eq
+ { false } { true exch startjob } ifelse
+ not { 
+     (WARNING : Cannot perform the exitserver command.) = 
+     (Password supplied is not valid.) = 
+     (Please contact the author of this software.) = flush quit
+     } if
+"
+*End
+*ScreenFreq: "53.0"
+*ScreenAngle: "45.0"
+*OpenGroup:  PaperHandling
+*OpenUI *Resolution: PickOne
+*OrderDependency: 10 AnySetup *Resolution
+*DefaultResolution: 300dpi
+*Resolution 300dpi: "1 dict dup /HWResolution [300 300] put setpagedevice"
+*?Resolution: "
+  save
+    currentpagedevice /HWResolution get
+    0 get
+    (          ) cvs print
+    (dpi)
+    = flush
+  restore
+"
+*End
+*CloseUI: *Resolution
+*OpenUI *PageSize: PickOne
+*OrderDependency: 20 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter: "
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Legal: "
+    2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize SpecialLetter: "
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize A4: "
+    2 dict dup /PageSize [596 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize SpecialA4: "
+    2 dict dup /PageSize [596 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*?PageSize: "
+ save
+   currentpagedevice /PageSize get aload pop
+   2 copy gt {exch} if 
+   (Unknown) 
+   6 dict
+   dup [612 792] (Letter) put
+   dup [612 1008] (Legal) put
+   dup [612 792] (SpecialLetter) put
+   dup [596 842] (A4) put
+   dup [596 1008] (SpecialA4) put
+   papersize {
+     {load exec} stopped not{= flush}if
+   }{
+     {load exec} stopped not{print (.Transverse) = flush}{(Unknown) = flush}ifelse
+   }ifelse
+  end
+ end restore
+"
+*End
+*CloseUI: *PageSize
+*DefaultPageRegion: Letter
+*PageRegion Letter: "
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Legal: "
+    2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion SpecialLetter: "
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A4: "
+    2 dict dup /PageSize [596 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion SpecialA4: "
+    2 dict dup /PageSize [596 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*OpenUI *PaperTray: PickOne
+*OrderDependency: 30 AnySetup *PaperTray
+*DefaultPaperTray: Letter
+*PaperTray Letter: "statusdict begin lettertray end"
+*PaperTray Legal: "statusdict begin legaltray end"
+*PaperTray SpecialLetter: "statusdict begin splettertray end"
+*PaperTray A4: "statusdict begin a4tray end"
+*PaperTray SpecialA4: "statusdict begin spa4tray end"
+*?PaperTray: "
+ save statusdict begin
+  5 dict begin
+   /letter (Letter) def
+   /legal (Legal) def
+   /spletter (SpecialLetter) def
+   /a4 (A4) def
+   /spa4 (SpecialA4) def
+   papersize {
+     {load exec} stopped not{= flush}if
+   }{
+     {load exec} stopped not{print (.Transverse) = flush}if
+   }ifelse
+  end
+ end restore"
+*End
+*CloseUI: *PaperTray
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "14 94 585 742"
+*ImageableArea Legal: "14 94 585 958"
+*ImageableArea SpecialLetter: "14 10 585 783"
+*ImageableArea A4: "13 94 568 791"
+*ImageableArea SpecialA4: "13 95 568 958"
+*?ImageableArea: "
+ save /cvp { cvi (            ) cvs print ( ) print } bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {ceiling cvp} repeat
+  exch 2 {floor cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension SpecialLetter: "612 792"
+*PaperDimension A4: "596 842"
+*PaperDimension SpecialA4: "596 1008"
+*DefaultOutputBin: Upper
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 15 AnySetup *InputSlot
+*DefaultInputSlot: Upper
+*InputSlot Upper: "statusdict begin 1 setpapertray end"
+*?InputSlot: "
+ save statusdict begin
+  3 dict begin
+   /1 (Upper) def
+   papertray 
+     {( ) cvs cvn load exec} stopped not{= flush}if
+  end
+ end restore
+"
+*End
+*CloseUI: *InputSlot
+*OpenUI *ManualFeed: Boolean
+*OrderDependency: 20 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*?ManualFeed: "
+  save
+    currentpagedevice /ManualFeed get
+    {(True)}{(False)}ifelse = flush
+  restore"
+*ManualFeed True: "1 dict dup /ManualFeed true put setpagedevice"
+*ManualFeed False: "1 dict dup /ManualFeed false put setpagedevice"
+*End
+*CloseUI: *ManualFeed
+*DefaultDuplex: None
+*CloseGroup: PaperHandling
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.006)"
+*Font AvantGarde-BookOblique: Standard "(001.006)"
+*Font AvantGarde-Demi: Standard "(001.007)"
+*Font AvantGarde-DemiOblique: Standard "(001.007)"
+*Font Bookman-Demi: Standard "(001.003)"
+*Font Bookman-DemiItalic: Standard "(001.003)"
+*Font Bookman-Light: Standard "(001.003)"
+*Font Bookman-LightItalic: Standard "(001.003)"
+*Font Courier: Standard "(002.004)"
+*Font Courier-Bold: Standard "(002.004)"
+*Font Courier-BoldOblique: Standard "(002.004)"
+*Font Courier-Oblique: Standard "(002.004)"
+*Font Helvetica: Standard "(001.006)"
+*Font Helvetica-Bold: Standard "(001.007)"
+*Font Helvetica-BoldOblique: Standard "(001.007)"
+*Font Helvetica-Condensed: Standard "(001.001)"
+*Font Helvetica-Condensed-Bold: Standard "(001.002)"
+*Font Helvetica-Condensed-BoldObl: Standard "(001.002)"
+*Font Helvetica-Condensed-Oblique: Standard "(001.001)"
+*Font Helvetica-Narrow: Standard "(001.006)"
+*Font Helvetica-Narrow-Bold: Standard "(001.007)"
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007)"
+*Font Helvetica-Narrow-Oblique: Standard "(001.006)"
+*Font Helvetica-Oblique: Standard "(001.006)"
+*Font NewCenturySchlbk-Bold: Standard "(001.009)"
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.007)"
+*Font NewCenturySchlbk-Italic: Standard "(001.006)"
+*Font NewCenturySchlbk-Roman: Standard "(001.007)"
+*Font Palatino-Bold: Standard "(001.005)"
+*Font Palatino-BoldItalic: Standard "(001.005)"
+*Font Palatino-Italic: Standard "(001.005)"
+*Font Palatino-Roman: Standard "(001.005)"
+*Font Symbol: Special "(001.007)"
+*Font Times-Bold: Standard "(001.007)"
+*Font Times-BoldItalic: Standard "(001.009)"
+*Font Times-Italic: Standard "(001.007)"
+*Font Times-Roman: Standard "(001.007)"
+*Font ZapfChancery-MediumItalic: Standard "(001.007)"
+*Font ZapfDingbats: Special "(001.004)"
+*Font Aachen-Bold: Standard "(001.001)"
+*Font BrushScript: Standard "(001.001)"
+*Font Cooper-Black: Standard "(001.001)"
+*Font CooperBlack-Italic: Standard "(001.001)"
+*Font FreestyleScript: Standard "(001.001)"
+*Font Garamond-Bold: Standard "(001.001)"
+*Font Garamond-BoldItalic: Standard "(001.001)"
+*Font Garamond-Light: Standard "(001.001)"
+*Font Garamond-LightItalic: Standard "(001.001)"
+*Font Helvetica-Black: Standard "(001.001)"
+*Font Helvetica-BlackOblique: Standard "(001.001)"
+*Font Helvetica-Light: Standard "(001.001)"
+*Font Helvetica-LightOblique: Standard "(001.001)"
+*Font Hobo: Standard "(001.001)"
+*Font LetterGothic: Standard "(001.001)"
+*Font LetterGothic-Bold: Standard "(001.001)"
+*Font LetterGothic-BoldSlanted: Standard "(001.001)"
+*Font LetterGothic-Slanted: Standard "(001.001)"
+*Font Optima: Standard "(001.001)"
+*Font Optima-Bold: Standard "(001.001)"
+*Font Optima-BoldOblique: Standard "(001.001)"
+*Font Optima-Oblique: Standard "(001.001)"
+*Font ParkAvenue: Standard "(001.001)"
+*Font Revue: Standard "(001.001)"
+*Font Stencil: Standard "(001.001)"
+*Font UniversityRoman: Standard "(001.001)"

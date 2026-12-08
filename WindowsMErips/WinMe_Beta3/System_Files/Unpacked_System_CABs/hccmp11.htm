@@ -1,0 +1,294 @@
+<HTML XMLNS:helpcenter>
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+
+<public:component>
+
+<public:attach event="ondocumentready"       onevent="try { onContentReady(); } catch(e) {}"/>
+<public:attach event="onunload" for="window" onevent="try { onUnload();       } catch(e) {}"/>
+
+<public:method name="Init"/>
+<public:method name="ToggleState"/>
+
+</public:component>
+
+<BODY>
+    <DIV ID=idContainer>
+        <DIV id=NoLoc2 CLASS="Content-HideShowBackground">&nbsp;</DIV>
+
+        <TABLE ID=idTable BORDER=0 CELLSPACING=0 CELLPADDING=0 WIDTH=100%>
+      	<TR valign=center>
+      	  <TD>
+      		  <helpcenter:menu
+	              tabIndex       =1001
+      			  id             ="idPrint"
+      			  tooltip        ="Print current Topic"
+      			  title          ="Print"
+      			  lookNormal     ="hcp://system/images/btn-print.gif"
+      			  lookOver       ="hcp://system/images/btn-print_over.gif"
+      			  lookDisabled   ="hcp://system/images/btn-print_inactive.gif"
+      			  classDisabled  ="clsHideShowEnabled"
+      			  classEnabled   ="clsHideShowEnabled"
+      			  classActive    ="clsHideShowActive"
+      			  classCurrent   ="clsHideShowEnabled"
+      			  stateMode      ="both"
+      			  stateVisibility="true"
+      			  stateActivation="enabled"
+				  margin         ="30">
+      		  </helpcenter:menu>
+      	  </TD>
+      	  <TD>
+      		  <helpcenter:menu
+	              tabIndex       =1002
+      			  id             ="idLayout"
+      			  tooltip        ="Click here to show only the content area"
+      			  title          ="Change View"
+      			  lookNormal     ="hcp://system/images/content_shrink.gif"
+      			  lookOver       ="hcp://system/images/content_shrink_over.gif"
+      			  classDisabled  ="clsHideShowEnabled"
+      			  classEnabled   ="clsHideShowEnabled"
+      			  classActive    ="clsHideShowActive"
+      			  classCurrent   ="clsHideShowEnabled"
+      			  stateMode      ="both"
+      			  stateVisibility="true"
+      			  stateActivation="enabled">
+      		  </helpcenter:menu>
+      	  </TD>
+          <TD id=SkipCell width=100%>
+            <DIV id=NoLoc2>&nbsp;</DIV>
+          </TD>
+      </TR>
+      </TABLE>
+	</DIV>
+</BODY>
+
+<script>
+
+var oTable 	= null;
+var oPrint 	= null;
+var oLayout	= null;
+var oState 	= new Object();
+
+/////////////////////////////////////////////////////////////////////////////
+
+function onContentReady()
+{
+    if(oTable) return; // Already initialized.
+
+    element.appendChild( idContainer );
+
+    oTable  = element.all.item( "idTable"  );
+    oPrint  = element.all.item( "idPrint"  );
+    oLayout = element.all.item( "idLayout" );
+
+    oPrint .actionCtx = this; oPrint .action = "ctx.onClick_Print()" ;
+    oLayout.actionCtx = this; oLayout.action = "ctx.onClick_Layout()";
+
+    cookie1 = pchealth.RegisterEvents( "onBeforeNavigate", 10, onBeforeNavigate );
+    cookie2 = pchealth.RegisterEvents( "onShutdown"      , 10, onShutdown       );
+}
+
+function onUnload()
+{
+    pchealth.UnregisterEvents( cookie2 );
+    pchealth.UnregisterEvents( cookie1 );
+
+    RestoreState();
+}
+
+////////////////////////////////////////////////////////////////////////////////
+
+function Init( elem, elemsHIDE, elemsSHRINK, panel )
+{
+    oState.obj         = elem;
+    oState.elemsHIDE   = elemsHIDE;
+    oState.elemsSHRINK = elemsSHRINK;
+    oState.elemsWIDTH  = [];
+    oState.panel       = elem.all( panel  );
+    oState.fShrinked   = false;
+}
+
+function WalkPrevious( elem, style )
+{
+    while(elem = elem.previousSibling)
+    {
+        elem.style.display = style;
+    }
+}
+
+function WalkNext( elem, style )
+{
+    while(elem = elem.nextSibling)
+    {
+        elem.style.display = style;
+    }
+}
+
+function ToggleState()
+{
+    var obj    = oState.obj;
+    var oPanel = oState.panel;
+    var navbar = pchealth.NavBar;
+    var win;
+    var banner;
+	var fBanner;
+    var buttonPrint;
+    var buttonExpand;
+    var style;
+    var posX;
+    var posY;
+    var dimW;
+    var dimH;
+    var i;
+
+
+    //
+    // If the application is shutting down, "external" is no longer available, so quit.
+    //
+    try
+    {
+        win    = navbar.content.parentWindow.external.window;
+        banner = navbar.content.parentWindow.external.panels.panel("Banner");
+
+        buttonPrint  = navbar.content.all("loc_menuPrint" );
+        buttonExpand = navbar.content.all("loc_menuExpand");
+    }
+    catch(e)
+    {
+        return;
+    }
+
+    if(oState.fShrinked)
+    {
+        if(navbar.content.parentWindow.onClick_Expand( this ) == false) return;
+
+        posX = oState.left;
+        posY = oState.top;
+        dimW = oState.width;
+        dimH = oState.height;
+        fMax = oState.maximized;
+
+
+        style   = "";
+        fBanner = true;
+
+        buttonPrint .stateVisibility = "";
+        buttonExpand.stateVisibility = "";
+    }
+    else
+    {
+        var extraWidth  = 0;
+        var extraHeight = banner.height + element.scrollHeight;
+
+		navbar.content.parentWindow.SetPrintStatus( oPrint.stateActivation );
+
+        if(navbar.content.parentWindow.onClick_Shrink( this, "ctx.onClick_Print()", "ctx.onClick_Layout()" ) == false) return;
+
+        oState.left      = win.x;
+        oState.top       = win.y;
+        oState.width     = win.width;
+        oState.height    = win.height;
+        oState.maximized = win.maximized;
+
+
+        posX = oState.left + Common_GetLeftPosition( oPanel )                                      ;
+        posY = oState.top  + Common_GetTopPosition ( oPanel )                         + extraHeight;
+        dimW = win.width  - (window.document.body.clientWidth  - oPanel.offsetWidth ) + extraWidth ;
+        dimH = win.height - (window.document.body.clientHeight - oPanel.offsetHeight) - extraHeight;
+        fMax = false;
+
+        style   = "none";
+        fBanner = false;
+    }
+
+    /////////////////////////////////////////////////////////////////////////////
+
+    element.style.display = style;
+    obj.style.display     = "none";
+
+    WalkPrevious( obj, style );
+    WalkNext    ( obj, style );
+
+    for(i in oState.elemsHIDE)
+    {
+        obj.all( oState.elemsHIDE[i] ).style.display = style;
+    }
+
+    if(oState.fShrinked)
+    {
+        for(i in oState.elemsSHRINK)
+        {
+            var elem = obj.all( oState.elemsSHRINK[i] );
+
+            elem.style.width = oState.elemsWIDTH[i];
+        }
+    }
+    else
+    {
+        for(i in oState.elemsSHRINK)
+        {
+            var elem = obj.all( oState.elemsSHRINK[i] );
+
+            oState.elemsWIDTH[i] = elem.style.width;
+
+            elem.style.width = 1;
+        }
+    }
+
+	banner.visible = fBanner;
+    win.maximized  = fMax;
+    win.x          = posX;
+    win.y          = posY;
+    win.width      = dimW;
+    win.height     = dimH;
+
+    obj.style.display = "";
+
+    oState.fShrinked = !oState.fShrinked;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+
+function RestoreState()
+{
+    if(oState.fShrinked)
+    {
+        ToggleState();
+    }
+}
+
+function onBeforeNavigate( event )
+{
+    var frame = event.Frame;
+
+	if(oPrint.stateActivation == "disabled")
+	{
+		oPrint.stateActivation = "enabled";
+		pchealth.NavBar.content.parentWindow.SetPrintStatus( "enable" );
+	}
+
+    if(frame.match( /HelpCtrContents/ ) == null)
+    {
+        RestoreState();
+    }
+}
+
+function onShutdown( event )
+{
+    RestoreState();
+}
+
+/////////////////////////////////////////////////////////////////////////////
+
+function onClick_Print()
+{
+    pchealth.NavBar.content.parentWindow.onClick_Print();
+}
+
+function onClick_Layout()
+{
+    ToggleState();
+}
+
+</script>

@@ -1,0 +1,969 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[DestinationDirs]
+del.win             = 25    
+del.sys             = 11    
+d.sb                = 25,SYSBCKUP  
+del.win32s.win      = 25    
+del.win32s.sys      = 11    
+del.win32s.win32s   = 11,win32s    
+del.win.setup       = 25    
+del.sys.setup       = 11    
+dspace.sys          = 11    
+dspace.ios          = 12    
+dspace.win          = 25    
+del.old.help        = 25    
+del.win30.win       = 25    
+del.win30.sys       = 11    
+del.old.VxDs        = 11    
+del.ttfonts         = 20    
+del.opt             = 25,options 
+d.pif               = 25,PIF  
+ren.cleanup.files   = 25    
+[BaseWinOptions]
+NonWinVerSpecific
+[NonWinVerSpecific]
+DelFiles = del.win,d.pif,del.sys,del.win32s.win,del.win32s.sys,del.win32s.win32s,del.win.setup,del.sys.setup,dspace.ios,dspace.sys,dspace.win,del.old.help,del.win30.win,del.win30.sys,del.old.VxDs,del.ttfonts,del.opt,d.sb
+RenFiles = ren.cleanup.files
+UpdateInis = old.win.cleanup.inis, win32s.inis
+UpdateIniFields = win32s.inifields
+DelReg          = old.win.cleanup.reg, quickview.cleanup.reg
+[dspace.ios]
+dblspace.386
+[dspace.sys]
+mrci32.386
+[dspace.win]
+winspace.exe
+[del.win]
+_default.pif
+apps.hlp
+apps.inf
+control.hlp
+control.ini
+edit.pif
+install.pif
+logonoff.exe
+netwatch.exe
+packager.hlp
+pifedit.exe
+pifedit.hlp
+printman.exe
+printman.hlp
+setup.pif
+winmeter.exe
+wintutor.exe
+wintutor.dat
+networks.wri
+printers.wri
+readme.wri
+sysini.wri
+winini.wri
+[d.sb]
+shell.dll
+[d.pif]
+install.pif
+setup.pif
+[del.win.setup]
+setup.exe
+setup.hlp
+setup.txt
+winsetup.exe
+[del.sys]
+ACCESS.CPL,,,1  
+APPS.INF
+COMLPT.386
+control.exe
+cpwin386.cpl,,,1
+dosx.exe
+dswap.exe
+GALILEO.CPL,,,1
+krnl286.exe
+msnet.inf
+msprint.cpl,,,1
+netsetup.cpl,,,1
+network.inf
+olc.dll
+passwds.cpl,,,1
+pifconv.exe     
+printman.exe
+regedit.exe
+setup.reg
+spoolexe.exe
+VMOUSE.386
+wfwsetup.cpl,,,1
+wfwsetup.dll
+win.cnf
+win386.exe
+win386.ps2
+winnet.inf
+winoldap.mod
+wswap.exe
+ARIAL.FOT
+ARIALBD.FOT
+ARIALBI.FOT
+ARIALI.FOT
+COUR.FOT
+COURBD.FOT
+COURBI.FOT
+COURI.FOT
+SYMBOL.FOT
+TIMES.FOT
+TIMESBD.FOT
+TIMESBI.FOT
+TIMESI.FOT
+WINGDING.FOT
+cga40woa.fon
+cga80woa.fon
+ega40woa.fon
+ega80woa.fon
+cga40850.fon
+cga80850.fon
+ega40850.fon
+ega80850.fon
+cga.2gr
+egacolor.2gr
+egamono.2gr
+hercules.2gr
+oligrab.2gr
+vgacolor.2gr
+vgamono.2gr
+cga.gr2
+egacolor.gr2
+egamono.gr2
+hercules.gr2
+oligrab.gr2
+sv400a.gr2
+vgacolor.gr2
+vgamono.gr2
+CGALOGO.RLE
+EGALOGO.RLE
+EGAMONO.RLE
+HERCLOGO.RLE
+VGALOGO.RLE
+CGALOGO.LGO
+EGALOGO.LGO
+EGAMONO.LGO
+HERCLOGO.LGO
+VGALOGO.LGO
+[del.win30.win]
+setup.inf
+olecli.dll
+olesvr.dll
+commdlg.dll
+ver.dll
+toolhelp.dll
+3270.txt
+networks.txt
+printers.txt
+readme.txt
+SYSINI.TXT
+SYSINI2.TXT
+SYSINI3.TXT
+WININI.TXT
+WININI2.TXT
+DRWATSON.EXE
+SETUP.EXE
+INSTALL.EXE
+ASETTA.EXE
+CONFIG.EXE
+INSTALAR.EXE
+KURMA.EXE
+winsock.old
+[del.win30.sys]
+_default.pif
+HELVA.FON
+HELVB.FON
+HELVC.FON
+HELVD.FON
+HELVE.FON
+HELVF.FON
+KERNEL.EXE
+midi.cpl,,,1
+netapi.dll
+pmspl.dll
+SWAPFILE.EXE
+TMSRA.FON
+TMSRB.FON
+TMSRC.FON
+TMSRD.FON
+TMSRE.FON
+TMSRF.FON
+winsock.old
+[del.sys.setup]
+setup.inf
+setup.reg
+[old.win.cleanup.inis]
+system.ini, 386Enh, "device=*cdpscsi"
+system.ini, 386Enh, "device=*vfd"
+system.ini, 386Enh, "device=*blockdev"
+system.ini, 386Enh, "device=*blockdev"    
+system.ini, 386Enh, "device=*vhd"         
+system.ini, 386Enh, "device=*wdctrl"
+system.ini, 386Enh, "device=slide.386"    
+system.ini, 386Enh, "device=trmint13.386" 
+system.ini, 386Enh, "device=triint13.386"
+system.ini, 386Enh, "device=alihdd.386"
+system.ini, 386Enh, "device=aliint13.386"
+system.ini, 386Enh, "device=vdmadx.386"   
+system.ini, 386Enh, "device=*pagefile"    
+system.ini, 386Enh, "device=HPvtdapi.386" 
+system.ini, 386Enh, "device=vtda.386"     
+system.ini, 386Enh, "device=mrci32.386"
+system.ini, 386Enh, "device=dblspace.386"
+system.ini, 386Enh, "device=comlpt.386"
+system.ini, 386Enh, "device=vpicda.386"   
+system.ini, 386Enh, "device=vaspid.386"
+system.ini, 386Enh, "device=dva.386"      
+system.ini, 386Enh, "device=rmm.d32"      
+system.ini, 386Enh, "device=LANMAN10.386"
+system.ini,386Enh,"device=*enable"
+system.ini,386Enh,"device=*enable"
+system.ini, 386Enh, "indospolling=*"
+system.ini, 386Enh, "maxbps=*"
+system.ini, 386Enh, "device=wpsljvpd.386"
+system.ini, 386Enh, "device=wpsvtd.386"
+system.ini, 386Enh, "Paging="
+system.ini, 386Enh, "PermSwapDosDrive="
+system.ini, 386Enh, "PermSwapSizeK="   
+system.ini, 386Enh, "MaxPagingFileSize="
+system.ini, 386Enh, "MinUserDiskSpace="
+system.ini, 386Enh, "VirtualHDIRQ=TRUE"
+system.ini, 386Enh, "VirtualHDIRQ=YES"
+system.ini, 386Enh, "VirtualHDIRQ=ON"
+system.ini, 386Enh, "VirtualHDIRQ=1"
+system.ini, 386Enh, "device=WWIDE310.386"
+system.ini, 386Enh, "device=wdctlibm.386"
+system.ini, 386Enh, "device=int13ibm.386"
+system.ini, 386Enh, "device=8k2ctrl.386"
+system.ini, 386Enh, "device=8k2int13.386"
+system.ini, 386Enh, "device=cpqint13.386"
+system.ini, 386Enh, "device=cpqwdctl.386"
+system.ini, 386Enh, "DEVICE=CMD640X.386"
+system.ini, 386Enh, "DEVICE=CMD646X.386"
+system.ini, 386Enh, "DEVICE=CMDINT13.386"
+system.ini, 386Enh, "device=ontrackw.386"
+system.ini, 386Enh, "device=csvcd.386"
+system.ini, 386Enh, "device=cpqvkd.386"
+system.ini, 386Enh, "device=vkda.386"
+system.ini, 386Enh, "device=CPQCPPRO.386"
+system.ini, 386Enh, "device=wdcdrv.386"
+system.ini, 386Enh, "device=pcmvcd.386"
+system.ini, 386Enh, "device=PTI13.386"
+system.ini, 386Enh, "device=PTICTRL.386"
+system.ini, 386Enh, "device=V18FCAMD.386"
+system.ini, 386Enh, "device=FDSCSI.386"
+system.ini, 386Enh, "device=amsiwf.386"
+system.ini, 386Enh, "device=amsint13.386"
+system.ini, 386Enh, "device=amsiav.386"
+system.ini, 386Enh, "AMSIWF="
+system.ini, 386Enh, "AMSIAV="
+system.ini, 386Enh, "device=aw5vcd.386"
+system.ini, 386Enh, "device=wdctrl32.386"
+system.ini, 386Enh, "device=MNSTD.386"
+system.ini, 386Enh, "device=CMSDTAPE.386"
+system.ini, 386Enh, "device=wps.386"
+system.ini, 386Enh, "device=sgat.386"
+system.ini,386Enh,"CGA40WOA.FON=CGA40WOA.FON"
+system.ini,386Enh,"CGA80WOA.FON=CGA80WOA.FON"
+system.ini,386Enh,"EGA40WOA.FON=EGA40WOA.FON"
+system.ini,386Enh,"EGA80WOA.FON=EGA80WOA.FON"
+system.ini,386Enh,"CGA40WOA.FON=CGA40850.FON"
+system.ini,386Enh,"CGA80WOA.FON=CGA80850.FON"
+system.ini,386Enh,"EGA40WOA.FON=EGA40850.FON"
+system.ini,386Enh,"EGA80WOA.FON=EGA80850.FON"
+system.ini,386Enh,"local=CON"
+system.ini,vcache,"minfilecache="
+system.ini,vcache,"maxfilecache="
+system.ini,boot,"286grabber="
+system.ini, 386Enh, "device=mztoak.386"
+msoffice.ini,Options,,"RightPos=72"
+  win.ini, Fonts, "Helv 8,10,12,14,18,24 (CGA res)="
+  win.ini, Fonts, "Helv 8,10,12,14,18,24 (EGA res)="
+  win.ini, Fonts, "Helv 8,10,12,14,18,24 (60 dpi)="
+  win.ini, Fonts, "Helv 8,10,12,14,18,24 (120 dpi)="
+  win.ini, Fonts, "Helv 8,10,12,14,18,24 (VGA res)="
+  win.ini, Fonts, "Helv 8,10,12,14,18,24 (8514/a res)="
+  win.ini, Fonts, "Tms Rmn 8,10,12,14,18,24 (CGA res)="
+  win.ini, Fonts, "Tms Rmn 8,10,12,14,18,24 (EGA res)="
+  win.ini, Fonts, "Tms Rmn 8,10,12,14,18,24 (60 dpi)="
+  win.ini, Fonts, "Tms Rmn 8,10,12,14,18,24 (120 dpi)="
+  win.ini, Fonts, "Tms Rmn 8,10,12,14,18,24 (VGA res)="
+  win.ini, Fonts, "Tms Rmn 8,10,12,14,18,24 (8514/a res)="
+  win.ini, Fonts, "Arial (Scalable)="
+  win.ini, Fonts, "Arial Bold (Scalable)="
+  win.ini, Fonts, "Arial Bold Italic (Scalable)="
+  win.ini, Fonts, "Arial Italic (Scalable)="
+  win.ini, Fonts, "Courier (Scalable)="
+  win.ini, Fonts, "Courier Bold (Scalable)="
+  win.ini, Fonts, "Courier Italic (Scalable)="
+  win.ini, Fonts, "Courier Bold Italic (Scalable)="
+  win.ini, Fonts, "Courier (TrueType)"
+  win.ini, Fonts, "Courier Bold (TrueType)"
+  win.ini, Fonts, "Courier Bold Italic (TrueType)"
+  win.ini, Fonts, "Courier Italic (TrueType)"
+  win.ini, Fonts, "Times New Roman (Scalable)="
+  win.ini, Fonts, "Times New Roman Bold (Scalable)="
+  win.ini, Fonts, "Times New Roman Bold Italic (Scalable)="
+  win.ini, Fonts, "Times New Roman Italic (Scalable)="
+  win.ini, Fonts, "Symbol PS (Scalable)="
+  win.ini, Fonts, "Symbol (Scalable)="
+  win.ini, Fonts, "Roman (All res)="
+  win.ini, Fonts, "Script (All res)="
+  win.ini, Fonts, "Modern (All res)="
+  win.ini, Fonts, "Courier 10,12,15 (EGA res)="
+setup.ini, group1,, """%Setup2_DESC%"""
+setup.ini, group1,, """%Setup_DESC%"""
+setup.ini, group1,, """%Setup_WFW311%"""
+setup.ini, group1,, """Exit Windows"""
+setup.ini, group1,, "MagiCDisc"
+setup.ini, group1,, """%PBNavigator_DESC%"""
+setup.ini, group1,, """%NetWatch_DESC%"""
+setup.ini, group1,, """%LogOnOFF_DESC%"""
+setup.ini, group1,, "Smuggler"
+setup.ini, group1,, "FN-ESSE"
+setup.ini, progman.groups,, "MSTools=""%MSTools_DESC%"""
+setup.ini, MSTools,, """%Undelete_DESC%"""
+setup.ini, group1,, """MaxTime"""
+setup.ini, group1,, """Icon Hear It"""
+setup.ini, group1,, """IHearIt"""
+setup.ini, progman.groups,, "group1_USA=StartUp"
+setup.ini, group1_USA,, """Windows Setup"""
+setup.ini, group1_USA,, """Setup"""
+setup.ini, group1_USA,, """Exit Windows"""
+setup.ini, group1_USA,, """%PBNavigator_DESC%"""
+setup.ini, group1_USA,, """Net Watcher"""
+setup.ini, group1_USA,, """Log On/Off"""
+setup.ini, group1_USA,, """MaxTime"""
+setup.ini, group1_USA,, """Icon Hear It"""
+setup.ini, group1_USA,, """IHearIt"""
+setup.ini, progman.groups,, "MSTools_USA=""Microsoft Tools"""
+setup.ini, MSTools_USA,, """Undelete"""
+setup.ini, progman.groups,, "CpqUtils=""Compaq Utilities"""
+setup.ini, CpqUtils,, "WinMode"
+setup.ini, progman.groups,, "VGAUTIL=VGAUTIL"
+setup.ini, VGAUTIL,, "Setres"
+win.ini, embedding,"WordPad.Document=*"
+setup.ini, progman.groups,, "group3=%MAIN_DESC%"
+setup.ini, group3,, "WinMode"
+[old.win.cleanup.reg]      
+HKLM,System\CurrentControlSet\Control\VMM32Files,enable.vxd
+HKLM,%KEY_OPTIONAL%,"CSMAPI"
+HKLM,%KEY_OPTIONAL%\CSMAPI
+HKLM,%KEY_OPTIONAL%,"Cursors"
+HKLM,%KEY_OPTIONAL%\cursors
+HKLM,%KEY_OPTIONAL%,"Bezier"
+HKLM,%KEY_OPTIONAL%\Bezier
+HKLM,%KEY_OPTIONAL%,"Ssmyst"
+HKLM,%KEY_OPTIONAL%\Ssmyst
+HKLM,%KEY_OPTIONAL%,"Sstars"
+HKLM,%KEY_OPTIONAL%\Sstars
+HKLM,%KEY_OPTIONAL%,"ssmarque"
+HKLM,%KEY_OPTIONAL%\ssmarque
+HKLM,"SYSTEM\CurrentControlSet\Control\SessionManager\CheckVerDLLs","WINSOCK.DLL"
+[quickview.cleanup.reg]         
+HKCR,QuickView\.XLS\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.XLC\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.WKS\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.WQ1\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.WQ2\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.WB1\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.WRI\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.INF\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.INI\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.CDR\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.EPS\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\*\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,CLSID\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.TXT\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.REG\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.WK3\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.WK4\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.BMP\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.DIB\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.SAM\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.ASC\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.RTF\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.DOC\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.RLE\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.WK1\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.WDB\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.WPS\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.EXE\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.DLL\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.DRW\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.PRE\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.GIF\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.MOD\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.PPT\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.TIF\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.WMF\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKCR,QuickView\.WPD\{F0F08735-0C36-101B-B086-0020AF07D0F4}
+HKLM,SOFTWARE\SCC\ViewerTechnology\MS1,verify 
+HKLM,"SOFTWARE\SCC\Viewer Technology\MS1",verify
+HKCU,SOFTWARE\SCC\QuickViewer\1.00
+[ren.cleanup.files]
+reg.---,reg.dat
+[del.win32s.win]
+advapi32.dll
+c_037.nls
+c_10000.nls
+c_10001.nls
+c_10006.nls
+c_10007.nls
+c_10029.nls
+c_10081.nls
+c_1026.nls
+c_1250.nls
+c_1251.nls
+c_1252.nls
+c_1253.nls
+c_1254.nls
+c_437.nls
+c_500.nls
+c_737.nls
+c_850.nls
+c_852.nls
+c_855.nls
+c_857.nls
+c_860.nls
+c_861.nls
+c_863.nls
+c_865.nls
+c_866.nls
+c_869.nls
+c_875.nls
+c_932.nls
+c_936.nls
+c_949.nls
+c_950.nls
+comdlg32.dll
+crtdll.dll
+ctype.nls
+gdi32.dll
+kernel32.dll
+l_intl.nls
+locale.nls
+lz32.dll
+mpr.dll
+netapi32.dll
+ntdll.dll
+ntmsg.dll
+olecli32.dll
+olesvr32.dll
+sck16thk.dll
+shell32.dll
+sortkey.nls
+sorttbls.nls
+unicode.nls
+user32.dll
+version.dll
+w32s.386
+w32skrnl.dll
+w32sys.dll
+win32s.exe
+win32s.ini
+win32s16.dll
+winmm.dll
+winmm16.dll
+winspool.drv
+wsock32.dll
+[del.win32s.sys]
+advapi32.dll
+c_037.nls
+c_10000.nls
+c_10001.nls
+c_10006.nls
+c_10007.nls
+c_10029.nls
+c_10081.nls
+c_1026.nls
+c_1250.nls
+c_1251.nls
+c_1252.nls
+c_1253.nls
+c_1254.nls
+c_437.nls
+c_500.nls
+c_737.nls
+c_850.nls
+c_852.nls
+c_855.nls
+c_857.nls
+c_860.nls
+c_861.nls
+c_863.nls
+c_865.nls
+c_866.nls
+c_869.nls
+c_875.nls
+c_932.nls
+c_936.nls
+c_949.nls
+c_950.nls
+comdlg32.dll
+crtdll.dll
+ctype.nls
+gdi32.dll
+kernel32.dll
+l_intl.nls
+locale.nls
+lz32.dll
+mpr.dll
+netapi32.dll
+ntdll.dll
+ntmsg.dll
+olecli32.dll
+olesvr32.dll
+sck16thk.dll
+shell32.dll
+sortkey.nls
+sorttbls.nls
+unicode.nls
+user32.dll
+version.dll
+w32s.386
+w32skrnl.dll
+w32sys.dll
+win32s.exe
+win32s.ini
+win32s16.dll
+winmm.dll
+winmm16.dll
+winspool.drv
+[del.win32s.win32s]
+advapi32.dll
+c_037.nls
+c_10000.nls
+c_10001.nls
+c_10006.nls
+c_10007.nls
+c_10029.nls
+c_10081.nls
+c_1026.nls
+c_1250.nls
+c_1251.nls
+c_1252.nls
+c_1253.nls
+c_1254.nls
+c_437.nls
+c_500.nls
+c_737.nls
+c_850.nls
+c_852.nls
+c_855.nls
+c_857.nls
+c_860.nls
+c_861.nls
+c_863.nls
+c_865.nls
+c_866.nls
+c_869.nls
+c_875.nls
+c_932.nls
+c_936.nls
+c_949.nls
+c_950.nls
+comdlg32.dll
+crtdll.dll
+ctype.nls
+gdi32.dll
+kernel32.dll
+l_intl.nls
+locale.nls
+lz32.dll
+mpr.dll
+netapi32.dll
+ntdll.dll
+ntmsg.dll
+olecli32.dll
+olesvr32.dll
+sck16thk.dll
+shell32.dll
+sortkey.nls
+sorttbls.nls
+unicode.nls
+user32.dll
+version.dll
+w32s.386
+w32skrnl.dll
+w32sys.dll
+win32s.exe
+win32s.ini
+win32s16.dll
+winmm.dll
+winmm16.dll
+winspool.drv
+wsock32.dll
+[win32s.inis]
+system.ini, 386Enh, "device=w32s.386"
+[win32s.inifields]
+system.ini, boot, drivers, winmm16.dll
+[del.old.help]
+BRIEF.HLP
+CONTROL.HLP
+INK.HLP
+MSPAINT.CNT
+MSPAINT.HLP
+NETWORK.CNT
+NETWORK.HLP
+NOTEPAD.HLP
+OLE.HLP
+POWER.HLP
+progman.hlp
+REGEDIT.HLP
+REGEDITV.HLP
+RNA.HLP
+SERVER.CNT
+SERVER.HLP
+SL.HLP
+TELEPHON.HLP
+WINCHAT.CNT
+windows.cnt
+windows.hlp
+winfile.hlp
+winhelp.hlp
+WINPOPUP.CNT
+[del.old.VxDs]
+vcd.386
+vdmad.386
+vpicd.386
+vdd.386
+vflatd.386
+dispenum.386
+mach8.386
+mach32.386
+cirrus.386
+cpq.386
+s3.386
+tseng.386
+xga.386
+ios.386
+dbkvssd.386
+socketsv.386
+PCCard.386
+msmpu401.386
+msopl.386
+mmdevldr.386
+msmpu401.386
+VASPID.386
+[del.ttfonts]
+mscon.ttf
+[del.opt]
+386MAX.VXD
+40291730.WPD
+40293930.WPD
+8514.DRV
+8514FIX.FON
+8514OEM.FON
+8514SYS.FON
+APP850.FON
+ARIALB.FON
+BANINST.386
+BLUEMAX.VXD
+BP1CP2.PCM
+CAN_ADF.EXE
+CANON10E.DRV
+CANON130.DRV
+CANON330.DRV
+CGA.2GR
+CGA40850.FON
+CGA40WOA.FON
+CGA80850.FON
+CGA80WOA.FON
+CGALOGO.LGO
+CGALOGO.RLE
+CIT24US.DRV
+CIT9US.DRV
+CITOH.DRV
+COMM.DRV
+CONTROL.SRC
+COURB.FON
+COURE.FON
+COURF.FON
+CPWIN386.CPL
+DD1CP1.PCM
+DEC1150.WPD
+DEC2150.WPD
+DEC2250.WPD
+DEC3250.WPD
+DECCOLOR.WPD
+DECLPS20.WPD
+DECNB.386
+DECNET.386
+DICONIX.DRV
+DM309.DRV
+DMCOLOR.DLL
+DOSAPP.FON
+EGA.3GR
+EGA.DRV
+EGA.SYS
+EGA40850.FON
+EGA40WOA.FON
+EGA80850.FON
+EGA80WOA.FON
+EGACOLOR.2GR
+EGAFIX.FON
+EGAHIBW.DRV
+EGALOGO.LGO
+EGALOGO.RLE
+EGAMONO.2GR
+EGAMONO.DRV
+EGAMONO.LGO
+EGAMONO.RLE
+EGAOEM.FON
+EGASYS.FON
+EMM386.EXE
+EPL75523.WPD
+EPSON24.DRV
+EPSON9.DRV
+ESCP2.DRV
+EXECJET.DRV
+FINSTALL.DLL
+FINSTALL.HLP
+FUJI24.DRV
+FUJI9.DRV
+GENDRV.DLL
+HERC.3GR
+HERC850.FON
+HERCLOGO.LGO
+HERCLOGO.RLE
+HERCULES.2GR
+HERCULES.DRV
+HERCWOA.FON
+HERMES_1.WPD
+HERMES_2.WPD
+HIMEM.SYS
+HP_3D522.WPD
+HP_3P522.WPD
+HPDSKJET.DRV
+HPEBIOS.386
+HPELI523.WPD
+HPIID522.WPD
+HPIII522.WPD
+HPIIP522.WPD
+HPMOUSE.DRV
+HPPCL.DRV
+HPPCL5A.DRV
+HPPCL5A.HLP
+HPPCL5MS.DRV
+HPPCL5OP.HLP
+HPPLOT.DRV
+HPSYSTEM.DRV
+IBM17521.WPD
+IBM39521.WPD
+IBM4019.DRV
+IBM5204.DRV
+IBMCOLOR.DRV
+IPX.OBJ
+IPXODI.COM
+KBDBE.DLL
+KBDCA.DLL
+KBDDA.DLL
+KBDDV.DLL
+KBDFC.DLL
+KBDFI.DLL
+KBDFR.DLL
+KBDGR.DLL
+KBDHP.DRV
+KBDIC.DLL
+KBDIT.DLL
+KBDLA.DLL
+KBDMOUSE.DRV
+KBDNE.DLL
+KBDNO.DLL
+KBDPO.DLL
+KBDSF.DLL
+KBDSG.DLL
+KBDSP.DLL
+KBDSW.DLL
+KBDUK.DLL
+KBDUS.DLL
+KBDUSX.DLL
+KEYBOARD.DRV
+KRNL386.EXE
+L100_425.WPD
+L200230&.WPD
+L300_471.WPD
+L300_493.WPD
+L330_52&.WPD
+L500_493.WPD
+L530_52&.WPD
+L630_52&.WPD
+LANGDUT.DLL
+LANGENG.DLL
+LANGFRN.DLL
+LANGGER.DLL
+LANGSCA.DLL
+LANGSPA.DLL
+LANMAN.DRV
+LANMAN.HLP
+LANMAN10.386
+LBPII.DRV
+LBPIII.DRV
+LMOUSE.COM
+LMOUSE.DRV
+LSL.COM
+LVMD.386
+MCICDA.DRV
+MMTLHI.DRV
+MMTLLO.DRV
+MOUSE.DRV
+MOUSEHP.COM
+MOUSEHP.SYS
+MPU401.DRV
+MSADLIB.DRV
+MSC3BC2.DRV
+MSCMOUSE.DRV
+MSCVMD.386
+MSNET.DRV
+MT_TI101.WPD
+N2090522.WPD
+N2290520.WPD
+N2990523.WPD
+N890_470.WPD
+N890X505.WPD
+NCM40519.WPD
+NCM80519.WPD
+NEC24PIN.DRV
+NETAPI20.DLL
+NETWARE.DRV
+NETWARE.HLP
+NETX.COM
+NOMOUSE.DRV
+NWPOPUP.EXE
+O5241503.WPD
+O5242503.WPD
+OKI24.DRV
+OKI9.DRV
+OKI9IBM.DRV
+OL840518.WPD
+OLIBW.DRV
+OLIGRAB.2GR
+OLIVETI1.WPD
+OLIVETI2.WPD
+P4455514.WPD
+PAINTJET.DRV
+PANSON24.DRV
+PANSON9.DRV
+PCSA.DRV
+PG306.DRV
+PHIIPX.WPD
+PLASMA.3GR
+PLASMA.DRV
+PMSPL20.DLL
+POWER.DRV
+POWER.HLP
+PROPRINT.DRV
+PROPRN24.DRV
+PS1.DRV
+PSCRIPT.DRV
+PSCRIPT.HLP
+Q2200510.WPD
+Q820_517.WPD
+QWIII.DRV
+RAMDRIVE.SYS
+SEIKO_04.WPD
+SEIKO_14.WPD
+SERIFB.FON
+SERIFE.FON
+SERIFF.FON
+SF4019.EXE
+SFINST.EXE
+SL.DLL
+SL.HLP
+SMALLB.FON
+SMALLE.FON
+SMALLF.FON
+SMARTDRV.EXE
+SNDBLST.DRV
+SNDBLST2.DRV
+SSERIFB.FON
+SSERIFE.FON
+SSERIFF.FON
+SUPERVGA.DRV
+SYMBOLB.FON
+SYMBOLE.FON
+SYMBOLF.FON
+SYSTEM.DRV
+SYSTEM.SRC
+TBMI2.COM
+TESTPS.TXT
+THINKJET.DRV
+TI850.DRV
+TIGA.DRV
+TIGAWIN.RLM
+TIM17521.WPD
+TIM35521.WPD
+TIMESB.FON
+TKPHZR21.WPD
+TKPHZR31.WPD
+TOSHIBA.DRV
+TRIUMPH1.WPD
+TRIUMPH2.WPD
+TTY.DRV
+TTY.HLP
+U9415470.WPD
+UNIDRV.DLL
+UNIDRV.HLP
+V7VDD.386
+V7VGA.3GR
+V7VGA.DRV
+VADLIBD.386
+VDD8514.386
+VDDCGA.386
+VDDCT441.386
+VDDEGA.386
+VDDHERC.386
+VDDTIGA.386
+VDDVGA30.386
+VDDXGA.386
+VGA.3GR
+VGA.DRV
+VGA30.3GR
+VGA850.FON
+VGA860.FON
+VGA861.FON
+VGA863.FON
+VGA865.FON
+VGACOLOR.2GR
+VGADIB.3GR
+VGAFIX.FON
+VGALOGO.LGO
+VGALOGO.RLE
+VGAMONO.2GR
+VGAMONO.DRV
+VGAOEM.FON
+VGASYS.FON
+VIPX.386
+VNETWARE.386
+VPOWERD.386
+VSBD.386
+VTDAPI.386
+WIN.SRC
+WIN386.EXE
+WIN386.PS2
+WINDOWS.LOD
+WINOA386.MOD
+WINPOPUP.EXE
+WINPOPUP.HLP
+XGA.DRV
+XLAT850.BIN
+XLAT860.BIN
+XLAT861.BIN
+XLAT863.BIN
+XLAT865.BIN
+NETWATCH.EXE
+[Strings]
+KEY_OPTIONAL   = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+MAIN_DESC        = "Main"
+Setup2_DESC      = "Setup"
+MSTools_DESC     = "Microsoft Tools"  
+Undelete_DESC    = "Undelete"
+PBNavigator_DESC = "Navigator" 
+Setup_DESC       = "Windows Setup"
+Setup_WFW311    = "Windows Setup"
+NetWatch_DESC   = "Net Watcher"
+LogOnOFF_DESC   = "Log On/Off"

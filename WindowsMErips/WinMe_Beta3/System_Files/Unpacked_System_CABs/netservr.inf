@@ -1,0 +1,223 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+Class=NetService
+ClassGUID={4d36e974-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=03/29/2000
+[CLassInstall]
+AddReg=NetServerReg
+ClassOrder=CLASS_ORDER_NET
+[NetServerReg]
+HKR,,,,%V_CLASSNAME%
+HKR,,Installer,,"netdi.dll"
+HKR,,Icon,,-8
+HKR,,NoUseClass,,1
+[BaseWinOptions]
+VSERVER_BASE
+[Manufacturer]
+%V_MS%=MS
+[MS]
+%VSERVER.DeviceDesc%= VSERVER.ndi, VSERVER    
+%NWSERVER.DeviceDesc%= NWSERVER.ndi, NWSERVER 
+[ControlFlags]
+[VSERVER_BASE]
+CopyFiles=VSERVER_BASE.Sys
+[VSERVER_BASE.Sys]
+vserver.vxd
+msshrui.dll
+[VSERVER.ndi]
+AddReg=VSERVER.ndi.reg
+DeviceID=VSERVER
+[VSERVER.ndi.reg]
+HKR,Ndi,DeviceID,,VSERVER
+HKR,Ndi\Interfaces,DefLower,,"vredir,netbios,ipxDHost"
+HKR,Ndi\Interfaces,LowerRange,,"vredir,netbios,ipxDHost"
+HKR,Ndi\Compatibility,ExcludeAll,,"NWSERVER"
+HKR,Ndi\Compatibility,RequireAll,,"VREDIR"
+HKR,Ndi\Install,,,"VSERVER.Install"
+HKR,Ndi\Remove,,,"VSERVER.Remove"
+HKR,Ndi\params\MaintainServerList,location,,"System\CurrentControlSet\Services\Vxd\VNETSUP"
+HKLM,System\CurrentControlSet\Services\Vxd\VNETSUP\Ndi\params\MaintainServerList,default,,2
+HKLM,System\CurrentControlSet\Services\Vxd\VNETSUP\Ndi\params\MaintainServerList,ParamDesc,,%VSERVER_PARAM_SRVLIST%
+HKLM,System\CurrentControlSet\Services\Vxd\VNETSUP\Ndi\params\MaintainServerList,type,,enum
+HKLM,System\CurrentControlSet\Services\Vxd\VNETSUP\Ndi\params\MaintainServerList\enum,2,,%VSERVER_PARAM_SRVLIST_AUTO%
+HKLM,System\CurrentControlSet\Services\Vxd\VNETSUP\Ndi\params\MaintainServerList\enum,1,,%VSERVER_PARAM_SRVLIST_ENABLED%
+HKLM,System\CurrentControlSet\Services\Vxd\VNETSUP\Ndi\params\MaintainServerList\enum,0,,%VSERVER_PARAM_SRVLIST_DISABLED%
+HKR,Ndi\params\LMAnnounce,location,,"System\CurrentControlSet\Services\Vxd\VNETSUP"
+HKLM,System\CurrentControlSet\Services\Vxd\VNETSUP\Ndi\params\LMAnnounce,default,,0
+HKLM,System\CurrentControlSet\Services\Vxd\VNETSUP\Ndi\params\LMAnnounce,ParamDesc,,%VSERVER_PARAM_LMANNOUNCE%
+HKLM,System\CurrentControlSet\Services\Vxd\VNETSUP\Ndi\params\LMAnnounce,type,,enum
+HKLM,System\CurrentControlSet\Services\Vxd\VNETSUP\Ndi\params\LMAnnounce\enum,1,,%VSERVER_PARAM_LMANNOUNCE_ENABLED%
+HKLM,System\CurrentControlSet\Services\Vxd\VNETSUP\Ndi\params\LMAnnounce\enum,0,,%VSERVER_PARAM_LMANNOUNCE_DISABLED%
+HKR,Ndi,HelpText,,%VSERVER_HELP%
+[VSERVER.Install]
+AddReg=VSERVER.AddReg,SERVER.AddReg,SERVER.AddReg.HKCU
+DelReg=SERVER.UpgradeDelReg
+CopyFiles=VSERVER.Files,SERVER.Files
+PerUserInstall = SERVER.pui
+[VSERVER.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,vserver.vxd
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\VSERVER",StaticVxD,,vserver.vxd
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\VSERVER",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\VSERVER",NetClean,1,1
+[VSERVER.Files]
+[VSERVER.Remove]
+DelReg=VSERVER.Rmv.DelReg, SERVER.DelReg
+[VSERVER.Rmv.DelReg]
+HKLM,"System\CurrentControlSet\Services\VxD\VSERVER",StaticVxD
+[NWSERVER.ndi]
+AddReg=NWSERVER.ndi.reg
+DeviceID=NWSERVER
+[NWSERVER.ndi.reg]
+HKR,Ndi,DeviceID,,NWSERVER
+HKR,Ndi\Interfaces,DefLower,,"nwredir"
+HKR,Ndi\Interfaces,LowerRange,,"nwredir"
+HKR,Ndi\Compatibility,ExcludeAll,,"VSERVER"
+HKR,Ndi\Compatibility,RequireAll,,"NWREDIR"
+HKR,Ndi\Install,,,"NWSERVER.Install"
+HKR,Ndi\Remove,,,"NWSERVER.Remove"
+HKR,Ndi\params\Use_Sap,location,,"SYSTEM\CurrentControlSet\Services\NcpServer\Parameters"
+HKLM,System\CurrentControlSet\Services\NcpServer\Parameters\Ndi\params\Use_Sap,default,,0
+HKLM,System\CurrentControlSet\Services\NcpServer\Parameters\Ndi\params\Use_Sap,ParamDesc,,%NWSERVER_PARAM_USE_SAP%
+HKLM,System\CurrentControlSet\Services\NcpServer\Parameters\Ndi\params\Use_Sap,type,,enum
+HKLM,System\CurrentControlSet\Services\NcpServer\Parameters\Ndi\params\Use_Sap\enum,1,,%NWSERVER_PARAM_USE_SAP_ENABLED%
+HKLM,System\CurrentControlSet\Services\NcpServer\Parameters\Ndi\params\Use_Sap\enum,0,,%NWSERVER_PARAM_USE_SAP_DISABLED%
+HKR,Ndi\params\BrowseMaster,location,,"SYSTEM\CurrentControlSet\Services\NcpServer\Parameters"
+HKLM,System\CurrentControlSet\Services\NcpServer\Parameters\Ndi\params\BrowseMaster,default,,1
+HKLM,System\CurrentControlSet\Services\NcpServer\Parameters\Ndi\params\BrowseMaster,ParamDesc,,%NWSERVER_PARAM_BROWSEMASTER%
+HKLM,System\CurrentControlSet\Services\NcpServer\Parameters\Ndi\params\BrowseMaster,type,,enum
+HKLM,System\CurrentControlSet\Services\NcpServer\Parameters\Ndi\params\BrowseMaster\enum,3,,%NWSERVER_PARAM_BROWSEMASTER_NOT_MASTER%
+HKLM,System\CurrentControlSet\Services\NcpServer\Parameters\Ndi\params\BrowseMaster\enum,2,,%NWSERVER_PARAM_BROWSEMASTER_PREF%
+HKLM,System\CurrentControlSet\Services\NcpServer\Parameters\Ndi\params\BrowseMaster\enum,1,,%NWSERVER_PARAM_BROWSEMASTER_ENABLED%
+HKLM,System\CurrentControlSet\Services\NcpServer\Parameters\Ndi\params\BrowseMaster\enum,0,,%NWSERVER_PARAM_BROWSEMASTER_DISABLED%
+HKR,Ndi,HelpText,,%NWSERVER_HELP%
+[NWSERVER.Install]
+AddReg=NWSERVER.AddReg,SERVER.AddReg,SERVER.AddReg.HKCU
+DelReg=SERVER.UpgradeDelReg
+CopyFiles=NWSERVER.Files,SERVER.Files,LOGIN.Files
+PerUserInstall = SERVER.pui
+[NWSERVER.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,nwserver.vxd
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWSERVER",StaticVxD,,nwserver.vxd
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWSERVER",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWSERVER",NetClean,1,1
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VNETSUP,StaticVxD,,"vnetsup.vxd"
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VNETSUP,Start,1,00
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VNETSUP,NetClean,1,1
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\FILESEC",StaticVxD,,filesec.vxd
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\FILESEC",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\FILESEC",NetClean,1,1
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWSP",StaticVxD,,nwsp.vxd
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWSP",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWSP",NetClean,1,1
+[NWSERVER.Files]
+nwserver.vxd
+vnetsup.vxd
+[LOGIN.Files]
+login.exe
+[NWSERVER.Remove]
+DelReg=NWSERVER.rmv.DelReg, SERVER.DelReg
+[NWSERVER.rmv.DelReg]
+HKLM,"System\CurrentControlSet\Services\VxD\NWSERVER",StaticVxD
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\FILESEC",StaticVxD
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWSP",StaticVxD
+HKLM,"Security\Provider",Platform_Type
+HKLM,"Security\Provider",Container
+HKLM,"Security\Provider",Address_Server
+HKLM,"Security\Provider",Address_Book
+HKLM,"Security\Provider",Pass_Through
+HKLM,"System\CurrentControlSet\Services\NcpServer"
+[SERVER.AddReg]
+HKCR,Directory\shellex\PropertySheetHandlers\MSSharing,,,"{3EFC0B01-F4AA-101A-8932-08002B327C2D}"
+HKCR,Drive\shellex\PropertySheetHandlers\MSSharing,,,"{3EFC0B01-F4AA-101A-8932-08002B327C2D}"
+HKCR,CLSID\{3EFC0B01-F4AA-101A-8932-08002B327C2D},,,"File Sharing"
+HKCR,CLSID\{3EFC0B01-F4AA-101A-8932-08002B327C2D}\InProcServer32,,,"msshrui.dll"
+HKCR,CLSID\{3EFC0B01-F4AA-101A-8932-08002B327C2D}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Network\SharingHandler,,,"msshrui.dll"
+HKCR,Printers\shellex\PropertySheetHandlers\PrintSharingHandler,,,"{5F354881-1D7E-101B-A9DE-00AA0033819A}"
+HKCR,CLSID\{5F354881-1D7E-101B-A9DE-00AA0033819A},,,"Print Sharing"
+HKCR,CLSID\{5F354881-1D7E-101B-A9DE-00AA0033819A}\InProcServer32,,,"msshrui.dll"
+HKCR,CLSID\{5F354881-1D7E-101B-A9DE-00AA0033819A}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Directory\shellex\CopyHookHandlers\ShareCopyHook,,,"{6DA1A220-65D0-101B-A657-9EB70524D8E7}"
+HKCR,CLSID\{6DA1A220-65D0-101B-A657-9EB70524D8E7},,,"Folder Copy Hook"
+HKCR,CLSID\{6DA1A220-65D0-101B-A657-9EB70524D8E7}\InProcServer32,,,"msshrui.dll"
+HKCR,CLSID\{6DA1A220-65D0-101B-A657-9EB70524D8E7}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Printers\shellex\CopyHookHandlers\PrintShareHook,,,"{F365CCA0-60E5-101B-A657-9EB70524D8E7}"
+HKCR,CLSID\{F365CCA0-60E5-101B-A657-9EB70524D8E7},,,"Printer Copy Hook"
+HKCR,CLSID\{F365CCA0-60E5-101B-A657-9EB70524D8E7}\InProcServer32,,,"msshrui.dll"
+HKCR,CLSID\{F365CCA0-60E5-101B-A657-9EB70524D8E7}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Directory\shellex\ContextMenuHandlers\SharingMenu,,,"{6D78EC20-5AA6-101B-8681-366FBD64CEB9}"
+HKCR,Drive\shellex\ContextMenuHandlers\SharingMenu,,,"{6D78EC20-5AA6-101B-8681-366FBD64CEB9}"
+HKCR,CLSID\{6D78EC20-5AA6-101B-8681-366FBD64CEB9},,,"File Sharing Menu Handlers"
+HKCR,CLSID\{6D78EC20-5AA6-101B-8681-366FBD64CEB9}\InProcServer32,,,"msshrui.dll"
+HKCR,CLSID\{6D78EC20-5AA6-101B-8681-366FBD64CEB9}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Printers\shellex\ContextMenuHandlers\SharingMenu,,,"{A57B9B40-5AA6-101B-8681-366FBD64CEB9}"
+HKCR,CLSID\{A57B9B40-5AA6-101B-8681-366FBD64CEB9},,,"Printer Sharing Menu Handlers"
+HKCR,CLSID\{A57B9B40-5AA6-101B-8681-366FBD64CEB9}\InProcServer32,,,"msshrui.dll"
+HKCR,CLSID\{A57B9B40-5AA6-101B-8681-366FBD64CEB9}\InProcServer32,ThreadingModel,,"Apartment"
+HKLM,Software\Microsoft\Windows\CurrentVersion\Policies\Network,HideSharePwds,1,01,00,00,00
+[SERVER.AddReg.HKCU]
+HKCU,"Control Panel\PowerCfg",CurrentPowerPolicy,2,"3"
+[SERVER.UpgradeDelReg]
+HKCR,Folder\shellex\PropertySheetHandlers\MSSharing
+HKCR,Folder\shellex\ContextMenuHandlers\SharingMenu
+[NetservrPerUser]
+AddReg = SERVER.AddReg.HKCU
+[SERVER.pui]
+GUID = "NetservrPerUser"
+DisplayName = %PUI_DESC_NETSERVR%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection NetservrPerUser 64 %17%\netservr.inf"
+[SERVER.DelReg]
+HKCR,Directory\shellex\PropertySheetHandlers\MSSharing
+HKCR,Drive\shellex\PropertySheetHandlers\MSSharing
+HKCR,CLSID\{3EFC0B01-F4AA-101A-8932-08002B327C2D}
+HKCR,Network\SharingHandler
+HKCR,Printers\shellex\PropertySheetHandlers\PrintSharingHandler
+HKCR,CLSID\{5F354881-1D7E-101B-A9DE-00AA0033819A}
+HKCR,Directory\shellex\CopyHookHandlers\ShareCopyHook
+HKCR,CLSID\{6DA1A220-65D0-101B-A657-9EB70524D8E7}
+HKCR,Printers\shellex\CopyHookHandlers\PrintShareHook
+HKCR,CLSID\{F365CCA0-60E5-101B-A657-9EB70524D8E7}
+HKCR,Directory\shellex\ContextMenuHandlers\SharingMenu
+HKCR,Drive\shellex\ContextMenuHandlers\SharingMenu
+HKCR,CLSID\{6D78EC20-5AA6-101B-8681-366FBD64CEB9}
+HKCR,Printers\shellex\ContextMenuHandlers\SharingMenu
+HKCR,CLSID\{A57B9B40-5AA6-101B-8681-366FBD64CEB9}
+HKLM,Software\Microsoft\Windows\CurrentVersion\Policies\Network,HideSharePwds
+[SERVER.Files]
+[DestinationDirs]
+SERVER.Files            = 11    
+VSERVER.Files           = 11    
+VSERVER_BASE.Sys        = 11    
+NWSERVER.Files          = 11    
+LOGIN.Files             = 10,NWSYSVOL\LOGIN 
+[strings]
+V_MS="Microsoft"
+V_CLASSNAME="Network Service"
+PUI_VERSION      ="4,90,1,2"
+PUI_DESC_NETSERVR="Windows Setup - Net Server"
+VSERVER.DeviceDesc="File and printer sharing for Microsoft Networks"
+NWSERVER.DeviceDesc="File and printer sharing for NetWare Networks"
+VSERVER_PARAM_SRVLIST="Browse Master"
+VSERVER_PARAM_SRVLIST_AUTO="Automatic"
+VSERVER_PARAM_SRVLIST_ENABLED="Enabled"
+VSERVER_PARAM_SRVLIST_DISABLED="Disabled"
+VSERVER_PARAM_LMANNOUNCE="LM Announce"
+VSERVER_PARAM_LMANNOUNCE_ENABLED="Yes"
+VSERVER_PARAM_LMANNOUNCE_DISABLED="No"
+NWSERVER_PARAM_USE_SAP="SAP Advertising"
+NWSERVER_PARAM_USE_SAP_ENABLED="Enabled"
+NWSERVER_PARAM_USE_SAP_DISABLED="Disabled"
+NWSERVER_PARAM_BROWSEMASTER="Workgroup Advertising"
+NWSERVER_PARAM_BROWSEMASTER_PREF="Enabled: Preferred Master"
+NWSERVER_PARAM_BROWSEMASTER_ENABLED="Enabled: May Be Master"
+NWSERVER_PARAM_BROWSEMASTER_NOT_MASTER="Enabled: Will Not Be Master"
+NWSERVER_PARAM_BROWSEMASTER_DISABLED="Disabled"
+VSERVER_HELP="File and print sharing for Microsoft networks gives you the ability to share your files or printers with Windows NT and Windows for Workgroups computers."
+NWSERVER_HELP="File and print sharing for NetWare networks gives you the ability to share your files or printers with NetWare computers."

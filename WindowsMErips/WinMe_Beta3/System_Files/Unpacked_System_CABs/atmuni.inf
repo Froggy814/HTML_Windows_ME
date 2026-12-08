@@ -1,0 +1,59 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=NetTrans
+provider=%V_MS%
+SetupClass=BASE
+DriverVer=03/29/2000
+[BaseWinOptions]
+ATMUNI_BASE
+[Manufacturer]
+%V_MS%=MS
+[MS]
+%ATMUNI.DeviceDesc%=   ATMUNI.ndi, ATMUNI
+[ControlFlags]
+[ATMUNI_BASE]
+CopyFiles=ATMUNI_BASE.Win, ATMUNI_BASE.Sys
+[ATMUNI_BASE.Win]
+atmadm.exe
+[ATMUNI_BASE.Sys]
+atmuni.sys
+[ATMUNI.ndi]
+AddReg=ATMUNI.ndi.reg
+DeviceID=ATMUNI
+MaxInstance=8
+[ATMUNI.ndi.reg]
+HKR,Ndi,DeviceID,,ATMUNI
+HKR,Ndi,MaxInstance,,8
+HKR,NDIS,LogDriverName,,ATMUNI
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"Nothing"
+HKR,Ndi\Interfaces,DefLower,,"ndisatm"
+HKR,Ndi\Interfaces,UpperRange,,"Nothing"
+HKR,Ndi\Interfaces,LowerRange,,"ndisatm"
+HKR,Ndi\Install,,,"ATMUNI.Install"
+HKR,Ndi\Remove,,,"ATMUNI.Remove"
+HKR,Ndi,HelpText,,%ATMUNI_HELP%
+[ATMUNI.Install]
+AddReg=ATMUNI.AddReg
+CopyFiles=ATMUNI.CopyFiles.sys, ATMUNI.CopyFiles.exe
+[ATMUNI.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,ATMUNI.SYS
+[ATMUNI.CopyFiles.sys]
+[ATMUNI.CopyFiles.exe]
+[ATMUNI.Remove]
+AddReg=ATMUNI.Rmv.AddReg
+[ATMUNI.Rmv.AddReg]
+[DestinationDirs]
+DefaultDestDir = 11
+ATMUNI.CopyFiles.sys = 11
+ATMUNI.CopyFiles.exe = 25
+ATMUNI_BASE.Sys = 11
+ATMUNI_BASE.Win = 25
+[strings]
+V_MS="Microsoft"
+V_CLASSNAME="Network Protocol"
+ATMUNI.DeviceDesc="ATM Call Manager"
+ATMUNI_HELP="The ATM Call Manager implements the ATM User Network Interface signalling protocol for communicating with an ATM switch via an NDIS 5 miniport."

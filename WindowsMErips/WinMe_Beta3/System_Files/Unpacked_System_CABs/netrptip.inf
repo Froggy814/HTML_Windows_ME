@@ -1,0 +1,66 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=Net
+provider=%V_MS%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_RPTI%=RPTI
+[RPTI]
+%RPT5000.DeviceDesc%=*RPT5000.ndi, PCI\VEN_4A14&DEV_5000
+[*RPT5000.ndi]
+AddReg=*RPT5000.ndi.reg,ne2000.ndi.reg,Clone.params.reg
+[*RPT5000.ndi.reg]
+HKR,Ndi,DeviceID,,"*RPT5000"
+[ne2000.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,rpci.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"PCINT"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"PCIND$"
+HKR,NDIS\NDIS2,FileName,,"pcind.dos"
+HKR,NDIS\ODI,DriverName,,"pciodi"
+HKR,NDIS\ODI,FileName,,"pciodi.com"
+HKR,Ndi\Interfaces,DefUpper,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis2,ndis3,odi"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"ne2000.ndis3"
+[ne2000.ndis3]
+CopyFiles=ne2000.ndis3.CopyFiles
+[ne2000.ndis3.CopyFiles]
+rpci.sys,,,2
+[NE2000.ndis2]
+CopyFiles=ne2000.ndis2.CopyFiles
+[ne2000.ndis2.CopyFiles]
+pcind.dos
+[NE2000.odi]
+CopyFiles=ne2000.odi.CopyFiles
+[ne2000.odi.CopyFiles]
+pciodi.com
+[Clone.params.reg]
+HKR,,InterruptNumber,1,04,00,00,00
+HKR,,IOBaseAddress,1,02,00,00,00
+HKR,NDI\params\InterruptNumber,resc,1,04,00,00,00
+HKR,Ndi\params\interruptNumber,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\InterruptNumber,flag,1,60,00,00,00
+HKR,NDI\params\IOBaseAddress,resc,1,02,00,00,00
+HKR,NDI\params\IOBaseAddress,ParamDesc,,"I/O Base Address"
+HKR,NDI\params\IOBaseAddress,flag,1,20,00,00,00
+HKR,NDI\params\Interrupt,resc,1,04,00,00,00
+HKR,Ndi\params\interrupt,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\Interrupt,flag,1,10,00,00,00
+HKR,NDI\params\IOBase,resc,1,02,00,00,00
+HKR,NDI\params\IOBase,ParamDesc,,"I/O Base Address"
+HKR,NDI\params\IOBase,flag,1,10,00,00,00
+[DestinationDirs]
+DefaultDestDir		    =11 
+ne2000.ndis3.CopyFiles	    =11
+ne2000.ndis2.CopyFiles	    =26 
+ne2000.odi.CopyFiles	    =26
+[strings]
+V_MS="Microsoft"
+V_RPTI="RPTI"
+RPT5000.DeviceDesc="RPTI PCI Ethernet Adapter"

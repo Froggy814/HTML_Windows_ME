@@ -1,0 +1,167 @@
+<HTML>
+<HEAD>
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+<TITLE>Windows Millennium Edition Tour</TITLE>
+<META NAME="KEYWORDS" CONTENT="tour; Tour; Windows Millennium Edition tour; tour of Windows Millennium Edition;">
+<META NAME="DESCRIPTION" CONTENT="Take a brief tour of Windows Millennium Edition">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+
+<LINK ID="STYLESHEET_REF1" HREF="css/tour.css" REL="stylesheet" TYPE="TEXT/CSS">
+<LINK ID="STYLESHEET_REF1" HREF="css/nav.css" REL="stylesheet" TYPE="TEXT/CSS">
+
+<SCRIPT LANGUAGE="JavaScript" SRC="css/key.js">
+</SCRIPT>
+
+<SCRIPT ID=clientEventHandlersJS LANGUAGE=javascript>
+<!--
+
+function document_onkeypress() {
+top.HandleKeys(window.event.keyCode,window.event.shiftKey,window.event.altKey,window.event.ctrlKey)
+
+}
+
+//-->
+</SCRIPT>
+
+<SCRIPT LANGUAGE=javascript FOR=document EVENT=onkeypress>
+<!--
+ document_onkeypress()
+//-->
+</SCRIPT>
+
+
+<SCRIPT LANGUAGE = "javascript">
+function winclose()
+{
+	parent.parent.close();	
+}
+
+
+function whatnew()
+{  
+   var frm = parent.parent.frames;
+   frm.menu.location ="wh_menu.htm";   
+   frm.content.location="wh_infra.htm"      
+}   
+
+function getwork_done()
+{
+   var frm = parent.parent.frames;      
+   frm.menu.location ="ge_menu.htm";
+   frm.content.location="ge_infra.htm";    
+  
+}   
+
+
+function entermulti()
+{ 
+   var frm = parent.parent.frames;
+   frm.menu.location ="en_menu.htm";
+   frm.content.location="en_infra.htm"; 
+}   
+
+function internet_network()
+{
+   var frm = parent.parent.frames;
+   frm.menu.location ="in_menu.htm";
+   frm.content.location="in_infra.htm"; 
+   
+}   
+
+function ge_selnvths()
+{
+	document.all.GETS2.className="ge-nitem";
+}
+
+function itemfocus(){
+	if(parent.parent.toplogo.document.readyState == 'complete' && parent.parent.menu.document.readyState == 'complete' && parent.cont.document.readyState == 'complete'){
+		parent.parent.menu.document.all.GEMN3.focus();
+	}else{
+		setTimeout('itemfocus()',0);
+	}
+}
+
+
+
+</SCRIPT>
+
+</HEAD>
+
+<BODY CLASS="navmargin" onLoad="ge_selnvths();itemfocus();" TABINDEX="-1">
+
+<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" ALIGN="left" VALIGN="top" CLASS="navmargin" WIDTH="100%" HEIGHT="40">
+<TR>      	
+	<TD HEIGHT="100%" COLSPAN="0">
+	<IMG ALT="Rule" BORDER="0" HEIGHT="100%" WIDTH="1">	
+	</TD>
+	
+	<TD ID="GETS1" CLASS="navitem" WIDTH="25%" VALIGN="middle" ALIGN="center" COLSPAN="1" onClick="whatnew();" onkeypress="if(event.keyCode==13) whatnew();" onmouseover="navitemover(this)" onmouseout="navitemout(this)" TABINDEX="6">
+			<U>W</U>hat's<BR>New				
+	</TD>
+	
+	<TD HEIGHT="100%" COLSPAN="0">
+	<IMG ALT="Rule" BORDER="0" HEIGHT="100%" WIDTH="1">	
+	</TD>
+	
+	
+	<TD ID="GETS2" CLASS="navitem" WIDTH="25%" VALIGN="middle" ALIGN="center" COLSPAN="1" onClick="getwork_done();"  onkeypress="if(event.keyCode==13) getwork_done();" onmouseover="navitemover(this)" onmouseout="navitemout(this)" TABINDEX="1">
+			<U>G</U>etting Your<BR>Work Done				
+	</TD>	
+	
+	<TD HEIGHT="100%" COLSPAN="0">
+	<IMG ALT="Rule" BORDER="0" HEIGHT="100%" WIDTH="1">	
+	</TD>
+		
+	<TD ID="GETS3" CLASS="navitem" WIDTH="25%" VALIGN="middle" ALIGN="center" COLSPAN="1" onClick="entermulti();" onkeypress="if(event.keyCode==13) entermulti();" onmouseover="navitemover(this)" onmouseout="navitemout(this)" TABINDEX="4">
+				<U>E</U>ntertainment<BR>and Multimedia				
+	</TD>
+	
+	<TD HEIGHT="100%" COLSPAN="0">
+	<IMG ALT="Rule" BORDER="0" HEIGHT="100%" WIDTH="1">	
+	</TD>
+	
+	
+	<TD ID="GETS4" CLASS="navitem" WIDTH="25%" VALIGN="middle" ALIGN="center" COLSPAN="1" onClick="internet_network();" onkeypress="if(event.keyCode==13) internet_network();" onmouseover="navitemover(this)" onmouseout="navitemout(this)" TABINDEX="5">
+			<U>H</U>ome<BR>Networking				
+	</TD>		
+				
+</TR>
+</TABLE>	
+
+<BR CLEAR="all">
+
+<TABLE>
+<TR>
+	<TD WIDTH="50%" VALIGN="BOTTOM" HEIGHT="15px">         
+	</TD>  
+</TR
+
+<TR>
+<TD WIDTH="100%" ALIGN="left" TABINDEX="-1">
+<DIV CLASS="ge-maintitle">Getting Your Work Done</DIV>
+<DIV CLASS="ge-subtitle">
+Starting with the Start menu
+</DIV>
+</TD>
+</TR>
+</TABLE>
+
+<IFRAME SRC="ge_thest.htm" FRAMEBORDER="0" STYLE="width:100%;height:expression(offsetParent.offsetHeight - this.offsetTop - 2)" TABINDEX="3"> </IFRAME>
+
+</BODY>
+
+</HTML>
+
+ 
+
+
+
+
+
+
+ 
+
+

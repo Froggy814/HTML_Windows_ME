@@ -1,0 +1,205 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+    <title>out of box experience</title>
+    <LINK REL="stylesheet" TYPE="text/css" HREF="oobestyl.css">
+
+<script>
+function InitPositions() {
+  if(window.top.screen.width>800) {
+     tabl1.style.top= window.parent.L_NextStrTopPercent_Text;
+  } else {
+     tabl1.style.top=window.parent.L_ClickNextStrTopPercent800_Text;
+  }
+}
+</script>
+</head>
+
+<body TABINDEX=-1
+      onload="InitPositions(); window.parent.PID_LoadMe(); window.parent.Agent_Activate('ProductKey');"
+      onunload="window.parent.Agent_Deactivate();"
+      onclick="window.parent.PID_SetCorrectFocus();"
+  style="background-image: url(../images/watermrk.gif);background-color:white; background-position: bottom center;  background-repeat: no-repeat;">
+
+<table border=0 cellpadding=0 cellspacing=0 width=100% height=100%>
+<tr>
+<td ID=leftmargincell width=7%></td>
+<td ID=maincell class="text-primary">
+<br>
+<br>
+
+
+<span class="title"><ID id=pkey_s0>
+Is this a genuine copy of Microsoft Windows?</ID>
+</span>
+
+<br><br>
+
+<span class="text-primary"><ID id=pkey_s1>
+Microsoft Windows Millennium Edition comes with a product key. Its 25 letters and numbers uniquely distinguish your genuine Microsoft product from a pirated copy. Windows Millennium Edition will not work without your product key. You will find it within your computer's documentation.</ID>
+
+<br><br>
+<ID id=pkey_s2>In the boxes, please enter your product key. You do not need to enter <br>dashes ( - ) and your computer will capitalize the letters you enter.</ID>
+</span>
+<br><br>
+
+<table ID=PidBox DIR=ltr style="font-family:Courier New; FONT-SIZE: 16pt;">
+<tr>
+<td>
+<input style="ime-mode:disabled" id=pid1 type="text" size=5 maxlength=5 class=pid-box TABINDEX=1 name="edtProductKey" onkeydown="window.parent.ProductIDKeyDown();" onpropertychange="window.parent.ProductIDPropertyChange();"
+onkeypress="window.parent.ProductIDKeyPress();"
+onkeyup="window.parent.ProductIDKeyUp();" onfocus="window.parent.OnFocus();">
+</td><td>-</td><td>
+<input style="ime-mode:disabled" id=pid2 type="text" size=5 maxlength=5 class=pid-box TABINDEX=2 name="edtProductKey"  onkeydown="window.parent.ProductIDKeyDown();" onpropertychange="window.parent.ProductIDPropertyChange();"
+onkeypress="window.parent.ProductIDKeyPress();"
+onkeyup="window.parent.ProductIDKeyUp();" onfocus="window.parent.OnFocus();">
+</td><td>-</td><td>
+<input style="ime-mode:disabled" id=pid3 type="text" size=5 maxlength=5 class=pid-box TABINDEX=3  name="edtProductKey" onkeydown="window.parent.ProductIDKeyDown();" onpropertychange="window.parent.ProductIDPropertyChange();"
+onkeypress="window.parent.ProductIDKeyPress();"
+onkeyup="window.parent.ProductIDKeyUp();" onfocus="window.parent.OnFocus();">
+</td><td>-</td><td>
+<input style="ime-mode:disabled" id=pid4 type="text" size=5 maxlength=5 class=pid-box TABINDEX=4  name="edtProductKey" onkeydown="window.parent.ProductIDKeyDown();" onpropertychange="window.parent.ProductIDPropertyChange();"
+onkeypress="window.parent.ProductIDKeyPress();"
+onkeyup="window.parent.ProductIDKeyUp();" onfocus="window.parent.OnFocus();">
+</td><td>-</td><td>
+<input style="ime-mode:disabled" id=pid5 type="text" size=5 maxlength=5 class=pid-box TABINDEX=5  name="edtProductKey" onkeydown="window.parent.ProductIDKeyDown();" onpropertychange="window.parent.ProductIDPropertyChange();"
+onkeypress="window.parent.ProductIDKeyPress();"
+onkeyup="window.parent.ProductIDKeyUp();" onfocus="window.parent.OnFocus();">
+</td>
+</tr>
+<table>
+
+<br>
+<br>
+<br>
+    <table id="tableKeyboardHelper" DIR=ltr TABINDEX=-7 style="BACKGROUND-COLOR: silver; border:1px solid black; VISIBILITY: visible" cellpadding=2 onclick="window.parent.KeyboardHelperClick();" >
+        <tr><td colspan=9 align=middle>
+           <div ID=kbdhlptitle class="emphasis-lesser">Keyboard Helper</div>
+           </td>
+           <td colspan=3 align=right>
+                <button id=btn name="{BACKSPACE}" TABINDEX=-7 class="fontStyle"
+                  STYLE="WIDTH:85px; HEIGHT:32px;">
+                    <TABLE DIR=ltr border=0 cellpadding=0 cellspacing=0> <tr>
+                       <!-- do not localize Marlett symbol font -->
+                       <td style="position:relative;top:2px;left:-5px;font-family:Marlett;font-size:16pt;">w</td>
+                       <td ID=BackSpcTxt class=BackSpaceButton style="position:relative;top:2px;left:-7px;">BackSpace</td>
+                     </tr></table>
+                 </button>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <button id=btn name="B" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">B</button>
+            </td>
+            <td>
+                <button id=btn name="C" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">C</button>
+            </td>
+            <td>
+                <button id=btn name="D" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">D</button>
+            </td>
+            <td>
+                <button id=btn name="F" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">F</button>
+            </td>
+            <td>
+                <button id=btn name="G" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">G</button>
+            </td>
+            <td>
+                <button id=btn name="H" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">H</button>
+            </td>
+            <td>
+                <button id=btn name="J" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">J</button>
+            </td>
+            <td>
+                <button id=btn name="K" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">K</button>
+            </td>
+            <td>
+                <button id=btn name="M" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">M</button>
+            </td>
+            <td>
+                <button id=btn name="P" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">P</button>
+            </td>
+            <td>
+                <button id=btn name="Q" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">Q</button>
+            </td>
+            <td>
+                <button id=btn name="R" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">R</button>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <button id=btn name="T" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">T</button>
+            </td>
+            <td>
+                <button id=btn name="V" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">V</button>
+            </td>
+            <td>
+                <button id=btn name="W" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">W</button>
+            </td>
+            <td>
+                <button id=btn name="X" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">X</button>
+            </td>
+            <td>
+                <button id=btn name="Y" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">Y</button>
+            </td>
+            <td>
+                <button id=btn name="2" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">2</button>
+            </td>
+            <td>
+                <button id=btn name="3" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">3</button>
+            </td>
+            <td>
+                <button id=btn name="4" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">4</button>
+            </td>
+            <td>
+                <button id=btn name="6" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">6</button>
+            </td>
+            <td>
+                <button id=btn name="7" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">7</button>
+            </td>
+            <td>
+                <button id=btn name="8" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">8</button>
+            </td>
+            <td>
+                <button id=btn name="9" TABINDEX=-7 class="fontStyle" STYLE="WIDTH:32px; HEIGHT:32px; FONT-SIZE:16PT">9</button>
+            </td>
+        </tr>
+    </table>
+
+
+<br><br>
+
+<br><br>
+
+<table ID=tabl1 tabindex=-1 border=0 style="position:absolute; left:0%; top:87%"><tr><td class=ProdKeyMsgWidth></td><td>
+<span class="text-primary" class=ProdKeyMsgText><ID id=pkey_s4>After entering the product key, click </ID></span><span class="emphasis-lesser"><ID id=pkey_s5>Next</ID></span><span class="text-primary"><ID id=xx1>.</ID></span>
+</td></tr>
+</table>
+
+<!-- shown in debug mode only -->
+<BUTTON ID="btnSkip" class="buttons" TABINDEX=-1 style="visibility:hidden;position:absolute;top:90%;left:10%;z-index:999"> Debug Skip </BUTTON>
+
+<table border=0 class="buttonposition4">
+ <tr>
+  <td width=99%>
+  </td>
+  <td>
+   <BUTTON ID=placeholder1 class="buttons" TABINDEX=-1 style="visibility:hidden"> S<u>k</u>ip </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID=btnBack class="buttons" TABINDEX=8 ACCESSKEY="B"> <u>B</u>ack </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnNext" class="buttons" TABINDEX=9 ACCESSKEY="N"> <u>N</u>ext </BUTTON>
+  </td>
+ </tr>
+</table>
+
+</td>
+<td ID=rightmargincell width=7%>
+</td></tr>
+</table>
+
+</body>
+</html>
+

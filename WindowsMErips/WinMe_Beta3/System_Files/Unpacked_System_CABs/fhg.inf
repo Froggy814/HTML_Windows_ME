@@ -1,0 +1,49 @@
+[Version] 
+Signature   = "$Chicago$" 
+LayoutFile=layout.inf, layout1.inf, layout2.inf 
+SetupClass=BASE  
+[BaseWinOptions]  
+Installfhg  
+[Installfhg] 
+CopyFiles  = CopyFiles.DLL, CopyINF 
+DelFiles=Files.Clean 
+UpdateInis = UpdateInis.95, UpdateDMO.Ini 
+AddReg     = AddReg,AddReg.95,AddReg.NT, AddUninst, OCX.Register 
+DelReg     = Reg.Del 
+[DefaultInstall.NT] 
+CopyFiles  = CopyFiles.DLL, CopyINF 
+DelFiles=Files.Clean 
+RegisterOCXs     = OCX.Register 
+AddReg     = AddReg,AddReg.NT, AddUninst 
+DelReg     = Reg.Del 
+UpdateInis = UpdateDMO.Ini 
+[Uninstall] 
+DelFiles  = CopyFiles.DLL 
+UnRegisterOCXs     = OCX.Register 
+DelReg     = DelReg 
+UpdateInis = DelInis.95 
+[DestinationDirs] 
+CopyFiles.DLL        = 11  
+DefaultDestDir       = 11  
+Files.Clean    = 11 
+CopyINF    = 17 
+[UpdateInis.95]  
+[UpdateDMO.Ini]  
+[DelInis.95]  
+[AddUninst] 
+HKCR, "Software\Microsoft\Multimedia\Components\Installed\codec_fhg\Uninstall", "InstallFile",2, "%17%\fhg.inf" 
+HKCR, "Software\Microsoft\Multimedia\Components\Installed\codec_fhg\Uninstall", "InstallType",, "advinf" 
+[AddReg] 
+[AddReg.NT] 
+[AddReg.95] 
+[DelReg] 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\drivers.desc", "l3codeca.acm" 
+[Reg.Del] 
+[OCX.Register] 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPCodec_fhg_A",, "%11%\regsvr32 /s %11%\l3codeca.acm"  
+[CopyFiles.DLL] 
+l3codeca.acm,,,97 
+[CopyINF] 
+fhg.inf 
+[Files.Clean] 
+[Strings] 

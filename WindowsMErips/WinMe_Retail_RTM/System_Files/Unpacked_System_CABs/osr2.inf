@@ -1,0 +1,97 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[BaseWinOptions]
+OSRInstall
+SP1Clean
+USBClean
+UninstallClean
+CleanUp
+[OSRInstall]
+DelReg=OSR.delreg
+[SP1Clean]
+DelFiles = SP1.delfiles.inf, SP1.delfiles.sys
+DelReg   = SP1.delreg
+[USBClean]
+DelFiles = USB.delfiles.vmm, USB.delfiles.inf, USB.delfiles.sys
+DelReg   = USB.delreg
+[UninstallClean]
+DelReg   = Uninstall.delreg
+[CleanUp]
+DelReg = CleanUp.delreg
+UpdateInis = wmp.cleanup
+[wmp.cleanup]
+setup.ini, progman.groups,, "Accessories="%ENTER_DIR%""  
+setup.ini, Accessories,, """%WMP_LFN%""",,,
+[SP1.delfiles.inf]
+sp1unins.inf
+[SP1.delfiles.sys]
+sp1unins.exe
+[USB.delfiles.vmm]
+vmm.o20
+vmcpd.o20
+vtd.o20
+vxdldr.o20
+vpicd.o20
+vcond.o20
+vwin32.o20
+[USB.delfiles.inf]
+nodriver.o20
+[USB.delfiles.sys]
+winoa386.o20
+krnl386.o20
+spoolss.o20
+kernel32.o20
+conagent.o20
+redirect.o20
+[DestinationDirs]
+W95OSR.copy.win     = 25
+W95OSR.copy.hlp     = 18
+SP1.delfiles.inf    = 17
+SP1.delfiles.sys    = 11
+USB.delfiles.vmm    = 22
+USB.delfiles.inf    = 17
+USB.delfiles.sys    = 11
+[OSR.delreg]
+HKLM,%KEY_UPDATES%\UPD001
+HKLM,%KEY_UPDATES%\UPD002
+HKLM,%KEY_UPDATES%\UPD003
+HKLM,%KEY_UPDATES%\UPD004
+HKLM,%KEY_UPDATES%\UPD005
+HKLM,%KEY_UPDATES%\UPD006
+HKLM,%KEY_UPDATES%\UPD007
+HKLM,%KEY_UPDATES%\UPD008
+HKLM,%KEY_UPDATES%\UPD009
+HKLM,%KEY_UPDATES%\UPD010
+HKLM,%KEY_RUN%,"MSCSD"
+[SP1.delreg]
+HKLM,%KEY_UNINSTALL%\%SP1.Uninstall%
+[USB.delreg]
+HKLM,%KEY_UNINSTALL%\%USB.Uninstall%
+[Uninstall.delreg]
+HKLM,%KEY_UNINSTALL%\%IE3.Uninstall%
+HKLM,%KEY_UNINSTALL%\%PLUS.Uninstall%
+HKLM,%KEY_UNINSTALL%\%TASK.Uninstall%
+HKLM,%KEY_UNINSTALL%\%DCOM95.Uninstall%
+HKLM,%KEY_UNINSTALL%\%IntMusic.Uninstall%
+HKLM,%KEY_UNINSTALL%\%WSH.Uninstall%
+[CleanUp.delreg]
+HKLM,Enum\Root\IBMPCD
+HKLM,System\CurrentControlSet\Services\Class\IBMPCD
+[strings]
+KEY_UPDATES      = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\Updates"
+KEY_UNINSTALL    = "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"
+KEY_RUN          = "SOFTWARE\Microsoft\Windows\CurrentVersion\Run"
+USB.Uninstall      = "OSR21"
+SP1.Uninstall      = "SP1"
+IE3.Uninstall      = "InternetExplorer"
+PLUS.Uninstall     = "Plus!"
+TASK.Uninstall     = "SchedulingAgent"
+DCOM95.Uninstall   = "DCOM95"
+IntMusic.Uninstall = "Interactive Music"
+WSH.Uninstall      = "WindowsScriptingHost"
+WMP_LFN            = "Windows Media Player"
+QFE_Tool_Desc = "Update Information Tool"
+SYSTOOLS_DESC = "Accessories\System Tools"
+ENTER_DIR     = "Accessories\Entertainment"

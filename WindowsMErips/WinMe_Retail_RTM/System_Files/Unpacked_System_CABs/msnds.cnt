@@ -1,0 +1,20 @@
+:Base msnds.hlp
+:Title Microsoft Service for NetWare Directory Services
+1 The Microsoft Service for NDS: Introduction=msnds_1_@msnds.hlp>view
+1 The Microsoft Service for NDS: The Basics=msnds_2_@msnds.hlp>view
+1 The Microsoft Service for NDS: The Issues=msnds_3_@msnds.hlp>view
+1 Installing Microsoft Service for NDS
+2 Installing Microsoft Service for NDS=msnds_5_@msnds.hlp>view
+2 Automated Installation of Windows 95 with Service for NDS=msnds_7_@msnds.hlp>view
+2 Server-Based Setup with Service for NDS=msnds_9_@msnds.hlp>view
+2 Removing Microsoft Service for NDS=msnds_11_@msnds.hlp>view
+1 Configuration information
+2 Configuring Microsoft Service for NDS=msnds_12_@msnds.hlp>view
+2 Configuring the Default Context=msnds_14_@msnds.hlp>view
+2 New User Profile Location=msnds_15_@msnds.hlp>view
+2 New Location for System Policies=msnds_17_@msnds.hlp>view
+2 New System Policies=msnds_19_@msnds.hlp>view
+2 Setting Up Point and Print with Service for NDS=msnds_21_@msnds.hlp>view
+1 Running Windows 95 with Microsoft Service for NDS
+2 Running Windows 95 with Service for NDS=msnds_23_@msnds.hlp>view
+2 Viewing Information About Your Connections=msnds_25_@msnds.hlp>view

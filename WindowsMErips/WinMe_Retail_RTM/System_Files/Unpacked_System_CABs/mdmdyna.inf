@@ -1,0 +1,207 @@
+[Version]
+Signature="$CHICAGO$"
+Class=Modem
+ClassGUID={4D36E96D-E325-11CE-BFC1-08002BE10318}
+Provider=%MS%
+DriverVer=06/08/2000, 5.00.2167.1
+[Manufacturer]
+%Mfg% = Models
+[ControlFlags]
+ExcludeFromSelect=SERENUM\ASU2000 
+[Models]
+%Modem20PnP%= Modem20,SERENUM\ASU2000 
+%Modem20HDLC_PPP_64KPnP%= Modem20HDLC_PPP_64,MODEM201,SERENUM\ASU2000 	
+%Modem20HDLC_PPP_56KPnP%= Modem20HDLC_PPP_56,MODEM202,SERENUM\ASU2000 	
+%Modem20HDLC_PPP_128PnP%= Modem20HDLC_PPP_128,MODEM203,SERENUM\ASU2000 	
+%Modem20ISDNV120_64PnP%=  Modem20ISDNV120_64,MODEM204,SERENUM\ASU2000 	
+%Modem20ISDNV120_56PnP%= Modem20ISDNV120_56,MODEM205,SERENUM\ASU2000 	
+%Modem20ISDNX75_64PnP%= Modem20ISDNX75_64,MODEM206,SERENUM\ASU2000 	
+%Modem20Modem20ISDNX75_T_7PnP%= Modem20ISDNX75_T_7,MODEM207,SERENUM\ASU2000 	
+%Modem20ISDNV110_1DOT2PnP%= Modem20ISDNV110_1DOT2,MODEM208,SERENUM\ASU2000 	
+%Modem20ISDNV110_2DOT4PnP%= Modem20ISDNV110_2DOT4,MODEM209,SERENUM\ASU2000 	
+%Modem20ISDNV110_4DOT8PnP%= Modem20ISDNV110_4DOT8,MODEM2010,SERENUM\ASU2000 	
+%Modem20ISDNV110_9DOT6PnP%= Modem20ISDNV110_9DOT6,MODEM2011,SERENUM\ASU2000 	
+%Modem20ISDNV110_19DOT2PnP%= Modem20ISDNV110_19DOT2,MODEM2012,SERENUM\ASU2000 	
+%Modem20ISDNV110_38DOT4PnP%= Modem20ISDNV110_38DOT4,MODEM2013,SERENUM\ASU2000 	
+[Modem20]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,Modem20.AddReg,External,ISDN,ISDN.RESP
+[Modem20HDLC_PPP_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,Modem20.AddReg,External,ISDN,ISDN.RESP,Modem20HDLC_PPP_64K
+[Modem20HDLC_PPP_56]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,Modem20.AddReg,External,ISDN,ISDN.RESP,Modem20HDLC_PPP_56K
+[Modem20HDLC_PPP_128]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,Modem20.AddReg,External,ISDN,ISDN.RESP,Modem20HDLC_PPP_64K
+[Modem20ISDNV120_64]
+AddReg=All,Modem20.AddReg,External,ISDN,ISDN.RESP,Modem20ISDNV120_64K
+DriverVer=06/08/2000
+[Modem20ISDNV120_56]
+AddReg=All,Modem20.AddReg,External,ISDN,ISDN.RESP,Modem20HDLC_PPP_56K
+DriverVer=06/08/2000
+[Modem20ISDNX75_64]
+AddReg=All,Modem20.AddReg,External,ISDN,ISDN.RESP,Modem20ISDNX75_64K
+DriverVer=06/08/2000
+[Modem20ISDNX75_T_7]
+AddReg=All,Modem20.AddReg,External,ISDN,ISDN.RESP,Modem20ISDNX75_T_70
+DriverVer=06/08/2000
+[Modem20ISDNV110_1DOT2]
+AddReg=All,Modem20.AddReg,External,ISDN,ISDN.RESP,Modem20ISDNV110_1DOT2K
+DriverVer=06/08/2000
+[Modem20ISDNV110_2DOT4]
+AddReg=All,Modem20.AddReg,External,ISDN,ISDN.RESP,Modem20ISDNV110_2DOT4K
+DriverVer=06/08/2000
+[Modem20ISDNV110_4DOT8]
+AddReg=All,Modem20.AddReg,External,ISDN,ISDN.RESP,Modem20ISDNV110_4DOT8K
+DriverVer=06/08/2000
+[Modem20ISDNV110_9DOT6]
+AddReg=All,Modem20.AddReg,External,ISDN,ISDN.RESP,Modem20ISDNV110_9DOT6K
+DriverVer=06/08/2000
+[Modem20ISDNV110_19DOT2]
+AddReg=All,Modem20.AddReg,External,ISDN,ISDN.RESP,Modem20ISDNV110_19DOT2K
+DriverVer=06/08/2000
+[Modem20ISDNV110_38DOT4]
+AddReg=All,Modem20.AddReg,External,ISDN,ISDN.RESP,Modem20ISDNV110_38DOT4K
+DriverVer=06/08/2000
+[Modem20HDLC_PPP_64K]
+HKR,Init,1,,"ATV1E0X1&AB&AP1&C1&D2%S0<cr>"
+HKR,Init,2,,"ATB4&E0<cr>"
+[Modem20HDLC_PPP_56K]
+HKR,Init,1,,"ATV1E0X1&AB&AP1&C1&D2%S0<cr>"
+HKR,Init,2,,"ATB4&E1<cr>"
+[Modem20HDLC_PPP_128K]
+HKR,Init,1,,"ATV1E0X1&AB&AP1&C1&D2%S0<cr>"
+HKR,Init,2,,"ATB41<cr>"
+[Modem20ISDNV120_64K]
+HKR,Init,1,,"ATV1E0X1&AB&AP1&C1&D2%S0<cr>"
+HKR,Init,2,,"ATB20&E0<cr>"
+[Modem20ISDNV120_56K]
+HKR,Init,1,,"ATV1E0X1&AB&AP1&C1&D2%S0<cr>"
+HKR,Init,2,,"ATB20&E1<cr>"
+[Modem20ISDNX75_64K]
+HKR,Init,1,,"ATV1E0X1&AB&AP1&C1&D2%S0<cr>"
+HKR,Init,2,,"ATB3<cr>"
+[Modem20ISDNX75_T_70]
+HKR,Init,1,,"ATV1E0X1&AB&AP1&C1&D2%S0<cr>"
+HKR,Init,2,,"ATB31<cr>"
+[Modem20ISDNV110_1DOT2K]
+HKR,Init,1,,"ATV1E0X1&AB&AP1&C1&D2%S0<cr>"
+HKR,Init,2,,"ATB11<cr>"
+[Modem20ISDNV110_2DOT4K]
+HKR,Init,1,,"ATV1E0X1&AB&AP1&C1&D2%S0<cr>"
+HKR,Init,2,,"ATB12<cr>"
+[Modem20ISDNV110_4DOT8K]
+HKR,Init,1,,"ATV1E0X1&AB&AP1&C1&D2%S0<cr>"
+HKR,Init,2,,"ATB13<cr>"
+[Modem20ISDNV110_9DOT6K]
+HKR,Init,1,,"ATV1E0X1&AB&AP1&C1&D2%S0<cr>"
+HKR,Init,2,,"ATB14<cr>"
+[Modem20ISDNV110_19DOT2K]
+HKR,Init,1,,"ATV1E0X1&AB&AP1&C1&D2%S0<cr>"
+HKR,Init,2,,"ATB15<cr>"
+[Modem20ISDNV110_38DOT4K]
+HKR,Init,1,,"ATV1E0X1&AB&AP1&C1&D2%S0<cr>"
+HKR,Init,2,,"ATB16<cr>"
+[Modem20.AddReg]
+HKR,,Properties,1,00,01,00,00,FF,00,00,00,5A,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,F4,01,00,00,C2,01,00
+HKR,Init,2,,"AT&FV1E0X1&AB&AP0&C1&D2%%S0S0=0<cr>"
+HKR,Monitor,1,,"ATS0=0<cr>"
+HKR,Monitor,2,,"None"
+HKR,Hangup,1,,"ATH0<cr>"
+HKR,Answer,1,,"ATA<cr>"
+HKR,,Reset,,"ATZ<cr>"
+HKR,Settings,Prefix,,"AT"
+HKR,Settings,Terminator,,"<cr>"
+HKR,Settings,DialPrefix,,"D"
+HKR,Settings,DialSuffix,,""
+HKR,Settings,FlowControl_Off,,"&K0"
+HKR,Settings,FlowControl_Hard,,"&K3"
+HKR,Settings,FlowControl_Soft,,"&K4"
+HKR,Settings,Tone,,"T"
+HKR,Settings,CallSetupFailTimer,,"S7=<#>"
+HKR,Settings,InactivityTimeout,,"S30=<#>"
+[Strings]
+MS="Microsoft"
+Mfg="Dynalink"
+Modem20HDLC_PPP_56KPnP="Dynalink IS128AE+ PPP 56"
+Modem20HDLC_PPP_64KPnP="Dynalink IS128AE+ PPP 64"
+Modem20HDLC_PPP_128PnP= "Dynalink IS128AE+PPP 128"
+Modem20ISDNV120_64PnP=  "Dynalink IS128AE+ V120 64"
+Modem20ISDNV120_56PnP= "Dynalink IS128AE+ V120 56"
+Modem20ISDNX75_64PnP= "Dynalink IS128AE+ X75 64"
+Modem20Modem20ISDNX75_T_7PnP= "Dynalink IS128AE+ X75 T70"
+Modem20ISDNV110_1DOT2PnP= "Dynalink IS128AE+ V110 1200"
+Modem20ISDNV110_2DOT4PnP= "Dynalink IS128AE+ V110 2400"
+Modem20ISDNV110_4DOT8PnP= "Dynalink IS128AE+ V110 4800"
+Modem20ISDNV110_9DOT6PnP= "Dynalink IS128AE+ V110 9600"
+Modem20ISDNV110_19DOT2PnP= "Dynalink IS128AE+ V110 19200"
+Modem20ISDNV110_38DOT4PnP= "Dynalink IS128AE+ V110 38400"
+Modem20PnP="Dynalink IS128AE+ PnP"
+[EXTERNAL]
+HKR,,DeviceType,1,01
+[INTERNAL]
+HKR,,DeviceType,1,02
+[PCMCIA]
+HKR,,PortDriver,,Serial.vxd
+HKR,,Contention,,*vcd
+HKR,,DeviceType,1,03
+[All]
+HKR,,FriendlyDriver,,Unimodem.vxd
+HKR,,DevLoader,,*VCOMM
+HKR,,PortSubClass,1,02
+HKR,,ConfigDialog,,modemui.dll
+HKR,,InactivityScale,1,0a,00,00,00
+HKR,,EnumPropPages,,"modemui.dll,EnumPropPages"
+HKR,Init,1,,"AT<cr>"
+HKR,Responses,"<cr><lf>OK<cr><lf>",1,00,00,00,00,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>ERROR<cr><lf>",1,03,00,00,00,00,00,00,00,00,00
+[ISDN.RESP]
+HKR,Responses,"0<cr>",1,00,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"2<cr>",1,08,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"3<cr>",1,04,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"4<cr>",1,03,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"6<cr>",1,05,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"7<cr>",1,06,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"8<cr>",1,07,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"<cr><lf>NO DIALTONE<cr><lf>",	1,05,00,00,00,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT<cr><lf>",1,02,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"<cr><lf>RING<cr><lf>",1,08,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"<cr><lf>NO CARRIER<cr><lf>",1,04,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"<cr><lf>NO ANSWER<cr><lf>",1,07,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"<cr><lf>BUSY<cr><lf>",1,06,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"<cr><lf>CONNECT 1200<cr><lf>",1,02,00,B0,04,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 2400<cr><lf>",1,02,00,60,09,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 4800<cr><lf>",1,02,00,C0,12,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 9600<cr><lf>",1,02,00,80,25,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 19200<cr><lf>",1,02,00,00,4B,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 38400<cr><lf>",1,02,00,00,96,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 1200/V.110<cr><lf>",1,02,00,B0,04,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 2400/V.110<cr><lf>",1,02,00,60,09,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 4800/V.110<cr><lf>",1,02,00,C0,12,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 9600/V.110<cr><lf>",1,02,00,80,25,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 19200/V.110<cr><lf>",1,02,00,00,4B,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 38400/V.110<cr><lf>",1,02,00,00,96,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000<cr><lf>",1,02,00,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/HDLC<cr><lf>",1,02,00,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/X.75 TRANS.<cr><lf>",1,02,00,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/X.75 T.70NL<cr><lf>",1,02,00,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/X.75 EuroFT.<cr><lf>",1,02,00,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/V.120 ASYNC.<cr><lf>",1,02,00,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/V.120 SYNC.<cr><lf>",1,02,00,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/Async. To Sync. PPP<cr><lf>",1,02,00,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 56000/Async. To Sync. MLPPP<cr><lf>",1,02,00,C0,DA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 64000<cr><lf>",1,02,02,00,FA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 64000/HDLC<cr><lf>",1,02,00,00,FA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 64000/X.75 TRANS.<cr><lf>",1,02,00,00,FA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 64000/X.75 T.70NL<cr><lf>",1,02,00,00,FA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 64000/X.75 EuroFT.<cr><lf>",1,02,00,00,FA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 64000/V.120 ASYNC.<cr><lf>",1,02,00,00,FA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 64000/V.120 SYNC.<cr><lf>",1,02,00,00,FA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 64000/Async. To Sync. PPP<cr><lf>",1,02,00,00,FA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 64000/Async. To Sync. MLPPP<cr><lf>",1,02,00,00,FA,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 112000/Async. To Sync. MLPPP<cr><lf>",1,02,00,80,B5,01,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 128000/Async. To Sync. MLPPP<cr><lf>",1,02,00,00,F4,01,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 115200<cr><lf>",1,02,00,00,C2,01,00,00,00,00,00 
+HKR,Responses,"<cr><lf>CONNECT 115,200<cr><lf>",1,02,00,00,C2,01,00,00,00,00,00

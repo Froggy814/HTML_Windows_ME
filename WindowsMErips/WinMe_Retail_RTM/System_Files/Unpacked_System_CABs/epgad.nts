@@ -1,0 +1,24 @@
+<HTML>
+	<HEAD>
+		<TITLE>Microsoft Program Guide Advertising</TITLE>
+	</HEAD>
+	<BODY
+		LEFTMARGIN=0
+		TOPMARGIN=0
+		BGCOLOR=BLACK
+	>
+		<OBJECT
+			ID=ADV_CONTROL
+			CLASSID="clsid:a74e7f0C-c3d2-11cf-8578-00805fe4809b"
+			BORDER=0
+			VSPACE=0
+			HSPACE=0
+			ALIGN=TOP
+			HEIGHT=100%
+			WIDTH=100%
+		>
+			<PARAM NAME="AdWidth" VALUE=472>
+			<PARAM NAME="AdHeight" VALUE=64>
+		</OBJECT>
+	</BODY>
+</HTML>

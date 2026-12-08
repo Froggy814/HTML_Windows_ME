@@ -1,0 +1,94 @@
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" Content="Microsoft Developer Studio">
+<META HTTP-EQUIV="Content-Type" content="text/html; charset=iso-8859-1">
+<TITLE>Document Title</TITLE>
+</HEAD>
+<HTML>
+<HEAD>
+<TITLE>Document Title</TITLE>
+<style>
+BODY	{
+	background: #ffffff;
+	text-decoration: none;
+	font-size: 16px;
+	font-face: Arial;
+	}
+A:link  { 	
+	color: blue;
+	font-size: 16px;
+	text-decoration: none;
+	font-face: Arial;
+	}
+.layer1 {
+	color: #FF5300;
+	font-size: 28px;
+	font-weight: bold;
+	margin-top: -10px;
+	text-decoration: none;
+	font-face: Arial;
+	}
+.layer2 {
+	color: #F4E200;
+	font-size: 28px;
+	font-weight: bold;
+	margin-top: -32px;
+	margin-left: -1px;
+	text-decoration: none;
+	font-face: Arial;
+	}
+A:visited {
+	color: #112211;
+	text-decoration: none;
+	}
+.layer3  {
+	font-size: 36px;
+	color: #0080FF;
+	font-face: Arial;
+	}
+</style>
+<BODY  topmargin=0 leftmargin=0>
+
+		<img src="by.gif">
+		
+	<table cellpadding=5>
+	<tr>
+		<td width=200>&nbsp;</td>
+		<td><font face="arial"><br><br><br>
+		<strong>Visit the Microsoft Broadcast Architecture website!
+                <br>
+                <br>
+                You'll find: </strong>
+                </td>
+                </tr>
+	<tr>
+		<td width=200>&nbsp;</td>
+		<td><font face="arial"><img src="arrow2.gif" border=0 width=20>TV Program Information to download<BR>
+		<img src="arrow2.gif" border=0 width=20>Updates<BR>
+		<img src="arrow2.gif" border=0 width=20>Feedback forms<BR>
+                <img src="arrow2.gif" border=0 width=20>And more!<BR>
+		</td>
+	</tr>
+	<tr>
+		<td width=200>&nbsp;</td>
+		<td><font face="arial"><br><br>
+                <img src="arrow2.gif" border=0 width=20>
+                <A HREF="http://winbeta.microsoft.com/bpc" TARGET="_blank">Click Here </A> to enter!<BR>
+		</td>
+	</tr>
+</table>
+
+<center><table width=500>
+<tr>
+<td><center>
+<font size=1 color="#000000"><br><br><br>
+An Internet connection is required to access this web site, and you
+must log in with your Windows beta user name and password.
+</font>
+</center>
+</td>
+</tr>
+</table>
+</center>
+</BODY>
+</HTML>

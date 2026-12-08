@@ -1,0 +1,322 @@
+[version]
+LayoutFile=Layout.inf,Layout1.inf,Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+Class=NetClient
+ClassGUID={4d36e973-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=06/08/2000
+[CLassInstall]
+AddReg=NetClientReg
+ClassOrder=CLASS_ORDER_NET
+[NetClientReg]
+HKR,,,,%V_CLASSNAME%
+HKR,,Installer,,"netdi.dll"
+HKR,,Icon,,-7
+HKR,,NoUseClass,,1
+[BaseWinOptions]
+VREDIR_BASE
+[Manufacturer]
+%V_MS%=MS
+[MS]
+%VREDIR.DeviceDesc%=  VREDIR.ndi,  VREDIR
+%NWREDIR.DeviceDesc%= NWREDIR.ndi, NWREDIR
+[ControlFlags]
+[VREDIR_BASE]
+CopyFiles=VREDIR_BASE.Sys, VREDIR_BASE.Win, VREDIR_BASE.Help
+[VREDIR_BASE.Sys]
+vredir.vxd
+vnetsup.vxd
+dfs.vxd
+rpcltc1.dll
+pmspl.dll
+msnet32.dll
+msab32.dll
+mssp.vxd
+msnp32.dll
+mspp32.dll
+lmscript.exe
+lmscript.pif
+filesec.vxd
+choosusr.dll
+vlb32.dll
+[VREDIR_BASE.Win]
+net.exe
+net.msg
+neth.msg
+winpopup.exe
+[VREDIR_BASE.Help]
+winpopup.hlp
+winpopup.cnt
+[VREDIR.ndi]
+AddReg=VREDIR.ndi.reg
+DeviceID=VREDIR
+DriverVer=06/08/2000
+[VREDIR.ndi.reg]
+HKR,Ndi,DeviceID,,VREDIR
+HKR,Ndi,NdiInstaller,,"netdi.dll,MSClientNdiProc"
+HKR,Ndi\Interfaces,DefUpper,,"winnet4,vredir"
+HKR,Ndi\Interfaces,UpperRange,,"winnet4,vredir"
+HKR,Ndi\Interfaces,DefLower,,"netbios,ipxDHost"
+HKR,Ndi\Interfaces,LowerRange,,"netbios,ipxDHost"
+HKR,Ndi\Interfaces,ExcludeAny,,"winnet31"
+HKR,Ndi\Install,,,"VREDIR.Install"
+HKR,Ndi\Remove,,,"VREDIR.Remove"
+HKR,Ndi,NetworkProvider,,"Microsoft Network"
+HKR,Ndi,HelpText,,%VREDIR_HELP%
+[VREDIR.Install]
+AddReg=VREDIR.AddReg, MSNP32.AddReg, winpopup.addreg
+UpdateInis=MSNP32.Inis
+UpdateIniFields=MSNP32.Rmv.Fields
+CopyFiles=VREDIR.Files,MSNP32.Files,SECURITY.Files,NET.Files,winpopup.files,winpopup.help
+DelFiles=winpopup.del.files
+[VREDIR.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,vredir.vxd
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\VREDIR",StaticVxD,,"vredir.vxd"
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\VREDIR",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\VREDIR",NetClean,1,1
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VNETSUP,StaticVxD,,"vnetsup.vxd"
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VNETSUP,Start,1,00
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VNETSUP,NetClean,1,1
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\DFS,StaticVxD,,"dfs.vxd"
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\DFS,Start,1,00
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\DFS,NetClean,1,1
+HKLM,"Software\Microsoft\Rpc\ClientProtocols",ncacn_np,,rpcltc1.dll
+[MSNP32.AddReg]
+HKLM,"SYSTEM\CurrentControlSet\Control\Print\Providers\Microsoft Networks Print Provider",Name,,"mspp32.dll"
+HKCR,Microsoft_Network\shellex\ContextMenuHandlers\MSNetMenus,,,"{F25C14C0-FBCF-101A-A58B-08002B2F4B0B}"
+HKCR,CLSID\{F25C14C0-FBCF-101A-A58B-08002B2F4B0B},,,"MS Networking objects"
+HKCR,CLSID\{F25C14C0-FBCF-101A-A58B-08002B2F4B0B}\InProcServer32,,,"msnp32.dll"
+HKCR,CLSID\{F25C14C0-FBCF-101A-A58B-08002B2F4B0B}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Microsoft_Network\shellex\ContextMenuHandlers\MSNetworkMenus,,,"{F25C14C0-FBCF-101A-A58B-08002B2F4B0B}"
+HKCR,CLSID\{F25C14C0-FBCF-101A-A58B-08002B2F4B0B},,,"MS Network objects"
+HKCR,CLSID\{F25C14C0-FBCF-101A-A58B-08002B2F4B0B}\InProcServer32,,,"msnp32.dll"
+HKCR,CLSID\{F25C14C0-FBCF-101A-A58B-08002B2F4B0B}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Microsoft_Network\shellex\PropertySheetHandlers\MSNetPage,,,"{614DD2C0-7B09-101B-9B38-00AA000C4F5D}"
+HKCR,CLSID\{614DD2C0-7B09-101B-9B38-00AA000C4F5D},,,"MSNet Pages"
+HKCR,CLSID\{614DD2C0-7B09-101B-9B38-00AA000C4F5D}\InProcServer32,,,"msnp32.dll"
+HKCR,CLSID\{614DD2C0-7B09-101B-9B38-00AA000C4F5D}\InProcServer32,ThreadingModel,,"Apartment"
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",MSNP32,,
+HKLM,"SYSTEM\CurrentControlSet\Services\MSNP32\NetworkProvider",Name,,"Microsoft Network"
+HKLM,"SYSTEM\CurrentControlSet\Services\MSNP32\NetworkProvider",ProviderPath,,"msnp32.dll"
+HKLM,"SYSTEM\CurrentControlSet\Services\MSNP32\NetworkProvider",Description,,"Microsoft Network"
+HKLM,"SYSTEM\CurrentControlSet\Services\MSNP32\NetworkProvider",NetID,1,00,00,01,00
+HKLM,"SYSTEM\CurrentControlSet\Services\MSNP32\NetworkProvider",CallOrder,1,00,00,00,40
+[MSNP32.Inis]
+system.ini,boot,"network.drv="
+system.ini,MSNP32,"NPProvider="
+system.ini,MSNP32,"NPName="
+system.ini,MSNP32,"NPDescription="
+system.ini,MSNP32,"NPWinnet16="
+[VREDIR.Files]
+[MSNP32.Files]
+[NET.Files]
+[VREDIR.Remove]
+AddReg=winpopup.rmv.addreg
+DelReg=VREDIR.Rmv.DelReg, winpopup.delreg
+UpdateInis=MSNP32.Inis, WINPOPUP.Rem.Inis
+UpdateIniFields=MSNP32.Rmv.Fields
+[VREDIR.Rmv.DelReg]
+HKLM,"System\CurrentControlSet\Services\VxD\VREDIR",StaticVxD
+HKLM,"SYSTEM\CurrentControlSet\Control\Print\Providers\Microsoft Networks Print Provider"
+HKCR,Microsoft_Network\shellex
+HKCR,CLSID\{F25C14C0-FBCF-101A-A58B-08002B2F4B0B}
+HKCR,CLSID\{614DD2C0-7B09-101B-9B38-00AA000C4F5D}
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",MSNP32
+HKLM,"SYSTEM\CurrentControlSet\Services\MSNP32"
+HKLM,"Software\Microsoft\Rpc\ClientProtocols",ncacn_np,
+[MSNP32.Rmv.Fields]
+system.ini,Boot,Networks32,MSNP32
+win.ini,windows,load,wdls
+[NWREDIR.ndi]
+AddReg=NWREDIR.ndi.reg,NWREDIR.params
+DeviceID=NWREDIR
+DriverVer=06/08/2000
+[NWREDIR.ndi.reg]
+HKR,Ndi,DeviceID,,NWREDIR
+HKR,Ndi,NdiInstaller,,"netdi.dll,NWClientNdiProc"
+HKR,Ndi\Interfaces,DefUpper,,"winnet4,nwredir"
+HKR,Ndi\Interfaces,UpperRange,,"winnet4,nwredir"
+HKR,Ndi\Interfaces,DefLower,,"ipxDHost"
+HKR,Ndi\Interfaces,LowerRange,,"ipxDHost"
+HKR,Ndi\Interfaces,ExcludeAny,,"winnet31"
+HKR,Ndi\Compatibility,RequireAll,,"NWLINK"
+HKR,Ndi\Compatibility,ExcludeAll,,"NETWARE,NETWARE3,NETWARE4"
+HKR,Ndi\Install,,,"NWREDIR.Install"
+HKR,Ndi\Remove,,,"NWREDIR.Remove"
+HKR,Ndi,NetworkProvider,,"NetWare"
+HKR,Ndi,HelpText,,%NWREDIR_HELP%
+[NWREDIR.params]
+HKR,Ndi\params\PreserveCase,location,,"System\CurrentControlSet\Services\Vxd\NWREDIR"
+HKLM,System\CurrentControlSet\Services\VxD\NWREDIR\Ndi\params\PreserveCase,ParamDesc,,%PreserveCaseDesc%
+HKLM,System\CurrentControlSet\Services\VxD\NWREDIR\Ndi\params\PreserveCase,default,,%PreserveCaseDefault%
+HKLM,System\CurrentControlSet\Services\VxD\NWREDIR\Ndi\params\PreserveCase,type,,enum
+HKLM,System\CurrentControlSet\Services\VxD\NWREDIR\Ndi\params\PreserveCase\enum,0,,%PreserveCase_0%
+HKLM,System\CurrentControlSet\Services\VxD\NWREDIR\Ndi\params\PreserveCase\enum,1,,%PreserveCase_1%
+[NWREDIR.Install]
+AddReg=NWREDIR.AddReg, NWNP32.AddReg, SAPNSP.AddReg, winpopup.addreg
+UpdateInis=NWNP32.Inis, NWREDIR.CleanInis
+UpdateIniFields=NWNP32.Rmv.Fields
+CopyFiles=NWREDIR.Files,NWNP32.Files,SECURITY.Files, NET.Files, winpopup.files, winpopup.help
+DelFiles=winpopup.del.files
+[NWREDIR.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,NWREDIR.VXD
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWREDIR",StaticVxD,,nwredir.vxd
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWREDIR",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWREDIR",NetClean,1,1
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NSCL",StaticVxD,,nscl.vxd
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NSCL",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NSCL",NetClean,1,1
+[NWNP32.AddReg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",NWNP32,,
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",Name,,"NetWare"
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",ProviderPath,,"nwnp32.dll"
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",Description,,"Microsoft Provider for Netware"
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",NetID,1,00,00,03,00
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",CallOrder,1,00,00,00,20
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",ValidPrinters,1,07,00,00,00
+HKLM,"System\CurrentControlSet\Control\Print\Providers\Microsoft Print Provider for NetWare",Name,,"nwpp32.dll"
+HKCR,Netware\shellex\ContextMenuHandlers\NWAdminMenus,,,"{9C358B60-02A2-101B-9A16-00AA0033819A}"
+HKCR,CLSID\{9C358B60-02A2-101B-9A16-00AA0033819A},,,"Netware objects"
+HKCR,CLSID\{9C358B60-02A2-101B-9A16-00AA0033819A}\InProcServer32,,,"nwpp32.dll"
+HKCR,CLSID\{9C358B60-02A2-101B-9A16-00AA0033819A}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Printers\shellex\PropertySheetHandlers\CaptureConfig,,,"{971A71A0-449B-101B-A9B9-4AF3EEDDA3E3}"
+HKCR,CLSID\{971A71A0-449B-101B-A9B9-4AF3EEDDA3E3},,,"Capture Settings"
+HKCR,CLSID\{971A71A0-449B-101B-A9B9-4AF3EEDDA3E3}\InProcServer32,,,"nwpp32.dll"
+HKCR,CLSID\{971A71A0-449B-101B-A9B9-4AF3EEDDA3E3}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Netware\shellex\ContextMenuHandlers\NetWareMenus,,,"{4E046421-F7BC-101A-8A87-00AA000C4F5D}"
+HKCR,CLSID\{4E046421-F7BC-101A-8A87-00AA000C4F5D},,,"Netware Objects"
+HKCR,CLSID\{4E046421-F7BC-101A-8A87-00AA000C4F5D}\InProcServer32,,,"nwnp32.dll"
+HKCR,CLSID\{4E046421-F7BC-101A-8A87-00AA000C4F5D}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,CLSID\{208D2C60-3AEA-1069-A2D7-08002B30309D}\shellex\ContextMenuHandlers\NetWareMenus,,,"{D824F840-ABCB-101B-9B38-00AA000C4F5D}"
+HKCR,CLSID\{D824F840-ABCB-101B-9B38-00AA000C4F5D},,,"Netware hood verbs"
+HKCR,CLSID\{D824F840-ABCB-101B-9B38-00AA000C4F5D}\InProcServer32,,,"nwnp32.dll"
+HKCR,CLSID\{D824F840-ABCB-101B-9B38-00AA000C4F5D}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Folder\shellex\ContextMenuHandlers\NetwareUNCMenu,,,"{B91C21C0-0050-101B-8A87-00AA000C4F5D}"
+HKCR,CLSID\{B91C21C0-0050-101B-8A87-00AA000C4F5D},,,"Netware UNC Folder Menu"
+HKCR,CLSID\{B91C21C0-0050-101B-8A87-00AA000C4F5D}\InProcServer32,,,"mpr.dll"
+HKCR,CLSID\{B91C21C0-0050-101B-8A87-00AA000C4F5D}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Netware\shellex\PropertySheetHandlers\NetwarePage,,,"{AB2662E1-083B-101B-B4C7-00AA000C4F5D}"
+HKCR,CLSID\{AB2662E1-083B-101B-B4C7-00AA000C4F5D},,,"Netware Pages"
+HKCR,CLSID\{AB2662E1-083B-101B-B4C7-00AA000C4F5D}\InProcServer32,,,"nwnp32.dll"
+HKCR,CLSID\{AB2662E1-083B-101B-B4C7-00AA000C4F5D}\InProcServer32,ThreadingModel,,"Apartment"
+[SAPNSP.AddReg]
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWREDIR\ServiceProvider",Class,1,08,00,00,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWREDIR\ServiceProvider",ProviderPath,,sapnsp.dll
+HKLM,"SYSTEM\CurrentControlSet\Control\ServiceProvider\Order\ProviderOrder",NWREDIR,,""
+HKLM,"SYSTEM\CurrentControlSet\Control\ServiceProvider\Order\ExcludedProviders"
+HKLM,"SYSTEM\CurrentControlSet\Services\Winsock\Parameters",NWREDIR,,""
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWREDIR\Parameters\Winsock",HelperDllName,,sapnsp.dll
+[NWNP32.Inis]
+system.ini,nwnp32,"NPProvider="
+system.ini,nwnp32,"NPName="
+system.ini,nwnp32,"NPDescription="
+[NWNP32.sbs]
+UpdateInis=NWNP32.sbs.inis
+[NWNP32.sbs.inis]
+%31%\msdos.sys,Options,,"LoadTop=0"
+[NWREDIR.CleanInis]
+system.ini,boot,"network.drv="
+system.ini,boot.description,"network.drv="
+system.ini,386Enh,"network="
+system.ini,386Enh,"UniqueDosPSP="
+system.ini,386Enh,"PSPIncrement="
+system.ini,386Enh,"TimerCriticalSection="
+system.ini,386Enh,"ReflectDOSInt2A="
+[NWREDIR.Files]
+nwredir.vxd
+netware.drv,netware.ms,netware.tmp
+nscl.vxd
+nwsp.vxd
+nwab32.dll
+sapnsp.dll
+pmspl.dll
+[NWNP32.Files]
+nwlscon.exe
+nwlsproc.exe
+nwnp32.dll
+nw16.dll
+nwnet32.dll
+nwapi32.dll
+nwpp32.dll
+[NWREDIR.Remove]
+AddReg=winpopup.rmv.addreg
+DelReg=NWREDIR.Rmv.DelReg, SAPNSP.Rmv.DelReg, winpopup.delreg
+UpdateInis=NWNP32.Inis, NWREDIR.CleanInis, WINPOPUP.Rem.Inis
+UpdateIniFields=NWNP32.Rmv.Fields
+DelFiles=NWREDIR.Rmv.DelFiles
+[NWREDIR.Rmv.DelFiles]
+netware.drv
+[NWREDIR.Rmv.DelReg]
+HKLM,"System\CurrentControlSet\Services\VxD\NWREDIR",StaticVxD
+HKLM,"System\CurrentControlSet\Services\VxD\NSCL",StaticVxD
+HKLM,"System\CurrentControlSet\Control\Print\Providers\Microsoft Print Provider for NetWare"
+HKCR,Netware\shellex
+HKCR,CLSID\{4E046421-F7BC-101A-8A87-00AA000C4F5D}
+HKCR,CLSID\{AB2662E1-083B-101B-B4C7-00AA000C4F5D}
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",NWNP32
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32"
+HKCR,Folder\shellex\ContextMenuHandlers\NetwareUNCMenu
+HKCR,CLSID\{B91C21C0-0050-101B-8A87-00AA000C4F5D}
+HKCR,CLSID\{208D2C60-3AEA-1069-A2D7-08002B30309D}\shellex\ContextMenuHandlers\NetWareMenus
+HKCR,CLSID\{D824F840-ABCB-101B-9B38-00AA000C4F5D}
+HKCR,Netware\shellex\ContextMenuHandlers\NWAdminMenus
+HKCR,CLSID\{9C358B60-02A2-101B-9A16-00AA0033819A}
+HKCR,Printers\shellex\PropertySheetHandlers\CaptureConfig
+HKCR,CLSID\{971A71A0-449B-101B-A9B9-4AF3EEDDA3E3}
+[SAPNSP.Rmv.DelReg]
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWREDIR",ServiceProvider
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWREDIR",Parameters
+HKLM,"SYSTEM\CurrentControlSet\Services\Winsock\Parameters",NWREDIR
+HKLM,"SYSTEM\CurrentControlSet\Control\ServiceProvider\Order\ProviderOrder",NWREDIR
+[NWNP32.Rmv.Fields]
+system.ini,Boot,Networks32,NWNP32
+[SECURITY.Files]
+[winpopup.files]
+[winpopup.del.files]
+winpopup.hlp
+[winpopup.help]
+[winpopup.addreg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents,"winpopup",,"winpopup"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\winpopup,INF,,"winpopup.inf"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\winpopup,Section,,"Winpopup"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\winpopup,Installed,,"1"
+[winpopup.delreg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents,"winpopup"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\winpopup
+[WINPOPUP.Rem.Inis]
+setup.ini, progman.groups,, "group1=%StartUp_DESC%"         
+setup.ini, group1,, """%Winpopup_Desc%"""                      
+[winpopup.rmv.addreg]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"%Grpconv_Desc%",,"%25%\grpconv.exe -o"
+[DestinationDirs]
+VREDIR_BASE.Sys         = 11    
+VREDIR_BASE.Win         = 25    
+VREDIR_BASE.Help        = 18    
+VREDIR.Files            = 11    
+MSNP32.Files            = 11    
+NWREDIR.Files           = 11    
+NWREDIR.Ren.Files       = 11    
+NWREDIR.Rmv.DelFiles    = 11    
+NWNP32.Files            = 11    
+SECURITY.Files          = 11    
+NET.Files               = 25    
+winpopup.files          = 25    
+winpopup.del.files      = 25    
+winpopup.help           = 18    
+[strings]
+V_MS="Microsoft"
+V_CLASSNAME="Network Client"
+VREDIR.DeviceDesc= "Client for Microsoft Networks"
+NWREDIR.DeviceDesc="Client for NetWare Networks"
+VREDIR_HELP="The Client for Microsoft Networks enables you to connect to other Microsoft Windows computers and servers and use the files and printers shared on them."
+NWREDIR_HELP="The Client for NetWare Networks enables you to connect to NetWare servers and use the files and printers shared on them."
+PreserveCaseDesc="Preserve Case"
+PreserveCaseDefault="1"
+PreserveCase_0="No"
+PreserveCase_1="Yes"
+StartUp_DESC    = "Startup"
+Winpopup_Desc   = "WinPopup"
+Grpconv_Desc    = "Programs on the Start menu" 

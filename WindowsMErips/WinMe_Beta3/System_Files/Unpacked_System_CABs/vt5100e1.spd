@@ -1,0 +1,224 @@
+*PPD-Adobe: "4.1"
+*% VT5100E1.spd: Simplified form of VT5100E1.ppd
+*PCFileName: "VT5100E1.PPD"
+*LanguageEncoding: ISOLatin1
+*Product: "(Varityper)"
+*PSVersion: "(52.3) 1.0"
+*ModelName: "Varityper 5100E"
+*NickName: "Varityper 5100E v52.3"
+*ShortNickName: "Varityper 5100E v52.3"
+*FreeVM: "2415554"
+*LanguageLevel: "1"
+*ColorDevice: False
+*Password: "0"
+*ExitServer: "
+  count 0 eq {  % is the password on the stack?
+    true 
+  }{
+    dup  % potential password
+    statusdict /checkpassword get exec not 
+  } ifelse 
+  {  %  if no password or not valid 
+    (WARNING : Cannot perform the exitserver command.) = 
+    (Password supplied is not valid.) = 
+    (Please contact the author of this software.) = flush
+    quit 
+  } if 
+  serverdict /exitserver get exec
+"
+*End
+*OpenUI *Resolution: Pickone
+*OrderDependency: 10 AnySetup *Resolution
+*DefaultResolution: 600dpi
+*?Resolution: "
+  save
+  initgraphics
+  0 0 moveto currentpoint matrix defaultmatrix transform
+  0 72 lineto currentpoint matrix defaultmatrix transform
+  3 -1 roll sub dup mul
+  3 1 roll exch sub dup mul
+  add sqrt round cvi
+  (          ) cvs print (dpi) = flush
+  restore
+"
+*End
+*CloseUI: *Resolution
+*ScreenFreq: "75.0" 
+*ScreenAngle: "45.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Letter.Transverse
+*PageSize Letter: "letter"
+*PageSize Letter.Transverse: "Letter"
+*PageSize Letter.Extra: "684 864 1 statusdict /setpage get exec"
+*PageSize Legal: "legal"
+*PageSize Legal.Extra: "684 1080 1 statusdict /setpage get exec"
+*PageSize Tabloid: "11x17"
+*PageSize Ledger: "ledger"
+*PageSize A4: "a4"
+*PageSize A4.Transverse: "A4"
+*PageSize A4.Extra: "668 914 1 statusdict /setpage get exec"
+*PageSize A5: "a5"
+*PageSize A5.Transverse: "A5"   
+*PageSize A5.Extra: "492 668 1 statusdict /setpage get exec"
+*PageSize A5.Extra.Transverse: "668 492 0 statusdict /setpage get exec"
+*PageSize B4: "729.72 1031.46 1 statusdict /setpage get exec"
+*PageSize ISOB5: "b5"
+*PageSize ISOB5.Transverse: "B5"
+*PageSize ISOB5.Extra: "571 781 1 statusdict /setpage get exec"
+*PageSize ISOB5.Extra.Transverse: "781 571 0 statusdict /setpage get exec"
+*?PageSize: "
+  save
+  mark  statusdict /pageparams get exec  exch pop
+  12 dict
+  dup [612 792] (Letter) put
+  dup [684 864] (Letter.Extra) put
+  dup [612 1008] (Legal) put
+  dup [684 1080] (Legal.Extra) put
+  dup [792 1224] (Tabloid) put
+  dup [595 842] (A4) put
+  dup [668 914] (A4.Extra) put
+  dup [420 595] (A5) put
+  dup [492 668] (A5.Extra) put
+  dup [729.72 1031.46] (B4) put
+  dup [499 709] (ISOB5) put
+  dup [571 781] (ISOB5.Extra) put
+  7 dict
+  dup [792 612] (Letter.Transverse) put
+  dup [792 1224] (Ledger) put
+  dup [842 595] (A4.Transverse) put
+  dup [595 420] (A5.Transverse) put
+  dup [668 492] (A5.Extra.Transverse) put
+  dup [709 499] (ISOB5.Transverse) put
+  dup [781 571] (ISOB5.Extra.Transverse) put
+  3 -1 roll 1 eq { pop } { exch pop }ifelse
+  (Unknown) exch
+  { exch aload pop
+    4 index eq exch 5 index eq and
+    { exch pop exit } { pop } ifelse
+  } bind forall = flush cleartomark
+  restore
+"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Letter.Transverse
+*PageRegion Letter: "letter"
+*PageRegion Letter.Transverse: "Letter"
+*PageRegion Letter.Extra: "684 864 1 statusdict /setpage get exec"
+*PageRegion Legal: "legal"
+*PageRegion Legal.Extra: "684 1080 1 statusdict /setpage get exec"
+*PageRegion Tabloid: "11x17"
+*PageRegion Ledger: "ledger"
+*PageRegion A4: "a4"
+*PageRegion A4.Transverse: "A4"
+*PageRegion A4.Extra: "668 914 1 statusdict /setpage get exec"
+*PageRegion A5: "a5"
+*PageRegion A5.Transverse: "A5"   
+*PageRegion A5.Extra: "492 668 1 statusdict /setpage get exec"
+*PageRegion A5.Extra.Transverse: "668 492 0 statusdict /setpage get exec"
+*PageRegion B4: "729.72 1031.46 1 statusdict /setpage get exec"
+*PageRegion ISOB5: "b5"
+*PageRegion ISOB5.Transverse: "B5"
+*PageRegion ISOB5.Extra: "571 781 1 statusdict /setpage get exec"
+*PageRegion ISOB5.Extra.Transverse: "781 571 0 statusdict /setpage get exec"
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter.Transverse
+*ImageableArea Letter: "17 9 604 782 "
+*ImageableArea Letter.Transverse: "17 9 604 782 "
+*ImageableArea Letter.Extra: "17 9 684 864"
+*ImageableArea Legal: "17 9 604 998 "
+*ImageableArea Legal.Extra: "17 9 684 1080"
+*ImageableArea Tabloid: "17 9 784 1214 "
+*ImageableArea Ledger: "17 9 1214 784 "
+*ImageableArea A4: "17 9 587 832 "
+*ImageableArea A4.Transverse: "17 9 587 832"
+*ImageableArea A4.Extra: "17 9 668 914"
+*ImageableArea A5: "17 9 412 585 "
+*ImageableArea A5.Transverse: "17 9 412 585 "
+*ImageableArea A5.Extra: "17 9 492 668"
+*ImageableArea A5.Extra.Transverse: "17 9 491 668"
+*ImageableArea B4: "17 9 698 991.629"
+*ImageableArea ISOB5: "17 9 491 698 "
+*ImageableArea ISOB5.Transverse: "17 9 491 698 "
+*ImageableArea ISOB5.Extra: "17 9 571 781"
+*ImageableArea ISOB5.Extra.Transverse: "17 9 570 781"
+*?ImageableArea: "
+save
+/cvp {(                ) cvs print ( ) print } bind def
+/upperright {10000 mul floor 10000 div} bind def
+/lowerleft {10000 mul ceiling 10000 div} bind def
+newpath clippath pathbbox
+4 -2 roll exch 2 {lowerleft cvp} repeat
+exch 2 {upperright cvp} repeat flush
+restore
+"
+*End
+*DefaultPaperDimension: Letter.Transverse
+*PaperDimension Letter: "612 792 "
+*PaperDimension Letter.Transverse: "612 792 "
+*PaperDimension Letter.Extra: "684 864 "
+*PaperDimension Legal: "612 1008 "
+*PaperDimension Legal.Extra:  "684 1080 "
+*PaperDimension Tabloid: "792 1224 "
+*PaperDimension Ledger: "1224 792"
+*PaperDimension A4: "595.3 842 "
+*PaperDimension A4.Transverse: "595.3 842 "
+*PaperDimension A4.Extra: "668 914 "
+*PaperDimension A5: "420 595.3 "
+*PaperDimension A5.Transverse: "420 595.3 "
+*PaperDimension A5.Extra: "492 668 "
+*PaperDimension A5.Extra.Transverse: "492 668 "
+*PaperDimension B4: "729.72 1031.46"
+*PaperDimension ISOB5: "499 709 "
+*PaperDimension ISOB5.Transverse: "499 709 "
+*PaperDimension ISOB5.Extra: "571 781 "
+*PaperDimension ISOB5.Extra.Transverse: "571 781 "
+*CustomPageSize True: "exch pop statusdict /setpageparams get exec"
+*ParamCustomPageSize Width: 1 points 1 792
+*ParamCustomPageSize Height: 2 points 1 1224
+*ParamCustomPageSize WidthOffset/Margins: 3 points 0 791
+*ParamCustomPageSize HeightOffset: 4 points 0 0
+*ParamCustomPageSize Orientation: 5 points 0 1
+*MaxMediaWidth: "792"
+*HWMargins: 17 9 8 10
+*RequiresPageRegion All: True
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Lower
+*InputSlot Upper: "2 statusdict2 /setmediasource get exec"
+*InputSlot Lower: "1 statusdict2 /setmediasource get exec"
+*InputSlot LargeCapacity: "3 statusdict2 /setmediasource get exec"
+*?InputSlot: "
+  statusdict2 /getmediasource get exec dup 1 eq {
+    pop (Lower)
+  }{
+    2 eq {(Upper)}{(LargeCapacity)}ifelse
+  } ifelse
+  = flush
+"
+*End
+*CloseUI: *InputSlot
+*OpenGroup: Imagesetter
+*OpenUI *MirrorPrint/Mirror: Boolean
+*OrderDependency: 50 AnySetup *MirrorPrint
+*DefaultMirrorPrint: False
+*MirrorPrint True: "true statusdict /setmirrorprint get exec"
+*MirrorPrint False: "false statusdict /setmirrorprint get exec"
+*?MirrorPrint: "statusdict /mirrorprint get exec {(True)}{(False)}ifelse = flush"
+*CloseUI: *MirrorPrint
+*OpenUI *NegativePrint/Negative: Boolean
+*OrderDependency: 50 AnySetup *NegativePrint
+*DefaultNegativePrint: False
+*NegativePrint True: "true statusdict /negativeprint get exec"
+*NegativePrint False: "false statusdict /negativeprint get exec"
+*?NegativePrint: "statusdict /getglobrev get exec {(True)}{(False)}ifelse = flush"
+*CloseUI: *NegativePrint
+*CloseGroup: Imagesetter
+*DefaultFont: Courier
+*Font Courier: Standard "(001.004)" Standard ROM
+*Font Courier-Bold: Standard "(001.004)" Standard ROM
+*Font Courier-BoldOblique: Standard "(001.004)" Standard ROM
+*Font Courier-Oblique: Standard "(001.004)" Standard ROM
+*Font Symbol: Special "(001.003)" Special ROM

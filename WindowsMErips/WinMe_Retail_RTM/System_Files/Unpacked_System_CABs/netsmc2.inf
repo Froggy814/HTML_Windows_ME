@@ -1,0 +1,272 @@
+	1/28/97 Added SMC8032DT PC Card.
+[version]
+LayoutFile=layout.inf,layout1.inf, layout2.inf
+signature="$Chicago$"
+Class=Net
+provider=%V_MS%
+DriverVer=06/08/2000
+[Manufacturer]
+%V_SMC%=SMC
+[SMC]
+%SMC9332bdt.DeviceDesc%=9332bdt.ndi, PCI\VEN_1011&DEV_0009&SUBSYS_200110B8  
+%SMC9332bvt.DeviceDesc%=9332bvt.ndi, PCI\VEN_1011&DEV_0009&SUBSYS_200210B8  
+%SMC9334bdt.DeviceDesc%=9334bdt.ndi, PCI\VEN_1011&DEV_0009&SUBSYS_200310B8  
+%SMC8032dt.DeviceDesc%=SMC8032dt.ndi,    PCI\VEN_1011&DEV_0019&SUBSYS_200510B8  
+[8432.ndi]
+AddReg=21040.ndi.reg,2104x.ndi.reg,smcpwr.ndi.reg,21x4.pci.reg,8432.con.reg
+[8432e.ndi]
+AddReg=21041.ndi.reg,2104x.ndi.reg,smcpwr.ndi.reg,21x4.pci.reg,8432.con.reg
+[9332dst.ndi]
+AddReg=9332dst.insert,2114x.ndi.reg,smcpwr.ndi.reg,21x4.pci.reg,9332dst.con.reg
+[9332bdt.ndi]
+AddReg=9332bdt.insert,2114x.ndi.reg,smcpwr.ndi.reg,21x4.pci.reg,9332bdt.con.reg
+DriverVer=06/08/2000
+[9332bvt.ndi]
+AddReg=9332bvt.insert,2114x.ndi.reg,smcpwr.ndi.reg,21x4.pci.reg,9332bvt.con.reg
+DriverVer=06/08/2000
+[9334bdt.ndi]
+AddReg=9334bdt.insert,2114x.ndi.reg,smcpwr.ndi.reg,21x4.pci.reg,9334bdt.con.reg
+DriverVer=06/08/2000
+[SMC8032dt.ndi]
+AddReg=8032dt.insert,2114x.ndi.reg,smcpwr.ndi.reg,21x4.pci.reg,8032dt.con.reg,snz.reg
+DriverVer=06/08/2000
+[21040.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_1011&DEV_0002"
+HKR,,AdapterCFID,,00021011
+[21041.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_1011&DEV_0014"
+HKR,,AdapterCFID,,00141011
+HKR,Ndi\params\SnoozeMode,ParamDesc,,"Snooze Mode"
+HKR,Ndi\params\SnoozeMode,default,,0
+HKR,Ndi\params\SnoozeMode,type,,enum
+HKR,Ndi\params\SnoozeMode\enum,0,,"Disabled"
+HKR,Ndi\params\SnoozeMode\enum,1,,"Enabled"
+HKR,NDI\params\SnoozeMode,flag,1,20,00,00,00
+[9332dst.insert]
+HKR,Ndi,DeviceID,,"PCI\VEN_1011&DEV_0009"
+HKR,,AdapterCFID,,00091011
+HKR,Ndi\params\InterruptMitigation,ParamDesc,,"Interrupt Mitigation"
+HKR,Ndi\params\InterruptMitigation,default,,0
+HKR,Ndi\params\InterruptMitigation,type,,enum
+HKR,Ndi\params\InterruptMitigation\enum,0,,"Disabled"
+HKR,Ndi\params\InterruptMitigation\enum,1,,"Enabled"
+HKR,NDI\params\InterruptMitigation,flag,1,20,00,00,00
+[9332bdt.insert]
+HKR,Ndi,DeviceID,,"PCI\VEN_1011&DEV_0009&SUBSYS_200110B8"
+HKR,,AdapterCFID,,00091011
+HKR,Ndi\params\InterruptMitigation,ParamDesc,,"Interrupt Mitigation"
+HKR,Ndi\params\InterruptMitigation,default,,0
+HKR,Ndi\params\InterruptMitigation,type,,enum
+HKR,Ndi\params\InterruptMitigation\enum,0,,"Disabled"
+HKR,Ndi\params\InterruptMitigation\enum,1,,"Enabled"
+HKR,NDI\params\InterruptMitigation,flag,1,20,00,00,00
+[9332bvt.insert]
+HKR,Ndi,DeviceID,,"PCI\VEN_1011&DEV_0009&SUBSYS_200210B8"
+HKR,,AdapterCFID,,00091011
+HKR,Ndi\params\InterruptMitigation,ParamDesc,,"Interrupt Mitigation"
+HKR,Ndi\params\InterruptMitigation,default,,0
+HKR,Ndi\params\InterruptMitigation,type,,enum
+HKR,Ndi\params\InterruptMitigation\enum,0,,"Disabled"
+HKR,Ndi\params\InterruptMitigation\enum,1,,"Enabled"
+HKR,NDI\params\InterruptMitigation,flag,1,20,00,00,00
+[9334bdt.insert]
+HKR,Ndi,DeviceID,,"PCI\VEN_1011&DEV_0009&SUBSYS_200310B8"
+HKR,,AdapterCFID,,00091011
+HKR,Ndi\params\InterruptMitigation,ParamDesc,,"Interrupt Mitigation"
+HKR,Ndi\params\InterruptMitigation,default,,0
+HKR,Ndi\params\InterruptMitigation,type,,enum
+HKR,Ndi\params\InterruptMitigation\enum,0,,"Disabled"
+HKR,Ndi\params\InterruptMitigation\enum,1,,"Enabled"
+HKR,NDI\params\InterruptMitigation,flag,1,20,00,00,00
+[8032dt.insert]
+HKR,Ndi,DeviceID,,"PCI\VEN_1011&DEV_0019&SUBSYS_200510B8"
+HKR,,AdapterCFID,,00191011
+[smcpwr.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,smcpwrn.sys
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS,LogDriverName,,"SMCPWR"
+HKR,NDIS,MajorDriverVersion,1,4
+HKR,NDIS,MinorDriverVersion,1,12
+HKR,NDIS\NDIS2,DriverName,,"SMCPWR$"
+HKR,NDIS\NDIS2,FileName,,"smcpwr.dos"
+HKR,NDIS\ODI,DriverName,,"SMCPWR"
+HKR,NDIS\ODI,FileName,,"smcpwr.com"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Install,ndis3,,"smcpwr.ndis3"
+HKR,Ndi\Install,ndis2,,"smcpwr.ndis2"
+HKR,Ndi\Install,odi,,"smcpwr.odi"
+HKR,,MediaType,,1
+[21x4.pci.reg]
+HKR,,AdapterType,,5
+HKR,,BusType,,5
+HKR,Ndi\params\ReceiveBuffers,ParamDesc,,"Receive Buffers"
+HKR,Ndi\params\ReceiveBuffers,default,,10
+HKR,Ndi\params\ReceiveBuffers,type,,enum
+HKR,Ndi\params\ReceiveBuffers\enum,8,," 8"
+HKR,Ndi\params\ReceiveBuffers\enum,10,,"16"
+HKR,Ndi\params\ReceiveBuffers\enum,20,,"32"
+HKR,Ndi\params\ReceiveBuffers\enum,30,,"48"
+HKR,Ndi\params\ReceiveBuffers\enum,40,,"64"
+HKR,NDI\params\ReceiveBuffers,flag,1,20,00,00,00
+HKR,Ndi\params\UnderrunRetry,ParamDesc,,"Underrun Max Retries"
+HKR,Ndi\params\UnderrunRetry,default,,2
+HKR,Ndi\params\UnderrunRetry,type,,enum
+HKR,Ndi\params\UnderrunRetry\enum,2,," 2"
+HKR,Ndi\params\UnderrunRetry\enum,4,," 4"
+HKR,Ndi\params\UnderrunRetry\enum,6,," 6"
+HKR,Ndi\params\UnderrunRetry\enum,8,," 8"
+HKR,NDI\params\UnderrunRetry,flag,1,20,00,00,00
+HKR,Ndi\params\MapRegisters,ParamDesc,,"Map Registers"
+HKR,Ndi\params\MapRegisters,default,,8
+HKR,Ndi\params\MapRegisters,type,,enum
+HKR,Ndi\params\MapRegisters\enum,4,," 4"
+HKR,Ndi\params\MapRegisters\enum,8,," 8"
+HKR,Ndi\params\MapRegisters\enum,10,,"16"
+HKR,Ndi\params\MapRegisters\enum,20,,"32"
+HKR,Ndi\params\MapRegisters\enum,40,,"64"
+HKR,NDI\params\MapRegisters,flag,1,20,00,00,00
+[2104x.ndi.reg]
+HKR,Ndi\params\BurstLength,ParamDesc,,"Burst Length"
+HKR,Ndi\params\BurstLength,default,,10
+HKR,Ndi\params\BurstLength,type,,enum
+HKR,Ndi\params\BurstLength\enum,1,,"1 DWORD"
+HKR,Ndi\params\BurstLength\enum,2,,"2 DWORDS"
+HKR,Ndi\params\BurstLength\enum,4,,"4 DWORDS"
+HKR,Ndi\params\BurstLength\enum,8,,"8 DWORDS"
+HKR,Ndi\params\BurstLength\enum,10,,"16 DWORDS"
+HKR,NDI\params\BurstLength,flag,1,20,00,00,00
+HKR,Ndi\params\TransmitThreshold,ParamDesc,,"Transmit Threshold"
+HKR,Ndi\params\TransmitThreshold,default,,60
+HKR,Ndi\params\TransmitThreshold,type,,enum
+HKR,Ndi\params\TransmitThreshold\enum,48,,"  72 bytes"
+HKR,Ndi\params\TransmitThreshold\enum,60,,"  96 bytes"
+HKR,Ndi\params\TransmitThreshold\enum,80,," 128 bytes"
+HKR,Ndi\params\TransmitThreshold\enum,A0,," 160 bytes"
+HKR,NDI\params\TransmitThreshold,flag,1,20,00,00,00
+[2114x.ndi.reg]
+HKR,Ndi\params\BurstLength,ParamDesc,,"Burst Length"
+HKR,Ndi\params\BurstLength,default,,10
+HKR,Ndi\params\BurstLength,type,,enum
+HKR,Ndi\params\BurstLength\enum,1,,"1 DWORD"
+HKR,Ndi\params\BurstLength\enum,2,,"2 DWORDS"
+HKR,Ndi\params\BurstLength\enum,4,,"4 DWORDS"
+HKR,Ndi\params\BurstLength\enum,8,,"8 DWORDS"
+HKR,Ndi\params\BurstLength\enum,10,,"16 DWORDS"
+HKR,Ndi\params\BurstLength\enum,20,,"32 DWORDS"
+HKR,NDI\params\BurstLength,flag,1,20,00,00,00
+HKR,Ndi\params\TransmitThreshold100,ParamDesc,,"Transmit Threshold 100Mbps"
+HKR,Ndi\params\TransmitThreshold100,default,,200
+HKR,Ndi\params\TransmitThreshold100,type,,enum
+HKR,Ndi\params\TransmitThreshold100\enum,80,," 128 bytes"
+HKR,Ndi\params\TransmitThreshold100\enum,100,," 256 bytes"
+HKR,Ndi\params\TransmitThreshold100\enum,200,," 512 bytes"
+HKR,Ndi\params\TransmitThreshold100\enum,400,,"1024 bytes"
+HKR,NDI\params\TransmitThreshold100,flag,1,20,00,00,00
+HKR,Ndi\params\TransmitThreshold,ParamDesc,,"Transmit Threshold 10Mbps"
+HKR,Ndi\params\TransmitThreshold,default,,60
+HKR,Ndi\params\TransmitThreshold,type,,enum
+HKR,Ndi\params\TransmitThreshold\enum,48,,"  72 bytes"
+HKR,Ndi\params\TransmitThreshold\enum,60,,"  96 bytes"
+HKR,Ndi\params\TransmitThreshold\enum,80,," 128 bytes"
+HKR,Ndi\params\TransmitThreshold\enum,A0,," 160 bytes"
+HKR,NDI\params\TransmitThreshold,flag,1,20,00,00,00
+HKR,Ndi\params\UnderrunThreshold,ParamDesc,,"Underrun Threshold"
+HKR,Ndi\params\UnderrunThreshold,default,,0A
+HKR,Ndi\params\UnderrunThreshold,type,,enum
+HKR,Ndi\params\UnderrunThreshold\enum,0A,," 10"
+HKR,Ndi\params\UnderrunThreshold\enum,14,," 20"
+HKR,Ndi\params\UnderrunThreshold\enum,32,," 50"
+HKR,Ndi\params\UnderrunThreshold\enum,64,,"100"
+HKR,NDI\params\UnderrunThreshold,flag,1,20,00,00,00
+HKR,Ndi\params\StoreAndForward,ParamDesc,,"Store And Forward"
+HKR,Ndi\params\StoreAndForward,default,,0
+HKR,Ndi\params\StoreAndForward,type,,enum
+HKR,Ndi\params\StoreAndForward\enum,0,,"Disabled"
+HKR,Ndi\params\StoreAndForward\enum,1,,"Enabled"
+HKR,NDI\params\StoreAndForward,flag,1,20,00,00,00
+HKR,Ndi\params\MemoryReadMultiple,ParamDesc,,"Memory Read Multiple"
+HKR,Ndi\params\MemoryReadMultiple,default,,0
+HKR,Ndi\params\MemoryReadMultiple,type,,enum
+HKR,Ndi\params\MemoryReadMultiple\enum,0,,"Disabled"
+HKR,Ndi\params\MemoryReadMultiple\enum,1,,"Enabled"
+HKR,NDI\params\MemoryReadMultiple,flag,1,20,00,00,00
+[8432.con.reg]
+HKR,Ndi\params\DataRate,ParamDesc,,"Data Rate"
+HKR,Ndi\params\DataRate,default,,0
+HKR,Ndi\params\DataRate,type,,enum
+HKR,Ndi\params\DataRate\enum,0,,"AutoDetect"
+HKR,Ndi\params\DataRate\enum,2,,"10BaseT (Twisted_Pair)"
+HKR,Ndi\params\DataRate\enum,3,,"10BaseT Full_Duplex"
+HKR,Ndi\params\DataRate\enum,4,,"10BaseT No_Link_Test"
+HKR,Ndi\params\DataRate\enum,1,,"10Base2 (BNC)"
+HKR,Ndi\params\DataRate\enum,5,,"10Base5 (AUI)"
+HKR,NDI\params\DataRate,flag,1,20,00,00,00
+[9332dst.con.reg]
+HKR,Ndi\params\DataRate,ParamDesc,,"Data Rate"
+HKR,Ndi\params\DataRate,default,,0
+HKR,Ndi\params\DataRate,type,,enum
+HKR,Ndi\params\DataRate\enum,0,,"AutoSense"
+HKR,Ndi\params\DataRate\enum,8,,"100BaseTx"
+HKR,Ndi\params\DataRate\enum,9,,"100BaseTx Full_Duplex"
+HKR,Ndi\params\DataRate\enum,2,,"10BaseT"
+HKR,NDI\params\DataRate,flag,1,20,00,00,00
+[9332bdt.con.reg]
+HKR,Ndi\params\DataRate,ParamDesc,,"Data Rate"
+HKR,Ndi\params\DataRate,default,,0
+HKR,Ndi\params\DataRate,type,,enum
+HKR,Ndi\params\DataRate\enum,0,,"AutoSense"
+HKR,Ndi\params\DataRate\enum,8,,"100BaseTx"
+HKR,Ndi\params\DataRate\enum,9,,"100BaseTx Full_Duplex"
+HKR,Ndi\params\DataRate\enum,2,,"10BaseT"
+HKR,Ndi\params\DataRate\enum,3,,"10BaseT Full_Duplex"
+HKR,NDI\params\DataRate,flag,1,20,00,00,00
+[9332bvt.con.reg]
+HKR,Ndi\params\DataRate,ParamDesc,,"Data Rate"
+HKR,Ndi\params\DataRate,default,,0
+HKR,Ndi\params\DataRate,type,,enum
+HKR,Ndi\params\DataRate\enum,0,,"AutoSense"
+HKR,Ndi\params\DataRate\enum,0A,,"100BaseT4"
+HKR,Ndi\params\DataRate\enum,3,,"10BaseT Full_Duplex"
+HKR,Ndi\params\DataRate\enum,2,,"10BaseT"
+HKR,NDI\params\DataRate,flag,1,20,00,00,00
+[9334bdt.con.reg]
+HKR,Ndi\params\DataRate,ParamDesc,,"Data Rate"
+HKR,Ndi\params\DataRate,default,,0
+HKR,Ndi\params\DataRate,type,,enum
+HKR,Ndi\params\DataRate\enum,0,,"AutoSense"
+HKR,Ndi\params\DataRate\enum,8,,"100BaseTx"
+HKR,Ndi\params\DataRate\enum,9,,"100BaseTx Full_Duplex"
+HKR,Ndi\params\DataRate\enum,2,,"10BaseT"
+HKR,Ndi\params\DataRate\enum,3,,"10BaseT Full_Duplex"
+HKR,NDI\params\DataRate,flag,1,20,00,00,00
+[8032dt.con.reg]
+HKR,Ndi\params\DataRate,ParamDesc,,"Data Rate"
+HKR,Ndi\params\DataRate,default,,0
+HKR,Ndi\params\DataRate,type,,enum
+HKR,Ndi\params\DataRate\enum,0,,"AutoSense"
+HKR,Ndi\params\DataRate\enum,8,,"100BaseTx"
+HKR,Ndi\params\DataRate\enum,9,,"100BaseTx Full_Duplex"
+HKR,Ndi\params\DataRate\enum,2,,"10BaseT"
+HKR,NDI\params\DataRate,flag,1,20,00,00,00
+[smcpwr.ndis3]
+CopyFiles=smcpwr.ndis3.CopyFiles
+[smcpwr.ndis3.CopyFiles]
+smcpwrn.sys
+[DestinationDirs]
+DefaultDestDir               =11 
+21x4.ndis3.CopyFiles         =11
+[strings]
+V_MS="Microsoft"
+V_SMC="SMC"
+SMC8432.DeviceDesc= "SMC 8432 or SMC 8434 (one port)"
+SMC8432e.DeviceDesc="SMC 8432 EtherPower"
+SMC9332dst.DeviceDesc= "SMC 9332DST EtherPower 10/100"
+SMC9332bdt.DeviceDesc= "SMC 9332BDT EtherPower 10/100"
+SMC9332bvt.DeviceDesc= "SMC 9332BVT EtherPower 10/100"
+SMC9334bdt.DeviceDesc= "SMC 9334BDT EtherPower 10/100 (one port)"
+SMC8032dt.DeviceDesc= "SMC 8032DT EtherPower10/100 PC Card"

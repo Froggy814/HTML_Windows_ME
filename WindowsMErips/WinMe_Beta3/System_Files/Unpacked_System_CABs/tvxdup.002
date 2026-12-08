@@ -1,0 +1,71 @@
+<!-- This document was created with HomeSite 2.5 -->
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+
+<HTML DIR="LTR">
+<HEAD>
+	<TITLE>BPC help</TITLE>
+<META HTTP-EQUIV="PICS-Label" CONTENT='(PICS-1.1 "<http://www.rsac.org/ratingsv01.html>" l comment "RSACi North America Server" by "inet@microsoft.com <mailto:inet@microsoft.com>" r (n 0 s 0 v 0 l 0))'>
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<META NAME="MS-IT-LOC" Content="component name">
+	<SCRIPT language="JavaScript">
+
+function showback () {
+temp1=frames(1).document.location.href;
+if (temp1.indexOf ("TVSTART.HTM") <= 0) {
+	document.images[2].src='dist/HTM/images/bak_depr.JPG';
+	parent.frames(1).history.back();
+	}
+	}
+	
+function showforward () {
+	document.images[3].src='dist/HTM/images/for_depr.JPG';
+	parent.frames(1).history.forward();
+	
+	}
+
+function guide () {
+	}
+
+</SCRIPT>
+<OBJECT ID="TVViewer" WIDTH=1 HEIGHT=1
+     CLASSID="CLSID:1A47CF8E-A9F2-11D0-A8EC-00AA00B78C29">
+</OBJECT>
+<SCRIPT FOR=document EVENT=onclick LANGUAGE="JScript">
+Temp=window.event.srcElement.src;
+if (Temp.indexOf ("gud_high.JPG") >= 0) {
+	TVViewer.tvx.Tune (-1,97,-1, -1, 0 );
+	}
+else
+;
+</SCRIPT>
+</HEAD>
+
+<body bgcolor="#013233" scroll="no">
+
+<IMG STYLE="position:absolute;top:0; left:0; z-index:-1" SRC="dist/HTM/images/help_scn.JPG" alt="help screen image">
+<OBJECT STYLE="position:absolute;top:537; left:59; z-index:-1"
+		id=RETURN_TO_TVX
+		classid="clsid:a74e7f08-c3d2-11cf-8578-00805fe4809b"
+		BORDER=0
+		VSPACE=0
+		HSPACE=0
+		ALIGN=TOP
+                HEIGHT=39
+                WIDTH=140
+	>
+    <PARAM NAME="BackgroundImage" VALUE="/HELP/TV Viewer/dist/htm/images/clo_norm.bmp">
+    <PARAM NAME="HotImage" VALUE="/HELP/TV Viewer/dist/htm/images/clo_high.bmp">
+	<PARAM NAME="ProgramFontName" VALUE="Lucida Sans">
+	<PARAM NAME="ProgramFontSize" VALUE=180>
+	<PARAM NAME="ProgramFontBold" VALUE=TRUE>
+	</OBJECT>
+<A href="JavaScript:guide ()" onmouseover="document.images[1].src='dist/HTM/images/gud_high.JPG'; return true;" onmouseout="document.images[1].src='dist/HTM/images/gud_norm.JPG'; return true;"><IMG STYLE="position:absolute;top:537; left:216; z-index:-1" SRC="dist/HTM/images/gud_norm.JPG" alt=" "></a>
+<A href="JavaScript:showback ()"  onmouseover="document.images[2].src='dist/HTM/images/bak_high.JPG'; return true;" onmouseout="document.images[2].src='dist/HTM/images/bak_norm.JPG'; return true;"><IMG STYLE="position:absolute;top:537; left:440; z-index:-1" SRC="dist/HTM/images/bak_norm.JPG" alt=" "></a>
+<A href="JavaScript:showforward ()" onmouseover="document.images[3].src='dist/HTM/images/for_high.JPG'; return true;" onmouseout="document.images[3].src='dist/HTM/images/for_norm.JPG'; return true;"><IMG STYLE="position:absolute;top:537; left:597; z-index:-1" SRC="dist/HTM/images/for_norm.JPG" alt=" "></a>
+
+<iframe STYLE="position:absolute;top:97; left:35; z-index:-1" SRC="dist/misc/flyout.htm" FRAMEBORDER=0 WIDTH=357 HEIGHT=429>
+<iframe STYLE="position:absolute;top:31; left:402; z-index:-1" SRC="htm\tvstart.htm" FRAMEBORDER=0 WIDTH=357 HEIGHT=495>
+
+
+</BODY>
+</HTML>

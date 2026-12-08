@@ -1,0 +1,554 @@
+<html>
+<head>
+<title>Welcome to Windows Millennium Edition</title>
+
+<HTA:APPLICATION ID="Video"
+    APPLICATIONNAME="WinMEVideo"
+    WINDOWSTATE="maximize"
+	Border=None
+    BORDERSTYLE=Raised
+    SCROLL=no
+    SINGLEINSTANCE=yes
+    SYSMENU=no
+    NAVIGABLE=yes
+    CAPTION=no
+    CONTEXTMENU=no
+	SHOWINTASKBAR=yes
+	ICON="MeTour.ico">
+</HTA:APPLICATION>
+
+
+<SCRIPT>
+var objShell = new ActiveXObject( "WScript.Shell" );
+var FirstRun = 0
+
+var VideoLocation = objShell.RegRead( "HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Setup\\SourcePath" );
+
+// Checks RegKey for OPK Builds
+	try
+	{
+		DetectRegKey = objShell.RegRead( "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Welcome\\TourPlayed" );
+	}
+	catch(e)
+	{
+		PlaceRegKey = objShell.RegWrite ( "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Welcome\\TourPlayed",1,"REG_DWORD");
+		FirstRun = 1
+	}
+
+// Checks to see if Registration is completed
+	try
+	{
+		RegDone = objShell.RegRead( "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RegDone" );
+	}
+	catch(e)
+	{
+		RegDone = ""
+	}
+
+if (screen.Height != 600){
+    var sampleWidth = 800;
+    var sampleHeight = 600;
+    window.resizeTo(sampleWidth,sampleHeight);
+
+    var screenPosX = screen.Width/2 - sampleWidth/2;
+    var screenPosY = screen.Height/2 - sampleHeight/2;
+    window.moveTo(screenPosX, screenPosY);
+}
+
+function PlayVideoAgain(){
+	location.href="content2.hta"
+	}
+
+function HideAfterVid(){
+		AfterVid.style.display="none";
+	}
+
+function ShowAfterVid(){
+		AfterVid.style.display="";
+	}
+
+function HideSkipSW(){
+		SkipSW.style.visibility="hidden";
+	}
+
+function HideMediaPlayer(){
+		MediaPlayer.style.display="none"
+	}
+
+function ShowMediaPlayer(){
+		MediaPlayer.style.display="";
+	}
+
+
+function ToHand(mylink) {
+	mylink.style.cursor = "hand"
+}
+
+function ToBlack(mylink) {
+	mylink.style.color = "#000000"
+}
+
+function ToGreen(mylink) {
+	mylink.style.color = "#007F00"
+}
+
+function ToYellow(mylink) {
+	mylink.style.color = "#DDC20B"
+}
+
+function ToRed(mylink) {
+	mylink.style.color = "#FF0000"
+}
+
+function ToBlue(mylink) {
+	mylink.style.color = "#0000FF"
+}
+
+</SCRIPT>
+
+<style type="text/css">
+<!--
+body    {font-family: verdana, arial, helvetica, sans-serif; cursor:default;}
+a:link  {text-decoration: none; color: black; cursor:hand;}
+a:active  {text-decoration: none; color: black; cursor:hand;}
+a:visited  {text-decoration: none; color: black; cursor:hand;}
+a:hover {color:red; cursor:hand;}
+-->
+</style>
+
+</head>
+
+<body bgcolor="#FFFFFF"
+  style="background-repeat:no-repeat;"
+  bgproperties=fixed topmargin=0 leftmargin=0>
+
+<OBJECT ID="MediaPlayer"
+    CLASSID="CLSID:6BF52A52-394A-11d3-B153-00C04F79FAA6"
+    STYLE="position:absolute; top:148; left:234; z-index:10; visibility:visible"
+    Width="320"
+    Height="240">
+    <PARAM NAME="AutoStart" VALUE="0">
+    <PARAM NAME="uiMode" VALUE="none">
+    <PARAM NAME="ClickToPlay" VALUE="0">
+    <PARAM NAME="EnableContextMenu" VALUE="0">
+</OBJECT>
+
+<OBJECT CLASSID="clsid:166B1BCA-3F9C-11CF-8075-444553540000";
+	CODEBASE="http://download.macromedia.com/pub/shockwave/cabs/director/sw.cab#version=6,0,0,0";
+	WIDTH="800";
+	HEIGHT="600";
+	STYLE="position:absolute; top:0; left:0; z-index:1; visibility:visible"
+	ID="AfterVid">
+	<PARAM NAME="SRC" VALUE="Trans.DCR">
+    <PARAM NAME="AutoStart" VALUE="0">
+	<PARAM NAME="QUALITY" VALUE="high">
+	<PARAM NAME="ExitLock" VALUE="true">
+</OBJECT>
+
+<SCRIPT FOR="MediaPlayer" EVENT="PlayStateChange(lNewState)" LANGUAGE="JScript">
+	if(lNewState == 8 || lNewState == 1){
+		document.SliderSW.style.visibility="hidden";
+		document.AfterVid.GotoFrame(2);
+		document.AfterVid.Play();
+		MediaPlayer.style.display="none";
+		setTimeout("HideSkipSW()", 100);
+	}
+	if(lNewState == 3){
+		setTimeout("document.SliderSW.Play()", 100);
+		setTimeout("document.SkipSW.Play()", 200);
+	}
+</SCRIPT>
+
+<SCRIPT FOR=window EVENT=onload LANGUAGE="JScript">
+	document.SliderSW.style.display="";
+if (FirstRun == 0)
+	{
+	document.SkipSW.style.display="";
+	}
+	MediaPlayer.URL = VideoLocation + "\WinMe.wmv";
+	setTimeout("MediaPlayer.controls.Play()", 600);
+</SCRIPT>
+
+
+<OBJECT CLASSID="clsid:166B1BCA-3F9C-11CF-8075-444553540000"
+     CODEBASE="http://download.macromedia.com/pub/shockwave/cabs/director/sw.cab#version=6,0,0,0"
+     WIDTH="240" 
+     HEIGHT="40"
+     STYLE="position:absolute; left:324; top:395; z-index:7; display:none"
+     NAME="SliderSW">
+    <PARAM NAME="SRC" VALUE="Slider.DCR">
+    <PARAM NAME="AutoStart" VALUE="0">
+    <PARAM NAME="QUALITY" VALUE="high">
+	<PARAM NAME="ExitLock" VALUE="true">
+</OBJECT>
+
+<OBJECT CLASSID="clsid:166B1BCA-3F9C-11CF-8075-444553540000"
+     CODEBASE="http://download.macromedia.com/pub/shockwave/cabs/director/sw.cab#version=6,0,0,0"
+     WIDTH="48" 
+     HEIGHT="26"
+     STYLE="position:absolute; left:752; top:0; z-index:7; display:none"
+     NAME="SkipSW">
+    <PARAM NAME="SRC" VALUE="Skip.DCR">
+    <PARAM NAME="AutoStart" VALUE="0">
+    <PARAM NAME="QUALITY" VALUE="high">
+	<PARAM NAME="ExitLock" VALUE="true">
+</OBJECT>
+
+
+<SCRIPT FOR="AfterVid" EVENT="externalEvent(aParam)" LANGUAGE="VBScript">
+	HideVid = Window.setTimeout("HideAfterVid()",500)
+</SCRIPT>
+
+
+<SCRIPT FOR="SkipSW" EVENT="externalEvent(aParam)" LANGUAGE="VBScript">
+	MediaPlayer.controls.Stop()
+</SCRIPT>
+
+<!-- This is where section 3 starts -->
+
+<!-- Yellow Changing Background -->
+<div STYLE="position:absolute; left:0; top:97; visibility:hidden" ID="YellowBackground">
+<img src="ylobckgd.jpg" width="418" height="420" border="0" ALT="Digital Media">
+</div>
+
+<!-- Red Changing Background -->
+<div STYLE="position:absolute; left:382; top:97; visibility:hidden" ID="RedBackground">
+<img src="redbckgd.jpg" width="418" height="420" border="0" ALT="Improved User Experience">
+</div>
+
+<!-- Blue Changing Background -->
+<div STYLE="position:absolute; left:0; top:97; visibility:hidden" ID="BlueBackground">
+<img src="blubckgd.jpg" width="418" height="420" border="0" ALT="Home Networking">
+</div>
+
+<!-- Green Changing Background -->
+<div STYLE="position:absolute; left:382; top:97; visibility:hidden" ID="GreenBackground">
+<img src="grnbckgd.jpg" width="418" height="420" border="0" ALT="Rich Internet Experience">
+</div>
+
+<!-- Yellow Bar -->
+<div STYLE="position:absolute; left:0; top:0;">
+<img src="ybar.gif" width=402 height=97 border=0 ALT="Yellow Bar">
+</div>
+
+<div STYLE="position:absolute; left:286; top:64; font-family: Tahoma; font-size: 16;" onMouseOver="ShowYellow()">
+Digital Media
+</div>
+
+<!-- Green Bar -->
+<div STYLE="position:absolute; left:402; top:0;">
+<img src="gbar.gif" width=398 height=97 border=0 ALT="Green Bar">
+</div>
+
+<div STYLE="position:absolute; left:427; top:64; font-family: Tahoma; font-size: 16;" onMouseOver="ShowGreen()">
+Rich Internet Experience
+</div>
+
+<div STYLE="position:absolute; left:606; top:4; font-family: Arial; font-size: 14;">
+<a name="PlayAgain" onClick="PlayVideoAgain()" onKeyPress="PlayVideoAgain()" onMouseOver="ToHand(PlayAgain)" TABINDEX="1"><font color=#FFFFFF>Play Video Again</font></a>
+</div>
+
+<div STYLE="position:absolute; left:760; top:4; font-family: Arial; font-size: 14;">
+<a name="ExitApp" onClick="window.close()" onKeyPress="window.close()" onMouseOver="ToHand(ExitApp)" TABINDEX="2"><font color=#FFFFFF>Exit</font></a>
+</div>
+
+<!-- Red Bar -->
+<div STYLE="position:absolute; left:400; top:517;">
+<img src="rbar.gif" width=400 height=83 border=0 ALT="Red Bar">
+</div>
+
+<div STYLE="position:absolute; left:428; top:529; font-family: Tahoma; font-size: 16;" onMouseOver="ShowRed()">
+Improved User Experience
+</div>
+
+<!-- Blue Bar -->
+<div STYLE="position:absolute; left:0; top:517;">
+<img src="bbar.gif" width=400 height=83 border=0 ALT="Blue Bar">
+</div>
+
+<div STYLE="position:absolute; left:246; top:529; font-family: Tahoma; font-size: 16;" onMouseOver="ShowBlue()">
+Home Networking
+</div>
+
+<!-- Digital Media Yellow Box -->
+<div STYLE="position:absolute; left:242; top:143;" onMouseOver="ShowYellow()">
+<img src="ylwbox.jpg" width=133 height=133 border=0 ALT="Digital Media - Yellow Box">
+</div>
+
+<div STYLE="position:absolute; left:242; top:143; visibility:hidden" onMouseOver="ShowYellow()" ID="YellowBoxOn">
+<img src="ylwon.jpg" width=133 height=133 border=0 ALT="Digital Media - Yellow Box">
+</div>
+
+<div STYLE="position:absolute; left:268; top:202; font-family: Arial; font-size: 14;" ID="YellowBox" onFocus="ShowYellow()" TABINDEX="3">
+Digital Media
+</div>
+
+
+<div STYLE="position:absolute; left:75; top:155; visibility:hidden" id="YellowBoxText">
+<center>Windows<br>Media Player<br><font size=2><a name="TryWMP" onClick="GoLaunch(0)" onKeyPress="GoLaunch(0)" onMouseOver="ToHand(TryWMP);ToBlue(TryWMP)" onMouseOut="ToBlack(TryWMP)" TABINDEX="4"><u>Try It</u></a>&nbsp;&nbsp;&nbsp;<a name="LearnWMP" onClick="GoLaunch(1)" onKeyPress="GoLaunch(1)" onMouseOver="ToHand(LearnWMP);ToBlue(LearnWMP)" onMouseOut="ToBlack(LearnWMP)" TABINDEX="5"><u>Learn More</u></a></font><p>Windows<br>Movie Maker<br><font size=2><a name="TryMM" onClick="GoLaunch(2)" onKeyPress="GoLaunch(2)" onMouseOver="ToHand(TryMM);ToBlue(TryMM)" onMouseOut="ToBlack(TryMM)" TABINDEX="6"><u>Try It</u></a>&nbsp;&nbsp;&nbsp;<a name="LearnMM" onClick="GoLaunch(3)" onKeyPress="GoLaunch(3)" onMouseOver="ToHand(LearnMM);ToBlue(LearnMM)" onMouseOut="ToBlack(LearnMM)" TABINDEX="7"><u>Learn More</u></a></font><p>My Pictures<br><font size=2><a name="TryMP" onClick="GoLaunch(4)" onKeyPress="GoLaunch(4)" onMouseOver="ToHand(TryMP);ToBlue(TryMP)" onMouseOut="ToBlack(TryMP)" TABINDEX="8"><u>Try It</u></a>&nbsp;&nbsp;&nbsp;<a name="LearnMP" onClick="GoLaunch(5)" onKeyPress="GoLaunch(5)" onMouseOver="ToHand(LearnMP);ToBlue(LearnMP)" onMouseOut="ToBlack(LearnMP)" TABINDEX="9"><u>Learn More</u></a></font></center>
+</div>
+
+<script language="JScript">
+
+function ShowYellow() {
+   RedBoxOn.style.visibility = "hidden";
+   YellowBoxOn.style.visibility = "visible";
+   BlueBoxOn.style.visibility = "hidden";
+   GreenBoxOn.style.visibility = "hidden";
+
+   RedBackground.style.visibility = "hidden";
+   YellowBackground.style.visibility = "visible";
+   BlueBackground.style.visibility = "hidden";
+   GreenBackground.style.visibility = "hidden";
+
+   YellowBoxText.style.visibility = "visible";
+   RedBoxText.style.visibility = "hidden";
+   RedBoxText2.style.visibility = "hidden";
+   BlueBoxText.style.visibility = "hidden";
+   GreenBoxText.style.visibility = "hidden";
+}
+</script>
+
+<!-- Internet Green Box -->
+<div STYLE="position:absolute; left:426; top:143;" onMouseOver="ShowGreen()">
+<img src="grnbox.jpg" width=133 height=133 border=0 ALT="Internet - Green Box">
+</div>
+
+<div STYLE="position:absolute; left:426; top:143; visibility:hidden" onMouseOver="ShowGreen()" ID="GreenBoxOn">
+<img src="grnon.jpg" width=133 height=133 border=0 ALT="Internet - Green Box">
+</div>
+
+<div STYLE="position:absolute; left:453; top:194; font-family: Arial; font-size: 14;" ID="GreenBox" onFocus="ShowGreen()" TABINDEX="10">
+<center>Rich Internet<br>Experience</center>
+</div>
+
+<div STYLE="position:absolute; left:600; top:155; visibility:hidden" id="GreenBoxText">
+<center>Internet Explorer<br><font size=2><a name="TryIE" onClick="GoLaunch(6)" onKeyPress="GoLaunch(6)" onMouseOver="ToHand(TryIE);ToRed(TryIE)" onMouseOut="ToBlack(TryIE)" TABINDEX="11"><u>Try It</u></a>&nbsp;&nbsp;&nbsp;<a name="LearnIE" onClick="GoLaunch(7)" onKeyPress="GoLaunch(7)" onMouseOver="ToHand(LearnIE);ToRed(LearnIE)" onMouseOut="ToBlack(LearnIE)" TABINDEX="12"><u>Learn More</u></a></font><p>Outlook Express<br><font size=2><a name="TryOE" onClick="GoOE()" onKeyPress="GoOE()" onMouseOver="ToHand(TryOE);ToRed(TryOE)" onMouseOut="ToBlack(TryOE)" TABINDEX="13"><u>Try It</u></a>&nbsp;&nbsp;&nbsp;<a name="LearnOE" onClick="GoOEHelp()" onKeyPress="GoOEHelp()" onMouseOver="ToHand(LearnOE);ToRed(LearnOE)" onMouseOut="ToBlack(LearnOE)" TABINDEX="14"><u>Learn More</u></a></font><p>MSN Messenger<br><font size=2><a name="TryMSN" onClick="GoMSN(10)" onKeyPress="GoMSN(10)" onMouseOver="ToHand(TryMSN);ToRed(TryMSN)" onMouseOut="ToBlack(TryMSN)" TABINDEX="15"><u>Try It</u></a>&nbsp;&nbsp;&nbsp;<a name="LearnMSN" onClick="GoLaunch(11)" onKeyPress="GoLaunch(11)" onMouseOver="ToHand(LearnMSN);ToRed(LearnMSN)" onMouseOut="ToBlack(LearnMSN)" TABINDEX="16"><u>Learn More</u></a></font></center>
+</div>
+
+<script language=JavaScript>
+function ShowGreen() {
+   RedBoxOn.style.visibility = "hidden";
+   YellowBoxOn.style.visibility = "hidden";
+   BlueBoxOn.style.visibility = "hidden";
+   GreenBoxOn.style.visibility = "visible";
+
+   RedBackground.style.visibility = "hidden";
+   YellowBackground.style.visibility = "hidden";
+   BlueBackground.style.visibility = "hidden";
+   GreenBackground.style.visibility = "visible";
+
+   GreenBoxText.style.visibility = "visible";
+   RedBoxText.style.visibility = "hidden";
+   RedBoxText2.style.visibility = "hidden";
+   BlueBoxText.style.visibility = "hidden";
+   YellowBoxText.style.visibility = "hidden";
+}
+</script>
+
+
+<!-- Networking Blue Box -->
+<div STYLE="position:absolute; left:242; top:326;" onMouseOver="ShowBlue()">
+<img src="blubox.jpg" width=133 height=133 border=0 ALT="Networking - Blue Box">
+</div>
+
+<div STYLE="position:absolute; left:242; top:326; visibility:hidden" onMouseOver="ShowBlue()" ID="BlueBoxOn">
+<img src="bluon.jpg" width=133 height=133 border=0 ALT="Networking - Blue Box">
+</div>
+
+<div STYLE="position:absolute; left:254; top:385; font-family: Arial; font-size: 14;" ID="BlueBox" onFocus="ShowBlue()" TABINDEX="17">
+Home Networking
+</div>
+
+<div STYLE="position:absolute; left:60; top:338; visibility:hidden" id="BlueBoxText">
+<center>Home Networking<br><a name="LearnHN" onClick="GoLaunch(12)" onKeyPress="GoLaunch(12)" onMouseOver="ToHand(LearnHN);ToYellow(LearnHN)" onMouseOut="ToBlack(LearnHN)" TABINDEX="18"><font size=2><u>Learn More</u></font></a></center>
+</div>
+
+<script language=JavaScript>
+function ShowBlue() {
+   RedBoxOn.style.visibility = "hidden";
+   YellowBoxOn.style.visibility = "hidden";
+   BlueBoxOn.style.visibility = "visible";
+   GreenBoxOn.style.visibility = "hidden";
+
+   RedBackground.style.visibility = "hidden";
+   YellowBackground.style.visibility = "hidden";
+   BlueBackground.style.visibility = "visible";
+   GreenBackground.style.visibility = "hidden";
+
+   BlueBoxText.style.visibility = "visible";
+   RedBoxText.style.visibility = "hidden";
+   RedBoxText2.style.visibility = "hidden";
+   YellowBoxText.style.visibility = "hidden";
+   GreenBoxText.style.visibility = "hidden";
+}
+</script>
+
+
+<!-- PC Health Red Box -->
+<div STYLE="position:absolute; left:426; top:326;" onMouseOver="ShowRed()">
+<img src="redbox.jpg" width=133 height=133 border=0 ALT="Improved User Experience - Red Box">
+</div>
+
+<div STYLE="position:absolute; left:426; top:326; visibility:hidden" onMouseOver="ShowRed()" ID="RedBoxOn">
+<img src="redon.jpg" width=133 height=133 border=0 ALT="Improved User Experience - Red Box">
+</div>
+
+<div STYLE="position:absolute; left:447; top:379; font-family: Arial; font-size: 14;" ID="RedBox" onFocus="ShowRed()" TABINDEX="19">
+<center>Improved User<br>Experience</center>
+</div>
+
+
+<div STYLE="position:absolute; left:600; top:338; visibility:hidden" id="RedBoxText">
+<center>
+Help and Support<br>Center<br>
+<font size=2><a name="TryPCH" onClick="GoLaunch(14)" onKeyPress="GoLaunch(14)" onMouseOver="ToHand(TryPCH);ToGreen(TryPCH)" onMouseOut="ToBlack(TryPCH)" TABINDEX="20"><u>Try It</u></a>&nbsp;&nbsp;&nbsp;<a name="LearnPCH" onClick="GoLaunch(15)" onKeyPress="GoLaunch(15)" onMouseOver="ToHand(LearnPCH);ToGreen(LearnPCH)" onMouseOut="ToBlack(LearnPCH)" TABINDEX="21"><u>Learn More</u></a></font><p>
+<div STYLE="visibility:hidden" id="RedBoxText2">
+<center>
+Register Windows
+<font size=2><a name="TryReg" onClick="GoRegWiz()" onKeyPress="GoRegWiz()" onMouseOver="ToHand(TryReg);ToGreen(TryReg)" onMouseOut="ToBlack(TryReg)" TABINDEX="23"><u>Register</u></a></font>
+</center>
+</div>
+</center>
+</div>
+
+<script language=JavaScript>
+function ShowRed() {
+   RedBoxOn.style.visibility = "visible";
+   YellowBoxOn.style.visibility = "hidden";
+   BlueBoxOn.style.visibility = "hidden";
+   GreenBoxOn.style.visibility = "hidden";
+
+   RedBackground.style.visibility = "visible";
+   YellowBackground.style.visibility = "hidden";
+   BlueBackground.style.visibility = "hidden";
+   GreenBackground.style.visibility = "hidden";
+
+   RedBoxText.style.visibility = "visible";
+   if (RegDone == ""){
+   	RedBoxText2.style.visibility = "visible";
+   }
+   YellowBoxText.style.visibility = "hidden";
+   BlueBoxText.style.visibility = "hidden";
+   GreenBoxText.style.visibility = "hidden";
+}
+</Script>
+
+
+
+<!-- This prepares the Shell access object -->
+<OBJECT ID="oShell" CLASSID="clsid:13709620-C279-11CE-A49E-444553540000">
+</OBJECT>
+
+<!-- These are the calls that are made to the shell to open the links -->
+<SCRIPT LANGUAGE="VBScript">
+
+Set objShell = CreateObject("WScript.Shell")
+
+Dim WinDir
+	WinDir = objShell.RegRead("HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Setup\WinDir")
+
+Dim MyPictures
+	MyPictures = objShell.RegRead("HKEY_USERS\.DEFAULT\Software\Microsoft\Windows\CurrentVersion\explorer\Shell Folders\My Pictures")
+
+Dim MovieMaker
+	MovieMaker = objShell.RegRead("HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Setup\VarLDID\30811")
+
+  function GoLaunch(sMethod)
+    select case sMethod
+    	case 0
+        	'Try Media Player
+        	oShell.ShellExecute("WMPlayer.exe")
+		case 1
+			'Learn Media Player
+			oShell.ShellExecute(WinDir & "\help\tour\wmptour.hta")
+		case 2
+			'Try Movie Maker
+			oShell.ShellExecute("moviemk.exe")
+		case 3
+			'Learn Movie Maker
+			oShell.ShellExecute(MovieMaker & "\tour\tour.hta")
+		case 4
+			'Try My Pictures
+			oShell.Open MyPictures
+		case 5
+			'Learn My Pictures
+			oShell.ShellExecute(WinDir & "\help\tour\en_mypic.hta")
+		case 6
+			'Try Internet Explorer
+			oShell.ShellExecute("IExplore.exe")
+		case 7
+			'Learn Internet Explorer
+			oShell.ShellExecute(WinDir & "\help\iexplore.chm")
+		case 11
+			'Learn MSN Messenger
+			oShell.ShellExecute(WinDir & "\help\tour\wh_msnme.hta")
+		case 12
+			'Learn Home Networking
+			oShell.ShellExecute(WinDir & "\help\tour\in_whaty.hta")
+		case 14
+			'Try PC Health
+			oShell.ShellExecute(WinDir & "\PCHEALTH\HELPCTR\BINARIES\helpctr.exe")
+		case 15
+			'Learn PC Health
+			oShell.ShellExecute(WinDir & "\help\tour\ge_whats.hta")
+    end select
+  end function
+
+Dim objNewWindow
+Sub view_more(Dest)
+	Set objNewWindow = Window.Open(Dest, "myWindowOne", "toolbar=no, menubar=no, location=no, directories=no,resizable=yes,scrollbars=yes,width=500,height=500")
+	objNewWindow.focus()
+End Sub
+</SCRIPT>
+
+<!-- For polite error handling if Outlook Express or MSN Messenger is not installed -->
+<Script Language=JavaScript>
+function GoOE(){
+    try
+	{
+		objShell.Run("msimn.exe");
+	}
+	catch(e)
+	{
+		alert("Outlook Express has not been installed.\n\nYou can install Outlook Express from the Add/Remove Programs Control Panel");
+	}
+}
+
+function GoOEHelp(){
+    try
+	{
+		objShell.Run("%windir%\\help\\msoe.chm");
+	}
+	catch(e)
+	{
+		alert("Outlook Express has not been installed.\n\nYou can install Outlook Express from the Add/Remove Programs Control Panel.");
+	}
+}
+
+function GoMSN(){
+    try
+	{
+		objShell.Run("msmsgs.exe");
+	}
+	catch(e)
+	{
+		alert("MSN Messenger has not been installed.\n\nYou can install MSN Messenger from the Add/Remove Programs Control Panel.");
+	}
+}
+
+function GoRegWiz(){
+    try
+	{
+		objShell.Run("regwiz.exe /r");
+	}
+	catch(e)
+	{
+		alert("There was a problem launching the Registration Wizard.");
+	}
+}
+</Script>
+
+
+</body>
+</html>

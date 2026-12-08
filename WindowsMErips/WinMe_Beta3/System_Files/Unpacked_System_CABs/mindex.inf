@@ -1,0 +1,38 @@
+[Version] 
+Signature   = "$Chicago$" 
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+[BaseWinOptions]
+InstallMIndex
+[InstallMIndex] 
+RequiredEngine=Setupapi 
+CopyFiles  = CopyFiles, CopyINF
+AddReg=DelayReg.OCX
+[DelayReg.OCX]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPMIndex_Install_1",, "%11%\regsvr32 /s """%11%\msisam11.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPMIndex_Install_2",, "%11%\regsvr32 /s """%11%\mindex.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPMIndex_Install_3",, "%11%\regsvr32 /s """%11%\dbimport.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_XML",,,"%11%"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_XML","wmscheme.xml",,"temp001.xml"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_XML","temp001.xml",,"wmpscheme.xml"
+[Uninstall]
+RequiredEngine=setupapi
+DelFiles=RemoveFiles
+DelReg=DelReg.Uninst
+UnRegisterOCXs=UnRegister
+[DestinationDirs] 
+CopyFiles        = 11  
+DefaultDestDir       = 11  
+CopyINF=17
+[AddReg.Uninst]
+[DelReg.Uninst]
+HKCR, "Software\Microsoft\Multimedia\Components\Installed\database_mindex\Uninstall"
+[CopyINF]
+mindex.inf
+[CopyFiles] 
+mindex.dll,,,97
+msisam11.dll,,,97
+msuni11.dll,,,97
+dbimport.dll,,,97
+wmscheme.xml,,,97
+[Strings] 

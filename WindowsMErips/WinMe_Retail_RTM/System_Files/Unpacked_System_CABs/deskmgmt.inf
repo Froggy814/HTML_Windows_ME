@@ -1,0 +1,43 @@
+[Version]
+SetupClass = BASE
+Signature  = "$CHICAGO$"
+LayoutFile = layout.inf, layout1.inf, layout2.inf
+[DestinationDirs]
+Del_deskMgmt.instrum  = 11      
+Del_deskMgmt.inf      = 17      
+Del_diskMgmt.vxd      = 12      
+Del_newDiskMgmt.vxd   = 11      
+Del_DMIMgmt.files     = 11      
+Del_DMIMgmt.reg       = 17      
+[BaseWinOptions]
+Delete_DeskMgmt
+[DefaultInstall]
+DelReg   = Delete_DeskMgmt.DelReg
+DelFiles = Del_deskMgmt.inf, Del_deskMgmt.instrum, Del_newDiskMgmt.vxd, Del_DMIMgmt.files, Del_DMIMgmt.reg, Del_diskMgmt.vxd
+[Delete_DeskMgmt]
+DelReg   = Delete_DeskMgmt.DelReg
+DelFiles = Del_deskMgmt.inf, Del_deskMgmt.instrum, Del_newDiskMgmt.vxd, Del_DMIMgmt.files, Del_DMIMgmt.reg, Del_diskMgmt.vxd
+[Delete_DeskMgmt.DelReg]
+HKLM,%KEY_OPTIONAL%,"DeskMgmt"
+HKLM,%KEY_OPTIONAL%\DeskMgmt
+HKLM,%DM%
+[Del_deskMgmt.inf]
+deskMgmt.inf
+[Del_deskMgmt.instrum]
+netMgmt.vxd
+deskMgmt.dll
+dmreg.dll
+deskmg16.dll
+dmconfig.exe
+cmthunks.dll
+[Del_newDiskMgmt.vxd]
+diskMgmt.vxd
+[Del_diskMgmt.vxd]
+diskMgmt.vxd
+[Del_DMIMgmt.files]
+DMIAPI32.DLL
+[Del_DMIMgmt.reg]
+DMIMgmt.reg
+[Strings]
+KEY_OPTIONAL = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+DM           = "DesktopManagement"

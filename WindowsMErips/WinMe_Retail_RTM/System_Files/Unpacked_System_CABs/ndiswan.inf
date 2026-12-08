@@ -1,0 +1,99 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+Class=NetTrans
+ClassGUID={4d36e975-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=06/08/2000
+[BaseWinOptions]
+NDISWAN_BASE
+[Manufacturer]
+%V_MS%=MS
+[MS]
+%NDISWAN.DeviceDesc%=   NDISWAN.ndi,   NDISWAN      
+[ControlFlags]
+ExcludeFromSelect=NDISWAN
+[NDISWAN_BASE]
+CopyFiles=NDISWAN_BASE.Copy, NDISWAN_BASE.Copy.Help
+[NDISWAN_BASE.Copy]
+NDISWAN.VXD
+WAN.TSP
+ISDNUI.DLL
+ATMUI.DLL
+CFGWIZ.DLL
+CFGWIZ32.EXE
+NDSWAN16.DLL
+NDSWAN32.DLL
+[NDISWAN_BASE.Copy.Help]
+ISDN.HLP
+[NDISWAN.ndi]
+AddReg=NDISWAN.ndi.reg
+DeviceID=NDISWAN
+MaxInstance=8
+DriverVer=06/08/2000
+[NDISWAN.ndi.reg]
+HKR,Ndi,NdiInstaller,,"cfgwiz.dll,CfgWizNdiProc"
+HKR,Ndi,MaxInstance,,8
+HKR,Ndi,DeviceID,,NDISWAN
+HKR,Ndi,NetType,,1
+HKR,NDIS,LogDriverName,,"NDISWAN"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"pppmac"
+HKR,Ndi\Interfaces,DefLower,,"ndiswan"
+HKR,Ndi\Interfaces,UpperRange,,"pppmac"
+HKR,Ndi\Interfaces,LowerRange,,"ndiswan"
+HKR,Ndi\Install,,,"NDISWAN.Install"
+HKR,Ndi,HelpText,,%NDISWAN_HELP%
+[NDISWAN.ndi.Copy]
+[NDISWAN.Install]
+AddReg=NDISWAN.AddReg, NDISWAN_Reg
+CopyFiles=NDISWAN.Copy, NDISWAN.Copy.Help
+UpdateInis=NDISWAN_Inis
+[NDISWAN.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,NDISWAN.vxd
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NDISWAN",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NDISWAN",NetClean,1,1
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NDISWAN",StaticVxd,,"ndiswan.vxd"
+[NDISWAN.Copy]
+[NDISWAN.Copy.Help]
+[NDISWAN_Inis]
+setup.ini, progman.groups,, "Comm_Group=%COMM_DESC%"  
+setup.ini, Comm_Group,, """%NDISWAN_CfgWiz32_Desc%"", "CFGWIZ32.EXE",,0,,""%24%\%PROGRAMF%\%ACCESSOR%"""      
+setup.ini, progman.groups,, "groupISDN=%NDISWAN_Tools_Desc%"     
+setup.ini, groupISDN,, """%NDISWAN_CfgWiz32_Desc%"""             
+[NDISWAN_DelInis]
+setup.ini, progman.groups,, "Comm_Group=%COMM_DESC%"  
+setup.ini, Comm_Group,, """%NDISWAN_CfgWiz32_Desc%"""            
+[NDISWAN_Reg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Telephony\WANTSP\Handlers
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Telephony\WANTSP\Handlers\ISDN,,,"isdnui.dll"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Telephony\WANTSP\Handlers\PPTP,,,"isdnui.dll"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Telephony\WANTSP\Handlers\ATM,,,"atmui.dll"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\RenameFiles\Accessories,,2,"%24%\%PROGRAMF%\%ACCESSOR%"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\RenameFiles\Accessories,%NDISWAN_TOOLS%,,@$@$@$@$.$@$
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\RenameFiles\Accessories,@$@$@$@$.$@$,,"%NDISWAN_Tools_Directory%,0"
+HKLM, SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce,"NDISWAN_GrpConv",,"%25%\grpconv.exe -o"
+[DestinationDirs]
+ NDISWAN.Copy                = 11 
+ NDISWAN_BASE.Copy           = 11 
+ NDISWAN.ndi.Copy            = 11 
+ NDISWAN.Copy.Help           = 18 
+ NDISWAN_BASE.Copy.Help      = 18 
+[strings]
+V_MS="Microsoft"
+NDISWAN.DeviceDesc="NDISWAN"
+NDISWAN_HELP="NDISWAN is used by the Dial-Up Adapter to access ISDN devices."
+NDISWAN_Tools_Desc = "Accessories\ISDN Tools"
+NDISWAN_CfgWiz32_Desc = "ISDN Configuration Wizard"
+PROGRAMF         = "Progra~1"          
+OEM_PROGRAMF     = "Progra~1"          
+ACCESSOR         = "Access~1"          
+OEM_ACCESSOR     = "Access~1"          
+COMM_DESC        = "Accessories\Communications"
+Apps_Desc        = "Accessories"
+NDISWAN_Tools_Directory = "ISDN Tools"
+NDISWAN_TOOLS     = "ISDNTo~1"
+OEM_NDISWAN_TOOLS = "ISDNTo~1" 

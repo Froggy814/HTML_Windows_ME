@@ -1,0 +1,68 @@
+<html>
+    <head>
+        <title>out of box experience</title>
+        <link rel="stylesheet" type="text/css" href="../regsetup/regstyl.css">
+    </head>
+
+<body topmargin=0 leftmargin=0 TABINDEX=-1 style="background-color: #D4DFFF; background-position: bottom center;  background-repeat: no-repeat; background-image: url(../images/watrmrk2.gif);overflow:visible;"
+onload="window.parent.NoAnsw_LoadMe();">
+
+    <SPAN style="z-index:-99;position:absolute;left:0px;top:0px;width:100%;height:60px;background-color:white">
+    </SPAN>
+
+    <table border=0 cellpadding=0 cellspacing=0 width="100%" height="100%"><tr>
+    <td id=leftmargincell width=40>
+    </td>
+    <td valign=middle class="text-primary">
+
+    <TABLE border=0 style="width:167px;height:60px;">
+      <TD align=center> <IMG align=center ID=MSLogo src="../images/logo.png" alt=""> </TD>
+    </TABLE>
+
+<br><br>
+
+    <span class="title"><id id="na1">Phone number did not answer</id></span><br>
+    <br>
+    <p><span class="text-primary"><id id="na2">There may be a problem with the number you dialed, or you may need to modify the number being dialed.</id></span>
+        <ul>
+        <li><span class="text-primary"><id id="na22">If you are away from home, you may need to dial a number to reach an outside line.</id></span></li><br>
+        <li><span class="text-primary"><id id="na21">If dialing outside of your local area, you may need to modify the phone number. </id></span></li><br><br>
+        </ul>
+
+
+         <span class="text-primary"><id id="na3">The phone number being dialed is </id><input DIR=LTR TABINDEX=1 style="ime-mode:disabled" type="text" id="edtPhoneNumber" onfocus="window.parent.OnFocus();" name="textfield" size="20" maxlength="20"><id id="na3a">.</id></span>
+         <ul>
+         <li><span class="text-primary"><id id="na31">If this number is correct, wait a few minutes and click <b>Redial</b>. </id></span></li><br>
+         <li><span class="text-primary"><id id="na32">If the number is not correct, type the modified number and click <b>Redial</b>. </id></span></li><br>
+         <li><span class="text-primary"><id id="na33">To restore the original phone number that was dialed, click <b>Restore</b>.</id></span></li>
+         </ul>
+         <p><span class="text-primary"><id id="na4">To continue without registering your computer, click <b>Skip</b>.</id></span></p>
+       </span></p>
+    <DIV class="text-error" ID=error_mesg style="display:none; padding-top:20px"></div>
+    <br>
+    <br>
+    </span><br>
+
+
+<table border=0 class="buttonposition4">
+    <tr>
+  <td width=99%>
+  </td>
+  <td>
+   <BUTTON ID="btnRestore" class="buttons" TABINDEX=2 ACCESSKEY="E" onclick="edtPhoneNumber.value = window.external.get_PhBkNumber;"> R<u>e</u>store </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnSkip" class="buttons" TABINDEX=3 ACCESSKEY="S"> <u>S</u>kip </BUTTON>
+   </td>
+  <td>
+   <BUTTON ID="btnNext" class="buttons" TABINDEX=4 ACCESSKEY="R"> <u>R</u>edial </BUTTON>
+  </td>
+    </tr>
+</table>
+</td>
+
+<td id=rightmargincell width=40>
+</td></tr>
+</table>
+    </body>
+</html>

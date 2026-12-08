@@ -1,0 +1,21 @@
+[version]
+signature="$CHICAGO$"
+[ExcludedPrinters]
+Brother MFL Pro Printer=
+Canon MultiPASS C2500 Printer=
+Dataproducts LZR 1560 v2010.127=
+HP DeskJet 710C Series=
+HP DeskJet 720C Series v10.3=
+HP DeskJet 880C Series Printer=
+HP DeskJet 882C=
+HP DeskJet 895C Series Printer=
+HP LaserJet 6P/6MP - Enhanced=
+HP LaserJet 6P/6MP - Standard=
+HP OfficeJet Series 300 Printer=
+HP OfficeJet Series 600 Fax=
+HP OfficeJet Series 600 Printer=
+HP Printer Scanner Copier 300=
+Lexmark 1000 Series ColorFine=
+Lexmark 5700 Series ColorFine=
+Lexmark 7000 Series ColorFine=
+Xerox DocuPrint XJ6C=

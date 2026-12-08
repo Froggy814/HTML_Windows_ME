@@ -1,0 +1,84 @@
+;*MSWEBPOST*
+; The line above must appear EXACTLY as shown
+;[Example Provider -- this string is what the user sees]
+;UploadURL=				The FTP server to upload to.  (use http post if prefixed with "http://")
+;DisplayURL=			The Server to show the completed project.  %1 is the username, %2!ls! is the folder.
+;CantDisplayURL=		If the above won't work, then this is set to 1.
+;MessageBeforeStart=	A message to show before uploading to this provider. | will be replaced with newline.
+;Anonymous=				If 1 then login as 'anonymous' and require the password to be an email name.
+;MakePassword=			If 1 then makeup the password based on userid and posting domain.
+;MainHomePage=			Name of the 'default' document in a folder
+;CaseSensitive=			If 1 then this provider is case-sensitive.
+;PassiveMode=			If 1 then use passive FTP semantics
+;NoFolders=				If 1 then cannot specify a sub-folder to upload to.
+;Apps=					Bitfield.  If bit 1 set then applies to HP, if 2 set then PI, 3 = MM
+;PreUploadURL=			URL to request post instructions from.  If a prepost URL is present
+;						then the UploadURL is ignored.  uses http post
+;
+; On all replacements:
+;	%1 is the username
+;	%2 is the upload-folder
+
+[POPcast]
+DisplayURL=http://www.popcast.com
+MainHomePage=index.html
+Apps=7
+Anonymous=0
+PassiveMode=0
+PreUploadURL=http://moviemaker.popcast.com/publish/post.asp
+NoFolders=1
+
+[Acme City]
+DisplayURL=http://%4!ls!.acmecity.com/%5!ls!/%6!ls!%2!ls!
+DisplayURL1=http://acmecity.com/
+DisplayURL2=http://acmecity.com/
+DisplayURL4=http://www.acmecity.com/
+UploadURL=acmecity.com
+MainHomePage=index.html
+Apps=7
+CaseSensitive=1
+CantDisplayURL=1
+CustomField1=Community
+CustomField2=Genre
+CustomField3=Number
+
+[Fortune City]
+DisplayURL=http://%4!ls!.fortunecity.com/%5!ls!/%6!ls!%2!ls!
+DisplayURL1=http://www.fortunecity.com
+DisplayURL2=http://www.fortunecity.com
+DisplayURL4=http://www.fortunecity.com
+UploadURL=ftp.fortunecity.com
+MainHomePage=index.html
+Apps=7
+CaseSensitive=1
+CantDisplayURL=1
+CustomField1=Neighborhood
+CustomField2=Area
+CustomField3=Number
+
+[XOOM]
+UploadURL=ftp.xoom.com
+DisplayURL=http://members.xoom.com/%1!ls!%2!ls!
+Apps=7
+MainHomePage=index.html
+CaseSensitive=1
+
+; This section is providers we know don't work with our system.
+; <display-string>=<string-to-look-for-in-ftp-address>
+[_UNSUPPORTED]
+HotBot=hotbot.com
+FreeTown=freetown.com
+Angelfire=angelfire.com
+
+; This section is providers that have become obsolete
+; <provider-name>=<message-to-show-user>
+; | will be replaced with newline.
+[_OBSOLETE]
+;example="I'm sorry example has changed the way they upload web-pages and the program can no longer be used to upload to them.|Please select another provider."
+
+;
+; Global settings, keep this at the end as its used as an integrity check.
+;
+[_OPTIONS]
+RefreshURL=http://www.microsoft.com/isapi/redir.dll?PRD=%s&PLCID=%s&PVER=%s&OS=%s&OVER=%s&OLCID=%s&AR=%s
+SignUpUrl=http://www.microsoft.com/isapi/redir.dll?PRD=%s&PLCID=%s&PVER=%s&OS=%s&OVER=%s&OLCID=%s&AR=%s

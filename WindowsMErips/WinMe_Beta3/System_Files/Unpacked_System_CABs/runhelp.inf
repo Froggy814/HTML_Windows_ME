@@ -1,0 +1,14 @@
+
+[Version]
+signature="$CHICAGO$"
+
+[hook1]
+run=hh help\windows.chm
+
+[Setup Hooks]				
+hook1=hook1
+
+
+
+
+

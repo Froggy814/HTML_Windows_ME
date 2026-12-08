@@ -1,0 +1,299 @@
+[version]
+Signature   = "$Windows NT$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %MSFT%
+LayoutFile  = layout.inf, layout1.inf, layout2.inf
+DriverVer=06/08/2000, 1.70.9.0
+[Manufacturer]
+%TOSHIBA%   = TOSHIBA
+%ACCTON%    = ACCTON
+%COMPAQ%    = COMPAQ
+%GENERIC%   = GENERIC
+%INTEL%     = INTEL
+[ControlFlags]
+ExcludeFromSelect = PCMCIA\TOSHIBA-10/100_ETHERNET_PC_CARD-6DD6
+ExcludeFromSelect = PCMCIA\Toshiba-10/100_Ethernet_PC_Card-476D
+ExcludeFromSelect = PCMCIA\ACCTON-FAST_ETHERCARD-16-E1E4
+ExcludeFromSelect = PCMCIA\TOSHIBA_INFORMATION_SYSTEMS-ADVANCED_ETHERNET_PC_CARD_(10/100)-2992
+ExcludeFromSelect = PCMCIA\COMPAQ-NETELLIGENT_10/100_PC_CARD-02C3
+ExcludeFromSelect = PCMCIA\GENERIC-ETHERNET_10/100_PC_CARD-7FEC
+ExcludeFromSelect = PCMCIA\INTEL-ETHEREXPRESS(TM)_PRO/100_PC_CARD_MOBILE_ADAPTER16-33F8
+[TOSHIBA]
+%IPC5008A.DeviceDesc% = IPC5008A.ndi, PCMCIA\TOSHIBA-10/100_ETHERNET_PC_CARD-6DD6 
+%IPC5008A.DeviceDesc% = IPC5008A.ndi, PCMCIA\Toshiba-10/100_Ethernet_PC_Card-476D 
+%PCENET.DeviceDesc%   = PCENET.ndi, PCMCIA\TOSHIBA_INFORMATION_SYSTEMS-ADVANCED_ETHERNET_PC_CARD_(10/100)-2992 
+[ACCTON]
+%EN2226.DeviceDesc% = EN2226.ndi, PCMCIA\ACCTON-FAST_ETHERCARD-16-E1E4 
+[COMPAQ]
+%CPQEPC.DeviceDesc% = CPQEPC.ndi, PCMCIA\COMPAQ-NETELLIGENT_10/100_PC_CARD-02C3 
+[GENERIC]
+%GENA.DeviceDesc%  = GENA.ndi, PCMCIA\GENERIC-ETHERNET_10/100_PC_CARD-7FEC	
+[INTEL]
+%M16A.DeviceDesc% = M16A.ndi, PCMCIA\INTEL-ETHEREXPRESS(TM)_PRO/100_PC_CARD_MOBILE_ADAPTER16-33F8 
+[IPC5008A.ndi]
+AddReg          = CE3.params.reg, IPC5008A.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = ipc5008a.CopyFiles
+DriverVer=06/08/2000
+[EN2226.ndi]
+AddReg          = CE3.params.reg, EN2226.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = en2226.CopyFiles
+DriverVer=06/08/2000
+[PCENET.ndi]
+AddReg          = CE3.params.reg, pcenet.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = pcenet.CopyFiles
+DriverVer=06/08/2000
+[CPQEPC.ndi]
+AddReg          = CE3.params.reg, CPQEPC.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = cpqepc.CopyFiles
+DriverVer=06/08/2000
+[GENA.ndi]
+AddReg          = CE3.params.reg, GENA.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = gena.CopyFiles
+DriverVer=06/08/2000
+[M16A.ndi]
+AddReg          = CE3.params.reg, M16A.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = m16a.CopyFiles
+DriverVer=06/08/2000
+[IPC5008A.ndi.Services]
+AddService      = ipc5008a, 2, ipc5008a.Service, ipc5008a.EventLog
+[EN2226.ndi.Services]
+AddService      = en2226, 2, en2226.Service, en22265.EventLog
+[PCENET.ndi.Services]
+AddService = pcenet, 2, pcenet.Service, pcenet.EventLog
+[CPQEPC.ndi.Services]
+AddService      = cpqepc, 2, cpqepc.Service, cpqepc.EventLog
+[GENA.ndi.Services]
+AddService      = gena, 2, gena.Service, gena.EventLog
+[M16A.ndi.Services]
+AddService = m16a, 2, m16a.Service, m16a.EventLog
+[CE3.params.reg]
+HKR, Ndi\params\CableType,          ParamDesc,          0, %CableType%
+HKR, Ndi\params\CableType,          default,            0, "0"
+HKR, Ndi\params\CableType,          type,               0, "enum"
+HKR, Ndi\params\CableType\enum,     "0",                0, %AutoDetect%
+HKR, Ndi\params\CableType\enum,     "1",                0, %TP%
+HKR, Ndi\params\CableType\enum,     "2",                0, %Coax%
+HKR, ,                              CableType,          0, "0"
+HKR, Ndi\params\DirectEnable,       ParamDesc,          0, %DirectEnable%
+HKR, Ndi\params\DirectEnable,       default,            0, "0"
+HKR, Ndi\params\DirectEnable,       type,               0, "enum"
+HKR, Ndi\params\DirectEnable\enum,  "0",                0, %OFF%
+HKR, Ndi\params\DirectEnable\enum,  "1",                0, %ON%
+HKR, ,                              DirectEnable,       0, "0"
+HKR, Ndi\params\EarlyTransmit,      ParamDesc,          0, %EarlyTransmit%
+HKR, Ndi\params\EarlyTransmit,      default,            0, "1"
+HKR, Ndi\params\EarlyTransmit,      type,               0, "enum"
+HKR, Ndi\params\EarlyTransmit\enum, "0",                0, %OFF%
+HKR, Ndi\params\EarlyTransmit\enum, "1",                0, %ON%
+HKR, ,                              EarlyTransmit,      0, "1"
+HKR, Ndi\params\LineMode,           ParamDesc,          0, %LineMode%
+HKR, Ndi\params\LineMode,           default,            0, "0"
+HKR, Ndi\params\LineMode,           type,               0, "enum"
+HKR, Ndi\params\LineMode\enum,      "0",                0, %AutoDetect%
+HKR, Ndi\params\LineMode\enum,      "1",                0, %HalfDuplex%
+HKR, Ndi\params\LineMode\enum,      "2",                0, %FullDuplex%
+HKR, ,                              LineMode,           0, "0"
+HKR, Ndi\params\LineSpeed,          ParamDesc,          0, %LineSpeed%
+HKR, Ndi\params\LineSpeed,          default,            0, "0"
+HKR, Ndi\params\LineSpeed,          type,               0, "enum"
+HKR, Ndi\params\LineSpeed\enum,     "0",                0, %AutoDetect%
+HKR, Ndi\params\LineSpeed\enum,     "1",                0, %10%
+HKR, Ndi\params\LineSpeed\enum,     "2",                0, %100%
+HKR, ,                              LineSpeed,          0, "0"
+HKR, Ndi\params\LinkIntegrity,      ParamDesc,          0, "LinkIntegrity"
+HKR, Ndi\params\LinkIntegrity,      default,            0, "1"
+HKR, Ndi\params\LinkIntegrity,      type,               0, "enum"
+HKR, Ndi\params\LinkIntegrity\enum, "0",                0, %OFF%
+HKR, Ndi\params\LinkIntegrity\enum, "1",                0, %ON%
+HKR, ,                              LinkIntegrity,      0, "1"
+HKR, Ndi\params\Mode,               ParamDesc,          0, %Mode%
+HKR, Ndi\params\Mode,               default,            0, "0"
+HKR, Ndi\params\Mode,               type,               0, "enum"
+HKR, Ndi\params\Mode\enum,          0,                  0, %IO%
+HKR, Ndi\params\Mode\enum,          1,                  0, %MemMap%
+HKR, ,                              Mode,               0, "0"
+HKR, Ndi\params\NetworkAddress,     ParamDesc,          0, %NetworkAddress%
+HKR, Ndi\params\NetworkAddress,     default,            0, ""
+HKR, Ndi\params\NetworkAddress,     type,               0, "edit"
+HKR, Ndi\params\NetworkAddress,     LimitText,          0, "12"
+HKR, Ndi\params\NetworkAddress,     UpperCase,          0, "1"
+HKR, Ndi\params\NetworkAddress,     optional,           0, "1"
+HKR, Ndi\params\TransmitBufferSize, ParamDesc,          0, %TxBuffSize%
+HKR, Ndi\params\TransmitBufferSize, default,            0, "7168"
+HKR, Ndi\params\TransmitBufferSize, type,               0, "word"
+HKR, Ndi\params\TransmitBufferSize, min,                0, "1024"
+HKR, Ndi\params\TransmitBufferSize, max,                0, "29696"
+HKR, Ndi\params\TransmitBufferSize, step,               0, "1024"
+HKR, ,                              TransmitBufferSize, 0, "7168"
+[IPC5008A.reg]
+HKR, ,                              FullDuplex,         0, "0"
+HKR, Ndi\Interfaces,                UpperRange,         0, "ndis5"
+HKR, Ndi\Interfaces,                LowerRange,         0, "ethernet"
+HKR, Ndi,                           Service,            0, "IPC5008A"
+[EN2226.reg]
+HKR, ,                              FullDuplex,         0, "0"
+HKR, Ndi\Interfaces,                UpperRange,         0, "ndis5"
+HKR, Ndi\Interfaces,                LowerRange,         0, "ethernet"
+HKR, Ndi,                           Service,            0, "EN2226"
+[pcenet.reg]
+HKR, ,                              FullDuplex,         0, "0"
+HKR, Ndi\Interfaces,                UpperRange,         0, "ndis5"
+HKR, Ndi\Interfaces,                LowerRange,         0, "ethernet"
+HKR, Ndi,                           Service,            0, "PCENET"
+[CPQEPC.reg]
+HKR, ,                              FullDuplex,         0, "0"
+HKR, Ndi\Interfaces,                UpperRange,         0, "ndis5"
+HKR, Ndi\Interfaces,                LowerRange,         0, "ethernet"
+HKR, Ndi,                           Service,            0, "CPQEPC"
+[GENA.reg]
+HKR, ,                              FullDuplex,         0, "0"
+HKR, Ndi\Interfaces,                UpperRange,         0, "ndis5"
+HKR, Ndi\Interfaces,                LowerRange,         0, "ethernet"
+HKR, Ndi,                           Service,            0, "GENA"
+[M16A.reg]
+HKR, ,                              FullDuplex,         0, "0"
+HKR, Ndi\Interfaces,                UpperRange,         0, "ndis5"
+HKR, Ndi\Interfaces,                LowerRange,         0, "ethernet"
+HKR, Ndi,                           Service,            0, "M16A"
+[ipc5008a.CopyFiles]
+ipc08a5.sys,,,2
+[en2226.CopyFiles]
+en22265.sys,,,2
+[pcenet.CopyFiles]
+enet5.sys,,,2
+[cpqepc.CopyFiles]
+cpqepc.sys,,,2
+[gena.CopyFiles]
+genan5.sys,,,2
+[m16a.CopyFiles]
+m16a5.sys,,,2
+[ipc5008a.Service]
+DisplayName     = %ipc5008a.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\ipc08a5.sys
+LoadOrderGroup  = NDIS
+[en2226.Service]
+DisplayName     = %en2226.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\en22265.sys
+LoadOrderGroup  = NDIS
+[pcenet.Service]
+DisplayName     = %pcenet.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\enet5.sys
+LoadOrderGroup  = NDIS
+[cpqepc.Service]
+DisplayName     = %cpqepc.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\cpqepc.sys
+LoadOrderGroup  = NDIS
+[gena.Service]
+DisplayName     = %gena.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\genan5.sys
+LoadOrderGroup  = NDIS
+[m16a.Service]
+DisplayName     = %m16a.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\m16a5.sys
+LoadOrderGroup  = NDIS
+[ipc5008a.EventLog]
+AddReg = ipc5008a.AddEventLog.reg
+[en22265.EventLog]
+AddReg = en22265.AddEventLog.reg
+[pcenet.EventLog]
+AddReg = pcenet.AddEventLog.reg
+[cpqepc.EventLog]
+AddReg = cpqepc.AddEventLog.reg
+[gena.EventLog]
+AddReg = gena.AddEventLog.reg
+[m16a.EventLog]
+AddReg = m16a.AddEventLog.reg
+[ipc5008a.AddEventLog.reg]
+HKR, ,EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\ipc08a5.sys"
+HKR, ,TypesSupported,   0x00010001, 7
+[en22265.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\en22265.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[pcenet.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\enet5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[cpqepc.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\cpqepc.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[gena.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\genan5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[m16a.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\m16a5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[DestinationDirs]
+ipc5008a.CopyFiles           = 12
+en2226.CopyFiles             = 12
+pcenet.CopyFiles             = 12
+cpqepc.CopyFiles             = 12
+gena.CopyFiles               = 12
+m16a.CopyFiles               = 12
+[Strings]
+MSFT                      = "Microsoft"
+TOSHIBA                   = "Toshiba"
+ACCTON                    = "Accton"
+COMPAQ                    = "Compaq"
+INTEL                     = "Intel Corporation"
+GENERIC                   = "Generic"
+CableType                 = "Cable Type"
+AutoDetect                = "Auto Detect"
+TP                        = "Twisted Pair - 10BT"
+Coax                      = "Coax - 10B2"
+DirectEnable              = "Direct Enable"
+OFF                       = "Off"
+ON                        = "On"
+EarlyTransmit             = "Early Transmit"
+LineMode                  = "Line Mode"
+HalfDuplex                = "HalfDuplex"
+FullDuplex                = "Full Duplex"
+LineSpeed                 = "Line Speed"
+10                        = "10 Mbps"
+100                       = "100 Mpbs"
+Mode                      = "Mode"
+IO                        = "I/O Mode"
+MemMap                    = "Memory Mapped Mode"
+NetworkAddress            = "Network Address"
+TxBuffSize                = "Transmit Buffer Size"
+IPC5008A.DeviceDesc       = "Toshiba IPC5008A 10/100 Ethernet PC Card"
+ipc5008a.Service.DispName = "Toshiba IPC5008A 10/100 Ethernet PC Card"
+EN2226.DeviceDesc         = "Accton Fast Ethernet-16 10/100 PC Card"
+en2226.Service.DispName   = "Accton Fast Ethernet-16 10/100 PC Card"
+PCENET.DeviceDesc         = "Toshiba TPCENET 10/100 Network Adapter"
+pcenet.Service.DispName   = "Toshiba TPCENET 10/100 Network Adapter"
+CPQEPC.DeviceDesc         = "Compaq Netelligent 10/100 PC Card"
+cpqepc.Service.DispName   = "Compaq Netelligent 10/100 PC Card Driver"
+GENA.DeviceDesc           = "Ethernet 10/100 PC Card"
+gena.Service.DispName     = "Ethernet 10/100 PC Card"
+M16A.DeviceDesc           = "Intel EtherExpress PRO/100 Mobile PC Card 16 Adapter"
+m16a.Service.DispName     = "Intel EtherExpress PRO/100 Mobile PC Card 16 Adapter Driver"

@@ -1,0 +1,42 @@
+[Version]
+Signature="$CHICAGO$"
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Class=USB
+provider=%MSFT%
+DriverVer=03/29/2000
+[Manufacturer]
+%MfgName%=Toshiba
+[Toshiba]
+%USB\VID_0480&PID_0004.DeviceDesc%=PM, USB\VID_0480&PID_0004
+%USB\VID_0480&PID_0001.DeviceDesc%=PM, USB\VID_0480&PID_0001
+%USB\VID_0480&PID_0014.DeviceDesc%=PM, USB\VID_0480&PID_0014
+%USB\VID_0480&PID_0011.DeviceDesc%=PM, USB\VID_0480&PID_0011
+[PreCopySection]
+HKR,,NoSetupUI,,1
+[DestinationDirs]
+PM.CopyList =10,system32\drivers
+PM.PMAPI = 24,%PROGRAMF%\%TOSHIBA_DIR% 
+PM.DelFiles = 11
+DefaultDestDir=10,system32\drivers
+[ControlFlags]
+ExcludeFromSelect=*
+[PM]
+CopyFiles=PM.PMAPI
+AddReg=PM.AddReg
+DelFiles=PM.DelFiles
+DriverVer=03/29/2000
+[PM.AddReg]
+HKR,,DevLoader,,*ntkern
+[PM.PMAPI]
+pmapi.dll
+[PM.DelFiles]
+taishid.sys,,,1
+[Strings]
+MSFT="Microsoft"
+MfgName="Toshiba"
+USB\VID_0480&PID_0004.DeviceDesc="Toshiba InTouch Module"
+USB\VID_0480&PID_0001.DeviceDesc="Toshiba InTouch Module"
+USB\VID_0480&PID_0014.DeviceDesc="Toshiba InTouch Module"
+USB\VID_0480&PID_0011.DeviceDesc="Toshiba InTouch Module"
+PROGRAMF="Progra~1"
+TOSHIBA_DIR="Toshiba\Intouch"

@@ -1,0 +1,152 @@
+[version]
+layoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"   
+Class=Net
+provider=%V_DIGI%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_DIGI%=DIGIISDN
+[DIGIISDN]  
+%DatafireIsa1U.DeviceDesc%  = DatafireIsa1U.ndi,  DataFireIsa1U   
+%DatafireIsa1ST.DeviceDesc% = DatafireIsa1ST.ndi, DataFireIsa1ST  
+%DataFireIsa4ST.DeviceDesc% = DataFireIsa4ST.ndi, DataFireIsa4ST  
+[DatafireIsa1U.ndi]
+AddReg=NDI.reg,IO.Resource,DatafireIsa1U.Params,Line0.Params
+LogConfig=Datafire.LogConfig
+[DataFireIsa1ST.ndi]
+AddReg=NDI.reg,IO.Resource,DataFireIsa1ST.Params,Line0.Params
+LogConfig=DataFire.LogConfig
+[DataFireIsa4ST.ndi]
+AddReg=NDI.reg,IO.Resource,DataFireIsa4ST.Params,Line0.Params,Line1.Params,Line2.Params,Line3.Params
+LogConfig=DataFire.LogConfig
+[Pcimac.ndiswanx]
+CopyFiles=NdisWanx.CopyFiles
+[Datafire.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=350-358(3FF::),110-118(3FF::),140-148(3FF::),150-158(3FF::),300-308(3FF::),310-318(3FF::),340-348(3FF::)
+[NdisWanx.CopyFiles]
+pcimac.sys              
+isdntool.vxd            
+adp.bin                 
+[DestinationDirs]
+DefaultDestDir     =11 
+NdisWanx.CopyFiles  =11 
+[strings]
+V_DIGI="Digi International"
+DatafireIsa1U.DeviceDesc  = "Digi DataFire - ISA 1U ISDN Adapter"
+DataFireIsa1ST.DeviceDesc = "Digi DataFire - ISA 1S/T ISDN Adapter"
+DataFireIsa4ST.DeviceDesc = "Digi DataFire - ISA 4S/T ISDN Adapter"
+[NDI.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,pcimac.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"pcimac"
+HKR,NDIS,MajorNdisVersion,HEX,03
+HKR,NDIS,MinorNdisVersion,HEX,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndiswan"
+HKR,Ndi\Interfaces,DefLower,,"isdn"
+HKR,Ndi\Interfaces,UpperRange,,"ndiswan"
+HKR,Ndi\Interfaces,LowerRange,,"isdn"
+HKR,Ndi\Compatibility,RequireAll,,"NDISWAN"
+HKR,Ndi\Install,ndiswan,,"Pcimac.ndiswanx"
+[Memory.Resource]
+HKR,,MemoryMappedBaseAddress,1,01,00,00,00
+HKR,NDI\params\MemoryMappedBaseAddress,resc,1,01,00,00,00
+HKR,NDI\params\MemoryMappedBaseAddress,flag,1,20,00,00,00
+HKR,NDI\params\MemoryMappedBaseAddress,ParamDesc,,"Memory Mapped Base Address"
+HKR,NDI\params\MemoryMappedBaseAddress,paragraph,,1
+[IO.Resource]
+HKR,,IOBaseAddress,1,02,00,00,00
+HKR,NDI\params\IOBaseAddress,resc,1,02,00,00,00
+HKR,NDI\params\IOBaseAddress,flag,1,20,00,00,00
+HKR,NDI\params\IOBaseAddress,ParamDesc,,"I/O Base Address"
+[DatafireIsa1U.Params]
+HKR,,BoardType,,"DATAFIRE - ISA1U"
+HKR,,BoardName,,"DATAFIRE - ISA1U"
+HKR,Ndi,DeviceID,,DataFireIsa1U
+HKR,,NumberOfLines,,"1"
+HKR,,Line0.IDPImageFileName,,"adp.bin"
+HKR,TAPI,Properties,1,  00,00,00,00
+HKR,TAPI,DeviceCaps,1,  14,00,00,00,   00,00,00,00,   00,00,00,00,   01,00,00,00,   00,00,00,00
+[DataFireIsa1ST.Params]
+HKR,,BoardType,,"DATAFIRE - ISA1ST"
+HKR,,BoardName,,"DATAFIRE - ISA1ST"
+HKR,Ndi,DeviceID,,DataFireIsa1ST
+HKR,,NumberOfLines,,"1"
+HKR,,Line0.IDPImageFileName,,"adp.bin"
+HKR,TAPI,Properties,1,  00,00,00,00
+HKR,TAPI,DeviceCaps,1,  14,00,00,00,   00,00,00,00,   00,00,00,00,   01,00,00,00,   00,00,00,00
+[DataFireIsa4ST.Params]
+HKR,,BoardType,,"DATAFIRE - ISA4ST"
+HKR,,BoardName,,"DATAFIRE - ISA4ST"
+HKR,Ndi,DeviceID,,DataFireIsa4ST
+HKR,,NumberOfLines,,"4"
+HKR,,Line0.IDPImageFileName,,"adp.bin"
+HKR,,Line1.IDPImageFileName,,"adp.bin"
+HKR,,Line2.IDPImageFileName,,"adp.bin"
+HKR,,Line3.IDPImageFileName,,"adp.bin"
+HKR,TAPI,Properties,1,  00,00,00,00
+HKR,TAPI,DeviceCaps,1,  14,00,00,00,   00,00,00,00,   00,00,00,00,   04,00,00,00,   00,00,00,00
+[Line0.Params]
+HKR,TAPI\Line0,Properties,1,   00,00,00,00
+HKR,TAPI\Line0,LineCaps,  1,   1c,00,00,00,   01,00,00,00,   03,00,00,00,   ff,01,00,00,   0f,00,00,00,   02,00,00,00,   00,00,00,00
+HKR,,Line0.WaitForL3,,"30"
+HKR,NDI\params\Line0.TerminalManagement,ParamDesc,,"Line1 - Terminal Management"
+HKR,NDI\params\Line0.TerminalManagement,default,,"no"
+HKR,NDI\params\Line0.TerminalManagement,type,,enum
+HKR,NDI\params\Line0.TerminalManagement\enum,"no",,"no"
+HKR,NDI\params\Line0.TerminalManagement\enum,"yes",,"yes"
+HKR,,Line0.Channel0.TEI,,"127"
+HKR,TAPI\Line0\Channel0,Properties, 1,   00,00,00,00
+HKR,TAPI\Line0\Channel0,ChannelCaps, 1,  03,00,00,00
+HKR,,Line0.Channel1.TEI,,"127"
+HKR,TAPI\Line0\Channel1,Properties, 1,   00,00,00,00
+HKR,TAPI\Line0\Channel1,ChannelCaps, 1,  03,00,00,00
+[Line1.Params]
+HKR,TAPI\Line1,SwitchType,1,   00,00,00,00
+HKR,TAPI\Line1,Properties,1,   00,00,00,00
+HKR,TAPI\Line1,LineCaps,  1,   1c,00,00,00,   01,00,00,00,   03,00,00,00,   ff,01,00,00,   0f,00,00,00,   02,00,00,00,   00,00,00,00
+HKR,,Line1.WaitForL3,,"30"
+HKR,NDI\params\Line1.TerminalManagement,ParamDesc,,"Line2 - Terminal Management"
+HKR,NDI\params\Line1.TerminalManagement,default,,"no"
+HKR,NDI\params\Line1.TerminalManagement,type,,enum
+HKR,NDI\params\Line1.TerminalManagement\enum,"no",,"no"
+HKR,NDI\params\Line1.TerminalManagement\enum,"yes",,"yes"
+HKR,,Line1.Channel0.TEI,,"127"
+HKR,TAPI\Line1\Channel0,Properties, 1,   00,00,00,00
+HKR,TAPI\Line1\Channel0,ChannelCaps, 1,  03,00,00,00
+HKR,,Line1.Channel1.TEI,,"127"
+HKR,TAPI\Line1\Channel1,Properties, 1,   00,00,00,00
+HKR,TAPI\Line1\Channel1,ChannelCaps, 1,  03,00,00,00
+[Line2.Params]
+HKR,TAPI\Line2,SwitchType,1,   00,00,00,00
+HKR,TAPI\Line2,Properties,1,   00,00,00,00
+HKR,TAPI\Line2,LineCaps,  1,   1c,00,00,00,   01,00,00,00,   03,00,00,00,   ff,01,00,00,   0f,00,00,00,   02,00,00,00,   00,00,00,00
+HKR,,Line2.WaitForL3,,"30"
+HKR,NDI\params\Line2.TerminalManagement,ParamDesc,,"Line3 - Terminal Management"
+HKR,NDI\params\Line2.TerminalManagement,default,,"no"
+HKR,NDI\params\Line2.TerminalManagement,type,,enum
+HKR,NDI\params\Line2.TerminalManagement\enum,"no",,"no"
+HKR,NDI\params\Line2.TerminalManagement\enum,"yes",,"yes"
+HKR,,Line2.Channel0.TEI,,"127"
+HKR,TAPI\Line2\Channel0,Properties, 1,   00,00,00,00
+HKR,TAPI\Line2\Channel0,ChannelCaps, 1,  03,00,00,00
+HKR,,Line2.Channel1.TEI,,"127"
+HKR,TAPI\Line2\Channel1,Properties, 1,   00,00,00,00
+HKR,TAPI\Line2\Channel1,ChannelCaps, 1,  03,00,00,00
+[Line3.Params]
+HKR,TAPI\Line3,SwitchType,1,   00,00,00,00
+HKR,TAPI\Line3,Properties,1,   00,00,00,00
+HKR,TAPI\Line3,LineCaps,  1,   1c,00,00,00,   01,00,00,00,   03,00,00,00,   ff,01,00,00,   0f,00,00,00,   02,00,00,00,   00,00,00,00
+HKR,,Line3.WaitForL3,,"30"
+HKR,NDI\params\Line3.TerminalManagement,ParamDesc,,"Line4 - Terminal Management"
+HKR,NDI\params\Line3.TerminalManagement,default,,"no"
+HKR,NDI\params\Line3.TerminalManagement,type,,enum
+HKR,NDI\params\Line3.TerminalManagement\enum,"no",,"no"
+HKR,NDI\params\Line3.TerminalManagement\enum,"yes",,"yes"
+HKR,,Line3.Channel0.TEI,,"127"
+HKR,TAPI\Line3\Channel0,Properties, 1,   00,00,00,00
+HKR,TAPI\Line3\Channel0,ChannelCaps, 1,  03,00,00,00
+HKR,,Line3.Channel1.TEI,,"127"
+HKR,TAPI\Line3\Channel1,Properties, 1,   00,00,00,00
+HKR,TAPI\Line3\Channel1,ChannelCaps, 1,  03,00,00,00

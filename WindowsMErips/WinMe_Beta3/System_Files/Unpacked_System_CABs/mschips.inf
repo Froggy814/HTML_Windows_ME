@@ -1,0 +1,86 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Display
+ClassGUID={4d36e968-e325-11ce-bfc1-08002be10318}
+Provider=%MS%
+DriverVer=03/29/2000
+[DestinationDirs]
+DefaultDestDir  =11		
+Orchid.RenFiles =11		
+Chips.RenFiles  =11		
+Driver.Copy     =11
+CpqIni.Copy     =10
+[Manufacturer]
+%Chips%  =Mfg.Chips
+[Mfg.Chips]
+%PCI\VEN_102C&DEV_00DC.DeviceDesc%=ChipsAcc,PCI\VEN_102C&DEV_00DC 
+%PCI\VEN_102C&DEV_00E0.DeviceDesc%=ChipsAcc,PCI\VEN_102C&DEV_00E0 
+%PCI\VEN_102C&DEV_00E4.DeviceDesc%=ChipsAcc,PCI\VEN_102C&DEV_00E4 
+%PCI\VEN_102C&DEV_00E5.DeviceDesc%=ChipsAcc,PCI\VEN_102C&DEV_00E5 
+[Prev.DelReg]
+HKR,,Ver
+HKR,,DevLoader
+HKR,,EnumPropPages
+HKR,INFO
+HKR,DEFAULT
+HKR,MODES
+HKR,CURRENT
+[VGA.LogConfig]
+ConfigPriority=HARDWIRED
+IOConfig=3B0-3BB
+IOConfig=3C0-3DF
+MemConfig=A0000-AFFFF
+MemConfig=B8000-BFFFF
+MemConfig=C0000-C7FFF,D0000-D7FFF,E0000-E5FFF,E0000-E7FFF
+[Chips.Copy]
+chips.drv,,,12
+chips.vxd,,,12
+supervga.drv,,,12
+chips.dll,,,12
+[Chips.RenFiles]
+chipscpl.cp0, chipscpl.cpl
+[ChipsAcc]
+CopyFiles=Chips.Copy
+DelReg=Prev.DelReg
+AddReg=ChipsAcc.AddReg
+RenFiles=Chips.RenFiles
+LogConfig=VGA.LogConfig
+DriverVer=03/29/2000
+[ChipsAcc.AddReg]
+HKR,,Ver,,4.0
+HKR,,DevLoader,,*vdd
+HKR,DEFAULT,Mode,,"8,640,480"
+HKR,DEFAULT,drv,,chips.drv
+HKR,DEFAULT,vdd,,"*vdd,*vflatd"
+HKR,DEFAULT,minivdd,,chips.vxd
+HKR,DEFAULT,RefreshRate,,0
+HKR,DEFAULT,ExtModeSwitch,,0
+HKR,"MODES\4\640,480",drv,,vga.drv
+HKR,"MODES\4\640,480",vdd,,*vdd
+HKR,"MODES\4\800,600",drv,,supervga.drv
+HKR,"MODES\4\800,600",vdd,,*vdd
+HKR,"MODES\8\640,480",,,"60,75,85"
+HKR,"MODES\8\800,600",,,"60,75,85"
+HKR,"MODES\8\1024,600",,,"60,70,75"
+HKR,"MODES\8\1024,768",,,"60,70,75"
+HKR,"MODES\8\1280,1024"
+HKR,"MODES\8\1600,1200"
+HKR,"MODES\16\640,480"
+HKR,"MODES\16\800,600"
+HKR,"MODES\16\1024,600"
+HKR,"MODES\16\1024,768"
+HKR,"MODES\16\1280,1024"
+HKR,"MODES\16\1600,1200"
+HKR,"MODES\24\640,480"
+HKR,"MODES\24\800,600"
+HKR,"MODES\24\1024,600"
+HKR,"MODES\24\1024,768"
+HKR,"MODES\24\1280,1024"
+[Strings]
+MS="Microsoft"
+Chips="Chips & Technologies"
+PCI\VEN_102C&DEV_00DC.DeviceDesc="Chips & Technologies 65548 PCI"
+PCI\VEN_102C&DEV_00E0.DeviceDesc="Chips & Technologies 65550 PCI"
+PCI\VEN_102C&DEV_00E4.DeviceDesc="Chips & Technologies 65554 PCI"
+PCI\VEN_102C&DEV_00E5.DeviceDesc="Chips & Technologies 65555 PCI"

@@ -1,0 +1,326 @@
+[version]
+signature="$CHICAGO$"
+AdvancedINF=2.0
+[RemoveDesktopIcon]
+RequiredEngine=Setupapi,%BadSetupVer%
+DelReg=DelReg.DesktopIcon
+AddReg=AddReg.DesktopIcon
+[RedistIE.Win]
+CustomDestination=MSIExploreDestinationSecWin
+UpdateInis=RemoveChannelBand.Links
+DelFiles=DelChannelBandLinks,DelAccessAptiva
+[RedistIE.NT]
+CustomDestination=MSIExploreDestinationSection
+UpdateInis=RemoveChannelBand.Links
+DelFiles=DelChannelBandLinks
+[DelReg.DesktopIcon]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace\{FBF23B42-E3F0-101B-8488-00AA003E56F8}"
+[AddReg.DesktopIcon]
+HKCR,"CLSID\{871C5380-42A0-1069-A2EA-08002B30309D}\ShellFolder","Attributes",0x00010001,0x00100024
+[DefaultInstall]
+ComponentName="IE UserData"
+ComponentVersion=5.0
+CustomDestination=MSIExploreDestinationSecWin
+UpdateInis=AddBrowser.Links,DelBrowser.Links,CleanUpOldChannelBar.Links
+DelFiles=DelOldBrowserLink,DelChannelBandLinks,DelAccessAptiva,DelIE4BrowserLink,DelIEQuickLaunchLink
+RegisterOCXs=MSIE4RegisterOCX
+AddReg=AddReg.IEMain, AddReg.IEOther, AddReg.InetSettings, AddReg.Misc
+DelReg=Remove.Reg
+BackupReg=UserRegBackup
+PreRollBack=UserDataUninstall.Win
+RunPostSetupCommands=SetReg:1
+[DefaultInstall.NT]
+ComponentName="IE UserData NT"
+ComponentVersion=5.0
+CustomDestination=MSIExploreDestinationSection
+UpdateInis=AddBrowser.Links,DelBrowser.Links,CleanUpOldChannelBar.Links
+DelFiles=DelOldBrowserLink,DelChannelBandLinks,DelIE4BrowserLink,DelIEQuickLaunchLink
+RegisterOCXs=MSIE4RegisterOCX
+AddReg=AddReg.IEMain, AddReg.IEOther, AddReg.InetSettings, AddReg.Misc
+DelReg=Remove.Reg
+BackupReg=UserRegBackup
+PreRollBack=UserDataUninstall.NT
+RunPostSetupCommands=SetReg:1
+NoBackupPlatform="NT5"
+[OverrideHomePage.NT]
+ComponentName="IE UserData NT"
+ComponentVersion=5.0
+AddReg=AddReg.HomePage.Clobber
+NoBackupPlatform="NT5"
+[SoundInstall.NT]
+ComponentName="IE UserData NT"
+ComponentVersion=5.0
+AddReg=AddReg.Sounds
+NoBackupPlatform="NT5"
+[SoundInstall]
+ComponentName="IE UserData"
+ComponentVersion=5.0
+AddReg=AddReg.Sounds
+[AddReg.Sounds]
+HKCU,"AppEvents\Schemes\Apps\Explorer\ActivatingDocument",,,
+HKCU,"AppEvents\Schemes\Apps\Explorer\Navigating",,,
+HKCU,"AppEvents\Schemes\Apps\Explorer\Navigating\.current",,2,"%25%\media\start.wav"
+HKCU,"AppEvents\Schemes\Apps\Explorer\MoveMenuItem",,,
+HKCU,"AppEvents\EventLabels\ActivatingDocument",,,"%SND_NAVIGATEEND%"
+HKCU,"AppEvents\EventLabels\Navigating",,,"%SND_NAVIGATESTART%"
+HKCU,"AppEvents\EventLabels\MoveMenuItem",,,"%SND_MOVEMENUITEM%"
+HKCU,"AppEvents\Schemes\Apps\.Default\CCSelect",,,
+HKCU,"AppEvents\Schemes\Apps\.Default\ShowBand",,,
+HKCU,"AppEvents\EventLabels\CCSelect",,,"%SND_SELECT%"
+HKCU,"AppEvents\EventLabels\ShowBand",,,"%SND_SHOWBAND%"
+[MSIE4RegisterOCX]
+%11%\wininet.dll,NI,HKCU
+%11%\urlmon.dll,NI,HKCU
+%11%\initpki.dll,NI,U
+%11%\browseui.dll,NI,U
+%11%\webcheck.dll,NI,U
+[UserDataUninstall.Win]
+RequiredEngine=Setupapi,%BadSetupVer%
+CustomDestination=MSIExploreDestinationSecWin
+RunPostSetupCommands = Post.mshtml:1
+DelReg=International.cleanup
+UpdateInis=RemoveBrowser.Links,RemoveChannelBand.Links
+[UserDataUninstall.NT]
+CustomDestination=MSIExploreDestinationSection
+RunPostSetupCommands = Post.mshtml:1
+DelReg=International.cleanup
+UpdateInis=RemoveBrowser.Links,RemoveChannelBand.Links
+[BackupCryptoKeys.Win]
+RequiredEngine=Setupapi,%BadSetupVer%
+ComponentName="IE UserData"
+ComponentVersion=5.0
+BackupReg = CryptoKeys
+[BackupCryptoKeys.NT]
+ComponentName="IE UserData NT"
+ComponentVersion=5.0
+BackupReg = CryptoKeys
+NoBackupPlatform="NT5"
+[DelCryptoKeys]
+DelReg = CryptoKeys
+[UserRegBackup]
+HKCU,"Software\Microsoft\Windows\CurrentVersion\Internet Settings","AllowCookies"
+HKCU,"Software\Microsoft\Internet Explorer\Toolbar","BrandBitmap"
+HKCU,"Software\Microsoft\Internet Explorer\Toolbar","SmBrandBitmap"
+HKCU,"Software\Microsoft\Internet Explorer\Toolbar","BackBitmap"
+[CryptoKeys]
+HKCU,"Software\Microsoft\Cryptography\UserKeys"
+HKCU,"Software\Microsoft\SystemCertificates"
+HKCU,"Software\Microsoft\Windows\CurrentVersion\WinTrust\Trust Providers\Software Publishing"
+HKCU,"Software\Policies\Microsoft\SystemCertificates"
+[MSIExploreDestinationSection]
+49000=MSIExploreLDIDSection,17
+49050=QuickLinksLDIDSection,5
+49060=OldIELinksLDIDSection,5
+49080=StartUpLDIDSection,5
+49090=FavoriteLDIDSection,5
+[MSIExploreDestinationSecWin]
+49000,49010,49020,49030=MSIExploreLDIDSection,5
+49050=QuickLinksLDIDSection,5
+49060=OldIELinksLDIDSection,5
+49090=FavoriteLDIDSection,5
+49080=StartUpLDIDSection,5
+[MSIExploreDestinationSecMars]
+49000,49010,49020,49030=MSIExploreLDIDSection,5
+49200,49210,49220,49230=MarsLDIDSection,5
+49050=QuickLinksLDIDSection,5
+[QuickLinkDestinationSection]
+49000,49010,49020,49030=MSIExploreLDIDSection,17
+49050=QuickLinksLDIDSection,5
+[StartUpLDIDSection]
+"HKCU","SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","StartUp","Internet Explorer 5","%25%\Start Menu\Programs\StartUp"
+[MSIExploreLDIDSection]
+"HKLM","SOFTWARE\Microsoft\IE Setup\Setup","Path","Internet Explorer 5","%24%\%PROGRAMF%\%Browser_suite%"
+[QuickLinksLDIDSection]
+"HKCU","SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","AppData","Internet Explorer 5","%25%\Application Data"
+[OldIELinksLDIDSection]
+"HKCU","SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Programs","Internet Explorer 5","%25%\Start Menu\Programs"
+[FavoriteLDIDSection]
+"HKCU","SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Favorites","Internet Explorer 5","%25%\Favorites"
+[MARSLDIDSection]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\MARS.EXE","Path",%MARS_PATH_PROMPT%,"%24%\%PROGRAMF%\Mars"
+[DelIE4BrowserLink]
+%IE4_BROWSER_LINK%
+%SHORTCUT_CHANNEL%.lnk
+[DelOldBrowserLink]
+%OLD_BROWSER_LINK%
+[DelIEQuickLaunchLink]
+%QUICK_IEXPLORE_LINK%
+[DestinationDirs]
+DelOldBrowserLink       = 49060
+DelAccessAptiva         = 49080
+DelExplorer.lnk         = 49060
+DelChannelBandLinks     = 49080
+DelIE4BrowserLink   = 49060,%Browser_suite%
+DelIEQuickLaunchLink    = 49050,Microsoft\Internet Explorer\%QUICK_LAUNCH%
+[AddBrowser.Links]
+setup.ini, progman.groups,,"IE_LINK="
+setup.ini, IE_LINK,, """%SHORTCUT_IEXPLORE%"", """"""%49000%\iexplore.exe"""""",,,,,,%Browser_InfoTip%"
+[DelBrowser.Links]
+setup.ini, progman.groups,,"IE_INTERNET=%Browser_suite%"
+setup.ini, IE_INTERNET,, """%SHORTCUT_IEXPLORE%"""
+setup.ini, progman.groups,,"IE_OLDLINK=%OLD_IEPATH%"
+setup.ini, IE_OLDLINK,, """%SHORTCUT_IEXPLORE%"""
+[AddChannelBand.Links]
+setup.ini, progman.groups,,"IE_INTERNET=%Browser_suite%"
+setup.ini, IE_INTERNET,, """%SHORTCUT_CHANNEL%"", ""%49000%\iexplore.exe -channelband"",,"
+[AddChannelBand.Links.NT]
+setup.ini, progman.groups,,"IE_INTERNET=%Browser_suite%"
+setup.ini, IE_INTERNET,, """%SHORTCUT_CHANNEL%"", """"""%49000%\iexplore.exe""""""" ""-channelband"""",,"
+[RemoveChannelBand.Links]
+setup.ini, progman.groups,,"IE_INTERNET=%Browser_suite%"
+setup.ini, IE_INTERNET,, """%SHORTCUT_CHANNEL%"""
+[CleanupOldChannelBar.Links]
+setup.ini, progman.groups,,"IE_CHANNELPROG=%49000%"
+setup.ini, IE_CHANNELPROG,, """%SHORTCUT_OLD_CHANNEL%"""
+setup.ini, progman.groups,,"IE_CHANNELPROG=%49000%"
+setup.ini, IE_CHANNELPROG,, """%SHORTCUT_CHANNEL%"""
+[DelChannelBandLinks]
+%SHORTCUT_CHANNEL%.lnk
+%SHORTCUT_OLD_CHANNEL%.lnk
+[RemoveBrowser.Links]
+setup.ini, progman.groups,,"IE_LINK="
+setup.ini, IE_LINK,, """%SHORTCUT_IEXPLORE%"""
+[CreateOldBrowserLink]
+setup.ini, progman.groups,,"IE_OLDLINK2=%OLD_IEPATH%"
+setup.ini, IE_OLDLINK2,, """%SHORTCUT_IEXPLORE%"", """"""%49000%\iexplore.exe"""""""
+[DelAccessAptiva]
+%AccessAptivaLnk%
+[SetReg]
+%11%\regsvr32.exe "/s /n /i:""S 1 false 2 true 3 false 4 false 5 true 6 false 7 true 8 false 9 false 10 false"" %11%\initpki.dll"
+rundll32 advpack.dll,LaunchINFSectionEx %11%\ieuinit.inf,Install,,36
+[Post.mshtml]
+rundll32 advpack.dll,LaunchINFSectionEx %11%\ieuinit.inf,Install,,260
+[CleanFolders.Win]
+RequiredEngine=Setupapi,%BadSetupVer%
+CustomDestination=MSIExploreDestinationSecWin
+RunPostSetupCommands=DirCleanup
+[CleanFolders.NT]
+RequiredEngine=Setupapi,%BadSetupVer%
+CustomDestination=MSIExploreDestinationSection
+RunPostSetupCommands=DirCleanup
+[DirCleanup]
+rundll32.exe advpack.dll,DelNodeRunDLL32 %49090%\%CHANNELS%
+rundll32.exe advpack.dll,DelNodeRunDLL32 %49090%\%SOFTWARE_UPDATES%
+rundll32.exe advpack.dll,DelNodeRunDLL32 %49090%\%LINKS%
+rundll32.exe advpack.dll,DelNodeRunDLL32 %49050%\Microsoft\Internet Explorer\%QUICK_LAUNCH%
+[AddReg.IEMain]
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Main","Anchor Underline",2,"yes"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Main","Cache_Update_Frequency",2,"Once_Per_Session"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Main","Display Inline Images",2,"yes"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Main","Do404Search",3,1,0,0,0                  
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Main","Local Page",,"%11%\blank.htm"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Main","Save_Session_History_On_Exit",,"no"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Main","Show_FullURL",2,"no"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Main","Show_StatusBar",2,"yes"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Main","Show_ToolBar",2,"yes"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Main","Show_URLinStatusBar",2,"yes"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Main","Show_URLToolBar",2,"yes"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Main","Start Page",2,"%START_PAGE%"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Main","Use_DlgBox_Colors",2,"yes"
+HKCU,"Software\Microsoft\Internet Explorer\Main","Search Page",2,"%SEARCH_PAGE_URL%"
+[AddReg.HomePage.Clobber]
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Main","Start Page",,"%START_PAGE%"
+[AddReg.IEOther]
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\SearchUrl","provider",2,""
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Security","Sending_Security",2,"Medium"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Security","Viewing_Security",2,"Low"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Services","",2,""
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Settings","Anchor Color Visited",2,"128,0,128"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Settings","Anchor Color",2,"0,0,255"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Settings","Background Color",2,"192,192,192"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Settings","Text Color",2,"0,0,0"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Settings","Use Anchor Hover Color",2,"No"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\TypedURLs","url1",2,"%START_PAGE%"
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\URLSearchHooks","{CFBFAE00-17A6-11D0-99CB-00C04FD64497}",,""
+[AddReg.InetSettings]
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings", "EmailName",2,"IEUser@"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings","AutoConfigProxy",,"wininet.dll"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings","MimeExclusionListForCache",,"multipart/mixed multipart/x-mixed-replace multipart/x-byteranges "
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings","WarnOnPost",3,1,0,0,0
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings","UseSchannelDirectly",3,01,00,00,00
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings","EnableHttp1_1",0x00010003,1
+[AddReg.Misc]
+HKCU,"SOFTWARE\Microsoft\Internet Explorer\Document Windows","Maximized",2,"no"
+HKCU,"Software\Microsoft\Internet Explorer\Document Windows","height",3,00,00,00,00
+HKCU,"Software\Microsoft\Internet Explorer\Document Windows","width",3,00,00,00,80
+HKCU,"Software\Microsoft\Internet Explorer\Document Windows","x",3,00,00,00,80
+HKCU,"Software\Microsoft\Internet Explorer\Document Windows","y",3,00,00,00,00
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\NewShortcutHandlers","{FBF23B40-E3F0-101B-8488-00AA003E56F8}",,""
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Favorites",2,"%25%\%FAVORITES_DIR%"
+HKCU,"Control Panel\Desktop","DragFullWindows",2,"0"
+[Remove.Reg]
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings","WarnAlwaysOnPost"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings","HeaderExclusionListForCache"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MenuOrder\Start Menu\&Favorites"
+[International.cleanup]
+HKCU,"Software\Microsoft\Internet Explorer\International","CNum_CpCache"
+HKCU,"Software\Microsoft\Internet Explorer\International","CpCache"
+HKCU,"Software\Microsoft\Internet Explorer\International","AutoDetect"
+HKCU,"Software\Microsoft\Internet Explorer\International","ResourceLocale"
+HKCU,"Software\Microsoft\Internet Explorer\International\CpMRU","Enable"
+HKCU,"Software\Microsoft\Internet Explorer\International\CpMRU","Size"
+HKCU,"Software\Microsoft\Internet Explorer\International\CpMRU","InitHits"
+HKCU,"Software\Microsoft\Internet Explorer\International\CpMRU","Factor"
+[IE5onIE4Shell]
+RequiredEngine=Setupapi,%BadSetupVer%
+CustomDestination=QuickLinkDestinationSection
+UpdateInis=AddQuick.Links
+[IE5onIE4Shell.NT]
+CustomDestination=QuickLinkDestinationSection
+UpdateInis=AddQuick.Links
+[MillIconManagement]
+RequiredEngine=Setupapi,%BadSetupVer%
+CustomDestination=MSIExploreDestinationSecMars
+DelReg=DelReg.DesktopIcon,DelUninstallInfo
+AddReg=AddReg.DesktopIcon
+DelFiles=DelIEQuickLaunchLink
+UpdateInis=RemoveBrowser.Links,CreateOldBrowserLink,AddQuick.MarsLink
+[DelUninstallInfo]
+HKCU,"Software\Microsoft\Advanced INF Setup"
+[AddQuick.MarsLink]
+setup.ini, progman.groups,,"IE_MARSVIEW=""%49050%\Microsoft\Internet Explorer\%QUICK_LAUNCH%"""
+setup.ini, IE_MARSVIEW,, """%SHORTCUT_QUICK_MARS%"", """"""%49200%\MARS.EXE"""""",,,,%49210%,%SHORTCUT_MARS%"
+[Install]
+ComponentName="mshtml.Install"
+ComponentVersion=5.0
+AddReg=mshtml.addreg
+NoBackupPlatform="NT5"
+[mshtml.addreg]
+HKCU,"Software\Microsoft\Internet Explorer\Security","Safety Warning Level",,"Query"
+[AddQuick.Links]
+setup.ini, progman.groups,,"IE_WEBVIEW=""%49050%\Microsoft\Internet Explorer\%QUICK_LAUNCH%"""
+setup.ini, IE_WEBVIEW,, """%SHORTCUT_QUICK_IEXPLORE%"", """"""%49000%\IEXPLORE.EXE"""""",,,,,%SHORTCUT_IEXPLORE%"
+[Strings]
+LANGUAGEID                = "en"
+PROGRAMF                  = "Program Files"
+UNINSTALLINFO             = "Uninstall Information"
+SHORTCUT_IEXPLORE         = "Internet Explorer"
+SHORTCUT_QUICK_IEXPLORE   = "Launch Internet Explorer Browser"
+SHORTCUT_QUICK_MARS       = "Launch Mars"
+SHORTCUT_MARS             = "Mars"
+SHORTCUT_CHANNEL          = "Channel Bar" 
+SHORTCUT_OLD_CHANNEL      = "chanbar" 
+ACCESSORIES               = "Accessories"
+BadSetupVer               = "Your system is missing the required Setup engine."
+KEY_PROGRAM_FILES         = "SOFTWARE\Microsoft\Windows\CurrentVersion"
+Browser_suite             = "Internet Explorer"
+OLD_IEPATH                = "Accessories\Internet Tools"
+IE4_BROWSER_LINK          = "Internet Explorer.lnk"
+OLD_BROWSER_LINK          = "Internet Explorer.lnk"
+QUICK_LAUNCH              = "Quick Launch"
+QUICK_IEXPLORE_LINK       = "Launch Internet Explorer Browser.lnk"
+SOFTWARE_UPDATES          = "Software Updates"
+CHANNELS                  = "Channels"
+LINKS                     = "Links"
+AccessAptivaLnk           = "Access Aptiva.lnk"
+REG_DWORD_NOCLOBBER       = "0x00010003"
+REG_DWORD_CLOBBER         = "0x00010001"
+START_PAGE                = "http://www.microsoft.com/isapi/redir.dll?prd=ie&pver=5.5&ar=msnhome"
+SEARCH_PAGE_URL           = "http://www.microsoft.com/isapi/redir.dll?prd=ie&ar=iesearch"
+SND_NAVIGATESTART       = "Start Navigation"
+SND_NAVIGATEEND         = "Complete Navigation"
+SND_MOVEMENUITEM        = "Move Menu Item"
+SND_SELECT              = "Select"
+SND_SHOWBAND            = "Show Toolbar Band"
+Browser_Infotip         = "Finds and displays information and Web sites on the Internet."
+LOC_BROWSER_LINK          = "Internet Explorer"

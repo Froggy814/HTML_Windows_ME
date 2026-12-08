@@ -1,0 +1,1676 @@
+<HTML>
+    <HEAD>
+        <TITLE>Microsoft Out-of-Box Experience</TITLE>
+        <META http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+
+        <script language=jscript src="dialmgr.js"></script>
+
+        <script language=jscript src="error.js"></script>
+
+        <script language=jscript>
+
+// This is intended to hold all the script needed
+// in the default & offline OOBE HTML pages.
+//
+// We want to separate the layout (HTML) from the script.
+// At the same time, it's helpful to have all the code
+// in one place to make it easier to understand the flow
+// from page to page.
+
+// Status location constants
+var STATUS_MSN = 0;
+var STATUS_OEM = 1;
+var STATUS_NONE = 2;
+var STATUS_OFF = 3;
+var STATUS_MAX = 4;
+var SNDX_WELCOME = 0;
+var SNDX_MSN_ISP = 1;
+var SNDX_MSN_REG = 2;
+var SNDX_MSN_FINISH = 3;
+var SNDX_OEM_REG = 1;
+var SNDX_OEM_ISP = 2;
+var SNDX_OEM_FINISH = 3;
+var SNDX_NONE_REG = 1;
+var SNDX_NONE_FINISH = 2;
+var SNDX_OFF_EULA = 1;
+var SNDX_OFF_PID = 2;
+var SNDX_OFF_FINISH = 3;
+function CheckPoint(strURL, i1, i2, i3, i4)
+{
+  this.strURL = strURL;
+  this.rgindex = new Array(STATUS_MAX);
+  this.rgindex[STATUS_MSN] = i1;
+  this.rgindex[STATUS_OEM] = i2;
+  this.rgindex[STATUS_NONE] = i3;
+  this.rgindex[STATUS_OFF] = i4;
+}
+
+// Types of dialing using ISP files. e.g. Dial to registration, ISP, referral server
+var CONNECTED_REFFERAL       = 1;
+var CONNECTED_ISP_SIGNUP     = 2;
+var CONNECTED_ISP_MIGRATE    = 3;
+var CONNECTED_REGISTRATION   = 4;
+
+
+// Checkpoint constants
+var CKPT_REGRMIND =         1;
+var CKPT_REGISTER3 =        2;
+var CKPT_REGDIAL  =         3;
+var CKPT_DONE     =         4;
+var CKPT_MAX =              5;   // ALWAYS set this to be the biggest value!
+
+var CKPT_ISPDIAL =  CKPT_MAX;
+var CKPT_REFDIAL =  CKPT_MAX;
+var CKPT_MIGDIAL =  CKPT_MAX;
+var CKPT_REGISTER1 = CKPT_MAX;
+var CKPT_ISPSIGNUP = CKPT_DONE;
+
+
+var dnCKPT = new Array(CKPT_MAX);
+
+// Checkpoint breadcrumbs
+var g_CurrentCKPT = null;
+var g_DialCKPT = null;
+var HKEY_LOCAL_MACHINE = 0x80000002;
+var OOBE_MAIN_REG_KEY = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Setup\\OOBE";
+var CKPT_REG_KEY = "\\CKPT";
+var TOS_REG_VALUE = "TOS";
+
+// CheckDialReady errors
+var ERR_COMM_NO_ERROR            = 0;
+var ERR_COMM_OOBE_COMP_MISSING   = 1;
+var ERR_COMM_UNKNOWN             = 2;        // Unknow error, check input parameters
+var ERR_COMM_NOMODEM             = 3;        // There is no modem installed
+var ERR_COMM_RAS_TCP_NOTINSTALL  = 4;
+
+// Dialing errors. Look at raserror.h for details
+var DERR_DIALTONE           = 680;
+var DERR_BUSY               = 676;
+var DERR_VOICEANSWER        = 677;
+var DERR_NOANSWER           = 678;
+var DERR_NO_CARRIER         = 679;
+var DERR_HARDWARE_FAILURE   = 630;   // modem turned off
+var DERR_PORT_ALREADY_OPEN  = 602;   // procomm/hypertrm/RAS has COM port
+var DERR_PORT_OR_DEVICE     = 692;   // got this when hypertrm had the device open -- jmazner
+var DERR_PPP_TIMEOUT        = 718;
+var DERR_REMOTE_DISCONNECT  = 629;   // Connection interrupted
+
+// Finish errors
+var FINISH_OK           = 0x00000000;
+var FINISH_REBOOT       = 0x00000001;
+var FINISH_BAD_PID      = 0x00000002;
+var FINISH_BAD_EULA     = 0x00000004;
+var FINISH_BAD_STAMP    = 0x00000008;
+
+// Language reboot return codes
+var LANGUAGE_REBOOT_NEVER   = 0;
+var LANGUAGE_REBOOT_NOW     = 1;
+var LANGUAGE_REBOOT_END     = 2;
+
+// on-the-fly button hiding
+var HIDE_BACK = 0x0001;
+var HIDE_NEXT = 0x0002;
+var HIDE_CANCEL = 0x0004;
+var HIDE_RESTORE = 0x0008;
+
+
+// BUGBUG temp GUIDs
+var NOLAUNCHISPSIGNUP = "{C37D92A5-CA34-11d2-B71C-00C04F794977}";
+var MSNCOMPLETED = "{1C0A22F2-CB6B-11d2-B544-00A0C949DA70}";
+
+// LANGUAGE SETTINGS
+
+// sort order
+var SORT_DEFAULT                = 0x0;     // sorting default
+// primary languages
+var LANG_JAPANESE               = 0x11;
+var LANG_KOREAN                 = 0x12;
+var LANG_CHINESE                = 0x04;
+// sub languages
+var SUBLANG_KOREAN              = 0x01;    // Korean (Extended Wansung)
+var SUBLANG_CHINESE_TRADITIONAL = 0x01;    // Taiwan
+var SUBLANG_CHINESE_SIMPLIFIED  = 0x02;    // Chinese (PR China)
+var SUBLANG_DEFAULT             = 0x01;    // user default
+
+
+// window.external object caches
+var TapiObj = null;
+var InfoObj = null;
+var EulaObj = null;
+var LangObj = null;
+var PidObj  = null;
+var StatusObj = null;
+var DirObj = null;
+var ApiObj = null;
+var RegisterObj = null;
+
+// Localizeable strings for Start.htm
+var L_strFullName_Text = "<U>F</U>ull Name";
+var L_strFullNameHK_Text = "F";
+var L_strPronunciation_Text = "<U>P</U>ronunciation";
+var L_strPronunciationHK_Text = "P";
+var L_StrVowelBeginningPrepender_Text = "an";
+var L_StrPrepender_Text = "a";
+
+// general globals and status
+var g_strISPFile = "";
+var g_bStartup;
+var g_LastButtonText = null;
+var g_FirstFocusElement = null;
+var g = null;
+var g_SpecialChars = ".'-` ";
+var g_OOBEDir = "file://" + window.external.API.get_SystemDirectory() + "\\oobe\\";
+var g_bRedial = false;
+var g_LineProblem = 0;
+var g_bFirstServerError = true;
+var g_status = STATUS_OFF;
+var g_ServerErrorCount = 0;
+var g_IMEExists = false;
+var g_OEMAddBackURL = "";
+var g_DialingAvailableInCountry = true;
+var g_ModalDialogUp = false;
+var g_RemoveRemind = false;
+var MS_REGISTRATION  = "{1C956940-8617-11D3-8B99-00A0C91E7F3C}";
+var OEM_REGISTRATION = "{ECD24360-B210-11D3-8B99-00A0C91E7F3C}";
+var g_bTapiDone = false;
+var g_OEMNameStr=window.external.Signup.get_OEMName();
+
+// Mandatory Initialization Code
+if (null == ApiObj)
+{
+    ApiObj = new Object;
+    ApiObj = window.external.API;
+}
+if (null == StatusObj)
+{
+    StatusObj = new Object;
+    StatusObj = window.external.Status;
+}
+if (null == DirObj)
+{
+    DirObj = new Object;
+    DirObj = window.external.Directions;
+}
+if (null == InfoObj)
+{
+    InfoObj = new Object;
+    InfoObj = window.external.UserInfo;
+}
+if (null == RegisterObj)
+{
+    RegisterObj = new Object;
+    RegisterObj = window.external.Register;
+}
+if (null == TapiObj)
+{
+    TapiObj = new Object;
+    TapiObj = window.external.Tapi;
+}
+// END Initialization Code
+
+// AGENT: SelectClick is used by Agent
+function OnSelectClick() {}
+
+// AGENT: OnClick is used by Agent
+function OnClick() {}
+
+// AGENT: Focus functions are used by Agent
+function OnFocus() {}
+
+// these handle next/back navigation for non-checkpoint pages
+function SimpleNavBack()
+{
+    g.window.history.back();
+}
+
+function HandleTextAreaFocus() {
+  g.event.srcElement.style.borderStyle="ridge";
+}
+
+function HandleTextAreaBlur() {
+  g.event.srcElement.style.borderStyle="";
+}
+
+//////////////////////////////////////////////////////////////////////////////////////
+// start.htm
+//////////////////////////////////////////////////////////////////////////////////////
+function Start_OnKeyPress()
+{
+    try
+    {
+        if (g.event == null)
+            return;
+    }
+    catch(e)
+    {
+        return;
+    }
+
+// Treat the enter key like the next button
+// since the user hasn't gone through the mouse tutorial yet.
+    if ((g.event.keyCode == 13) &&
+                (g.btnNext.disabled == false))
+    {
+        GoNext();
+    }
+    else
+    {
+        KeyPressIsValid();
+    }
+}
+
+function MAKELANGID(p, s)
+{
+    return (( s << 10) | p);
+}
+
+function MAKELCID(lgid, srtid)
+{
+    return ((srtid << 16) | lgid);
+}
+function CheckUserLocale()
+{
+    // if local is Korean, Simplified Chinese,
+    // Traditional Chinese then we return
+    // false else true
+    var language = ApiObj.get_UserDefaultLCID;
+
+    if (language == MAKELCID(MAKELANGID(LANG_KOREAN, SUBLANG_KOREAN), SORT_DEFAULT) ||
+        language == MAKELCID(MAKELANGID(LANG_CHINESE, SUBLANG_CHINESE_TRADITIONAL), SORT_DEFAULT) ||
+        language == MAKELCID(MAKELANGID(LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED), SORT_DEFAULT))
+        return false;
+    else
+        return true;
+}
+// Function: Start_LoadMe
+// Description: This function is called after start.htm is
+//      loaded. we then initialize Items on the page.
+//      we also populate the edits with any values already
+//      found in the registry.
+//
+
+var L_Thanks1_Text="thank you";
+var L_Welc_Text="Welcome";
+var L_Comma_Text=",";
+
+function RemindChkBoxClick()
+{
+    g_RemoveRemind = g.RemoveReminder.checked;
+}
+
+function Start_LoadMe()
+{
+    InitFrameRef();
+
+    g_FirstFocusElement = g.btnNext;
+    g.btnNext.disabled = false;
+
+    var strOEMName = g_OEMNameStr;
+    var strPrepend = "";
+
+/*
+    var FirstName=window.external.UserInfo.get_FirstName();
+    var LastName=window.external.UserInfo.get_LastName();
+
+    if((FirstName.length>0) || (LastName.length>0)) {
+       var NameStr="";
+
+       // get the right # of spaces b/w words
+       if(FirstName!=null) {
+           NameStr=FirstName;
+       }
+       if(LastName!=null && LastName!="") {
+          if(NameStr!="") {
+            NameStr=NameStr+" "+LastName;
+          } else {
+            NameStr=LastName;
+          }
+       }
+       g.welcome_namestr.innerText = L_Welc_Text+ " " +NameStr+L_Comma_Text + " " + L_Thanks1_Text;
+    }
+*/
+
+    // put an "a" or an "an" before the OEM name in welcome page
+
+    if (strOEMName.length != 0)
+    {
+        var Query = strOEMName.charAt(0);
+        if (Query.match(/A|E|I|O|U|a|e|i|o|u/) != null)
+            strPrepend = L_StrVowelBeginningPrepender_Text;
+        else
+            strPrepend = L_StrPrepender_Text;
+
+        g.spanOEMName.innerText = strPrepend + " " + strOEMName;
+        g.spanOEMName5.innerText = " " + L_And_Text+ " " + strOEMName;
+    }
+
+//    if (1 != DirObj.get_DoRegionalKeyboard() && !g_IMEExists)
+//        HideButtons(HIDE_BACK);
+
+    g.WelcomePageText.style.visibility="visible";
+
+    InitButtons();
+
+//    Start_CheckEnableNextButton();
+    g_FirstFocusElement.focus();
+}
+
+//// reg3.htm  ///////////////////////
+
+var StateAbbrevs = new Array("","AL","AK","AZ","AR","CA","CO","CT","DC","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","PR","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY");
+var FullStateNames = new Array("Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Washington, D.C.","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Puerto Rico","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming");
+var ProvinceNames = new Array("","Alberta","British Columbia","Manitoba","New Brunswick","Newfoundland","Northwest Territories","Nova Scotia","Nunavut","Ontario","Prince Edward Island","Quebec","Saskatchewan","Yukon");
+
+// need ability to map state name string to index into StateAbbrevs
+var g_StateName2IndexMap= new ActiveXObject("Scripting.Dictionary");
+var g_ProvinceName2IndexMap= new ActiveXObject("Scripting.Dictionary");
+
+// make standard ClickNext Str
+var L_ContStr_Text="To continue, click";
+var L_NextStr_Text="Next";
+var L_FullStop_Text=".";
+var g_ClickNextStr = "<table tabindex=-1 border=0 style=\"position:absolute; left:2%; top:84%\"><tr><td width=62%></td>"
+       +"<td class=\"text-primary\" ID=NextText>"+L_ContStr_Text+" <span class=\"emphasis-lesser\">"
+       +L_NextStr_Text+"</span>"+L_FullStop_Text+"</td></tr></table>";
+
+g_ProvinceName2IndexMap.CompareMode = 1;  // text compare
+g_StateName2IndexMap.CompareMode = 1;  // text compare
+
+// init hash table
+var ii;
+for(ii=1;ii<=FullStateNames.length;ii++) {
+    // add both full name and abbrev to hash table
+  g_StateName2IndexMap.Add(FullStateNames[ii-1].toUpperCase(),ii);
+  g_StateName2IndexMap.Add(StateAbbrevs[ii].toUpperCase(),ii);
+
+  if(ii < ProvinceNames.length) {
+     g_ProvinceName2IndexMap.Add(ProvinceNames[ii].toUpperCase(),ii);
+  }
+}
+
+var L_Postal_Text = "Postal or <u>Z</u>IP code:";
+var L_AsteriskPostal_Text = "*Postal or <u>Z</u>IP code:";
+var L_Province_Text= "State/<u>P</u>rovince:";
+var L_AsteriskProvince_Text= "*State/<u>P</u>rovince:";
+
+var L_Canada_Text="Canada";
+var L_UnitedStates_Text="United States of America";
+
+function Reg3UserCountryChanged() {
+
+    // AGENT: notify Agent of the change
+
+
+    g_Country=g.selCountry.options(g.selCountry.selectedIndex).text;
+
+    if(g_Country == L_UnitedStates_Text) {
+        if(g.selUSState.style.display!="inline") {
+          g.selUSState.style.display="inline";
+        }
+
+        g.selCAProvince.style.display="none";
+        g.UserStateTextBox.style.display="none";
+
+        // when changing to US, try to translate any textbox string to state index
+        if(g.UserStateTextBox.value!="") {
+          var res=g_StateName2IndexMap.Item(g.UserStateTextBox.value.toUpperCase());
+          if(res!=null) {
+             g.selUSState.selectedIndex=res;
+          }
+        }
+        g.LabelZIP.innerHTML = L_AsteriskPostal_Text;
+        g.StateLabel.innerHTML = L_AsteriskProvince_Text;
+    } else if(g_Country == L_Canada_Text) {
+        g.selUSState.style.display="none";
+        g.selCAProvince.style.display="inline";
+        g.UserStateTextBox.style.display="none";
+
+        // when changing to Canada, try to translate any textbox string to province index
+        if(g.UserStateTextBox.value!="") {
+          var res=g_ProvinceName2IndexMap.Item(g.UserStateTextBox.value.toUpperCase());
+          if(res!=null) {
+             g.selCAProvince.selectedIndex=res;
+          }
+        }
+        g.LabelZIP.innerHTML = L_AsteriskPostal_Text;
+        g.StateLabel.innerHTML = L_AsteriskProvince_Text;
+    } else {
+        g.selUSState.style.display="none";
+        g.selCAProvince.style.display="none";
+        g.UserStateTextBox.style.display="inline";
+        g.LabelZIP.innerHTML = L_Postal_Text;
+        g.StateLabel.innerHTML = L_Province_Text;
+    }
+
+    g_CountryIdx=g.selCountry.selectedIndex;
+
+    Reg3UserStateChanged();
+}
+
+var L_FullName_Text="*<u>F</u>ull Name:";
+
+function Reg3UserStateChanged() {
+
+    // AGENT: notify Agent of the change
+
+    // BUGBUG: ok for no notify on change to textbox?
+
+    if(g.selUSState.style.display!="none")
+    {
+        g_StateIdx=g.selUSState.selectedIndex;
+        g_State=g.selUSState.options(g.selUSState.selectedIndex).text;
+        g.StateLabel.htmlFor="selUSState";
+    }
+    else if (g.selCAProvince.style.display!="none")
+    {
+         g_StateIdx=g.selCAProvince.selectedIndex;
+         g_State=g.selCAProvince.options(g.selCAProvince.selectedIndex).text;
+         g.StateLabel.htmlFor="selCAProvince";
+    }
+    else
+    {
+        g_State = g.UserStateTextBox.value;
+        g.StateLabel.htmlFor="UserStateTextBox";
+    }
+}
+
+
+// store field info here:
+
+var g_FirstName=InfoObj.get_FirstName();
+var g_MiddleName=InfoObj.get_MiddleInitial();  //    InfoObj.get_MiddleName();  BUGBUG need to add this fn
+var g_LastName=InfoObj.get_LastName();
+var g_Address1=InfoObj.get_Address1();
+var g_Address2=InfoObj.get_Address2();
+var g_City=InfoObj.get_City();
+var g_ZipCode=InfoObj.get_Zip();
+var g_EmailAddr= InfoObj.get_PrimaryEmail();
+var g_Country=InfoObj.get_Country();
+var g_CountryIdx=-1;
+var g_State=InfoObj.get_State();
+var g_StateIdx=0;
+
+function Reg3SaveSettings() {
+    g_FirstName=g.UserFirstName.value;
+    g_MiddleName=g.UserMiddleName.value;
+    g_LastName=g.UserLastName.value;
+    g_Address1=g.UserAddress.value;
+    g_Address2=g.UserAddress2.value;
+    g_ZipCode=g.UserZipCode.value;
+    g_EmailAddr=g.UserEmailAddress.value;
+    g_City=g.UserCity.value;
+    g_Country=g.selCountry.options(g.selCountry.selectedIndex).text;
+
+    if(g.UserStateTextBox.style.display!="none")
+    {
+        g_State=g.UserStateTextBox.value;
+    }
+    else if (g.selUSState.style.display!="none")
+    {
+        g_State=g.selUSState.options(g.selUSState.selectedIndex).text;
+    }
+    else
+    {
+        g_State=g.selCAProvince.options(g.selCAProvince.selectedIndex).text;
+    }
+
+    InfoObj.set_FirstName(g_FirstName);
+    InfoObj.set_LastName(g_LastName);
+    InfoObj.set_MiddleInitial(g_MiddleName);
+    InfoObj.set_Country(g_Country);
+    InfoObj.set_State(g_State);
+    InfoObj.set_Address1(g_Address1);
+    InfoObj.set_Address2(g_Address2);
+    InfoObj.set_PrimaryEmail(g_EmailAddr);
+    InfoObj.set_Zip(g_ZipCode);
+    InfoObj.set_City(g_City);
+
+    TapiObj.set_CountryIndex(g.selCountry.selectedIndex);
+
+}
+
+function IsKoreanLocale() {
+   var language = ApiObj.get_UserDefaultLCID();
+   if (language == MAKELCID(MAKELANGID(LANG_KOREAN, SUBLANG_KOREAN), SORT_DEFAULT)) {
+      return true;
+   }
+
+   return false;
+}
+
+function IsFarEastLocale()
+{
+    // if local is Korean, Simplified Chinese,
+    // Traditional Chinese,or Japanese then we return true
+    var language = ApiObj.get_UserDefaultLCID();
+
+    if (language == MAKELCID(MAKELANGID(LANG_KOREAN, SUBLANG_KOREAN), SORT_DEFAULT) ||
+        language == MAKELCID(MAKELANGID(LANG_CHINESE, SUBLANG_CHINESE_TRADITIONAL), SORT_DEFAULT) ||
+        language == MAKELCID(MAKELANGID(LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED), SORT_DEFAULT) ||
+        language == MAKELCID(MAKELANGID(LANG_JAPANESE, SUBLANG_DEFAULT), SORT_DEFAULT))
+        return true
+    else
+        return false;
+}
+function Reg3_LoadMe()
+{
+    // AGENT: we don't want Agent to process any events
+    // that might occur as a result of initializing the
+    // controls.
+
+
+    InitFrameRef();
+
+    if (1 == RegisterObj.get_PostToOEM) {
+          g.OEMName.innerText=g_OEMNameStr + " " + L_And_Text + " " ;
+          if(g.OEMName.innerText=="") {
+             g.OEMName.innerText="Error: Missing OEM Name in oobeinfo.ini [Branding] section ";
+          }
+
+    }
+
+    g.Reg3Title.style.visibility="visible";
+
+    g_FirstFocusElement = g.UserFirstName;
+
+    if (IsFarEastLocale())
+    {
+
+      /*For JPN, CHT, CHS,
+        Last Name
+        First Name
+        Country/Region
+        Province
+        City
+        Address
+        Zip
+        E-Mail
+
+        For KOR only,
+        Full Name
+        Country/Region
+        Province
+        City
+        Address
+        Zip
+        E-Mail
+      */
+        g.MainPageCell.style.display="none";  // hide while we change order
+
+        // no middle name for far east langs
+        g.MiddleNameRow.style.display="none";
+
+        g.FieldTable.moveRow(2,0);  // move lastname in front of first
+        g.FieldTable.moveRow(7,3);  // move country to after firstname
+        g.FieldTable.moveRow(7,4);  // move province to after country
+        g.FieldTable.moveRow(7,5);  // move city to after province
+
+        g.FE_ZIPLabel.innerHTML=g.LabelRight.innerHTML;
+        g.FE_ZIPInput.innerHTML=g.MenuRight.innerHTML;
+        g.FE_ZIPRow.style.display="inline";
+
+        g.LabelRight.innerHTML="";
+        g.MenuRight.innerHTML="";
+
+        // no reason to limit these lengths for FE, so just make them match others
+        g.UserZipCode.size=30;
+        g.UserZipCode.maxlength=120;
+
+        g.UserStateTextBox.size=30;
+        g.UserStateTextBox.maxlength=120;
+
+        g_FirstFocusElement = g.UserLastName;
+
+        if (IsKoreanLocale()) {
+            g.LastNameRow.style.display="none";
+            g.LabelFirstName.innerHTML=L_FullName_Text;
+            g_FirstFocusElement = g.UserFirstName;
+        }
+
+        g.MainPageCell.style.display="inline";
+    }
+
+    // limit width of country menu since some text options are very long
+    g.selCountry.style.width=g.UserEmailAddress.offsetWidth;
+
+    g.UserFirstName.value=g_FirstName;
+    g.UserMiddleName.value=g_MiddleName;
+    g.UserLastName.value=g_LastName;
+    g.UserAddress.value=g_Address1;
+    g.UserAddress2.value=g_Address2;
+    g.UserZipCode.value=g_ZipCode;
+    g.UserEmailAddress.value=g_EmailAddr;
+    g.UserCity.value=g_City;
+
+    // placeholder idx 0 option is needed to fix 101447
+    // Due to a possible mshtml bug, the cursor is shifted right when the menu
+    // expands to its full width.
+
+    g.selUSState.remove(0);
+
+    for (var i = 0; i < StateAbbrevs.length; i++) {
+       var oOption  = g.document.createElement("OPTION");
+       oOption.text = StateAbbrevs[i];
+       if (StateAbbrevs[i] == g_State)
+       {
+           g_StateIdx = i;
+       }
+       g.selUSState.add(oOption);
+    }
+
+    for (i = 0; i < ProvinceNames.length; i++) {
+       oOption  = g.document.createElement("OPTION");
+       oOption.text = ProvinceNames[i];
+       if (ProvinceNames[i] == g_State)
+       {
+           g_StateIdx = i;
+       }
+       g.selCAProvince.add(oOption);
+    }
+
+    var fTapi = TapiObj.IsTAPIConfigured();  // init TAPI
+/*
+    var ilen = TapiObj.get_NumOfCountry(); // get num of countries, also inits COM obj storage
+    for (var i = 0; i < ilen; i++)
+    {
+        var oOption  = g.document.createElement("OPTION");
+        oOption.text = TapiObj.get_CountryNameForIndex(i);
+        g.selCountry.add(oOption);
+    }
+*/
+
+    g_CountryIdx = TapiObj.get_CountryIndex();
+
+    if(g_CountryIdx>=0)
+    {
+        g.selCountry.selectedIndex=g_CountryIdx;
+        if(g_Country ==  L_UnitedStates_Text)
+        {
+            g.selUSState.selectedIndex=g_StateIdx;
+        }
+        else if(g_Country == L_Canada_Text)
+        {
+            g.selCAProvince.selectedIndex=g_StateIdx;
+        }
+        else
+            g.UserStateTextBox.value=g_State;
+    }
+    else
+    {
+        // get default value
+        g.selCountry.selectedIndex = TapiObj.get_CountryIndex();
+    }
+
+    Reg3UserCountryChanged();
+    Reg3UserStateChanged();
+
+    if (1 == RegisterObj.get_PostToOEM)
+    {
+        if (bPostChkBxStateSaved)
+        {
+            g.sharems.checked = g_PostToMS;
+            g.shareoem.checked = g_PostToOEM;
+            g.btnNext.disabled = !g_PostToMS && !g_PostToOEM;
+        }
+
+        g.OEMName2.innerText=g_OEMNameStr;
+        g.OEMName3.innerText=g_OEMNameStr;
+        g.RegChkBxGrp.style.display = "inline";
+    }
+    else
+    {
+        g.MSPrivatePolicyLink.style.display = "inline";
+        g_PostToOEM = false;
+    }
+
+    InitButtons();
+
+    g.error_mesg.innerHTML = L_RequiredField_Text;
+    g.error_mesg.style.display="inline";
+
+    g_FirstFocusElement.focus();
+
+}
+function GetCurrentProvince() {
+    if(g.selCountry.options(g.selCountry.selectedIndex).text == L_UnitedStates_Text) {
+        return g.selUSState.options(g.selUSState.selectedIndex).text;
+    } else if(g.selCountry.options(g.selCountry.selectedIndex).text == L_Canada_Text) {
+        return g.selCAProvince.options(g.selCAProvince.selectedIndex).text;
+    } else return g.UserStateTextBox.value;
+}
+
+function GetCurrentCountry() {
+    return g.selCountry.options(g.selCountry.selectedIndex).text;
+}
+
+var L_Email_Text="Please enter a valid E-mail address or leave the E-mail text box empty.";
+var L_EnterValid_Text="Please fill in the required fields.";
+var L_RequiredField_Text="* indicates required information";
+var L_And_Text="and";
+
+var g_PostToMS = true;
+var g_PostToOEM = true;
+var POST_TO_OEM = 1;
+var POST_TO_MS = 2;
+var bPostChkBxStateSaved = false;
+
+function RegChkBoxOnClick()
+{
+    g_PostToMS = g.sharems.checked;
+    g_PostToOEM = g.shareoem.checked;
+    bPostChkBxStateSaved = true;
+    g.btnNext.disabled = !g_PostToMS && !g_PostToOEM;
+    InitButtons();
+}
+
+// Update status pane and navigate
+function navigatetoPrivacy(PrivPage)
+{
+    if(g_CurrentCKPT == CKPT_REGISTER3) {
+       Reg3SaveSettings();
+    }
+
+    if(PrivPage == "MS")
+        g.navigate("rprvcyMS.htm");
+     else g.navigate("rOEMpriv.htm");
+}
+
+
+
+function VerifyReg3Fields() {
+       g.error_mesg.style.display="none";
+       var LastErrorField = null;
+
+       var CurReg3ErrStringArray = new Array();
+
+       // user needs to complete input of address/name
+       // this dynamically builds the list of erroneous fields to give to the user
+
+       if(g.UserEmailAddress.value != "") {
+           // do some validation on email address
+           // Note special regexpr char like '\S' must be double-\'d because they are inside a string
+             var re = new RegExp("^\\s*\\S+@\\S+\\.\\S\\S+","");
+             if(re.exec(g.UserEmailAddress.value) == null) {
+                 LastErrorField = g.UserEmailAddress;
+                 g.LabelEmail.style.color = "red";
+             } else {
+                 g.LabelEmail.style.color = "black";
+             }
+       }
+
+       var CurCountry=GetCurrentCountry();
+
+       // dont require state or zip except for US/Canada
+       if ((CurCountry == L_UnitedStates_Text)||(CurCountry == L_Canada_Text)) {
+          if(g.UserZipCode.value == "") {
+            LastErrorField = g.UserZipCode;
+            g.LabelZIP.style.color = "red";
+          } else {
+             g.LabelZIP.style.color = "black";
+          }
+
+          if(GetCurrentProvince() == "") {
+             if(g.selUSState.style.display!="none") {
+                LastErrorField = g.selUSState;
+             } else {
+                LastErrorField = g.selCAProvince;
+             }
+             g.StateLabel.style.color = "red";
+
+          } else {
+             g.StateLabel.style.color = "black";
+          }
+       }
+
+
+       if(g.UserCity.value == "") {
+          LastErrorField = g.UserCity;
+          g.LabelCity.style.color = "red";
+       } else {
+          g.LabelCity.style.color = "black";
+       }
+
+       if(g.UserAddress.value == "") {
+          LastErrorField = g.UserAddress;
+          g.LabelAddress.style.color = "red";
+       } else {
+          g.LabelAddress.style.color = "black";
+       }
+
+       if((g.UserLastName.value == "") && (g.LastNameRow.style.display!="none")) {
+          LastErrorField = g.UserLastName;
+          g.LabelLastName.style.color = "red";
+       } else {
+          g.LabelLastName.style.color = "black";
+       }
+
+       if((g.UserFirstName.value == "")&&(g.UserMiddleName.value == "")) {
+          g.LabelFirstName.style.color = "red";
+          LastErrorField = g.UserFirstName;
+       } else {
+          g.LabelFirstName.style.color = "black";
+       }
+
+       if(LastErrorField==null) {
+           return true;
+       }
+
+       // handle error
+
+       if(LastErrorField==g.UserEmailAddress) {
+          g.error_mesg.innerText = L_Email_Text;
+       } else {
+          g.error_mesg.innerText = L_EnterValid_Text;
+       }
+
+       g.error_mesg.style.color = "red";
+       g.error_mesg.style.display="inline";
+
+        try
+        {
+            g.btnNext.disabled=false;
+        }
+        catch(e) {}
+        try
+        {
+            g.btnBack.disabled=false;
+        }
+        catch(e) {}
+        try
+        {
+            g.btnSkip.disabled=false;
+        }
+        catch(e) {}
+        InitButtons();
+
+        LastErrorField.focus();
+
+       return false;
+}
+
+// Function: Start_CheckEnableNextButton
+// Description: This function is called everytime a keyup
+//      event fires on a edit box for first, middle, or last
+//      name. We then see if we should enable or disable the
+//      next button based on if every field has a value.
+//      First || Last
+//
+function Start_CheckEnableNextButton()
+{
+    try
+    {
+        if (g.event == null)
+            return;
+    }
+    catch(e)
+    {
+        return;
+    }
+
+    if (Start_CheckLengthRequirement() &&
+        Start_CheckLengthNotEqualSpaces())
+    {
+        g.btnNext.disabled = false;
+    }
+    else
+    {
+        g.btnNext.disabled = true;
+    }
+    InitButtons();
+}
+
+function Start_CheckLengthRequirement()
+{
+    if ((g.edt_FirstName.value.length != 0) ||
+         (g.edt_LastName.value.length != 0))
+        return true;
+    else
+        return false;
+}
+
+function Start_CheckLengthNotEqualSpaces()
+{
+    if ((g.edt_FirstName.value.length != NumberOfSpaces(g.edt_FirstName.value)) ||
+         (g.edt_LastName.value.length != NumberOfSpaces(g.edt_LastName.value)))
+        return true;
+    else
+        return false;
+}
+// END start.htm
+
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////
+// General Default LoadMe function
+//////////////////////////////////////////////////////////////////////////////////////
+function _Default_LoadMe(UseSimpleNavArg)
+{
+    InitFrameRef();
+
+    if (g.btnNext != null)
+        g_FirstFocusElement = g.btnNext;
+    else if (g.btnSkip != null)
+        g_FirstFocusElement = g.btnSkip;
+    else if (g.btnBack != null)
+        g_FirstFocusElement = g.btnBack;
+
+    InitButtons(UseSimpleNavArg);
+    if (g_FirstFocusElement != null)
+        g_FirstFocusElement.focus();
+    else
+        g.document.body.focus();
+/*
+    // small piddly things I dont want to create a new onload fn for
+    switch(g_CurrentCKPT) {
+        case CKPT_REGKB_COMMIT:
+           break;
+    }
+*/
+
+}
+
+//////////////////////////////////////////////////////////////////////////////////////
+// MISC Functions
+//////////////////////////////////////////////////////////////////////////////////////
+
+
+// Page Navigation
+
+// InitCKPT, PushCKPT, PopCKPT, CKPTFromVal are meant to handle the behavior for GoBack.
+// We only go back to certain pages (i.e., Mouse Tutorial, Sound Check).
+// And on some of the pages, we only go back if they haven't been
+// completed (i.e., EULA, PID).
+//
+// So, we push checkpoints if we intend to all coming back to that page.
+// We pop checkpoints if we no longer want to come back (e.g., we've
+// completed that page.
+
+function InitCKPT()
+{
+    dnCKPT[CKPT_REGRMIND] = new CheckPoint("regsetup\\regrmnd.htm",        0,     0,     0,     0);
+    dnCKPT[CKPT_REGISTER3] = new CheckPoint("regsetup\\rusrinfo.htm",       0,     0,     0,     0);
+    dnCKPT[CKPT_REGDIAL]  = new CheckPoint("regsetup\\rdrdyreg.htm",       0,     0,     0,     0);
+    dnCKPT[CKPT_DONE]     = new CheckPoint("regsetup\\regdone.htm",           0,     0,     0,     0);
+    PopCKPT();
+}
+
+function PushCKPT(ckpt)
+{
+  if (ckpt > 0 && ckpt < CKPT_MAX)
+  {
+    var tos = 0;
+    try
+    {
+      tos = ApiObj.get_RegValue(HKEY_LOCAL_MACHINE, OOBE_MAIN_REG_KEY + CKPT_REG_KEY, TOS_REG_VALUE);
+    }
+    catch (e) {}
+    ApiObj.set_RegValue(HKEY_LOCAL_MACHINE, OOBE_MAIN_REG_KEY + CKPT_REG_KEY, tos.toString(), ckpt);
+    ApiObj.set_RegValue(HKEY_LOCAL_MACHINE, OOBE_MAIN_REG_KEY + CKPT_REG_KEY, TOS_REG_VALUE, ++tos);
+    g_CurrentCKPT = ckpt;
+  }
+}
+
+function PopCKPT(ckptCheck)
+{
+  var ckpt = 0;
+  try
+  {
+    var tos = ApiObj.get_RegValue(HKEY_LOCAL_MACHINE, OOBE_MAIN_REG_KEY + CKPT_REG_KEY, TOS_REG_VALUE);
+    if (tos > 0)
+    {
+      ckpt = ApiObj.get_RegValue(HKEY_LOCAL_MACHINE, OOBE_MAIN_REG_KEY + CKPT_REG_KEY, (tos - 1).toString());
+
+      if (null == ckptCheck || ckpt == ckptCheck)
+      {
+        ApiObj.set_RegValue(HKEY_LOCAL_MACHINE, OOBE_MAIN_REG_KEY + CKPT_REG_KEY, TOS_REG_VALUE, --tos);
+        ApiObj.DeleteRegValue(HKEY_LOCAL_MACHINE, OOBE_MAIN_REG_KEY + CKPT_REG_KEY, tos.toString());
+      }
+    }
+  }
+  catch (e) {}
+
+  if (ckpt > 0 && ckpt < CKPT_MAX)
+  {
+    g_CurrentCKPT = ckpt;
+  }
+  else
+    g_CurrentCKPT = null;
+}
+
+function URLFromCKPT(ckpt)
+{
+  var str = "";
+  if (ckpt > 0 && ckpt < CKPT_MAX)
+  {
+    str = dnCKPT[ckpt].strURL;
+  }
+  return str;
+}
+
+function IndexFromCKPT(ckpt, status)
+{
+  var index = 0;
+  if (ckpt > 0 && ckpt < CKPT_MAX)
+  {
+    var checkpoint = dnCKPT[ckpt];
+    index = checkpoint.rgindex[status];
+  }
+  return index;
+}
+
+
+
+function IsLocalFile()
+{
+    try
+    {
+        return (-1 != g.location.protocol.indexOf("file"));
+    }
+    catch (e)
+    {
+        return false;
+    }
+}
+
+
+//////////////////////////////////////////////////////////////////////////////////////
+// public navigation APIs
+//////////////////////////////////////////////////////////////////////////////////////
+
+
+function SetBack(strURL)
+{
+    g_OEMAddBackURL = strURL;
+}
+
+
+function GoCancel(ckpt)
+{
+    try
+    {
+        if (IsLocalFile() && g.event == null)
+            return;
+    }
+    catch(e)
+    {
+        return;
+    }
+
+
+    switch (g_CurrentCKPT)
+    {
+        case CKPT_REGDIAL:
+            GoNavigate(CKPT_DONE);
+            break;
+        case CKPT_REGISTER3:
+            GoNavigate(CKPT_DONE);
+            break;
+    }
+}
+
+
+function GoBack(ckpt)
+{
+    try
+    {
+        if (IsLocalFile() && g.event == null)
+            return;
+    }
+    catch(e)
+    {
+        return;
+    }
+
+
+    if (g_CurrentCKPT == g_DialCKPT)
+        ResetDialing();
+
+    if(g_CurrentCKPT == CKPT_REGISTER3)
+    {
+        Reg3SaveSettings();  // save field settings in case we return to page
+    }
+
+    var ckptPrevious = g_CurrentCKPT;
+    PopCKPT();
+
+    if (ckptPrevious == g_CurrentCKPT)
+    {
+        // This handles the case where the current page pushed itself on the stack.
+        PopCKPT();
+    }
+
+    if (g_CurrentCKPT > 0 && g_CurrentCKPT < CKPT_MAX)
+    {
+        GoNavigate(g_CurrentCKPT);
+    }
+}
+
+function StatusNavigate()
+{
+    var iMove = IndexFromCKPT(g_CurrentCKPT, g_status) - window.external.get_StatusIndex;
+    while (iMove > 0)
+    {
+        window.external.MoveNext();
+        --iMove;
+    }
+    while (iMove < 0)
+    {
+        window.external.MovePrevious();
+        ++iMove;
+    }
+}
+
+////////////////////////////////////////////////////////////////////
+// DON'T MUCK WITH THE POSITIONING OF THE CASES IN THE SWITCHS BELOW
+////////////////////////////////////////////////////////////////////
+function GoNavigate(ckptGoHere)
+{
+    try
+    {
+        if (g_bStartup == false)
+        {
+            if (IsLocalFile())
+            {
+                if (g.event != null)
+                {
+                    g.event.returnValue = false;
+                    g.event.cancelBubble = true;
+                }
+            }
+        }
+        else
+            g_bStartup = false;
+
+    }
+    catch(e)
+    {
+        return;
+    }
+
+    switch (ckptGoHere)
+    {
+        default:
+            PushCKPT(ckptGoHere);  // sets g_CurrentCKPT = ckptGoHere;
+            g.navigate(g_OOBEDir + URLFromCKPT(ckptGoHere));
+            break;
+    }
+
+}
+
+// Description: Disable all the buttons
+// Used to prevent script error caused by
+// double clicking or rapid clicking
+// of two different buttons. E.g. when someone click
+// next and back quickly.
+//
+function DisableAllButtons()
+{
+    try
+    {
+        g.btnNext.disabled=true;
+    }
+    catch(e) {}
+    try
+    {
+        g.btnBack.disabled=true;
+    }
+    catch(e) {}
+    try
+    {
+        g.btnSkip.disabled=true;
+    }
+    catch(e) {}
+    try
+    {
+        InitButtons();
+    }
+    catch(e) {}
+}
+
+function GoQuit()
+{
+    // var L_strCloseWindow_Text ="Click OK to exit registration reminder.";
+    // if (confirm(L_strCloseWindow_Text))
+
+    if (g_RemoveRemind )
+        window.external.DeleteRemind(0);
+
+    window.external.Finish();
+}
+
+function GoNext()
+{
+    try
+    {
+        if (IsLocalFile() && g.event == null)
+            return;
+    }
+    catch(e)
+    {
+        return;
+    }
+
+    DisableAllButtons();
+
+    switch (g_CurrentCKPT)
+    {
+        case CKPT_REGRMIND:
+            if (g_RemoveRemind )
+            {
+                window.external.DeleteRemind(0);
+
+                window.external.Finish();
+                return;
+            }
+
+            GoNavigate(CKPT_REGISTER3);
+            break;
+        case CKPT_REGISTER3:
+            if(VerifyReg3Fields())
+            {
+                Reg3SaveSettings();
+                GoNavigate(CKPT_REGDIAL);
+            }
+            break;
+        case CKPT_REGDIAL:
+            GoNavigate(CKPT_DONE);
+            break;
+        case CKPT_DONE:
+            if (g_RemoveRemind)
+                window.external.DeleteRemind(0);
+            window.external.Finish();
+            break;
+
+
+        default:
+            // BUGBUG should we remove the default altogether?
+            break;
+    }
+}
+
+
+// BUGBUG temporary until MSN changes code
+function GoOffline()
+{
+    GoNext();
+}
+
+
+// Button Event Handlers and Initialization
+function SetLastButtonText()
+{
+    if (g.btnNext != null)
+        g_LastButtonText = g.btnNextText;
+    else if (g.btnBack != null)
+        g_LastButtonText = g.btnBackText;
+    else if (g.btnRestore != null)
+        g_LastButtonText = g.btnRestoreText;
+    else if (g.btnCancel != null)
+        g_LastButtonText = g.btnCancelText;
+}
+
+// Function: InitFrameRef
+// Description: Sets up globals to point to buttons
+//    Since the buttons exist on the child frame,
+//    we want to have quick access to them without
+//    going through the collections.
+//    WARNING: Call this function at the top of XXX_LoadMe()
+//
+function InitFrameRef()
+{
+
+    g_LastButtonText = null;
+    g_FirstFocusElement = null;
+    g_LastKeyDown = null;
+
+    g = document.frames("msoobeMain");
+
+    try
+    {
+
+        g.document.body.onkeydown = OnKeyDown;
+        SetLastButtonText();
+    }
+    catch(e){}
+
+}
+
+function HideButtons(buttons)
+{
+    if (null != g.btnBack && (buttons & HIDE_BACK))
+    {
+        g.btnBack.Hide = true;
+    }
+
+    if (null != g.btnNext && (buttons & HIDE_NEXT))
+    {
+        g.btnNext.Hide = true;
+    }
+
+
+    if (null != g.spanCancel && (buttons & HIDE_CANCEL))
+    {
+        g.btnSkip.Hide = true;
+    }
+
+    if (null != g.spanRestore && (buttons & HIDE_RESTORE))
+    {
+        g.btnRestore.Hide = true;
+    }
+
+}
+
+function HandleButtonMouseOver()
+{
+   if((!this.disabled)&&(this.tagName=="BUTTON"))
+      this.className="buttons-hover";
+}
+
+function HandleButtonMouseOut()
+{
+   if((!this.disabled)&&(this.tagName=="BUTTON"))
+      this.className="buttons";
+}
+
+function InitButtons(SpecialArg)
+{
+    if(g.btnSkip!=null) {
+      g.btnSkip.onmouseover = HandleButtonMouseOver;
+      g.btnSkip.onmouseout  = HandleButtonMouseOut;
+
+      if(!g.btnSkip.disabled) {
+          g.btnSkip.onclick = GoCancel;
+
+// dont enable onfocus,onblur handlers until issues in 88615 are resolved
+//          g.btnSkip.onfocus = HandleButtonMouseOver;
+//          g.btnSkip.onblur = HandleButtonMouseOut;
+
+          g.btnSkip.className="buttons";
+      } else {
+        g.btnSkip.className="buttons-disabled";
+      }
+    }
+
+    if(g.btnNext != null) {
+      g.btnNext.onmouseover = HandleButtonMouseOver;
+      g.btnNext.onmouseout  = HandleButtonMouseOut;
+
+      if(g.btnNext.disabled == false) {
+
+          if(SpecialArg==null) {
+              g.btnNext.onclick = GoNext;
+          } else {
+              g.btnNext.onclick = SimpleNavNext;
+          }
+
+          g.btnNext.className="buttons";
+      } else {
+        g.btnNext.className="buttons-disabled";
+      }
+    }
+
+    if(g.btnBack != null) {
+      g.btnBack.onmouseover = HandleButtonMouseOver;
+      g.btnBack.onmouseout  = HandleButtonMouseOut;
+
+      if(g.btnBack.disabled == false) {
+          if(SpecialArg==null) {
+              g.btnBack.onclick = GoBack;
+          } else {
+              g.btnBack.onclick = SimpleNavBack;
+          }
+
+          g.btnBack.className="buttons";
+      } else {
+        g.btnBack.className="buttons-disabled";
+      }
+    }
+
+    try
+    {
+        if(g.btnQuit != null) {
+          g.btnQuit.onmouseover = HandleButtonMouseOver;
+          g.btnQuit.onmouseout  = HandleButtonMouseOut;
+
+
+          if(g.btnQuit.disabled == false) {
+              if(SpecialArg==null) {
+                  g.btnQuit.onclick = GoQuit;
+              } else {
+                  g.btnQuit.onclick = SimpleNavBack;
+              }
+
+              g.btnQuit.className="buttons";
+          } else {
+            g.btnQuit.className="buttons-disabled";
+          }
+        }
+    } catch(e) {}
+}
+
+
+var g_LastKeyDown = null;
+function OnKeyDown()
+{
+    try
+    {
+        if (IsLocalFile() && g.event == null)
+            return;
+    }
+    catch(e)
+    {
+        return;
+    }
+
+    if (g.event.altKey)
+    {
+        g_LastKeyDown = String.fromCharCode(g.event.keyCode);
+        if (g_LastKeyDown != null)
+            g_LastKeyDown = g_LastKeyDown.toUpperCase();
+    }
+    else
+        g_LastKeyDown = null;
+}
+
+// VALIDATION ROUTINES
+function KeyPressIsNumeric()
+{
+    try
+    {
+        if (IsLocalFile() && g.event == null)
+            return;
+    }
+    catch(e)
+    {
+        return;
+    }
+
+    if (!IsNumeric(g.event.keyCode))
+    {
+        g.event.keyCode = 0;
+        g.event.returnValue = false;
+    }
+}
+
+function IsNumeric(keyCode)
+{
+    if ((keyCode >= 48/*0*/)  && (keyCode <= 57/*9*/))
+        return true;
+    else
+        return false;
+}
+
+function IsSpecial(keyCode)
+{
+// BUGBUG DISABLED FOR BETA
+/*
+    var bFound = false;
+    var iPosition = 0;
+    for (;iPosition < g_SpecialChars.length; iPosition++)
+    {
+        if (g_SpecialChars.charCodeAt(iPosition) == keyCode)
+        {
+            bFound = true;
+            break;
+        }
+    }
+    return bFound;
+*/
+return false;
+}
+
+function KeyPressIsValid()
+{
+    try
+    {
+        if (IsLocalFile() && g.event == null)
+            return;
+    }
+    catch(e)
+    {
+        return;
+    }
+
+    if (!IsAlpha(g.event.keyCode) &&
+        !IsSpecial(g.event.keyCode) &&
+        !IsNumeric(g.event.keyCode))
+    {
+        g.event.keyCode = 0;
+        g.event.returnValue = false;
+    }
+}
+
+function KeyPressIsAlpha()
+{
+    try
+    {
+        if (IsLocalFile() && g.event == null)
+            return;
+    }
+    catch(e)
+    {
+        return;
+    }
+
+    if (!IsAlpha(g.event.keyCode))
+    {
+        g.event.keyCode = 0;
+        g.event.returnValue = false;
+    }
+}
+
+function IsAlpha(keyCode)
+{
+// BUGBUG DISABLED FOR BETA
+/*
+    var strKeyCode = String.fromCharCode(keyCode);
+    var re1 = new RegExp("\w");
+    var re2 = new RegExp("\D");
+
+    strKeyCode.match(re1);
+    strKeyCode.match(re2);
+    //return ((strKeyCode.match(re1) != null)  && (strKeyCode.match(re2) != null));
+*/
+//    if ((keyCode >= 97/*a*/ && keyCode <= 122/*z*/) ||
+//        (keyCode >= 65/*A*/ && keyCode <= 90 /*Z*/))
+        return true;
+//    else
+//        return false;
+}
+
+function NumberOfSpaces(strValue)
+{
+/*
+    var NASexp = RegExp("\s");
+    var result = strValue.match(NASexp);
+    return ((result == null) || (result.length != strValue.length));
+*/
+    var iSpaceCount = 0;
+    for (iPosition = 0; iPosition < strValue.length; iPosition ++)
+    {
+        if (strValue.charAt(iPosition) == ' ')
+        {
+            iSpaceCount++;
+        }
+    }
+    return iSpaceCount;
+}
+function KeyCodeToUpper()
+{
+    var strKeyCode = String.fromCharCode(g.event.keyCode);
+    strKeyCode = strKeyCode.toUpperCase();
+    g.event.keyCode = strKeyCode.charCodeAt(0);
+}
+
+// END VALIDATION ROUTINES
+
+var vCurItem = 0;
+
+function SetupPageLayout()
+{
+    if(0 != window.external.Directions.get_AppMode())
+    {
+        document.all.ifrmMainFrame.style.height = document.body.clientHeight;
+    }
+}
+
+
+
+
+window.onresize = SetupPageLayout;
+
+
+function InitApplication()
+{
+    var bNoModem = false;
+    SetupPageLayout();
+
+    g_bStartup = true;
+    InitFrameRef();
+    if ( 1 == DirObj.get_Offline() || window.external.CheckDialReady() != ERR_COMM_NO_ERROR)
+    {
+        bNoModem = true;
+        g_status = STATUS_OFF;
+    }
+
+
+    InitCKPT();
+
+    // if we are in appmode, we must nuke the stack and restart each time
+    if (0 != DirObj.get_AppMode)
+    {
+        do
+        {
+            PopCKPT();
+        }
+        while (null != g_CurrentCKPT);
+    }
+
+    if (bNoModem)
+    {
+        g.navigate(g_OOBEDir + "regerror\\rnomdm.htm");
+
+    }
+    else if (null == g_CurrentCKPT)
+    {
+        GoNavigate(CKPT_REGRMIND);
+    }
+
+    spnPage.style.visibility = "visible";
+
+}
+
+</script>
+
+    </HEAD>
+
+    <BODY DIR=LTR bgColor=#ffffff topMargin=0 leftMargin=0 onload=InitApplication(); scroll=no tabIndex=-1 rightMargin=0>
+        <SPAN id=spnPage style="VISIBILITY: hidden" tabIndex=-1>
+            <SPAN id=spnMainFrame style="LEFT: 0px; POSITION: absolute; TOP: 0px;" tabIndex=-1>
+                <IFRAME frameBorder=no height="100%" id=ifrmMainFrame name=msoobeMain src="about:blank" tabIndex=0 width="100%"></IFRAME>
+            </SPAN>
+        </SPAN>
+    </BODY>
+</HTML>

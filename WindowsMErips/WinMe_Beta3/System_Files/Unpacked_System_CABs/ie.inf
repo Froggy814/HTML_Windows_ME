@@ -1,0 +1,683 @@
+
+;
+;   IE4 INF
+;
+
+[Version]
+signature="$CHICAGO$"
+SetupClass=Base
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+IEVersion="5.50.4030.2400"
+
+[DestinationDirs]
+; Anything not installed by the system by default
+Base.AppDir.CopyFile    = 29000
+Base.AppDir.DelFiles    = 29000
+Base.SysDir.DelFiles    = 11
+Base.WinDir.DelFiles    = 25
+Base.Backup.DelFiles    = 29000\Backup Data
+Base.ExcepInf.DelFiles  = 17
+MSIE3patch              = 17
+TextConverter.CopyFile  = 28740,TextConv
+Branding.CopyFile       = 29000,SIGNUP
+Triedit.CopyFile        = 28740,Triedit
+MSInfo.CopyFile         = 28740,MSInfo
+
+[BaseWinOptions]
+MSIE4_Inst
+
+[MSIE4_Inst]
+CopyFiles = Base.AppDir.CopyFile, TextConverter.CopyFile, Branding.CopyFile, Triedit.CopyFile, MSInfo.CopyFile
+AddReg    = Base.IE.AddReg, Base.Sweeper.AddReg, Sweeper.AddReg, Shell.BrowserReg, Token.Reg, TextConverter.AddReg
+UpdateInis= Base.StartMenu.UpdateIni, Shell.AddIni
+
+DelReg    = Base.DelReg
+DelFiles  = Base.SysDir.DelFiles, Base.AppDir.DelFiles, Base.WinDir.DelFiles, MSIE3patch
+
+;================================================
+;             Base Section
+;================================================
+
+[Base.AppDir.CopyFile]
+[TextConverter.CopyFile]
+html32.cnv,,,32
+msconv97.dll,,,32
+
+[Branding.CopyFile]
+INSTALL.INS
+
+[Triedit.CopyFile]
+DHTMLED.OCX
+TRIEDIT.DLL
+
+[MSInfo.CopyFile]
+IEINFO5.OCX
+IEFILES5.INF
+IEINFO5.MOF
+
+;========================
+;      Base DelFile
+;========================
+
+[Base.SysDir.DelFiles]
+secbasic.dll
+urlcache.dll
+vbs.dll
+js.dll
+htmlctl.ocx
+shdisp.dll
+hlinkprx.dll
+shdocvw.bad
+
+[Base.AppDir.DelFiles]
+mailnews.txt
+README.TXT
+BROWSEUI.DLL
+
+[Base.WinDir.DelFiles]
+ie4regun
+ie4bak.dat
+ie4bak.ini
+ie4unin.log
+
+ie4err~1.txt
+ie4set~1.txt
+ie4set~1.bak
+active~1.txt
+active~1.bak
+ie4uni~1.txt
+bindli~1.txt
+runonc~1.txt
+softbo~1.txt
+
+[MSIE3patch]
+ie3fix.inf
+
+;========================
+;      Base AddReg
+;========================
+
+[Base.IE.AddReg]
+; disable repair mode for OS installs
+HKLM,"Software\Microsoft\Active Setup","DisableRepair",0x10001,1
+
+; write JIT download registry keys for the OSR
+HKLM,"SOFTWARE\Microsoft\Active Setup\JITInfo\5","InstallType",0x10001,2
+HKLM,"SOFTWARE\Microsoft\Active Setup\JITInfo\5","DownloadSiteURL",,"http://windowsupdate.microsoft.com/millennium/ie5sites.dat"
+HKLM,"SOFTWARE\Microsoft\Active Setup\JITInfo\5","DownloadSiteRegion",,"North America"
+HKLM,"SOFTWARE\Microsoft\Active Setup\JITInfo\5","Local",,"%JIT_DL_LOCAL%"
+
+;   ActiveSetup Microsoft Internet Explorer v4.0 Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{89820200-ECBD-11cf-8B85-00AA005B4383}",,,"%ASETUP_BASE_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{89820200-ECBD-11cf-8B85-00AA005B4383}","ComponentID",,"BASEIE40_Win"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{89820200-ECBD-11cf-8B85-00AA005B4383}","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{89820200-ECBD-11cf-8B85-00AA005B4383}","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{89820200-ECBD-11cf-8B85-00AA005B4383}","StubPath",0,"%11%\ie4uinit.exe"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{89820200-ECBD-11cf-8B85-00AA005B4383}","Version",,"5,50,4030,2400"
+HKLM,"SoftWare\Microsoft\Windows\CurrentVersion\Uninstall\IE40"
+
+HKLM,"Software\Microsoft\Active Setup\Install Check","IE40",,"5.50.4030.2400"
+
+;   Advanced Authoring Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_ADVAUTH%",,,"%ASETUP_ADVAUTH_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_ADVAUTH%","ComponentID",,"AdvAuth"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_ADVAUTH%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_ADVAUTH%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_ADVAUTH%","Version",,"5,50,4030,2400"
+
+;   AOL Support Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_AOLSUPP%",,,"%ASETUP_AOLSUPP_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_AOLSUPP%","ComponentID",,"AOLSUPP"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_AOLSUPP%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_AOLSUPP%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_AOLSUPP%","Version",,"5,0,0,2"
+
+;   DirectAnimation for Java Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_DAJAVA%",,,"%ASETUP_DAJAVA_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_DAJAVA%","ComponentID",,"DAJava"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_DAJAVA%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_DAJAVA%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_DAJAVA%","Version",,"6,00,01,0223"
+
+;   DirectDrawEx Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_DDRAWEX%",,,"%ASETUP_DDRAWEX_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_DDRAWEX%","ComponentID",,"DirectDrawEx"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_DDRAWEX%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_DDRAWEX%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_DDRAWEX%","Version",,"4,71,1113,0"
+HKLM,"SoftWare\Microsoft\Windows\CurrentVersion\Uninstall\DirectDrawEx"
+
+;   DirectX Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_DIRECTX%",,,"%ASETUP_DIRECTX_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_DIRECTX%","ComponentID",,"DirectXMini"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_DIRECTX%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_DIRECTX%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_DIRECTX%","Version",,"4,02,00,1054"
+
+;   Extra Pack Registration - because of msieftp.dll
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_EXTRAPK%",,,"%ASETUP_EXTRAPK_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_EXTRAPK%","ComponentID",,"ExtraPack"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_EXTRAPK%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_EXTRAPK%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_EXTRAPK%","Version",,"5,50,4030,2400"
+
+;   FontCore Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_FONTCORE%",,,"%ASETUP_FONTCORE_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_FONTCORE%","ComponentID",,"Fontcore"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_FONTCORE%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_FONTCORE%","Locale",,"*"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_FONTCORE%","Version",,"1,00,0000,6"
+HKLM,"SoftWare\Microsoft\Windows\CurrentVersion\Uninstall\Fontcore"
+
+;   GenSetup Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_GSETUP%",,,"%ASETUP_GSETUP_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_GSETUP%","ComponentID",,"GenSetup"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_GSETUP%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_GSETUP%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_GSETUP%","Version",,"5,0,0,1"
+HKLM,"SoftWare\Microsoft\Windows\CurrentVersion\Uninstall\IE5BAKEX"
+
+;   Help Content Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_HELPCONT%",,,"%ASETUP_HELPCONT_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_HELPCONT%","ComponentID",,"HelpCont"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_HELPCONT%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_HELPCONT%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_HELPCONT%","Version",,"5,50,4030,2400"
+
+;   HTML Help Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_HTMLHELP%",,,"%ASETUP_HTMLHELP_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_HTMLHELP%","ComponentID",,"HTMLHelp"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_HTMLHELP%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_HTMLHELP%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_HTMLHELP%","Version",,"4,74,8793,0"
+
+;   MSN Site Authentication Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_MSNAUTH%",,,"%ASETUP_MSNAUTH_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_MSNAUTH%","ComponentID",,"MSN_Auth"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_MSNAUTH%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_MSNAUTH%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_MSNAUTH%","Version",,"4,9,9,2"
+
+;   MSTask Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_MSTASK%",,,"%ASETUP_MSTASK_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_MSTASK%","ComponentID",,"MSTASK"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_MSTASK%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_MSTASK%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_MSTASK%","Version",,"4,71,2721,1"
+HKLM,"SoftWare\Microsoft\Windows\CurrentVersion\Uninstall\SchedulingAgent"
+
+;   Offline Browsing Pack Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_OFFLINE%",,,"%ASETUP_OFFLINE_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_OFFLINE%","ComponentID",,"MobilePk"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_OFFLINE%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_OFFLINE%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_OFFLINE%","Version",,"5,50,4030,2400"
+HKLM,"SoftWare\Microsoft\Windows\CurrentVersion\Uninstall\MobileOptionPack"
+
+;   TriData Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_TRIDATA%",,,"%ASETUP_TRIDATA_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_TRIDATA%","ComponentID",,"Tridata"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_TRIDATA%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_TRIDATA%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_TRIDATA%","Version",,"5,5000,2807,0"
+HKLM,"SoftWare\Microsoft\Windows\CurrentVersion\Uninstall\IEData"
+; the following key is defined at top of page -- DO NOT REMOVE!
+HKLM,"SoftWare\Microsoft\Windows\CurrentVersion\Uninstall\IE4Data"
+
+;   TriDataJava Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_TRIJAVA%",,,"%ASETUP_TRIJAVA_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_TRIJAVA%","ComponentID",,"TridataJava"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_TRIJAVA%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_TRIJAVA%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_TRIJAVA%","Version",,"4,7,0,0320"
+
+;   USP10 Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_USP10%",,,"%ASETUP_USP10_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_USP10%","ComponentID",,"USP10"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_USP10%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_USP10%","Locale",,"*"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_USP10%","Version",,"1,0161,1890,4"
+
+;   VBScript Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_VBSCRIPT%",,,"%ASETUP_VBSCRIPT_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_VBSCRIPT%","ComponentID",,"MSVBScript"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_VBSCRIPT%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_VBSCRIPT%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_VBSCRIPT%","Version",,"5,5,0,5014"
+
+;   Branding Registration
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_BRANDING%",,,"%ASETUP_BRANDING_DESC%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_BRANDING%","ComponentID",,"BRANDING.CAB"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_BRANDING%","StubPath",,"RunDLL32 IEDKCS32.DLL,BrandIE4 SIGNUP"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_BRANDING%","Version",,"5,50,4030,2400"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_BRANDING%","Locale",,"%ASETUP_LOCALE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CLSID_BRANDING%","IsInstalled",0x10001,1,0,0,0
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce",BrandClearStubs,,"RUNDLL32 IEDKCS32.DLL,BrandCleanInstallStubs MICROS"
+
+;   IEXPLORE.EXE Interface Registration
+HKCR,"InternetExplorer.Application",,,"Internet Explorer"
+HKCR,"InternetExplorer.Application\CLSID",,,"%CLSID_IE_App%"
+HKCR,"InternetExplorer.Application\CurVer",,,"InternetExplorer.Application.1"
+HKCR,"InternetExplorer.Application.1",,,"Internet Explorer (Ver 1.0)"
+HKCR,"InternetExplorer.Application.1\CLSID",,,"%CLSID_IE_App%"
+HKCR,"CLSID\%CLSID_IE_App%",,,"Internet Explorer(Ver 1.0)"
+
+HKCR,"CLSID\%CLSID_IE_App%\LocalServer32",,0,"""%29000%\iexplore.exe"""
+
+HKCR,"CLSID\%CLSID_IE_App%\ProgID",,,"InternetExplorer.Application.1"
+HKCR,"CLSID\%CLSID_IE_App%\VersionIndependentProgID",,,"InternetExplorer.Application"
+HKCR,"CLSID\%CLSID_IE_App%\TypeLib",,,"%CLSID_IE_TypeLib%"
+HKCR,"CLSID\%CLSID_IE_App%\Programmable",,,""
+
+;   DeskTop Icon
+HKCR,"CLSID\%CLSID_DesktopIcon%",,2,"%THENET%"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\explorer\Desktop\NameSpace\%CLSID_DesktopIcon%",,2,"%THENET%"
+
+;   DeskTop Icon Mappings
+
+HKCR,"CLSID\%CLSID_DesktopIcon%\DefaultIcon",,0,"""%29000%\iexplore.exe"",-32528"
+
+HKCR,"CLSID\%CLSID_DesktopIcon%\InProcServer32",,0,"%11%\url.dll"
+HKCR,"CLSID\%CLSID_DesktopIcon%\InProcServer32","ThreadingModel",,"Apartment"
+HKCR,"CLSID\%CLSID_DesktopIcon%\ShellEx\PropertySheetHandlers\%CLSID_DesktopIcon%",,,""
+HKCR,"CLSID\%CLSID_DesktopIcon%\ShellFolder",,,""
+HKCR,"CLSID\%CLSID_DesktopIcon%\ShellFolder","Attributes",1,72,00,00,00
+
+;   Internet Explorer Version
+HKLM,"SOFTWARE\Microsoft\Internet Explorer","Build",,"54030.2400"
+HKLM,"SOFTWARE\Microsoft\Internet Explorer","Version",,"5.50.4030.2400"
+
+;Build version displayed in System Properties
+
+HKLM,"Software\Microsoft\Windows\CurrentVersion","Plus! VersionNumber",,"IE 5 5.50.4030.2400"
+
+;   App Paths.  3rd Party Programs should look here to find iexplore.exe
+
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\IEXPLORE.EXE",,0,"%29000%\iexplore.exe"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\IEXPLORE.EXE","Path",0,"%29000%;"
+
+; These following 4 entries should be nuked and clients like ieuinit.inx, 
+; ICW should stop looking here and look at the App Paths above 
+
+HKLM,"Software\Microsoft\IE4\Setup","Path",0,"%29000%"
+HKLM,"Software\Microsoft\IE Setup\Setup","Path",0,"%29000%"
+
+HKLM,"Software\Microsoft\IE4\Setup","Apps.hlpDate",0,"1998.02.01"
+HKLM,"Software\Microsoft\IE Setup\Setup","Apps.hlpDate",0,"1998.02.01"
+
+;   Used during remove
+HKLM,"Software\Microsoft\Internet Explorer"
+HKCU,"Software\Microsoft\Internet Explorer"
+
+;   News Shortcuts
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Explorer\NewShortcutHandlers","%CLSID_NewsShortcut%",2,""
+
+[Base.Sweeper.AddReg]
+;   Plug-in OCX Registration
+HKLM,"Software\Microsoft\Internet Explorer\Plugins",,2,
+HKLM,"Software\Microsoft\Internet Explorer\Plugins\Extension",,2,
+HKLM,"Software\Microsoft\Internet Explorer\Plugins\MIME",,2,
+HKLM,"Software\Microsoft\Internet Explorer\Plugins\PluginsPageFriendlyName",,2,"%ACTIVEX_GALLERY%"
+HKLM,"Software\Microsoft\Internet Explorer\Plugins\PluginsPage",,2,"%PLUGIN_PAGE%"
+
+;   URL.DLL Registry Entries
+
+HKCR,"CLSID\%CLSID_URL_DLL%",,2,"MIME and Internet Property Sheet Hook"
+HKCR,"CLSID\%CLSID_URL_DLL%\InProcServer32",,0,"%11%\url.dll"
+HKCR,"CLSID\%CLSID_URL_DLL%\InProcServer32","ThreadingModel",2,"Apartment"
+
+;   URLMON.DLL Registry Entries
+
+HKCR,"CLSID\%CLSID_URLMON%",,2,"UrlMon ProxyStub Factory"
+HKCR,"CLSID\%CLSID_URLMON%\InprocServer32",,0,"%11%\urlmon.dll"
+HKCR,"CLSID\%CLSID_IPersistMoniker%",,2,"IPersistMoniker"
+HKCR,"CLSID\%CLSID_IPersistMoniker%\ProxyStubClsid32",,2,"%CLSID_URLMON%"
+
+;   Object Store Registry Entries
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings","CodeBaseSearchPath",2,"CODEBASE;<http://activex.microsoft.com/objects/ocget.dll>"
+
+;   Marquee.ocx Registry Entries
+HKLM,"Software\Classes\CLSID\{1a4da620-6217-11cf-be62-0080c72edd2d}\Implemented Categories\{7DD95801-9882-11CF-9FA9-00AA006C42C4}",,2,
+HKLM,"Software\Classes\CLSID\{1a4da620-6217-11cf-be62-0080c72edd2d}\Implemented Categories\{7DD95802-9882-11CF-9FA9-00AA006C42C4}",,2,
+
+;   These values will be used when the user clicks on the "Use Default" button.
+HKLM,"Software\Microsoft\Internet Explorer\Main","Default_Page_URL",,"%START_PAGE%"
+HKLM,"Software\Microsoft\Internet Explorer\Main","Default_Search_URL",,"%SEARCH_PAGE_URL%"
+HKLM,"Software\Microsoft\Internet Explorer\Main","Search Page",,"%SEARCH_PAGE_URL%"
+
+;   History Interface
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache\Special Paths\History","",2,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Url History"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Url History","DaysToKeep",3,14,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Url History","CacheLimit",3,00,02,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Url History","Directory",0,"%25%\%HISTORY_DIR%"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Url History","CachePrefix",2,"Visited: "
+
+;   Cache Settings
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache","FreshnessInterval",3,80,f4,03,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache","CleanupFactor",3,19,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache","CleanupTime",3,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache","Persistent",3,01,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache","CleanupInterval",3,80,51,01,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache","DebugFlag",3,ff,ff,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache\Paths","Paths",3,04,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache\Paths","Directory",2,"%25%\%CACHE_DIR%"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache\Paths","Size",3,24,01,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache\Paths\path1","CacheLimit",3,00,20,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache\Paths\path1","CachePath",0,"%25%\%CACHE_DIR%\cache1"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache\Paths\path2","CacheLimit",3,00,20,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache\Paths\path2","CachePath",0,"%25%\%CACHE_DIR%\cache2"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache\Paths\path3","CacheLimit",3,00,20,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache\Paths\path3","CachePath",0,"%25%\%CACHE_DIR%\cache3"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache\Paths\path4","CacheLimit",3,00,20,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache\Paths\path4","CachePath",0,"%25%\%CACHE_DIR%\cache4"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache\Special Paths\Cookies","Directory",0,"%25%\Cookies"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache\Special Paths\Cookies","CachePrefix",2,"Cookie:"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Cache\Special Paths\Cookies","CacheLimit",3,00,04,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Accepted Documents","0",0,"image/gif"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Accepted Documents","1",0,"image/x-xbitmap"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Accepted Documents","2",0,"image/jpeg"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Accepted Documents","3",0,"image/pjpeg"
+HKLM,"Software\Microsoft\Internet Explorer\Document Caching","Number",3,04,00,00,00
+HKLM,"Software\Microsoft\Internet Explorer\Image Caching","Number",3,04,00,00,00
+HKLM,"Software\Microsoft\Internet Explorer\Main","Enable_Disk_Cache",2,"yes"
+HKLM,"Software\Microsoft\Internet Explorer\Main","Cache_Percent_of_Disk",3,0A,00,00,00
+HKLM,"Software\Microsoft\Internet Explorer\Main","Delete_Temp_Files_On_Exit",2,"yes"
+
+;   Miscellaneous IE Settings
+HKLM,"Software\Microsoft\Internet Explorer\Main","Local Page",0,"%11%\blank.htm"
+HKLM,"Software\Microsoft\Internet Explorer\Main","Anchor_Visitation_Horizon",3,01,00,00,00
+HKLM,"Software\Microsoft\Internet Explorer\Main","Use_Async_DNS",2,"yes"
+HKLM,"Software\Microsoft\Internet Explorer\Main","Placeholder_Width",3,1A,00,00,00
+HKLM,"Software\Microsoft\Internet Explorer\Main","Placeholder_Height",3,1A,00,00,00
+HKLM,"Software\Microsoft\Internet Explorer\Styles","Count_Style_Sheets",3,05,00,00,00
+
+HKLM,"System\currentControlSet\Services\Winsock\Autodial","AutodialDllName32",2,"wininet.dll"
+HKLM,"System\currentControlSet\Services\Winsock\Autodial","AutodialFcnName32",2,"InternetAutodialCallback"
+
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Last Update\IEXPLOREV4","CurrentVerTimestamp",0,"Sun, 21 April 1996 01:00:00 GMT"
+HKLM,"Software\Microsoft\Windows\CurrentVersion","WallPaperDir",2,"%25%\Web\%LWallpaper%"
+
+;   URL Mappings
+HKLM,"Software\Microsoft\Windows\CurrentVersion\URL\DefaultPrefix",,2,"http://"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\URL\Prefixes","ftp",2,"ftp://"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\URL\Prefixes","gopher",2,"gopher://"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\URL\Prefixes","home",2,"http://"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\URL\Prefixes","mosaic",2,"http://"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\URL\Prefixes","www",2,"http://"
+
+;   MSNSSPC/WinSSPI Reg Entries
+HKLM,"Software\Microsoft\Internet Explorer\Security\MSN","Flags",1,0A,00,00,00
+HKLM,"Software\Microsoft\Internet Explorer\Security\NTLM","Flags",1,08,00,00,00
+HKLM,"Software\Microsoft\Internet Explorer\Security\DPA","Flags",1,1A,00,00,00
+
+;   MIME and FILE Mappings
+HKCR,"exefile","EditFlags",3,D8,07,00,00
+
+; Auto Config stuff (jsproxy.dll)
+HKCR,"AutoProxyTypes"
+HKCR,"AutoProxyTypes\Application/x-internet-signup","Default",1,00,00,00,00
+HKCR,"AutoProxyTypes\Application/x-internet-signup","DllFile",0,"%11%\iedkcs32.dll"
+HKCR,"AutoProxyTypes\Application/x-internet-signup","FileExtensions",,".ins"
+HKCR,"AutoProxyTypes\Application/x-ns-proxy-autoconfig","Default",1,01,00,00,00
+HKCR,"AutoProxyTypes\Application/x-ns-proxy-autoconfig","DllFile",0,"%11%\jsproxy.dll"
+HKCR,"AutoProxyTypes\Application/x-ns-proxy-autoconfig","FileExtensions",,".pac;.jvs;.js"
+HKCR,"AutoProxyTypes\application/x-ns-proxy-autoconfig","Flags",1,01,00,00,00
+
+;   MS Download (*.exe, *.dll)
+HKCR,".exe","Content Type",2,"application/x-msdownload"
+HKCR,".dll","Content Type",2,"application/x-msdownload"
+
+;   TIFF Files (*.tif, *.tiff)
+HKCR,".tiff","Content Type",2,"image/tiff"
+HKCR,".tif","Content Type",2,"image/tiff"
+HKCR,"MIME\Database\Content Type\image/tiff","Extension",2,".tiff"
+
+; PictureIt Files                                                             °
+HKCR,"MIME\Database\Content Type\application/x-mix-transfer","Extension",2,".nix"
+HKCR,"MIME\Database\Content Type\application/x-mix-transfer","CLSID",2,"{10000000-0000-0000-0000-000000000001}"
+
+;   Other Formats (Compressed, UNIX formats)
+HKCR,".tar","Content Type",,"application/x-tar"
+HKCR,"MIME\Database\Content Type\application/x-tar","Extension",,".tar"
+HKCR,".tgz","Content Type",,"application/x-compressed"
+HKCR,"MIME\Database\Content Type\application/x-compressed","Extension",,".tgz"
+HKCR,".man","Content Type",,"application/x-troff-man"
+HKCR,"MIME\Database\Content Type\application/x-troff-man","Extension",,".man"
+HKCR,".latex","Content Type",,"application/x-latex"
+HKCR,"MIME\Database\Content Type\application/x-latex","Extension",,".latex"
+HKCR,".ps","Content Type",,"application/postscript"
+HKCR,".eps","Content Type",,"application/postscript"
+HKCR,".ai","Content Type",,"application/postscript"
+HKCR,"MIME\Database\Content Type\application/postscript","Extension",,".ps"
+HKCR,".sit","Content Type",,"application/x-stuffit"
+HKCR,"MIME\Database\Content Type\application/x-stuffit","Extension",,".sit"
+HKCR,".hqx","Content Type",,"application/mac-binhex40"
+HKCR,"MIME\Database\Content Type\application/mac-binhex40","Extension",,".hqx"
+HKCR,".fif","Content Type",,"application/fractals"
+HKCR,"MIME\Database\Content Type\application/fractals","Extension",,".fif"
+HKCR,".zip","Content Type",,"application/x-zip-compressed"
+HKCR,"MIME\Database\Content Type\application/x-zip-compressed","Extension",,".zip"
+HKCR,".gz","Content Type",,"application/x-gzip"
+HKCR,"MIME\Database\Content Type\application/x-gzip","Extension",,".gz"
+HKCR,".z","Content Type",,"application/x-compress"
+HKCR,"MIME\Database\Content Type\application/x-compress","Extension",,".z"
+
+; AVI File
+HKLM,"Software\Classes\CLSID\{00022602-0000-0000-C000-000000000046}\Implemented Categories\{7DD95801-9882-11CF-9FA9-00AA006C42C4}","",2,""
+HKLM,"Software\Classes\CLSID\{00022602-0000-0000-C000-000000000046}\Implemented Categories\{7DD95802-9882-11CF-9FA9-00AA006C42C4}","",2,""
+
+; MIDI File
+HKLM,"Software\Classes\CLSID\{00022603-0000-0000-C000-000000000046}\Implemented Categories\{7DD95801-9882-11CF-9FA9-00AA006C42C4}","",2,""
+HKLM,"Software\Classes\CLSID\{00022603-0000-0000-C000-000000000046}\Implemented Categories\{7DD95802-9882-11CF-9FA9-00AA006C42C4}","",2,""
+
+; WAV File
+HKLM,"Software\Classes\CLSID\{00020C01-0000-0000-C000-000000000046}\Implemented Categories\{7DD95801-9882-11CF-9FA9-00AA006C42C4}","",2,""
+HKLM,"Software\Classes\CLSID\{00020C01-0000-0000-C000-000000000046}\Implemented Categories\{7DD95802-9882-11CF-9FA9-00AA006C42C4}","",2,""
+
+; CLSIDs for Embed Formats.
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.dcr",,2,"clsid:166B1BCA-3F9C-11CF-8075-444553540000"
+HKLM,"Software\Microsoft\Internet Explorer\EmbedExtnToClsidMappings\.dir",,2,"clsid:166B1BCA-3F9C-11CF-8075-444553540000"
+
+[Sweeper.AddReg]
+;       International CodePages
+
+HKLM,"System\CurrentControlSet\control\Nls\CodePage","20866",,"cp_20866.nls"
+HKLM,"System\CurrentControlSet\control\Nls\CodePage","28592",,"cp_28592.nls"
+HKLM,"System\CurrentControlSet\control\Nls\CodePage","28595",,"cp_28595.nls"
+HKLM,"System\CurrentControlSet\control\Nls\CodePage","28591",,"cp_28591.nls"                                    
+HKLM,"System\CurrentControlSet\control\Nls\CodePage","28597",,"cp_28597.nls"
+
+HKLM,"Software\Microsoft\Plus!\Setup","COOL.DLL",2,"1"
+
+[Shell.BrowserReg]
+;NT5 only
+
+[Token.Reg]
+;NT5 only
+
+[TextConverter.AddReg]
+HKLM,"Software\Microsoft\Shared Tools\Text Converters\Export\HTML","Extensions",2,"%TextCnv_Exp_Ext%"
+HKLM,"Software\Microsoft\Shared Tools\Text Converters\Export\HTML","Name",2,"%TextCnv_Exp_Name%"
+
+HKLM,"Software\Microsoft\Shared Tools\Text Converters\Export\HTML","Path",0,"%28742%\TextConv\html32.cnv"
+
+HKLM,"Software\Microsoft\Shared Tools\Text Converters\Import\HTML","Extensions",2,"%TextCnv_Imp_Ext%"
+HKLM,"Software\Microsoft\Shared Tools\Text Converters\Import\HTML","Name",2,"%TextCnv_Imp_Name%"
+
+HKLM,"Software\Microsoft\Shared Tools\Text Converters\Import\HTML","Path",0,"%28742%\TextConv\html32.cnv"
+
+HKLM,"Software\Microsoft\Shared Tools\HTML\Clients","Name",2,"HTML Document"
+
+; Do not remove the following section. It is not called during base OS install,
+; but the section is called directly from external sources post install. (W98 & NT5)
+
+[Channel]
+0409=chlen_us.inf,chlen_us.cab
+
+;========================
+;   Base DelReg
+;========================
+
+[Base.DelReg]
+HKLM,"Software\Microsoft\Active Setup\JITInfo\5"
+HKLM,"Software\Microsoft\Internet Explorer\Help_Menu_URLs","3"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings","MinorVersion"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{89820200-ECBD-11cf-8B85-00AA005B4383}","QFEVersion"
+HKLM,"Software\Microsoft\Internet Explorer\MediaTypeClass\{00000000-0000-0000-0000-000000000000}","audio/wav"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\IE3 SecurityLnkUpdate"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\InternetExplorer"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\IE40"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\IE40RemovBak"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\IE4Shell"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings","User Agent"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","UserDataUninstall"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","BrowserWebCheck"
+;powertoys "find on the internet"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Explorer\FindExtensions\{97E2C371-FDDD-11CF-807F-02608C8D98DF}"
+HKCR,"CLSID\{97E2C371-FDDD-11CF-807F-02608C8D98DF}"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings\User Agent\Post Platform","DigExt"
+
+;========================
+;      Base UpdateIni
+;========================
+
+[Base.StartMenu.UpdateIni]
+[Shell.AddIni]
+system.ini,boot,,"shell=Explorer.exe"
+
+;Windows 98 Internet Explorer Strings
+[Strings]
+;Localizable
+ASETUP_LOCALE              = "en"
+ASETUP_BASE_DESC           = "Internet Explorer 5"
+ASETUP_SHELL_DESC          = "Windows Desktop Update"
+ASETUP_ADVAUTH_DESC        = "Advanced Authoring"
+ASETUP_AOLSUPP_DESC        = "AOL Support Files"
+ASETUP_DAJAVA_DESC         = "DirectAnimation Java Classes"
+ASETUP_DDRAWEX_DESC        = "DirectDrawEx"
+ASETUP_EXTRAPK_DESC        = "Browsing Enhancements"
+ASETUP_FONTCORE_DESC       = "Internet Explorer Core Fonts"
+ASETUP_GSETUP_DESC         = "Internet Explorer Setup Tools"
+ASETUP_HELPCONT_DESC       = "Internet Explorer Help"
+ASETUP_HTMLHELP_DESC       = "HTML Help"
+ASETUP_MSNAUTH_DESC        = "MSN Site Access"
+ASETUP_MSTASK_DESC         = "Task Scheduler"
+ASETUP_OFFLINE_DESC        = "Offline Browsing Pack"
+ASETUP_TRIDATA_DESC        = "Dynamic HTML Data Binding"
+ASETUP_TRIJAVA_DESC        = "Dynamic HTML Data Binding for Java"
+ASETUP_USP10_DESC          = "Uniscribe"
+ASETUP_VBSCRIPT_DESC       = "Visual Basic Scripting Support"
+ASETUP_WEBFLDRS_DESC       = "Web Folders"
+ASETUP_DIRECTX_DESC        = "DirectX"
+ASETUP_BRANDING_DESC       = "Browser Customizations"
+ASETUP_CLEANINST_DESC      = "Clean Install Links"
+JIT_DL_LOCAL               = "EN"
+
+TextCnv_Imp_Name           = "HTML Document"
+TextCnv_Imp_Ext            = "htm html htx otm"
+TextCnv_Exp_Name           = "HTML Document"
+TextCnv_Exp_Ext            = "htm html htx"
+
+ProgramF                   = "Progra~1"
+MSIE4                      = "Intern~1"
+SharedTools                = "Common~1\Micros~1"
+TextConverter              = "Common~1\Micros~1\TextConv"
+Cursors                    = "Cursors"
+Wallpaper                  = "Wallpa~1"
+
+LProgramF                  = "Program Files"
+LMSIE4                     = "Internet Explorer"
+LWallpaper                 = "Wallpaper"
+Accessories                = "Accessories"
+UNINSTALLINFO              = "Uninstall Information"
+
+LFN_ACTSAVER_NAME          = "Channel Screen Saver.SCR"
+LFN_DESKTOP_NAME           = "Show Desktop.scf"
+LFN_CHANNEL_NAME           = "View Channels.scf"
+
+;Localizable
+CACHE_DIR                  = "Temporary Internet Files"
+
+; ClassIDs
+CLSID_IE_App               = "{0002DF01-0000-0000-C000-000000000046}"
+CLSID_IE_TypeLib           = "{EAB22AC0-30C1-11CF-A7EB-0000C05BAE0B}"
+CLSID_URLMON               = "{79eac9f1-baf9-11ce-8c82-00aa004ba90b}"
+CLSID_IPersistMoniker      = "{79eac9c9-baf9-11ce-8c82-00aa004ba90b}"
+CLSID_HLinkPSFactory       = "{79eac9c0-baf9-11ce-8c82-00aa004ba90b}"
+CLSID_IBindStatusCallback  = "{79eac9c1-baf9-11ce-8c82-00aa004ba90b}"
+CLSID_IHlinkSite           = "{79eac9c2-baf9-11ce-8c82-00aa004ba90b}"
+CLSID_IHlink               = "{79eac9c3-baf9-11ce-8c82-00aa004ba90b}"
+CLSID_IHlinkSource         = "{79eac9c4-baf9-11ce-8c82-00aa004ba90b}"
+CLSID_IHlinkFrame          = "{79eac9c5-baf9-11ce-8c82-00aa004ba90b}"
+CLSID_IEnumHLINKITEM       = "{79eac9c6-baf9-11ce-8c82-00aa004ba90b}"
+CLSID_IHlinkBrowseContext  = "{79eac9c7-baf9-11ce-8c82-00aa004ba90b}"
+CLSID_IHlinkHistory        = "{79eac9c8-baf9-11ce-8c82-00aa004ba90b}"
+CLSID_IFile                = "{79eac9ca-baf9-11ce-8c82-00aa004ba90b}"
+CLSID_DesktopIcon          = "{FBF23B42-E3F0-101B-8488-00AA003E56F8}"
+CLSID_NewsShortcut         = "{FBF23B40-E3F0-101B-8488-00AA003E56F8}"
+CLSID_URL_DLL              = "{FBF23B41-E3F0-101B-8488-00AA003E56F8}"
+CLSID_IESHELL              = "{89820200-ECBD-11cf-8B85-00AA005B4395}"
+CLSID_UrlmonIBindHost      = "{FC4801A1-2BA9-11cf-A229-00AA003D7352}"
+CLSID_ADVAUTH              = "{4278c270-a269-11d1-b5bf-0000f8051515}"
+CLSID_AOLSUPP              = "{47f67d00-9e55-11d1-baef-00c04fc2d130}"
+CLSID_DAJAVA               = "{4f216970-c90c-11d1-b5c7-0000f8051515}"
+CLSID_DDRAWEX              = "{44BBA855-CC51-11CF-AAFA-00AA00B6015F}"
+CLSID_EXTRAPK              = "{630b1da0-b465-11d1-9948-00c04f98bbc9}"
+CLSID_FONTCORE             = "{C9E9A340-D1F1-11D0-821E-444553540600}"
+CLSID_GSETUP               = "{5fd399c0-a70a-11d1-9948-00c04f98bbc9}"
+CLSID_HELPCONT             = "{45ea75a0-a269-11d1-b5bf-0000f8051515}"
+CLSID_HTMLHELP             = "{de5aed00-a4bf-11d1-9948-00c04f98bbc9}"
+CLSID_MSNAUTH              = "{6fab99d0-bab8-11d1-994a-00c04f98bbc9}"
+CLSID_MSTASK               = "{CC2A9BA0-3BDD-11D0-821E-444553540000}"
+CLSID_OFFLINE              = "{3af36230-a269-11d1-b5bf-0000f8051515}"
+CLSID_TRIDATA              = "{9381D8F2-0288-11D0-9501-00AA00B911A5}"
+CLSID_TRIJAVA              = "{36f8ec70-c29a-11d1-b5c7-0000f8051515}"
+CLSID_USP10                = "{3bf42070-b3b1-11d1-b5c5-0000f8051515}"
+CLSID_VBSCRIPT             = "{4f645220-306d-11d2-995d-00c04f98bbc9}"
+CLSID_WEBFLDRS             = "{73fa19d0-2d75-11d2-995d-00c04f98bbc9}"
+CLSID_DIRECTX              = "{44BBA855-CC51-11CF-AAFA-00AA00B6015D}"
+CLSID_BRANDING             = ">{60B49E34-C7CC-11D0-8953-00A0C90347FF}MICROS"
+CLSID_CLEANINST            = ">{c566bfe0-75f2-11d3-9060-00c04f98bbc9}"
+
+; OEM Customizable
+START_PAGE                 = "http://www.msn.com"
+PLUGIN_PAGE                = "http://activex.microsoft.com/controls/find.asp?ext=%s&mime=%s"
+SEARCH_PAGE_URL            = "http://www.microsoft.com/isapi/redir.dll?prd=ie&ar=iesearch"
+
+; Start Menu IE Strings
+MSIEXPLORE_PROGGROUP       = "Internet"
+MSIEXPLORE_DESC            = "Internet Explorer"
+MSINETWIZ_DESC             = "Internet Setup Wizard"
+
+; Directory Names
+HISTORY_DIR                = "History"
+
+; Active X Gallery
+ACTIVEX_GALLERY            = "Microsoft ActiveX Gallery"
+
+; Desktop Icon Name
+THENET                     = "Internet Explorer"
+
+; File Type Association Dialog
+CERT_DESC                  = "Internet Security Certificate"
+
+; Scripting Support
+DESC_DOTWSH         = "Windows Script Host Settings File"
+DESC_DOTVBS         = "VBScript File"
+DESC_DOTVBE         = "VBScript Encoded File"
+DESC_DOTJS          = "JScript File"
+DESC_DOTJSE         = "JScript Encoded File"
+DESC_DOTWSF         = "Windows Script File"
+DESC_WSHEXT         = "Shell extensions for Windows Script Host"
+
+MENU_OPEN           = "&Open"
+MENU_CONOPEN        = "Open &with Command Prompt"
+MENU_DOSOPEN        = "Open &with MS-DOS Prompt"
+MENU_EDIT           = "&Edit"
+MENU_PRINT          = "&Print"
+
+; Unlocalizable Scripting strings
+REG_WSH             = "Software\Microsoft\Windows Script Host"
+REG_APPROVE         = "Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Approved"
+CLSID_WSHEXT        = "{60254CA5-953B-11CF-8C96-00AA00B8708C}"
+

@@ -1,0 +1,284 @@
+*PPD-Adobe: "4.1"
+*% GCELT6_2.spd: Simplified form of GCELT6_2.ppd
+*LanguageEncoding: ISOLatin1
+*PCFileName: "GCELT6_2.PPD"
+*Product: "(Elite 600)"
+*PSVersion: "(2010.113) 2"
+*ModelName: "GCC Elite 600"
+*NickName: "GCC Elite 600 v1.1"
+*ShortNickName: "GCC Elite 600 v1.1"
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *Option1/Memory Configuration: PickOne
+*DefaultOption1: None
+*Option1 None/Standard 4 MB: ""
+*Option1 6Meg/Upgrade to 6 MB: ""
+*Option1 8Meg/Upgrade to 8 MB: ""
+*Option1 12Meg/Upgrade to 12 MB: ""
+*Option1 20Meg/Upgrade to 20 MB: ""
+*CloseUI: *Option1
+*OpenUI *Option2/Lower Paper Tray (250-500): Boolean
+*DefaultOption2: False
+*Option2 True/Installed: ""
+*Option2 False/Not Installed: ""
+*CloseUI: *Option2
+*OpenUI *Option3/Multi-Purpose Feeder: Boolean
+*DefaultOption3: True
+*Option3 True/Installed: ""
+*Option3 False/Not Installed: ""
+*CloseUI: *Option3
+*CloseGroup: InstallableOptions
+*UIConstraints: *Option1 None *VMOption
+*UIConstraints: *Option1 6Meg *VMOption None
+*UIConstraints: *Option1 6Meg *VMOption 8Meg
+*UIConstraints: *Option1 6Meg *VMOption 12Meg
+*UIConstraints: *Option1 6Meg *VMOption 20Meg
+*UIConstraints: *Option1 8Meg *VMOption None
+*UIConstraints: *Option1 8Meg *VMOption 6Meg
+*UIConstraints: *Option1 8Meg *VMOption 12Meg
+*UIConstraints: *Option1 8Meg *VMOption 20Meg
+*UIConstraints: *Option1 12Meg *VMOption None
+*UIConstraints: *Option1 12Meg *VMOption 6Meg
+*UIConstraints: *Option1 12Meg *VMOption 8Meg
+*UIConstraints: *Option1 12Meg *VMOption 20Meg
+*UIConstraints: *Option1 20Meg *VMOption None
+*UIConstraints: *Option1 20Meg *VMOption 6Meg
+*UIConstraints: *Option1 20Meg *VMOption 8Meg
+*UIConstraints: *Option1 20Meg *VMOption 12Meg
+*UIConstraints: *Option2 False *InputSlot Lower
+*UIConstraints: *Option2 False *TraySwitch True
+*UIConstraints: *Option3 False *InputSlot MPF
+*LanguageLevel: "2"
+*Protocols: BCP
+*FreeVM: "1279860"
+*VMOption None/Standard 4 MB: "1279860"
+*VMOption 6Meg/Upgrade to 6 MB: "2570484"
+*VMOption 8Meg/Upgrade to 8 MB: "3968244"
+*VMOption 12Meg/Upgrade to 12 MB: "6781300"
+*VMOption 20Meg/Upgrade to 20 MB: "9581860"
+*TTRasterizer: Type42
+*ColorDevice: False
+*Password: "()"
+*ExitServer: "
+   count 0 eq
+   { false } { true exch startjob } ifelse
+   not { (WARNING: Cannot modify initial VM.) =
+         (Missing or invalid password.) =
+         (Please contact the author of this software.) = flush quit
+       } if"
+*End
+*OpenUI *Resolution: PickOne
+*OrderDependency: 10 AnySetup *Resolution
+*DefaultResolution: 600dpi
+*Resolution 300dpi: "<< /HWResolution [300 300] >> setpagedevice"
+*Resolution 600dpi: "<< /HWResolution [600 600] >> setpagedevice"
+*?Resolution: "
+  save
+   currentpagedevice /HWResolution get
+   0 get
+   (          ) cvs print (dpi) = flush
+  restore"
+*End
+*CloseUI: *Resolution
+*ScreenFreq: "85.0"
+*ScreenAngle: "45.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Unknown
+*PageSize Letter/US Letter: "letter"
+*PageSize Legal/US Legal: "legal"
+*PageSize Statement/US Statement: "statement"
+*PageSize Executive/US Executive: "executivepage"
+*PageSize Postcard: "postcard"
+*PageSize A4: "a4"
+*PageSize A5: "a5"
+*PageSize B5: "b5"
+*PageSize LetterSmall/US Letter (Small): "lettersmall"
+*PageSize LegalSmall/US Legal (Small):  "legal note"
+*PageSize StatementSmall/US Statement (Small): "statement note"
+*PageSize ExecutiveSmall/US Executive (Small): "executivepage note"
+*PageSize PostcardSmall/Postcard (Small): "postcard note"
+*PageSize A4Small/A4 (Small): "a4 note"
+*PageSize A5Small/A5 (Small): "a5 note"
+*PageSize B5Small/B5 (Small): "b5 note"
+*PageSize Comm10/Envelope Comm. #10: "com10"
+*PageSize Monarch/Envelope Monarch: "monarch"
+*PageSize DL/Envelope DL: "dl"
+*PageSize C5/Envelope C5: "c5"
+*?PageSize: "
+  save
+   currentpagedevice /PageSize get aload pop
+   2 copy gt {exch} if (Unknown)
+   12 dict
+   dup [612 792] (Letter) put
+   dup [612 1008] (Legal) put
+   dup [396 612] (Statement) put
+   dup [521 756] (Executive) put
+   dup [283 420] (Postcard) put
+   dup [595 842] (A4) put
+   dup [420 595] (A5) put
+   dup [516 729] (B5) put
+   dup [297 684] (Comm10) put
+   dup [279 540] (Monarch) put
+   dup [312 624] (DL) put
+   dup [459 649] (C5) put
+   { exch aload pop 4 index sub abs 5 le exch 5 index sub abs 5 le and
+     {exch pop exit} {pop} ifelse
+   } bind forall = flush pop pop
+  restore"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Unknown
+*PageRegion Letter/US Letter: "letter"
+*PageRegion Legal/US Legal: "legal"
+*PageRegion Statement/US Statement: "statement"
+*PageRegion Executive/US Executive: "executivepage"
+*PageRegion Postcard: "postcard"
+*PageRegion A4: "a4"
+*PageRegion A5: "a5"
+*PageRegion B5: "b5"
+*PageRegion LetterSmall/US Letter (Small): "lettersmall"
+*PageRegion LegalSmall/US Legal (Small):  "legal note"
+*PageRegion StatementSmall/US Statement (Small): "statement note"
+*PageRegion ExecutiveSmall/US Executive (Small): "executivepage note"
+*PageRegion PostcardSmall/Postcard (Small): "postcard note"
+*PageRegion A4Small/A4 (Small): "a4 note"
+*PageRegion A5Small/A5 (Small): "a5 note"
+*PageRegion B5Small/B5 (Small): "b5 note"
+*PageRegion Comm10/Envelope Comm. #10: "com10"
+*PageRegion Monarch/Envelope Monarch: "monarch"
+*PageRegion DL/Envelope DL: "dl"
+*PageRegion C5/Envelope C5: "c5"
+*CloseUI: *PageRegion
+*DefaultImageableArea: Unknown
+*ImageableArea Letter/US Letter: "0.0 0.12 611.88 792.0"
+*ImageableArea Legal/US Legal: "0.0 0.12 611.88 1008.0"
+*ImageableArea Statement/US Statement: "0.0 0.0 395.88 611.88"
+*ImageableArea Executive/US Executive: "0.0 0.12 521.88 756.0"
+*ImageableArea Postcard: "0.0 0.12 282.84 420.0"
+*ImageableArea A4: "0.0 0.12 594.84 842.04"
+*ImageableArea A5: "0.0 0.12 419.88 594.96"
+*ImageableArea B5: "0.0 0.12 515.88 729.0"
+*ImageableArea LetterSmall/US Letter (Small): "24.96 25.08 586.8 766.92"
+*ImageableArea LegalSmall/US Legal (Small): "24.96 25.08 586.8 982.92"
+*ImageableArea StatementSmall/US Statement (Small): "24.96 24.96 370.8 586.8"
+*ImageableArea ExecutiveSmall/US Executive (Small): "24.96 25.08 496.8 730.92"
+*ImageableArea PostcardSmall/Postcard (Small): "24.96 25.08 257.88 394.92"
+*ImageableArea A4Small/A4 (Small): "24.96 25.08 569.88 816.96"
+*ImageableArea A5Small/A5 (Small): "24.96 25.08 394.8 570.0"
+*ImageableArea B5Small/B5 (Small): "24.96 25.08 490.8 703.92"
+*ImageableArea Comm10/Envelope Comm. #10: "0.0 0.12 296.88 684.0"
+*ImageableArea Monarch/Envelope Monarch: "0.0 0.12 278.88 540.0"
+*ImageableArea DL/Envelope DL: "0.0 0.12 311.88 624.0"
+*ImageableArea C5/Envelope C5: "0.0 0.12 458.88 648.96"
+*?ImageableArea: "
+  save
+   /cvp { (                ) cvs print ( ) print } bind def
+   /upperright {10000 mul floor 10000 div} bind def
+   /lowerleft {10000 mul ceiling 10000 div} bind def
+   newpath clippath pathbbox
+   4 -2 roll exch 2 {lowerleft cvp} repeat
+   exch 2 {upperright cvp} repeat flush
+  restore"
+*End
+*DefaultPaperDimension: Unknown
+*PaperDimension Letter/US Letter: "612 792"
+*PaperDimension Legal/US Legal: "612 1008"
+*PaperDimension Statement/US Statement: "396 612"
+*PaperDimension Executive/US Executive: "522 756"
+*PaperDimension Postcard: "283 420"
+*PaperDimension A4: "595 842"
+*PaperDimension A5: "420 595"
+*PaperDimension B5: "516 729"
+*PaperDimension LetterSmall/US Letter (Small): "612 792"
+*PaperDimension LegalSmall/US Legal (Small): "612 1008"
+*PaperDimension StatementSmall/US Statement (Small): "396 612"
+*PaperDimension ExecutiveSmall/US Executive (Small): "522 756"
+*PaperDimension PostcardSmall/Postcard (Small): "283 420"
+*PaperDimension A4Small/A4 (Small): "595 842"
+*PaperDimension A5Small/A5 (Small): "420 595"
+*PaperDimension B5Small/B5 (Small): "516 729"
+*PaperDimension Comm10/Envelope Comm. #10: "297 684"
+*PaperDimension Monarch/Envelope Monarch: "279 540"
+*PaperDimension DL/Envelope DL: "312 624"
+*PaperDimension C5/Envelope C5: "459 649"
+*RequiresPageRegion All: True
+*OpenUI *InputSlot/Paper Source: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Upper
+*InputSlot Upper/Upper Tray: "0 statusdict /setpapertray get exec"
+*InputSlot Lower/Lower Tray: "1 statusdict /setpapertray get exec"
+*InputSlot MPF/Multi-Purpose: "2 statusdict /setpapertray get exec"
+*?InputSlot: "
+  save
+   3 dict
+   dup /0 (Upper) put
+   dup /1 (Lower) put
+   dup /2 (MPF) put
+   statusdict /papertray get exec (  ) cvs cvn
+   get = flush
+  restore"
+*End
+*CloseUI: *InputSlot
+*DefaultOutputBin: OnlyOne
+*OpenUI *ManualFeed/Manual Feed: Boolean
+*OrderDependency: 20 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*ManualFeed True: "statusdict /manualfeed true put"
+*ManualFeed False: "statusdict /manualfeed false put"
+*?ManualFeed: "
+  save
+   statusdict /manualfeed get
+   {(True)} {(False)} ifelse = flush
+  restore"
+*End
+*CloseUI: *ManualFeed
+*OpenUI *TraySwitch/Paper Reserve: Boolean
+*OrderDependency: 50 AnySetup *TraySwitch
+*DefaultTraySwitch: True
+*TraySwitch True/Enabled: "true statusdict /settrayswitch get exec"
+*TraySwitch False/Disabled: "false statusdict /settrayswitch get exec"
+*?TraySwitch: "
+  save
+   statusdict /trayswitch get exec
+   {(True)} {(False)} ifelse = flush
+  restore"
+*End
+*CloseUI: *TraySwitch
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(002)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(002)" Standard ROM
+*Font AvantGarde-Demi: Standard "(002)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(002)" Standard ROM
+*Font Bookman-Demi: Standard "(002)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(002)" Standard ROM
+*Font Bookman-Light: Standard "(002)" Standard ROM
+*Font Bookman-LightItalic: Standard "(002)" Standard ROM
+*Font Courier: Standard "(002)" Standard ROM
+*Font Courier-Bold: Standard "(002)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002)" Standard ROM
+*Font Courier-Oblique: Standard "(002)" Standard ROM
+*Font Helvetica: Standard "(002)" Standard ROM
+*Font Helvetica-Bold: Standard "(002)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(002)" Standard ROM
+*Font Helvetica-Narrow: Standard "(002)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(002)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(002)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(002)" Standard ROM
+*Font Helvetica-Oblique: Standard "(002)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(002)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(002)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(002)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(002)" Standard ROM
+*Font Palatino-Bold: Standard "(002)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(002)" Standard ROM
+*Font Palatino-Italic: Standard "(002)" Standard ROM
+*Font Palatino-Roman: Standard "(002)" Standard ROM
+*Font Symbol: Special "(002)" Special ROM
+*Font Times-Bold: Standard "(002)" Standard ROM
+*Font Times-BoldItalic: Standard "(002)" Standard ROM
+*Font Times-Italic: Standard "(002)" Standard ROM
+*Font Times-Roman: Standard "(002)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(002)" Standard ROM
+*Font ZapfDingbats: Special "(002)" Special ROM

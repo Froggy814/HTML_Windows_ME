@@ -1,0 +1,57 @@
+[Version]
+Signature="$CHICAGO$"
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Class=MTD
+ClassGUID={4d36e970-e325-11ce-bfc1-08002be10318}
+Provider=%MS%
+DriverVer=03/29/2000
+[ClassInstall]
+AddReg=MTD_Class
+ClassOrder=CLASS_ORDER_STORAGE
+[MTD_Class]
+HKR,,,,%ClassName%
+[Manufacturer]
+%GenMTDDrvs%=GenericMTD
+[GenericMTD]
+%PCMCIA\MTD-0000.DeviceDesc%=SRAM_MTD, PCMCIA\MTD-0000
+%PCMCIA\MTD-B489.DeviceDesc%=FLS1_MTD, PCMCIA\MTD-B489
+%PCMCIA\MTD-BD89.DeviceDesc%=FLS1_MTD, PCMCIA\MTD-BD89
+%PCMCIA\MTD-2A01.DeviceDesc%=FLS1_MTD, PCMCIA\MTD-2A01
+%PCMCIA\MTD-A289.DeviceDesc%=FLS2_MTD, PCMCIA\MTD-A289
+[SRAM_MTD]
+CopyFiles=@SRAMMTD.VXD
+AddReg=SRAM_MTD_Reg
+DriverVer=03/29/2000
+[SRAM_MTD_Reg]
+HKR,,DriverDesc,,"SRAM Memory Technology Driver"
+HKR,,DevLoader,,"PCCARD.VXD"
+HKR,,MTD,,"SRAMMTD.VXD"
+[FLS1_MTD]
+CopyFiles=@FLS1MTD.VXD
+AddReg=FLS1_MTD_Reg
+DriverVer=03/29/2000
+[FLS1_MTD_Reg]
+HKR,,DriverDesc,,"Flash Series 1 Memory Technology Driver"
+HKR,,DevLoader,,"PCCARD.VXD"
+HKR,,MTD,,"FLS1MTD.VXD"
+[FLS2_MTD]
+CopyFiles=@FLS2MTD.VXD
+AddReg=FLS2_MTD_Reg
+DriverVer=03/29/2000
+[FLS2_MTD_Reg]
+HKR,,DriverDesc,,"Flash Series 2 Memory Technology Driver"
+HKR,,DevLoader,,"PCCARD.VXD"
+HKR,,MTD,,"FLS2MTD.VXD"
+[DestinationDirs]
+DefaultDestDir=11               
+[ForceCopy]
+HKR,,NoSetupUI,,1
+[Strings]
+MS="Microsoft"
+ClassName="Memory Technology Drivers (MTDs)"
+GenMTDDrvs="(Standard MTD drivers)"
+PCMCIA\MTD-0000.DeviceDesc = "SRAM Memory Card"
+PCMCIA\MTD-B489.DeviceDesc = "Flash Memory Card (Series 1)"
+PCMCIA\MTD-BD89.DeviceDesc = "Flash Memory Card (Series 1)"
+PCMCIA\MTD-2A01.DeviceDesc = "Flash Memory Card (Series 1)"
+PCMCIA\MTD-A289.DeviceDesc = "Flash Memory Card (Series 2)"

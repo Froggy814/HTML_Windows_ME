@@ -1,0 +1,354 @@
+[Version]
+Signature="$CHICAGO$"
+Class=MEDIA
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+provider=%MSFT%
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+DriverVer=06/08/2000
+[Manufacturer]
+%AZTMfgName%=AztechLabs
+[ControlFlags]
+ExcludeFromSelect = PCI\VEN_122D&DEV_50DC&SUBSYS_0001122D
+ExcludeFromSelect = PCI\VEN_122D&DEV_80DA&SUBSYS_0001122D
+ExcludeFromSelect = PCI\VEN_122D&DEV_50DC
+ExcludeFromSelect = PCI\VEN_102D&DEV_50DC
+[AztechLabs]
+%*AZT2320_AUDIO.DeviceDesc%=WDM_AZT2320,      *AZT0001
+%*AZT2320_AUDIO.DeviceDesc%=WDM_AZT2320,      *AZT1001
+%*AZT2320_AUDIO.DeviceDesc%=WDM_AZT2320,      *AZT1002
+%*AZT2320_AUDIO.DeviceDesc%=WDM_AZT2320,      *AZT1003
+%*AZT2320_AUDIO.DeviceDesc%=WDM_AZT2320,      *AZT1004
+%*AZT2320_AUDIO.DeviceDesc%=WDM_AZT2320,      *AZT1005
+%*AZT2320_AUDIO.DeviceDesc%=WDM_AZT2320,      *AZT1006
+%*AZT2320_AUDIO.DeviceDesc%=WDM_AZT2320,      *AZT1007
+%*AZT2320_AUDIO.DeviceDesc%=WDM_AZT2320,      *AZT1008
+%*AZT2320_AUDIO.DeviceDesc%=WDM_AZT2320,      *AZT1011
+%*AZT2320_AUDIO.DeviceDesc%=WDM_AZT2320,      *AZT1012
+%*AZT2320_AUDIO.DeviceDesc%=WDM_AZT2320,      *AZT1013
+%*AZT2320_AUDIO.DeviceDesc%=WDM_AZT2320,      *AZT1017
+%*AZT2320_AUDIO.DeviceDesc%=WDM_AZT2320,      *AZT1019
+%*MS.MPU401.DeviceDesc%    =MS_MPU401,              *AZT0002
+%*MS.MPU401.DeviceDesc%    =MS_MPU401,              *AZT2001
+%*Aztech_Stub.DeviceDesc% = STUB_DEVICE,            *AZT0000
+%*Aztech_Stub.DeviceDesc% = STUB_DEVICE,            *AZT0500
+%*Aztech_Stub.DeviceDesc% = STUB_DEVICE,            *AZT0504
+%*Aztech_Stub.DeviceDesc% = STUB_DEVICE,            *AZT0005
+%*Aztech_Stub.DeviceDesc% = STUB_DEVICE,            *AZT2000
+%*Aztech_Stub.DeviceDesc% = STUB_DEVICE,            *AZT4000
+%*Aztech_Stub.DeviceDesc% = STUB_DEVICE,            *AZT5001
+[STUB_DEVICE]
+KnownFiles=AZT.KnownFiles
+DriverVer=06/08/2000
+[MS_MPU401]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration, WDMAUDIO.MPU401
+KnownFiles=AZT.KnownFiles
+DriverVer=06/08/2000
+[MS_MPU401.Interfaces]
+AddInterface = %KSCATEGORY_AUDIO%,%KSNAME_UART%,WDM.Interface.UART
+[*AZT2316.Det]
+AddReg=PreCopySection
+[PreCopySection]
+HKR,,NoSetupUI,,1
+[WDM_AZT2316]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration,WDMAUDIO.Registration, WDMAUDIO.FDMA
+LogConfig=AZT2316.LC1,AZT2316.LC2,AZT2316.LC3
+CopyFiles=AZT2316.CopyList
+AddReg=WDM_AZT2316.AddReg, WDM_AZTGUID.AddReg
+UpdateInis=AZT.UpdateInis
+[AZT2316.CopyList]
+[WDM_AZT2316.AddReg]
+HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
+HKR,,Driver,,AZTW2316.SYS
+HKR,,NTMPDriver,,"AZTW2316.sys,sbemul.sys"
+HKR,Drivers,SubClasses,,"wave,midi,mixer"
+HKR,Drivers\wave,,,
+HKR,Drivers\midi,,,
+HKR,Drivers\mixer,,,
+HKR,Drivers\wave\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\wave\wdmaud.drv,Description,,%*AZT2316_AUDIO.DeviceDesc%
+HKR,Drivers\midi\wdmaud.drv,Description,,%*AZT2316_AUDIO.DeviceDesc%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%*AZT2316_AUDIO.DeviceDesc%
+[AZT2316.LC1]
+ConfigPriority=NORMAL
+IOConfig=220-22F
+IOConfig=530-537
+IOConfig=388-38B
+IRQConfig=7,9
+DMAConfig=0
+DMAConfig=1
+[AZT2316.LC2]
+ConfigPriority=NORMAL
+IOConfig=220-22F , 240-24F
+IOConfig=530-537, 604-60B, E80-E87, F40-F47
+IOConfig=388-38B
+IRQConfig=7 , 9 , 10 ,11
+DMAConfig=0, 1, 3
+DMAConfig=0, 1, 3
+[AZT2316.LC3]
+ConfigPriority=NORMAL
+IOConfig=220-22F , 240-24F
+IOConfig=530-537, 604-60B, E80-E87, F40-F47
+IOConfig=388-38B
+IRQConfig=5 , 7 , 9 , 10
+IRQConfig=7 , 9 , 10 ,11
+DMAConfig=0, 1, 3
+DMAConfig=0, 1, 3
+[WDM_AZT2316.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,WDM_AZT.Interface.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,WDM_AZT.Interface.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,WDM_AZT.Interface.Wave
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Topology%,WDM_AZT.Interface.Topology
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_FMSynth%,WDM.Interface.FMSynth
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_FMSynth%,WDM.Interface.FMSynth
+[WDM_AZT2320]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration, WDMAUDIO.FDMA
+CopyFiles=AZT2320.CopyList
+AddReg=WDM_AZT2320.AddReg, WDM_AZTGUID.AddReg
+UpdateInis=AZT.UpdateInis
+KnownFiles=AZT.KnownFiles
+DriverVer=06/08/2000
+[WDM_AZT2320.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,WDM_AZT.Interface.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,WDM_AZT.Interface.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,WDM_AZT.Interface.Wave
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Topology%,WDM_AZT.Interface.Topology
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_FMSynth%,WDM.Interface.FMSynth
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_FMSynth%,WDM.Interface.FMSynth
+[WDM_AZT.Interface.Wave]
+AddReg=WDM_AZT.Interface.Wave.AddReg
+[WDM_AZT.Interface.Topology]
+AddReg=WDM_AZT.Interface.Topo.AddReg
+[WDM_AZT.Interface.Wave.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%WDM_AZT.Wave.szPname%
+[WDM_AZT.Interface.Topo.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%WDM_AZT.Topology.szPname%
+[WDM.Interface.UART]
+AddReg=WDM.Interface.UART.AddReg
+[WDM.Interface.UART.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%WDM.UART.szPname%
+[WDM.Interface.FMSynth]
+AddReg=WDM.Interface.FMSynth.AddReg
+[WDM.Interface.FMSynth.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%WDM.FMSynth.szPname%
+[WDM_AZT2320.AddReg]
+HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
+HKR,,Driver,,AZTW2320.SYS
+HKR,,NTMPDriver,,"AZTW2320.sys,sbemul.sys"
+HKR,Drivers,SubClasses,,"wave,midi,mixer,aux"
+HKR,Drivers\wave\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\aux\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\wave\wdmaud.drv,Description,,%*AZT2320_AUDIO.DeviceDesc%
+HKR,Drivers\midi\wdmaud.drv,Description,,%*AZT2320_AUDIO.DeviceDesc%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%*AZT2320_AUDIO.DeviceDesc%
+HKR,Drivers\aux\wdmaud.drv,Description,,%*AZT2320_AUDIO.DeviceDesc%
+[WDM_AZTGUID.AddReg]
+HKLM,%MediaCategories%\%AZTGUID.Master%,Name,,%AZTPin.Master%
+HKLM,%MediaCategories%\%AZTGUID.Master%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.FMSynth%,Name,,%AZTPin.FMSynth%
+HKLM,%MediaCategories%\%AZTGUID.FMSynth%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.AnalogCD%,Name,,%AZTPin.AnalogCD%
+HKLM,%MediaCategories%\%AZTGUID.AnalogCD%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.LineIn%,Name,,%AZTPin.LineIn%
+HKLM,%MediaCategories%\%AZTGUID.LineIn%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.MicMdmIn%,Name,,%AZTPin.MicMdmIn%
+HKLM,%MediaCategories%\%AZTGUID.MicMdmIn%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.MicBoost%,Name,,%AZTPin.MicBoost%
+HKLM,%MediaCategories%\%AZTGUID.MicBoost%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.WStereo%,Name,,%AZTPin.WStereo%
+HKLM,%MediaCategories%\%AZTGUID.WStereo%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.MicMonitor%,Name,,%AZTPin.MicMonitor%
+HKLM,%MediaCategories%\%AZTGUID.MicMonitor%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.SpeakerOff%,Name,,%AZTPin.SpeakerOff%
+HKLM,%MediaCategories%\%AZTGUID.SpeakerOff%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.ConvRecord%,Name,,%AZTPin.ConvRecord%
+HKLM,%MediaCategories%\%AZTGUID.ConvRecord%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.MixRecord%,Name,,%AZTPin.MixRecord%
+HKLM,%MediaCategories%\%AZTGUID.MixRecord%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.PSTN%,Name,,%AZTPin.PSTN%
+HKLM,%MediaCategories%\%AZTGUID.PSTN%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.Depth3D%,Name,,%AZTPin.Depth3D%
+HKLM,%MediaCategories%\%AZTGUID.Depth3D%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.Radio%,Name,,%AZTPin.Radio%
+HKLM,%MediaCategories%\%AZTGUID.Radio%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.WTSynth%,Name,,%AZTPin.WTSynth%
+HKLM,%MediaCategories%\%AZTGUID.WTSynth%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.WGSynth%,Name,,%AZTPin.WGSynth%
+HKLM,%MediaCategories%\%AZTGUID.WGSynth%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.SWTSynth%,Name,,%AZTPin.SWTSynth%
+HKLM,%MediaCategories%\%AZTGUID.SWTSynth%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%AZTGUID.Videophone%,Name,,%AZTPin.Videophone%
+HKLM,%MediaCategories%\%AZTGUID.Videophone%,Display,1,00,00,00,00
+[DestinationDirs]
+AZT2320.CopyList     = 10,system32\drivers 
+[AZT2320.CopyList]
+aztw2320.sys
+[AZT.UpdateInis]
+system.ini,386Enh,"device=vsglx16.386"
+system.ini,drivers,"wave*=mm16c.drv",,1
+system.ini,drivers,"aux*=mm16c.drv",,1
+system.ini,drivers,"mixer*=mm16c.drv",,1
+system.ini,drivers,"midi*=mm16c.drv",,1
+system.ini,drivers,"wave*=mm16n.drv",,1
+system.ini,drivers,"aux*=mm16n.drv",,1
+system.ini,drivers,"mixer*=mm16n.drv",,1
+system.ini,drivers,"midi*=mm16n.drv",,1
+system.ini,drivers,"wave*=mm16w.drv",,1
+system.ini,drivers,"aux*=mm16w.drv",,1
+system.ini,drivers,"mixer*=mm16w.drv",,1
+system.ini,drivers,"midi*=mm16w.drv",,1
+system.ini,drivers,"midi*=mmopl3.drv",,1
+system.ini,drivers,"midi*=sapi!opl.drv",,1
+system.ini,drivers,"msacm.msadpcm.acm=msadpcm.acm",,
+[AZT.KnownFiles]
+aztw2320.sys.4.10.0.1998 = safe,backup
+aztw2320.sys.4.10.0.2222 = safe,backup
+AZTAUDV.VXD.4.3.0.8 = safe, backup, LoseIVP
+AZTAUDV.VXD.4.3.0 = safe
+AZTMPUV.VXD.4.2.0 = safe
+msmpu401.sys.4.10.0 = safe
+msmpu401.vxd.4.2.0 = safe
+[STUB_DEVICE.NTX86]
+[STUB_DEVICE.NTX86.SERVICES]
+AddService=,0x2
+[MS_MPU401.NTX86]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration, WDMAUDIO.MPU401
+DriverVer=06/08/2000
+[MS_MPU401.NTX86.Services]
+include= wdmaudio.inf
+needs  = wdmaudio.mpu401.services
+[MS_MPU401.NTX86.Interfaces]
+AddInterface = %KSCATEGORY_AUDIO%,%KSNAME_UART%,WDM.Interface.UART
+[WDM_AZT2320.NTX86]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration, WDMAUDIO.FDMA
+CopyFiles=AZT2320.CopyList
+AddReg=WDM_AZT2320.AddReg, WDM_AZTGUID.AddReg
+DriverVer=06/08/2000
+[WDM_AZT2320.NTX86.Services]
+AddService = azt2320, 0x00000002, azt2320_Service_Inst
+[WDM_AZT2320.NTX86.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,WDM_AZT.Interface.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,WDM_AZT.Interface.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,WDM_AZT.Interface.Wave
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Topology%,WDM_AZT.Interface.Topology
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_FMSynth%,WDM.Interface.FMSynth
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_FMSynth%,WDM.Interface.FMSynth
+[azt2320_Service_Inst]
+DisplayName    = %azt2320.SvcDesc%
+ServiceType    = 1                  
+StartType      = 3                  
+ErrorControl   = 1                  
+ServiceBinary  = %10%\system32\drivers\aztw2320.sys
+[Strings]
+MSFT="Microsoft"
+AZTMfgName="Aztech Systems"
+*AZT2320_AUDIO.DeviceDesc="Aztech 2320 Compatible PnP Audio (WDM)"
+*Aztech_Stub.DeviceDesc="Reserved Device"
+WDM_AZT.Wave.szPname="Aztech Audio"
+WDM_AZT.Topology.szPname="Aztech"
+AZTGUID.Master      ="{2AF31CA0-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.FMSynth     ="{2AF31CA1-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AnalogCD    ="{2AF31CA2-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.LineIn      ="{2AF31CA3-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.MicMdmIn    ="{2AF31CA4-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.MicBoost    ="{2AF31CA5-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.WStereo     ="{2AF31CA6-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.MicMonitor  ="{2AF31CA7-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.SpeakerOff  ="{2AF31CA8-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.ConvRecord  ="{2AF31CA9-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.MixRecord   ="{2AF31CAA-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.PSTN        ="{2AF31CAB-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.Depth3D     ="{2AF31CAC-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.Radio       ="{2AF31CAD-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.WTSynth     ="{2AF31CAE-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.WGSynth     ="{2AF31CAF-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.SWTSynth    ="{2AF31CB0-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.Videophone  ="{2AF31CB1-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_Master     ="{2AF31CC0-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_FMSynth    ="{2AF31CC1-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_PcBeep     ="{2AF31CC2-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_ModemIn    ="{2AF31CC3-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_Mic        ="{2AF31CC4-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_Mic20dB    ="{2AF31CC5-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_LineIn     ="{2AF31CC6-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_CD         ="{2AF31CC7-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_Video      ="{2AF31CC8-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_Aux        ="{2AF31CC9-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_MonoMix    ="{2AF31CCA-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_StereoMix  ="{2AF31CCB-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_3DVol      ="{2AF31CCC-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_ModemOut   ="{2AF31CCD-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_3DHiFiMode ="{2AF31CCE-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_MonoOutMic ="{2AF31CCF-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTGUID.AC97_WaveIn     ="{2AF31CD0-3E4B-11d1-B8AF-00C04FBBEE4D}"
+AZTPin.Master       ="Volume Control"
+AZTPin.FMSynth      ="MIDI"
+AZTPin.AnalogCD     ="CD"
+AZTPin.LineIn       ="Line In"
+AZTPin.MicMdmIn     ="Mic (Modem)"
+AZTPin.MicBoost     ="+20dB Gain"
+AZTPin.WStereo      ="Wide Angle Stereo"
+AZTPin.MicMonitor   ="Mic Monitoring"
+AZTPin.SpeakerOff   ="Speaker Off"
+AZTPin.ConvRecord   ="Conv. Record"
+AZTPin.MixRecord    ="Mix-Record"
+AZTPin.PSTN         ="Telephony"
+AZTPin.Depth3D      ="3D Depth"
+AZTPin.Radio        ="Radio"
+AZTPin.WTSynth      ="WT Synth"
+AZTPin.WGSynth      ="WG Synth"
+AZTPin.SWTSynth     ="Soft Synth"
+AZTPin.Videophone   ="Videophone"
+AZTPin.AC97_Master     ="Volume Control"
+AZTPin.AC97_FMSynth    ="MIDI"
+AZTPin.AC97_PcBeep     ="PC Beep"
+AZTPin.AC97_ModemIn    ="Modem In"
+AZTPin.AC97_Mic        ="Microphone"
+AZTPin.AC97_Mic20dB    ="+20dB Gain Mic Playback/Record"
+AZTPin.AC97_LineIn     ="Line In"
+AZTPin.AC97_CD         ="CD Audio"
+AZTPin.AC97_Video      ="Video"
+AZTPin.AC97_Aux        ="Auxiliary"
+AZTPin.AC97_MonoMix    ="Mix Mono"
+AZTPin.AC97_StereoMix  ="Mix Stereo"
+AZTPin.AC97_3DVol      ="3D Control"
+AZTPin.AC97_ModemOut   ="Modem Out"
+AZTPin.AC97_3DHiFiMode ="Enable 3D Hi-Fi (Disable 3D Std)"
+AZTPin.AC97_MonoOutMic ="Enable Mic Out (Disable Mix Out)"
+AZTPin.AC97_WaveIn     ="Recording Control"
+*MS.MPU401.DeviceDesc="Microsoft MPU Audio Driver(WDM)"
+MediaCategories="SYSTEM\CurrentControlSet\Control\MediaCategories"
+WDM_MIDI="WDM-based Device"
+Proxy.CLSID="{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+KSCATEGORY_AUDIO="{6994AD04-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_RENDER="{65E8773E-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_CAPTURE="{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSNAME_Wave="Wave"
+KSNAME_UART="UART"
+KSNAME_FMSynth="FMSynth"
+KSNAME_Topology="Topology"
+KSNAME_Wavetable="Wavetable"
+WDM.UART.szPname="Aztech MPU-401"
+WDM.FMSynth.szPname="Aztech FM Synthesizer"
+azt2320.SvcDesc = "Aztech 2320 Audio Driver (WDM)"

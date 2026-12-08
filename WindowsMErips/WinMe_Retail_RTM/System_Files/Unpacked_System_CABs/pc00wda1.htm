@@ -1,0 +1,2124 @@
+<HTML>
+
+<HEAD>
+<TITLE></TITLE>
+</HEAD>
+
+<STYLE ID='DocStyles'>
+#Title
+	{
+	position:absolute;
+	font-size: 30 px;
+	font-weight: bold;
+	filter:dropshadow(color=#000000,offX=3,offy=3,Positive=true);
+	}
+
+.Text
+	{
+	font-size: 24 px;
+	}
+
+.TextSup
+	{
+	font-size:18 px;
+	}
+
+.Button
+	{
+	Position:absolute;
+	cursor:hand;
+	}
+
+.Radio
+	{
+	cursor:hand;
+	}
+
+.RadioText
+	{
+	}
+
+.QuoteButton
+	{
+	font-weight: bold;
+	}
+
+BODY
+	{
+	font-family: Tahoma;
+	color: #FFFFFF;
+	}
+
+P
+	{
+	margin-top: 0.0 em;
+	margin-bottom: 0.5 em;
+	}
+
+A
+	{
+	color: #C0C000;
+	text-decoration: underline;
+	}
+
+A:hover
+	{
+	color: #FFFF00;
+	}
+</STYLE>
+
+<SCRIPT LANGUAGE="VBScript">
+<!--
+
+	Dim g_fFirstTime
+	Dim g_fNoHardware
+
+	Dim g_curPage
+	Dim g_fontSize
+	Dim g_bgndFile
+	Dim g_xTitle
+	Dim g_yTitle
+
+	Dim g_cxWindow
+	Dim g_cyWindow
+	Dim g_cxMainFrame
+	Dim g_cyMainFrame
+
+	Dim g_xVideoFrame
+	Dim g_yVideoFrame
+	Dim g_cxVideoFrame
+	Dim g_cyVideoFrame
+
+	Dim g_cxVideo
+	Dim g_cyVideo
+	Dim g_cxVideoExtent
+	Dim g_cyVideoExtent
+
+	Dim g_cxText
+	
+	Dim g_sExitBtn
+	Dim g_xExitBtn
+	Dim g_yExitBtn
+
+	Dim g_sBackBtn
+	Dim g_xBackBtn
+	Dim g_yBackBtn
+
+	Dim g_sNextBtn
+	Dim g_xNextBtn
+	Dim g_yNextBtn
+
+	Dim g_sFinishBtn
+	Dim g_xFinishBtn
+	Dim g_yFinishBtn
+
+	Dim g_sGotoBtn
+	Dim g_xGotoBtn
+	Dim g_yGotoBtn
+
+	Dim g_sStartScanBtn
+	Dim g_sStopScanBtn
+	Dim g_xScanBtn
+	Dim g_yScanBtn
+
+	Dim g_sGetNowBtn
+	Dim g_xGetNowBtn
+	Dim g_yGetNowBtn
+
+	Dim g_sRadioBtn
+	Dim g_cxRadioBtn
+	Dim g_cyRadioBtn
+
+	Dim g_xGuideTour
+	Dim g_yGuideTour
+	Dim g_cxGuideTour
+	Dim g_cyGuideTour
+
+	Dim g_styles
+	Dim g_styleTitle
+	Dim g_styleText
+	Dim g_styleTextSup
+	Dim g_styleButton
+
+	Dim g_sRM
+	Dim g_sTM
+	Dim g_sMicrosoft
+	Dim g_sMicrosoftRM
+	Dim g_sProductName
+	Dim g_sWindows
+	Dim g_sWindowsRM
+	Dim g_sStarSight
+	Dim g_sStarSightRM
+	Dim g_sStarSightLink
+
+	Dim g_cPixels
+	g_cPixels = 0
+
+	Dim g_iPageWelcome
+	Dim g_iPageChooseViewingOptions
+	Dim g_iPageScanForChannels
+	Dim g_iPageStarSightOptions
+	Dim g_iPageGetTVListings
+	Dim g_iPageScheduleUpdates
+	Dim g_iPageAssignVideoInputs
+	Dim g_iPageChooseTVAudioSource
+	Dim g_iPageProgramGuideTour
+	Dim g_iPageConfigurationComplete
+
+	Dim g_fDistanceViewingStart
+	Dim g_fNTSCStart
+
+	Dim g_tblAVSources_datapagesize
+
+	Dim g_fNoSSDLoad
+
+	Sub NoSSDLoad
+		g_fNoSSDLoad = TRUE
+	End Sub
+
+	Sub Window_OnResize
+		Dim cPixels
+		Dim cxMainFrame
+		Dim cyMainFrame
+		Dim fChangedLayout
+		Dim sFrameImage
+
+		MainBody.Scroll = "no"
+
+		g_cxWindow = MainBody.offsetWidth
+		g_cyWindow = MainBody.offsetHeight
+		If g_cxWindow >= 1024 And g_cyWindow >= 768 then
+			cxMainFrame = 1024
+			cyMainFrame = 768
+		ElseIf g_cxWindow >= 800 And g_cyWindow >= 600 then
+			cxMainFrame = 800
+			cyMainFrame = 600
+		ElseIf g_cxWindow >= 640 And g_cyWindow >= 480 then
+			cxMainFrame = 640
+			cyMainFrame = 480
+		Else
+			MainBody.Scroll = "yes"
+			cxMainFrame = 640
+			cyMainFrame = 480
+		End If
+
+		cPixels = window.screen.colorDepth
+
+		
+		fChangedLayout = (cxMainFrame <> g_cxMainFrame) _
+			Or (cyMainFrame <> g_cyMainFrame) _
+			Or (g_cPixels <> cPixels)
+
+		if fChangedLayout Then
+
+			g_cxMainFrame = cxMainFrame
+			g_cyMainFrame = cyMainFrame
+			g_cPixels = cPixels
+
+			'=== Set variables for page building
+
+			Select Case g_cxMainFrame
+
+				Case 640:	' 640 X 480
+					
+					g_fontSize = 	20
+					g_bgndFile = 	"pcglbgh1.jpg"
+
+					g_xTitle = 	20
+					g_yTitle =	24
+
+					sFrameImage = "pcglfr01.jpg"
+					g_cxVideoFrame = 6
+					g_cyVideoFrame = 6
+					g_xVideoFrame = 	336
+					g_yVideoFrame = 	31
+					g_cxVideo =	256
+					g_cyVideo =	192
+					g_cxVideoExtent = 	6774
+					g_cyVideoExtent = 	5736
+
+					g_sExitBtn = 	"pcglbtl"
+					g_xExitBtn = 	39
+					g_yExitBtn =	413
+
+					g_sBackBtn = 	"pcglbtj"
+					g_xBackBtn = 	143
+					g_yBackBtn =	413
+
+					g_sNextBtn = 	"pcglbti"
+					g_xNextBtn = 	247
+					g_yNextBtn =	413
+
+					g_sFinishBtn = 	"pcglbtk"
+
+					g_sGotoBtn = 	"pcglbtm"
+					g_xGotoBtn =	503 	
+					g_yGotoBtn =	413
+
+					g_sStartScanBtn = 	"pcglbtn"
+					g_sStopScanBtn = 	"pcglbto"
+
+					g_xScanBtn = 170
+					g_yScanBtn = 364
+
+					g_sGetNowBtn = 	"pcglbtz"
+
+					g_sRadioBtn = 	"pcglbtp"
+					g_cxRadioBtn = 	32
+					g_cyRadioBtn = 	60
+
+					g_xGuideTour = 	19
+					g_yGuideTour	= 	70
+					g_cxGuideTour = 	600
+					g_cyGuideTour = 	320
+
+					cyRegionIDList = 100
+
+					g_tblAVSources_datapagesize = 2
+
+				Case 800:	' 800 X 600
+					
+					g_fontSize = 	24
+
+					g_bgndFile = 	"pcglbgh2.jpg"
+
+					g_xTitle = 	25
+					g_yTitle =	30
+
+					sFrameImage = "pcglfr02.jpg"
+					g_cxVideoFrame = 6
+					g_cyVideoFrame = 6
+					g_xVideoFrame = 422
+					g_yVideoFrame = 21
+					g_cxVideo =	320
+					g_cyVideo =	240
+					g_cxVideoExtent = 	8467
+					g_cyVideoExtent = 	7170
+					
+					g_sExitBtn = 	"pcglbtd"
+					g_xExitBtn = 	49
+					g_yExitBtn =	517
+
+					g_sBackBtn = 	"pcglbtb"
+					g_xBackBtn = 	179
+					g_yBackBtn =	517
+
+					g_sNextBtn = 	"pcglbta"
+					g_xNextBtn = 	309
+					g_yNextBtn =	517
+
+					g_sFinishBtn = 	"pcglbtc"
+
+					g_sGotoBtn = 	"pcglbte"
+					g_xGotoBtn =	629 	
+					g_yGotoBtn =	517
+
+					g_sStartScanBtn = 	"pcglbtf"
+					g_sStopScanBtn = 	"pcglbtg"
+
+					g_xScanBtn = 213
+					g_yScanBtn = 456
+
+					g_sGetNowBtn = 	"pcglbty"
+
+					g_sRadioBtn = 	"pcglbth"
+					g_cxRadioBtn = 	40
+					g_cyRadioBtn = 	75
+					
+					g_xGuideTour = 	24
+					g_yGuideTour	= 	85
+					g_cxGuideTour = 	750
+					g_cyGuideTour = 	400
+
+					cyRegionIDList = 150
+
+					g_tblAVSources_datapagesize = 3
+
+				Case 1024:	' 1024 X 768
+					
+					g_fontSize = 	30
+
+					g_bgndFile = 	"pcglbgh3.jpg"
+
+					g_xTitle = 	32
+					g_yTitle =	38
+
+					sFrameImage = "pcglfr03.jpg"
+					g_cxVideoFrame = 6
+					g_cyVideoFrame = 6
+					g_xVideoFrame =	539
+					g_yVideoFrame =	51
+					g_cxVideo =	408
+					g_cyVideo =	304
+					g_cxVideoExtent = 	10827
+					g_cyVideoExtent = 	9168
+
+					
+					g_sExitBtn = 	"pcglbtt"
+					g_xExitBtn = 	62
+					g_yExitBtn =	661
+
+					g_sBackBtn = 	"pcglbtr"
+					g_xBackBtn = 	229
+					g_yBackBtn =	661
+
+					g_sNextBtn = 	"pcglbtq"
+					g_xNextBtn = 	395
+					g_yNextBtn =	661
+
+					g_sFinishBtn = 	"pcglbts"
+
+					g_sGotoBtn = 	"pcglbtu"
+					g_xGotoBtn =	805 	
+					g_yGotoBtn =	661
+
+					g_sStartScanBtn = 	"pcglbtv"
+					g_sStopScanBtn = 	"pcglbtw"
+
+					g_xScanBtn = 272
+					g_yScanBtn = 583
+
+					g_sGetNowBtn = 	"pcglbt0"
+
+					g_sRadioBtn = 	"pcglbtx"
+					g_cxRadioBtn = 	51
+					g_cyRadioBtn = 	96
+
+					g_xGuideTour = 	31
+					g_yGuideTour	= 	100
+					g_cxGuideTour = 	959
+					g_cyGuideTour = 	500
+
+					cyRegionIDList = 200
+
+					g_tblAVSources_datapagesize = 3
+
+				Case Else:
+
+					' Something went wrong, blame it on someone else
+
+			End Select
+
+			g_cxText =	(g_xVideoFrame - g_cxVideoFrame) - 2*g_xTitle
+
+			g_xFinishBtn = 	g_xNextBtn
+			g_yFinishBtn =	g_yNextBtn
+
+			g_xGetNowBtn = g_xScanBtn
+			g_yGetNowBtn = g_yScanBtn
+
+			' Change the image files first in case the size of
+			' an image is needed in later calculations
+			InitImages()
+
+		End If
+
+		Dim xMainFrame
+		Dim yMainFrame
+
+		xMainFrame = (g_cxWindow - g_cxMainFrame)/2
+		yMainFrame = (g_cyWindow - g_cyMainFrame)/2
+		If (xMainFrame < 0) Or (yMainFrame < 0) Then
+			xMainFrame = 0
+			yMainFrame = 0
+		End If
+
+		MainFrame.style.left = xMainFrame
+		MainFrame.style.top = yMainFrame
+		MainFrame.Style.Width = g_cxMainFrame
+		MainFrame.Style.Height = g_cyMainFrame
+
+		If fChangedLayout Then
+
+			PageElements.style.left = 0
+			PageElements.style.top =  0
+			PageElements.style.width = g_cxMainFrame
+			PageElements.style.height = g_yExitBtn
+
+			g_styleTitle.fontSize = (1.25* g_fontSize) & " px"
+			g_styleTitle.left = g_xTitle
+			g_styleTitle.top = g_yTitle
+			g_styleText.fontSize = g_fontSize & " px"
+			g_styleTextSup.fontSize = (0.75 * g_fontSize) & " px"
+
+			TextBlock1.style.left = g_xTitle
+			TextBlock1.style.top = g_yTitle + 0.75 * g_cyRadioBtn
+			TextBlock1.style.width = g_cxText
+			TextBlock1.style.height = g_yExitBtn - g_yTitle + 0.75 * g_cyRadioBtn
+
+			btnExit.style.left = g_xExitBtn
+			btnExit.style.top = g_yExitBtn
+
+			btnBack.style.left = g_xBackBtn
+			btnBack.style.top = g_yBackBtn
+
+			btnNext.style.left = g_xNextBtn
+			btnNext.style.top = g_yNextBtn
+
+			btnGoto.style.left = g_xGotoBtn
+			btnGoto.style.top = g_yGotoBtn
+
+			btnFinish.style.left = g_xFinishBtn
+			btnFinish.style.top = g_yFinishBtn
+
+			btnStartScan.style.left = g_xScanBtn
+			btnStartScan.style.top = g_yScanBtn
+
+			btnStopScan.style.left = g_xScanBtn
+			btnStopScan.style.top = g_yScanBtn
+
+			btnGetNow.style.left = g_xGetNowBtn
+			btnGetNow.style.top = g_yGetNowBtn
+
+			RightSide.style.left = g_xVideoFrame
+			RightSide.style.top = g_yVideoFrame
+			RightSide.style.width = g_cxVideo + 2*g_cxVideoFrame
+			RightSide.style.height = g_yGotoBtn - g_yVideoFrame
+			'VideoFrame.style.left = g_xVideoFrame
+			'VideoFrame.style.top = g_yVideoFrame
+			'VideoFrame.style.width = g_cxVideo + 2*g_cxVideoFrame
+			'VideoFrame.style.height = g_cyVideo + 2*g_cyVideoFrame
+			VideoFrame.style.left = 0
+			VideoFrame.style.top = 0
+			VideoFrame.style.width = g_cxVideo + 2*g_cxVideoFrame
+			VideoFrame.style.height = g_cyVideo + 2*g_cyVideoFrame
+			VideoFrameImg.src = sFrameImage
+			VideoFrameImg.style.left = 0
+			VideoFrameImg.style.top = 0
+			VideoFrameImg.style.width = g_cxVideo + 2*g_cxVideoFrame
+			VideoFrameImg.style.height = g_cyVideo + 2*g_cyVideoFrame
+
+			InVideoFrame.style.left = g_cxVideoFrame
+			InVideoFrame.style.top = g_cyVideoFrame
+			InVideoFrame.style.width = g_cxVideo
+			InVideoFrame.style.height = g_cyVideo
+			VideoControl.width = g_cxVideo
+			VideoControl.height = g_cyVideo
+
+			SetRadio btnRadio1, btnRadio1.m_state
+			SetRadio btnRadio2, btnRadio2.m_state
+			SetRadio btnDummy3, btnDummy3.m_state
+			SetRadio btnRadio3, btnRadio3.m_state
+			SetRadio btnRadio4, btnRadio4.m_state
+
+			RegionIdList.style.height = cyRegionIDList
+
+			TourStuff.style.left = g_xGuideTour
+			TourStuff.style.top = g_yGuideTour
+			TourStuff.style.width = g_cxGuideTour
+			TourStuff.style.height = g_cyGuideTour
+			imgTour.width = 800*g_cyGuideTour/600
+			imgTour.height = g_cyGuideTour
+
+			divAVSources.style.left = g_xTitle
+			divAVSources.style.top = g_yTitle + 0.75 * g_cyRadioBtn
+			divAVSources.style.width = g_cxMainFrame - 2*g_xTitle
+			divAVSources.style.height = g_yExitBtn - g_yTitle + 0.75 * g_cyRadioBtn
+
+			tblAVSources.datapagesize = g_tblAVSources_datapagesize
+
+		End If
+
+	End Sub
+
+	Sub Window_OnLoad
+		Dim sLastPage
+
+		Set g_styles = document.stylesheets("DocStyles")
+
+		Set g_styleTitle = g_styles.rules(0).style
+		Set g_styleText = g_styles.rules(1).style
+		Set g_styleTextSup = g_styles.rules(2).style
+		Set g_styleButton = g_styles.rules(3).style
+
+		RegionIdList.PostalCodePicker = PostalCodePicker
+
+		g_fDistanceViewingStart = get_DistanceViewing()
+		g_fNTSCStart = get_NTSC()
+
+		g_sRM = "<SUP CLASS='TextSup'>&reg;</SUP>"
+		g_sTM = "<SUP CLASS='TextSup'>&#153;</SUP>"
+
+		g_sMicrosoft = "Microsoft"
+		g_sMicrosoftRM = g_sMicrosoft & g_sRM
+		g_sWindows = "Windows"
+		g_sWindowsRM = g_sWindows & g_sRM
+		g_sProductName = "WebTV" & g_sRM & " for Windows" & g_sRM
+		g_sStarSight = "G-GUIDE"
+		g_sStarSightRM = "<NOBR>" & g_sStarSight & g_sTM & "</NOBR>"
+		sWebsite = "http://broadcast.microsoft.com/epgdata/getdata-winme.htm"
+		g_sStarSightLink = "<A TITLE='Click here to go to the " & g_sMicrosoft & " Web site for FREE local TV listings.' HREF='" & sWebsite & "' TARGET='_blank'><NOBR>" & g_sMicrosoft & " TV Listings</NOBR></A>"
+
+		InitRadio btnRadio1
+		InitRadio btnRadio2
+		InitRadio btnDummy3
+		InitRadio btnRadio3
+		InitRadio btnRadio4
+
+		Window_OnResize()
+
+		g_fNoHardware = (tvviewer.TunableDeviceCount(VideoControl) = 0)
+
+		dsAVSources.Init VideoControl
+
+		cTVAudioSources = 0 'UNDONE
+		'UNDONE: cTVAudioSources = InitList(selTVAudioIn, sAudioPins)
+
+		GotoList.BackColorTop = RGB(12, 51, 49)
+		GotoList.BackColorBottom = RGB(1, 21, 68)
+		GotoList.Caption = "Go to..."
+
+		g_iPageWelcome = GotoList.AddItem("Welcome", 0)
+		g_iPageChooseViewingOptions = GotoList.AddItem("Choose Viewing Options", 0)
+		g_iPageScanForChannels = GotoList.AddItem("Scan For Channels", 0)
+		g_iPageChooseTVAudioSource = GotoList.AddItem("Choose TV Audio Source", 0)
+		If (cTVAudioSources <= 1) Then
+			GotoList.Enabled(g_iPageChooseTVAudioSource) = FALSE
+		End If
+		g_iPageStarSightOptions = GotoList.AddItem("TV Listings", 0)
+		GotoList.Enabled(g_iPageStarSightOptions) = FALSE
+		If (TRUE) Then
+			g_iPageGetTVListings = GotoList.AddItem("Get TV Listings", 0)
+		Else
+			g_iPageGetTVListings = GotoList.AddItem("Get TV Listings", 1)
+		End If
+		g_iPageScheduleUpdates = GotoList.AddItem("Schedule Updates", 1)
+		g_iPageAssignVideoInputs = GotoList.AddItem("Assign Video Inputs", 0)
+		g_iPageProgramGuideTour = GotoList.AddItem("Program Guide Tour", 0)
+		g_iPageConfigurationComplete = GotoList.AddItem("Configuration Complete", 0)
+
+		If (g_fNoHardware) Then
+			GotoList.Enabled(g_iPageChooseViewingOptions) = FALSE
+			GotoList.Enabled(g_iPageScanForChannels) = FALSE
+			GotoList.Enabled(g_iPageStarSightOptions) = FALSE
+			GotoList.Enabled(g_iPageAssignVideoInputs) = FALSE
+			GotoList.Enabled(g_iPageChooseTVAudioSource) = FALSE
+		End If
+		if (g_fNoSSDLoad) Then
+			GotoList.Enabled(g_iPageScheduleUpdates) = FALSE
+		Elseif (SSDLoad.RegionID <= 0) Then
+			GotoList.Enabled(g_iPageScheduleUpdates) = FALSE
+		End If
+
+		iPage = 0
+		sLastPage = tvviewer.SavedState("Config", "LastPage")
+		g_fFirstTime = (sLastPage = "")
+
+		If (g_fFirstTime) Then
+
+			If (g_fNoHardware = FALSE) Then
+				GotoList.Enabled(g_iPageWelcome) = FALSE
+				GotoList.Enabled(g_iPageChooseViewingOptions) = FALSE
+				GotoList.Enabled(g_iPageStarSightOptions) = FALSE
+				GotoList.Enabled(g_iPageScheduleUpdates) = FALSE
+				GotoList.Enabled(g_iPageAssignVideoInputs) = FALSE
+				GotoList.Enabled(g_iPageProgramGuideTour) = FALSE
+				GotoList.Enabled(g_iPageConfigurationComplete) = FALSE
+			End If
+
+			btnExit.style.visibility = "hidden"
+			btnGoto.style.visibility = "hidden"
+		Else
+			iPage = GotoList.IndexOf(sLastPage)
+
+			btnExit.style.visibility = "visible"
+			btnGoto.style.visibility = "visible"
+		End If
+
+		GotoPage iPage
+
+	End Sub
+
+	Sub Window_OnUnload
+		on error resume next
+		dim fAnyPinChanges
+
+		If dsAVSources.AnyChanges Then
+			fAnyPinChanges = dsAVSources.AnyPinChanges
+			dsAVSources.Save
+			If fAnyPinChanges Then
+				VideoControl.Reinit
+			End If
+		End If
+
+		LeaveCurPage()
+		RegionIdList.PostalCodePicker = nothing
+	End Sub
+
+	Sub GotoList_Click(iItem)
+		GotoPage iItem
+	End Sub
+
+	Sub ShowGotoList
+		dim x, y
+		dim hwnd
+		x = btnGoto.offsetLeft + MainFrame.offsetLeft
+		y = btnGoto.offsetTop + MainFrame.offsetTop
+		GotoList.PopupAt x + btnGoto.offsetWidth, y
+	End Sub
+
+	Sub LeaveCurPage()
+		StopVoiceOver()
+		Select Case g_curPage
+			case g_iPageWelcome
+				LeaveWelcome()
+			case g_iPageChooseViewingOptions
+				LeaveChooseViewingOptions()
+			case g_iPageScanForChannels
+				LeaveScanForChannels()
+			case g_iPageStarSightOptions
+				LeaveStarSightOptions()
+			case g_iPageGetTVListings
+				LeaveGetTVListings()
+			case g_iPageScheduleUpdates
+				LeaveScheduleUpdates()
+			case g_iPageAssignVideoInputs
+				LeaveAssignVideoInputs()
+			case g_iPageChooseTVAudioSource
+				LeaveChooseTVAudioSource()
+			case g_iPageProgramGuideTour
+				LeaveProgramGuideTour()
+			case g_iPageConfigurationComplete
+				LeaveConfigurationComplete()
+		End Select
+	End Sub
+
+	Sub GotoPage(iPage)
+		FadeOut(PageElements)
+
+		LeaveCurPage()
+
+		If (iPage < 0) Then
+			iPage = 0
+		End If
+
+		If GotoList.Enabled(iPage) = FALSE Then
+			iPage = GotoList.Next(iPage)
+			If iPage < 0 Then
+				iPage = GotoList.Next(-1)
+			End If
+		End If
+
+		g_curPage = iPage
+
+		sTitle = GotoList.List(iPage)
+		tvviewer.SavedState("Config", "LastPage") = sTitle
+
+		Title.innerHTML = sTitle
+
+		If (GotoList.Prev(iPage) < 0) Then
+			btnBack.style.visibility = "hidden"
+		Else
+			btnBack.style.visibility = "visible"
+		End If
+
+		If (GotoList.Next(iPage) < 0) Then
+			btnNext.style.visibility = "hidden"
+			btnFinish.style.visibility = "visible"
+		Else
+			btnNext.style.visibility = "visible"
+			btnFinish.style.visibility = "hidden"
+		End If
+
+		Text1.innerHTML = ""
+		Text2.innerHTML = ""
+
+		Select Case g_curPage
+			case g_iPageWelcome
+				EnterWelcome()
+			case g_iPageChooseViewingOptions
+				EnterChooseViewingOptions()
+			case g_iPageScanForChannels
+				EnterScanForChannels()
+			case g_iPageStarSightOptions
+				EnterStarSightOptions()
+			case g_iPageGetTVListings
+				EnterGetTVListings()
+			case g_iPageScheduleUpdates
+				EnterScheduleUpdates()
+			case g_iPageAssignVideoInputs
+				EnterAssignVideoInputs()
+			case g_iPageChooseTVAudioSource
+				EnterChooseTVAudioSource()
+			case g_iPageProgramGuideTour
+				EnterProgramGuideTour()
+			case g_iPageConfigurationComplete
+				EnterConfigurationComplete()
+		End Select
+
+		FadeIn(PageElements)
+
+	End Sub
+
+	Sub EnterWelcome()
+		PlayVoiceOver "pc01voa1.wav"
+		If (g_fNoHardware) Then
+			sP1 = "<P>With " & g_sMicrosoftRM & " " & g_sProductName & " and a TV tuner card, you will be able to watch interactive TV on your computer.</P>"
+			sP2 = "<P>Even without a TV tuner card, you can still see the free TV listings in the Program Guide.</P>"
+			sP3 = "<P>To get local TV listings, click <SPAN CLASS='QuoteButton'>Next</SPAN>.</P>"
+		Else
+			sP1 = "<P>" & g_sMicrosoftRM & " " & g_sProductName & " will change the way you watch TV!</P>"
+			sP2 = "<P>It includes a Program Guide with free TV listings.</P>"
+			sP3 = "<P>To get local TV listings and setup other options, click <SPAN CLASS='QuoteButton'>Next</SPAN>.</P>"
+		End If
+
+		text1.innerHTML = sP1 & sP2 & sP3
+
+		image1.style.display = ""
+		VideoFrame.style.display = ""
+		StartImageSequence image1, "pc01jki", ".jpg", 1, 3, 4
+
+	End Sub
+
+	Sub LeaveWelcome()
+		StopImageSequence()
+		image1.style.display = "none"
+		VideoFrame.style.display = "none"
+	End Sub
+
+	Sub EnterChooseViewingOptions()
+		PlayVoiceOver "pc02voa1.wav"
+
+		ChooseViewingOptionsStuff.style.display = ""
+		VideoFrame.style.display = ""
+
+		If (get_DistanceViewing()) Then
+			btnRadio2_OnClick()
+		Else
+			btnRadio1_OnClick()
+		End If
+
+	End Sub
+
+	Sub LeaveChooseViewingOptions()
+		If ((get_DistanceViewing() <> g_fDistanceViewingStart) _
+				Or (get_NTSC() <> g_fNTSCStart)) Then
+			msgbox "The changes to the viewing options will take" & vbLF & "effect the next time WebTV for Windows is started.", 0, title.innerText
+		End If
+		ChooseViewingOptionsStuff.style.display = "none"
+		image1.style.display = "none"
+		VideoFrame.style.display = "none"
+		videoStatus.innerHTML = ""
+	End Sub
+
+	Sub EnterScanForChannels()
+		PlayVoiceOver "pc03voa1.wav"
+
+		ShowImage  "pc03jki1.jpg"
+
+		text1.innerHtml = "<P>Scanning identifies local TV channels and puts them into your Program Guide. It takes a few minutes to scan all the channels.</P>"
+		text2.innerHtml = "<P>To scan now, click <SPAN CLASS='QuoteButton'>Start&nbsp;Scan</SPAN>.</P><P>To postpone scanning, click <SPAN CLASS='QuoteButton'>Next</SPAN>.</P>"
+
+		If g_fFirstTime Then
+			tvviewer.SavedState("Config", "LastPage") = GotoList.List(g_iPageWelcome)
+		End If
+		btnStartScan.style.visibility = "visible"
+		btnStopScan.style.visibility = "hidden"
+		ChanScan.TuningSpace = 0
+	End Sub
+
+	Sub LeaveScanForChannels()
+		StopScan()
+		If Not (VideoControl.object is nothing) Then
+			VideoControl.Input = nothing
+		End If
+		VideoStatus.innerHTML = ""
+		VideoStatus2.innerHTML = ""
+		image1.style.display = "none"
+		VideoControl.style.display = "none"
+		VideoFrame.style.display = "none"
+		PostalCodeStuff.style.display = "none"
+		btnStartScan.style.visibility = "hidden"
+		btnStopScan.style.visibility = "hidden"
+	End Sub
+
+	Sub EnterStarSightOptions()
+		PlayVoiceOver "pc04voa1.wav"
+
+		text1.innerHTML = "<P>Your ZIP code is needed in order to find local TV listings for your area.</P><P>Please enter your ZIP code:<P>"
+		PostalCodeStuff.style.display = ""
+		RegionIDList_NewRegionList(RegionIDList.RegionIDCount)
+
+		' ShowImage  "pc05jki1.jpg"
+
+		DoSetFocus(PostalCodePicker)
+	End Sub
+
+	Sub LeaveStarSightOptions()
+		VideoFrame.style.display = "none"
+		PostalCodeStuff.style.display = "none"
+		image1.style.display = "none"
+	End Sub
+
+	Sub EnterGetTVListings()
+		Dim s
+
+		fNoVBI = TRUE
+
+		If fNoVBI Then
+			PlayVoiceOver "pc05voa2.wav"
+			s = s & "<P>With the free TV listings, you can use the Program Guide to search for your favorite shows and set reminders to watch them.</P>"
+			s = s & "<P>Your ZIP code is needed to find local TV listings for your area.</P><P>Please enter your ZIP code:</P>"
+			PostalCodeStuff.style.display = ""
+
+			DoSetFocus(PostalCodePicker)
+
+		Else
+			PlayVoiceOver "pc05voa1.wav"
+
+			btnStartScan.style.visibility = "hidden"
+			btnStopScan.style.visibility = "hidden"
+			btnGetNow.style.visibility = "visible"
+
+			s = "<P>Free " & g_sStarSightRM & " TV listings are automatically gathered daily from data transmitted on a local TV channel.</P>"
+			s = s & "<P>Click <SPAN CLASS='QuoteButton'>Get Now</SPAN> to start gathering TV listings now.  This may take several hours.</P>"
+			If g_fFirstTime Then
+				s = s & "<P>To watch TV now, click <SPAN CLASS='QuoteButton'>Finish</SPAN>.</P>"
+				tvviewer.SavedState("Config", "LastPage") = GotoList.List(g_iPageWelcome)
+			Else
+				s = s & "<P>To schedule the time to gather TV listings, click <SPAN CLASS='QuoteButton'>Next</SPAN>.</P>"
+			End If
+		End If
+
+		Text1.innerHTML = s
+
+		If fNoVBI Then
+			s = "<P><SPAN CLASS='QuoteButton'>To Get TV Listings</SPAN></P>"
+		Else
+			s = "<P><SPAN CLASS='QuoteButton'>Quick Start!</SPAN></P>"
+		End If
+
+		s = s & "<P>If you have access to the Internet, you can get your free local TV listings in only a few minutes.</P><P>Go to the " & g_sStarSightLink & " Web&nbsp;site.</P>"
+
+		SideBarText.innerHTML = s
+		SideBar.style.display = ""
+	End Sub
+
+	Sub LeaveGetTVListings()
+		btnGetNow.style.visibility = "hidden"
+		PostalCodeStuff.style.display = "none"
+		SideBar.style.display = "none"
+	End Sub
+
+	Sub EnterScheduleUpdates()
+		PlayVoiceOver "pc06voa1.wav"
+
+		text1.innerHTML = "<P>You can schedule a time to get new TV listings every day.</P>"
+		text2.innerHTML = "<P>If your computer is on, the TV listings will be updated automatically at the time you specify.</P><P>Choose regular update time:</P>" 
+		TimePickerStuff.style.display = ""
+
+		ShowImage  "pc06jki1.jpg"
+
+		DoSetFocus(TimePicker)
+		TimePicker.time = SSetTask.TaskStartDate
+		chkEnableAutoDownload.checked = SSetTask.TaskEnabled
+	End Sub
+
+	Sub LeaveScheduleUpdates()
+		TimePickerStuff.style.display = "none"
+		image1.style.display = "none"
+		VideoFrame.style.display = "none"
+	End Sub
+
+	Sub TimePicker_OnChanged()
+		SSetTask.TaskStartDate = TimePicker.time
+		If SSetTask.HasTask Then
+			SSetTask.SetTask()
+		End If
+	End Sub
+
+	Sub chkEnableAutoDownload_OnClick()
+		SSetTask.TaskEnabled = chkEnableAutoDownload.checked
+		SSetTask.SetTask()
+	End Sub
+
+	Sub EnterAssignVideoInputs()
+		PlayVoiceOver "pc07voa1.wav"
+		
+		textblock1.style.display = "none"
+		divAVSources.style.display = ""
+	End Sub
+
+	Sub LeaveAssignVideoInputs()
+		divAVSources.style.display = "none"
+		textblock1.style.display = ""
+	End Sub
+
+	Dim SavedMuteState()
+
+	Sub SaveMuteForAudioPins(list)
+		dim i
+		dim cPins
+		cPins = list.options.length
+		redim SavedMuteState(cPins)
+
+		for i = 0 to cPins - 1
+			'UNDONE:SavedMuteState(i) = VideoControl.Mute(list.options(i).text)
+		next
+	End Sub
+
+	Sub RestoreMuteForAudioPins(list)
+		dim i
+		dim cPins
+		cPins = list.options.length
+
+		for i = 0 to cPins - 1
+			'UNDONE: VideoControl.Mute(list.options(i).text) = SavedMuteState(i)
+		next
+
+		redim SavedMuteState(0)
+	End Sub
+
+	Sub MuteAllAudioExcept(list, sExcept)
+		dim i
+		dim cPins
+		cPins = list.options.length
+
+		for i = 0 to cPins - 1
+			sAVPin = list.options(i).text
+			'UNDONE: VideoControl.Mute(sAVPin) = Not (sExcept = sAVPin)
+		next
+	End Sub
+
+	Sub selTVAudioIn_OnChange()
+		dim iPin
+		iPin = selTVAudioIn.selectedIndex
+		If (iPin >= 0) Then
+			MuteAllAudioExcept selTVAudioIn, selTVAudioIn.options(iPin).text
+		End If
+	End Sub
+
+	Sub ChanScan2_ScanStarted
+		VideoStatus.innerHtml = ""
+		VideoStatus2.innerHtml = "Scanning for a channel with sound."
+	End Sub
+
+	Sub ChanScan2_ScanStopped
+	End Sub
+
+	Sub ChanScan2_ScanComplete
+		VideoStatus2.innerHtml = "Could not find a channel with sound."
+	End Sub
+
+	Sub ChanScan2_ChannelChanged(iSignalStrength, iTuningSpace, iChannel)
+		Dim s
+		s = "Channel: " & iChannel
+		VideoStatus.innerHtml = s
+		If (iSignalStrength > 0) Then
+			ChanScan2.StopScan
+			VideoStatus2.innerHTML = ""
+		End If
+	End Sub
+
+	Sub ChanScan2_ScanError(hr, iTuningSpace, iChannel)
+		ChanScan_ScanError hr, iTuningSpace, iChannel
+	End Sub
+
+	Sub EnterChooseTVAudioSource()
+		dim i
+		dim sAudioIn
+
+		divChooseTVAudioSource.style.display = ""
+
+		SaveMuteForAudioPins selTVAudioIn
+
+		'UNDONE: sAudioIn = VideoControl.AudioPin
+		sAudioIn = "Line In" 'UNDONE
+		selTVAudioIn.selectedIndex = 0
+		For i = 0 To selTVAudioIn.options.length - 1
+			If selTVAudioIn.options(i).text = sAudioIn Then
+				selTVAudioIn.selectedIndex = i
+			End If
+		Next
+		selTVAudioIn_OnChange
+
+		VideoStatus.innerHTML = ""
+		VideoStatus2.innerHTML = ""
+		VideoFrame.style.display = ""
+		VideoControl.style.display = ""
+		VideoControl.videoOn = True
+		VideoControl.priority = 7000
+
+		' Use the tuning space determined by scan for channels (which uses ChanScan).
+		' If it's zero then just use the default tuning space.
+		If ChanScan.TuningSpace <> 0 Then
+			ChanScan2.TuningSpace = ChanScan.TuningSpace
+		End If
+
+		'Start at min channel (StartScan() will bring channel into valid range)
+		ChanScan2.channel = 0
+
+		ChanScan2.StartScan(VideoControl)
+	End Sub
+
+	Sub LeaveChooseTVAudioSource()
+		ChanScan2.StopScan()
+		RestoreMuteForAudioPins selTVAudioIn
+		iPin = selTVAudioIn.selectedIndex
+		If (iPin > 0) Then
+			VideoControl.AudioPin = selTVAudioIn.options(iPin).text
+		End If
+
+		divChooseTVAudioSource.style.display = "none"
+
+		If Not (VideoControl.object is nothing) Then
+			VideoControl.Input = nothing
+		End If
+
+		VideoStatus.innerHTML = ""
+		VideoStatus2.innerHTML = ""
+		VideoControl.style.display = "none"
+		VideoFrame.style.display = "none"
+	End Sub
+
+	Sub EnterProgramGuideTour()
+		PlayVoiceOver "pc08voa1.wav"
+		btnStartScan.style.visibility = "hidden"
+		btnStopScan.style.visibility = "hidden"
+		btnGetNow.style.visibility = "hidden"
+
+		TourStuff.style.visibility = "visible"
+		StartImageSequence imgTour, "pc08jkq", ".gif", 0, 3, 10
+	End Sub
+
+	Dim g_imgSeq
+	Dim g_sImageFileSeq
+	Dim g_sImageExtSeq
+	Dim g_iImageSeq
+	Dim g_iImageMinSeq
+	Dim g_iImageMaxSeq
+	Dim g_cMilliSecSeq
+	Dim g_timeoutSeq
+
+	Sub StartImageSequence(img, sFile, sExt, iImageMin, iImageMax, cSec)
+		StopImageSequence()
+		set g_imgSeq = img
+		g_sImageFileSeq = sFile
+		g_sImageExtSeq = sExt
+		g_iImageMinSeq = iImageMin
+		g_iImageMaxSeq = iImageMax
+		g_iImageSeq = iImageMin
+		g_cMilliSecSeq = 1000*cSec
+		g_timeoutSeq = window.setTimeout("NextImage()", 100)
+	End Sub
+
+	Sub NextImage()
+		ImageBlend g_imgSeq,  g_sImageFileSeq & g_iImageSeq & g_sImageExtSeq
+		g_iImageSeq = g_iImageSeq + 1
+		If (g_iImageSeq > g_iImageMaxSeq) Then
+			g_iImageSeq = g_iImageMinSeq
+		End If
+		g_timeoutSeq = window.setTimeout("NextImage()", g_cMilliSecSeq)
+	End Sub
+
+	Sub StopImageSequence()
+		If g_timeoutSeq <> 0 Then
+			window.clearTimeout(g_timeoutSeq)
+		End If
+	End Sub
+
+	Sub LeaveProgramGuideTour()
+		StopImageSequence()
+		TourStuff.style.visibility = "hidden"
+	End Sub
+
+	Sub EnterConfigurationComplete()
+		Dim s
+		PlayVoiceOver "pc09voa1.wav"
+
+		' All finished... start from the begining next time.
+		tvviewer.SavedState("Config", "LastPage") = GotoList.List(g_iPageWelcome)
+
+		If (g_fNoHardware) Then
+			s = "<P>Click <SPAN CLASS='QuoteButton'>Finish</SPAN> and you'll see the Program Guide.</P><P>To get new TV listings at any time, go to  the Configuration channel.</P>"
+		Else
+			s = "<P>You are now ready to watch TV.</P><P>Click <SPAN CLASS='QuoteButton'>Finish</SPAN> to go to the Program Guide.</P><P>Select a channel, click <SPAN CLASS='QuoteButton'>Watch</SPAN>, and you're on your way!</P><P>To change your choices at any time, go to the Configuration channel.</P>"
+		End If
+
+		text1.innerHTML = s & "<P>See <A HREF='tvtroubl.htm' TARGET='_blank'>Troubleshooting Tips</A> for additional help."
+
+	End Sub
+
+	Sub LeaveConfigurationComplete()
+	End Sub
+
+	Sub GetNow
+		If PostalCodePicker.IsValid Then
+			RegionIDList.SaveRegionId TRUE
+		Else
+			s = "You must enter your ZIP code first." _
+				& vbLF & "Do you want to do it now?"
+			If (MsgBox(s, vbYesNo, title.innerText) = vbYes) Then
+				GotoList.Enabled(g_iPageStarSightOptions) = TRUE
+				GotoPage g_iPageStarSightOptions
+			End If
+		End If
+	End Sub
+
+	Sub btnRadio1_OnClick()
+		SetRadio btnRadio1, 1
+		SetRadio btnRadio2, 0
+
+		put_DistanceViewing(0)
+
+		EntertainmentOptions.style.display = "none"
+		videoStatus.innerHTML = ""
+		ShowImage  "pc02jki1.jpg"
+	End Sub
+
+	Sub btnRadio2_OnClick()
+		SetRadio btnRadio1, 0
+		SetRadio btnRadio2, 1
+
+		put_DistanceViewing(1)
+
+		EntertainmentOptions.style.display = ""
+		videoStatus.innerHTML = "A large screen computer monitor will display a higher quality picture than a television set."
+
+		ShowImage "pc02jki2.jpg"
+
+		If (get_NTSC()) Then
+			btnRadio4_OnClick()
+		Else
+			btnRadio3_OnClick()
+		End If
+	End Sub
+
+	Sub btnRadio3_OnClick()
+		SetRadio btnRadio3, 1
+		SetRadio btnRadio4, 0
+		put_NTSC(0)
+	End Sub
+
+	Sub btnRadio4_OnClick()
+		SetRadio btnRadio3, 0
+		SetRadio btnRadio4, 1
+		put_NTSC(1)
+	End Sub
+
+	Sub DoExit
+		tvviewer.TuneToPreviousChannel
+	End Sub
+
+	Function get_NTSC()
+		get_NTSC = tvviewer.NTSC
+	End Function
+
+	Sub put_NTSC(fNTSC)
+		g_fNTSC = fNTSC
+		tvviewer.NTSC = fNTSC
+	End Sub
+
+	Function get_DistanceViewing()
+		get_DistanceViewing =  tvviewer.DistanceViewing
+	End Function
+
+	Sub put_DistanceViewing(fDistanceViewing)
+		g_fDistanceViewing = fDistanceViewing
+		tvviewer.DistanceViewing = fDistanceViewing
+	End Sub
+
+	Sub PostalCodePicker_Changed()
+		If PostalCodePicker.IsValid Then
+			RegionIDList.RegionID = 0
+			RegionIDList.SaveRegionId FALSE
+		End If
+	End Sub
+
+	Sub RegionIDList_SelectedRegion(idRegion)
+
+		If PostalCodePicker.IsValid Then
+			RegionIDList.SaveRegionId FALSE
+		End If
+	
+	End Sub
+
+	Sub RegionIDList_NewRegionList(cRegions)
+
+		If g_curPage = g_iPageStarSightOptions Then
+			If cRegions > 0 Then
+				RegionIDStuff.style.display = ""
+			Else
+				RegionIDStuff.style.display = "none"
+			End If
+		End If
+
+	End Sub
+
+	Sub StartScan
+		image1.style.display = "none"
+		VideoControl.style.display = ""
+		VideoControl.videoOn = True
+		VideoControl.priority = 7000
+		ChanScan.StartScan(VideoControl)
+	End Sub
+
+	Sub StopScan
+		ChanScan.StopScan()
+	End Sub
+
+	Dim g_iLastValidTuningSpace
+	Dim g_iLastValidChannel
+
+	Sub ChanScan_ScanStarted
+		If (g_fFirstTime) Then
+			s = "<P>While the scan is in progress, please enter your ZIP code."
+			s = s & " It is required to find the TV listings for your area.</P>"
+			s = s &  "<P>ZIP code:</P>"
+			text1.innerHtml = s
+			PostalCodeStuff.style.display = ""
+			DoSetFocus(PostalCodePicker)
+			GotoList.Enabled(g_iPageStarSightOptions) = FALSE
+		End If
+
+		g_iLastValidChannel = -1
+
+		VideoStatus.innerHtml = ""
+		VideoStatus2.innerHtml = ""
+		text2.innerHtml = "<P>To stop scanning, click <SPAN CLASS='QuoteButton'>Stop&nbsp;Scan<SPAN>.</P>"
+		btnStartScan.style.visibility = "hidden"
+		btnStopScan.style.visibility = "visible"
+	End Sub
+
+	Sub ChanScan_ScanStopped
+		VideoStatus2.innerHtml = "<P>The scan has been stopped.</P>"
+		text2.innerHtml = "<P>To continue scanning, click <SPAN CLASS='QuoteButton'>Start&nbsp;Scan<SPAN>.</P>"
+
+		btnStopScan.style.visibility = "hidden"
+		btnStartScan.style.visibility = "visible"
+
+		If (g_iLastValidChannel <> -1) Then
+			VideoControl.Tune g_iLastValidTuningSpace, g_iLastValidChannel, -1 , -1
+		End If
+	End Sub
+
+	Sub ChanScan_ScanComplete
+		VideoStatus2.innerHtml = ""
+		text2.innerHtml = "<P>The scan is complete.</P>"
+		VideoStatus.innerHtml = ""
+		btnStartScan.style.visibility = "hidden"
+	End Sub
+
+	Sub ChanScan_ChannelChanged(iSignalStrength, iTuningSpace, iChannel)
+		Dim s
+		s = "Channel: " & iChannel
+		If (iSignalStrength > 0) Then
+			s = s & " Accepted"
+			ChanScan.AddChannel iTuningSpace, iChannel
+			g_iLastValidTuningSpace = iTuningSpace
+			g_iLastValidChannel = iChannel
+		Else
+			s = s & " Rejected"
+			ChanScan.RemoveChannel iTuningSpace, iChannel
+		End If
+		VideoStatus.innerHtml = s
+	End Sub
+
+	Sub ChanScan_ScanError(hr, iTuningSpace, iChannel)
+		VideoStatus2.innerHtml = "Scan Error: " & Hex(hr)
+	End Sub
+
+	Sub ShowImage(sImage)
+		image1.src = sImage
+		image1.style.display = ""
+		VideoFrame.style.display = ""
+	End Sub
+
+	Dim g_sFileVoiceOver
+	Dim g_timeoutVoiceOver
+
+	Sub PlayVoiceOver(sFile)
+		' Play the voice over after waiting a while
+		If (g_timeoutVoiceOver <> 0) Then
+			window.clearTimeout(g_timeoutVoiceOver)
+		End If
+		g_sFileVoiceOver = sFile
+		g_timeoutVoiceOver = window.setTimeout("PlayVoiceOverNow(g_sFileVoiceOver)", 250)
+	End Sub
+	
+	Sub PlayVoiceOverNow(sFile)
+		tvviewer.PlaySoundFile "layouts\config\" & sFile
+	End Sub
+
+	Sub StopVoiceOver()
+		tvviewer.PlaySoundFile ""
+	End Sub
+
+	dim tblAVSources_curPage
+
+	Sub tblAVSources_LoadLists()
+		dim cRows
+		cRows = 0
+		for each row in tblAVSources.rows
+			Set cell = row.cells("tdPinName")
+			If Not (cell is nothing) Then
+				cRows = cRows + 1
+				Set list = cell.children("selPinName")
+				Set span = cell.children("spanPinName")
+				sInit = cell.children("spanPinNameList").innerText
+				Select Case InitList(list, sInit, span.innerText)
+					Case 0
+						list.style.display = "none"
+						span.style.display = "none"
+					Case 1
+						list.style.display = "none"
+						span.style.display = ""
+					Case Else
+						list.style.display = ""
+						span.style.display = "none"
+				End Select
+			End If
+		next
+		tblAVSources_CreatePageButtons
+	End Sub
+
+	Sub tblAVSources_NextPage()
+		tblAVSources_Move(1)
+	End Sub
+
+	Sub tblAVSources_PrevPage()
+		tblAVSources_Move(-1)
+	End Sub
+
+	Sub tblAVSources_Move(amount)
+		dim iPageNew
+		dim cRowsPerPage
+		dim iMax
+
+		amount = cint(amount)
+
+		cRowsPerPage = tblAVSources.datapagesize
+		iMax = dsAVSources.recordCount
+
+		cPages = (iMax + cRowsPerPage - 1) \ cRowsPerPage
+
+		iPageNew = tblAVSources_curPage + amount
+		If (amount <> 0) And (iPageNew >= 0) And (iPageNew <= cPages - 1) Then
+			Dim i
+			If (amount > 0) Then
+				For i = 1 To amount
+					tblAVSources.nextPage()
+				Next
+			Else
+				For i = 1 To -amount
+					tblAVSources.previousPage()
+				Next
+			End If
+
+			tblAVSources_curPage = iPageNew
+			tblAVSources_LoadLists()
+		End If
+	End Sub
+
+	Sub tblAVSources_CreatePageButtons()
+		dim s
+		dim cRowsPerPage
+		dim iMax
+		dim iPage
+
+		cRowsPerPage = tblAVSources.datapagesize
+		iMax = dsAVSources.recordCount
+
+		cPages = ((iMax + cRowsPerPage - 1) \ cRowsPerPage)
+
+		If (cPages <= 1) Then
+			tfootAVSources.style.display = "none"
+		Else
+			For iPage = 0 To cPages - 1
+				iFirst = (iPage * cRowsPerPage) + 1
+				iLast = iFirst + cRowsPerPage - 1
+				If (iLast > iMax) Then
+					iLast = iMax
+				End If
+				s = s & "<BUTTON CLASS='PageBtn' ID='Move" & (iPage - tblAVSources_curPage) & "'>" 
+				If iPage = tblAVSources_curPage Then
+					s = s & "&nbsp;<U>" & iFirst & " - " & iLast & "</U>&nbsp;"
+				Else
+					s = s & "&nbsp;" & iFirst & " - " & iLast & "&nbsp;"
+				End If
+
+				s = s & "</BUTTON>"
+			Next
+
+			spanAVSourcesButtons.innerHTML = s
+			tfootAVSources.style.display = ""
+		End If
+
+	End Sub
+
+	Sub tblAVSources_OnReadyStateChange()
+		If me.ReadyState = "complete" Then
+			tblAVSources_LoadLists()
+			for each row in tblAVSources.rows
+				tblAVSources_SetHandlers(row)
+			next
+		End If
+	End Sub
+
+	Sub dsAVSources_OnDataSetComplete()
+		dim cRows
+
+		tblAVSources_curPage = 0
+
+		cRows = dsAVSources.recordCount
+
+		If (cRows <= 0) Then
+			divAVSourcesList.style.display = "none"
+			divNoAVSources.style.display = ""
+		Else
+			divNoAVSources.style.display = "none"
+			divAVSourcesList.style.display = ""
+		End If
+	End Sub
+-->
+</SCRIPT>
+
+<SCRIPT LANGUAGE='JavaScript'>
+	
+	var g_imagemap;
+	function ImageMap()
+		{
+		// Exit Button mouse events
+		this["btnExitn"] = new Image();
+		this["btnExitn"].src = g_sExitBtn + "2.jpg";
+		this["btnExith"] = new Image();
+		this["btnExith"].src = g_sExitBtn + "3.jpg";
+		this["btnExitd"] = new Image();
+		this["btnExitd"].src = g_sExitBtn + "4.jpg";
+
+		// Back Button mouse events
+		this["btnBackn"] = new Image();
+		this["btnBackn"].src = g_sBackBtn + "2.jpg";
+		this["btnBackh"] = new Image();
+		this["btnBackh"].src = g_sBackBtn + "3.jpg";
+		this["btnBackd"] = new Image();
+		this["btnBackd"].src = g_sBackBtn + "4.jpg";
+
+		// Next Button mouse events
+		this["btnNextn"] = new Image();
+		this["btnNextn"].src = g_sNextBtn + "2.jpg";
+		this["btnNexth"] = new Image();
+		this["btnNexth"].src = g_sNextBtn + "3.jpg";
+		this["btnNextd"] = new Image();
+		this["btnNextd"].src = g_sNextBtn + "4.jpg";
+
+		// Finish Button mouse events
+		this["btnFinishn"] = new Image();
+		this["btnFinishn"].src = g_sFinishBtn + "2.jpg";
+		this["btnFinishh"] = new Image();
+		this["btnFinishh"].src = g_sFinishBtn + "3.jpg";
+		this["btnFinishd"] = new Image();
+		this["btnFinishd"].src = g_sFinishBtn + "4.jpg";
+
+		// GoTo Button mouse events
+		this["btnGoton"] = new Image();
+		this["btnGoton"].src = g_sGotoBtn + "2.jpg";
+		this["btnGotoh"] = new Image();
+		this["btnGotoh"].src = g_sGotoBtn + "3.jpg";
+		this["btnGotod"] = new Image();
+		this["btnGotod"].src = g_sGotoBtn + "4.jpg";
+
+		// Radio Button mouse events
+		this["btnRadion"] = new Image();
+		this["btnRadion"].src = g_sRadioBtn + "1.jpg";
+		this["btnRadioh"] = new Image();
+		this["btnRadioh"].src = g_sRadioBtn + "2.jpg";
+		this["btnRadiod"] = new Image();
+		this["btnRadiod"].src = g_sRadioBtn + "4.jpg";
+
+		// Start Scan Button mouse events
+		this["btnStartScann"] = new Image();
+		this["btnStartScann"].src = g_sStartScanBtn + "2.jpg";
+		this["btnStartScanh"] = new Image();
+		this["btnStartScanh"].src = g_sStartScanBtn + "3.jpg";
+		this["btnStartScand"] = new Image();
+		this["btnStartScand"].src = g_sStartScanBtn + "4.jpg";
+
+		// Stop Scan Button mouse events
+		this["btnStopScann"] = new Image();
+		this["btnStopScann"].src = g_sStopScanBtn + "2.jpg";
+		this["btnStopScanh"] = new Image();
+		this["btnStopScanh"].src = g_sStopScanBtn + "3.jpg";
+		this["btnStopScand"] = new Image();
+		this["btnStopScand"].src = g_sStopScanBtn + "4.jpg";
+
+		// Start Scan Button mouse events
+		this["btnGetNown"] = new Image();
+		this["btnGetNown"].src = g_sGetNowBtn + "2.jpg";
+		this["btnGetNowh"] = new Image();
+		this["btnGetNowh"].src = g_sGetNowBtn + "3.jpg";
+		this["btnGetNowd"] = new Image();
+		this["btnGetNowd"].src = g_sGetNowBtn + "4.jpg";
+		}
+
+	function InitImages()
+		{
+		g_imagemap = new ImageMap();
+
+		background.src = g_bgndFile;
+		btnExit.src = g_imagemap["btnExitn"].src;
+		btnBack.src = g_imagemap["btnBackn"].src;
+		btnNext.src = g_imagemap["btnNextn"].src;
+		btnGoto.src = g_imagemap["btnGoton"].src;
+		btnFinish.src = g_imagemap["btnFinishn"].src;
+		btnStartScan.src = g_imagemap["btnStartScann"].src;
+		btnStopScan.src = g_imagemap["btnStopScann"].src;
+		btnGetNow.src = g_imagemap["btnGetNown"].src;
+		}
+	
+	function InitRadio(btn)
+		{
+		btn.m_state = 0;
+		}
+	
+	function SetRadio(btn, fOn)
+		{
+		if (fOn)
+			{
+			btn.m_state = 1;
+			btn.src = g_imagemap["btnRadiod"].src;
+			}
+		else
+			{
+			btn.m_state = 0;
+			btn.src = g_imagemap["btnRadion"].src;
+			}
+		}
+
+	function rollon()
+		{
+		var obj;
+		obj = window.event.srcElement;
+
+	  	if (obj.className == "radio")
+			{
+			if (obj.m_state == 0)
+				obj.src = g_imagemap["btnRadioh"].src;
+			}
+	  	if (obj.className == "button")
+			{
+			obj.src = g_imagemap[obj.id+"h"].src;
+			}
+		}
+	document.onmouseover = rollon;
+
+	function rolloff()
+		{
+		var obj;
+		obj = window.event.srcElement;
+
+	  	if (obj.className == "radio")
+			{
+			SetRadio(obj, obj.m_state);
+			}
+	  	if (obj.className == "button")
+			{
+			obj.src = g_imagemap[obj.id+"n"].src;
+			}
+		}
+	document.onmouseout = rolloff;
+
+	function pressed()
+		{
+		var obj;
+		obj = window.event.srcElement;
+
+	  	if (obj.className == "radio")
+			{
+			}
+	  	if (obj.className == "button")
+			{
+			obj.src = g_imagemap[obj.id+"d"].src;
+  	  		}
+		
+		if (obj.className == "PageBtn")
+			{
+			tblAVSources_Move(obj.id.substr(4));
+			}
+		}
+	document.onmousedown = pressed;
+
+	function released()
+		{
+		var obj;
+		obj = window.event.srcElement;
+
+	  	if (obj.className == "radio")
+			{
+			if (obj.m_state == 0)
+				{
+				obj.m_state = 1
+				obj.src = g_imagemap["btnRadiod"].src;
+
+				if (obj.id == "btnRadio1")
+					BtnRadio1_OnClick();
+				else if (obj.id == "btnRadio2")
+					BtnRadio2_OnClick();
+				else if (obj.id == "btnRadio3")
+					BtnRadio3_OnClick();
+				else if (obj.id == "btnRadio4")
+					BtnRadio4_OnClick();
+				}
+			}
+
+	  	if (obj.className == "button")
+			{
+			obj.src = g_imagemap[obj.id+"h"].src
+
+			if (obj.id == "btnExit")
+				DoExit();
+
+			if (obj.id == "btnBack")
+				{
+				iPage = GotoList.Prev(g_curPage)
+
+				if (iPage >= 0)
+					GotoPage(iPage);
+				}
+			else if (obj.id == "btnNext")
+				{
+				iPage = GotoList.Next(g_curPage)
+
+				if (iPage >= 0)
+					GotoPage(iPage);
+				}
+			else if (obj.id == "btnFinish")
+				{
+				DoExit();
+				}
+			else if (obj.id == "btnGoto")
+				{
+				ShowGotoList();
+				}
+			else if (obj.id == "btnStartScan")
+				{
+				StartScan();
+				}
+			else if (obj.id == "btnStopScan")
+				{
+				StopScan();
+				}
+			else if (obj.id == "btnGetNow")
+				{
+				GetNow();
+				}
+			}
+		}
+	document.onmouseup = released;
+
+	var g_objFade;
+	var g_timeoutFade = 0;
+
+	function CancelPendingFade()
+		{
+		if (g_timeoutFade != 0)
+			{
+			window.clearTimeout(g_timeoutFade);
+			g_timeoutFade = 0;
+			}
+		}
+
+	function FadeIn(obj)
+		{
+		CancelPendingFade();
+		if (obj.filters(0).status == 2)
+			{
+			// If the filter is busy... do it later
+			g_objFade = obj;
+			g_timeoutFade = window.setTimeout("FadeIn(g_objFade)", 100)
+			}
+		else
+			{
+			//Now apply the transition
+			obj.filters(0).Apply();
+			obj.style.visibility = "visible";
+			obj.filters(0).Play();
+			}
+		}
+
+	function FadeOut(obj)
+		{
+		CancelPendingFade();
+		if (obj.filters(0).status == 2)
+			{
+			// If the filter is busy... do it later
+			g_objFade = obj;
+			g_timeoutFade = window.setTimeout("FadeOut(g_objFade)", 100)
+			}
+		else
+			{
+			//Now apply the transition
+			obj.filters(0).Apply();
+			obj.style.visibility = "hidden";
+			obj.filters(0).Play();
+			}
+		}
+	
+	var g_sImageBlend;
+
+	function ImageBlend(obj, sImage)
+		{
+		if (obj.filters(0).status == 2)
+			{
+			// If the filter is busy... do it later
+			g_objImageBlend = obj;
+			g_sImageBlend = sImage;
+			window.setTimeout("ImageBlend(g_objImageBlend, g_sImageBlend)", 100)
+			}
+		else
+			{
+			//Now apply the transition
+			obj.filters(0).Apply();
+			obj.src = sImage;
+			obj.filters(0).Play();
+			}
+		}
+	
+	var g_objSetFocus;
+	var g_timeoutSetFocus;
+
+	function DoSetFocus(obj)
+		{
+		if (g_timeoutSetFocus != 0)
+			{
+			window.clearTimeout(g_timeoutSetFocus);
+			g_timeoutSetFocus = 0;
+			}
+		if (obj.style.visibility == "visible" || obj.style.display == "")
+			{
+			if (obj.SetFocus() == 0)
+				{
+				// If we can't set the focus... do it later
+				g_objSetFocus = obj;
+				g_timeoutSetFocus = window.setTimeout("DoSetFocus(g_objSetFocus)", 100)
+				}
+			}
+		}
+
+	function InitList(list, sInit, sSelItem)
+		{
+		var sT;
+		var iItem;
+
+		// Remove all the items from the list
+		while (list.options.length > 0)
+			{
+			list.remove(0);
+			}
+
+		seperator = '\n';
+		sT = sInit.replace(/\r/g,"");
+		iItem = 0;
+		while (sT != "")
+			{
+			var sText;
+
+			i = sT.indexOf(seperator);
+			if (i < 0)
+				{
+				sText = sT;
+				sT = "";
+				}
+			else
+				{
+				sText = sT.substr(0,i);
+				sT = sT.substr(i + 1);
+				}
+
+
+			var el = document.createElement("OPTION");
+			el.value=sText;
+			el.text=sText;
+			list.add(el);
+			if (sText == sSelItem)
+				list.selectedIndex = iItem;
+			iItem++;
+			}
+		
+		return list.options.length;
+		}
+	
+	function edDescription_OnFocus()
+		{
+		tvviewer.WantNumKeys = true;
+		return true;
+		}
+	
+	function edDescription_OnBlur()
+		{
+		tvviewer.WantNumKeys = false;
+		return true;
+		}
+
+	function tblAVSources_SetHandlers(row)
+		{
+		if (row != null)
+			{
+			cell = row.cells("tdDescription");
+			if (cell != null)
+				{
+				ed = cell.children("edDescription");
+				if (ed != null)
+					{
+					ed.onfocus = edDescription_OnFocus;
+					ed.onblur = edDescription_OnBlur;
+					}
+				}
+			}
+		}
+</SCRIPT>
+
+<BODY ID="MainBody" SCROLL="NO" BGCOLOR=#011544>
+
+<OBJECT ID="GotoList" STYLE='Display:none;'
+     CLASSID="CLSID:1A47CF93-A9F2-11D0-A8EC-00AA00B78C29">
+</OBJECT>
+
+<OBJECT ID="tvviewer" STYLE='Display:none;'
+     CLASSID="CLSID:1A47CF8E-A9F2-11D0-A8EC-00AA00B78C29">
+</OBJECT>
+
+<OBJECT ID="ChanScan" STYLE='Display:none;'
+     CLASSID="CLSID:1A47CF96-A9F2-11D0-A8EC-00AA00B78C29">
+</OBJECT>
+
+<OBJECT ID="ChanScan2" STYLE='Display:none;'
+     CLASSID="CLSID:1A47CF96-A9F2-11D0-A8EC-00AA00B78C29">
+</OBJECT>
+
+<OBJECT ID="dsAVSources"
+ CLASSID="CLSID:1979e20a-1f05-11d1-8479-006097d26649">
+</OBJECT>
+
+<OBJECT ID="SSDLoad" CLASSID="clsid:D600B8BE-E2C0-11D0-82C0-00A0C91F048A" STYLE="display:none;" onError="NoSSDload()">
+</OBJECT>
+
+<OBJECT ID="SSetTask" CLASSID="clsid:466E0407-C104-11D1-BE33-000000000000" TYPE="application/x-oleobject" STYLE="display:none;" onError="NoSSDload()">
+</oBJECT>
+
+<DIV ID='MainFrame' STYLE='VISIBILIY:visible; POSITION:absolute; WIDTH=0; HEIGHT=0;'>
+
+	<IMG ID='background' BORDER=0 STYLE='POSITION:absolute; LEFT:0; TOP:0'>
+
+	<DIV ID='PageElements' STYLE='Visibility:hidden; POSITION:absolute; filter:blendTrans(duration=0.500);'>
+
+		<DIV ID='title'>
+		</DIV>
+
+		<DIV ID='TextBlock1' CLASS='Text' STYLE='Position:absolute;'>
+
+			<DIV ID='ChooseViewingOptionsStuff' STYLE='display:none;'>
+				<TABLE CELLSPACING='4'>
+					<TR>
+						<TD VAlign='top' CLASS='Text'>
+						<IMG ID='btnRadio1' CLASS='radio'>
+						</TD>
+
+						<TD VAlign='top' CLASS='Text'>
+						<B>Desktop system:</B> viewed from a short distance.
+						</TD>
+					</TR>
+					<TR>
+						<TD VAlign='top'>
+						<IMG ID='btnRadio2' CLASS='radio'>
+						</TD>
+
+						<TD VAlign='top' CLASS='text'>
+						<B>Entertainment system</B>: viewed from across the room.
+						</TD>
+					</TR>
+				</TABLE>
+				<TABLE ID='EntertainmentOptions' STYLE='Display:none;' CELLSPACING='4'>
+					<TR>
+						<TD VAlign='top' CLASS='text'>
+							<IMG ID='btnDummy3' CLASS='radio' STYLE='Visibility:hidden;'>
+						</TD>
+
+						<TD VAlign='top' CLASS='text'>
+							<IMG ID='btnRadio3' CLASS='radio'>
+						</TD>
+
+						<TD VAlign='top' CLASS='text'>
+							Large screen monitor
+						</TD>
+					</TR>
+					<TR>
+						<TD VAlign='top' CLASS='text'>
+						</TD>
+
+						<TD VAlign='top' CLASS='text'>
+							<IMG ID='btnRadio4' CLASS='radio'>
+						</TD>
+
+						<TD VAlign='top' CLASS='text'>
+							Standard television set
+						</TD>
+					</TR>
+				</TABLE>
+			</DIV>
+
+			<DIV ID='divChooseTVAudioSource' STYLE='Display:none;'>
+				<P>
+					If you have TV picture and sound, click
+					<SPAN CLASS='QuoteButton'>Next</SPAN>.
+				</P>
+				<DIV ID='divTVAudioList'>
+					<P>
+					If you don't hear the TV, click through the options
+					below to correctly identify your audio input.
+					</P>
+					<P ALIGN=Center>
+					<SELECT ID='selTVAudioIn' SIZE=5>
+					</SELECT>
+					</P>
+					<P>
+					You might need to adjust the volume in the Control Panel.
+					</P>
+				</DIV>
+			</DIV>
+
+			<DIV ID='Text1'>
+			</DIV>
+
+			<DIV ID='PostalCodeStuff' STYLE='margin-left:10%; margin-bottom: 0.5 em; display:none;'>
+				<OBJECT ID='PostalCodePicker'
+					 TYPE='application/x-oleobject'
+					 CLASSID='clsid:1A47CF9C-A9F2-11D0-A8EC-00AA00B78C29'>
+				</OBJECT>
+				<DIV ID='RegionIDStuff' STYLE='display:none;'>
+					<P>Service:</P>
+					<OBJECT ID='RegionIDList' WIDTH='100%' HEIGHT='100'
+						TYPE='application/x-oleobject'
+						CLASSID='clsid:1979e200-1f05-11d1-8479-006097d26649'
+						>
+					</OBJECT>
+				</DIV>
+			</DIV>
+
+			<DIV ID='Text2'>
+			</DIV>
+			 
+			<DIV ID='TimePickerStuff' STYLE='margin-left:10%; margin-top:8px; display:none'>
+				<B>
+					<OBJECT ID='TimePicker'
+						CLASSID='clsid:1979e207-1f05-11d1-8479-006097d26649'
+						TYPE='application/x-oleobject' HEIGHT='0' WIDTH='0'>
+					</OBJECT>
+				</B><BR>
+				<INPUT TYPE='CHECKBOX' ID="chkEnableAutoDownload">&nbsp;
+				<SPAN STYLE='font-size:75%'>Automatic update enabled.</SPAN>
+			</DIV>
+		</DIV>
+
+		<DIV ID='RightSide' CLASS='text' STYLE='Position:absolute;'>
+			<DIV ID='VideoFrame' STYLE='Position:relative; Display:none;'>
+				<IMG ID='VideoFrameImg' WIDTH='100%' HEIGHT='100%'>
+				<DIV ID='InVideoFrame' STYLE='POSITION:absolute;'>
+
+					<IMG ID='image1' WIDTH='100%' STYLE='display:none;filter:revealTrans(duration=1.500, transition=12);'>
+
+					<OBJECT id=VideoControl STYLE='Display:none;'
+						classid='clsid:31263EC0-2957-11CF-A1E5-00AA9EC79700'
+						BORDER=0 VSPACE=0 HSPACE=0 ALIGN=TOP>
+					</OBJECT>
+				</DIV>
+			</DIV>
+
+			<DIV ID='SideBar' WIDTH='100%' ALIGN='center' STYLE='Display:none; BORDER:thick outset #000080; background-color:#213574;'>
+				<DIV ID='SideBarText' STYLE='padding: 5, 5;'>
+				</DIV>
+			</DIV>
+			<DIV ID='VideoStatus'>
+			</DIV>
+			<DIV ID='VideoStatus2'>
+			</DIV>
+		</DIV>
+
+		<DIV ID='divAVSources' CLASS='Text' STYLE='Position:absolute; display:none;'>
+
+			<P>
+				You can assign Program Guide channel numbers to your external
+				AV devices such as a VCR or game player.
+			</P>
+			<DIV ID='divNoAVSources' STYLE='Display:none;'>
+				Cannot find any external connectors for AV devices.
+			</DIV>
+			<DIV ID='divAVSourcesList' STYLE='Display:none;'>
+				<P>
+				It's best to pick channel numbers that do not conflict with TV channels.
+				</P>
+
+				<TABLE ID=tblAVSources DataSrc=#dsAVSources DATAPAGESIZE=2
+						Style='margin-top:8px;' ALIGN='Center'
+						border='1' cellspacing=0 cellpadding=2 frame='box' rules='all'>
+					<THEAD CLASS='Text'>
+						<TR>
+							<TH>Source</TH>
+							<TH>Channel</TH>
+							<TH>Call Letters</TH>
+							<TH>Description</TH>
+						</TR>
+					</THEAD>
+					<TBODY ID='tbodyAVSources' CLASS='Text' STYLE='Display:;'>
+						<TR>
+							<TD ID="tdPinName" ALIGN='Center'>
+								<SELECT CLASS='Text' ID="selPinName" DATAFLD="PinName">
+								</SELECT>
+								<SPAN CLASS='Text' ID="spanPinName" DATAFLD="PinName">
+								</SPAN>
+								<SPAN ID="spanPinNameList"
+									DATAFLD="PinNameList" STYLE='Display:none;'>
+								</SPAN>
+							</TD>
+							<TD ID="tdChannel" ALIGN='Center'>
+								<OBJECT ID="medChannel"
+										CLASSID="CLSID:1979e20d-1f05-11d1-8479-006097d26649">
+									<PARAM NAME="Mask" VALUE="###">
+									<PARAM NAME="text" DATAFLD="Channel">
+								</OBJECT>
+							</TD>
+							<TD ID="tdCallLetters" ALIGN='Center'>
+								<OBJECT ID="medCallLetters"
+										CLASSID="CLSID:1979e20d-1f05-11d1-8479-006097d26649">
+									<PARAM NAME="Mask" VALUE="&&&&&">
+									<PARAM NAME="text" DATAFLD="CallLetters">
+								</OBJECT>
+							</TD>
+							<TD ID="tdDescription" ALIGN='Center'>
+								<INPUT CLASS='Text' TYPE='Text' ID="edDescription"
+									SIZE='10' DATAFLD="Description">
+							</TD>
+						</TR>
+					</TBODY>
+					<TFOOT ID="tfootAVSources" STYLE='Display:none;'>
+						<TR>
+							<TD ALIGN=Center COLSPAN=4>
+								<BUTTON onclick='tblAVSources_PrevPage()'>&lt;--</BUTTON>
+								<SPAN ID='spanAVSourcesButtons'></SPAN>
+								<BUTTON onclick='tblAVSources_NextPage()'>--&gt;</BUTTON> 
+							</TD>
+						</TR>
+					</TFOOT>
+				</TABLE>
+			</DIV>
+		</DIV>
+
+		<DIV ID='TourStuff' ALIGN='Center' STYLE='Position:absolute; Visibility:hidden ;'>
+			<IMG ID='imgTour' STYLE='filter:revealTrans(duration=1.500, transition=12);'>
+		</DIV>
+
+		<IMG ID='btnStartScan' CLASS='button' STYLE='Visibility:hidden;'>
+		<IMG ID='btnStopScan' CLASS='button' STYLE='Visibility:hidden;'>
+		<IMG ID='btnGetNow' CLASS='button' STYLE='Visibility:hidden;'>
+	</DIV>
+
+	<IMG ID='btnExit' CLASS='button' STYLE='Visibility:hidden;'>
+	<IMG ID='btnBack' CLASS='button' STYLE='Visibility:hidden;'>
+	<IMG ID='btnNext' CLASS='button' STYLE='Visibility:hidden;'>
+	<IMG ID='btnGoto' CLASS='button' STYLE='Visibility:hidden;'>
+	<IMG ID='btnFinish' CLASS='button' STYLE='Visibility:hidden;'>
+</DIV>
+
+</BODY>
+
+</HTML>

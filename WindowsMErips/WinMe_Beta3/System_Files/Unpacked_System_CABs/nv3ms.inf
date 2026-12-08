@@ -1,0 +1,140 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+Class=DISPLAY
+signature="$CHICAGO$"
+Provider=%MS%
+DriverVer=03/29/2000
+[DestinationDirs]
+DefaultDestDir  = 11    
+NV3.Copy = 11
+NV3.Copy.Inf = 17
+[Manufacturer]
+%Asus%=Mfg.Asus
+%Canopus%=Mfg.Canopus
+%Diamond%=Mfg.Diamond
+%NEC%=Mfg.NEC
+%NVidia%=Mfg.NVidia
+%STB%=Mfg.STB
+[Mfg.Asus]
+%3DexPlorer%=NV3,,PCI\VEN_12D2&DEV_0018&SUBSYS_54A32A15
+[Mfg.Canopus]
+[Mfg.Diamond]
+%PCI\VEN_12D2&DEV_0018&SUBSYS_10921092%=NV3,PCI\VEN_12D2&DEV_0018&SUBSYS_10921092
+[Mfg.NEC]
+%PCI\VEN_12D2&DEV_0018&SUBSYS_80181033%=NV3,PCI\VEN_12D2&DEV_0018&SUBSYS_80181033
+[Mfg.NVidia]
+%PCI\VEN_12D2&DEV_0018&SUBSYS_54A32A15%=NV3,PCI\VEN_12D2&DEV_0018&SUBSYS_54A32A15
+%NVidia&DEV_0018.DeviceDesc%=NV3,,PCI\VEN_12D2&DEV_0018
+%NVidia&DEV_0018.DeviceDesc%=NV3,,PCI\VEN_12D2&DEV_0018&SUBSYS_1B1E10B4
+%NVidia&DEV_0018.DeviceDesc%=NV3,,PCI\VEN_12D2&DEV_0018&SUBSYS_030012D2&REV_01
+[Mfg.STB]
+%PCI\VEN_12D2&DEV_0018&SUBSYS_1B1B10B4%=NV3,PCI\VEN_12D2&DEV_0018&SUBSYS_1B1B10B4
+%PCI\VEN_12D2&DEV_0018&SUBSYS_1B1D10B4%=NV3,PCI\VEN_12D2&DEV_0018&SUBSYS_1B1D10B4
+%PCI\VEN_12D2&DEV_0018&SUBSYS_1B1E10B4%=NV3,PCI\VEN_12D2&DEV_0018&SUBSYS_1B1E10B4
+[ControlFlags]
+[NV3]
+CopyFiles=NV3.Copy, NV3.Copy.Inf
+DelReg=Prev.DelReg, Prev.DynReg
+AddReg=NV3.AddReg, OEMDefaults.AddReg
+DriverVer=03/29/2000
+[DefaultUnInstall]
+DelFiles  = Nv3Tweak.Files.Hlp, Nv3Tweak.Files.Dll
+DelReg    = NV3Tweak.AddReg, Prev.DynReg
+[NV3.Copy]
+nv3disp.drv
+nv3dd32.dll
+nv3.vxd
+nv3mini2.vxd
+nv3rm.vxd
+nv3api.dll
+nv3sys.dll
+[NV3.Copy.Inf]
+nv3ms.inf
+[NV3.DelFiles]
+nv3agp.inf
+[Prev.DelReg]
+HKR,,Ver
+HKR,,DevLoader
+HKR,DEFAULT
+HKR,MODES
+HKR,CURRENT
+HKLM,System\CurrentControlSet\Services\VxD\NV3RM
+HKLM,Software\Microsoft\Windows\CurrentVersion\OpenGLdrivers,RIVA128
+HKCR,CLSID\%ThisGUID%,,,"%Nv3TweakName%"
+HKCR,CLSID\%ThisGUID%\InProcServer32,,,"%11%\%ThisDLL%"
+HKCR,CLSID\%ThisGUID%\InProcServer32,ThreadingModel,,Apartment
+HKLM,%HandlerKey%\%Nv3TweakName%,,,%ThisGUID%
+HKLM,%OldRootKey%\%DispSubKey%
+HKLM,%OldRootKey%\%OGLSubKey%
+HKLM,%OldD3DKey%
+HKLM,%UnInstKey%
+[Prev.DynReg]
+HKLM,%RunKey%,%QTwkValue%
+HKLM,%SettingsKey%\%NV3TweakName%\%OEMDefKey%
+[NV3.AddReg]
+HKR,,Ver,,4.0
+HKR,,DevLoader,,*vdd
+HKR,DEFAULT,Mode,,"8,640,480"
+HKR,DEFAULT,drv,,nv3disp.drv
+HKR,DEFAULT,drv2,,nv3disp.drv
+HKR,DEFAULT,minivdd,,"nv3.vxd"
+HKR,DEFAULT,minivdd2,,"nv3mini2.vxd"
+HKR,DEFAULT,vdd,,"*vdd"
+HKR,DEFAULT,RefreshRate,,-1
+HKR,DEFAULT,DDC,,1
+HKR,"MODES\4\640,480",drv,,vga.drv
+HKR,"MODES\4\640,480",vdd,,*vdd
+HKR,"MODES\8\640,480",,,"60,70,72,75,85,100,120,140,144,150,170,200,240"
+HKR,"MODES\8\800,600",,,"60,70,72,75,85,100,120,140,144,170,200,240"
+HKR,"MODES\8\1024,768",,,"60,70,72,75,85,100,120"
+HKR,"MODES\8\1152,864",,,"60,70,72,75,85,100,120"
+HKR,"MODES\8\1280,1024",,,"60,70,72,75,85,100"
+HKR,"MODES\8\1600,1200",,,"60,70,72,75,85"
+HKR,"MODES\8\1920,1080",,,"60,70,72,75,85"
+HKR,"MODES\8\1920,1200",,,"60,70,72,75"
+HKR,"MODES\16\640,480"
+HKR,"MODES\16\800,600"
+HKR,"MODES\16\1024,768"
+HKR,"MODES\16\1152,864"
+HKR,"MODES\16\1280,1024"
+HKR,"MODES\16\1600,1200"
+HKR,"MODES\16\1920,1080"
+HKR,"MODES\16\1920,1200"
+HKR,"MODES\16\1800,1440"
+HKR,"MODES\32\640,480"
+HKR,"MODES\32\800,600"
+HKR,"MODES\32\1024,768",,,"60,70,72,75,85,100"
+HKR,"MODES\32\1152,864",,,"60,70,72,75,85"
+HKR,"MODES\32\1280,1024",,,"60,70"
+HKR,"MODES\32\1600,1200",,,"60"
+HKCU,"Control Panel\Keyboard","KeyboardSpeed",,"31"
+HKCU,"Control Panel\Keyboard","KeyboardDelay",,"0"
+[OEMDefaults.AddReg]
+[Strings]
+Asus="ASUS"
+Canopus="Canopus"
+Diamond="Diamond Multimedia Systems"
+MS="Microsoft"
+NEC="NEC"
+NVidia="NVidia"
+STB="STB Systems"
+3DexPlorer="Asus V3000 (Nvidia Riva 128)"
+PCI\VEN_12D2&DEV_0018&SUBSYS_0102114B="Canopus Total3D 128V (Nvidia Riva 128)"
+PCI\VEN_12D2&DEV_0018&SUBSYS_10921092="Diamond Viper V330 (Nvidia Riva 128)"
+PCI\VEN_12D2&DEV_0018&SUBSYS_80181033="NEC Motherboard Video (Nvidia Riva 128)"	
+PCI\VEN_12D2&DEV_0018&SUBSYS_54A32A15="NVidia Riva 128" 
+NVidia&DEV_0018.DeviceDesc="NVidia Riva 128"
+PCI\VEN_12D2&DEV_0018&SUBSYS_1B1B10B4="STB Velocity 128 3D AGP (Nvidia Riva 128)"
+PCI\VEN_12D2&DEV_0018&SUBSYS_1B1D10B4="STB Velocity 128 3D PCI (Nvidia Riva 128)"
+PCI\VEN_12D2&DEV_0018&SUBSYS_1B1E10B4="STB Velocity 128 3D AGP (Nvidia Riva 128)"
+NVidia&DEV_0018.DeviceDesc="NVidia RIVA 128/128ZX"
+HandlerKey="Software\Microsoft\Windows\CurrentVersion\Controls Folder\Display\shellex\PropertySheetHandlers"
+RunKey="Software\Microsoft\Windows\CurrentVersion\Run"
+OEMDefKey="Defaults"
+SettingsKey="Software\NVIDIA Corporation\RIVA 128"
+OGLSubKey="OpenGL"
+DispSubKey="Display"
+ThisGUID="{110AED10-388C-11D0-8EBD-00A024D29F34}"
+Direct3DKey="Direct3D"
+OldD3DKey="NV3D3D"
+OldRootKey="Software\NVIDIA Corporation"

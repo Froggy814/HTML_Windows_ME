@@ -1,0 +1,767 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[DestinationDirs]
+msdbl.files         = 13    
+del.old.msdos.files = 34    
+ren.old.msdos.files = 34    
+del.premsdos5.files = 34    
+del.old.msdos.root  = 30    
+dxxspace.bat.files  = 34    
+ren.dxxspace.utils  = 34    
+del.dxxspace.utils  = 34    
+del.oldwinboot      = 32    
+del.cmd             = 13    
+del.oldnet          = 11    
+del.oldnet.win      = 25    
+del.win.reboot      = 25    
+del.bootroot        = 30    
+NewWin.Shared       = 25    
+NewWin.Ren          = 30    
+NewWin.Mapi         = 11    
+PidGen.Files        = 10    
+PidSet.Files        = 10    
+un.copy             = 13    
+un.del              = 13    
+CmpAgent.Del        = 30,%PROGRAMF%\%PLUS!%
+Win95Upg.Vmm.Files  = 22    
+NotWin95Upg.Sys.Files=11    
+Awfax.Copy.Sys      = 11
+Awfax.Copy.Inf      = 17
+UpgradeWIN.DelFile.IOSubSys = 12 
+UpgradeWIN.DelFile.System = 11    
+Drvspace.Root       = 30    
+Drvspace.Plus       = 30,%PROGRAMF%\%PLUS!%\System
+Drvspace.Win        = 10    
+Drvspace.Cmd        = 13    
+Drvspace.Ebd        = 13,EBD
+Drvspace.Hlp        = 18    
+Plus!98Files        = 30,%PROGRAMF%\%PLUS!%\%SETUP!98%
+Seagate_TapeDrv     = 30,%PROGRAMF%\%DIRECT%\%SYSTEM%
+UpgradeWin.IntelliPoint = 11
+Welcome_Files           = 10,Applic~1\Micros~1\Welcome
+Intro_Files         = 10
+[Win95Upg]
+CopyFiles = Win95Upg.Vmm.Files, Win95Upg.Sys.Files
+UpdateInis= Win95Upg.Inis
+[NotWin95Upg]
+[Win95Upg.Inis]
+[Win95Upg.Vmm.Files]
+[Win95Upg.Sys.Files]
+[SetupNewWIN]
+CopyFiles = NewWin.Shared, NewWin.Mapi, Intro_Files
+RenFiles  = NewWin.Ren
+DelReg = NewWin.DelReg, Temp.DelReg
+AddReg = NewWin.AddReg, NewWin.AddReg.HKCU
+UpdateInis = Setup.Init.Inis
+PerUserInstall = NewWin.pui
+[SetupUpgradeWIN]
+DelReg = Temp.DelReg
+UpdateInis = SU.Update.Inis
+AddReg = UpgradeWIN.AddReg
+DelFiles = UpgradeWIN.DelFile.IOSubSys, UpgradeWIN.DelFile.System, CmpAgent.Del, Drvspace.Root, Drvspace.Plus, Drvspace.Win, Drvspace.Cmd, Drvspace.Ebd, Drvspace.Hlp, Plus!98Files, Seagate_TapeDrv, UpgradeWin.IntelliPoint,Welcome_Files
+[Intro_Files]
+wincool.exe
+[Welcome_Files]
+welcome.dat         
+weldata.exe        
+welcom98.wav       
+default.wbm       
+icw.wbm       
+logo.wbm       
+ms.wbm       
+regwiz.wbm       
+tour.wbm       
+tuneup.wbm       
+win.wbm   
+[UpgradeWin.IntelliPoint]
+mouhid.vxd
+[Seagate_TapeDrv]
+aifsmw.386
+[CmpAgent.Del]
+cmpagent.exe
+[Plus!98Files]
+setup.exe
+[Drvspace.Root]
+DRVSPACE.BIN 
+DBLSPACE.BIN
+DBLSPACE.INI
+DRVSPACE.INI
+[Drvspace.Plus]
+DRVSPACE.DAT 
+[Drvspace.Win]
+DRVSPACE.INF
+[Drvspace.Cmd]
+DRVSPACE.SYS 
+DBLSPACE.SYS 
+DRVSPACE.BIN
+DBLSPACE.BIN 
+[Drvspace.Ebd]
+DRVSPACE.BIN
+[Drvspace.Hlp]
+DRVSPACE.CHM
+DRVSPACE.CNT 
+DRVSPACE.HTI  
+DRVSPACE.HLP  
+DRVSPACE.DSZ
+DRVSPACE.HTM 
+DRVSPACE.TSC 
+DRVSPA~2.HTM    
+[Temp.DelReg]
+HKLM,"%KEY_CHKVER%"
+HKLM,"%KEY_WARNVER%"
+HKLM,"%KEY_OPTIONAL%","RPlay.Install"
+HKLM,"%KEY_OPTIONAL%\RPlay.Install"
+HKLM,"%KEY_OPTIONAL%\NetShow"
+HKLM,"%KEY_OPTIONAL%","NetShow"
+HKLM,"%KEY_OPTIONAL%\QuickView"
+HKLM,"%KEY_OPTIONAL%","QuickView"
+HKLM,"%KEY_CURRENT%\App Paths\nsplayer.exe"
+HKLM,"%KEY_OPTIONAL%\TVXROOT"                   
+HKLM,"%KEY_OPTIONAL%","TVXROOT"
+HKLM,"%KEY_OPTIONAL%\CompuServe"
+HKLM,"%KEY_OPTIONAL%","CompuServe"
+HKLM,"%KEY_CSP%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{91d67b80-5482-11d2-bcc5-0000f83002c6}"
+HKLM,"Software\Microsoft\Windows\CurrentVersion","Update Completed Backup"
+HKLM,"Software\Microsoft\Windows\CurrentVersion","UpdateVersion"
+HKLM,"Enum\Root\OBOE"
+HKLM,"System\CurrentControlSet\Services\Class\Serial_T"
+HKLM,"System\CurrentControlSet\Services\Class\Dot4 Setup","Installer"
+HKLM,"System\CurrentControlSet\Services\Class\Dot4 SetupUSB","Installer"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunServices","HDDPwd"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Setup\Updates"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Setup\CompatDevices"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%Y2K_GUID%"
+HKLM,"Enum\Root\*ABC1234"
+HKLM,"%KEY_RUN%","First Aid Guardian"
+HKLM,"%KEY_RUN%","CrtCfg"
+HKLM,"%KEY_UNINSTALL%\MSWinsock"
+HKLM,"%KEY_UNINSTALL%\UPD980323B1"
+HKLM,"%KEY_PRESERVE%"
+HKLM,"%KEY_CURRENT%\Setup","PreserveFilePath"
+HKLM,"%KEY_CURRENT%\Setup","PreserveCabName"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Sysdm","SearchFlags"
+HKLM,"%KEY_UNINSTALL%\Plus98"
+HKLM,"%KEY_VXD%\aifsmw"
+HKLM,"%PROPSHEETHANDLER%\Hot Keys"
+HKLM,"%PROPSHEETHANDLER%\On-Screen Display"
+HKLM,"%PROPSHEETHANDLER%\Options"
+HKLM,"%KEY_RUN%","Microsoft IntelliType Pro"
+HKLM,"%KEY_RUN%",Welcome
+HKLM,"%KEY_RUN%","HP Lamp"
+HKLM,"%KEY_RUN%","CSELECT"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunServices","BaySwap"
+HKCR,"CLSID\%O2K_GUID%\Shellex"
+HKLM,"%KEY_CPQPS2%\Action Awake"
+HKLM,"%KEY_CPQPS2%\Action Sleep"
+HKLM,"%KEY_CPQPS2%\Play"
+HKLM,"%KEY_CPQPS2%\Previous"
+HKLM,"%KEY_CPQPS2%\Next"
+HKLM,"%KEY_CPQPS2%\Stop"
+[SetupNewDOS]
+RenFiles  = ren.dxxspace.utils
+CopyFiles = dxxspace.bat.files
+[SetupUpgradeDOS]
+CopyFiles = dxxspace.bat.files
+DelFiles = del.old.msdos.files, del.dxxspace.utils, del.old.msdos.root
+RenFiles = ren.old.msdos.files
+[SetupCleanupOldDOS]
+DelFiles = del.premsdos5.files
+[Setup.RetailSKU]
+CopyFiles = PidSet.Files
+AddReg = RetailSKU.Reg
+UpdateInis = Oeminfo.inis
+[Oeminfo.inis]
+%11%\oeminfo.ini, "Support Information", "Line1=*"
+%11%\oeminfo.ini, "Support Information", "Line1="
+%11%\oeminfo.ini, "Support Information", "Line1 ="
+[Setup.OEMSKU]
+CopyFiles = PidGen.Files,PidSet.Files
+[Setup.OEMUpgradeSKU]
+CopyFiles = PidSet.Files
+AddReg = RetailSKU.Reg
+[Setup.Upgrade.FaxIsAnOC]
+CopyFiles = Awfax.Copy.Inf
+[Setup.Upgrade.FaxInstalled]
+CopyFiles = Awfax.Copy.Sys
+AddReg    = AwFax.Addreg
+[Awfax.Copy.Sys]
+awfxex32.exe,,,1
+awfxcg32.dll,,,1
+awkrnl32.dll,,,1
+[AwFax.Addreg]
+HKLM,%KEY_UNINSTALL%\msawfax,"DisplayName",,"%FAXDesc%"
+HKLM,%KEY_UNINSTALL%\msawfax,"UninstallString",,"rundll setupx.dll,InstallHinfSection FAXuninstall 132 %17%\awfax.inf"
+[Awfax.Copy.Inf]
+awfax.inf
+[UpgradeWIN.DelFile.IOSubSys]
+ideatapi.mpd,,,1
+piixvsd.vxd,,,1
+[UpgradeWIN.DelFile.System]
+serial_t.vxd,,,1
+oboe.vxd,,,1
+hddpwd.drv,,,1
+thotkey.vxd,,,1
+[Lexmark_Remove]
+DelReg = Lexmark.delreg
+[Lexmark.delreg]
+HKLM,"%KEY_RUN%",LexStart
+HKLM,"System\CurrentControlSet\Control\Print\Monitors\Lexmark Network Printer Monitor"
+[PidGen.Files]
+pidgen.dll
+[PidSet.Files]
+pidset.exe
+[RetailSKU.Reg]
+HKLM,%KEY_RUNONCE%,"RunPidSet",,"PIDSET"
+HKLM,%KEY_RUN%,"Windows Millennium Edition Intro Video",,"%25%\%AppDataShort%\%MSSharedShort%\Intro\content.hta"
+[NewWin.DelReg]
+HKLM,SOFTWARE\FONTS
+HKLM,SOFTWARE\PRODUCTS
+HKLM,SOFTWARE\MICROSOFT\WINDOWS\4.0
+HKLM,SYSTEM\MEDIAEXTENSIONS
+[NewWin.AddReg]
+HKLM,%KEY_CURRENT%\Setup,"WallPaper",,""
+HKLM,%KEY_CURRENT%\Setup,"TileWallpaper",,"0"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\101","006",,"%11%\browseui.dll|DllInstall|I,ForceAssoc"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\101","011",,"%11%\shdocvw.dll|DllInstall|I,ForceAssoc"
+[NewWin.AddReg.HKCU]
+HKCU,"Control Panel\Appearance",Current,,"%WINDOWS_DEFAULT%"
+[SetupcPerUser]
+AddReg = NewWin.AddReg.HKCU
+[NewWin.pui]
+GUID = "SetupcPerUser"
+DisplayName = %PUI_DESC_SETUPC%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection SetupcPerUser 64 %17%\setupc.inf"
+[UpgradeWIN.AddReg]
+HKLM,"System\CurrentControlSet\Services\VxD\VPOWERD","SuspendFlag",1,0
+[NewWin.Shared]
+dosprmpt.pif
+[NewWin.Mapi]
+mapi32.dll
+[NewWin.Ren]
+win_bat.bak,win.bat
+[SetupBeforeReboot]
+DelFiles = del.oldwinboot, del.cmd, del.oldnet, del.win.reboot, del.oldnet.win, del.bootroot
+DelReg=del.oldnetreg, DelCspReg
+UpdateInis = msdos.sys.reboot.inis, DelBackup, Cleanup_Welcome
+[DelCspReg]
+HKLM,Software\Microsoft\Windows\CurrentVersion\Setup\Preserve
+[DelBackup]
+wininit.ini, Rename,,"NUL=%11%\PreCopy\csp.cab"
+wininit.ini, Rename,,"DIRNUL=%10%\$win98~1"
+[Cleanup_Welcome]
+wininit.ini, Rename,,"NUL=%10%\Welcome.exe"
+wininit.ini, Rename,,"DIRNUL=%10%\applic~1\micros~1\welcome"
+[del.bootroot]
+autoexec.app
+autoexec.wos
+config.app
+config.wos
+[del.oldwinboot]
+ndishlp.sys
+net.exe
+net.msg
+neth.msg
+netstart.bak
+netstart.bat
+odihlp.exe
+protman.dos
+protman.exe
+protocol.bak
+protocol.ini
+[del.cmd]
+COMMAND.COM             
+keyb.com
+nlsfunc.exe
+display.sys
+[del.oldnet]
+am1500t.386
+ee16.386
+elnk3.386
+elnkii.386
+ibmtok.386
+declan.386
+ne1000.386
+ne2000.386
+nice.386
+ubnei.386
+elnk16.386
+elnkmc.386
+ne3200.386
+pppmac.386
+proteon.386
+snip.386
+wsock.386,,,32          
+wstcp.386
+wsipx.386
+vserver.386
+nwserver.386
+vredir.386
+nwredir.386
+ndis.386
+ndis2sup.386
+msodisup.386
+filesec.386
+mssp.386
+nscl.386
+nwlink.386
+nwnblink.386
+nwsp.386
+nwsup.386
+snapshot.386
+nw416.dll
+nwlogin3.exe
+lscon.exe
+vnetsup.386
+vnetbios.386
+netbeui.386
+netcp.cpl
+netlib32.dll
+wfwnet.drv
+[del.oldnet.win]
+admincfg.exe
+admincfg.adm
+[del.oldnetreg]
+HKLM,System\CurrentControlSet\Control\NetworkProvider\Order,SCRSAVE
+[msdos.sys.reboot.inis]
+%31%\msdos.sys,Options,,"WinVer="
+%31%\msdos.sys,Options,,";"
+%31%\msdos.sys,Options,,";The following lines are required for compatibility with other programs."
+%31%\msdos.sys,Options,,";Do not remove them (MSDOS.SYS needs to be >1024 bytes)."
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxc"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxe"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxf"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxg"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxh"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxi"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxj"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxk"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxl"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxm"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxn"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxo"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxp"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxq"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxr"
+%31%\msdos.sys,Options,,";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxs"
+[Setup.Init.Inis]
+system.ini,boot, ";DelMe"
+system.ini, keyboard, ";DelMe"
+system.ini, boot.description, ";DelMe"
+system.ini,386Enh,,"ebios=*ebios"
+wininit.ini, CombineVxDs,,"%22%\ebios.vxd=%11%\vmm32.vxd"
+win.ini, windows, ";DelMe"
+win.ini, Desktop, ";DelMe"
+win.ini, intl, ";DelMe"
+win.ini, fonts, ";DelMe"
+win.ini, FontSubstitutes, ";DelMe"
+win.ini, Compatibility, ";DelMe"
+win.ini, Compatibility32, ";DelMe"
+%31%\msdos.sys,Paths, ";DelMe"
+%31%\msdos.sys,Options,,"BootMulti=1"
+[SU.Update.Inis]
+system.ini,boot,"scrnsave.exe=%25%\bezier.scr","scrnsave.exe=%11%\%BEZIER%.scr",1
+system.ini,boot,"scrnsave.exe=%25%\ssmarque.scr","scrnsave.exe=%11%\%SSMARQUE%.scr",1
+system.ini,boot,"scrnsave.exe=%25%\ssmyst.scr","scrnsave.exe=%11%\%SSMYST%.scr",1
+system.ini,boot,"scrnsave.exe=%25%\scrnsave.scr","scrnsave.exe=%11%\%SCRNSAVE%.scr",1
+system.ini,boot,"scrnsave.exe=%25%\ssflywin.scr","scrnsave.exe=%11%\%SSFLYWIN%.scr",1
+system.ini,boot,"scrnsave.exe=%25%\ssstars.scr","scrnsave.exe=%11%\%SSSTARS%.scr",1
+%31%\msdos.sys,Paths, ";DelMe"
+%31%\msdos.sys,Options, ";DelMe"
+[del.win.reboot]
+ansi.sys
+attrib.exe
+chkdsk.exe
+choice.com
+country.sys
+dblspace.sys
+Debug.exe
+deltree.exe
+diskcopy.com
+doskey.com
+drvspace.bin
+drvspace.sys   
+edit.com
+edit.hlp
+ega.cpi
+extract.exe
+fc.exe
+fdisk.exe
+find.exe
+format.com
+keyb.com
+keyboard.sys
+label.exe
+mem.exe
+mode.com
+more.com
+move.exe
+mscdex.exe
+nlsfunc.exe
+scandisk.exe
+scandisk.ini
+share.exe
+sort.exe
+start.exe
+subst.exe
+sys.com
+xcopy.exe
+xcopy32.exe,,,4         
+xcopy32.mod
+[del.old.msdos.files]
+ansi.sys
+attrib.exe
+chkdsk.exe
+choice.com
+country.sys
+Debug.exe
+DEFRAG.HLP
+deltree.exe
+diskcopy.com
+display.sys
+doskey.com
+drvspace.bin
+edit.com
+edit.hlp
+ega.cpi
+fc.exe
+fdisk.exe
+find.exe
+format.com
+keyb.com
+keyboard.sys
+label.exe
+mem.exe
+mode.com
+more.com
+move.exe
+mscdex.exe
+MWUNDEL.EXE
+MWUNDEL.HLP
+nlsfunc.exe
+scandisk.exe
+scandisk.ini
+share.exe
+sort.exe
+start.exe
+subst.exe
+sys.com
+xcopy.exe
+emm386.exe
+networks.txt
+os2.txt
+ramdrive.sys
+readme.txt
+setver.exe
+smartdrv.exe
+cache.exe
+cemm.exe
+cemmp.exe
+dos5help.chd
+fastart.exe
+fsedit.exe
+help.exe
+tu.exe
+upcu.exe
+delpurge.exe
+delwatch.exe
+diskmap.exe
+diskopt.exe
+dosbook.exe
+hidos.sys
+lock.exe
+login.exe
+memmax.exe
+password.exe
+rendir.exe
+setup.exe
+sulfnbk.exe
+sys.com
+taskmax.exe
+taskmax.ini
+touch.exe
+uninstal.exe
+xdel.exe
+xdir.exe
+[ren.old.msdos.files]
+mode_dos.com, mode.com
+[del.old.msdos.root]
+WINA20.386
+[ren.dxxspace.utils]
+DRVSPACE.EX~, DRVSPACE.EXE
+DBLSPACE.EX~, DBLSPACE.EXE
+DEFRAG.EX~,   DEFRAG.EXE
+SCANDISK.EX~, SCANDISK.EXE
+[del.dxxspace.utils]
+DRVSPACE.EXE
+DBLSPACE.EXE
+DEFRAG.EXE
+SCANDISK.EXE
+[dxxspace.bat.files]
+DRVSPACE.BAT
+DBLSPACE.BAT
+DEFRAG.BAT
+SCANDISK.BAT
+[SetupMSDblSpace]
+CopyFiles    = msdbl.files
+UpdateCfgSys = config_dummy
+[msdbl.files]
+dblspace.sys,drvspace.sys,,32  
+[config_dummy]
+[SetupNonMSDblSpace]
+[del.premsdos5.files]
+append.com
+asgnpart.com
+backup.exe
+bootf.com
+cache.sys
+cemm.exe
+cemmp.exe
+chkdsk.exe
+cmpqadap.com
+compact.exe
+configur.com
+Debug.exe
+detect.com
+diskcomp.exe
+diskcopy.exe
+diskinit.com
+diskinit.exe
+dosutil.meu
+dskscan.exe
+dsksetup.com
+edlin.exe
+emm386.sys
+enhdisk.sys
+fastopen.exe
+fastart.exe
+fdisk.com
+filesys.exe
+for150.exe
+format.exe
+gdu.exe
+graftabl.exe
+graphics.exe
+hardrive.sys
+hpcache.com
+hpdcache.com
+ifsfunc.exe
+indskbio.sys
+install.exe
+keyb32.com
+keybchf.com
+keybchg.com
+keybda.com
+keybfr.com
+keybfr.exe
+keybgk.com
+keybgr.com
+keybgr.exe
+keybit.com
+keybit.exe
+keybno.com
+keybsp.com
+keybsv.exe
+keybsw.com
+keybuk.com
+keybuk.exe
+keybus.com
+label.exe
+mode.exe
+mvbuild.exe
+pamcode.com
+paminstl.com
+part.exe
+password.exe
+prep.exe
+recover.exe
+restore.exe
+select.com
+select.dat
+select.exe
+select.hlp
+select.prt
+select1.dat
+select2.dat
+setup.exe
+shell.clr
+shell.hlp
+shell.meu
+shellb.com
+shellc.exe
+tree.exe
+vdisk.sys
+xmaem.sys
+zcache.sys
+zspool.com
+[PreQueueProviders]
+netdi.dll,SBSTREECOPYNWBOOTDISK
+infrared.dll,CleanUpPnPIrDevices
+[BeforeProvider]
+msprint.dll, SETUPENTRY
+[AfterProvider]
+netdi.dll,NDICLEANUPB4REBOOT
+setupx.dll,SURPLSETUP
+[CleanoutReg]
+HARDWARE
+SOFTWARE
+SYSTEM
+CONFIG
+ENUM
+REGISTRY
+[SetverEntries]
+APPEND.EXE
+BASIC.COM
+BASICA.COM
+DISKCOMP.EXE
+EXTDISK.SYS
+GRAPHICS.COM
+FASTOPEN.EXE
+MODE_DOS.COM
+PRINT.EXE
+REPLACE.EXE
+RESTORE.EXE
+SCPLUS.EXE
+SCSIC710.SYS
+TREE.COM
+VDISK.SYS
+[SetupUnInstallYes]
+CopyFiles = un.copy
+AddReg    = Un.AddReg
+DelReg    = Un.DelReg
+DelFiles  = un.del
+[SetupUnInstallNo]
+DelReg    = Un.DelReg, Un.Win98Gold.DelReg
+DelFiles  = un.del
+[un.copy]
+uninstal.exe
+[un.del]
+uninstal.exe
+[Un.AddReg]
+HKLM,%KEY_UNINSTALL%\Windows,DisplayName,,"%Win_DESC%"
+HKLM,%KEY_UNINSTALL%\Windows,UninstallString,,"%13%\uninstal.exe"
+HKLM,%KEY_UNINSTALL%\WindowsCleanup,DisplayName,,"%Win_Cln_DESC%"
+HKLM,%KEY_UNINSTALL%\WindowsCleanup,UninstallString,,"%13%\uninstal.exe /delete"
+[Un.DelReg]
+HKLM,%KEY_UNINSTALL%\Windows95
+HKLM,%KEY_UNINSTALL%\Windows95Cleanup
+[Un.Win98Gold.DelReg]
+HKLM,%KEY_UNINSTALL%\Windows
+HKLM,%KEY_UNINSTALL%\WindowsCleanup
+[Setup.Source.Files]
+catalog.cab
+precopy1.cab
+base2.cab
+base3.cab
+net3.cab
+net4.cab
+driver5.cab
+driver6.cab
+driver7.cab
+win_8.cab
+win_9.cab
+win_10.cab
+win_11.cab
+win_12.cab
+win_13.cab
+win_14.cab
+win_15.cab
+win_16.cab
+win_17.cab
+win_18.cab
+win_19.cab
+win_20.cab
+win_21.cab
+win_22.cab
+win_23.cab
+win_24.cab
+win_25.cab
+win_ol.cab
+mini.cab
+mini1.cab
+mini2.cab
+mini3.cab
+ols
+deltemp.com
+dossetup.bin
+extract.exe
+save32.com
+scandisk.com
+scandisk.exe
+scandisk.pif
+scandsk2.exe
+scanprog.exe
+scanreg.exe
+setup.exe
+setup.txt
+setup0.wav
+smartdrv.exe
+suback.bin
+suback16.bin
+suhelper.bin
+sumemfix.bin
+w9xsetup.bin
+wb16off.exe
+win1024.bin
+win640.bin
+win800.bin
+xmsmmgr.exe
+FORMAT.COM
+OEMSETUP.BIN
+OEMSETUP.EXE
+oembios.dll
+oembios.ini
+[DiskCleanup.Uninstall]
+DelReg=DCUninstall.DelReg
+[DCUninstall.DelReg]
+HKLM,%KEY_UNINSTALL%\Windows
+HKLM,%KEY_UNINSTALL%\WindowsCleanup
+[Bad_BIOS_List]
+[Data]
+ CCP=0
+[Strings]
+KEY_CURRENT    = "Software\Microsoft\Windows\CurrentVersion"
+KEY_UNINSTALL  = "Software\Microsoft\Windows\CurrentVersion\Uninstall"
+KEY_OPTIONAL   = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_RUNONCE    = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+KEY_RUN        = "Software\Microsoft\Windows\CurrentVersion\Run"
+KEY_CSP        = "Software\Microsoft\Windows\CurrentVersion\Uninstall\Windows 98 Service Pack 1"
+KEY_VXD        = "System\CurrentControlSet\Services\VxD"
+KEY_CPQPS2     = "Software\Compaq\Compaq Easy Access Button Support\Drivers\Mapping\KBD\PS2\HotKey"
+Y2K_GUID       = "{E5925FA0-73D1-11D2-BCC5-0000F83002C6}"
+O2K_GUID       = "{BDEADF00-C265-11d0-BCED-00A0C90AB50F}"
+WINDOWS_DEFAULT = "Windows Standard"    
+FAXDesc                 = "Microsoft Fax"
+SetTimeZone_Desc= "Time zone"
+BEZIER      = "Curves~1"       
+SSMARQUE    = "Scroll~1"       
+SSMYST      = "Mystif~1"       
+SCRNSAVE    = "BlankS~1"       
+SSFLYWIN    = "Flying~1"       
+SSSTARS     = "Flying~2"       
+Win_DESC      = "Uninstall Windows Millennium"
+Win_Cln_DESC  = "Delete Windows Millennium uninstall information"
+PUI_VERSION     = "4,90,1,1"
+PUI_DESC_SETUPC = "Windows Setup - Setup"
+KEY_CHKVER = "System\CurrentControlSet\control\SessionManager\CheckVerDLLs"
+KEY_WARNVER = "System\CurrentControlSet\control\SessionManager\WarnVerDLLs"
+KEY_PRESERVE = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\Preserve"
+Start            = "Startm~1"
+ProgramsFolder   = "Programs"
+ACCESSOR         = "Access~1"          
+SYSTEMTOOLS      = "System~1"
+PROGRAMF         = "Progra~1"          
+PLUS!            = "Plus!"             
+SETUP!98         = "Setup!98"          
+DIRECT           = "Direct~1"
+SYSTEM           = "System"
+AppDataShort     = "Applic~1"
+MSSharedShort    = "Micros~1"
+PROPSHEETHANDLER =  "Software\Microsoft\Windows\CurrentVersion\Controls Folder\Keyboard\shellex\PropertySheetHandlers"

@@ -1,0 +1,83 @@
+<HTML>
+	<HEAD>
+		<TITLE>Microsoft Program Guide</TITLE>
+	</HEAD>
+	<FRAMESET
+		FRAMEBORDER=0
+		FRAMESPACING=0
+		ROWS="20, *, 20"
+	>
+		<FRAME
+			NAME="top"
+			NORESIZE
+			SCROLLING=no
+			SRC="overscan.htm"
+		>
+		<FRAMESET
+			FRAMEBORDER=0
+			FRAMESPACING=0
+			COLS="26, *, 174, 26"
+		>
+			<FRAME
+				NAME="left"
+				NORESIZE
+				SCROLLING=no
+				SRC="overscan.htm"
+			>
+			<FRAMESET
+				FRAMEBORDER=0
+				FRAMESPACING=0
+				ROWS="*, 65"
+			>
+				<FRAME
+					NAME="EPG"
+					NORESIZE
+					SCROLLING=no
+					SRC="epg.htm"
+				>
+				<FRAME
+					NAME="AdSpace"
+					NORESIZE
+					SCROLLING=no
+					SRC="epgad.htm"
+				>
+			</FRAMESET>
+			<FRAMESET
+				FRAMEBORDER=0
+				FRAMESPACING=0
+				ROWS="*, 104, 65"
+			>
+				<FRAME
+					NAME="PSP"
+					NORESIZE
+					SCROLLING=no
+					SRC="psp.htm"
+				>
+				<FRAME
+					NAME="Options"
+					NORESIZE
+					SCROLLING=no
+					SRC="options.htm"
+				>
+				<FRAME
+					NAME="Banner"
+					NORESIZE
+					SCROLLING=no
+					SRC="banner.htm"
+				>
+			</FRAMESET>
+			<FRAME
+				NAME="right"
+				NORESIZE
+				SCROLLING=no
+				SRC="overscan.htm"
+			>
+		</FRAMESET>
+		<FRAME
+			NAME="bottom"
+			NORESIZE
+			SCROLLING=no
+			SRC="overscan.htm"
+		>
+	</FRAMESET>
+</HTML>

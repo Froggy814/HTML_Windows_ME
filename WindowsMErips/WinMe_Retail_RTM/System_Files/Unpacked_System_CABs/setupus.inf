@@ -1,0 +1,76 @@
+;===========================================================================
+;Setup.inf - MSN Installation
+;===========================================================================
+
+[Version]
+Signature=$CHICAGO$
+SetupClass=BASE
+AdvancedInf=2.5,%BadSetupVer%
+
+[Intl]
+Display=1033
+
+[SourceDisksNames]
+65=%DiskName%,,0
+
+[SourceDisksFiles]
+msnus.ini=65
+setupus.inf=65
+
+[DefaultInstall]
+CustomDestination=CustDestSection
+RunPostSetupCommands=PostSetupSection
+Copyfiles=Install.CopyFiles
+AddReg=RegInstall
+
+[CustDestSection]
+49400,49402=ProgFilesPath,5
+49404=MsnDirPath,5
+
+[ProgFilesPath]
+HKLM,"Software\Microsoft\Windows\CurrentVersion","ProgramFilesDir",,%24%\%ProgramFiles%
+
+[MsnDirPath]
+,,,,%24%\%ProgramFiles%\%OnlineServices%\%MSNDir%
+
+[DestinationDirs]
+Install.CopyFiles=49404
+
+[Install.CopyFiles]
+msn.ini,msnus.ini,,32
+
+[PostSetupSection]
+rundll32.exe advpack.dll,LaunchINFSection %49400%\%OnlineServices%\%MSNDir%\Extract\Metro.inf,DefaultInstall.NT,3
+rundll32.exe advpack.dll,LaunchINFSection %49400%\%OnlineServices%\%MSNDir%\Extract\Controls.inf,DefaultInstall.NT,3
+rundll32.exe advpack.dll,LaunchINFSection %49400%\%OnlineServices%\%MSNDir%\Extract\SWFlash.inf,DefaultInstall,3
+cmstp.exe /s /ni """"%49400%\%OnlineServices%\%MSNDir%\Extract\msn.inf""""
+%49400%\%OnlineServices%\%MSNDir%\rfrshdt.exe
+
+[RegInstall]
+HKLM,"Software\Microsoft\MSN\SoftwareInstalled","Major",,"5"
+HKLM,"Software\Microsoft\MSN\SoftwareInstalled","Minor",,"0"
+HKLM,"Software\Microsoft\MSN\SoftwareInstalled","Other",,"0"
+HKLM,"Software\Microsoft\MSN\SoftwareInstalled","Build",,"700"
+HKLM,"Software\Microsoft\MSN\SoftwareInstalled","Media",,"0"
+HKLM,"Software\Microsoft\MSN\SoftwareInstalled","NT5Compt",,"1"
+HKLM,"Software\Microsoft\MSN\SoftwareInstalled","Language",,"%Lang%"
+HKLM,"Software\Microsoft\MSN\SoftwareInstalled","Distributor",,"%Distributor%"
+HKLM,"Software\Microsoft\MSN\SoftwareInstalled","Campaign",,"%Campaign%"
+HKLM,"Software\Microsoft\MSN\SoftwareInstalled","CountryCode",,"%CountryCode%"
+HKCU,"Software\Microsoft\MSN\Settings","IgnorePV",0x00010001,0x00000001
+HKCU,"Software\Microsoft\MSN","ConfigValid",0x00010001,0x00000001
+HKLM,"Software\Microsoft\MSN\CIF","Complete",,"%CompleteCIF%"
+HKLM,"Software\Microsoft\MSN\CIF","Mandatory",,"%MandatoryCIF%"
+
+[Strings]
+BadSetupVer="Incompatible version of Setup Engine - ADVPACK.DLL"
+DiskName="Setup"
+OnlineServices="Online~1"
+MSNDir=MSN50
+ProgramFiles="Progra~1"
+Lang="English"
+Distributor="A1ABUFFETT"
+Campaign="0NT5010"
+CountryCode="1" ; 1 is for US - needs to be localized
+CompleteCIF="http://fdl.msn.com/public/msncifs/700/us/complete_win98.cif"
+MandatoryCIF="http://fdl.msn.com/public/msncifs/700/us/mandatory_win98.cif"

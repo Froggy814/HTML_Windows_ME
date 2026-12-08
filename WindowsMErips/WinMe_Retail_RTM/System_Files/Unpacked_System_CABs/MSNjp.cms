@@ -1,0 +1,115 @@
+[Profile Format]
+Version=4
+
+[ISP]
+PBFile=msn\Msnntt.pbk
+RegionFile=msn\Msnntt.pbr
+PBURL=http://phonebook.msn.com/pbserver/pbserver.dll
+Mask&SignOn=0x0001
+Match&SignOn=0x0000
+Mask&SignUp=0x0002
+Match&SignUp=0x0002
+Mask&Modem=0x0004
+Match&Modem=0x0000
+Mask&ISDN=0x0008
+Match&ISDN=0x0000
+Mask&Custom1=0x0010
+Match&Custom1=0x0010
+Mask&Custom2=0x0080
+Match&Custom2=0x0080
+Mask&MultiCast=0x0020
+Match&MultiCast=0x0000
+Mask&Surcharge=0x0040
+Match&Surcharge=0x0040
+Mask&MultiCastModem=0x0024
+Match&MultiCastModem=0x0000
+Mask&MultiCastISDN=0x0028
+Match&MultiCastISDN=0x0000
+Mask&NosurchargeSignon=0x0041
+Match&NosurchargeSignon=0x0000
+Mask&SurchargeSignon=0x0041
+Match&SurchargeSignon=0x0040
+FilterA&=NosurchargeSignon
+FilterB&=SurchargeSignon
+
+[Service Types]
+Modem=Modem
+ISDN=ISDN
+
+[Connection Manager]
+RedialCount=3
+RedialDelay=5
+Version=1
+DownloadDelay=15
+ServiceName=MSN
+ServiceMessage=
+PBMessage=
+DUN=MSN
+UserNamePrefix=MSN/
+UserNameSuffix=
+PasswordHandling=1
+Logo=
+Icon=MSN\Msnlogo.ico
+SmallIcon=MSN\Msnlogo.ico
+TrayIcon=MSN\Msnlogo.ico
+PBLogo=MSN\Phonebk.bmp
+Dialup=1
+Direct=1
+ConnectionType=0
+Tunnel=0
+TunnelReferences=0
+TunnelDUN=
+TunnelAddress=
+UseSameUserName=0
+HelpFile=MSN\Msn25.hlp
+ResetPassword=+%ProgramFiles%\Online Services\MSN27\pwdreset.exe+
+AnimatedLogo=1
+NoPromptReconnect=1
+IdleThreshold=25000
+Redial=1
+HideTrayIcon=1
+
+[Animated Logo]
+Movie=msn\signonjp.spl
+Quality=Best
+DeviceFont=True
+Scale=ExactFit
+
+[Animation Actions]
+Initial=1
+Dialing0=97
+Pausing=432
+Dialing1=468
+Authenticating=135
+Connected=431
+Error=444
+
+
+[Pre-Connect Actions]
+0=msn\SetPhone.dll, fnSetPhone
+0&Flags=2
+
+[Pre-Tunnel Actions]
+
+[Connect Actions]
+0=mbslgn32.dll, OnConnect "MSN" "%UserName%"
+1=cmdl32.exe %profile%
+2=msn\Wakeup.exe 
+3=msn\MSNLog.dll, fnConnect
+4=msn\POPUpdcl.exe  
+4&Flags=2
+
+[Auto Applications]
+
+[Disconnect Actions]
+0=mbslgn32.dll, OnDisconnect
+1=msn\Wakeup.exe /S
+2=msn\MSNLog.dll, fnDisconnect
+2&Flags=2
+
+[On-Error Actions]
+0=msn\MSNLog.dll, fnError %ErrorCode%
+0&Flags=2
+
+
+[Menu Options]

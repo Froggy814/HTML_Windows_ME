@@ -1,0 +1,365 @@
+[Version]
+Signature="$CHICAGO$"
+Class=Modem
+ClassGUID={4D36E96D-E325-11CE-BFC1-08002BE10318}
+Provider=%MS%
+DriverVer=06/08/2000, 5.00.2167.1
+[ControlFlags]
+ExcludeFromSelect=SERENUM\TCM8821
+ExcludeFromSelect=SERENUM\STO1003
+ExcludeFromSelect=SERENUM\TIX1001
+ExcludeFromSelect=SERENUM\STO1002
+ExcludeFromSelect=SERENUM\TIP0506
+ExcludeFromSelect=SERENUM\TIP0505
+ExcludeFromSelect=SERENUM\PCB1003
+ExcludeFromSelect=SERENUM\TWI1001
+[Manufacturer]
+%3Com%=3Com
+%Stollmann%=Stollmann
+%Tixi%=Tixi
+%Tiptel%=Tiptel 
+%Octal% =Octal
+%Telewell%=Telewell
+[Telewell]
+%Modem10PnP%=Modem6,SERENUM\TWI1001
+%Modem10V120_64PnP%=Modem6V120_64,Modem61,SERENUM\TWI1001
+%Modem10X75_64KPnP%=Modem6X75_64,Modem62,SERENUM\TWI1001
+%Modem10HDLC_PPP_64KPnP%=Modem6HDLC_PPP_64,Modem63,SERENUM\TWI1001
+%Modem10HDLC_PPP_128PnP%=Modem6HDLC_PPP_128,Modem64,SERENUM\TWI1001
+%Modem10V110_2DOT4KPnP%=Modem6V110_2DOT4,Modem66,SERENUM\TWI1001
+%Modem10V110_4DOT8KPnP%=Modem6V110_4DOT8,Modem67,SERENUM\TWI1001
+%Modem10V110_9DOT6KPnP%=Modem6V110_9DOT6,Modem68,SERENUM\TWI1001
+%Modem10V110_19DOT2KPnP%=Modem6V110_19DOT2,Modem69,SERENUM\TWI1001
+[3Com]
+%Modem3PnP%=Modem3,SERENUM\TCM8821
+%Modem3V120_64KPnP%=Modem3V120_64,Modem31,SERENUM\TCM8821
+%Modem3X75_64KPnP%=Modem3X75_64,Modem32,SERENUM\TCM8821
+%Modem3HDLC_PPP_64KPnP%=Modem3HDLC_PPP_64,Modem33,SERENUM\TCM8821
+[Stollmann]
+%Modem4PnP%=Modem4,SERENUM\STO1003
+%Modem4V120_64PnP%=Modem4V120_64,Modem41,SERENUM\STO1003
+%Modem4X75_64KPnP%=Modem4X75_64,Modem42,SERENUM\STO1003
+%Modem4HDLC_PPP_64KPnP%=Modem4HDLC_PPP_64,Modem43,SERENUM\STO1003
+%Modem4HDLC_PPP_128PnP%=Modem44HDLC_PPP_128,Modem44,SERENUM\STO1003
+%Modem6PnP%=Modem6,SERENUM\STO1002
+%Modem6V120_64PnP%=Modem6V120_64,Modem61,SERENUM\STO1002
+%Modem6X75_64KPnP%=Modem6X75_64,Modem62,SERENUM\STO1002
+%Modem6HDLC_PPP_64KPnP%=Modem6HDLC_PPP_64,Modem63,SERENUM\STO1002
+%Modem6HDLC_PPP_128PnP%=Modem6HDLC_PPP_128,Modem64,SERENUM\STO1002
+%Modem6V110_2DOT4KPnP%=Modem6V110_2DOT4,Modem66,SERENUM\STO1002
+%Modem6V110_4DOT8KPnP%=Modem6V110_4DOT8,Modem67,SERENUM\STO1002
+%Modem6V110_9DOT6KPnP%=Modem6V110_9DOT6,Modem68,SERENUM\STO1002
+%Modem6V110_19DOT2KPnP%=Modem6V110_19DOT2,Modem69,SERENUM\STO1002
+[Tixi]
+%Modem5V120_64PnP%=Modem5V120_64,Modem51,SERENUM\TIX1001
+%Modem5X75_64KPnP%=Modem5X75_64,Modem52,SERENUM\TIX1001
+%Modem5HDLC_PPP_64PnP%=Modem5HDLC_PPP_64,Modem53,SERENUM\TIX1001
+%Modem5HDLC_PPP_128PnP%=Modem5HDLC_PPP_128,Modem54,SERENUM\TIX1001
+%Modem5PnP%=Modem5,SERENUM\TIX1001
+[Tiptel]
+%Modem7PnP%=Modem7,SERENUM\TIP0506
+%Modem7V120_64PnP%=Modem7V120_64,Modem71,SERENUM\TIP0506
+%Modem7X75_64KPnP%=Modem7X75_64,Modem72,SERENUM\TIP0506
+%Modem7HDLC_PPP_64PnP%=Modem7HDLC_PPP_64,Modem73,SERENUM\TIP0506
+%Modem7HDLC_PPP_128PnP%=Modem7HDLC_PPP_128,Modem74,SERENUM\TIP0506
+%Modem7V110_2DOT4KPnP%=Modem7V110_2DOT4,Modem75,SERENUM\TIP0506
+%Modem7V110_4DOT8KPnP%=Modem7V110_4DOT8,Modem76,SERENUM\TIP0506
+%Modem7V110_9DOT6KPnP%=Modem7V110_9DOT6,Modem77,SERENUM\TIP0506
+%Modem7V110_19DOT2KPnP%=Modem7V110_19DOT2,Modem78,SERENUM\TIP0506
+%Modem8PnP%= Modem8,SERENUM\TIP0505
+%Modem8V120_64PnP%=Modem8V120_64,Modem81,SERENUM\TIP0505
+%Modem8X75_64KPnP%=Modem8X75_64,Modem82,SERENUM\TIP0505
+%Modem8HDLC_PPP_64PnP%=Modem8HDLC_PPP_64,Modem83,SERENUM\TIP0505
+%Modem8HDLC_PPP_128PnP%=Modem8HDLC_PPP_128,Modem84,SERENUM\TIP0505
+%Modem8V110_2DOT4KPnP%=Modem8V110_2DOT4,Modem85,SERENUM\TIP0505
+%Modem8V110_4DOT8KPnP%=Modem8V110_4DOT8,Modem86,SERENUM\TIP0505
+%Modem8V110_9DOT6KPnP%=Modem8V110_9DOT6,Modem87,SERENUM\TIP0505
+%Modem8V110_19DOT2KPnP%=Modem8V110_19DOT2,Modem88,SERENUM\TIP0505
+[Octal]
+%Modem9PnP%=Modem9,SERENUM\PCB1003
+%Modem9V120_64KPnP%=Modem9V120_64,Modem91,SERENUM\TCM8821
+%Modem9X75_64KPnP%=Modem9X75_64,Modem92,SERENUM\TCM8821
+%Modem9HDLC_PPP_64KPnP%=Modem9HDLC_PPP_64,Modem93,SERENUM\TCM8821
+%Modem9HDLC_PPP_128PnP%=Modem9HDLC_PPP_128,Modem94,SERENUM\TIP0505
+[V110_2DOT4K]
+HKR,Init,3,,"ATB0N2<cr>"
+[V110_4DOT8K]
+HKR,Init,3,,"ATB0N3<cr>"
+[V110_9DOT6K]
+HKR,Init,3,,"ATB0N4<cr>"
+[V110_19DOT2K]
+HKR,Init,3,,"ATB0N5<cr>"
+[HDLC_PPP_64K]
+HKR,Init,3,,"ATB3<cr>"
+[X75_64K]
+HKR,Init,3,,"ATB10<cr>"
+[V120_64K]
+HKR,Init,3,,"ATB13<cr>"
+[HDLC_PPP_128K]
+HKR,Init,3,,"ATB31<cr>"
+[Modem3V120_64]
+HKR,Init,3,,"AT&F<cr>"
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem3.AddReg, V120_64K
+[Modem3X75_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem3.AddReg, X75_64K
+[Modem3HDLC_PPP_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem3.AddReg, HDLC_PPP_64K
+[Modem3]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem3.AddReg
+[Modem4V120_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem3.AddReg, V120_64K
+[Modem4X75_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem3.AddReg, X75_64K
+[Modem4HDLC_PPP_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem3.AddReg, HDLC_PPP_64K
+[Modem4HDLC_PPP_128]
+DriverVer=06/01/1999,5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem3.AddReg, HDLC_PPP_128K
+[Modem4]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem3.AddReg
+[Modem5V120_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg, V120_64K
+[Modem5X75_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg, X75_64K
+[Modem5HDLC_PPP_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg, HDLC_PPP_64K
+[Modem5HDLC_PPP_128]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg, HDLC_PPP_128K
+[Modem5]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg
+[Modem6]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg
+[Modem6V120_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,V120_64K
+[Modem6X75_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,X75_64K
+[Modem6HDLC_PPP_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,HDLC_PPP_64K
+[Modem6HDLC_PPP_128]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,ISDN,Responses.ISDN,ISDN.128,Modem5.AddReg,Modem3.AddReg,HDLC_PPP_128K
+[Modem6V110_2DOT4]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,V110_2DOT4K
+[Modem6V110_4DOT8]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,V110_4DOT8K
+[Modem6V110_9DOT6]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,V110_9DOT6K
+[Modem6V110_19DOT2]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,V110_19DOT2K
+[Modem7V110_19DOT2]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,V110_19DOT2K
+[Modem7V110_9DOT6]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,V110_9DOT6K
+[Modem7V110_4DOT8]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,V110_4DOT8K
+[Modem7V110_2DOT4]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,V110_2DOT4K
+[Modem7HDLC_PPP_128]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,HDLC_PPP_128K
+[Modem7HDLC_PPP_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,HDLC_PPP_64K
+[Modem7X75_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,X75_64K
+[Modem7V120_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,V120_64K
+[Modem7]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg
+[Modem8V110_19DOT2]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,Modem5.AddReg,V110_19DOT2K
+[Modem8V110_9DOT6]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,Modem5.AddReg,V110_9DOT6K
+[Modem8V110_4DOT8]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,Modem5.AddReg,V110_4DOT8K
+[Modem8V110_2DOT4]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,Modem5.AddReg,V110_2DOT4K
+[Modem8HDLC_PPP_128]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,Modem5.AddReg,HDLC_PPP_128K
+[Modem8HDLC_PPP_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,Modem5.AddReg,HDLC_PPP_64K
+[Modem8X75_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,Modem5.AddReg,X75_64K
+[Modem8V120_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg,Modem5.AddReg,V120_64K
+[Modem8]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem5.AddReg,Modem3.AddReg
+[Modem9]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem3.AddReg
+[Modem9V120_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem3.AddReg, V120_64K
+[Modem9X75_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem3.AddReg,X75_64K
+[Modem9HDLC_PPP_64]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem3.AddReg,HDLC_PPP_64K
+[Modem9HDLC_PPP_128]
+DriverVer=06/08/2000, 5.00.0000.0
+AddReg=All,External,RESPONSES.ALL,Mfg.ISDN,Responses.ISDN,Modem3.AddReg,HDLC_PPP_128K
+[Modem3.AddReg]	
+HKR,Responses,"<cr><lf><cr><lf>OK<cr><lf>",1,00,00,00,00,00,00,00,00,00,00
+[Modem5.AddReg]	
+HKR,Responses,"<cr><lf>0<cr><lf>",1,00,00,00,00,00,00,00,00,00,00
+[Strings]
+Stollmann="Stollmann"
+Tiptel="Tiptel"
+Octal="Octal"
+Telewell = "Telewell"
+MS="Microsoft"
+3Com="3COM"
+Tixi="Tixi.Com GmbH"
+Modem3V120_64KPnP="Sportster ISDN TA V120 64 ext(Europe) V120 64"
+Modem3X75_64KPnP="Sportster ISDN TA X75 64 ext(Europe) "
+Modem3HDLC_PPP_64KPnP="Sportster ISDN TA PPP 64 ext(Europe) "
+Modem3PnP="Sportster ISDN TA ext(Europe) PnP"
+Modem4V120_64PnP="TA+PP2 V120 64"
+Modem4X75_64KPnP="TA+PP2 X75 64"
+Modem4HDLC_PPP_64KPnP="TA+PP2 PPP 64"
+Modem4HDLC_PPP_128PnP="TA+PP2 PPP 128"
+Modem4PnP="TA+PP2 PnP"
+Modem5V120_64PnP="ISDN D2 V120 64"
+Modem5X75_64KPnP="ISDN D2 X75 64"
+Modem5HDLC_PPP_64PnP="ISDN D2 PPP 64"
+Modem5HDLC_PPP_128PnP="ISDN D2 PPP 128"
+Modem5PnP="ISDN D2 PnP"
+Modem6V120_64PnP="TA+DAA V120 64"
+Modem6X75_64KPnP="TA+DAA X75 64"
+Modem6HDLC_PPP_64KPnP="TA+DAA PPP 64"
+Modem6HDLC_PPP_128PnP="TA+DAA PPP 128"
+Modem6V110_2DOT4KPnP="TA+DAA V110 2400"
+Modem6V110_4DOT8KPnP="TA+DAA V110 4800"
+Modem6V110_9DOT6KPnP="TA+DAA V110 9600"
+Modem6V110_19DOT2KPnP="TA+DAA V110 19200"
+Modem10PnP = "ISDN TA 128K PnP"
+Modem10V120_64PnP= "ISDN TA 128K V120 64"
+Modem10X75_64KPnP= "ISDN TA 128K X75 64"
+Modem10HDLC_PPP_64KPnP= "ISDN TA 128K PPP 64"
+Modem10HDLC_PPP_128PnP= "ISDN TA 128K  PPP 128"
+Modem10V110_2DOT4KPnP= "ISDN TA 128K V110 2400"
+Modem10V110_4DOT8KPnP= "ISDN TA 128K V110 4800"
+Modem10V110_9DOT6KPnP= "ISDN TA 128K V110 9600"
+Modem10V110_19DOT2KPnP= "ISDN TA 128K V110 19200"
+Modem6PnP="TA+DAA PnP"
+Modem7PnP="506 PnP"
+Modem7V120_64PnP="506 V120 64"
+Modem7X75_64KPnP="506 X75 64"
+Modem7HDLC_PPP_64PnP="506 PPP 64"
+Modem7HDLC_PPP_128PnP="506 PPP 128"
+Modem7V110_2DOT4KPnP="506 V110 2400"
+Modem7V110_4DOT8KPnP="506 V110 4800"
+Modem7V110_9DOT6KPnP="506 V110 9600"
+Modem7V110_19DOT2KPnP="506 V110 19200"
+Modem7PnP="506 PnP"
+Modem8V120_64PnP="505 V120 64"
+Modem8X75_64KPnP="505 X75 64"
+Modem8HDLC_PPP_64PnP="505 PPP 64"
+Modem8HDLC_PPP_128PnP="505 PPP 128"
+Modem8V110_2DOT4KPnP="505 V110 2400"
+Modem8V110_4DOT8KPnP="505 V110 4800"
+Modem8V110_9DOT6KPnP="505 V110 9600"
+Modem8V110_19DOT2KPnP="505 V110 19200"
+Modem8PnP="505 PnP"
+Modem9V120_64KPnP="PCBIT-TA V120 64"
+Modem9X75_64KPnP="PCBIT-TA X75 64"
+Modem9HDLC_PPP_64KPnP="PCBIT-TA PPP 64"
+Modem9HDLC_PPP_128PnP="PCBIT-TA PPP 128"
+Modem9PnP="PCBIT-TA PnP"
+[All]
+HKR,,FriendlyDriver,,unimodem.vxd
+HKR,,DevLoader,,*vcomm
+HKR,,PortSubClass,1,02
+HKR,,ConfigDialog,,modemui.dll
+HKR,,EnumPropPages,,"modemui.dll,EnumPropPages"
+HKR,Init,1,,"AT<cr>"
+HKR,Responses,"<cr><lf>OK<cr><lf>",1,00,00,00,00,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>ERROR<cr><lf>",1,03,00,00,00,00,00,00,00,00,00
+[EXTERNAL]
+HKR,,DeviceType,1,01
+[Responses.ALL]
+HKR,Responses,"0<cr>",1,00,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"9<cr>",1,01,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"1<cr>",1,02,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"4<cr>",1,03,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"3<cr>",1,04,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"6<cr>",1,05,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"7<cr>",1,06,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"8<cr>",1,07,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"2<cr>",1,08,00,00,00,00,00,00,00,00,00 
+HKR,Responses,"<cr><lf>RINGING<cr><lf>",  1,01,00,00,00,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT<cr><lf>",  1,02,00,00,00,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>NO CARRIER<cr><lf>",1,04,00,00,00,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>NO DIALTONE<cr><lf>",1,05,00,00,00,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>BUSY<cr><lf>", 1,06,00,00,00,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>NO ANSWER<cr><lf>",1,07,00,00,00,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>RING<cr><lf>", 1,08,00,00,00,00,00,00,00,00,00
+[Mfg.ISDN]
+HKR,,Properties,1,00,00,00,00,FF,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,30,01,00,00,00,C2,01,00,00,F4,01,00
+HKR,,DCB, 1,1c,00,00,00,00,c2,01,00,15,20,00,00,00,00,0a,00,0a,00,08,00,00,11,13,00,00,00
+HKR,,InactivityScale,1,0a,00,00,00
+HKR,,Reset,,"ATZ<cr>"
+HKR,Init,1,,"AT&FE0V1W<cr>"
+HKR,Init,2,,"ATV1&D2&C1S0=0<cr>"
+HKR,Monitor, 1,,"ATS0=0<cr>"
+HKR,Monitor, 2,,"None"
+HKR,Hangup,  1,,"ATH<cr>"
+HKR,Answer,  1,,"ATA<cr>"
+HKR,Settings,CallSetupFailTimer,,"S7=<#>"
+HKR,Settings,DialPrefix,,"D"
+HKR,Settings,DialSuffix,,""
+HKR,Settings,ErrorControl_Off,, ""
+HKR,Settings,FlowControl_Hard,, "&k3"
+HKR,Settings,FlowControl_Off,,  "&k0"
+HKR,Settings,FlowControl_Soft,, "&k4"
+HKR,Settings,InactivityTimeout,,"S50=<#>"
+HKR,Settings,Prefix,,"AT"
+HKR,Settings,Pulse,,"P"
+HKR,Settings,Terminator,,"<cr>"
+HKR,Settings,Tone,, "T"
+HKR,Settings,Blind_Off,,"X4"
+HKR,Settings,Blind_On,,"X3"
+[Responses.ISDN]
+HKR,Responses,"<cr><lf>CONNECT 64000<cr><lf>",1,02,02,00,fa,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 2400<cr><lf>",1,02,00,60,09,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 4800<cr><lf>",1,02,00,C0,12,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 9600<cr><lf>",1,02,00,80,25,00,00,00,00,00,00
+HKR,Responses,"<cr><lf>CONNECT 19200<cr><lf>",1,02,00,00,4B,00,00,00,00,00,00

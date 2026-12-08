@@ -1,0 +1,198 @@
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+
+<public:component>
+
+<public:property name="numOfItems" value=5  />
+<public:property name="maxLength"  value=30 />
+
+<public:attach event="onpropertychange" onevent="onPropertyChange()"                    />
+
+<public:attach event="oncontentready"   onevent="try { onContentReady(); } catch(e) {}" />
+
+</public:component>
+
+
+<BODY>
+    <TABLE id=idOuterTable border=0 cellPadding=0 cellSpacing=0>
+    <TR height=40px>
+    	 <TD valign=bottom>
+    		<DIV ID=MRU_Heading_Text class=ItemHeadingSmall style="margin-bottom: 5px">Recently viewed help topics</DIV>
+    	 </TD>
+    </TR>
+    <TR>
+    	 <TD>
+    		 <TABLE id=idInnerTable border=0 cellspacing=0 cellpadding=0>
+    		 </TABLE>
+    	 </TD>
+    </TR>
+    </TABLE>
+</BODY>
+
+
+<script>
+
+//
+// localizable variables/filenames
+//
+var L_HTMLContents_FileName = "hcp://system/images/HTMLHelp_sm.gif";
+var L_WEBContents_FileName  = "hcp://system/images/WebHelp_sm.gif";
+var L_Search_Message        = "Search: ";
+
+
+var oTbl      = null;
+var fResetTab = false;
+
+/////////////////////////////////////////////////////////////////////////////
+
+function onContentReady()
+{
+    var i;
+    var lCount;
+
+    var arrayTitle;
+    var elemRow;
+    var elemCell;
+    var strInnerHTML;
+
+
+	//
+	// Create the contents of the element.
+	//
+	element.appendChild( idOuterTable );
+	oTbl = idInnerTable;
+
+
+    // clear all rows in the taxonomy table first
+    lCount = oTbl.rows.length;
+    for(i=0; i<lCount; i++)
+    {
+        oTbl.deleteRow(0);
+    }
+
+
+    var re_System   = /^hcp:\/\/system\//i;
+    var re_Search   = /^hcp:\/\/system\/search.htm\?query=(.*)/i;
+
+    i=0;
+    var hs = pchealth.HelpSession.VisitedHelpPages( 1 );
+    for(var e = new Enumerator( hs ); !e.atEnd() && i<numOfItems; e.moveNext())
+    {
+        var hsItem   = e.item();
+        var strLink  = hsItem.URL;
+        var strTitle = hsItem.Title; if(strTitle == "") continue;
+        var strTitleShort;
+        var strEscapedTitle;
+        var strEscapedTitleShort;
+        var res;
+
+        if(strLink.match( re_System ))
+        {
+            if(res = strLink.match( re_Search ))
+            {
+                //
+                // Extract the query string.
+                //
+                strTitle = L_Search_Message + unescape( res[1] );
+            }
+            else
+            {
+                continue;
+            }
+        }
+
+        //
+        // Use the proper icon.
+        //
+        var img = L_WEBContents_FileName;
+        if(strLink.match( /\.hlp/i   ) ||
+           strLink.match( /\.chm/i   ) ||
+           strLink.match( /ms-its:/i )  )
+        {
+            img = L_HTMLContents_FileName;
+        }
+
+        //
+        // Get the last part on the title (for taxonomy....)
+        //
+        var arrayTitle = strTitle.split( "/" );
+        strTitle       = arrayTitle[arrayTitle.length-1];
+
+
+        if(strTitle.length > maxLength)
+        {
+           strTitleShort = strTitle.substr( 0, maxLength ) + "...";
+        }
+        else
+        {
+           strTitleShort = strTitle;
+        }
+
+		strEscapedTitle      = Common_AddQuotes    ( strTitle      );
+	    strEscapedTitleShort = Common_EscapeHTMLTag( strTitleShort );
+
+        elemRow  = oTbl.insertRow();
+
+        elemCell           = elemRow.insertCell(0);
+		elemCell.title     = strTitle;
+        elemCell.innerHTML = "<IMG SRC=\"" + img + "\" ALIGN=Absmiddle ALT=" + strEscapedTitle + ">&nbsp;";
+
+        elemCell           = elemRow.insertCell(1);
+		elemCell.title     = strTitle;
+        elemCell.valign    = "middle";
+        elemCell.noWrap    = true;
+
+        strInnerHTML = "<DIV class=PlainTextSmall>";
+        strInnerHTML += "<A tabIndex=" + (4000+i) + " title=" + strEscapedTitle + " href=" + Common_AddQuotes( strLink ) + ">";
+        strInnerHTML += strEscapedTitleShort;
+        strInnerHTML += "</A>";
+        strInnerHTML += "</DIV>";
+
+        elemCell.innerHTML = strInnerHTML; i++;
+
+		var aElem = elemCell.children[0].children[0];
+		aElem.onclick = onClick;
+		aElem.Context = hsItem;
+    }
+}
+
+function onClick()
+{
+    event.cancelBubble = true;
+    event.returnValue  = false;
+
+	pchealth.HelpSession.Navigate( event.srcElement.Context );
+}
+
+function onPropertyChange()
+{
+	if(fResetTab)
+	{
+		fResetTab = false;
+		return;
+	}
+
+    switch( event.propertyName )
+    {
+	case "tabIndex":
+		if(element.tabIndex != -1)
+		{
+			//
+			// We need to reset the outside property, but this fires a new 'onPropertyChange' event, that should be killed.
+			//
+
+			var tags = oTbl.all.tags("A");
+		    for(var i=0; i<tags.length; i++)
+	    	{
+    	    	tags[i].tabIndex = element.tabIndex;
+			}
+	
+			fResetTab             = true;
+			element.tabIndex      = -1;
+		}
+        break;
+    }
+}
+
+</script>

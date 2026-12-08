@@ -1,0 +1,1476 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[DestinationDirs]
+MS_SMALL_DelFiles  = 11        
+MS_LARGE_DelFiles  = 11
+SmallTTFonts       = 20
+WebFonts           = 20
+LargeTTFonts       = 20
+CyrillicNLSFiles   = 11
+GreekNLSFiles      = 11
+CENLSFiles         = 11
+TurkishNLSFiles    = 11
+BalticNLSFiles     = 11
+CyrillicKbds       = 11
+GreekKbds          = 11
+CEKbds             = 11
+TurkishKbds        = 11
+BalticKbds         = 11
+ttfonts.del.files  = 11
+tt_FOT.del.files   = 11
+folder.sys         = 11
+folder.win         = 25
+MultiLangInf       = 17
+OldFonFiles        = 11
+[BaseWinOptions]
+MultiLanguageSupport
+bothfontsizes
+WebFonts.Base
+[MultiLanguageSupport]
+CopyFiles=MultiLangInf
+AddReg=RegMultiLanguage
+[DeleteStartupEntries]
+setup.ini,group1,,"""%add852_Desc%"""
+setup.ini,group1,,"""%add866_Desc%"""
+setup.ini,group1,,"""%KbdInd_Desc%"""
+setup.ini,group3,,"""%add852_Desc%"""
+setup.ini,group3,,"""%add866_Desc%"""
+setup.ini,group4,,"""%KbdInd_Desc%"""
+setup.ini,group7,,"""%add852_Desc%"""
+setup.ini,group7,,"""%add866_Desc%"""
+setup.ini,group2,,"""%KbdInd_Desc%"""
+[DeleteFields]
+win.ini,Windows,run,*LANGSHOW*,,1
+win.ini,Windows,run,*lbut*,,1
+win.ini,windows,run,*langshow*,,1
+[MultiLangInf]
+mullang.inf
+[bothfontsizes]
+CopyFiles=folder.sys, folder.win
+DelFiles = ttfonts.del.files, tt_FOT.del.files, MS_SMALL_DelFiles, MS_LARGE_DelFiles, OldFonFiles
+UpdateInis=ttfonts.inis, OldFontSubRemove, FontSubs, lucon.inis, DeleteStartupEntries
+DelReg=MS_FONTSIZE_DelReg, folder.delreg
+UpdateIniFields=DeleteFields
+AddReg=MS_FONTSIZE_AddReg, folder.addreg, lucon.addreg, nls.reg, nls.hkcu.reg, ML.reg, EnglishOnly
+PerUserInstall = nls.pui
+[folder.sys]
+panmap.dll
+fontreg.exe
+fontext.dll
+[folder.win]
+fontview.exe
+[WebFonts.Base]
+CopyFiles = WebFonts
+UpdateInis= WebFonts.inis
+[MultiLanguage]
+ClassDesc=%MultiLanguageDesc%
+ListOptions=MultiLanguageList
+DefaultOption=ENGLISH_M
+IconIndex=50
+[MultiLanguageList]
+ENGLISH_M
+BALTIC_M
+CE_M
+CYRILLIC_M
+GREEK_M
+TURKISH_M
+[ENGLISH_M]
+OptionDesc=%EnglishDes_M%
+AddReg=EnglishOnly
+[INSTALL_SMALL_FONTS]
+CopyFiles=SmallTTFonts
+[INSTALL_LARGE_FONTS]
+CopyFiles=LargeTTFonts
+[ML.reg]
+HKLM,%KEY_Optional%,"Baltic",,"Baltic"
+HKLM,%KEY_Optional%\Baltic,INF,,"mullang.inf"
+HKLM,%KEY_Optional%\Baltic,Section,,"Baltic"
+HKLM,%KEY_Optional%,"CE",,"CE"
+HKLM,%KEY_Optional%\CE,INF,,"mullang.inf"
+HKLM,%KEY_Optional%\CE,Section,,"CE"
+HKLM,%KEY_Optional%,"Cyrillic",,"Cyrillic"
+HKLM,%KEY_Optional%\Cyrillic,INF,,"mullang.inf"
+HKLM,%KEY_Optional%\Cyrillic,Section,,"Cyrillic"
+HKLM,%KEY_Optional%,"Greek",,"Greek"
+HKLM,%KEY_Optional%\Greek,INF,,"mullang.inf"
+HKLM,%KEY_Optional%\Greek,Section,,"Greek"
+HKLM,%KEY_Optional%,"Turkish",,"Turkish"
+HKLM,%KEY_Optional%\Turkish,INF,,"mullang.inf"
+HKLM,%KEY_Optional%\Turkish,Section,,"Turkish"
+[GREEK_M]
+OptionDesc=%GreekDes_M%
+CopyFiles=LargeTTFonts, GreekNLSFiles, GreekKbds
+AddReg=GreekInstalled
+UpdateInis=GreekSubs
+[CYRILLIC_M]
+OptionDesc=%CyrillicDes_M%
+CopyFiles=LargeTTFonts, CyrillicNLSFiles, CyrillicKbds
+AddReg=CyrillicInstalled
+UpdateInis=CyrillicSubs
+[CE_M]
+OptionDesc=%CEDes_M%
+CopyFiles=LargeTTFonts, CENLSFiles, CEKbds
+AddReg=CEInstalled
+UpdateInis=CESubs
+[BALTIC_M]
+OptionDesc=%BalticDes_M%
+CopyFiles=LargeTTFonts, BalticNLSFiles, BalticKbds
+AddReg=BalticInstalled
+UpdateInis=BalticSubs
+[TURKISH_M]
+OptionDesc=%TurkishDes_M%
+CopyFiles=LargeTTFonts, TurkishNLSFiles, TurkishKbds
+AddReg=TurkishInstalled
+UpdateInis=TurkishSubs
+[GreekSubs]
+win.ini,FontSubstitutes,,"Arial Greek,161=Arial,161",
+win.ini,FontSubstitutes,,"Courier New Greek,161=Courier New,161",
+win.ini,FontSubstitutes,,"Times New Roman Greek,161=Times New Roman,161",
+[CyrillicSubs]
+win.ini,FontSubstitutes,,"Arial Cyr,204=Arial,204"
+win.ini,FontSubstitutes,,"Courier New Cyr,204=Courier New,204"
+win.ini,FontSubstitutes,,"Times New Roman Cyr,204=Times New Roman,204"
+[CESubs]
+win.ini,FontSubstitutes,,"Arial CE,238=Arial,238"
+win.ini,FontSubstitutes,,"Courier New CE,238=Courier New,238"
+win.ini,FontSubstitutes,,"Times New Roman CE,238=Times New Roman,238"
+[TurkishSubs]
+win.ini,FontSubstitutes,,"Arial Tur,162=Arial,162"
+win.ini,FontSubstitutes,,"Courier New Tur,162=Courier New,162"
+win.ini,FontSubstitutes,,"Times New Roman Tur,162=Times New Roman,162"
+[BalticSubs]
+win.ini,FontSubstitutes,,"Arial Baltic,186=Arial,186"
+win.ini,FontSubstitutes,,"Courier New Baltic,186=Courier New,186"
+win.ini,FontSubstitutes,,"Times New Roman Baltic,186=Times New Roman,186"
+[GreekInstalled]
+HKLM,%KEY_Optional%\Baltic,Installed,,"0"
+HKLM,%KEY_Optional%\CE,Installed,,"0"
+HKLM,%KEY_Optional%\Cyrillic,Installed,,"0"
+HKLM,%KEY_Optional%\Turkish,Installed,,"0"
+HKLM,%KEY_Optional%\Greek,Installed,,"1"
+HKLM, %KEY_Nls%\Locale,00000408,,%00000408%     
+HKLM,"%KEY_Keyboard%\00000408","layout file",,kbdgk.kbd
+HKLM,"%KEY_Keyboard%\00000408","layout text",,%KBD_GK%
+HKLM,"%KEY_Keyboard%\00010408","layout file",,kbdgk220.kbd
+HKLM,"%KEY_Keyboard%\00010408","layout text",,%KBD_GK220%
+HKLM,"%KEY_Keyboard%\00010408","layout id",,0016
+HKLM,"%KEY_Keyboard%\00020408","layout file",,kbdgl220.kbd
+HKLM,"%KEY_Keyboard%\00020408","layout text",,%KBD_GL220%
+HKLM,"%KEY_Keyboard%\00020408","layout id",,0017
+HKLM,"%KEY_Keyboard%\00030408","layout file",,kbdgk319.kbd
+HKLM,"%KEY_Keyboard%\00030408","layout text",,%KBD_GK319%
+HKLM,"%KEY_Keyboard%\00030408","layout id",,0018
+HKLM,"%KEY_Keyboard%\00040408","layout file",,kbdgl319.kbd
+HKLM,"%KEY_Keyboard%\00040408","layout text",,%KBD_GL319%
+HKLM,"%KEY_Keyboard%\00040408","layout id",,0011
+HKLM,"%KEY_Keyboard%\00050408","layout file",,kbdgkl.kbd
+HKLM,"%KEY_Keyboard%\00050408","layout text",,%KBD_GKL%
+HKLM,"%KEY_Keyboard%\00050408","layout id",,0019
+HKLM, %KEY_Nls%\Codepage,1253,,cp_1253.nls
+HKLM, %KEY_Nls%\Codepage,28597,,cp_28597.nls
+[CyrillicInstalled]
+HKLM,%KEY_Optional%\Baltic,Installed,,"0"
+HKLM,%KEY_Optional%\CE,Installed,,"0"
+HKLM,%KEY_Optional%\Greek,Installed,,"0"
+HKLM,%KEY_Optional%\Turkish,Installed,,"0"
+HKLM,%KEY_Optional%\Cyrillic,Installed,,"1"
+HKLM, %KEY_Nls%\Locale,00000423,,%00000423%     
+HKLM,"%KEY_Keyboard%\00000423","layout file",,kbdblr.kbd
+HKLM,"%KEY_Keyboard%\00000423","layout text",,%KBD_BLR%
+HKLM, %KEY_Nls%\Locale,00000402,,%00000402%     
+HKLM,"%KEY_Keyboard%\00000402","layout file",,kbdbul.kbd
+HKLM,"%KEY_Keyboard%\00000402","layout text",,%KBD_BUL%
+HKLM,"%KEY_Keyboard%\00010402","layout file",,kbdbll.kbd
+HKLM,"%KEY_Keyboard%\00010402","layout text",,%KBD_BLL%
+HKLM,"%KEY_Keyboard%\00010402","layout id",,0004
+HKLM, %KEY_Nls%\Locale,0000042F,,%0000042F%     
+HKLM,"%KEY_Keyboard%\0000042F","layout file",,kbdmac.kbd
+HKLM,"%KEY_Keyboard%\0000042F","layout text",,%KBD_MKD%
+HKLM, %KEY_Nls%\Locale,00000419,,%00000419%     
+HKLM,"%KEY_Keyboard%\00000419","layout file",,kbdru.kbd
+HKLM,"%KEY_Keyboard%\00000419","layout text",,%KBD_RU%
+HKLM,"%KEY_Keyboard%\00010419","layout file",,kbdru1.kbd
+HKLM,"%KEY_Keyboard%\00010419","layout text",,%KBD_RU1%
+HKLM,"%KEY_Keyboard%\00010419","layout id",,0008
+HKLM, %KEY_Nls%\Locale,00000C1A,,%00000C1A%     
+HKLM,"%KEY_Keyboard%\00000C1A","layout file",,kbdycc.kbd
+HKLM,"%KEY_Keyboard%\00000C1A","layout text",,%KBD_YCC%
+HKLM,"%KEY_Keyboard%\00010C1A","layout file",,kbdycl.kbd
+HKLM,"%KEY_Keyboard%\00010C1A","layout text",,%KBD_YCL%
+HKLM,"%KEY_Keyboard%\00010C1A","layout id",,0009
+HKLM, %KEY_Nls%\Locale,00000422,,%00000422%     
+HKLM,"%KEY_Keyboard%\00000422","layout file",,kbdur.kbd
+HKLM,"%KEY_Keyboard%\00000422","layout text",,%KBD_UR%
+HKLM, %KEY_Nls%\Codepage,1251,,cp_1251.nls
+HKLM, %KEY_Nls%\Codepage,20866,,cp_20866.nls
+HKLM, %KEY_Nls%\Codepage,28595,,cp_28595.nls
+[CEInstalled]
+HKLM,%KEY_Optional%\Baltic,Installed,,"0"
+HKLM,%KEY_Optional%\Cyrillic,Installed,,"0"
+HKLM,%KEY_Optional%\Greek,Installed,,"0"
+HKLM,%KEY_Optional%\Turkish,Installed,,"0"
+HKLM,%KEY_Optional%\CE,Installed,,"1"
+HKLM, %KEY_Nls%\Locale,0000041C,,%0000041C%                
+HKLM,"%KEY_Keyboard%\0000041C","layout file",,kbdal.kbd
+HKLM,"%KEY_Keyboard%\0000041C","layout text",,%KBD_AL%
+HKLM, %KEY_Nls%\Locale,0000041A,,%0000041A%                
+HKLM,"%KEY_Keyboard%\0000041A","layout file",,kbdcr.kbd
+HKLM,"%KEY_Keyboard%\0000041A","layout text",,%KBD_CR%
+HKLM, %KEY_Nls%\Locale,00000405,,%00000405%                
+HKLM,"%KEY_Keyboard%\00000405","layout file",,kbdcz.kbd
+HKLM,"%KEY_Keyboard%\00000405","layout text",,%KBD_CZ%
+HKLM,"%KEY_Keyboard%\00010405","layout file",,kbdcz1.kbd
+HKLM,"%KEY_Keyboard%\00010405","layout text",,%KBD_CZ1%
+HKLM,"%KEY_Keyboard%\00010405","layout id",,0005
+HKLM,"%KEY_Keyboard%\00020405","layout file",,kbdcz2.kbd
+HKLM,"%KEY_Keyboard%\00020405","layout text",,%KBD_CZ2%
+HKLM,"%KEY_Keyboard%\00020405","layout id",,000A
+HKLM, %KEY_Nls%\Locale,0000040E,,%0000040E%                
+HKLM,"%KEY_Keyboard%\0000040E","layout file",,kbdhu.kbd
+HKLM,"%KEY_Keyboard%\0000040E","layout text",,%KBD_HU%
+HKLM,"%KEY_Keyboard%\0001040E","layout file",,kbdhu1.kbd
+HKLM,"%KEY_Keyboard%\0001040E","layout text",,%KBD_HU1%
+HKLM,"%KEY_Keyboard%\0001040E","layout id",,0006
+HKLM, %KEY_Nls%\Locale,00000415,,%00000415%                
+HKLM,"%KEY_Keyboard%\00000415","layout file",,kbdpl.kbd
+HKLM,"%KEY_Keyboard%\00000415","layout text",,%KBD_PL%
+HKLM,"%KEY_Keyboard%\00010415","layout file",,kbdpl1.kbd
+HKLM,"%KEY_Keyboard%\00010415","layout text",,%KBD_PL1%
+HKLM,"%KEY_Keyboard%\00010415","layout id",,0007
+HKLM, %KEY_Nls%\Locale,00000418,,%00000418%                
+HKLM,"%KEY_Keyboard%\00000418","layout file",,kbdro.kbd
+HKLM,"%KEY_Keyboard%\00000418","layout text",,%KBD_RO%
+HKLM, %KEY_Nls%\Locale,0000041B,,%0000041B%                
+HKLM,"%KEY_Keyboard%\0000041B","layout file",,kbdsl.kbd
+HKLM,"%KEY_Keyboard%\0000041B","layout text",,%KBD_SL%
+HKLM, %KEY_Nls%\Locale,00000424,,%00000424%                
+HKLM,"%KEY_Keyboard%\00000424","layout file",,kbdsv.kbd
+HKLM,"%KEY_Keyboard%\00000424","layout text",,%KBD_SV%
+HKLM, %KEY_Nls%\Codepage,1250,,cp_1250.nls
+HKLM, %KEY_Nls%\Codepage,28592,,cp_28592.nls
+[BalticInstalled]
+HKLM,%KEY_Optional%\CE,Installed,,"0"
+HKLM,%KEY_Optional%\Cyrillic,Installed,,"0"
+HKLM,%KEY_Optional%\Greek,Installed,,"0"
+HKLM,%KEY_Optional%\Turkish,Installed,,"0"
+HKLM,%KEY_Optional%\Baltic,Installed,,"1"
+HKLM, %KEY_Nls%\Locale,00000425,,%00000425%                
+HKLM,"%KEY_Keyboard%\00000425","layout file",,kbdes.kbd
+HKLM,"%KEY_Keyboard%\00000425","layout text",,%KBD_ES%
+HKLM, %KEY_Nls%\Locale,00000426,,%00000426%                
+HKLM,"%KEY_Keyboard%\00000426","layout file",,kbdlv.kbd
+HKLM,"%KEY_Keyboard%\00000426","layout text",,%KBD_LV%
+HKLM,"%KEY_Keyboard%\00010426","layout file",,kbdlv1.kbd
+HKLM,"%KEY_Keyboard%\00010426","layout text",,%KBD_LV1%
+HKLM,"%KEY_Keyboard%\00010426","layout id",,0015
+HKLM, %KEY_Nls%\Locale,00000427,,%00000427%                
+HKLM,"%KEY_Keyboard%\00000427","layout file",,kbdlt.kbd
+HKLM,"%KEY_Keyboard%\00000427","layout text",,%KBD_LT%
+HKLM,"%KEY_Keyboard%\00010427","layout file",,kbdlt1.kbd
+HKLM,"%KEY_Keyboard%\00010427","layout text",,%KBD_LT1%
+HKLM,"%KEY_Keyboard%\00010427","layout id",,0027
+HKLM, %KEY_Nls%\Codepage,1257,,cp_1257.nls
+[TurkishInstalled]
+HKLM,%KEY_Optional%\Baltic,Installed,,"0"
+HKLM,%KEY_Optional%\CE,Installed,,"0"
+HKLM,%KEY_Optional%\Cyrillic,Installed,,"0"
+HKLM,%KEY_Optional%\Greek,Installed,,"0"
+HKLM,%KEY_Optional%\Turkish,Installed,,"1"
+HKLM, %KEY_Nls%\Locale,0000041F,,%0000041F%
+HKLM,"%KEY_Keyboard%\0000041F","layout file",,kbdtuq.kbd
+HKLM,"%KEY_Keyboard%\0000041F","layout text",,%KBD_TUQ%
+HKLM,"%KEY_Keyboard%\0001041F","layout file",,kbdtuf.kbd
+HKLM,"%KEY_Keyboard%\0001041F","layout text",,%KBD_TUF%
+HKLM,"%KEY_Keyboard%\0001041F","layout id",,0014
+HKLM, %KEY_Nls%\Codepage,1254,,cp_1254.nls
+[RegMultiLanguage]
+HKLM,%KEY_Optional%,"MultiLanguageTop",,"MultiLanguageTop"
+HKLM,%KEY_Optional%\MultiLanguageTop,INF,,"mullang.inf"
+HKLM,%KEY_Optional%\MultiLanguageTop,Section,,"MultiLanguageTop"
+HKLM,%KEY_Optional%\MultiLanguageTop,Installed,,"1"
+[EnglishOnly]
+HKLM,%KEY_Optional%\Baltic,Installed,,"0"
+HKLM,%KEY_Optional%\CE,Installed,,"0"
+HKLM,%KEY_Optional%\Cyrillic,Installed,,"0"
+HKLM,%KEY_Optional%\Greek,Installed,,"0"
+HKLM,%KEY_Optional%\Turkish,Installed,,"0"
+[folder.addreg]
+HKCR,CLSID\{BD84B381-8CA2-1069-AB1D-08000948F534},,,"PANOSE Core Mapper"
+HKCR,CLSID\{BD84B381-8CA2-1069-AB1D-08000948F534}\InprocServer32,,,"panmap.dll"
+HKCR,CLSID\{BD84B381-8CA2-1069-AB1D-08000948F534}\InprocServer32,ThreadingModel,,"Apartment"
+HKCR,CLSID\{BD84B380-8CA2-1069-AB1D-08000948F534},,,"%Font_Folder_Desc%"
+HKCR,CLSID\{BD84B380-8CA2-1069-AB1D-08000948F534}\InProcServer32,,,"fontext.dll"
+HKCR,CLSID\{BD84B380-8CA2-1069-AB1D-08000948F534}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,CLSID\{BD84B380-8CA2-1069-AB1D-08000948F534}\DefaultIcon,,,"fontext.dll, -101"
+HKCR,CLSID\{BD84B380-8CA2-1069-AB1D-08000948F534}\Hierarchical,,,"0"
+HKCR,ttffile\shell
+HKCR,ttffile\shell\open
+HKCR,ttffile\shell\open\command,,,"%25%\fontview.exe %%1"
+HKCR,ttffile\shell\print
+HKCR,ttffile\shell\print\command,,,"%25%\fontview.exe /p %%1"
+HKCR,fonfile\shell
+HKCR,fonfile\shell\open
+HKCR,fonfile\shell\open\command,,,"%25%\fontview.exe %%1"
+HKCR,fonfile\shell\print
+HKCR,fonfile\shell\print\command,,,"%25%\fontview.exe /p %%1"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RenameFiles\Win,,,%25%
+HKLM,Software\Microsoft\Windows\CurrentVersion\RenameFiles\Win,FONTS,,"FONTS,4"
+[folder.delreg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{BD84B380-8CA2-1069-AB1D-08000948F534}
+[LargeTTFonts]
+arial.ttf,,,8
+arialbd.ttf,,,8
+arialbi.ttf,,,8
+ariali.ttf,,,8
+cour.ttf,,,8
+courbd.ttf,,,8
+courbi.ttf,,,8
+couri.ttf,,,8
+times.ttf,,,8
+timesbd.ttf,,,8
+timesbi.ttf,,,8
+timesi.ttf,,,8
+tahoma.ttf,,,8
+tahomabd.ttf,,,8
+lucon.ttf,,,8
+marlett.ttf,,,8
+symbol.ttf,,,8
+wingding.ttf,,,8
+modern.fon,,,8
+wst_engl.fon,,,8
+wst_germ.fon,,,8
+wst_swed.fon,,,8
+wst_ital.fon,,,8
+wst_fren.fon,,,8
+wst_span.fon,,,8
+wst_czec.fon,,,8
+desktop.ini
+[SmallTTFonts]
+arial.ttf,,,8
+arialbd.ttf,,,8
+arialbi.ttf,,,8
+ariali.ttf,,,8
+cour.ttf,,,8
+courbd.ttf,,,8
+courbi.ttf,,,8
+couri.ttf,,,8
+lucon.ttf,,,8
+marlett.ttf,,,8
+tahoma.ttf,,,8
+tahomabd.ttf,,,8
+times.ttf,,,8
+timesbd.ttf,,,8
+timesbi.ttf,,,8
+timesi.ttf,,,8
+symbol.ttf,,,8
+wingding.ttf,,,8
+modern.fon,,,8
+wst_engl.fon,,,8
+wst_germ.fon,,,8
+wst_swed.fon,,,8
+wst_ital.fon,,,8
+wst_fren.fon,,,8
+wst_span.fon,,,8
+wst_czec.fon,,,8
+desktop.ini
+[WebFonts]
+ARIBLK.TTF,,,8
+COMIC.TTF,,,8
+COMICBD.TTF,,,8
+IMPACT.TTF,,,8
+TREBUC.TTF,,,8
+TREBUCBD.TTF,,,8
+TREBUCBI.TTF,,,8
+TREBUCIT.TTF,,,8
+VERDANA.TTF,,,8
+VERDANAB.TTF,,,8
+VERDANAI.TTF,,,8
+VERDANAZ.TTF,,,8
+WEBDINGS.TTF,,,8
+desktop.ini
+[ttfonts.del.files]
+ariag.ttf
+ariagbd.ttf
+ariagi.ttf
+ariagibd.ttf
+aricyr.ttf
+aricyrb.ttf
+aricyrbi.ttf
+aricyri.ttf
+arigbd.ttf
+ceariabd.ttf
+ceariabi.ttf
+cearial.ttf
+ceariali.ttf
+cecour.ttf
+cecourbd.ttf
+cecourbi.ttf
+cecouri.ttf
+coucyr.ttf
+coucyrb.ttf
+coucyrbi.ttf
+coucyri.ttf
+courg.ttf
+courgbd.ttf
+courgi.ttf
+courgibd.ttf
+cetimebd.ttf
+cetimebi.ttf
+cetimes.ttf
+cetimesi.ttf
+timcyr.ttf
+timcyrb.ttf
+timcyrbi.ttf
+timcyri.ttf
+timeg.ttf
+timegbd.ttf
+timegi.ttf
+timegibd.ttf
+paarcl.ttf
+pacourn.ttf
+pacourb.ttf
+pamou.ttf
+pamoub.ttf
+pamouc.ttf
+pamoucb.ttf
+pass.ttf
+passbl.ttf
+passb.ttf
+passc.ttf
+passcb.ttf
+passl.ttf
+passlc.ttf
+passt.ttf
+passtc.ttf
+pas.ttf
+pasb.ttf
+pasuv.ttf
+pasuvb.ttf
+pasuvc.ttf
+pasuvcb.ttf
+paubecm.ttf
+paubem.ttf
+paufasb.ttf
+paufasn.ttf
+paufub.ttf
+paufun.ttf
+paufucn.ttf
+paushob.ttf
+cour.ttf
+courbd.ttf
+courbi.ttf
+couri.ttf
+mscon.ttf
+times.ttf
+timesbd.ttf
+timesbi.ttf
+timesi.ttf
+symbol.ttf
+wingding.ttf
+[tt_FOT.del.files]
+aricyr.fot
+aricyrb.fot
+aricyrbi.fot
+aricyri.fot
+ariag.fot
+ariagbd.fot
+ariagi.fot
+ariagibd.fot
+ceariabd.fot
+ceariabi.fot
+cearial.fot
+ceariali.fot
+cecour.fot
+cecourbd.fot
+cecourbi.fot
+cecouri.fot
+coucyr.fot
+coucyrb.fot
+coucyrbi.fot
+coucyri.fot
+courg.fot
+courgbd.fot
+courgi.fot
+courgibd.fot
+cetimebd.fot
+cetimebi.fot
+cetimes.fot
+cetimesi.fot
+timcyr.fot
+timcyrb.fot
+timcyrbi.fot
+timcyri.fot
+timeg.fot
+timegbd.fot
+timegi.fot
+timegibd.fot
+paarcl.fot
+pacourn.fot
+pacourb.fot
+pamou.fot
+pamoub.fot
+pamouc.fot
+pamoucb.fot
+pass.fot
+passbl.fot
+passb.fot
+passc.fot
+passcb.fot
+passl.fot
+passlc.fot
+passt.fot
+passtc.fot
+pas.fot
+pasb.fot
+pasuv.fot
+pasuvb.fot
+pasuvc.fot
+pasuvcb.fot
+paubecm.fot
+paubem.fot
+paufasb.fot
+paufasn.fot
+paufub.fot
+paufun.fot
+paufucn.fot
+paushob.fot
+cour.fot
+courbd.fot
+courbi.fot
+couri.fot
+symbol.fot
+times.fot
+timesbd.fot
+timesbi.fot
+timesi.fot
+wingding.fot
+[OldFontSubRemove]
+win.ini,FontSubstitutes,"Helvetica=Arial",,1
+win.ini,FontSubstitutes,"MS Shell Dlg=MS Sans Serif",,1
+win.ini,FontSubstitutes,"MT Symbol=Symbol",,1
+win.ini,FontSubstitutes,"System,0=System,162",
+win.ini,FontSubstitutes,"Small Fonts,0=Small Fonts,162",
+win.ini,FontSubstitutes,"MS Shell Dlg,0=MS Sans Serif,162",
+win.ini,FontSubstitutes,"Helv,0=MS Sans Serif,162",
+win.ini,FontSubstitutes,"Tms Rmn,0=MS Serif,162",
+win.ini,FontSubstitutes,"Arial Tur,162=Arial,162",
+win.ini,FontSubstitutes,"Arial Tur,0=Arial,162",
+win.ini,FontSubstitutes,"Helvetica,162=Arial,162",
+win.ini,FontSubstitutes,"Helvetica,0=Arial,162",
+win.ini,FontSubstitutes,"Courier New Tur,162=Courier New,162",
+win.ini,FontSubstitutes,"Courier New Tur,0=Courier New,162",
+win.ini,FontSubstitutes,"Times New Roman Tur,162=Times New Roman,162",
+win.ini,FontSubstitutes,"Times New Roman Tur,0=Times New Roman,162",
+win.ini,FontSubstitutes,"Times,162=Times New Roman,162",
+win.ini,FontSubstitutes,"Times,0=Times New Roman,162",
+win.ini,FontSubstitutes,"Fixedsys,0=Fixedsys,162",,1
+win.ini,FontSubstitutes,"MS Sans Serif,0=MS Sans Serif,162",,1
+win.ini,FontSubstitutes,"MS Shell Dlg,162=MS Sans Serif,162",,1
+win.ini,FontSubstitutes,"MS Serif,0=MS Serif,162",,1
+win.ini,FontSubstitutes,"Arial Tur,0=Arial,0",,1
+win.ini,FontSubstitutes,"Courier,0=Courier New,162",,1
+win.ini,FontSubstitutes,"Fixedsys,0=Fixedsys,186",,1
+win.ini,FontSubstitutes,"Small Fonts,0=Small Fonts,186",,1
+win.ini,FontSubstitutes,"MS Shell Dlg,186=MS Sans Serif,186",,1
+win.ini,FontSubstitutes,"Courier,0=Courier New,186",,1
+win.ini,FontSubstitutes,"Helvetica,186=Arial,186",,1
+win.ini,FontSubstitutes,"Helvetica,0=Arial,186",,1
+win.ini,FontSubstitutes,"Times,186=Times New Roman,186",,1
+win.ini,FontSubstitutes,"System,0=System,186",
+win.ini,FontSubstitutes,"MS Serif,0=MS Serif,186",
+win.ini,FontSubstitutes,"MS Sans Serif,0=MS Sans Serif,186",
+win.ini,FontSubstitutes,"Helv,0=MS Sans Serif,186",
+win.ini,FontSubstitutes,"Tms Rmn,0=MS Serif,186",
+win.ini,FontSubstitutes,"MS Shell Dlg,0=MS Sans Serif,186",
+win.ini,FontSubstitutes,"Arial Baltic,186=Arial,186",
+win.ini,FontSubstitutes,"Helvetica,0=Arial,186",
+win.ini,FontSubstitutes,"Courier New Baltic,186=Courier New,186",
+win.ini,FontSubstitutes,"Times New Roman Baltic,186=Times New Roman,186",
+win.ini,FontSubstitutes,"Times,0=Times New Roman,186",
+win.ini,FontSubstitutes,"Fixedsys,0=Fixedsys,238",,1
+win.ini,FontSubstitutes,"Small Fonts,0=Small Fonts,238",,1
+win.ini,FontSubstitutes,"Courier,0=Courier New,238",,1
+win.ini,FontSubstitutes,"System,0=System,238",
+win.ini,FontSubstitutes,"MS Serif,0=MS Serif,238",
+win.ini,FontSubstitutes,"MS Sans Serif,0=MS Sans Serif,238",
+win.ini,FontSubstitutes,"Helv,0=MS Sans Serif,238",
+win.ini,FontSubstitutes,"Tms Rmn,0=MS Serif,238",
+win.ini,FontSubstitutes,"MS Shell Dlg,0=MS Sans Serif,238",
+win.ini,FontSubstitutes,"Helv,238=MS Sans Serif,238",
+win.ini,FontSubstitutes,"Tms Rmn,238=MS Serif,238",
+win.ini,FontSubstitutes,"MS Shell Dlg,238=MS Sans Serif,238",
+win.ini,FontSubstitutes,"Arial CE,238=Arial,238",
+win.ini,FontSubstitutes,"Arial CE,0=Arial,238",
+win.ini,FontSubstitutes,"Helvetica,238=Arial,238",
+win.ini,FontSubstitutes,"Helvetica,0=Arial,238",
+win.ini,FontSubstitutes,"Courier New CE,238=Courier New,238",
+win.ini,FontSubstitutes,"Courier New CE,0=Courier New,238",
+win.ini,FontSubstitutes,"Times New Roman CE,238=Times New Roman,238",
+win.ini,FontSubstitutes,"Times New Roman CE,0=Times New Roman,238",
+win.ini,FontSubstitutes,"Times,238=Times New Roman,238",
+win.ini,FontSubstitutes,"Times,0=Times New Roman,238",
+win.ini,FontSubstitutes,"Fixedsys,0=Fixedsys,204",,1
+win.ini,FontSubstitutes,"Courier,0=Courier New,204",,1
+win.ini,FontSubstitutes,"Courier,0=Courier,204",
+win.ini,FontSubstitutes,"System,0=System,204",
+win.ini,FontSubstitutes,"Small Fonts,0=Small Fonts,204",
+win.ini,FontSubstitutes,"MS Serif,0=MS Serif,204",
+win.ini,FontSubstitutes,"MS Sans Serif,0=MS Sans Serif,204",
+win.ini,FontSubstitutes,"Helv,204=MS Sans Serif,204",
+win.ini,FontSubstitutes,"Helv,0=MS Sans Serif,204",
+win.ini,FontSubstitutes,"Tms Rmn,204=MS Serif,204",
+win.ini,FontSubstitutes,"Tms Rmn,0=MS Serif,204",
+win.ini,FontSubstitutes,"MS Shell Dlg,204=MS Sans Serif,204",
+win.ini,FontSubstitutes,"MS Shell Dlg,0=MS Sans Serif,204",
+win.ini,FontSubstitutes,"Arial Cyr,204=Arial,204",
+win.ini,FontSubstitutes,"Arial Cyr,0=Arial,204",
+win.ini,FontSubstitutes,"Helvetica,204=Arial,204",
+win.ini,FontSubstitutes,"Helvetica,0=Arial,204",
+win.ini,FontSubstitutes,"Courier New Cyr,204=Courier New,204",
+win.ini,FontSubstitutes,"Courier New Cyr,0=Courier New,204",
+win.ini,FontSubstitutes,"Times New Roman Cyr,204=Times New Roman,204",
+win.ini,FontSubstitutes,"Times New Roman Cyr,0=Times New Roman,204",
+win.ini,FontSubstitutes,"Times,204=Times New Roman,204",
+win.ini,FontSubstitutes,"Times,0=Times New Roman,204",
+win.ini,FontSubstitutes,"Courier,0=Courier,161",
+win.ini,FontSubstitutes,"System,0=System,161",
+win.ini,FontSubstitutes,"Small Fonts,0=Small Fonts,161",
+win.ini,FontSubstitutes,"MS Serif,0=MS Serif,161",
+win.ini,FontSubstitutes,"MS Sans Serif,0=MS Sans Serif,161",
+win.ini,FontSubstitutes,"Fixedsys Greek,0=Fixedsys,161",
+win.ini,FontSubstitutes,"System Greek,0=System,161",
+win.ini,FontSubstitutes,"Courier Greek,0=Courier,161",
+win.ini,FontSubstitutes,"MS Serif Greek,0=MS Serif,161",
+win.ini,FontSubstitutes,"Small Fonts Greek,0=Small Fonts,161",
+win.ini,FontSubstitutes,"MS Sans Serif Greek,0=MS Sans Serif,161",
+win.ini,FontSubstitutes,"Arial Greek,161=Arial,161",
+win.ini,FontSubstitutes,"Arial Greek,0=Arial,161",
+win.ini,FontSubstitutes,"Helvetica,161=Arial,161",
+win.ini,FontSubstitutes,"Helvetica,0=Arial,161",
+win.ini,FontSubstitutes,"Courier New Greek,161=Courier New,161",
+win.ini,FontSubstitutes,"Courier New Greek,0=Courier New,161",
+win.ini,FontSubstitutes,"Times New Roman Greek,161=Times New Roman,161",
+win.ini,FontSubstitutes,"Times New Roman Greek,0=Times New Roman,161",
+win.ini,FontSubstitutes,"Times,161=Times New Roman,161",
+win.ini,FontSubstitutes,"Times,0=Times New Roman,161",
+win.ini,FontSubstitutes,"Helv,161=MS Sans Serif,161",
+win.ini,FontSubstitutes,"Helv,0=MS Sans Serif,161",
+win.ini,FontSubstitutes,"Tms Rmn,161=MS Serif,161",
+win.ini,FontSubstitutes,"Tms Rmn,0=MS Serif,161",
+win.ini,FontSubstitutes,"MS Shell Dlg,161=MS Sans Serif,161",
+win.ini,FontSubstitutes,"MS Shell Dlg,0=MS Sans Serif,161",
+win.ini,FontSubstitutes,"System,0=System,161",,1
+win.ini,FontSubstitutes,"Fixedsys,0=Fixedsys,161",,1
+win.ini,FontSubstitutes,"MS Sans Serif Greek,0=MS Sans Serif Greek,161",,1
+win.ini,FontSubstitutes,"Courier,0=Courier New,161",,1
+win.ini,FontSubstitutes,"Times=PA-Serif",,1
+win.ini,FontSubstitutes,"Helvetica=PA-SansSerif",,1
+win.ini,FontSubstitutes,"Helv=MS Sans Serif Greek",,1
+win.ini,FontSubstitutes,"Tms Rmn=MS Serif Greek",,1
+win.ini,FontSubstitutes,"Times=Times New Roman Greek",,1
+win.ini,FontSubstitutes,"Helvetica=Arial Greek",,1
+win.ini,FontSubstitutes,"Courier=Courier Greek",,1
+win.ini,fonts,"Courier Greek 10,12,15 (VGA res)=COUREG.FON",,1
+win.ini,fonts,"Courier Greek 10,12,15 (VGA res)=COURGE.FON",,1
+win.ini,fonts,"MS Sans Serif Greek 8,10,12,14,18,24 (VGA res)=SSERIFEG.FON",,1
+win.ini,fonts,"MS Sans Serif Greek 8,10,12,14,18,24 (VGA res)=SSERIFGE.FON",,1
+win.ini,fonts,"MS Serif Greek 8,10,12 (VGA res)=SERIFEG.FON",,1
+win.ini,fonts,"MS Serif Greek 8,10,12 (VGA res)=SERIFGE.FON",,1
+win.ini,fonts,"Modern Greek=MODERNG.FON",,1
+win.ini,fonts,"Roman Greek=ROMANG.FON",,1
+win.ini,fonts,"Script Greek=SCRIPTG.FON",,1
+win.ini,fonts,"Small Fonts Greek (VGA res)=SMALLEG.FON",,1
+win.ini,fonts,"Small Fonts Greek (VGA res)=SMALLGE.FON",,1
+win.ini,fonts,"Dialog Fonts Greek=DIALOGG.FON",,1
+win.ini,fonts,"Dialog Fonts Greek=DIALOG.FON",,1
+win.ini,fonts,"PA-Arc-Light (TrueType)=PAARCL.FOT",
+win.ini,fonts,"PA-Courier Normal (TrueType)=PACOURN.FOT",
+win.ini,fonts,"PA-Courier Bold (TrueType)=PACOURB.FOT",
+win.ini,fonts,"PA-Mouse (TrueType)=PAMOU.FOT",
+win.ini,fonts,"PA-Mouse Bold (TrueType)=PAMOUB.FOT",
+win.ini,fonts,"PA-Mouse-Condensed (TrueType)=PAMOUC.FOT",
+win.ini,fonts,"PA-Mouse-Condensed Bold (TrueType)=PAMOUCB.FOT",
+win.ini,fonts,"PA-SansSerif (TrueType)=PASS.FOT",
+win.ini,fonts,"PA-SansSerif-Black (TrueType)=PASSBL.FOT",
+win.ini,fonts,"PA-SansSerif-Bold (TrueType)=PASSB.FOT",
+win.ini,fonts,"PA-SansSerif-Condensed (TrueType)=PASSC.FOT",
+win.ini,fonts,"PA-SansSerif-Condensed-Bold (TrueType)=PASSCB.FOT",
+win.ini,fonts,"PA-SansSerif-Light (TrueType)=PASSL.FOT",
+win.ini,fonts,"PA-SansSerif-Light-Condensed (TrueType)=PASSLC.FOT",
+win.ini,fonts,"PA-SansSerif-Thin (TrueType)=PASST.FOT",
+win.ini,fonts,"PA-SansSerif-Thin-Condensed (TrueType)=PASSTC.FOT",
+win.ini,fonts,"PA-Serif (TrueType)=PAS.FOT",
+win.ini,fonts,"PA-Serif Bold (TrueType)=PASB.FOT",
+win.ini,fonts,"PA-Souvenir (TrueType)=PASUV.FOT",
+win.ini,fonts,"PA-Souvenir Bold (TrueType)=PASUVB.FOT",
+win.ini,fonts,"PA-Souvenir-Condensed (TrueType)=PASUVC.FOT",
+win.ini,fonts,"PA-Souvenir-Condensed Bold (TrueType)=PASUVCB.FOT",
+win.ini,fonts,"PA-Benson-Cnd-Medium Normal (TrueType)=PAUBECM.FOT",
+win.ini,fonts,"PA-Benson-Medium Normal (TrueType)=PAUBEM.FOT",
+win.ini,fonts,"PA-Fashion Bold (TrueType)=PAUFASB.FOT",
+win.ini,fonts,"PA-Fashion Normal (TrueType)=PAUFASN.FOT",
+win.ini,fonts,"PA-Future Bold (TrueType)=PAUFUB.FOT",
+win.ini,fonts,"PA-Future Normal (TrueType)=PAUFUN.FOT",
+win.ini,fonts,"PA-Future-Cnd-Medium Normal (TrueType)=PAUFUCN.FOT",
+win.ini,fonts,"PA-Shop Bold (TrueType)=PAUSHOB.FOT",
+wininit.ini,Rename,,"NUL=%25%\ttfcache."
+win.ini,TrueType,"TTOnly=1",
+system.ini,386Enh,,"woafont=dosapp.fon"
+system.ini,boot,,"oemfonts.fon=vgaoem.fon"
+win.ini,fonts,"Courier 8,10,12,15 (EGA res)=",,1
+win.ini,fonts,"Courier 10,12,15 (VGA res)=",,1
+win.ini,fonts,"Courier 10,12,15 (8514/a res)=",,1
+win.ini,fonts,"MS Sans Serif 8,10,12,14,18,24 (EGA res)=",,1
+win.ini,fonts,"MS Sans Serif 8,10,12,14,18,24 (VGA res)=",,1
+win.ini,fonts,"MS Sans Serif 8,10,12,14,18,24 (8514/a res)=",,1
+win.ini,fonts,"MS Serif 8,10,12,14,18,24 (EGA res)=",,1
+win.ini,fonts,"MS Serif 8,10,12,14,18,24 (VGA res)=",,1
+win.ini,fonts,"MS Serif 8,10,12 (VGA res)=SERIFE.FON",,1
+win.ini,fonts,"MS Serif 8,10,12,14,18,24 (8514/a res)=",,1
+win.ini,fonts,"Modern (Plotter)=MODERN.FON",,1
+win.ini,fonts,"Roman (Plotter)=ROMAN.FON",,1
+win.ini,fonts,"Script (Plotter)=SCRIPT.FON",,1
+win.ini,fonts,"Symbol 8,10,12,14,18,24 (VGA res)=SYMBOLE.FON",,1
+win.ini,fonts,"Small Fonts (EGA res)=",,1
+win.ini,fonts,"small fonts (VGA res)=",,1
+win.ini,fonts,"Small Fonts (8514/a res)=",,1
+win.ini,fonts,"Arial*=ARIAL.FOT",,1
+win.ini,fonts,"Arial*=ARIALBD.FOT",
+win.ini,fonts,"Arial*=ARIALI.FOT",
+win.ini,fonts,"Arial*=ARICYR.FOT",
+win.ini,fonts,"Arial*=ARICYRB.FOT",
+win.ini,fonts,"Arial*=ARICYRBI.FOT",
+win.ini,fonts,"Arial*=ARICYRI.FOT",
+win.ini,fonts,"Arial*=CEARIABD.FOT",
+win.ini,fonts,"Arial*=CEARIABI.FOT",
+win.ini,fonts,"Arial*=CEARIAL.FOT",
+win.ini,fonts,"Arial*=CEARIALI.FOT",
+win.ini,fonts,"Arial*=ARIAG.FOT",
+win.ini,fonts,"Arial*=ARIAGI.FOT",
+win.ini,fonts,"Arial*=ARIAGIBD.FOT",
+win.ini,fonts,"Arial*=ARIAGBD.FOT",
+win.ini,fonts,"Courier New*=COUR.FOT",
+win.ini,fonts,"Courier New*=COURBI.FOT",
+win.ini,fonts,"Courier New*=COURI.FOT",
+win.ini,fonts,"Courier New*=COURBD.FOT",
+win.ini,fonts,"Courier New*=CECOUR.FOT",
+win.ini,fonts,"Courier New*=CECOURBD.FOT",
+win.ini,fonts,"Courier New*=CECOURBI.FOT",
+win.ini,fonts,"Courier New*=CECOURI.FOT",
+win.ini,fonts,"Courier New*=COUCYR.FOT",
+win.ini,fonts,"Courier New*=COUCYRB.FOT",
+win.ini,fonts,"Courier New*=COUCYRBI.FOT",
+win.ini,fonts,"Courier New*=COUCYRI.FOT",
+win.ini,fonts,"Courier New*=COURG.FOT",
+win.ini,fonts,"Courier New*=COURGBD.FOT",
+win.ini,fonts,"Courier New*=COURGI.FOT",
+win.ini,fonts,"Courier New*=COURGIBD.FOT",
+win.ini,fonts,"Times New Roman*=CETIMEBD.FOT",
+win.ini,fonts,"Times New Roman*=CETIMEBI.FOT",
+win.ini,fonts,"Times New Roman*=CETIMES.FOT",
+win.ini,fonts,"Times New Roman*=CETIMESI.FOT",
+win.ini,fonts,"Times New Roman*=TIMESBD.FOT",
+win.ini,fonts,"Times New Roman*=TIMESI.FOT",
+win.ini,fonts,"Times New Roman*=TIMESBI.FOT",
+win.ini,fonts,"Times New Roman*=TIMES.FOT",
+win.ini,fonts,"Times New Roman*=TIMCYR.FOT",
+win.ini,fonts,"Times New Roman*=TIMCYRB.FOT",
+win.ini,fonts,"Times New Roman*=TIMCYRBI.FOT",
+win.ini,fonts,"Times New Roman*=TIMCYRI.FOT",
+win.ini,fonts,"Times New Roman*=TIMEG.FOT",
+win.ini,fonts,"Times New Roman*=TIMEGBD.FOT",
+win.ini,fonts,"Times New Roman*=TIMEGI.FOT",
+win.ini,fonts,"Times New Roman*=TIMEGIBD.FOT",
+win.ini,fonts,"WingDings*=WINGDING.FOT",
+win.ini,fonts,"Symbol*=SYMBOL.FOT",
+win.ini,fonts,,"Arial (TrueType)=ARIAL.TTF"
+win.ini,fonts,,"Arial Bold (TrueType)=ARIALBD.TTF"
+win.ini,fonts,,"Arial Bold Italic (TrueType)=ARIALBI.TTF"
+win.ini,fonts,,"Arial Italic (TrueType)=ARIALI.TTF"
+win.ini,fonts,,"Courier New (TrueType)=COUR.TTF"
+win.ini,fonts,,"Courier New Bold (TrueType)=COURBD.TTF"
+win.ini,fonts,,"Courier New Bold Italic (TrueType)=COURBI.TTF"
+win.ini,fonts,,"Courier New Italic (TrueType)=COURI.TTF"
+win.ini,fonts,,"Times New Roman (TrueType)=TIMES.TTF"
+win.ini,fonts,,"Times New Roman Bold (TrueType)=TIMESBD.TTF"
+win.ini,fonts,,"Times New Roman Bold Italic (TrueType)=TIMESBI.TTF"
+win.ini,fonts,,"Times New Roman Italic (TrueType)=TIMESI.TTF"
+win.ini,fonts,,"WingDings (TrueType)=WINGDING.TTF"
+win.ini,fonts,,"Symbol (TrueType)=SYMBOL.TTF"
+[ttfonts.inis]
+win.ini,fonts,,"Arial (TrueType)=ARIAL.TTF"
+win.ini,fonts,,"Arial %Bold% (TrueType)=ARIALBD.TTF"
+win.ini,fonts,,"Arial %Bold.Italic% (TrueType)=ARIALBI.TTF"
+win.ini,fonts,,"Arial %Italic% (TrueType)=ARIALI.TTF"
+win.ini,fonts,,"Courier New (TrueType)=COUR.TTF"
+win.ini,fonts,,"Courier New %Bold% (TrueType)=COURBD.TTF"
+win.ini,fonts,,"Courier New %Bold.Italic% (TrueType)=COURBI.TTF"
+win.ini,fonts,,"Courier New %Italic% (TrueType)=COURI.TTF"
+win.ini,fonts,,"Lucida Console (TrueType)=LUCON.TTF" 
+win.ini,fonts,,"Marlett (TrueType)=MARLETT.TTF" 
+win.ini,fonts,,"Tahoma=TAHOMA.TTF"
+win.ini,fonts,,"Tahoma %Bold% (TrueType)=TAHOMABD.TTF"
+win.ini,fonts,,"Times New Roman (TrueType)=TIMES.TTF"
+win.ini,fonts,,"Times New Roman %Bold% (TrueType)=TIMESBD.TTF"
+win.ini,fonts,,"Times New Roman %Bold.Italic% (TrueType)=TIMESBI.TTF"
+win.ini,fonts,,"Times New Roman %Italic% (TrueType)=TIMESI.TTF"
+win.ini,fonts,,"WingDings (TrueType)=WINGDING.TTF"
+win.ini,fonts,,"Symbol (TrueType)=SYMBOL.TTF"
+win.ini,fonts,,"Modern (Plotter)=MODERN.FON"
+win.ini,fonts,"MS Console (TrueType)="
+wininit.ini,NUL,,"%11%\ARIAL.TTF=1"
+wininit.ini,NUL,,"%11%\ARIALBD.TTF=1"
+wininit.ini,NUL,,"%11%\ARIALBI.TTF=1"
+wininit.ini,NUL,,"%11%\ARIALI.TTF=1"
+wininit.ini,NUL,,"%11%\ARIAL.FOT=1"
+wininit.ini,NUL,,"%11%\ARIALBD.FOT=1"
+wininit.ini,NUL,,"%11%\ARIALBI.FOT=1"
+wininit.ini,NUL,,"%11%\ARIALI.FOT=1"
+[OldFonFiles]
+dosapp.fon
+app737.fon,,,1
+app775.fon
+app850.fon
+app851.fon,,,1
+app852.fon
+app857.fon
+app866.fon
+app869.fon,,,1
+vga737.fon,,,1
+vga775.fon,,,1
+vga850.fon,,,1
+vga851.fon,,,1
+vga852.fon,,,1
+vga857.fon,,,1
+vga866.fon,,,1
+vga869.fon,,,1
+dos737.fon
+dos869.fon
+dos851.fon
+herc869.fon,,,1
+herc851.fon,,,1
+herc737.fon,,,1
+dialogg.fon,,,1
+moderng.fon,,,1
+romang.fon,,,1
+scriptg.fon,,,1
+egasysg.fon,,,1
+egafixg.fon,,,1
+serifeg.fon,,,1
+sserifeg.fon,,,1
+coureg.fon,,,1
+smalleg.fon,,,1
+8514737.fon
+8514851.fon
+8514869.fon
+8514sysg.fon
+8514fixg.fon
+sseriffg.fon
+seriffg.fon
+courfg.fon
+smallfg.fon
+cga40869.fon
+cga40851.fon
+cga40737.fon
+cga80869.fon
+cga80851.fon
+cga80737.fon
+ega40869.fon
+ega40851.fon
+ega40737.fon
+ega80869.fon
+ega80851.fon
+ega80737.fon
+[WebFonts.inis]
+win.ini,fonts,,"Arial Black (TrueType) = ARIBLK.TTF"
+win.ini,fonts,,"Comic Sans MS (TrueType) = COMIC.TTF"
+win.ini,fonts,,"Comic Sans MS %Bold% (TrueType) = COMICBD.TTF"
+win.ini,fonts,,"Impact (TrueType) = IMPACT.TTF"
+win.ini,fonts,,"Trebuchet (TrueType) = TREBUC.TTF"
+win.ini,fonts,,"Trebuchet %Bold% (TrueType) = TREBUCBD.TTF"
+win.ini,fonts,,"Trebuchet %Italic% (TrueType) = TREBUCIT.TTF"
+win.ini,fonts,,"Trebuchet %Bold.Italic% (TrueType) = TREBUCBI.TTF"
+win.ini,fonts,,"Verdana (TrueType) = VERDANA.TTF"
+win.ini,fonts,,"Verdana %Bold% (TrueType) = VERDANAB.TTF"
+win.ini,fonts,,"Verdana %Italic% (TrueType) = VERDANAI.TTF"
+win.ini,fonts,,"Verdana %Bold.Italic% (TrueType) = VERDANAZ.TTF"
+win.ini,fonts,,"Webdings (TrueType) = WEBDINGS.TTF"
+[FontSubs]
+win.ini,FontSubstitutes,,"Helv=MS Sans Serif"
+win.ini,FontSubstitutes,,"Tms Rmn=MS Serif"
+win.ini,FontSubstitutes,"Courier=Courier New",         
+win.ini,FontSubstitutes,,"Times=Times New Roman"
+win.ini,FontSubstitutes,,"Helvetica=Arial"
+[MS_SMALL_DelFiles]
+vgasys.fon
+vgafix.fon
+vgaoem.fon
+sserife.fon
+serife.fon
+coure.fon
+symbole.fon
+smalle.fon
+[BalticNLSFiles]
+cp_1257.nls,,,1
+cp_775.nls         
+locale.nls
+unicode.nls
+INTL.CPL
+[BalticKbds]
+kbdes.kbd          
+kbdlt.kbd          
+kbdlt1.kbd         
+kbdlv.kbd          
+kbdlv1.kbd         
+[CENLSFiles]
+cp_1250.nls,,,1
+cp_852.nls         
+cp_28592.nls,,,1
+locale.nls
+unicode.nls
+INTL.CPL
+[CEKbds]
+kbdal.kbd          
+kbdcr.kbd          
+kbdcz.kbd          
+kbdcz1.kbd         
+kbdcz2.kbd         
+kbdhu.kbd          
+kbdhu1.kbd         
+kbdpl.kbd          
+kbdpl1.kbd         
+kbdro.kbd          
+kbdsl.kbd          
+kbdsl1.kbd         
+kbdsv.kbd          
+[CyrillicNLSFiles]
+cp_1251.nls,,,1
+cp_855.nls         
+cp_866.nls         
+cp_20866.nls,,,1
+cp_28595.nls,,,1
+locale.nls
+unicode.nls
+INTL.CPL
+[CyrillicKbds]
+kbdblr.kbd         
+kbdbul.kbd         
+kbdbll.kbd         
+kbdmac.kbd         
+kbdru.kbd          
+kbdru1.kbd         
+kbdur.kbd          
+kbdycc.kbd         
+kbdycl.kbd         
+[GreekNLSFiles]
+cp_1253.nls,,,1
+cp_869.nls              
+cp_737.nls              
+cp_28597.nls,,,1
+locale.nls
+unicode.nls
+INTL.CPL
+[GreekKbds]
+kbdgk.kbd          
+kbdgkl.kbd         
+kbdgk220.kbd       
+kbdgk319.kbd       
+kbdgl220.kbd       
+kbdgl319.kbd       
+[TurkishNLSFiles]
+cp_1254.nls,,,1
+cp_857.nls              
+locale.nls
+unicode.nls
+INTL.CPL
+[TurkishKbds]
+kbdtuf.kbd         
+kbdtuq.kbd         
+[MS_LARGE_DelFiles]
+script.fon,,,1
+modern.fon,,,1
+roman.fon,,,1
+8514sys.fon
+8514fix.fon
+8514oem.fon
+sseriff.fon
+seriff.fon
+courf.fon
+symbolf.fon
+smallf.fon
+[MS_FONTSIZE_DelReg]
+HKLM,%KEY_FontSize%,96
+HKLM,%KEY_FontSize%,120
+HKLM,%KEY_FontSize%\96\system
+[MS_FONTSIZE_AddReg]
+HKLM,%KEY_FontSize%\96,Description,,%Small.Desc%
+HKLM,%KEY_FontSize%\96\System,vgasys.fon,,fonts.fon
+HKLM,%KEY_FontSize%\96\System,vgafix.fon,,fixedfon.fon
+HKLM,%KEY_FontSize%\96\System,vgaoem.fon,,oemfonts.fon
+HKLM,%KEY_FontSize%\96\User,serife.fon,,%Small.Serif%
+HKLM,%KEY_FontSize%\96\User,sserife.fon,,%Small.SSerif%
+HKLM,%KEY_FontSize%\96\User,coure.fon,,%Small.Cour%
+HKLM,%KEY_FontSize%\96\User,symbole.fon,,%Small.Symbol%
+HKLM,%KEY_FontSize%\96\User,smalle.fon,,%Small.Small%
+HKLM,%KEY_FontSize%\120,Description,,%Large.Desc%
+HKLM,%KEY_FontSize%\120\System,8514sys.fon,,fonts.fon
+HKLM,%KEY_FontSize%\120\System,8514fix.fon,,fixedfon.fon
+HKLM,%KEY_FontSize%\120\System,8514oem.fon,,oemfonts.fon
+HKLM,%KEY_FontSize%\120\User,seriff.fon,,%Large.Serif%
+HKLM,%KEY_FontSize%\120\User,sseriff.fon,,%Large.SSerif%
+HKLM,%KEY_FontSize%\120\User,courf.fon,,%Large.Cour%
+HKLM,%KEY_FontSize%\120\User,symbolf.fon,,%Large.Symbol%
+HKLM,%KEY_FontSize%\120\User,smallf.fon,,%Large.Small%
+HKLM,%KEY_RENAME%\Fonts,,,%20%
+HKLM,%KEY_RENAME%\Fonts,MARLETT.TTF,,",2"
+HKLM,%KEY_RENAME%\Fonts,MODERN.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,DOSAPP.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,APP850.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,VGA850.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,VGASYS.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,VGAFIX.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,VGAOEM.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,SSERIFE.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,SERIFE.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,COURE.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,SYMBOLE.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,SMALLE.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,8514SYS.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,8514FIX.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,8514OEM.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,SSERIFF.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,SERIFF.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,COURF.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,SYMBOLF.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,SMALLF.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,WST_ENGL.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,WST_GERM.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,WST_SWED.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,WST_ITAL.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,WST_FREN.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,WST_SPAN.FON,,",2"
+HKLM,%KEY_RENAME%\Fonts,WST_CZEC.FON,,",2"
+[lucon.addreg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\MS-DOS Emulation","Font",,"Lucida Console"
+[lucon.inis]
+system.ini,NonWindowsApp,,"TTInitialSizes=4 5 6 7 8 9 10 11 12 13 14 15 16 18 20 22",1
+[nls.reg]
+HKLM, Software\Microsoft\Windows\CurrentVersion\RunOnce,NLSREG,,"%11%\addreg.exe"
+HKLM, %KEY_Codepage%,1250,,cp_1250.nls
+HKLM, %KEY_Codepage%,1251,,cp_1251.nls
+HKLM, %KEY_Codepage%,1252,,cp_1252.nls
+HKLM, %KEY_Codepage%,1253,,cp_1253.nls
+HKLM, %KEY_Codepage%,1254,,cp_1254.nls
+HKLM, %KEY_Codepage%,1255,,cp_1255.nls
+HKLM, %KEY_Codepage%,1256,,cp_1256.nls
+HKLM, %KEY_Codepage%,1257,,cp_1257.nls
+HKLM, %KEY_Codepage%,1258,,cp_1258.nls
+HKLM, %KEY_Codepage%,874,,cp_874.nls
+HKLM, %KEY_Codepage%,932,,cp_932.nls
+HKLM, %KEY_Codepage%,936,,cp_936.nls
+HKLM, %KEY_Codepage%,949,,cp_949.nls
+HKLM, %KEY_Codepage%,950,,cp_950.nls
+HKLM, %KEY_Codepage%,437,,cp_437.nls
+HKLM, %KEY_Codepage%,850,,cp_850.nls
+HKLM, %KEY_Codepage%,737,,cp_737.nls
+HKLM, %KEY_Codepage%,775,,cp_775.nls
+HKLM, %KEY_Codepage%,852,,cp_852.nls
+HKLM, %KEY_Codepage%,857,,cp_857.nls
+HKLM, %KEY_Codepage%,855,,cp_855.nls
+HKLM, %KEY_Codepage%,866,,cp_866.nls
+HKLM, %KEY_Codepage%,869,,cp_869.nls
+HKLM, %KEY_Codepage%,28597,,cp_28597.nls
+HKLM, %KEY_Codepage%,20866,,cp_20866.nls
+HKLM, %KEY_Codepage%,28595,,cp_28595.nls
+HKLM, %KEY_Codepage%,28592,,cp_28592.nls
+HKLM, %KEY_Codepage%,20127,,cp_20127.nls
+HKLM, %KEY_Codepage%,28594,,cp_28594.nls
+HKLM, %KEY_Codepage%,28599,,cp_28599.nls
+HKLM, %KEY_Codepage%,21866,,cp_21866.nls
+HKLM, system\currentcontrolset\control\Nls\AddLocales,,,
+HKLM, %KEY_Locale%,00000436,,%00000436%
+HKLM, %KEY_Locale%,0000042D,,%0000042D%
+HKLM, %KEY_Locale%,00000403,,%00000403%
+HKLM, %KEY_Locale%,00000406,,%00000406%
+HKLM, %KEY_Locale%,00000413,,%00000413%
+HKLM, %KEY_Locale%,00000813,,%00000813%
+HKLM, %KEY_Locale%,00000409,,%00000409%
+HKLM, %KEY_Locale%,00000809,,%00000809%
+HKLM, %KEY_Locale%,00000C09,,%00000C09%
+HKLM, %KEY_Locale%,00001009,,%00001009%
+HKLM, %KEY_Locale%,00001409,,%00001409%
+HKLM, %KEY_Locale%,00001809,,%00001809%
+HKLM, %KEY_Locale%,00001C09,,%00001C09%
+HKLM, %KEY_Locale%,00000425,,%00000425%
+HKLM, %KEY_Locale%,0000040B,,%0000040B%
+HKLM, %KEY_Locale%,0000040C,,%0000040C%
+HKLM, %KEY_Locale%,0000080C,,%0000080C%
+HKLM, %KEY_Locale%,00000C0C,,%00000C0C%
+HKLM, %KEY_Locale%,0000100C,,%0000100C%
+HKLM, %KEY_Locale%,0000140C,,%0000140C%
+HKLM, %KEY_Locale%,00000407,,%00000407%
+HKLM, %KEY_Locale%,00000807,,%00000807%
+HKLM, %KEY_Locale%,00000C07,,%00000C07%
+HKLM, %KEY_Locale%,00001007,,%00001007%
+HKLM, %KEY_Locale%,00001407,,%00001407%
+HKLM, %KEY_Locale%,0000040F,,%0000040F%
+HKLM, %KEY_Locale%,00000421,,%00000421%
+HKLM, %KEY_Locale%,00000410,,%00000410%
+HKLM, %KEY_Locale%,00000810,,%00000810%
+HKLM, %KEY_Locale%,00000414,,%00000414%
+HKLM, %KEY_Locale%,00000814,,%00000814%
+HKLM, %KEY_Locale%,00000416,,%00000416%
+HKLM, %KEY_Locale%,00000816,,%00000816%
+HKLM, %KEY_Locale%,0000040A,,%0000040A%
+HKLM, %KEY_Locale%,0000080A,,%0000080A%
+HKLM, %KEY_Locale%,00000C0A,,%00000C0A%
+HKLM, %KEY_Locale%,0000041D,,%0000041D%
+HKLM, %KEY_Locale%,0000042D,,%0000042D%
+HKLM, %KEY_Locale%,0000440A,,%0000440A%
+HKLM, %KEY_Locale%,0000480A,,%0000480A%
+HKLM, %KEY_Locale%,00004C0A,,%00004C0A%
+HKLM, %KEY_Locale%,0000500A,,%0000500A%
+HKLM, %KEY_Locale%,0000400A,,%0000400A%
+HKLM, %KEY_Locale%,00000438,,%00000438%
+HKLM, %KEY_Locale%,0000041F,,%0000041F%
+HKLM, %KEY_Locale%,00000422,,%00000422%
+HKLM, %KEY_Locale%,00000418,,%00000418%
+HKLM, %KEY_Locale%,00000419,,%00000419%
+HKLM, %KEY_Locale%,0000041B,,%0000041B%
+HKLM, %KEY_Locale%,00000424,,%00000424%
+HKLM, %KEY_Locale%,00000415,,%00000415%
+HKLM, %KEY_Locale%,00000426,,%00000426%
+HKLM, %KEY_Locale%,00000427,,%00000427%
+HKLM, %KEY_Locale%,00000408,,%00000408%
+HKLM, %KEY_Locale%,0000040E,,%0000040E%
+HKLM, %KEY_Locale%,0000041A,,%0000041A%
+HKLM, %KEY_Locale%,00000405,,%00000405%
+HKLM, %KEY_Locale%,00000423,,%00000423%
+HKLM, %KEY_Locale%,00000402,,%00000402%
+HKLM, %KEY_Locale%,0000041C,,%0000041C%
+HKLM, %KEY_Locale%,0000042F,,%0000042F%
+HKLM, %KEY_Locale%,0000040D,,%0000040D%
+HKLM, %KEY_Locale%,00000411,,%00000411%
+HKLM, %KEY_Locale%,00000412,,%00000412%
+HKLM, %KEY_Locale%,00000404,,%00000404%
+HKLM, %KEY_Locale%,00000804,,%00000804%
+HKLM, %KEY_Locale%,00000C04,,%00000C04%
+HKLM, %KEY_Locale%,00001004,,%00001004%
+HKLM, %KEY_Locale%,00000429,,%00000429%
+HKLM, %KEY_Locale%,00000401,,%00000401%
+HKLM, %KEY_Locale%,00000801,,%00000801%
+HKLM, %KEY_Locale%,00000C01,,%00000C01%
+HKLM, %KEY_Locale%,00001001,,%00001001%
+HKLM, %KEY_Locale%,00001401,,%00001401%
+HKLM, %KEY_Locale%,00001801,,%00001801%
+HKLM, %KEY_Locale%,00001C01,,%00001C01%
+HKLM, %KEY_Locale%,00002001,,%00002001%
+HKLM, %KEY_Locale%,00002401,,%00002401%
+HKLM, %KEY_Locale%,00002801,,%00002801%
+HKLM, %KEY_Locale%,00002C01,,%00002C01%
+HKLM, %KEY_Locale%,00003001,,%00003001%
+HKLM, %KEY_Locale%,00003401,,%00003401%
+HKLM, %KEY_Locale%,00003801,,%00003801%
+HKLM, %KEY_Locale%,00003C01,,%00003C01%
+HKLM, %KEY_Locale%,00004001,,%00004001%
+HKLM, %KEY_Locale%,0000100A,,%0000100A%
+HKLM, %KEY_Locale%,0000140A,,%0000140A%
+HKLM, %KEY_Locale%,0000180A,,%0000180A%
+HKLM, %KEY_Locale%,00001C0A,,%00001C0A%
+HKLM, %KEY_Locale%,0000200A,,%0000200A%
+HKLM, %KEY_Locale%,0000240A,,%0000240A%
+HKLM, %KEY_Locale%,0000280A,,%0000280A%
+HKLM, %KEY_Locale%,00002C0A,,%00002C0A%
+HKLM, %KEY_Locale%,0000300A,,%0000300A%
+HKLM, %KEY_Locale%,0000340A,,%0000340A%
+HKLM, %KEY_Locale%,0000380A,,%0000380A%
+HKLM, %KEY_Locale%,00003C0A,,%00003C0A%
+HKLM, %KEY_Locale%,00002009,,%00002009%
+HKLM, %KEY_Locale%,00002409,,%00002409%
+HKLM, %KEY_Locale%,00000C1A,,%00000C1A%
+HKLM, %KEY_Locale%,0000041E,,%0000041E%
+HKLM, %KEY_Map%,,,"255,254"
+HKLM, %KEY_Map%,00001801,,"0,1"
+HKLM, %KEY_Map%,00001401,,"*2,3"
+HKLM, %KEY_Map%,00001C01,,"*250,214"
+HKLM, %KEY_Map%,00001001,,"4,5"
+HKLM, %KEY_Map%,00000C01,,"6,7"
+HKLM, %KEY_Map%,00000436,,"10,11"
+HKLM, %KEY_Map%,00001C09,,"*10,11"
+HKLM, %KEY_Map%,00000409,,"12,13"
+HKLM, %KEY_Map%,00001009,,"*14,15"
+HKLM, %KEY_Map%,00000C0C,,"14,15"
+HKLM, %KEY_Map%,0000080A,,"16,17"
+HKLM, %KEY_Map%,00000416,,"18,19"
+HKLM, %KEY_Map%,00000C09,,"20,21"
+HKLM, %KEY_Map%,00001409,,"22,23"
+HKLM, %KEY_Map%,00000C04,,"24,25"
+HKLM, %KEY_Map%,00000804,,"*24,25"
+HKLM, %KEY_Map%,00001004,,"*250,240"
+HKLM, %KEY_Map%,00000404,,"*250,247"
+HKLM, %KEY_Map%,00000411,,"26,27"
+HKLM, %KEY_Map%,00000412,,"28,29"
+HKLM, %KEY_Map%,00000421,,"30,31"
+HKLM, %KEY_Map%,0000041E,,"32,33"
+HKLM, %KEY_Map%,00003C01,,"*250,187"
+HKLM, %KEY_Map%,00002C01,,"*250,195"
+HKLM, %KEY_Map%,00003401,,"*250,188"
+HKLM, %KEY_Map%,00004001,,"*250,186"
+HKLM, %KEY_Map%,00000401,,"*250,182"
+HKLM, %KEY_Map%,00003801,,"*250,185"
+HKLM, %KEY_Map%,0000040D,,"*250,176"
+HKLM, %KEY_Map%,00002001,,"*250,184"
+HKLM, %KEY_Map%,00002401,,"*250,183"
+HKLM, %KEY_Map%,00000801,,"*250,181"
+HKLM, %KEY_Map%,00003001,,"*250,177"
+HKLM, %KEY_Map%,00002801,,"*250,178"
+HKLM, %KEY_Map%,0000041F,,"*38,39"
+HKLM, %KEY_Map%,00000429,,"*250,192"
+HKLM, %KEY_Map%,00000419,,"42,43"
+HKLM, %KEY_Map%,00000816,,"44,45"
+HKLM, %KEY_Map%,0000042D,,"46,47"
+HKLM, %KEY_Map%,00000403,,"46,47"
+HKLM, %KEY_Map%,00000C0A,,"*46,47"
+HKLM, %KEY_Map%,0000040A,,"46,47"
+HKLM, %KEY_Map%,0000042F,,"2,3"
+HKLM, %KEY_Map%,0000080C,,"250,116"
+HKLM, %KEY_Map%,0000140C,,"*250,118"
+HKLM, %KEY_Map%,0000040C,,"*48,49"
+HKLM, %KEY_Map%,0000100C,,"250,96"
+HKLM, %KEY_Map%,00000410,,"*50,51"
+HKLM, %KEY_Map%,00000810,,"250,96"
+HKLM, %KEY_Map%,00000813,,"*250,116"
+HKLM, %KEY_Map%,00000413,,"*250,114"
+HKLM, %KEY_Map%,00000C07,,"*250,100"
+HKLM, %KEY_Map%,00001407,,"*250,120"
+HKLM, %KEY_Map%,00001007,,"250,118"
+HKLM, %KEY_Map%,00000407,,"*52,53"
+HKLM, %KEY_Map%,00000807,,"*250,96"
+HKLM, %KEY_Map%,00000809,,"*54,55"
+HKLM, %KEY_Map%,00001809,,"*113,112"
+HKLM, %KEY_Map%,00000408,,"56,57"
+HKLM, %KEY_Map%,0000040F,,"58,59"
+HKLM, %KEY_Map%,00000422,,"60,61"
+HKLM, %KEY_Map%,0000041C,,"*250,110"
+HKLM, %KEY_Map%,00000402,,"*250,108"
+HKLM, %KEY_Map%,0000041A,,"62,63"
+HKLM, %KEY_Map%,0000040E,,"*250,104"
+HKLM, %KEY_Map%,00000418,,"*250,106"
+HKLM, %KEY_Map%,00000424,,"*250,241"
+HKLM, %KEY_Map%,00000405,,"*250,98"
+HKLM, %KEY_Map%,00000415,,"*64,65"
+HKLM, %KEY_Map%,0000041B,,"*250,102"
+HKLM, %KEY_Map%,00000423,,"*250,124"
+HKLM, %KEY_Map%,00000425,,"*250,128"
+HKLM, %KEY_Map%,00000426,,"*250,122"
+HKLM, %KEY_Map%,00000427,,"*127,126"
+HKLM, %KEY_Map%,00000414,,"*68,69"
+HKLM, %KEY_Map%,00000814,,"68,69"
+HKLM, %KEY_Map%,0000041D,,"70,71"
+HKLM, %KEY_Map%,0000040B,,"72,73"
+HKLM, %KEY_Map%,00000406,,"74,75"
+HKLM, %KEY_Map%,00000C1A,,"*250,242"
+HKLM, %KEY_Map%,0000100A,,"*250,132"
+HKLM, %KEY_Map%,0000140A,,"*250,137"
+HKLM, %KEY_Map%,00002409,,"*250,139"
+HKLM, %KEY_Map%,00001C0A,,"*250,142"
+HKLM, %KEY_Map%,00002009,,"*250,140"
+HKLM, %KEY_Map%,0000180A,,"*250,138"
+HKLM, %KEY_Map%,0000200A,,"*250,163"
+HKLM, %KEY_Map%,0000240A,,"*250,164"
+HKLM, %KEY_Map%,0000280A,,"*250,166"    
+HKLM, %KEY_Map%,0000300A,,"*250,165"    
+HKLM, %KEY_Map%,0000340A,,"*250,168"    
+HKLM, %KEY_Map%,00003C0A,,"*250,169"    
+HKLM, %KEY_Map%,00002C0A,,"*250,170"    
+HKLM, %KEY_Map%,0000380A,,"*250,171"    
+[nls.hkcu.reg]
+HKCU,"Control Panel\desktop\ResourceLocale",,,%Resource_Locale%
+[FontsPerUser]
+AddReg = nls.hkcu.reg
+UpdateInis = DeleteStartupEntries
+[nls.pui]
+GUID = "FontsPerUser"
+DisplayName = %PUI_DESC_FONTS%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection FontsPerUser 64 %17%\fonts.inf"
+DontAsk=2
+[Strings]
+KEY_Keyboard="system\currentcontrolset\control\keyboard layouts"
+KEY_Map="SOFTWARE\Microsoft\Windows\CurrentVersion\Nls\LocaleMapIDs"
+KEY_Locale="system\currentcontrolset\control\Nls\Locale"
+KEY_Codepage="system\currentcontrolset\control\Nls\Codepage"
+KEY_Optional="SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_FontSize="software\Microsoft\windows\currentversion\fontsize"
+KEY_RENAME="Software\Microsoft\Windows\CurrentVersion\RenameFiles"
+KEY_Nls="system\currentcontrolset\control\Nls"
+MSFontSizeOptions="Font Size Options"
+TTFONTS          ="True Type Fonts"
+Font_Folder_Desc = "Fonts"
+Bold="Bold"
+Italic="Italic"
+Bold.Italic="Bold Italic"
+PUI_DESC_FONTS  = "Windows Setup - Fonts"
+PUI_VERSION     = "4,90,1,1"
+Small.Desc="Small Fonts"
+Small.Serif="MS Serif 8,10,12,14,18,24 (VGA res)"
+Small.SSerif="MS Sans Serif 8,10,12,14,18,24 (VGA res)"
+Small.Cour="Courier 10,12,15 (VGA res)"
+Small.Symbol="Symbol 8,10,12,14,18,24 (VGA res)"
+Small.Small="Small Fonts (VGA res)"
+Large.Desc="Large Fonts"
+Large.Serif="MS Serif 8,10,12,14,18,24 (8514/a res)"
+Large.SSerif="MS Sans Serif 8,10,12,14,18,24 (8514/a res)"
+Large.Cour="Courier 10,12,15 (8514/a res)"
+Large.Symbol="Symbol 8,10,12,14,18,24 (8514/a res)"
+Large.Small="Small Fonts (8514/a res)"
+add852_Desc="Support for 852"
+add866_Desc="Support for 866"
+KbdInd_Desc="Keyboard Indicator"
+MultiLanguageDesc = "Language Support"
+EnglishDes_M      = "English and Western European Languages"
+GreekDes_M        = "Adds support for Greek"
+CyrillicDes_M     = "Adds support for Cyrillic Languages"
+CEDes_M           = "Adds support for Central European Languages"
+BalticDes_M       = "Adds support for Baltic Languages"
+TurkishDes_M      = "Adds support for Turkish"
+Default_Locale="L0409"
+Resource_Locale="00000409"
+00000436="Afrikaans"
+0000042D="Basque"
+00000403="Catalan"
+00000406="Danish"
+00000413="Dutch (Standard)"
+00000813="Dutch (Belgian)"
+00000409="English (United States)"
+00000809="English (British)"
+00000C09="English (Australian)"
+00001009="English (Canadian)"
+00001409="English (New Zealand)"
+00001809="English (Ireland)"
+00001C09="English (South Africa)"
+00000438="Faeroe Islands"
+0000040B="Finnish"
+0000040C="French (Standard)"
+0000080C="French (Belgian)"
+00000C0C="French (Canadian)"
+0000100C="French (Swiss)"
+0000140C="French (Luxembourg)"
+00000407="German (Standard)"
+00000807="German (Swiss)"
+00000C07="German (Austrian)"
+00001007="German (Luxembourg)"
+00001407="German (Liechtenstein)"
+0000040F="Icelandic"
+00000421="Indonesian"
+00000410="Italian (Standard)"
+00000810="Italian (Swiss)"
+00000414="Norwegian (Bokmal)"
+00000814="Norwegian (Nynorsk)"
+00000416="Portuguese (Brazilian)"
+00000816="Portuguese (Standard)"
+0000040A="Spanish (Traditional Sort)"
+0000080A="Spanish (Mexico)"
+00000C0A="Spanish (Modern Sort)"
+0000041D="Swedish"
+0000100A="Spanish (Guatemala)"
+0000140A="Spanish (Costa Rica)"
+0000180A="Spanish (Panama)"
+00001C0A="Spanish (Dominican Republic)"
+0000200A="Spanish (Venezuela)"
+0000240A="Spanish (Colombia)"
+0000280A="Spanish (Peru)"
+0000300A="Spanish (Ecuador)"
+0000340A="Spanish (Chile)"
+00003C0A="Spanish (Paraguay)"
+00002C0A="Spanish (Argentina)"
+0000380A="Spanish (Uruguay)"
+00002009="English (Jamaica)"
+00002409="English (Caribbean)"
+0000440A="Spanish (El Salvador)"
+0000480A="Spanish (Honduras)"
+00004C0A="Spanish (Nicaragua)"
+0000500A="Spanish (Puerto Rico)"
+0000400A="Spanish (Bolivia)"
+00000411=""
+00000412=""
+00000404=""
+00000804=""
+00000C04=""
+00001004=""
+0000040D=""
+00000429=""
+00000401=""
+00000801=""
+00000C01=""
+00001001=""
+00001401=""
+00001801=""
+00001C01=""
+00002001=""
+00002401=""
+00002801=""
+00002C01=""
+00003001=""
+00003401=""
+00003801=""
+00003C01=""
+00004001=""
+0000041E=""
+0000041C="Albanian"
+00000423="Belarusian"
+00000402="Bulgarian"
+0000041A="Croatian"
+00000405="Czech"
+00000425="Estonian"
+00000408="Greek"
+0000040E="Hungarian"
+00000426="Latvian"
+00000427="Lithuanian"
+0000042F="Macedonian (FYROM)"
+00000415="Polish"
+00000418="Romanian"
+00000419="Russian"
+00000C1A="Serbian"
+0000041B="Slovak"
+00000424="Slovenian"
+0000041F="Turkish"
+00000422="Ukrainian"
+KBD_RU="Russian"
+KBD_BUL="Bulgarian"
+KBD_BLL="Bulgarian (Latin)"
+KBD_BLR="Belarusian"
+KBD_CR="Croatian"
+KBD_CZ="Czech"
+KBD_CZ1="Czech (Qwerty)"
+KBD_CZ2="Czech (Programmers)"
+KBD_GK="Greek"
+KBD_GKL="Greek Latin"
+KBD_GK220="Greek IBM 220"
+KBD_GK319="Greek IBM 319"
+KBD_GL220="Greek Latin IBM 220"
+KBD_GL319="Greek Latin IBM 319"
+KBD_HU="Hungarian"
+KBD_HU1="Hungarian (101 keys)"
+KBD_MKD="Macedonian (FYROM)"
+KBD_PL="Polish"
+KBD_PL1="Polish (Programmers)"
+KBD_RO="Romanian"
+KBD_RU1="Russian (Typewriter)"
+KBD_SL="Slovak"
+KBD_SL1="Slovak (Qwerty)"
+KBD_SV="Slovenian"
+KBD_TUF="Turkish (F type)"
+KBD_TUQ="Turkish (Q type)"
+KBD_UR="Ukrainian"
+KBD_YCC="Serbian"
+KBD_YCL="Serbian (Latin)"
+KBD_AL="Albanian"
+KBD_ES="Estonian"
+KBD_LV="Latvian"
+KBD_LV1="Latvian (Latin)"
+KBD_LT="Lithuanian (IBM)"
+KBD_LT1="Lithuanian"

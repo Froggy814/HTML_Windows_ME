@@ -1,0 +1,264 @@
+*PPD-Adobe: "4.0"
+*% DCLPS171.spd: Simplified form of DCLPS171.ppd
+*PCFileName: "DCLPS171.PPD"
+*Product: "(PrintServer 17)"
+*PSVersion: "(48.3) 9"
+*ModelName: "Digital PrintServer 17"
+*NickName: "Digital PrintServer 17 v48.3"
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *Option1/Optional Duplex Unit: Boolean
+*DefaultOption1: False
+*Option1 True/Installed: ""
+*Option1 False/Not Installed: ""
+*CloseUI: *Option1
+*OpenUI *Option2/Optional Envelope Feeder: Boolean
+*DefaultOption2: False
+*Option2 True/Installed: ""
+*Option2 False/Not Installed: ""
+*CloseUI: *Option2
+*CloseGroup: InstallableOptions/Options Installed
+*UIConstraints: *Option1 False *Duplex
+*UIConstraints: *Option2 False *InputSlot Envelope
+*UIConstraints: *OutputBin Side *Jog
+*UIConstraints: *Jog *OutputBin Side
+*UIConstraints: *OutputBin Side *Duplex
+*UIConstraints: *Duplex *OutputBin Side
+*UIConstraints: *InputSlot Envelope *Duplex
+*UIConstraints: *Duplex *InputSlot Envelope
+*UIConstraints: *PageSize Comm10 *Duplex
+*UIConstraints: *PageSize Monarch *Duplex
+*UIConstraints: *PageSize DL *Duplex
+*UIConstraints: *PageSize C5 *Duplex
+*UIConstraints: *Duplex *PageSize Comm10
+*UIConstraints: *Duplex *PageSize Monarch
+*UIConstraints: *Duplex *PageSize DL
+*UIConstraints: *Duplex *PageSize C5
+*UIConstraints: *PageRegion Comm10 *Duplex
+*UIConstraints: *PageRegion Monarch *Duplex
+*UIConstraints: *PageRegion DL *Duplex
+*UIConstraints: *PageRegion C5 *Duplex
+*UIConstraints: *Duplex *PageRegion Comm10
+*UIConstraints: *Duplex *PageRegion Monarch
+*UIConstraints: *Duplex *PageRegion DL
+*UIConstraints: *Duplex *PageRegion C5
+*UIConstraints: *PageSize Letter *InputSlot Envelope
+*UIConstraints: *PageSize Legal *InputSlot Envelope
+*UIConstraints: *PageSize Executive *InputSlot Envelope
+*UIConstraints: *PageSize A4 *InputSlot Envelope
+*UIConstraints: *InputSlot Envelope *PageSize Letter
+*UIConstraints: *InputSlot Envelope *PageSize Legal
+*UIConstraints: *InputSlot Envelope *PageSize Executive
+*UIConstraints: *InputSlot Envelope *PageSize A4
+*UIConstraints: *PageRegion Letter *InputSlot Envelope
+*UIConstraints: *PageRegion Legal *InputSlot Envelope
+*UIConstraints: *PageRegion Executive *InputSlot Envelope
+*UIConstraints: *PageRegion A4 *InputSlot Envelope
+*UIConstraints: *InputSlot Envelope *PageRegion Letter
+*UIConstraints: *InputSlot Envelope *PageRegion Legal
+*UIConstraints: *InputSlot Envelope *PageRegion Executive
+*UIConstraints: *InputSlot Envelope *PageRegion A4
+*FreeVM: "953971"
+*LanguageLevel: "1"
+*ColorDevice: False
+*Password: "(LPS)"
+*ExitServer: "
+    count 0 eq { true }{ dup statusdict /checkpassword get exec not } ifelse 
+    { (WARNING : Cannot perform the exitserver command.) = 
+      (Password supplied is not valid.) = 
+      (Please contact the author of this software.) = flush
+      quit 
+    } if 
+    serverdict /exitserver get exec"
+*End
+*DefaultResolution: 300dpi
+*?Resolution: "
+    save
+    initgraphics
+    matrix defaultmatrix dup 
+    0 get dup mul exch 1 get dup mul add sqrt
+    72 mul round cvi
+    (          ) cvs print (dpi) = flush
+    restore"
+*End
+*OpenUI *Smoothing/DECimage: Boolean
+*OrderDependency: 50 AnySetup *Smoothing
+*DefaultSmoothing: Off
+*Smoothing Off: "false statusdict /setDECimage get exec"
+*Smoothing On: "true statusdict /setDECimage get exec"
+*?Smoothing: "
+    save statusdict /DECimage get exec
+    {(On)}{(Off)} ifelse = flush restore"
+*End
+*CloseUI: *Smoothing
+*OpenUI *BitsPerPixel/DECimage controls: PickOne
+*OrderDependency: 50 AnySetup *BitsPerPixel
+*DefaultBitsPerPixel: Off
+*BitsPerPixel Off/Standard: "0.0 1.0 0.0 1 statusdict /setDECimageparams get exec"
+*BitsPerPixel 1/High Contrast: "0.2 0.8 0.0 1 statusdict /setDECimageparams get exec"
+*BitsPerPixel 2/Low Contrast: "-0.4 1.5 0.0 1 statusdict /setDECimageparams get exec"
+*BitsPerPixel 4/Sharp: "0.0 1.0 2.0 1 statusdict /setDECimageparams get exec"
+*BitsPerPixel 8/Soft: "0.0 1.0 -1.0 1 statusdict /setDECimageparams get exec"
+*CloseUI:BitsPerPixel
+*ScreenFreq: "60.0"
+*ScreenAngle: "45.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter: "statusdict /lettertray get exec"
+*PageSize Legal: "statusdict /legaltray get exec"
+*PageSize Executive: "statusdict /executivetray get exec"
+*PageSize A4: "statusdict /a4tray get exec"
+*PageSize Monarch/Monarch Envelope: "statusdict begin 3.875x7.5tray end"
+*PageSize Comm10/Comm10 Envelope: "statusdict begin 4.125x9.5tray end"
+*PageSize DL/DL Envelope: "statusdict /dltray get exec"
+*?PageSize: "
+    save
+    7 dict
+    dup /lettertray (Letter) put
+    dup /legaltray (Legal) put
+    dup /executivetray (Executive) put
+    dup /a4tray (A4) put
+    dup /3.875x7.5tray (Monarch) put
+    dup /4.125x9.5tray (Comm10) put
+    dup /dltray (DL) put
+    statusdict /papersize get exec
+    3 1 roll  {get} stopped {(Unknown)}if
+    exch  not { print (.Transverse) }if
+    = flush restore"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion:  PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter: ""
+*PageRegion Legal: ""
+*PageRegion Executive: ""
+*PageRegion A4: ""
+*PageRegion Monarch/Monarch Envelope: ""
+*PageRegion Comm10/Comm10 Envelope: ""
+*PageRegion DL/DL Envelope: ""
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "14.16 12.24 597.6 780.0 "
+*ImageableArea Legal: "14.16 12.72 597.6 995.52 "
+*ImageableArea Executive: "11.4 13.44 510.36 742.8 "
+*ImageableArea A4: "13.44 14.04 581.52 827.88 "
+*ImageableArea Monarch/Monarch Envelope: "12.72 12.96 265.92 527.28 "
+*ImageableArea Comm10/Comm10 Envelope: "14.04 12.0 282.6 672.24 "
+*ImageableArea DL/DL Envelope: "13.8 12.48 297.72 611.28 "
+*?ImageableArea: "
+    save
+    /cvp { (                ) cvs print ( ) print } bind def
+    /upperright {10000 mul floor 10000 div} bind def
+    /lowerleft {10000 mul ceiling 10000 div} bind def
+    newpath clippath pathbbox
+    4 -2 roll exch 2 {lowerleft cvp} repeat
+    exch 2 {upperright cvp} repeat flush
+    restore"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension Executive: "522 756"
+*PaperDimension A4: "595 842"
+*PaperDimension Monarch/Monarch Envelope: "279 540"
+*PaperDimension Comm10/Comm10 Envelope: "297 684"
+*PaperDimension DL/DL Envelope: "311 623"
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Lower
+*InputSlot Upper: "1 statusdict /setpapertray get exec"
+*InputSlot Lower: "2 statusdict /setpapertray get exec"
+*InputSlot Envelope: "99 statusdict /setpapertray get exec"
+*?InputSlot: "
+  save
+     statusdict /papertray
+     {get exec} stopped
+     { pop (Unknown) }
+     {
+         dup 1 eq
+         {pop (Upper)}
+         {
+              dup 2 eq
+                  {pop (Lower)}
+                  { 99 eq {(Envelope)}{(Unknown)} ifelse }
+              ifelse
+         } ifelse
+     } ifelse = flush
+  restore"
+*End
+*CloseUI: *InputSlot
+*OpenUI *OutputBin: PickOne
+*OrderDependency: 40 AnySetup *OutputBin
+*DefaultOutputBin:  Upper
+*OutputBin Upper: "1 statusdict /setoutputtray get exec"
+*OutputBin Side: "2 statusdict /setoutputtray get exec"
+*?OutputBin: "
+  save
+     mark
+     [ (Upper) (Side) ]
+     statusdict /outputtray
+     {get exec 1 sub get exch pop} stopped
+     { cleartomark (Unknown) } if = flush
+  restore"
+*End
+*CloseUI: *OutputBin
+*OpenUI *Duplex: PickOne
+*OrderDependency: 50 AnySetup *Duplex
+*DefaultDuplex: None
+*Duplex None: "
+    statusdict /duplexmode known
+    {
+        false statusdict /setduplexmode get exec
+        false statusdict /settumble get exec
+    } if"
+*End
+*Duplex DuplexNoTumble: "true statusdict /setduplexmode get exec false statusdict /settumble get exec"
+*Duplex DuplexTumble: "true statusdict /setduplexmode get exec true statusdict /settumble get exec"
+*?Duplex: "
+  save
+    statusdict /duplexmode get exec
+    {statusdict /tumble get exec
+    {(DuplexTumble)}{(DuplexNoTumble)}ifelse}
+    {(None)} 
+    ifelse = flush
+  restore"
+*End
+*CloseUI: *Duplex
+*OpenUI *Jog: Boolean
+*OrderDependency: 50 AnySetup *Jog
+*DefaultJog: False
+*Jog True: "1 statusdict /setoutputposition get exec"
+*Jog False: "0 statusdict /setoutputposition get exec"
+*?Jog: "statusdict /outputposition get exec 1 eq {(True)}{(False)} ifelse = flush"
+*CloseUI: *Jog
+*DefaultFont: Error
+*Font AvantGarde-Book: Standard "(001.001)" Standard
+*Font AvantGarde-BookOblique: Standard "(001.001)" Standard
+*Font AvantGarde-Demi: Standard "(001.001)" Standard
+*Font AvantGarde-DemiOblique: Standard "(001.001)" Standard
+*Font Courier: Standard "(001.004)" Standard
+*Font Courier-Bold: Standard "(001.004)" Standard
+*Font Courier-BoldOblique: Standard "(001.004)" Standard
+*Font Courier-Oblique: Standard "(001.004)" Standard
+*Font Helvetica: Standard "(001.001)" Standard
+*Font Helvetica-Bold: Standard "(001.001)" Standard
+*Font Helvetica-BoldOblique: Standard "(001.001)" Standard
+*Font Helvetica-Oblique: Standard "(001.001)" Standard
+*Font LubalinGraph-Book: Standard "(001.001)" Standard
+*Font LubalinGraph-BookOblique: Standard "(001.001)" Standard
+*Font LubalinGraph-Demi: Standard "(001.001)" Standard
+*Font LubalinGraph-DemiOblique: Standard "(001.001)" Standard
+*Font NewCenturySchlbk-Bold: Standard "(001.002)" Standard
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.001)" Standard
+*Font NewCenturySchlbk-Italic: Standard "(001.001)" Standard
+*Font NewCenturySchlbk-Roman: Standard "(001.002)" Standard
+*Font Souvenir-Demi: Standard "(001.001)" Standard
+*Font Souvenir-DemiItalic: Standard "(001.001)" Standard
+*Font Souvenir-Light: Standard "(001.001)" Standard
+*Font Souvenir-LightItalic: Standard "(001.001)" Standard
+*Font Symbol: Special "(001.001)" Special
+*Font Times-Bold: Standard "(001.001)" Standard
+*Font Times-BoldItalic: Standard "(001.001)" Standard
+*Font Times-Italic: Standard "(001.001)" Standard
+*Font Times-Roman: Standard "(001.001)" Standard

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HELPPKGVERSION>
+   <VENDORS>
+      <VENDOR ID="CN=Microsoft Corporation,L=Redmond,S=Washington,C=US">
+	     <PRODUCT ID="Microsoft Core Help Center Content">
+            <VERSION VALUE="1.2.2499.0"/>
+		 </PRODUCT>
+	  </VENDOR>
+   </VENDORS>
+</HELPPKGVERSION>

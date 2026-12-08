@@ -1,0 +1,67 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature=$CHICAGO$
+SetupClass=Base
+[DestinationDirs]
+CopyInf = 17	
+CopySys = 11	
+[BaseWinOptions]
+MS_UPNP_Startup
+[Optional Components]
+UPNP
+[MS_UPNP_Startup]
+AddReg=MS_UPNP_Startup_AddReg
+CopyFiles=CopyInf
+[UPNP]
+OptionDesc=%UPNP_Desc%
+Tip=%UPNP_Tip%
+Parent = CommApps
+CopyFiles=CopySys
+AddReg=MS_UPNP_Reg, SSDP.Register, RegisterDLLS
+InstallType = 0                
+IconIndex= 104                  
+Uninstall=MS_UPNP_Uninstall
+Reboot=1
+[MS_UPNP_Uninstall]
+AddReg=MS_UPNP_Uninstall_Reg, UnRegisterDLLs, BootstrapDeletion
+DelReg=SSDP.Unregister, RemoveDiscoveredDevices
+Reboot=1
+[MS_UPNP_Uninstall_Part2]
+DelFiles = CopySys
+[CopyInf]
+upnp.inf
+[CopySys]
+ssdpapi.dll,,,33
+ssdpsrv.exe,,,33
+upnp.dll,,,33
+upnpui.dll,,,33
+[MS_UPNP_Startup_AddReg]
+HKLM,"%KEY_OPTCOMPONENTS%","UPNP",,"UPNP"
+HKLM,"%KEY_OPTCOMPONENTS%\UPNP","INF",,"UPNP.inf"
+HKLM,"%KEY_OPTCOMPONENTS%\UPNP","Section",,"UPNP"
+HKLM,"%KEY_OPTCOMPONENTS%\UPNP","Installed",,"0"
+[MS_UPNP_Reg]
+HKLM,"%KEY_OPTCOMPONENTS%\UPNP","Installed",,"1"
+[MS_UPNP_Uninstall_Reg]
+HKLM,"%KEY_OPTCOMPONENTS%\UPNP","Installed",,"0"
+[SSDP.Register]
+HKLM,"%KEY_RUNSERVICES%","SSDPSRV",,"%11%\ssdpsrv.exe"
+[SSDP.Unregister]
+HKLM,"%KEY_RUNSERVICES%","SSDPSRV"
+[RegisterDLLS]
+HKLM,"%KEY_RUNONCEEX%\upnp","000",,"%11%\upnp.dll|DllRegisterServer"
+HKLM,"%KEY_RUNONCEEX%\upnp","001",,"%11%\upnpui.dll|DllRegisterServer"
+[UnRegisterDLLs]
+HKLM,"%KEY_RUNONCEEX%\upnp","000",,"%11%\upnp.dll|DllUnregisterServer"
+HKLM,"%KEY_RUNONCEEX%\upnp","001",,"%11%\upnpui.dll|DllUnregisterServer"
+[BootstrapDeletion]
+HKLM,"%KEY_RUNONCEEX%\upnp","999",,"RUNDLL SETUPX.DLL,InstallHInfSection MS_UPNP_Uninstall_Part2 64 upnp.inf"
+[RemoveDiscoveredDevices]
+HKLM,"%KEY_UPNPDATA%"
+[Strings]
+KEY_RUNONCEEX = "Software\Microsoft\Windows\CurrentVersion\RunOnceEx"
+KEY_OPTCOMPONENTS = "Software\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_RUNSERVICES = "Software\Microsoft\Windows\CurrentVersion\RunServices"
+KEY_UPNPDATA = "Software\Microsoft\Windows\CurrentVersion\UPnP"
+UPNP_Desc = "Universal Plug and Play"
+UPNP_Tip = "Universal Plug and Play enables seamless connectivity and communication between Windows and intelligent appliances."

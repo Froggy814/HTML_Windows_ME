@@ -1,0 +1,127 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Signature=$CHICAGO$
+Class=GPS
+ClassGUID={6bdd1fc3-810f-11d0-bec7-08002be2092f}
+Provider=%String0%
+DriverVer=06/08/2000
+[ClassInstall]
+AddReg=GPSClass.AddReg
+ClassOrder=CLASS_ORDER_HID
+[DestinationDirs]
+DefaultDestDir=11
+[Manufacturer]
+%String1%=Socket
+%String2%=Rockwell
+%String3%=Trimble
+[Socket]
+%String4%=TNLInst,PCMCIA\SOCKET_COMMUNICATIONS_INC-SOCKET_GPS_PCMCIA_GLOBAL_POSITIONING_SYSTEM_REVISION_B-AF8A
+%String5%=TNLInst,PCMCIA\SOCKET_COMMUNICATIONS_INC-MOBILE_GPS_REVISION_C-66D0
+[Rockwell]
+%String6%=RWIInst,PCMCIA\ROCKWELL-NAVCARD-64B7
+%String7%=RWIInst,PCMCIA\ROCKWELL-NAVCARD_LP-523A
+%String8%=RWIInst,PCMCIA\ROCKWELL-NAVCARD-CE2B
+%String9%=RWIInst,PCMCIA\ROCKWELL-NAVCARD_(NMEA)_-B163
+%String10%=RWIInst,PCMCIA\ROCKWELL-NAVCARD_LP-12D0
+%String11%=RWIInst,PCMCIA\ROCKWELL-NAVCARD_LP_(NMEA)_-B6F4
+[Trimble]
+%String12%=TNLInst,PCMCIA\TRIMBLE_&_SOCKET_COMMUNICATIONS_INC-MOBILE_GPS_REVISION_B-6947
+%String13%=TNLInst,PCMCIA\TRIMBLE-MOBILE_GPS-501A
+[TNLInst]
+CopyFiles=Common.Copy
+AddReg=Common.AddReg,PCMCIA.AddReg,Trimble.AddReg
+DriverVer=06/08/2000
+[RWIInst]
+CopyFiles=Common.Copy
+AddReg=Common.AddReg,PCMCIA.AddReg,Rockwell.AddReg
+DriverVer=06/08/2000
+[Common.Copy]
+serial.vxd
+[Common.AddReg]
+HKR,,PortSubClass,1,03
+HKR,,DevLoader,0,*vcomm
+HKR,,PortDriver,2,serial.vxd
+HKR,,Contention,0,*vcd
+HKR,,P&NType,1,01,00,00,00
+HKR,Configuration,InitOnPowerUp,3,01,00,00,00
+HKR,Configuration\Almanac,Almanac,2,
+HKR,Configuration\Environment,Environment,3,01,00,00,00
+HKR,Configuration\Environment,InitEnvironment,3,01,00,00,00
+HKR,Configuration\Environment\EnvironmentAvailable,AVEnvironment,3,01,00,00,00
+HKR,Configuration\Position,Datum,3,00,00,00,00
+HKR,Configuration\Position,EDOP,3,00,00,00,00,00,00,00,00
+HKR,Configuration\Position,GDOP,3,00,00,00,00,00,00,00,00
+HKR,Configuration\Position,NDOP,3,00,00,00,00,00,00,00,00
+HKR,Configuration\Position,PDOP,3,00,00,00,00,00,00,00,00
+HKR,Configuration\Position,TDOP,3,00,00,00,00,00,00,00,00
+HKR,Configuration\Position,VDOP,3,00,00,00,00,00,00,00,00
+HKR,Configuration\Position,HorizontalError,3,00,00,00,00,00,00,00,00
+HKR,Configuration\Position,VerticalError,3,00,00,00,00,00,00,00,00
+HKR,Configuration\Position,InitPosition,3,00,00,00,00
+HKR,Configuration\Position,InitTime,3,01,00,00,00
+HKR,Configuration\Position,UseLastPosition,3,00,00,00,00
+HKR,Configuration\Position\LastPosition,Altitude,3,00,00,00,00,00,00,00,00
+HKR,Configuration\Position\LastPosition,Latitude,3,00,00,00,00,00,00,00,00
+HKR,Configuration\Position\LastPosition,Longitude,3,00,00,00,00,00,00,00,00
+HKR,Configuration\Position\LastTime,Day,3,00,00,00,00
+HKR,Configuration\Position\LastTime,Millisecond,3,00,00,00,00
+HKR,Configuration\Position\UserPosition,Altitude,3,00,00,00,00,00,00,00,00
+HKR,Configuration\Position\UserPosition,Latitude,3,00,00,00,00,00,00,00,00
+HKR,Configuration\Position\UserPosition,Longitude,3,00,00,00,00,00,00,00,00
+HKR,Configuration\Position\PositionAvailable,AVDatum,3,00,00,00,00
+HKR,Configuration\Position\PositionAvailable,AVEDOP,3,00,00,00,00
+HKR,Configuration\Position\PositionAvailable,AVGDOP,3,00,00,00,00
+HKR,Configuration\Position\PositionAvailable,AVNDOP,3,00,00,00,00
+HKR,Configuration\Position\PositionAvailable,AVPDOP,3,00,00,00,00
+HKR,Configuration\Position\PositionAvailable,AVTDOP,3,00,00,00,00
+HKR,Configuration\Position\PositionAvailable,AVVDOP,3,00,00,00,00
+HKR,Configuration\Position\PositionAvailable,AVHorizontalError,3,00,00,00,00
+HKR,Configuration\Position\PositionAvailable,AVVerticalError,3,00,00,00,00
+HKR,Configuration\Position\PositionAvailable\AVLastPosition,AVAltitude,3,00,00,00,00
+HKR,Configuration\Position\PositionAvailable\AVLastPosition,AVLatitude,3,00,00,00,00
+HKR,Configuration\Position\PositionAvailable\AVLastPosition,AVLongitude,3,00,00,00,00
+HKR,Configuration\Position\PositionAvailable\AVLastTime,AVDay,3,00,00,00,00
+HKR,Configuration\Position\PositionAvailable\AVLastTime,AVMillisecond,3,00,00,00,00
+HKR,Configuration\StaticPosition\Position,Altitude,3,00,00,00,00,00,00,00,00
+HKR,Configuration\StaticPosition\Position,Latitude,3,00,00,00,00,00,00,00,00
+HKR,Configuration\StaticPosition\Position,Longitude,3,00,00,00,00,00,00,00,00
+HKR,Configuration\StaticPosition\Time,Day,3,00,00,00,00
+HKR,Configuration\StaticPosition\Time,Millisecond,3,00,00,00,00
+[PCMCIA.AddReg]
+HKR,,InterfaceType,3,00,00,00,00
+[Trimble.AddReg]
+HKR,,TranslatorDLL,2,trtnl.dll
+HKR,,DCB,3,1c,00,00,00,80,25,00,00,11,10,00,00,00,00,00,00,00,00,08,01,00,00,00,00,00,00,00,00
+[Rockwell.AddReg]
+HKR,,TranslatorDLL,2,trrwi.dll
+HKR,,DCB,3,1c,00,00,00,80,25,00,00,11,10,00,00,00,00,00,00,00,00,08,01,00,00,00,00,00,00,00,00
+[GPSClass.AddReg]
+HKR,,,0,%GPSClassName%
+HKR,,Icon,0,-22
+[ControlFlags]
+CopyFilesOnly=PCMCIA\SOCKET_COMMUNICATIONS_INC-SOCKET_GPS_PCMCIA_GLOBAL_POSITIONING_SYSTEM_REVISION_B-AF8A
+CopyFilesOnly=PCMCIA\SOCKET_COMMUNICATIONS_INC-MOBILE_GPS_REVISION_C-66D0
+CopyFilesOnly=PCMCIA\ROCKWELL-NAVCARD-64B7
+CopyFilesOnly=PCMCIA\ROCKWELL-NAVCARD_LP-523A
+CopyFilesOnly=PCMCIA\ROCKWELL-NAVCARD-CE2B
+CopyFilesOnly=PCMCIA\ROCKWELL-NAVCARD_(NMEA)_-B163
+CopyFilesOnly=PCMCIA\ROCKWELL-NAVCARD_LP-12D0
+CopyFilesOnly=PCMCIA\ROCKWELL-NAVCARD_LP_(NMEA)_-B6F4
+CopyFilesOnly=PCMCIA\TRIMBLE_&_SOCKET_COMMUNICATIONS_INC-MOBILE_GPS_REVISION_B-6947
+CopyFilesOnly=PCMCIA\TRIMBLE-MOBILE_GPS-501A
+[Strings]
+String0="Microsoft"
+String1="Socket Communications"
+String2="Rockwell"
+String3="Trimble"
+String4="Socket Mobile GPS Card (Revision B)"
+String5="Socket Mobile GPS Card (Revision C)"
+String6="Rockwell NavCard (Binary) Revision A"
+String7="Rockwell NavCard LP (Binary) Revision C"
+String8="Rockwell NavCard (Binary) Revision B"
+String9="Rockwell NavCard (NMEA)"
+String10="Rockwell NavCard LP (Binary) Revision B"
+String11="Rockwell NavCard LP (NMEA) Revision C"
+String12="Trimble Mobile GPS Card (Revision B-D)"
+String13="Trimble Mobile GPS Card (Revision E-G)"
+GPSClassName="Global positioning devices"

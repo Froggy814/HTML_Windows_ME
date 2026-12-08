@@ -1,0 +1,10 @@
+[ISP INFO]
+PhoneBookFile = PHONE.obe
+DUNFile = obeip.dun
+
+[URL]
+Signup=https://reg.msn.com/default.asp?CAMPAIGN=OSMILL2000&
+Reconnect=https://reg.msn.com/default.asp?CAMPAIGN=OSMILL2000&
+
+[Connection]
+StayConnected = 1

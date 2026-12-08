@@ -1,0 +1,257 @@
+*PPD-Adobe: "4.0"
+*% DPJOLT04.spd: Simplified form of DPJOLT04.ppd
+*PCFileName: "DPJOLT04.PPD"
+*Product: "(Dataproducts JOLT PS)"
+*PSVersion: "(2010.127) 28"
+*ModelName: "Dataproducts JOLT PS"
+*ShortNickName: "Dataproducts JOLT PS"
+*NickName: "Dataproducts JOLT PS"
+*LanguageLevel: "2"
+*Protocols: BCP
+*FreeVM: "491008"
+*ColorDevice: True
+*Password: "()" 
+*ExitServer: "
+ count 0 eq
+ { false } { true exch startjob } ifelse
+ not { 
+     (WARNING: Cannot modify initial VM.) =
+     (Missing or invalid password.) =
+     (Please contact the author of this software.) = flush quit
+     } if
+"
+*End
+*DefaultResolution: 300dpi
+*ScreenFreq: "56.0"
+*ScreenAngle: "22.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter: "
+  3 dict
+    dup /PageSize [612 792] put
+    dup /ImagingBBox null put
+    dup /InputAttributes 1 dict
+      dup 0 currentpagedevice /InputAttributes get 0 get dup length dict copy
+        dup /PageSize [612 792] put
+      put
+    put
+   setpagedevice"
+*End
+*PageSize Legal: "
+  3 dict
+    dup /PageSize [612 1008] put
+    dup /ImagingBBox null put
+    dup /InputAttributes 1 dict
+      dup 0 currentpagedevice /InputAttributes get 0 get dup length dict copy
+        dup /PageSize [612 1008] put
+      put
+    put
+   setpagedevice"
+*End
+*PageSize A4: "
+  3 dict
+    dup /PageSize [595 842] put
+    dup /ImagingBBox null put
+    dup /InputAttributes 1 dict
+      dup 0 currentpagedevice /InputAttributes get 0 get dup length dict copy
+        dup /PageSize [595 842] put
+      put
+    put
+   setpagedevice"
+*End
+*PageSize Executive: "
+  3 dict
+    dup /PageSize [522 756] put
+    dup /ImagingBBox null put
+    dup /InputAttributes 1 dict
+      dup 0 currentpagedevice /InputAttributes get 0 get dup length dict copy
+        dup /PageSize [522 756] put
+      put
+    put
+   setpagedevice"
+*End
+*PageSize B5: "
+  3 dict
+    dup /PageSize [516 729] put
+    dup /ImagingBBox null put
+    dup /InputAttributes 1 dict
+      dup 0 currentpagedevice /InputAttributes get 0 get dup length dict copy
+        dup /PageSize [516 729] put
+      put
+    put
+   setpagedevice"
+*End
+*PageSize Folio: "
+  3 dict
+    dup /PageSize [595 936] put
+    dup /ImagingBBox null put
+    dup /InputAttributes 1 dict
+      dup 0 currentpagedevice /InputAttributes get 0 get dup length dict copy
+        dup /PageSize [595 936] put
+      put
+    put
+   setpagedevice"
+*End
+*?PageSize: "
+ save
+   currentpagedevice /PageSize get aload pop
+   2 copy gt {exch} if 
+   (Unknown) 
+  6 dict
+   dup [612 792] (Letter) put
+   dup [612 1008] (Legal) put
+   dup [595 842] (A4) put
+   dup [522 756] (Executive) put
+   dup [516 729] (B5) put
+   dup [595 936] (Folio) put
+ { exch aload pop 4 index sub abs 5 le exch 
+   5 index sub abs 5 le and 
+      {exch pop exit} {pop} ifelse
+   } bind forall
+   = flush pop pop
+restore 
+"
+*End
+*CloseUI: *PageSize
+*RequiresPageRegion All: True
+*OpenUI *PageRegion:  PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter: "
+    3 dict dup 
+     /PageSize [612 792] put dup 
+     /ImagingBBox null put dup
+     /InputAttributes 1 dict dup 0 currentpagedevice
+     /InputAttributes get 0 get dup length dict copy dup
+     /PageSize [612 792] put
+    put
+   put
+ setpagedevice"
+*End
+*PageRegion Legal:  "
+    3 dict dup 
+     /PageSize [612 1008] put dup 
+     /ImagingBBox null put dup
+     /InputAttributes 1 dict dup 0 currentpagedevice
+     /InputAttributes get 0 get dup length dict copy dup
+     /PageSize [612 1008] put
+    put
+   put
+ setpagedevice"
+*End
+*PageRegion A4:  "
+    3 dict dup 
+     /PageSize [595 842] put dup 
+     /ImagingBBox null put dup
+     /InputAttributes 1 dict dup 0 currentpagedevice
+     /InputAttributes get 0 get dup length dict copy dup
+     /PageSize [595 842] put
+    put
+   put
+ setpagedevice"
+*End
+*PageRegion Executive: "
+    3 dict dup 
+     /PageSize [522 756] put dup 
+     /ImagingBBox null put dup
+     /InputAttributes 1 dict dup 0 currentpagedevice
+     /InputAttributes get 0 get dup length dict copy dup
+     /PageSize [522 756] put
+    put
+   put
+ setpagedevice"
+*End
+*PageRegion B5: "
+    3 dict dup 
+     /PageSize [516 729] put dup 
+     /ImagingBBox null put dup
+     /InputAttributes 1 dict dup 0 currentpagedevice
+     /InputAttributes get 0 get dup length dict copy dup
+     /PageSize [516 729] put
+    put
+   put
+ setpagedevice"
+*End
+*PageRegion Folio: "
+    3 dict dup 
+     /PageSize [595 936] put dup 
+     /ImagingBBox null put dup
+     /InputAttributes 1 dict dup 0 currentpagedevice
+     /InputAttributes get 0 get dup length dict copy dup
+     /PageSize [595 936] put
+    put
+   put
+ setpagedevice"
+*End
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "12.72 7.56 596.4 774.12 "
+*ImageableArea Legal: "12.7201 12.84 588.72 995.4 "
+*ImageableArea A4: "12.7201 12.84 581.04 829.32 "
+*ImageableArea Executive: "12.7201 12.84 511.92 743.4 "
+*ImageableArea B5: "12.7201 12.84 504.92 717.4 "
+*ImageableArea Folio: "12.7201 12.84 583.92 924.4 "
+*?ImageableArea: "
+ save
+   /cvp {(                )cvs print ( ) print } bind def
+   /upperright {10000 mul floor 10000 div} bind def
+   /lowerleft {10000 mul ceiling 10000 div} bind def
+   newpath clippath pathbbox
+   4 -2 roll exch 2 {lowerleft cvp} repeat
+   exch 2 {upperright cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension A4: "595 842"
+*PaperDimension Executive: "522 756"
+*PaperDimension B5: "516 729"
+*PaperDimension Folio: "595 936"
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Cassette
+*InputSlot Cassette: " "
+*CloseUI: *InputSlot
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.002)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.003)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.003)" Standard ROM
+*Font Bookman-Demi: Standard "(001.003)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.003)" Standard ROM
+*Font Bookman-Light: Standard "(001.003)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.003)" Standard ROM
+*Font Courier: Standard "(002.003)" Standard ROM
+*Font Courier-Bold: Standard "(002.003)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002.003)" Standard ROM
+*Font Courier-Oblique: Standard "(002.003)" Standard ROM
+*Font Helvetica: Standard "(001.006)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.007)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.007)" Standard ROM
+*Font Helvetica-Condensed: Standard "(001.001)" Standard ROM
+*Font Helvetica-Condensed-Bold: Standard "(001.002)" Standard ROM
+*Font Helvetica-Condensed-BoldObl: Standard "(001.002)" Standard ROM
+*Font Helvetica-Condensed-Oblique: Standard "(001.001)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.006)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.007)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.006)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.006)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.008)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.006)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.005)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.006)" Standard ROM
+*Font Palatino-Bold: Standard "(001.005)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.005)" Standard ROM
+*Font Palatino-Italic: Standard "(001.005)" Standard ROM
+*Font Palatino-Roman: Standard "(001.005)" Standard ROM
+*Font Symbol: Special "(001.007)" Special ROM
+*Font Times-Bold: Standard "(001.007)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.009)" Standard ROM
+*Font Times-Italic: Standard "(001.007)" Standard ROM
+*Font Times-Roman: Standard "(001.007)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.006)" Standard ROM
+*Font ZapfDingbats: Special "(001.004)" Special ROM

@@ -1,0 +1,120 @@
+[version]
+signature="$CHICAGO$"
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+[BaseWinOptions]
+InstallMediapad
+[InstallMediaPad]
+CopyFiles=SetupFiles,Tour,Audio,Images,ecma,showme,MSINF
+AddReg=MediaPadReg,RegisterObjects
+UpdateInis=MediaPadShortcuts
+PerUserInstall=mediapad.pui
+[DestinationDirs]
+DefaultDestDir=30810
+SetupFiles=30810
+MSINF=17
+Tour=30810,%TOUR_DIR%
+Audio=30810,%TOUR_DIR%\%AUDIO_DIR%
+Images=30810,%TOUR_DIR%\%IMAGES_DIR%
+ecma=30810,%TOUR_DIR%\%ECMA_DIR%
+showme=30810,%TOUR_DIR%\%SHOWME_DIR%
+[SetupFiles]
+moviemk.exe
+moviemk.chm
+wmmres.dll
+wmmutil.dll
+wmmfilt.dll
+ftpinfo.shp
+ftpinfo.dat
+[Tour]
+mmtour.css
+tour.ico
+tour.hta
+[Audio]
+audio1.htm
+audio1.wav
+audio2.htm
+audio2.wav
+audio3.htm
+audio3.wav
+audio4.htm
+audio4.wav
+silence.htm
+[Images]
+audio.gif
+blugrad.bmp
+blugrad.gif
+camcord.gif
+clr.gif
+clrblk01.gif
+clrblk02.gif
+clrblk03.gif
+clrblk04.gif
+computer.gif
+edit.gif
+folder.gif
+gryline.gif
+links.gif
+mail.gif
+mic.gif
+mmlogo.gif
+mvcmptr.gif
+mvfldr.gif
+mvmail.gif
+mvweb.gif
+noaudio.gif
+pause.gif
+play.gif
+wvfrm.gif
+[ecma]
+loc.js
+script.js
+[showme]
+asf.htm
+editsoon.gif
+mmrecord.gif
+old_edit.gif
+orgnz.gif
+sample.asf
+share.gif
+[MSINF]
+moviemk.inf
+[MediaPadReg]
+HKCR,".MSWMM",,,"Windows.Movie.Maker"
+HKCR,"Windows.Movie.Maker",,,"%MEDIAPAD_PRJ%"
+HKCR,"Windows.Movie.Maker\DefaultIcon",,,"%30811%\wmmres.dll,3"
+HKCR,"Windows.Movie.Maker\Shell\Open",,,"%MENU_OPEN%"
+HKCR,"Windows.Movie.Maker\Shell\Open\Command",,,"%30811%\moviemk.exe ""%%1""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\Moviemk","Installed",,"1"
+HKLM,"Software\CLASSES\Applications\moviemk.exe\shell","FriendlyCache",,"%MEDIAPAD_DIR_LFN%"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\moviemk.exe",,,"%30811%\moviemk.exe"
+HKCU,"Software\Microsoft\MovieMaker\RecordSettings\CaptureOnlyList","Osprey 100 Video Capture Driver",,"1"
+HKCU,"Software\Microsoft\MovieMaker\RecordSettings\CaptureOnlyList","Osprey-100 Video Capture Driver",,"1"
+HKCU,"Software\Microsoft\MovieMaker\RecordSettings\CaptureOnlyList","3Com HomeConnect Digital Camera AVI Driver",,""
+HKCU,"Software\Microsoft\MovieMaker\RecordSettings\CaptureOnlyList","MSVIDEO: Osprey-200 Capture Driver",,"1"
+HKCU,"Software\Microsoft\MovieMaker\RecordSettings\Ignore Device","Intel Play QX3 Microscope",,""
+HKCU,"Software\Microsoft\MovieMaker\RecordSettings\Add Device","{CBCB6D51-C647-11d2-9DA3-00A0C990B79B}",,""
+[mediapad.pui]
+GUID        = "PerUser_moviemaker"
+DisplayName = "%MEDIAPAD_DIR_LFN%"
+Version     = "4,90,1,1"
+IsInstalled = 1
+StubPath    = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_moviemaker 64 %17%\moviemk.inf"
+[PerUser_moviemaker]
+UpdateInis = MediaPadShortcuts
+[MediaPadShortcuts]
+setup.ini, progman.groups,, "Accessories="%ENTER_DESC%""  
+setup.ini, Accessories,, """%MEDIAPAD_DIR_LFN%"", """"""%30811%\moviemk.exe"""""",,,,,,""%MEDIAPADOPT_TIP%"""   
+[RegisterObjects]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","MediaPad_Install003",2,"%11%\regsvr32.exe /s """%30811%\wmmfilt.dll""""
+[Strings]
+MEDIAPAD_DIR_LFN = "Windows Movie Maker"
+MEDIAPAD_PRJ     = "Windows Movie Maker Project"
+TOUR_DIR         = "Tour"
+AUDIO_DIR        = "Audio"
+IMAGES_DIR       = "Images"
+ECMA_DIR         = "ecma"
+SHOWME_DIR       = "showme"
+MEDIAPADOPT_TIP  = "This application allows you to record, organize, edit and share Windows Media on your computer, via e-mail or the Internet."
+ENTER_DESC       = "Accessories"
+MENU_OPEN        = "&Open"

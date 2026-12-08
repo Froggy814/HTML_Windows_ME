@@ -1,0 +1,98 @@
+<HTML XMLNS:helpcenter>
+
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+
+<public:component>
+
+<public:attach event="ondocumentready"              onevent="try { onDocumentReady(); } catch(e) {}" />
+<public:attach event="onload"          for="window" onevent="try { onLoad();          } catch(e) {}" />
+<public:attach event="onunload"        for="window" onevent="try { onUnload();        } catch(e) {}" />
+
+</public:component>
+
+<BODY>
+    <DIV ID=idContainer>
+		<TABLE ID=topHeader CLASS=IndentSmall BORDER=0 CELLSPACING=1 CELLPADDING=1>
+			<TR>
+			   <TD valign=bottom height=40px>
+			      <DIV ID=idTitle class=TopHeadingBig>Find a topic in the Index</DIV>
+			   </TD>
+			</TR>
+		</TABLE>
+
+        <TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0 CLASS=Content-TopContainer>
+        <TR HEIGHT="100%">
+           <TD ID=colLeft WIDTH="320px">
+              <IFRAME tabIndex=100 ID=idLeftPane NAME="index" SRC="hcp://system/IndexViewer.htm" WIDTH=100% HEIGHT=100%></IFRAME>
+           </TD>
+           <TD ID=colMiddle align=middle WIDTH=8px>
+              <DIV ID=colMiddleHandle class=Content-MiddleHandle>&nbsp;</DIV>
+           </TD>
+           <TD ID=colRight HEIGHT="100%" align=right valign=top>
+			   <helpcenter:hideshow ID=idResize WIDTH=100%></helpcenter:hideshow>
+               <IFRAME tabIndex=2000 ID=idRightPane NAME="HelpCtrContents" SRC="hcp://system/ContentViewer.htm" CLASS=Content-BottomContainer></IFRAME>
+           </TD>
+           <TD ID=colFarRight WIDTH=16px>
+              &nbsp
+           </TD>
+        </TR>
+        </TABLE>
+    </DIV>
+</BODY>
+
+<SCRIPT ID=Script1_Noloc SRC="hcp://system/scripts/Taxonomy.js"></SCRIPT>
+<SCRIPT ID=Script2_Noloc SRC="hcp://system/scripts/FrameCtrl.js"></SCRIPT>
+<SCRIPT ID=Script3_Noloc SRC="hcp://system/scripts/Separator.js"></SCRIPT>
+
+<script>
+
+var url = window.location.href;
+
+var oResize = idResize; // The print/resize buttons group.
+
+/////////////////////////////////////////////////////////////////////////////
+
+element.appendChild(idContainer);
+
+Drag_Init( colMiddleHandle, colLeft );
+
+/////////////////////////////////////////////////////////////////////////////
+
+function onDocumentReady()
+{
+	oResize.Init( element, [ "topHeader", "colMiddle", "colFarRight", "colLeft" ], [], "colRight" );
+}
+
+function onLoad()
+{
+    cookie = pchealth.RegisterEvents( "onTravelDone" , 0, onTravelDone  );
+
+    FrameCtrl_Initialize();
+}
+
+function onUnload()
+{
+    pchealth.UnregisterEvents( cookie );
+
+    FrameCtrl_Passivate();
+}
+
+function onTravelDone( event )
+{
+    if(url)
+    {
+        var res;
+
+        if(res = url.match( /\?path=(.*)/i ))
+        {
+            pchealth.HelpSession.IgnoreNavigation();
+            window.open( unescape( res[1] ), "HelpCtrContents" );
+        }
+
+        url = null;
+    }
+}
+
+</script>

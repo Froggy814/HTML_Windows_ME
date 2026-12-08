@@ -1,0 +1,395 @@
+
+; MSMSGS.INF
+; Setup INF file for the MSN Messenger Service
+
+; Version 2,1,0,1047
+
+[version]
+signature="$CHICAGO$"
+
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+
+[BaseWinOptions]
+Msgr.Option.Register
+
+[Msgr.Option.Register]
+CopyFiles      = BLC.Install.Inf
+AddReg         = BLC.Option.Reg
+
+[Optional Components]
+Msgr.Option.Install
+
+[Msgr.Option.Install]
+OptionDesc     = %MSMSGS_NAME%
+Tip            = %MSGR_OPTION_TIP%
+Parent         = CommApps
+Uninstall      = BLC.Remove
+InstallType    = 10 ; Typical, Custom
+IconIndex      = 99
+CopyFiles      = BLC.Install.Inf,BLC.Install.App,BLC.Install.Help,BLC.Install.Shared
+DelFiles       = BLC.CleanPrev.App
+DelReg         = BLC.CleanPrev.Reg,BLC.CleanPrev.Reg.PerUser
+AddReg         = BLC.Option.MarkInstalled,BLC.Install.Reg,BLC.Install.Reg.PerUser,BLC.Install.PreSetup
+
+; Post-branding section: all registry values containing the brand name need to be written here
+; Should be executed silently to avoid UI relating to CustomDestination
+[BLC.Install.PostBrand]
+
+PerUserInstall = BLC.Install.UserStub
+UpdateInis     = BLC.Install.Inis.PerUser
+AddReg         = BLC.Install.Reg.Brand,BLC.Install.Reg.PUBrand
+
+; IE post-branding section: same as above, except menu item goes into a different section
+
+; Uninstall section
+;
+[BLC.Remove]
+
+AddReg         = BLC.Option.MarkRemoved
+
+DelFiles       = BLC.Remove.App,BLC.Remove.Help
+DelReg         = BLC.Remove.Reg,BLC.Remove.Reg.PerUser
+DelDirs        = BLC.Remove.Dirs
+UpdateInis     = BLC.Remove.Inis.PerUser
+
+; Removal of old program item during presetup
+[BLC.Remove.PreInstall]
+UpdateInis     = BLC.Remove.Inis.PerUser
+
+[BLC.Install.UserStub]
+DisplayName=%MSMSGS_NAME_AND_VER%
+ComponentID=Messenger
+GUID={5945c046-1e7d-11d1-bc44-00c04fd912be}
+Version=2,1,0,1047
+Locale=%LOCALE_ID%
+IsInstalled=1
+StubPath=rundll32.exe advpack.dll,LaunchINFSection %17%\msmsgs.inf,BLC.Install.PerUser
+
+[DestinationDirs]
+
+BLC.Install.App        = 30600
+BLC.CleanPrev.App      = 30600
+BLC.Remove.App         = 30600
+
+BLC.Install.Help       = 18    ; Help directory
+BLC.Remove.Help        = 18    ; Help directory
+BLC.Install.Inf        = 17    ; LDID_INF
+BLC.Install.Shared     = 11    ; LDID_SYS
+
+[BLC.Install.Inf]
+
+msnmgr16.inf
+
+[BLC.Install.Shared]
+
+[BLC.Install.Help]
+
+[BLC.Remove.Help]
+
+[BLC.CleanPrev.App]
+lvback.bmp,,,1
+
+[BLC.Install.App]
+msmsgs.exe
+msmsgsc.dll
+msgslang.dll
+msgstrst.dll
+
+online.wa_
+newemail.wa_
+type.wa_
+blogo.gi_
+pmsnlogo.gif
+msmsgs.in_
+
+msmsgsin.exe
+
+[BLC.Remove.App]
+msmsgs.exe,,,1
+msmsgsc.dll,,,1
+msgslang.dll,,,1
+msgstrst.dll,,,1
+license.txt,,,1
+online.wav,,,1
+newemail.wav,,,1
+type.wav,,,1
+blogo.gif,,,1
+pmsnlogo.gif,,,1
+msmsgs.ins,,,1
+cplgif.gif
+links.txt
+br_links.txt
+msmsgsin.exe,,,1
+msimmsgr.dll,,,1
+msimnetc.dll,,,1
+msvcp50.dll,,,1
+msmsgs.chm,,,1
+
+[BLC.Remove.Dirs]
+
+%30600%
+
+[BLC.Install.PreSetup]
+
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","MSG_PRE",,"%30600%\msmsgsin.exe -m"
+
+[BLC.Install.PreSetupIE]
+msmsgsin.exe -u
+
+[BLC.Option.Reg]
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents","Messenger",,"Messenger"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\Messenger",INF,,"msnmgr16.inf"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\Messenger",Section,,"Msgr.Option.Install"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\Messenger",Installed,,"0"
+
+[BLC.Option.MarkInstalled]
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\Messenger",Installed,,"1"
+
+[BLC.Option.MarkRemoved]
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\Messenger",Installed,,"0"
+
+[BLC.Install.Reg]
+
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{5945c046-1e7d-11d1-bc44-00c04fd912be}","KeyFileName",,"%30600%\msmsgs.exe"
+
+HKLM,%KEY_BLCLIENT%,"InstallationDirectory",,"%30600%"
+
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\MSMSGS.EXE",,,"%30600%\msmsgs.exe"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\MSMSGS.EXE","Path",,"%30600%;"
+
+HKCR,CLSID\%CLSID_BLOBJECT%,,,%BL_OBJECT%
+
+HKCR,CLSID\%CLSID_BLOBJECT%\LocalServer32,,,"%30600%\msmsgs.exe"
+HKCR,CLSID\%CLSID_BLOBJECT%\InProcServer32,,,"%30600%\msmsgsc.dll"
+
+HKCR,CLSID\%CLSID_BLOBJECT%\ProgID,,,"Messenger.MsgrObject.1"
+HKCR,CLSID\%CLSID_BLOBJECT%\Programmable
+HKCR,CLSID\%CLSID_BLOBJECT%\TypeLib,,,"{218CB45F-20B6-11d2-8E17-0000F803A446}"
+HKCR,CLSID\%CLSID_BLOBJECT%\Version,,,"1.0"
+HKCR,CLSID\%CLSID_BLOBJECT%\VersionIndependentProgID,,,"Messenger.MsgrObject"
+
+HKCR,CLSID\%CLSID_UIOBJECT%,,,%UI_OBJECT%
+
+HKCR,CLSID\%CLSID_UIOBJECT%\LocalServer32,,,"%30600%\msmsgs.exe"
+HKCR,CLSID\%CLSID_UIOBJECT%\InProcServer32,,,"%30600%\msmsgsc.dll"
+
+HKCR,CLSID\%CLSID_UIOBJECT%\ProgID,,,"Messenger.MessengerApp.1"
+HKCR,CLSID\%CLSID_UIOBJECT%\Programmable
+HKCR,CLSID\%CLSID_UIOBJECT%\TypeLib,,,"{218CB45F-20B6-11d2-8E17-0000F803A446}"
+HKCR,CLSID\%CLSID_UIOBJECT%\Version,,,"1.0"
+HKCR,CLSID\%CLSID_UIOBJECT%\VersionIndependentProgID,,,"Messenger.MessengerApp"
+
+HKCR,Interface\{218CB451-20B6-11d2-8E17-0000F803A446},,,"IMsgrObject"
+HKCR,Interface\{218CB451-20B6-11d2-8E17-0000F803A446}\ProxyStubClsid,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{218CB451-20B6-11d2-8E17-0000F803A446}\ProxyStubClsid32,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{218CB451-20B6-11d2-8E17-0000F803A446}\TypeLib,,,"{218CB45F-20B6-11d2-8E17-0000F803A446}"
+HKCR,Interface\{218CB451-20B6-11d2-8E17-0000F803A446}\TypeLib,"Version",,"1.0"
+
+HKCR,Interface\{218CB453-20B6-11d2-8E17-0000F803A446},,,"IMsgrUser"
+HKCR,Interface\{218CB453-20B6-11d2-8E17-0000F803A446}\ProxyStubClsid,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{218CB453-20B6-11d2-8E17-0000F803A446}\ProxyStubClsid32,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{218CB453-20B6-11d2-8E17-0000F803A446}\TypeLib,,,"{218CB45F-20B6-11d2-8E17-0000F803A446}"
+HKCR,Interface\{218CB453-20B6-11d2-8E17-0000F803A446}\TypeLib,"Version",,"1.0"
+
+HKCR,Interface\{59EC0342-7506-11d2-B05F-00C04F7F89FE},,,"IMsgrUserOE"
+HKCR,Interface\{59EC0342-7506-11d2-B05F-00C04F7F89FE}\ProxyStubClsid,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{59EC0342-7506-11d2-B05F-00C04F7F89FE}\ProxyStubClsid32,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{59EC0342-7506-11d2-B05F-00C04F7F89FE}\TypeLib,,,"{218CB45F-20B6-11d2-8E17-0000F803A446}"
+HKCR,Interface\{59EC0342-7506-11d2-B05F-00C04F7F89FE}\TypeLib,"Version",,"1.0"
+
+HKCR,Interface\{218CB454-20B6-11d2-8E17-0000F803A446},,,"IMsgrUsers"
+HKCR,Interface\{218CB454-20B6-11d2-8E17-0000F803A446}\ProxyStubClsid,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{218CB454-20B6-11d2-8E17-0000F803A446}\ProxyStubClsid32,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{218CB454-20B6-11d2-8E17-0000F803A446}\TypeLib,,,"{218CB45F-20B6-11d2-8E17-0000F803A446}"
+HKCR,Interface\{218CB454-20B6-11d2-8E17-0000F803A446}\TypeLib,"Version",,"1.0"
+
+HKCR,Interface\{59EC0343-7506-11d2-B05F-00C04F7F89FE},,,"IMsgrUsersOE"
+HKCR,Interface\{59EC0343-7506-11d2-B05F-00C04F7F89FE}\ProxyStubClsid,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{59EC0343-7506-11d2-B05F-00C04F7F89FE}\ProxyStubClsid32,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{59EC0343-7506-11d2-B05F-00C04F7F89FE}\TypeLib,,,"{218CB45F-20B6-11d2-8E17-0000F803A446}"
+HKCR,Interface\{59EC0343-7506-11d2-B05F-00C04F7F89FE}\TypeLib,"Version",,"1.0"
+
+HKCR,Interface\{82e11592-20f5-11d2-91ad-0000f81fefc9},,,"IMsgrSession"
+HKCR,Interface\{82e11592-20f5-11d2-91ad-0000f81fefc9}\ProxyStubClsid,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{82e11592-20f5-11d2-91ad-0000f81fefc9}\ProxyStubClsid32,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{82e11592-20f5-11d2-91ad-0000f81fefc9}\TypeLib,,,"{218CB45F-20B6-11d2-8E17-0000F803A446}"
+HKCR,Interface\{82e11592-20f5-11d2-91ad-0000f81fefc9}\TypeLib,"Version",,"1.0"
+
+HKCR,Interface\{6fd143e6-20a5-11d2-91ad-0000f81fefc9},,,"IMsgrSessions"
+HKCR,Interface\{6fd143e6-20a5-11d2-91ad-0000f81fefc9}\ProxyStubClsid,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{6fd143e6-20a5-11d2-91ad-0000f81fefc9}\ProxyStubClsid32,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{6fd143e6-20a5-11d2-91ad-0000f81fefc9}\TypeLib,,,"{218CB45F-20B6-11d2-8E17-0000F803A446}"
+HKCR,Interface\{6fd143e6-20a5-11d2-91ad-0000f81fefc9}\TypeLib,"Version",,"1.0"
+
+HKCR,Interface\{659ECAD9-A5C0-11d2-A440-00C04F795683},,,"IMsgrService"
+HKCR,Interface\{659ECAD9-A5C0-11d2-A440-00C04F795683}\ProxyStubClsid,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{659ECAD9-A5C0-11d2-A440-00C04F795683}\ProxyStubClsid32,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{659ECAD9-A5C0-11d2-A440-00C04F795683}\TypeLib,,,"{218CB45F-20B6-11d2-8E17-0000F803A446}"
+HKCR,Interface\{659ECAD9-A5C0-11d2-A440-00C04F795683}\TypeLib,"Version",,"1.0"
+
+HKCR,Interface\{659ECAD8-A5C0-11d2-A440-00C04F795683},,,"IMsgrServices"
+HKCR,Interface\{659ECAD8-A5C0-11d2-A440-00C04F795683}\ProxyStubClsid,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{659ECAD8-A5C0-11d2-A440-00C04F795683}\ProxyStubClsid32,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{659ECAD8-A5C0-11d2-A440-00C04F795683}\TypeLib,,,"{218CB45F-20B6-11d2-8E17-0000F803A446}"
+HKCR,Interface\{659ECAD8-A5C0-11d2-A440-00C04F795683}\TypeLib,"Version",,"1.0"
+
+HKCR,Interface\{F3A614DD-ABE0-11d2-A441-00C04F795683},,,"IMessengerApp"
+HKCR,Interface\{F3A614DD-ABE0-11d2-A441-00C04F795683}\ProxyStubClsid,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{F3A614DD-ABE0-11d2-A441-00C04F795683}\ProxyStubClsid32,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{F3A614DD-ABE0-11d2-A441-00C04F795683}\TypeLib,,,"{218CB45F-20B6-11d2-8E17-0000F803A446}"
+HKCR,Interface\{F3A614DD-ABE0-11d2-A441-00C04F795683}\TypeLib,"Version",,"1.0"
+
+HKCR,Interface\{59EC0340-7506-11d2-B05F-00C04F7F89FE},,,"IMsgrOE"
+HKCR,Interface\{59EC0340-7506-11d2-B05F-00C04F7F89FE}\ProxyStubClsid,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{59EC0340-7506-11d2-B05F-00C04F7F89FE}\ProxyStubClsid32,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{59EC0340-7506-11d2-B05F-00C04F7F89FE}\TypeLib,,,"{218CB45F-20B6-11d2-8E17-0000F803A446}"
+HKCR,Interface\{59EC0340-7506-11d2-B05F-00C04F7F89FE}\TypeLib,"Version",,"1.0"
+
+HKCR,Interface\{35EDD1CD-1A8C-11d2-B49D-00C04FB90376},,,"IMessengerIMWindow"
+HKCR,Interface\{35EDD1CD-1A8C-11d2-B49D-00C04FB90376}\ProxyStubClsid,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{35EDD1CD-1A8C-11d2-B49D-00C04FB90376}\ProxyStubClsid32,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{35EDD1CD-1A8C-11d2-B49D-00C04FB90376}\TypeLib,,,"{218CB45F-20B6-11d2-8E17-0000F803A446}"
+HKCR,Interface\{35EDD1CD-1A8C-11d2-B49D-00C04FB90376}\TypeLib,"Version",,"1.0"
+
+HKCR,Interface\{35EDD1CC-1A8C-11d2-B49D-00C04FB90376},,,"IMessengerIMWindows"
+HKCR,Interface\{35EDD1CC-1A8C-11d2-B49D-00C04FB90376}\ProxyStubClsid,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{35EDD1CC-1A8C-11d2-B49D-00C04FB90376}\ProxyStubClsid32,,,"{00020424-0000-0000-C000-000000000046}"
+HKCR,Interface\{35EDD1CC-1A8C-11d2-B49D-00C04FB90376}\TypeLib,,,"{218CB45F-20B6-11d2-8E17-0000F803A446}"
+HKCR,Interface\{35EDD1CC-1A8C-11d2-B49D-00C04FB90376}\TypeLib,"Version",,"1.0"
+
+HKCR,TypeLib\{218CB45F-20B6-11d2-8E17-0000F803A446}\1.0,,,"MSN Messenger 1.0 Type Library"
+
+HKCR,TypeLib\{218CB45F-20B6-11d2-8E17-0000F803A446}\1.0\0\win32,,,"%30600%\msmsgs.exe"
+
+HKCR,TypeLib\{218CB45F-20B6-11d2-8E17-0000F803A446}\FLAGS,,,"0"
+HKCR,TypeLib\{218CB45F-20B6-11d2-8E17-0000F803A446}\HELPDIR,,,"%18%"
+
+HKCR,Messenger.MsgrObject,,,%BL_OBJECT%
+HKCR,Messenger.MsgrObject\CLSID,,,%CLSID_BLOBJECT%
+HKCR,Messenger.MsgrObject\CurVer,,,"Messenger.MsgrObject.1"
+HKCR,Messenger.MsgrObject.1,,,%BL_OBJECT%
+HKCR,Messenger.MsgrObject.1\CLSID,,,%CLSID_BLOBJECT%
+
+HKCR,Messenger.MessengerApp,,,%UI_OBJECT%
+HKCR,Messenger.MessengerApp\CLSID,,,%CLSID_UIOBJECT%
+HKCR,Messenger.MessengerApp\CurVer,,,"Messenger.MessengerApp.1"
+HKCR,Messenger.MessengerApp.1,,,%UI_OBJECT%
+HKCR,Messenger.MessengerApp.1\CLSID,,,%CLSID_UIOBJECT%
+
+[BLC.Install.Reg.PerUser]
+
+HKCU,AppEvents\Schemes\Apps\MSMSGS\%NEW_MESSAGE_SOUND%\.Current,,2,"%30600%\type.wav"
+HKCU,AppEvents\Schemes\Apps\MSMSGS\%BUDDY_ONLINE_SOUND%\.Current,,2,"%30600%\online.wav"
+HKCU,AppEvents\Schemes\Apps\MSMSGS\%NEW_MAIL_SOUND%\.Current,,2,"%30600%\newemail.wav"
+
+[BLC.Install.Reg.PUBrand]
+
+HKCU,AppEvents\Schemes\Apps\MSMSGS,,,"%MSMSGS_NAME%"
+
+HKCU,Software\Microsoft\MessengerService,,,"%MSMSGS_NAME%"
+
+[BLC.Install.Reg.Brand]
+
+HKLM,%KEY_BLCLIENT%,,,"%MSMSGS_NAME%"
+
+[BLC.Remove.Reg]
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{5945c046-1e7d-11d1-bc44-00c04fd912be}","KeyFileName"
+HKLM,%KEY_BLCLIENT%
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\MSMSGS
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\MSMSGS.EXE"
+HKLM,"SOFTWARE\Microsoft\Internet Explorer\Extensions\{FB5F1910-F110-11d2-BB9E-00C04F795683}"
+HKCR,CLSID\%CLSID_BLOBJECT%
+HKCR,CLSID\%CLSID_UIOBJECT%
+HKCR,Interface\{218CB451-20B6-11d2-8E17-0000F803A446}
+HKCR,Interface\{218CB453-20B6-11d2-8E17-0000F803A446}
+HKCR,Interface\{59EC0342-7506-11d2-B05F-00C04F7F89FE}
+HKCR,Interface\{218CB454-20B6-11d2-8E17-0000F803A446}
+HKCR,Interface\{59EC0343-7506-11d2-B05F-00C04F7F89FE}
+HKCR,Interface\{82e11592-20f5-11d2-91ad-0000f81fefc9}
+HKCR,Interface\{6fd143e6-20a5-11d2-91ad-0000f81fefc9}
+HKCR,Interface\{3656FE3E-16A6-11d2-B49D-00C04FB90376}
+HKCR,Interface\{59EC0340-7506-11d2-B05F-00C04F7F89FE}
+HKCR,Interface\{35EDD1CD-1A8C-11d2-B49D-00C04FB90376}
+HKCR,Interface\{35EDD1CC-1A8C-11d2-B49D-00C04FB90376}
+HKCR,TypeLib\{218CB45F-20B6-11d2-8E17-0000F803A446}
+HKCR,Messenger.MsgrObject
+HKCR,Messenger.MsgrObject.1
+HKCR,Messenger.MessengerApp
+HKCR,Messenger.MessengerApp.1
+
+[BLC.Remove.Reg.PerUser]
+HKCU,Software\Microsoft\MessengerService
+HKCU,AppEvents\Schemes\Apps\MSMSGS
+HKCU,SOFTWARE\Microsoft\Windows\CurrentVersion\Run,"MSMSGS"
+HKCU,Software\Microsoft\Exchange\Messenger
+
+[BLC.CleanPrev.Reg]
+
+HKCR,CLSID\{C08518E0-0532-11d2-8E15-0000F803A446}
+HKCR,CLSID\{218CB450-20B6-11d2-8E17-0000F803A446}
+HKCR,CLSID\{07CDD3FA-1758-11d2-B49D-00C04FB90376}
+HKCR,CLSID\{FB7199AA-79BF-11d2-8D94-0000F875C541}
+HKCR,Interface\{C08518E1-0532-11d2-8E15-0000F803A446}
+HKCR,Interface\{C08518E3-0532-11d2-8E15-0000F803A446}
+HKCR,Interface\{C08518E4-0532-11d2-8E15-0000F803A446}
+HKCR,Interface\{3656FE3E-16A6-11d2-B49D-00C04FB90376}
+HKCR,TypeLib\{C08518EF-0532-11d2-8E15-0000F803A446}
+
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\MSMSGS
+
+[BLC.Install.Inis.PerUser]
+
+setup.ini, progman.groups,, "groupmillmgr="%PGMGRP_FOLDER_MILL%""
+setup.ini, groupmillmgr,, """%PGMITEM_MSMSGS%"", """"""%30600%\msmsgs.exe"""""",,,,,,""%MESSENGER_DESC%"""
+
+[BLC.Remove.Inis.PerUser]
+setup.ini, progman.groups,, "groupmillmgr="%PGMGRP_FOLDER_MILL%""
+setup.ini, groupmillmgr,, """%PGMITEM_MSMSGS%"""
+setup.ini, progman.groups,, "groupmsmsgs="%PGMGRP_FOLDER%""
+setup.ini, groupmsmsgs,, """%PGMITEM_MSMSGS%"""
+
+[Strings]
+; ************************************************************************
+; IMPORTANT - Be sure to place any localizable strings below the
+; "LOCALIZATION BORDER" comment.
+; ************************************************************************
+
+KEY_BLCLIENT       = "SOFTWARE\Microsoft\MessengerService"
+CLSID_BLOBJECT     = "{F3A614DC-ABE0-11d2-A441-00C04F795683}"
+CLSID_UIOBJECT     = "{FB7199AB-79BF-11d2-8D94-0000F875C541}"
+BL_OBJECT          = "MSN Messenger Object"
+UI_OBJECT          = "MSN Messenger Application"
+
+; ************************************************************************
+; LOCALIZATION BORDER
+;
+; No strings above this line should be localized.
+; All strings below this line should be localized.
+; ************************************************************************
+
+ProgramFiles = "Program Files"
+
+BLCDIR = "Messenger"
+
+MSMSGS_NAME         = "MSN Messenger Service"
+MSMSGS_NAME_AND_VER = "MSN Messenger Service 2.1"
+
+DISK1 = "Messenger Service Client Files"
+
+BUDDY_ONLINE_SOUND   = "Contact Online"
+NEW_MESSAGE_SOUND    = "New Message"
+NEW_MAIL_SOUND       = "New Mail"
+
+; Program folder and item names
+PGMGRP_FOLDER   = ""
+PGMGRP_FOLDER_MILL   = "Accessories\Communications"
+; Note: this is the string treated as the "brand name" when rebranding. Only occurrences of this string will change.
+PGMITEM_MSMSGS  = "MSN Messenger Service"
+MESSENGER_DESC = "Shows whether your friends are online and lets you send instant messages."
+
+MSGR_OPTION_TIP = "Helps you stay in touch with people you know on the Internet.  You can see if people you know are on the Internet when you are and exchange instant messages with them."
+
+; Two-letter ID of locale/language
+LOCALE_ID = "EN"
+

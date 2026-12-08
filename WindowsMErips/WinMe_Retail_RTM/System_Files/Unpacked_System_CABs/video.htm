@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<!-- (c) 1998 Microsoft. All rights reserved. -->
+<SCRIPT LANGUAGE="JavaScript">
+var sUrl = "";
+var sName = "";
+var Overlay_TimeOut_ID;
+var KeepVisible = 0;
+
+function showOverlay() {
+	Vid.CrossoverLinkActive = 1;
+	document.frames[0].Reset();
+	Overlay.style.left = document.body.offsetWidth - 121;
+	Overlay.style.width = 120;
+	Overlay.style.visibility = "visible";
+	Overlay_TimeOut_ID = setTimeout("hideOverlay()", 15000);
+	KeepVisible = 0;
+}
+
+function hideOverlay() {
+	if ( KeepVisible == 0 )
+	{
+		Vid.CrossoverLinkActive = 0;
+		Overlay.style.visibility = "hidden";
+		window.clearTimeout(parent.Overlay_TimeOut_ID);
+	}
+}
+
+function CheckScreenSize() {
+	if (document.body.offsetWidth >= 400) { return 1; } else { return 0; }	
+}
+
+</SCRIPT>
+<SCRIPT LANGUAGE="JavaScript" FOR="EnhCtrl" EVENT="TVCrossover(URL, Type, Name, Attributes, bHandled)">
+	sUrl = URL;
+	if ( Name == null )
+	{
+		sName = sUrl;
+	}
+	else
+	{
+		sName = Name;
+	}
+	
+	if (CheckScreenSize()) { showOverlay(); }	
+</SCRIPT>
+</HEAD>
+<BODY LEFTMARGIN=0 TOPMARGIN=0 >
+	
+	<DIV ID="FSVid" STYLE="position:absolute; top:0; left:0; width:100%; height:100%">
+		<OBJECT id=Vid classid="clsid:a74e7f00-c3d2-11cf-8578-00805fe4809b"
+		BORDER=0 VSPACE=0 HSPACE=0 ALIGN=TOP HEIGHT=100% WIDTH=100%>
+			<PARAM NAME="INTENT" VALUE=FULL_SCREEN_VIDEO>
+		</OBJECT>
+	</DIV>
+	
+	<DIV ID="Overlay" STYLE="position:absolute; top:0; left:0; width:100%; height:120; visibility:hidden">
+		<IFRAME NAME="icon" SRC="overlay.htm" WIDTH=100% HEIGHT=120 SCROLLING=NO MARGINWIDTH=0
+		MARGINHEIGHT=0 FRAMEBORDER=0 VSPACE=0 NORESIZE >
+		</IFRAME>
+	</DIV>
+	
+	 <OBJECT id=EnhCtrl classid="clsid:3a263ef8-d768-11d0-911c-00a0c91f37e3">
+		<PARAM NAME="INTENT" VALUE=FULL_SCREEN_VIDEO>
+	</OBJECT>
+	 
+</BODY>
+</HTML>

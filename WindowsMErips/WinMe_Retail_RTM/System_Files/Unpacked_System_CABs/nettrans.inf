@@ -1,0 +1,726 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+Class=NetTrans
+ClassGUID={4d36e975-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=06/08/2000
+[CLassInstall]
+AddReg=NetTrans.AddReg
+ClassOrder=CLASS_ORDER_NET
+[NetTrans.AddReg]
+HKR,,,,%V_CLASSNAME%
+HKR,,Installer,,netdi.dll
+HKR,,Icon,,-6
+HKR,,NoUseClass,,1
+[BaseWinOptions]
+MSTCP_BASE
+[Manufacturer]
+%V_MS%=MS
+[MS]
+%MSTCP.DeviceDesc%=     MSTCP.ndi,     MSTCP      
+%NWLINK.DeviceDesc%=    NWLINK.ndi,    NWLINK     
+%NWNBLINK.DeviceDesc%=  NWNBLINK.ndi,  NWNBLINK   
+%NETBEUI.DeviceDesc%=   NETBEUI.ndi,   NETBEUI    
+[ControlFlags]
+ExcludeFromSelect=NWNBLINK
+[NETBEUI.ndi]
+AddReg=NETBEUI.ndi.reg
+DeviceID=NETBEUI
+MaxInstance=8
+DriverVer=06/08/2000
+[NETBEUI.ndi.reg]
+HKR,Ndi,DeviceID,,NETBEUI
+HKR,Ndi,MaxInstance,,8
+HKR,NDIS,LogDriverName,,NETBEUI
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"NETBEUI$"
+HKR,NDIS\NDIS2,FileName,,"*netbeui"
+HKR,Ndi\Interfaces,UpperRange,,"netbios"
+HKR,Ndi\Interfaces,LowerRange,,"ndis3,ndis4,ndis5"
+HKR,Ndi\Install,,,"NETBEUI.Install"
+HKR,Ndi\Remove,,,"NETBEUI.Remove"
+HKR,Ndi\params\sessions,location,,"System\CurrentControlSet\Services\Vxd\NetBeui"
+HKLM,System\CurrentControlSet\Services\VxD\NETBEUI\Ndi\params\sessions,ParamDesc,,%NETBEUI_PARAM_SESSIONS%
+HKLM,System\CurrentControlSet\Services\VxD\NETBEUI\Ndi\params\sessions,default,,10
+HKLM,System\CurrentControlSet\Services\VxD\NETBEUI\Ndi\params\sessions,type,,int
+HKLM,System\CurrentControlSet\Services\VxD\NETBEUI\Ndi\params\sessions,min,,3
+HKLM,System\CurrentControlSet\Services\VxD\NETBEUI\Ndi\params\sessions,max,,117
+HKR,Ndi\params\ncbs,location,,"System\CurrentControlSet\Services\Vxd\NetBeui"
+HKLM,System\CurrentControlSet\Services\VxD\NETBEUI\Ndi\Params\ncbs,ParamDesc,,%NETBEUI_PARAM_NCBS%
+HKLM,System\CurrentControlSet\Services\VxD\NETBEUI\Ndi\Params\ncbs,default,,12
+HKLM,System\CurrentControlSet\Services\VxD\NETBEUI\Ndi\Params\ncbs,type,,int
+HKLM,System\CurrentControlSet\Services\VxD\NETBEUI\Ndi\Params\ncbs,min,,7
+HKLM,System\CurrentControlSet\Services\VxD\NETBEUI\Ndi\Params\ncbs,max,,255
+HKR,Ndi,HelpText,,%NETBEUI_HELP%
+[NETBEUI.Install]
+AddReg=NETBEUI.AddReg
+CopyFiles=NETBEUI.CopyFiles
+[NETBEUI.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,netbeui.vxd
+HKLM,"Software\Microsoft\Rpc\ClientProtocols",ncacn_nb_nb,,rpcltc5.dll
+HKLM,"Software\Microsoft\Rpc\ServerProtocols",ncacn_nb_nb,,rpclts5.dll
+[NETBEUI.CopyFiles]
+netbeui.vxd
+rpcltc5.dll
+rpclts5.dll
+[NETBEUI.Remove]
+AddReg=NETBEUI.Rmv.AddReg
+[NETBEUI.Rmv.AddReg]
+HKLM,"Software\Microsoft\Rpc\ClientProtocols",ncacn_nb_nb,
+HKLM,"Software\Microsoft\Rpc\ServerProtocols",ncacn_nb_nb,
+[NWNBLINK.ndi]
+AddReg=NWNBLINK.ndi.reg
+DeviceID=NWNBLINK
+MaxInstance=1
+DriverVer=06/08/2000
+[NWNBLINK.ndi.reg]
+HKR,Ndi,DeviceID,,NWNBLINK
+HKR,Ndi,MaxInstance,,1
+HKR,Ndi,StaticVxd,,"nwnblink.vxd"
+HKR,Ndi\Compatibility,RequireAll,,"NWLINK"
+HKR,NDIS,LogDriverName,,"NWNBLINK"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"netbios"
+HKR,Ndi\Interfaces,DefLower,,"ipx"
+HKR,Ndi\Interfaces,UpperRange,,"netbios"
+HKR,Ndi\Interfaces,LowerRange,,"ipx"
+HKR,Ndi\Install,netbios,,"NWNBLINK.Install"
+HKR,Ndi,HelpText,,%NWNBLINK_HELP%
+[NWNBLINK.Install]
+AddReg=NWNBLINK.AddReg
+CopyFiles=NWNBLINK.copy
+[NWNBLINK.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,nwnblink.vxd
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWNBLINK",StaticVxD,,nwnblink.vxd
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWNBLINK",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWNBLINK",NetClean,1,1
+[NWNBLINK.copy]
+nwnblink.vxd
+[NWNBLINK.Remove]
+DelReg=NWNBLINK.rmv.AddReg
+[NWNBLINK.rmv.AddReg]
+HKLM,"System\CurrentControlSet\Services\VxD\NWNBLINK",StaticVxD
+[NWLINK.ndi]
+DelReg=NWLINK.ndi.delreg
+AddReg=NWLINK.ndi.reg
+DeviceID=NWLINK
+MaxInstance=4
+DriverVer=06/08/2000
+[NWLINK.ndi.reg]
+HKR,Ndi,DeviceID,,NWLINK
+HKR,Ndi,MaxInstance,,8
+HKR,Ndi,NdiInstaller,,"netdi.dll,NwlinkNdiProc"
+HKR,NDIS,LogDriverName,,"NWLINK"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"nwlink$"
+HKR,NDIS\NDIS2,FileName,,"*nwlink"
+HKR,Ndi\Interfaces,UpperRange,,"ipx,ipxDHost,winsock"
+HKR,Ndi\Interfaces,LowerRange,,"ndis3,ndis4,ndis5"
+HKR,Ndi\Install,,,"NWLINK.Install"
+HKR,Ndi\Remove,,,"NWLINK.Remove"
+HKR,Ndi\params\Network_Id,flag,1,20,00,00,00
+HKR,Ndi\params\Network_Id,default,,0
+HKR,Ndi\params\Network_Id,ParamDesc,,%NWLINK_PARAM_NETWORK_ID%
+HKR,Ndi\params\Network_Id,type,,dword
+HKR,Ndi\params\Network_Id,base,,16
+HKR,Ndi\params\Frame_Type,ParamDesc,,%NWLINK_PARAM_FRAMETYPE%
+HKR,Ndi\params\Frame_Type,default,,4
+HKR,Ndi\params\Frame_Type,type,,enum
+HKR,Ndi\params\Frame_Type\enum,"4",,"Auto"
+HKR,Ndi\params\Frame_Type\enum,"1",,"Ethernet 802.2"
+HKR,Ndi\params\Frame_Type\enum,"0",,"Ethernet 802.3"
+HKR,Ndi\params\Frame_Type\enum,"2",,"Ethernet II"
+HKR,Ndi\params\Frame_Type\enum,"5",,"Token Ring"
+HKR,Ndi\params\Frame_Type\enum,"6",,"Token Ring SNAP"
+HKR,Ndi\params\maxconnect,location,,"System\CurrentControlSet\Services\Vxd\NWLink"
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\maxconnect,ParamDesc,,%NWLINK_PARAM_MAXCONNECT%
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\maxconnect,optional,,1
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\maxconnect,type,,int
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\maxconnect,min,,1
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\maxconnect,max,,128
+HKR,Ndi\params\maxsockets,location,,"System\CurrentControlSet\Services\Vxd\NWLink"
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\maxsockets,ParamDesc,,%NWLINK_PARAM_MAXSOCKETS%
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\maxsockets,optional,,1
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\maxsockets,type,,int
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\maxsockets,min,,2
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\maxsockets,max,,255
+HKR,Ndi\params\forceeven,location,,"System\CurrentControlSet\Services\Vxd\NWLink"
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\forceeven,ParamDesc,,%NWLINK_PARAM_FORCEEVEN%
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\forceeven,optional,,1
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\forceeven,default,,0
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\forceeven,type,,enum
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\forceeven\enum,0,,%PARAM_NO%
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\forceeven\enum,1,,%PARAM_YES%
+HKR,Ndi\params\cachesize,location,,"System\CurrentControlSet\Services\Vxd\NWLink"
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\cachesize,ParamDesc,,%NWLINK_PARAM_CACHESIZE%
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\cachesize,type,,enum
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\cachesize,default,,0
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\cachesize\enum,0,,%PARAM_OFF%
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\cachesize\enum,16,,%PARAM_16%
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\cachesize\enum,32,,%PARAM_32%
+HKLM,System\CurrentControlSet\Services\VxD\NWLink\Ndi\params\cachesize\enum,64,,%PARAM_64%
+HKR,Ndi,HelpText,,%NWLINK_HELP%
+[NWLINK.ndi.delreg]
+HKR,"Ndi","RenameBase"
+[NWLINK.Install]
+AddReg=NWLINK.AddReg
+CopyFiles=NWLINK.CopyFiles
+[NWLINK.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,nwlink.vxd
+[NWLINK.CopyFiles]
+nwlink.vxd
+[NWLINK.Install.WSock2]
+CopyFiles=NWLINK.Ins.WSock2.CopyFiles
+AddReg=NWLINK.Ins.WSock2.AddReg
+[NWLINK.Ins.WSock2.CopyFiles]
+wsipx.vxd
+rpcltc6.dll
+rpclts6.dll
+[NWLINK.Ins.WSock2.AddReg]
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\Winsock","IPX/SPX Winsock Provider",,"wsipx.vxd"
+HKLM,"Software\Microsoft\Rpc\ClientProtocols",ncacn_spx,,rpcltc6.dll
+HKLM,"Software\Microsoft\Rpc\ServerProtocols",ncacn_spx,,rpclts6.dll
+HKLM,"SYSTEM\CurrentControlSet\Services\Winsock2\Providers\IPX","ProviderName",,"Microsoft IPX"
+HKR,Ndi\ExecuteAPI\NwInstall,,,WSCInstallProvider
+HKR,Ndi\ExecuteAPI\NwInstall,GUID,1, \
+E1,7D,01,FF, E9,CA, CF,11, 8A,99,00,AA,00,62,C6,09 
+HKR,Ndi\ExecuteAPI\NwInstall,Provider,,"%11%\mswsosp.dll"
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,ServiceFlags1,1, \
+1E,00,02,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,ServiceFlags2,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,ServiceFlags3,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,ServiceFlags4,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,ProviderFlags,1,08,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,ChainLen,1,01,00,00,00      
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,Version,1,01,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,AddressFamily,1,06,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,MaxSockAddr,1,0E,00,00,00   
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,MinSockAddr,1,10,00,00,00   
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,SocketType,1,01,00,00,00    
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,Protocol,1,E8,04,00,00      
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,ProtocolMaxOffset,1,00,00,00,00  
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,NetworkByteOrder,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,SecurityScheme,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,MessageSize,1,FF,FF,FF,FF
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,ProviderReserved,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\1,ProtocolString,,"MS.w95.spi.spx"
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,ServiceFlags1,1, \
+3E,00,02,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,ServiceFlags2,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,ServiceFlags2,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,ServiceFlags3,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,ServiceFlags4,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,ProviderFlags,1,08,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,ChainLen,1,01,00,00,00      
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,Version,1,01,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,AddressFamily,1,06,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,MaxSockAddr,1,0E,00,00,00   
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,MinSockAddr,1,10,00,00,00   
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,SocketType,1,05,00,00,00    
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,Protocol,1,E8,04,00,00      
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,ProtocolMaxOffset,1,00,00,00,00  
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,NetworkByteOrder,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,SecurityScheme,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,MessageSize,1,FF,FF,FF,FF
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,ProviderReserved,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\2,ProtocolString,,"MS.w95.spi.spx/seq"
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,ServiceFlags1,1, \
+09,06,02,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,ServiceFlags2,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,ServiceFlags3,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,ServiceFlags4,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,ProviderFlags,1,08,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,ChainLen,1,01,00,00,00      
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,Version,1,01,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,AddressFamily,1,06,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,MaxSockAddr,1,10,00,00,00   
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,MinSockAddr,1,0E,00,00,00   
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,SocketType,1,02,00,00,00    
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,Protocol,1,E8,03,00,00      
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,ProtocolMaxOffset,1,FF,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,NetworkByteOrder,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,SecurityScheme,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,MessageSize,1,40,02,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,ProviderReserved,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\3,ProtocolString,,"MS.w95.spi.ipx"
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,ServiceFlags1,1, \
+09,06,02,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,ServiceFlags2,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,ServiceFlags3,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,ServiceFlags4,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,ProviderFlags,1,0c,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,ChainLen,1,01,00,00,00      
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,Version,1,01,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,AddressFamily,1,ce,fa,ce,fa 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,MaxSockAddr,1,10,00,00,00   
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,MinSockAddr,1,0E,00,00,00   
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,SocketType,1,ce,fa,ce,fa    
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,Protocol,1,ce,fa,ce,fa      
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,ProtocolMaxOffset,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,NetworkByteOrder,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,SecurityScheme,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,MessageSize,1,40,02,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,ProviderReserved,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwInstall\ProtocolInfo\4,ProtocolString,,"MS.w95.spi.osp"
+[NWLINK.Remove]
+DelReg=NWLINK.Rmv.DelReg
+[NWLINK.Rmv.DelReg]
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\Winsock","IPX/SPX Winsock Provider",
+HKLM,"Software\Microsoft\Rpc\ClientProtocols",ncacn_spx,
+HKLM,"Software\Microsoft\Rpc\ServerProtocols",ncacn_spx,
+[NWLINK.Remove.WSock2]
+AddReg=NWLINK.Rmv.WSock2.AddReg
+[NWLINK.Rmv.WSock2.AddReg]
+HKR,Ndi\ExecuteAPI\NwRemove1,,,WSCInstallProvider
+HKR,Ndi\ExecuteAPI\NwRemove1,GUID,1, \
+E1,7D,01,FF, E9,CA, CF,11, 8A,99,00,AA,00,62,C6,09 
+HKR,Ndi\ExecuteAPI\NwRemove1,Provider,,"%11%\mswsosp.dll"
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,ServiceFlags1,1, \
+09,06,02,00 
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,ServiceFlags2,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,ServiceFlags3,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,ServiceFlags4,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,ProviderFlags,1,0c,00,00,00 
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,ChainLen,1,01,00,00,00      
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,Version,1,01,00,00,00
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,AddressFamily,1,ce,fa,ce,fa 
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,MaxSockAddr,1,10,00,00,00   
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,MinSockAddr,1,0E,00,00,00   
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,SocketType,1,ce,fa,ce,fa    
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,Protocol,1,ce,fa,ce,fa      
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,ProtocolMaxOffset,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,NetworkByteOrder,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,SecurityScheme,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,MessageSize,1,40,02,00,00
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,ProviderReserved,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\NwRemove1\ProtocolInfo\1,ProtocolString,,"MS.w95.spi.osp"
+[MSTCP_BASE]
+CopyFiles=MSTCP_BASE.Sys, MSTCP_BASE_WDM.Sys, MSTCP_BASE.Win, WINSOCK_BASE.Sys 
+DelFiles=MSTCP_BASE_OLDWDM.Sys
+[MSTCP_BASE.Sys]
+vtdi.386
+vip.386
+vtcp.386
+vdhcp.386
+locproxy.exe
+locprxy2.exe
+dhcpcsvc.dll
+vnbt.386
+vudp.386
+icmp.dll
+iphlpapi.dll
+ipcfgdll.dll
+telnet.hlp
+[MSTCP_BASE_WDM.Sys]
+tcpip.sys
+tdi.sys
+[MSTCP_BASE_OLDWDM.Sys]
+tcpip.sys
+tdi.sys
+[MSTCP_BASE.Win]
+ping.exe
+telnet.exe
+ftp.exe
+hosts.sam
+lmhosts.sam
+networks
+protocol
+services,,,16
+arp.exe
+nbtstat.exe
+netstat.exe
+route.exe
+tracert.exe
+winipcfg.exe
+ipconfig.exe
+inetmib1.dll
+snmpapi.dll
+[WINSOCK_BASE.Sys]
+rnr20.dll
+msafd.dll
+afvxd.vxd
+wshtcp.vxd
+rpcltc3.dll
+rpclts3.dll
+wsock.vxd
+wsock2.vxd
+ws2thk.dll
+ws2_32.dll
+ws2help.dll
+mswsock.dll
+wsasrv.exe
+wscthunk.dll
+mswsosp.dll
+Rsvp.exe
+Rapilib.dll
+Rsvpsp.dll
+Routetab.dll
+Qosname.dll
+[MSTCP.ndi]
+DelReg=MSTCP.ndi.delreg
+AddReg=MSTCP.ndi.reg
+DeviceID=MSTCP
+MaxInstance=10
+DriverVer=06/08/2000
+[MSTCP.ndi.reg]
+HKR,Ndi,DeviceID,,MSTCP
+HKR,Ndi,MaxInstance,,10
+HKR,Ndi,NdiInstaller,,"mstcp.dll,TcpNdiProc"
+HKR,NDIS,LogDriverName,,"MSTCP"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,UpperRange,,"netbios,tdi,winsock"
+HKR,Ndi\Interfaces,LowerRange,,"ndis3,ndis4,ndis5,ndisatm,ndis1394,broadcastip"
+HKR,Ndi\Compatibility,ExcludeAll,,"FTPTCP96,NMNDIS3,NEWTNDIS,NEWTODI,NEWTDIAL,MULTINET"
+HKR,Ndi\Install,,,"MSTCP.Install"
+HKR,Ndi\Remove,,,"MSTCP.Remove"
+HKR,Ndi,HelpText,,%MSTCP_HELP%
+HKR,Ndi,AdvancedNDIMessageSupport,,"1"
+HKR,Ndi\params\AllowATM,location,,"System\CurrentControlSet\Services\Vxd\MSTCP"
+HKLM,System\CurrentControlSet\Services\VxD\MSTCP\Ndi\params\AllowATM,ParamDesc,,%MSTCP_PARAM_ALLOWATM%
+HKLM,System\CurrentControlSet\Services\VxD\MSTCP\Ndi\params\AllowATM,default,,0
+HKLM,System\CurrentControlSet\Services\VxD\MSTCP\Ndi\params\AllowATM,type,,enum
+HKLM,System\CurrentControlSet\Services\VxD\MSTCP\Ndi\params\AllowATM\enum,0,,%PARAM_NO%
+HKLM,System\CurrentControlSet\Services\VxD\MSTCP\Ndi\params\AllowATM\enum,1,,%PARAM_YES%
+HKLM,System\CurrentControlSet\Services\ATMARPC,ErrorControl,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\ATMARPC,Start,1,03,00,00,00
+HKLM,System\CurrentControlSet\Services\ATMARPC,Type,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\ATMARPC,DisplayName,,"ATM ARP Module"
+HKLM,System\CurrentControlSet\Services\ATMARPC,ImagePath,,"\SystemRoot\System\atmarpc.sys"
+HKLM,System\CurrentControlSet\Services\VxD\MSTCP,LMHostFile,,"%10%\lmhosts"
+HKLM,System\CurrentControlSet\Services\VxD\MSTCP,DisableDHCPMediaSense,,"0"
+HKLM,System\CurrentControlSet\Services\VxD\MSTCP\PersistentRoutes,,0x10,
+HKLM,System\CurrentControlSet\Services\VxD\MSTCP\Ndi\ATMDefaults,ARPServerList,,"4700790001020000000000000000A03E00000200"
+HKLM,System\CurrentControlSet\Services\VxD\MSTCP\Ndi\ATMDefaults,MARServerList,,"4700790001020000000000000000A03E00000200"
+HKLM,System\CurrentControlSet\Services\VxD\MSTCP\Ndi\ATMDefaults,SapSelector,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\VxD\MSTCP\Ndi\ATMDefaults,MTU,1,dc,23,00,00
+[MSTCP.ndi.delreg]
+HKR,"Ndi","RenameBase"
+[MSTCP.Install]
+AddReg=MSTCP.AddReg
+UpdateAutoBat=MSTCP.UpdateAutoBat
+UpdateCfgSys=MSTCP.UpdateCfgSys
+[MSTCP.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,UseZeroBroadcast,,0
+HKR,,Preemptable,1,00,00,00,00
+[MSTCP.UpdateAutoBat]
+CmdDelete=umb
+CmdDelete=tcptsr
+CmdDelete=tinyrfc
+CmdDelete=nmtsr
+CmdDelete=emsbfr
+CmdDelete=dnr
+CmdDelete=sockets
+[MSTCP.UpdateCfgSys]
+DevDelete=tcpdrv.dos
+DevDelete=nemm.dos
+[MSTCP.Install.WSock2]
+DelReg=MSTCP.Ins.WSock2.DelReg
+AddReg=MSTCP.Ins.WSock2.AddReg,MSTCPRSVP.Ins.WSock2.AddReg
+[MSTCP.Ins.WSock2.DelReg]
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\Winsock","TCP/IP Winsock Provider",
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\Winsock","Ancillary Function Driver for Winsock"
+[MSTCP.Ins.WSock2.AddReg]
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\Winsock2","Ancillary Function Driver for Winsock",,"afvxd.vxd"
+HKLM,"SYSTEM\CurrentControlSet\Services\Winsock2\Providers\INET","ProviderName",,"Microsoft TCP"
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\AFVXD","MSTCP Helper for Winsock",,"wshtcp.vxd"
+HKLM,"System\CurrentControlSet\Services\VxD\MSTCP\Parameters\Winsock",MaxSockAddrLength,1,10,0,0,0
+HKLM,"System\CurrentControlSet\Services\VxD\MSTCP\Parameters\Winsock",MinSockAddrLength,1,10,0,0,0
+HKLM,"Software\Microsoft\Rpc\ClientProtocols",ncacn_ip_tcp,,rpcltc3.dll
+HKLM,"Software\Microsoft\Rpc\ServerProtocols",ncacn_ip_tcp,,rpclts3.dll
+HKLM,"System\CurrentControlSet\Control\ServiceProvider\Order\ExcludedProviders"
+HKLM,"System\CurrentControlSet\Control\ServiceProvider\Order\ProviderOrder",MSTCP,,""
+HKLM,"System\CurrentControlSet\Services\VxD\MSTCP\ServiceProvider",LocalPriority,1,f3,01,00,00
+HKLM,"System\CurrentControlSet\Services\VxD\MSTCP\ServiceProvider",HostsPriority,1,f4,01,00,00
+HKLM,"System\CurrentControlSet\Services\VxD\MSTCP\ServiceProvider",DnsPriority,1,d0,07,00,00
+HKLM,"System\CurrentControlSet\Services\VxD\MSTCP\ServiceProvider",NetbtPriority,1,d1,07,00,00
+HKLM,"System\CurrentControlSet\Services\VxD\MSTCP\ServiceProvider",Class,1,08,00,00,00
+HKLM,"System\CurrentControlSet\Services\VxD\MSTCP\ServiceProvider",ProviderPath,,"%windir%\system\wsock32.dll"
+HKLM,"System\CurrentControlSet\Services\VxD\MSTCP\Parameters\Winsock",HelperDllName,,"%windir%\system\wsock32.dll"
+HKLM,"System\CurrentControlSet\Services\Winsock\Parameters",MSTCP,,""
+HKR,Ndi\ExecuteAPI\TcpInstall,,,WSCInstallProvider
+HKR,Ndi\ExecuteAPI\TcpInstall,GUID,1, \
+E0,7D,01,FF, E9,CA, CF,11, 8A,99,00,AA,00,62,C6,09 
+HKR,Ndi\ExecuteAPI\TcpInstall,Provider,,"%11%\msafd.dll"
+HKR,%STR_TCPPROTO%\1,ServiceFlags1,1, \
+66,00,02,00 
+HKR,%STR_TCPPROTO%\1,ServiceFlags2,1,00,00,00,00
+HKR,%STR_TCPPROTO%\1,ServiceFlags3,1,00,00,00,00
+HKR,%STR_TCPPROTO%\1,ServiceFlags4,1,00,00,00,00
+HKR,%STR_TCPPROTO%\1,ProviderFlags,1,08,00,00,00 
+HKR,%STR_TCPPROTO%\1,ChainLen,1,01,00,00,00      
+HKR,%STR_TCPPROTO%\1,Version,1,01,00,00,00
+HKR,%STR_TCPPROTO%\1,AddressFamily,1,02,00,00,00 
+HKR,%STR_TCPPROTO%\1,MaxSockAddr,1,10,00,00,00   
+HKR,%STR_TCPPROTO%\1,MinSockAddr,1,10,00,00,00   
+HKR,%STR_TCPPROTO%\1,SocketType,1,01,00,00,00    
+HKR,%STR_TCPPROTO%\1,Protocol,1,06,00,00,00      
+HKR,%STR_TCPPROTO%\1,ProtocolMaxOffset,1,00,00,00,00  
+HKR,%STR_TCPPROTO%\1,NetworkByteOrder,1,00,00,00,00 
+HKR,%STR_TCPPROTO%\1,SecurityScheme,1,00,00,00,00 
+HKR,%STR_TCPPROTO%\1,MessageSize,1,00,00,00,00
+HKR,%STR_TCPPROTO%\1,ProviderReserved,1,00,00,00,00 
+HKR,%STR_TCPPROTO%\1,ProtocolString,,"MS.w95.spi.tcp"
+HKR,%STR_TCPPROTO%\2,ServiceFlags1,1, \
+09,06,02,00 
+HKR,%STR_TCPPROTO%\2,ServiceFlags2,1,00,00,00,00
+HKR,%STR_TCPPROTO%\2,ServiceFlags2,1,00,00,00,00
+HKR,%STR_TCPPROTO%\2,ServiceFlags3,1,00,00,00,00
+HKR,%STR_TCPPROTO%\2,ServiceFlags4,1,00,00,00,00
+HKR,%STR_TCPPROTO%\2,ProviderFlags,1,08,00,00,00 
+HKR,%STR_TCPPROTO%\2,ChainLen,1,01,00,00,00      
+HKR,%STR_TCPPROTO%\2,Version,1,01,00,00,00
+HKR,%STR_TCPPROTO%\2,AddressFamily,1,02,00,00,00 
+HKR,%STR_TCPPROTO%\2,MaxSockAddr,1,10,00,00,00   
+HKR,%STR_TCPPROTO%\2,MinSockAddr,1,10,00,00,00   
+HKR,%STR_TCPPROTO%\2,SocketType,1,02,00,00,00    
+HKR,%STR_TCPPROTO%\2,Protocol,1,11,00,00,00      
+HKR,%STR_TCPPROTO%\2,ProtocolMaxOffset,1,00,00,00,00  
+HKR,%STR_TCPPROTO%\2,NetworkByteOrder,1,00,00,00,00 
+HKR,%STR_TCPPROTO%\2,SecurityScheme,1,00,00,00,00 
+HKR,%STR_TCPPROTO%\2,MessageSize,1,01,00,00,00
+HKR,%STR_TCPPROTO%\2,ProviderReserved,1,00,00,00,00 
+HKR,%STR_TCPPROTO%\2,ProtocolString,,"MS.w95.spi.udp"
+HKR,%STR_TCPPROTO%\3,ServiceFlags1,1, \
+09,02,02,00 
+HKR,%STR_TCPPROTO%\3,ServiceFlags2,1,00,00,00,00
+HKR,%STR_TCPPROTO%\3,ServiceFlags3,1,00,00,00,00
+HKR,%STR_TCPPROTO%\3,ServiceFlags4,1,00,00,00,00
+HKR,%STR_TCPPROTO%\3,ProviderFlags,1,0c,00,00,00 
+HKR,%STR_TCPPROTO%\3,ChainLen,1,01,00,00,00      
+HKR,%STR_TCPPROTO%\3,Version,1,01,00,00,00
+HKR,%STR_TCPPROTO%\3,AddressFamily,1,02,00,00,00 
+HKR,%STR_TCPPROTO%\3,MaxSockAddr,1,10,00,00,00   
+HKR,%STR_TCPPROTO%\3,MinSockAddr,1,10,00,00,00   
+HKR,%STR_TCPPROTO%\3,SocketType,1,03,00,00,00    
+HKR,%STR_TCPPROTO%\3,Protocol,1,00,00,00,00      
+HKR,%STR_TCPPROTO%\3,ProtocolMaxOffset,1,FF,00,00,00 
+HKR,%STR_TCPPROTO%\3,NetworkByteOrder,1,00,00,00,00 
+HKR,%STR_TCPPROTO%\3,SecurityScheme,1,00,00,00,00 
+HKR,%STR_TCPPROTO%\3,MessageSize,1,01,00,00,00
+HKR,%STR_TCPPROTO%\3,ProviderReserved,1,00,00,00,00 
+HKR,%STR_TCPPROTO%\3,ProtocolString,,"MS.w95.spi.raw"
+HKR,Ndi\ExecuteAPI\TcpInstall2,,,WSCInstallNameSpace
+HKR,Ndi\ExecuteAPI\TcpInstall2,Identifier,,"DNS Name Space Provider."
+HKR,Ndi\ExecuteAPI\TcpInstall2,Provider,,"%11%\rnr20.dll"
+HKR,Ndi\ExecuteAPI\TcpInstall2,NameSpace,1,0C,00,00,00   
+HKR,Ndi\ExecuteAPI\TcpInstall2,Version,1,00,00,00,00   
+HKR,Ndi\ExecuteAPI\TcpInstall2,GUID,1, \
+E2,7D,01,FF, E9,CA, CF,11, 8A,99,00,AA,00,62,C6,09 
+[MSTCPRSVP.Ins.WSock2.AddReg]
+HKR,Ndi\ExecuteAPI\TcpRSVPCleanup,,,WSCDeinstallProvider
+HKR,Ndi\ExecuteAPI\TcpRSVPCleanup,GUID,1, \
+A0,1A,0F,E7, 8B,AB, CF,11, 8C,A3,00,80,5F,48,A1,92 
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall,,,WSCInstallProvider
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall,GUID,1, \
+A0,CB,BD,EC, 4a,33, d0,11, BD,88,00,00,c0,82,E6,9A 
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall,Provider,,"%11%\rsvpsp.dll"
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,ServiceFlags1,1, \
+66,20,02,00 
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,ServiceFlags2,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,ServiceFlags3,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,ServiceFlags4,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,ProviderFlags,1,08,00,00,00 
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,ChainLen,1,01,00,00,00      
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,Version,1,01,00,00,00
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,AddressFamily,1,02,00,00,00 
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,MaxSockAddr,1,10,00,00,00   
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,MinSockAddr,1,10,00,00,00   
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,SocketType,1,01,00,00,00    
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,Protocol,1,06,00,00,00      
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,ProtocolMaxOffset,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,NetworkByteOrder,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,SecurityScheme,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,MessageSize,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,ProviderReserved,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\1,ProtocolString,,"MS.w95.spi.rsvptcp"
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,ServiceFlags1,1, \
+09,26,02,00 
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,ServiceFlags2,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,ServiceFlags2,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,ServiceFlags3,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,ServiceFlags4,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,ProviderFlags,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,ChainLen,1,01,00,00,00      
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,Version,1,01,00,00,00
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,AddressFamily,1,02,00,00,00 
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,MaxSockAddr,1,10,00,00,00   
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,MinSockAddr,1,10,00,00,00   
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,SocketType,1,02,00,00,00    
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,Protocol,1,11,00,00,00      
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,ProtocolMaxOffset,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,NetworkByteOrder,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,SecurityScheme,1,00,00,00,00 
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,MessageSize,1,01,00,00,00
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,ProviderReserved,1,00,00,00,00
+HKR,Ndi\ExecuteAPI\TcpRSVPInstall\ProtocolInfo\2,ProtocolString,,"MS.w95.spi.rsvpudp"
+[Install_ATMARPC]
+Copyfiles=Install_ATMARPC.sys
+[Install_ATMARPC.sys]
+atmarpc.sys
+[MSTCP.Remove]
+DelReg=MSTCP.Rmv.DelReg
+[MSTCP.Rmv.DelReg]
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\Winsock","TCP/IP Winsock Provider",
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\Winsock","Ancillary Function Driver for Winsock"
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\Winsock2","Ancillary Function Driver for Winsock"
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\AFVXD","MSTCP Helper for Winsock",
+HKLM,"Software\Microsoft\Rpc\ClientProtocols",ncacn_ip_tcp
+HKLM,"Software\Microsoft\Rpc\ServerProtocols",ncacn_ip_tcp
+HKLM,"System\CurrentControlSet\Control\ServiceProvider\ProviderOrder",MSTCP
+HKLM,"System\CurrentControlSet\Services\VxD\MSTCP",ServiceProvider
+HKLM,"System\CurrentControlSet\Services\VxD\MSTCP",Parameters
+HKLM,"System\CurrentControlSet\Services\Winsock\Parameters",MSTCP
+[MSTCP.Remove.WSock2]
+AddReg=MSTCP.Remove.WSock2.AddReg,MSTCPRSVP.Remove.WSock2.AddReg
+[MSTCP.Remove.WSock2.AddReg]
+HKR,Ndi\ExecuteAPI\TcpRemove1,,,WSCDeinstallProvider
+HKR,Ndi\ExecuteAPI\TcpRemove1,GUID,1, \
+E0,7D,01,FF, E9,CA, CF,11, 8A,99,00,AA,00,62,C6,09 
+HKR,Ndi\ExecuteAPI\TcpRemove2,,,WSCUnInstallNameSpace
+HKR,Ndi\ExecuteAPI\TcpRemove2,GUID,1, \
+E2,7D,01,FF, E9,CA, CF,11, 8A,99,00,AA,00,62,C6,09 
+[MSTCPRSVP.Remove.WSock2.AddReg]
+HKR,Ndi\ExecuteAPI\TcpRSVPRemove,,,WSCDeinstallProvider
+HKR,Ndi\ExecuteAPI\TcpRSVPRemove,GUID,1, \
+A0,CB,BD,EC, 4a,33, d0,11, BD,88,00,00,c0,82,E6,9A 
+[MSTCP.VnbtOff.Install]
+AddReg=MSTCP.VnbtOff.reg
+[MSTCP.VnbtOn.Install]
+AddReg=MSTCP.VnbtOn.reg
+[MSTCP.VnbtOn.reg]
+HKR,,DeviceVxDs,,"tcpip.sys,vtdi.386,vip.386,vtcp.386,vdhcp.386,vnbt.386"
+[MSTCP.VnbtOff.reg]
+HKR,,DeviceVxDs,,"tcpip.sys,vtdi.386,vip.386,vtcp.386,vdhcp.386"
+[WSock2.Install]
+AddReg=WSock2.Install.AddReg
+[WSock2.Install.AddReg]
+HKLM,%STR_QUEUEDAPI%\Item0\1,,,WSCInstallProvider
+HKLM,%STR_QUEUEDAPI%\Item0\1,GUID,1, \
+E1,7D,01,FF, E9,CA, CF,11, 8A,99,00,AA,00,62,C6,09 
+HKLM,%STR_QUEUEDAPI%\Item0\1,Provider,,"%11%\mswsosp.dll"
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,ServiceFlags1,1,09,06,02,00 
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,ServiceFlags2,1,00,00,00,00
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,ServiceFlags3,1,00,00,00,00
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,ServiceFlags4,1,00,00,00,00
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,ProviderFlags,1,0c,00,00,00 
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,ChainLen,1,01,00,00,00      
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,Version,1,01,00,00,00
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,AddressFamily,1,ce,fa,ce,fa 
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,MaxSockAddr,1,10,00,00,00   
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,MinSockAddr,1,0E,00,00,00   
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,SocketType,1,ce,fa,ce,fa    
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,Protocol,1,ce,fa,ce,fa      
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,ProtocolMaxOffset,1,00,00,00,00
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,NetworkByteOrder,1,00,00,00,00 
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,SecurityScheme,1,00,00,00,00 
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,MessageSize,1,40,02,00,00
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,ProviderReserved,1,00,00,00,00
+HKLM,%STR_QUEUEDAPI%\Item0\1\ProtocolInfo\1,ProtocolString,,"MS.w95.spi.osp"
+[WSock2.ForceInstall]
+CopyFiles=Wsock2Force.sys.copy, WSock2Force.win.copy
+DelFiles=WSock2Force.sys.delfile
+[WSock2Force.addreg]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,"@NetDi_RegFlush",,"FlushRegistry"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunOnce,NetSetup,,"rundll.exe netdi.dll,FirstBootCall"
+[WSock2Force.sys.copy]
+wsock32.dll
+[WSock2Force.win.copy]
+winsock.dll
+[WSock2Force.sys.delfile]
+winsock.dll
+[WSock.Backup]
+BackupFile=%11%\owsock.vxo, %11%\wsock.vxd
+BackupFile=%11%\oafvxd.vxo,%11%\afvxd.vxd
+BackupFile=%11%\owshtcp.vxo,%11%\wshtcp.vxd
+BackupFile=%11%\owsipx.vxo,%11%\wsipx.vxd
+BackupFile=%11%\owsock32.dlo, %11%\wsock32.dll
+BackupFile=%11%\owsasrv.exo, %11%\wsasrv.exe
+BackupFile=%25%\owinsoc.dlo,%25%\winsock.dll
+BackupFile=%11%\owinsoc.dlo,%11%\winsock.dll
+BackupFile=%25%\osnmpapi.dlo,%25%\snmpapi.dll
+BackupFile=%25%\oinetmib.dlo,%25%\inetmib1.dll
+[WSock.SetupRestoreAdd]
+AddReg=WSock.SetupRestoreAdd.reg
+[WSock.SetupRestoreAdd.reg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\MSWinsock",DisplayName,,%RESTORE_WINSOCK_STR%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\MSWinsock",UninstallString,,"rundll.exe netdi.dll,RestoreWSock"
+[WSock.Restore]
+DelReg=WSock.RemoveRestoreOption
+UpdateInis=WSock.Restore.DelFiles
+RestoreFile=%11%\wsock.vxd,%11%\owsock.vxo 
+RestoreFile=%11%\afvxd.vxd,%11%\oafvxd.vxo
+RestoreFile=%11%\wshtcp.vxd,%11%\owshtcp.vxo
+RestoreFile=%11%\wsipx.vxd,%11%\owsipx.vxo
+RestoreFile=%11%\wsock32.dll,%11%\owsock32.dlo 
+RestoreFile=%25%\winsock.dll,%25%\owinsoc.dlo
+RestoreFile=%11%\wsasrv.exe,%11%\owsasrv.exo
+RestoreFile=%25%\snmpapi.dll,%25%\osnmpapi.dlo
+RestoreFile=%25%\inetmib1.dll,%25%\oinetmib.dlo
+[WSock.Restore.DelFiles]
+wininit.ini, Rename,,"NUL=%11%\WS2_32.dll",1
+[WSock.RemoveRestoreOption]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\MSWinsock"
+[WSock.DoUninstallSave]
+CopyFiles=WSock.DoUninstallSaveCopy
+[WSock.DoUninstallSaveCopy]
+_msrws32.dll
+[DestinationDirs]
+NetTrans.CopyFiles            = 11 
+WINSOCK_BASE.Sys              = 11 
+MSTCP_BASE.Sys                = 11 
+MSTCP_BASE_WDM.Sys            = 10,system32\drivers
+MSTCP_BASE_OLDWDM.Sys         = 11 
+MSTCP_BASE.Win                = 25 
+MSTCP_BASE.Help               = 18 
+NETBEUI.CopyFiles             = 11 
+NWLINK.CopyFiles              = 11 
+NWLINK.Ins.WSock2.CopyFiles   = 11 
+MSTCP.Ins.OldWSock.CopyFiles  = 11 
+NWNBLINK.Copy                 = 11 
+WSock.Restore.DelFiles        = 11 
+WSock2Force.sys.copy          = 11 
+WSock2Force.win.copy          = 25 
+WSock2Force.sys.delfile       = 11 
+WSock.DoUninstallSaveCopy     = 11 
+Install_ATMARPC.sys           = 11 
+[strings]
+V_MS="Microsoft"
+V_CLASSNAME="Network Protocol"
+STR_QUEUEDAPI="Software\Microsoft\Windows\CurrentVersion\Setup\NetSetup\QueuedAPI"
+STR_TCPPROTO="Ndi\ExecuteAPI\TcpInstall\ProtocolInfo"
+NETBEUI.DeviceDesc="NetBEUI"
+NWLINK.DeviceDesc="IPX/SPX-compatible Protocol"
+NWNBLINK.DeviceDesc="NETBIOS support for IPX/SPX-compatible Protocol"
+MSTCP.DeviceDesc="TCP/IP"
+NETBEUI_PARAM_SESSIONS="Maximum Sessions"
+NETBEUI_PARAM_NCBS="NCBS"
+NWLINK_PARAM_FLAGS="Flags"
+NWLINK_PARAM_NETWORK_ID="Network Address"
+NWLINK_PARAM_FRAMETYPE="Frame Type"
+NWLINK_PARAM_MAXCONNECT="Maximum Connections"
+NWLINK_PARAM_MAXSOCKETS="Maximum Sockets"
+NWLINK_PARAM_FORCEEVEN="Force Even Length Packets"
+NWLINK_PARAM_CACHESIZE="Source Routing"
+PARAM_YES="Yes"
+PARAM_NO="No"
+PARAM_OFF="Off"
+PARAM_NONE="None"
+PARAM_16="16 entry cache (recommended)"
+PARAM_32="32 entry cache"
+PARAM_64="64 entry cache"
+MSTCP_PARAM_ALLOWATM="Allow Binding To ATM"
+NETBEUI_HELP="NetBEUI is a protocol you can use to connect to Windows NT, Windows for Workgroups, or LAN Manager servers."
+NWLINK_HELP="The IPX/SPX-compatible protocol is a protocol NetWare and Windows NT servers, and Windows 95 computers use to communicate."
+NWNBLINK_HELP="The NetBIOS over IPX/SPX-compatible protocol allows you to run NetBIOS applications over the IPX/SPX-compatible protocol."
+MSTCP_HELP="TCP/IP is the protocol you use to connect to the Internet and wide-area networks."
+RESTORE_WINSOCK_STR="Restore Winsock 1.1 Configuration"

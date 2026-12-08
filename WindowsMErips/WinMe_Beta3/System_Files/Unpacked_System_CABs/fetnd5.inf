@@ -1,0 +1,167 @@
+[Version]
+Signature   = "$Windows NT$"
+Compatible  = 1
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %Prov%
+LayoutFile  = layout.inf, layout1.inf, layout2.inf
+DriverVer=03/29/2000, 2.49.0.0257
+[Manufacturer]
+%Manuf%       = MANUF
+%DLINK%       = DLINK
+[ControlFlags]
+ExcludeFromSelect = PCI\VEN_1106&DEV_3065&SUBSYS_01021106, \
+                    PCI\VEN_1106&DEV_3043&SUBSYS_01001106, \
+                    PCI\VEN_1106&DEV_3065&SUBSYS_14011186, \
+                    PCI\VEN_1106&DEV_3043&SUBSYS_14001186
+[MANUF]
+%VT3065.DeviceDesc% = VT3065.ndi,   PCI\VEN_1106&DEV_3065&SUBSYS_01021106
+%VT3043.DeviceDesc% = VT3043.ndi,   PCI\VEN_1106&DEV_3043&SUBSYS_01001106
+[DLINK]
+%DFE530TXB.DeviceDesc% = VT3065.ndi,   PCI\VEN_1106&DEV_3065&SUBSYS_14011186
+%DFE530TXA.DeviceDesc% = VT3043.ndi,   PCI\VEN_1106&DEV_3043&SUBSYS_14001186
+[VT3065.ndi]
+Characteristics = 0x84
+BusType         = 5
+AddReg          = VT3065.reg, FET.reg, FET.reg.win
+CopyFiles       = FET.CopyFiles.win
+DriverVer=03/29/2000
+[VT3065.ndi.NT]
+Characteristics = 0x84
+BusType         = 5
+AddReg          = VT3065.reg, FET.reg, FET.reg.NT
+CopyFiles       = FET.CopyFiles.NT
+DriverVer=03/29/2000
+[VT3065.ndi.NT.Services]
+AddService      = FETNDIS, 2, FET.Service, FET.EventLog
+[VT3043.ndi]
+Characteristics = 0x84
+BusType         = 5
+AddReg          = VT3043.reg, FET.reg, FET.reg.win
+CopyFiles       = FET.CopyFiles.win
+DriverVer=03/29/2000
+[VT3043.ndi.NT]
+Characteristics = 0x84
+BusType         = 5
+AddReg          = VT3043.reg, FET.reg, FET.reg.NT
+CopyFiles       = FET.CopyFiles.NT
+DriverVer=03/29/2000
+[VT3043.ndi.NT.Services]
+AddService      = FETNDIS, 2, FET.Service, FET.EventLog
+[VT3065.reg]
+HKR, Ndi,                                   DeviceID,       0, "PCI\VEN_1106&DEV_3065"
+HKR, ,                                      AdapterCFID,    0, "30651106"
+HKR, ,                                      AdapterType,    0, "5"
+HKR, ,                                      MediaType,      0, "1"
+HKR, Ndi,                                   Service,        0, "FETNDIS"
+HKR, ,                                      ReceiveBurstIndicate,0,"20"
+HKR, ,                                      ReceiveBuffers,     0, "20"
+HKR, ,                                      TransmitBuffers,    0, "20"
+HKR, ,                                      ReceiveThreshold,   0, "0"
+HKR, ,                                      TransmitThreshold,  0, "0"
+HKR, ,                                      BurstLength,        0, "1"
+HKR, ,                                      MapRegisters,       0, "20"
+HKR, ,                                      EarlyReceive,       0, "0"
+HKR, ,                                      EarlyTransmit,      0, "0"
+HKR, ,                                      TotalPHY,           0, "1"
+HKR, ,                                      PhyId1M,            0, "0"
+HKR, ,                                      PhyId10M,           0, "0"
+HKR, ,                                      NetworkAddress,     0, "000000000000"
+HKR, Ndi\params\FlowCtrl,                   ParamDesc,      0, "Flow Control"
+HKR, Ndi\params\FlowCtrl,                   default,        0, "0"
+HKR, Ndi\params\FlowCtrl,                   type,           0, "enum"
+HKR, Ndi\params\FlowCtrl\enum,              0,              0, "Auto"
+HKR, Ndi\params\FlowCtrl\enum,              1,              0, "Enabled"
+HKR, Ndi\params\FlowCtrl\enum,              2,              0, "Disabled"
+[VT3043.reg]
+HKR, Ndi,                                   DeviceID,       0, "PCI\VEN_1106&DEV_3043"
+HKR, ,                                      AdapterCFID,    0, "30431106"
+HKR, ,                                      AdapterType,    0, "5"
+HKR, ,                                      MediaType,      0, "1"
+HKR, Ndi,                                   Service,        0, "FETNDIS"
+HKR, ,                                      ReceiveBurstIndicate,0,"20"
+HKR, ,                                      ReceiveBuffers,     0, "40"
+HKR, ,                                      TransmitBuffers,    0, "8"
+HKR, ,                                      ReceiveThreshold,   0, "0"
+HKR, ,                                      TransmitThreshold,  0, "0"
+HKR, ,                                      BurstLength,        0, "1"
+HKR, ,                                      MapRegisters,       0, "8"
+HKR, ,                                      EarlyReceive,       0, "0"
+HKR, ,                                      EarlyTransmit,      0, "0"
+HKR, ,                                      TotalPHY,           0, "1"
+HKR, ,                                      PhyId1M,            0, "0"
+HKR, ,                                      PhyId10M,           0, "0"
+HKR, ,                                      NetworkAddress,     0, "000000000000"
+[FET.reg]
+HKR, Ndi\params\ConnectionType,             ParamDesc,      0, %ConnectionType%
+HKR, Ndi\params\ConnectionType,             default,        0, "0"
+HKR, Ndi\params\ConnectionType,             type,           0, "enum"
+HKR, Ndi\params\ConnectionType\enum,        0,              0, %autoN%
+HKR, Ndi\params\ConnectionType\enum,        1,              0, %100HD%
+HKR, Ndi\params\ConnectionType\enum,        2,              0, %100FD%
+HKR, Ndi\params\ConnectionType\enum,        3,              0, %10HD%
+HKR, Ndi\params\ConnectionType\enum,        4,              0, %10FD%
+[FET.reg.win]
+HKR, ,                                      OsId,           0, "00000008"
+HKR, NDIS,                                  MajorNdisVersion,1,03
+HKR, NDIS,                                  MinorNdisVersion,1,0A
+HKR, ,                                      DevLoader,      0, *ndis
+HKR, ,                                      DeviceVxDs,     0, FETND5A.SYS
+HKR, NDIS,                                  LogDriverName,  0, "FETNDIS"
+HKR, Ndi\Interfaces,                        DefLower,       0, "ethernet"
+HKR, Ndi\Interfaces,                        LowerRange,     0, "ethernet"
+HKR, Ndi\Interfaces,                        DefUpper,       0, "ndis3"
+HKR, Ndi\Interfaces,                        UpperRange,     0, "ndis3"
+HKR, Ndi\params\MagicPaketWakeUp,           ParamDesc,      0, "Magic Packet WakeUp"
+HKR, Ndi\params\MagicPaketWakeUp,           default,        0, "0"
+HKR, Ndi\params\MagicPaketWakeUp,           type,           0, "enum"
+HKR, Ndi\params\MagicPaketWakeUp\enum,      0,              0, "Enabled"
+HKR, Ndi\params\MagicPaketWakeUp\enum,      1,              0, "Disabled"
+HKR, Ndi\params\WOLTrigger,           	    ParamDesc,      0, "WOL Type"
+HKR, Ndi\params\WOLTrigger,           	    default,        0, "0"
+HKR, Ndi\params\WOLTrigger,           	    type,           0, "enum"
+HKR, Ndi\params\WOLTrigger\enum,      	    0,              0, "Pulse"
+HKR, Ndi\params\WOLTrigger\enum,      	    1,              0, "Button"
+[FET.reg.NT]
+HKR, ,                                      OsId,           0, "00100000"
+HKR, Ndi\Interfaces,                        DefLower,       0, "ethernet"
+HKR, Ndi\Interfaces,                        LowerRange,     0, "ethernet"
+HKR, Ndi\Interfaces,                        DefUpper,       0, "ndis5"
+HKR, Ndi\Interfaces,                        UpperRange,     0, "ndis5"
+[FET.CopyFiles.win]
+FETND5A.SYS,,,2
+[FET.CopyFiles.NT]
+FETND5A.SYS,,,2
+[FET.Service]
+DisplayName     = %FET.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\FETND5A.SYS
+LoadOrderGroup  = NDIS
+[FET.EventLog]
+AddReg = FET.AddEventLog.reg
+[FET.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll"
+HKR, , TypesSupported,   0x00010001, 7
+[DestinationDirs]
+DefaultDestDir = 12
+FET.CopyFiles.win = 11
+FET.CopyFiles.NT = 12
+[Strings]
+Prov                 = "VIA"
+DiskName             = ""
+ConnectionType       = "Connection Type"
+autoN                = "Auto-Negotiation"
+100HD                = "100BaseTx Half Duplex"
+100FD                = "100BaseTx Full Duplex"
+10HD                 = "10BaseT   Half Duplex"
+10FD                 = "10BaseT   Full Duplex"
+1PL                  = "1Mb       Phone Line"
+Manuf   = "VIA Technologies, Inc."
+DLINK   = "D-Link Corporation"
+VT3065.DeviceDesc    = "VIA PCI 10/100Mb Fast Ethernet Adapter"
+VT3043.DeviceDesc    = "VIA VT86C100A Fast Ethernet Adapter"
+FET.Service.DispName = "VIA PCI 10/100Mb Fast Ethernet Adapter NT Driver"
+DFE530TXB.DeviceDesc  = "D-Link DFE-530TX PCI Fast Ethernet Adapter (rev.B)"
+DFE530TXA.DeviceDesc  = "D-Link DFE-530TX PCI Fast Ethernet Adapter (rev.A)"

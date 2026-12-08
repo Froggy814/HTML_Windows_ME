@@ -1,0 +1,28 @@
+;===========================================================================
+;Setup.inf - MSN Installation
+;===========================================================================
+
+[Version]
+Signature=$CHICAGO$
+SetupClass=BASE
+AdvancedInf=2.5,%BadSetupVer%
+
+[Intl]
+Display=1033
+
+[SourceDisksNames]
+65=%DiskName%,,0
+
+[SourceDisksFiles]
+msnlan.inf=65
+
+[DefaultInstall]
+AddReg=RegInstall
+
+[RegInstall]
+;---To set autodial ---
+HKCU,"Software\Microsoft\Windows\CurrentVersion\Internet Settings","EnableAutoDial",1,00,00,00,00
+
+[Strings]
+BadSetupVer="Incompatible version of Setup Engine - ADVPACK.DLL"
+DiskName="Setup"

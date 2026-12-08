@@ -1,0 +1,208 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature="$CHICAGO$"
+InfVersion=01.01.00
+Provider=%MS%
+Class=Net
+DriverVer=06/08/2000
+[Manufacturer]
+%3COM%=3COM
+[3COM]
+%3COMAA%=3COM3C562OEM.ndi, PCMCIA\3COM_CORPORATION-3C562-DEV0-1B69
+%3COMAB%=3COM3C562BOEM.ndi, PCMCIA\3COM_CORPORATION-3C562B/3C563B-DEV0-0393
+%3COMAC%=3COM3C562BMNPOEM.ndi,PCMCIA\3COM_CORPORATION-3C562B/3C563B-DEV0-F89A
+%3COMAD%=3COM3C562COEM.ndi, PCMCIA\3COM_CORPORATION-3C562C/3C563C-DEV0-18FA
+%3COMAE%=3COM3C562CMNPOEM.ndi,PCMCIA\3COM_CORPORATION-3C562C/3C563C-DEV0-FCAB
+%3COMAF%=3COM3C562DOEM.ndi, PCMCIA\3COM_CORPORATION-3C562D/3C563D-DEV0-E4C0
+%3COMAG%=3COM3C562DMNPOEM.ndi,PCMCIA\3COM_CORPORATION-3C562D/3C563D-DEV0-6F5F
+[3COM3C562OEM.ndi]
+AddReg=ADDREG_3C562OEM.ndi.reg,3C562OEM.ndi.reg, ADDREG_3COM.reg, OSType.ndi.reg
+DriverVer=06/08/2000
+[3COM3C562BOEM.ndi]
+AddReg=ADDREG_3C562OEM.ndi.reg,3C562BOEM.ndi.reg, ADDREG_3COM.reg, OSType.ndi.reg
+DriverVer=06/08/2000
+[3COM3C562BMNPOEM.ndi]
+AddReg=ADDREG_3C562OEM.ndi.reg,3C562BMNPOEM.ndi.reg, ADDREG_3COM.reg, OSType.ndi.reg
+DriverVer=06/08/2000
+[3COM3C562COEM.ndi] 
+AddReg=ADDREG_3C562OEM.ndi.reg,3C562COEM.ndi.reg, ADDREG_3COM.reg, OSType.ndi.reg
+DriverVer=06/08/2000
+[3COM3C562CMNPOEM.ndi] 
+AddReg=ADDREG_3C562OEM.ndi.reg,3C562COEM.ndi.reg, ADDREG_3COM.reg, OSType.ndi.reg
+DriverVer=06/08/2000
+[3COM3C562DOEM.ndi] 
+AddReg=ADDREG_3C562OEM.ndi.reg,3C562DOEM.ndi.reg, ADDREG_3COMA.reg, OSType.ndi.reg
+DriverVer=06/08/2000
+[3COM3C562DMNPOEM.ndi] 
+AddReg=ADDREG_3C562OEM.ndi.reg,3C562DOEM.ndi.reg, ADDREG_3COMA.reg, OSType.ndi.reg
+DriverVer=06/08/2000
+[VerStr.ndi.reg]
+HKR,,VERSTR,,1
+[AdapterType.ndi.reg]
+HKR,,AdapterType,,1
+[OSType.ndi.reg]
+HKR,,OSType,,0
+[ADDREG_3C562OEM.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,elpc3r.sys 
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,elpc3r 
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi,CardType,,"PCMCIA"
+HKR,,IOADDRESS,1,02,00,00,00
+HKR,,IRQ,1,04,00,00,00
+HKR,,MEMORYADDRESS,1,01,00,00,00
+HKR,Ndi\Install,ndis3,,"elpc3r.ndis3"
+[elpc3r.ndis3]
+CopyFiles=elpc3r.ndis3.CopyFiles
+[elpc3r.ndis3.CopyFiles]
+elpc3r.sys 
+[3C562OEM.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\3COM_CORPORATION-3C562-DEV0-1B69"
+HKR,,AdapterType,,"1000"
+[3C562BOEM.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\3COM_CORPORATION-3C562B/3C563B-DEV0-0393"
+HKR,,AdapterType,,"1001"
+[3C562BMNPOEM.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\3COM_CORPORATION-3C562B/3C563B-DEV0-F89A"
+HKR,,AdapterType,,"1001"
+[3C562COEM.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\3COM_CORPORATION-3C562C/3C563C-DEV0-18FA"
+HKR,,AdapterType,,"1002"
+[3C562CMNPOEM.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\3COM_CORPORATION-3C562C/3C563C-DEV0-FCAB"
+HKR,,AdapterType,,"1002"
+[3C562DOEM.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\3COM_CORPORATION-3C562D/3C563D-DEV0-E4C0"
+HKR,,AdapterType,,"1103"
+[3C562DMNPOEM.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\3COM_CORPORATION-3C562D/3C563D-DEV0-"
+HKR,,AdapterType,,"1103"
+[ADDREG_3COM.reg]
+HKR,,MEMORYADDRESS,1,01,00,00,00
+HKR,Override,0000,1, \
+00,04,00,00, \
+00,30,00,00, \
+24,00,00,00, \ 
+02,00,00,00, \ 
+01,00, \ 
+0C,00, \ 
+00,00, \ 
+00,00, \ 
+00,00, \ 
+00, \ 
+00, \ 
+F0,FF, \ 
+10,00, \ 
+00,01, \ 
+FF,FF, \ 
+00,00, \ 
+00, \ 
+00, \ 
+64,00,00,00, \ 
+14,00,00,00, \ 
+04,00,00,00, \ 
+00,00, \ 
+00,00, \ 
+FF,FF, \ 
+00,00, \ 
+20,00,00,00, \ 
+34,00,00,00, \ 
+01,00,00,00, \ 
+01,00, \ 
+14,00, \ 
+00,00,00,00, \ 
+00,00,00,00, \ 
+00,00, \ 
+00,00, \ 
+00,F0,FF,FF, \ 
+00,10,00,00, \ 
+00,00,00,00, \ 
+FF,FF,FF,FF, \ 
+00,00, \ 
+00,00, \ 
+08,00,00,00, \ 
+00,00,00,00, \ 
+19,00,00,00, \ 
+7C,89,00,00, \ 
+00,00, \ 
+02,00, \ 
+32, \ 
+00, \ 
+00, \ 
+02, \ 
+80,10,00,00, \ 
+00, \ 
+00, \ 
+00, \ 
+47, \ 
+23, \ 
+00,00,00,00
+[ADDREG_3COMA.reg]
+HKR,,MEMORYADDRESS,1,01,00,00,00
+HKR,Override,0000,1, \
+00,04,00,00, \
+00,30,00,00, \
+24,00,00,00, \ 
+02,00,00,00, \ 
+01,00, \ 
+0C,00, \ 
+00,00, \ 
+00,00, \ 
+00,00, \ 
+00, \ 
+00, \ 
+F0,FF, \ 
+10,00, \ 
+00,01, \ 
+FF,FF, \ 
+00,00, \ 
+00, \ 
+00, \ 
+64,00,00,00, \ 
+14,00,00,00, \ 
+04,00,00,00, \ 
+00,00, \ 
+00,00, \ 
+FF,FF, \ 
+00,00, \ 
+20,00,00,00, \ 
+19,00,00,00, \ 
+7C,89,00,00, \ 
+00,00, \ 
+02,00, \ 
+32, \ 
+00, \ 
+00, \ 
+02, \ 
+00,18,00,00, \ 
+00, \ 
+00, \ 
+00, \ 
+47, \ 
+23, \ 
+00,00,00,00
+[DestinationDirs]
+elpc3r.ndis3.CopyFiles = 11 
+[Strings]
+MS="Microsoft"
+3COM="3Com"
+3COMA="3Com (3C562) EtherLink III LAN+288 Modem PC Card"
+3COMB="3Com (3C562B-3C563B) EtherLink III LAN+288 Modem PC Card"
+3COMC="3Com (3C562B-3C563B MNP10) EtherLink III LAN+288 Modem PC Card"
+3COMD="3Com (3C562C-3C563C) EtherLink III LAN+336 Modem PC Card"
+3COME="3Com (3C562C-3C563C MNP10) EtherLink III LAN+336 Modem PC Card"
+3COMF="3Com (3C562D-3C563D) EtherLink III LAN+336 Modem PC Card"
+3COMG="3Com (3C562D-3C563D MNP10) EtherLink III LAN+336 Modem PC Card"
+3COMAA="3Com (3C562) EtherLink III LAN+288 Modem PC Card"
+3COMAB="3Com (3C562B-3C563B) EtherLink III LAN+288 Modem PC Card"
+3COMAC="3Com (3C562B-3C563B MNP10) EtherLink III LAN+288 Modem PC Card"
+3COMAD="3Com (3C562C-3C563C) EtherLink III LAN+336 Modem PC Card"
+3COMAE="3Com (3C562C-3C563C MNP10) EtherLink III LAN+336 Modem PC Card"
+3COMAF="3Com (3C562D-3C563D) EtherLink III LAN+336 Modem PC Card"
+3COMAG="3Com (3C562D-3C563D MNP10) EtherLink III LAN+336 Modem PC Card"

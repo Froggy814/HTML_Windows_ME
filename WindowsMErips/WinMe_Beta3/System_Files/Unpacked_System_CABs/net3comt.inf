@@ -1,0 +1,288 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=Net
+provider=%V_MS%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_3Com%=3Com
+[3Com]
+%*pnp80f4.DeviceDesc%=*PNP80F4.ndi, *PNP80F4 
+%*TCM619B.DeviceDesc%=*TCM619B.ndi,EISA\*TCM619B 
+%pnpTCM3190.DeviceDesc%=pnpTCM3190.ndi, ISAPNP\TCM3190  
+%*TCM3190.DeviceDesc%=*TCM3190.ndi,     EISA\*TCM3190  
+%*pnp80F5.DeviceDesc%=*PNP80F5.ndi, *PNP80F5 
+%*tl3c3x9.DeviceDesc%=*tl3c3x9.ndi, PCI\VEN_10B7&DEV_3390
+[*PNP80F4.ndi]
+AddReg=*PNP80F4.ndi.reg,Tlnk3.ndi.reg,Tlnkv.General.Params,Tlnk3.Isa.Params,Tlnkv.Params,netaddress
+LogConfig=*PNP80F4.LogConfig
+[*PNP80F4.ndi.reg]
+HKR,Ndi,DeviceID,,"*PNP80F4"
+[*PNP80F4.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=A20-A23,A24-A27,10@200-3FF%FFF0(3FF::)
+[*TCM619B.ndi]
+AddReg=*TCM619B.ndi.reg,Tlnk3.ndi.reg,slot,netaddress
+[*TCM619B.ndi.reg]
+HKR,Ndi,DeviceID,,"EISA\*TCM619B"
+[*PNP80F5.ndi]
+AddReg=*PNP80F5.ndi.reg,Tlnkv.ndi.reg,Tlnkv.General.Params,Tlnk3.Isa.Params,Tlnkv.Params,netaddress
+LogConfig=*PNP80F5.LogConfig
+[*PNP80F5.ndi.reg]
+HKR,Ndi,DeviceID,,"*PNP80F5"
+[*PNP80F5.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=A20-A23,A24-A27,10@200-3FF%FFF0(3FF::)
+[pnpTCM3190.ndi]
+AddReg=pnpTCM3190.ndi.reg,Tlnkv.ndi.reg,Tlnkv.General.Params,Tlnkv.Isa.Params,Tlnkv.Params,netaddress
+LogConfig=pnpTCM3190.LogConfig
+[pnpTCM3190.ndi.reg]
+HKR,Ndi,DeviceID,,"ISAPNP\TCM3190"
+[pnpTCM3190.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=A20-A23,A24-A27,10@200-3FF%FFF0(3FF::)
+[*TCM3190.ndi]
+AddReg=*TCM3190.ndi.reg,Tlnkv.ndi.reg,slot,netaddress
+[*TCM3190.ndi.reg]
+HKR,Ndi,DeviceID,,"EISA\*TCM3190"
+[*tl3c3x9.ndi]
+AddReg=*tl3c3x9.ndi.reg,tlpci.ndi.reg
+[*tl3c3x9.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_10B7&DEV_3390"
+HKR,,AdapterType,,"5"
+[tlnk3.Isa.Params]
+HKR,,IOBase,1,02,00,00,00
+HKR,Ndi\params\IOBase,ParamDesc,,"Base I/O Port"
+HKR,Ndi\params\IOBase,default,,1
+HKR,Ndi\params\IOBase,type,,enum
+HKR,Ndi\params\IOBase\enum,1,,"Primary"
+HKR,Ndi\params\IOBase\enum,2,,"Alternate"
+HKR,NDI\params\IOBase,flag,1,20,00,00,00
+[slot]
+HKR,Ndi\params\slotnumber,ParamDesc,,"Adapter Slot Number"
+HKR,Ndi\params\slotnumber,type,,int
+HKR,Ndi\params\slotnumber,default,,1
+HKR,Ndi\params\slotnumber,min,,1
+HKR,Ndi\params\slotnumber,max,,8
+HKR,Ndi\params\slotnumber,step,,1
+HKR,Ndi\params\slotnumber,optional,,1
+HKR,NDI\params\slotnumber,flag,1,20,00,00,00
+[Tlnk3.ndi.reg]
+HKR,,DevLoader,,ndis.VXD
+HKR,,DeviceVxDs,,tlnk3.VXD
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"TLNK3"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"TLNK3$"
+HKR,NDIS\NDIS2,FileName,,"tlnk3.dos"
+HKR,NDIS\ODI,DriverName,,"3ctoken"
+HKR,NDIS\ODI,FileName,,"3ctoken.com"
+HKR,Ndi\Interfaces,DefUpper,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,DefLower,,"tokenring"
+HKR,Ndi\Interfaces,UpperRange,,"ndis2,ndis3,odi"
+HKR,Ndi\Interfaces,LowerRange,,"tokenring"
+HKR,Ndi\Install,ndis3,,"tlnk3.ndis3"
+[Tlnkv.ndi.reg]
+HKR,,DevLoader,,ndis.VXD
+HKR,,DeviceVxDs,,tlnkV.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"TLNKV"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"TLNK3$"
+HKR,NDIS\NDIS2,FileName,,"tlnk3.dos"
+HKR,NDIS\ODI,DriverName,,"3ctoken"
+HKR,NDIS\ODI,FileName,,"3ctoken.com"
+HKR,Ndi\Interfaces,DefUpper,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,DefLower,,"tokenring"
+HKR,Ndi\Interfaces,UpperRange,,"ndis2,ndis3,odi"
+HKR,Ndi\Interfaces,LowerRange,,"tokenring"
+HKR,Ndi\Install,ndis3,,"tlnkv.ndis3"
+[Tlnkv.General.Params]
+HKR,NDI\params\MaxTransmits,ParamDesc,,"Maximum Transmits"
+HKR,NDI\params\MaxTransmits,type,,int
+HKR,Ndi\params\Maxtransmits,default,,6
+HKR,NDI\params\MaxTransmits,min,,6
+HKR,NDI\params\MaxTransmits,max,,50
+HKR,NDI\params\MaxTransmits,step,,1
+HKR,NDI\params\MaxTransmits,flag,1,10,00,00,00
+HKR,NDI\params\RecvBufs,ParamDesc,,"Receive Buffers"
+HKR,NDI\params\RecvBufs,type,,int
+HKR,Ndi\params\RecvBufs,default,,2
+HKR,NDI\params\RecvBufs,min,,2
+HKR,NDI\params\RecvBufs,max,,60
+HKR,NDI\params\RecvBufs,step,,1
+HKR,NDI\params\RecvBufs,flag,1,10,00,00,00
+HKR,NDI\params\XmitBufs,ParamDesc,,"Transmit Buffers"
+HKR,NDI\params\XmitBufs,type,,int
+HKR,Ndi\params\XmitBufs,default,,1
+HKR,NDI\params\XmitBufs,min,,1
+HKR,NDI\params\XmitBufs,max,,2
+HKR,NDI\params\XmitBufs,step,,1
+HKR,NDI\params\XmitBufs,flag,1,10,00,00,00
+HKR,NDI\params\MaxPacketSize,ParamDesc,,"Maximum Packet Size"
+HKR,NDI\params\MaxPacketSize,type,,int
+HKR,Ndi\params\MaxPacketSize,default,,256
+HKR,NDI\params\MaxPacketSize,min,,256
+HKR,NDI\params\MaxPacketSize,max,,17952
+HKR,NDI\params\MaxPacketSize,step,,8
+HKR,NDI\params\MaxPacketSize,flag,1,20,00,00,00
+HKR,Ndi\params\MaxPacketSize,optional,,1
+[tlnkv.Isa.Params]
+HKR,,IOBase,1,02,00,00,00
+HKR,NDI\params\IOBase,resc,1,02,00,00,00
+HKR,NDI\params\IOBase,ParamDesc,,"I/O Base Address"
+HKR,NDI\params\IOBase,flag,1,20,00,00,00
+HKR,,Interrupt,1,04,00,00,00
+HKR,NDI\params\Interrupt,resc,1,04,00,00,00
+HKR,NDI\params\Interrupt,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\Interrupt,flag,1,20,00,00,00
+HKR,,Mmio,1,01,00,00,00
+HKR,NDI\params\Mmio,resc,1,01,00,00,00
+HKR,NDI\params\Mmio,ParamDesc,,"Mmio location"
+HKR,NDI\params\Mmio,LimitText,,6
+HKR,NDI\params\Mmio,UpperCase,,1
+HKR,NDI\params\Mmio,flag,1,20,00,00,00
+HKR,,Ram,1,01,00,00,00
+HKR,NDI\params\Ram,resc,1,01,00,00,00
+HKR,NDI\params\Ram,ParamDesc,,"Physical RAM location"
+HKR,NDI\params\Ram,LimitText,,6
+HKR,NDI\params\Ram,UpperCase,,1
+HKR,NDI\params\Ram,flag,1,20,00,00,00
+[slot]
+HKR,Ndi\params\slotnumber,ParamDesc,,"Adapter Slot Number"
+HKR,Ndi\params\slotnumber,type,,int
+HKR,Ndi\params\slotnumber,default,,1
+HKR,Ndi\params\slotnumber,min,,1
+HKR,Ndi\params\slotnumber,max,,8
+HKR,Ndi\params\slotnumber,step,,1
+HKR,Ndi\params\slotnumber,optional,,1
+HKR,NDI\params\slotnumber,flag,1,20,00,00,00
+[Tlnkv.Params]
+HKR,Ndi\params\EarlyRelease,ParamDesc,,"Early Release Option"
+HKR,Ndi\params\EarlyRelease,default,,""
+HKR,Ndi\params\EarlyRelease,type,,enum
+HKR,Ndi\params\EarlyRelease\enum,"",,""
+HKR,NDI\params\EarlyRelease,flag,1,10,00,00,00
+HKR,NDI\params\RecvBufSize,ParamDesc,,"Receive Buffer Size"
+HKR,NDI\params\RecvBufSize,type,,int
+HKR,Ndi\params\RecvBufSize,default,,256
+HKR,NDI\params\RecvBufSize,min,,256
+HKR,NDI\params\RecvBufSize,max,,17952
+HKR,NDI\params\RecvBufSize,step,,8
+HKR,NDI\params\RecvBufSize,flag,1,10,00,00,00
+HKR,NDI\params\XmitBufSize,ParamDesc,,"Transmit Buffer Size"
+HKR,NDI\params\XmitBufSize,type,,int
+HKR,Ndi\params\XmitBufSize,default,,256
+HKR,NDI\params\XmitBufSize,min,,256
+HKR,NDI\params\XmitBufSize,max,,17952
+HKR,NDI\params\XmitBufSize,step,,8
+HKR,NDI\params\XmitBufSize,flag,1,10,00,00,00
+[netaddress]
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+[tlpci.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,tl3c3x9.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"tl3c3x9"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"tl3c3x9$"
+HKR,NDIS\NDIS2,FileName,,"tl3c3x9.dos"
+HKR,NDIS\ODI,DriverName,,"3c3x9"
+HKR,NDIS\ODI,FileName,,"3c3x9.com"
+HKR,Ndi\Interfaces,DefUpper,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,DefLower,,"tokenring"
+HKR,Ndi\Interfaces,UpperRange,,"ndis2,ndis3,odi"
+HKR,Ndi\Interfaces,LowerRange,,"tokenring"
+HKR,Ndi\Install,ndis3,,"tltok.ndis3"
+HKR,NDI\params\speed,ParamDesc,,"Ring Speed"
+HKR,NDI\params\speed,flag,1,B0,00,00,00 
+HKR,NDI\params\speed,type,,int
+HKR,NDI\params\speed,default,,16 
+HKR,NDI\params\speed,min,,4
+HKR,NDI\params\speed,max,,16
+HKR,NDI\params\speed,step,,12
+HKR,NDI\params\FifoEnable,ParamDesc,,"FIFO Enable"
+HKR,NDI\params\FifoEnable,flag,1,B0,00,00,00
+HKR,NDI\params\FifoEnable,default,,1
+HKR,NDI\params\FifoEnable,type,,enum
+HKR,NDI\params\FifoEnable\enum,0,,"OFF"
+HKR,NDI\params\FifoEnable\enum,1,,"ON"
+HKR,NDI\params\ProductId,ParamDesc,,"Product ID"
+HKR,NDI\params\ProductId,flag,1,B0,00,00,00
+HKR,NDI\params\ProductId,type,,edit
+HKR,NDI\params\ProductId,LimitText,,36
+HKR,NDI\params\ProductId,UpperCase,,1
+HKR,NDI\params\ProductId,default,," "
+HKR,NDI\params\ProductId,optional,,1
+HKR,NDI\params\NetAddress,ParamDesc,,"Local Node ID"
+HKR,NDI\params\NetAddress,flag,1,B0,00,00,00
+HKR,NDI\params\NetAddress,type,,edit
+HKR,NDI\params\NetAddress,LimitText,,12
+HKR,NDI\params\NetAddress,UpperCase,,1
+HKR,NDI\params\NetAddress,default,," "
+HKR,NDI\params\NetAddress,optional,,1
+HKR,NDI\params\PacketSize,ParamDesc,,"Packet Size"
+HKR,NDI\params\PacketSize,flag,1,B0,00,00,00
+HKR,NDI\params\PacketSize,type,,int
+HKR,NDI\params\PacketSize,default,,4096
+HKR,NDI\params\PacketSize,min,,512
+HKR,NDI\params\PacketSize,max,,18000
+HKR,NDI\params\PacketSize,step,,1
+[tlnkv.ndis3]
+CopyFiles=tlnkv.ndis3.CopyFiles, tlnkv.inf.CopyFiles
+[tlnkv.ndis3.CopyFiles]
+tlnkV.sys
+[tlnk3.ndis3]
+CopyFiles=tlnk3.ndis3.CopyFiles, tlnkv.inf.CopyFiles
+[tlnk3.ndis3.CopyFiles]
+tlnk3.VXD
+[tlnk3.ndis2]
+CopyFiles=tlnk3.ndis2.CopyFiles
+[tlnk3.ndis2.CopyFiles]
+tlnk3.dos
+[tlnk3.odi]
+CopyFiles=tlnk3.odi.CopyFiles
+[tlnk3.odi.CopyFiles]
+3ctoken.com
+[tltok.ndis3]
+CopyFiles=tltok.ndis3.CopyFiles
+[tltok.ndis3.CopyFiles]
+tl3c3x9.sys
+tl3c3x9.bin
+[tltok.ndis2]
+CopyFiles=tltok.ndis2.CopyFiles
+[tltok.ndis2.CopyFiles]
+tl3c3x9.dos
+eaglemac.bin
+[tltok.odi]
+CopyFiles=tltok.odi.CopyFiles
+[tltok.odi.CopyFiles]
+eaglemac.bin
+[DestinationDirs]
+DefaultDestDir          =11 
+tlnk3.ndis2.CopyFiles   =26 
+tlnkv.ndis3.CopyFiles   =11 
+tlnk3.ndis3.CopyFiles   =11 
+tlnk3.odi.CopyFiles     =26 
+tlnkv.inf.CopyFiles     =17 
+tltok.ndis3.CopyFiles   = 11 
+tltok.ndis2.CopyFiles   = 26 
+tltok.odi.CopyFiles     = 26 
+[strings]
+V_MS="Microsoft"
+V_3Com="3Com"
+pnpTCM3190.DeviceDesc="3Com TokenLink Velocity ISA (3C319) in PnP mode "
+*TCM3190.DeviceDesc="3Com TokenLink Velocity ISA  (3C319) in EISA mode "
+*pnp80F5.DeviceDesc="3Com TokenLink Velocity ISA (3C319) in ISA mode"
+*pnp80f4.DeviceDesc="3Com TokenLink III ISA (3C619B,3C619C)"
+*TCM619B.DeviceDesc="3Com TokenLink III EISA (3C619B,3C619C in EISA mode) "
+*tl3c3x9.DeviceDesc = "3Com TokenLink Velocity PCI Adapter"

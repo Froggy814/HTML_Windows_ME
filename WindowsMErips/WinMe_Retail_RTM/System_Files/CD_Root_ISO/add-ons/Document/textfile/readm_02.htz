@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+
+<head>
+<title>Windows Millennium Edition Read Me Opening</title>
+<style>
+<!--
+	h2	{ font-size: 14pt; font-family: Verdana, Arial, Helvetica; font-weight: bold }
+
+	body  { font-size: 70%; font-family: Verdana, Arial, Helvetica }
+
+	a:visited 	{  color: #800080}
+-->
+</style>
+</head>
+
+<body bgcolor="#FFFFFF" leftmargin="45">
+
+<h2>Contents &#151; Readme Documentation</h2>
+
+<p>Readme files contain late-breaking information that's not included in printed
+documentation or online Help. This topic describes and displays the major Readme files
+included with Microsoft® Windows® Millennium Edition.</p>
+
+<p><strong>Note</strong>&nbsp; Only major Readme files are listed. Your Windows Millennium Edition CD contains more specialized Readme files, such as the .TXT files in various driver folders.</p>
+
+<hr>
+
+<h2><small><strong>Important Files</strong></small></h2>
+
+<blockquote>
+  <p>The file <strong>setup.txt </strong>(located on your Windows Millennium Edition CD) discusses
+  installing Windows Millennium Edition, including requirements and troubleshooting information.</p>
+  <p>The Microsoft end-user license agreement, <strong>license.txt</strong>, is located on
+  your hard disk in the folder that contains your help files. For example: <br>
+  <strong>C:\Windows\Help</strong></p>
+ <P> The file <b>intl.txt</b> (located on your Windows Millennium CD) provides information to help you install and configure Pan-European regional settings.</P>
+
+
+</blockquote>
+
+<h2><small><strong>General Information</strong></small></h2>
+
+<blockquote>
+  <p><strong><a href="faq.txt" target="MAIN_FRAME">faq.txt</a>:</strong> Answers frequently
+  asked questions about Windows Millennium Edition.</p>
+  <p><strong><a href="general.txt" target="MAIN_FRAME">general.txt</a>:</strong> Provides
+  information about startup problems, disk tools, disks and CDs, drivers, and removable media. This file also contains last-minute information received
+  too late to include in the other readme files. For example, if you have a question about a
+  printer, it would be helpful to look in General.txt as well as in Printers.txt.</p>
+
+   <p><strong><a href="network.txt" target="MAIN_FRAME">network.txt</a>:</strong> Provides
+  information about installing and using network servers.</p>
+  <p><strong><a href="support.txt" target="MAIN_FRAME">support.txt</a>:</strong> Provides
+  information on the different types of assistance available to you.</p>
+  <p><strong><a href="tips.txt" target="MAIN_FRAME">tips.txt</a>:</strong> Contains useful
+  tips and tricks you can use in Windows Millennium Edition.</p>
+</blockquote>
+
+<h2><small><strong>Programs and Utilities</strong></small></h2>
+
+<blockquote>
+    <p><strong><a href="programs.txt" target="MAIN_FRAME">programs.txt</a>:</strong> Discusses
+  running certain programs with Windows Millennium Edition, including MS-DOS-based programs.</p>
+</blockquote>
+
+<h2><small><strong>Hardware and Drivers</strong></small></h2>
+
+<blockquote>
+  <p><strong><a href="display.txt" target="MAIN_FRAME">display.txt</a>:</strong> Provides
+  information about configuring display drivers and obtaining additional display drivers.</p>
+  <p><strong><a href="hardware.txt" target="MAIN_FRAME">hardware.txt</a>:</strong> Helps you
+  troubleshoot hardware problems. You may also need to refer to general.txt, printers.txt,
+  or mouse.txt for specific problems.</p>
+  <p><strong><a href="Mouse.txt" target="MAIN_FRAME">mouse.txt</a>:</strong> Provides
+  information about troubleshooting mouse and keyboard problems.</p>
+  <p><strong><a href="printers.txt" target="MAIN_FRAME">printers.txt</a>:</strong> Provides
+  information about troubleshooting printer problems.</p>
+  <p>&nbsp;</p>
+
+  <p>Portions of PCCard support Copyright 1993 SystemSoft Corporation.  All Rights Reserved.</p>
+  
+  
+</blockquote>
+</body>
+</html>

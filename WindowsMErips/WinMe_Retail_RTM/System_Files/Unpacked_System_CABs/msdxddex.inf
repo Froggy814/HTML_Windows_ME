@@ -1,0 +1,27 @@
+[version]
+Signature  = "$CHICAGO$"
+SetupClass = BASE
+LayoutFile = layout.inf, layout1.inf
+Provider   = %MSFT%
+DriverVer=06/08/2000
+[DestinationDirs]
+DirectX.files = 11           
+DirectX.inf   = 17           
+[BaseWinOptions]
+DirectX.Base
+[DirectX.Base]
+CopyFiles = DirectX.files, DirectX.inf
+DelReg    = DirectX.delreg
+AddReg    = DirectX.addreg
+[DirectX.files]
+ddrawex.dll,,,33
+[DirectX.inf]
+msdxddex.inf,,,33
+[DirectX.addreg]
+HKCR,DirectDrawEx,,,"DirectDrawEx Object"
+HKCR,DirectDrawEx\CLSID,,,{4FD2A832-86C8-11D0-8FCA-00C04FD9189D}
+HKCR,CLSID\{4FD2A832-86C8-11D0-8FCA-00C04FD9189D},,,"DirectDrawEx Object"
+HKCR,CLSID\{4FD2A832-86C8-11D0-8FCA-00C04FD9189D}\InprocServer32,,,ddrawex.dll
+HKCR,CLSID\{4FD2A832-86C8-11D0-8FCA-00C04FD9189D}\InprocServer32,"ThreadingModel",,"Both"
+[String]
+MSFT          = "Microsoft"

@@ -1,0 +1,65 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Media
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider=%Msft%
+DriverVer=06/08/2000
+[Manufacturer]
+%MsftMfg%=Microsoft
+[DestinationDirs]
+ccdecode.CopyDrivers=10,system32\drivers
+[Microsoft]
+%VBICODEC.DeviceDesc%=ccdecode.Device,CCDECODE
+[ccdecode.Device]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration,MSTEE.Installation
+AddReg=     ccdecode.AddReg
+CopyFiles=  ccdecode.CopyDrivers
+KnownFiles= ccdecode.KnownFiles
+DriverVer=06/08/2000
+[ccdecode.Device.NT]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration.NT,MSTEE.Installation.NT
+AddReg=     ccdecode.AddReg
+CopyFiles=  ccdecode.CopyDrivers
+DriverVer=06/08/2000
+[ccdecode.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,ccdecode.sys
+[ccdecode.CopyDrivers]
+stream.sys
+ccdecode.sys
+[ccdecode.KnownFiles]
+ccdecode.sys=safe
+[ccdecode.Device.Interfaces]
+AddInterface={07DAD660-22F1-11d1-A9F4-00C04FBBDE8F},"GLOBAL",VBIcodec,
+[VBIcodec]
+AddReg=VBIcodec.AddReg
+[VBIcodec.AddReg]
+HKR,,CLSID,,%CLSID%
+HKR,,FriendlyName,,%VBICODEC.FriendlyName%
+HKLM,Software\CLASSES\CLSID\%AMcatID%\Instance\%VBIcatID%
+HKLM,Software\CLASSES\CLSID\%AMcatID%\Instance\%VBIcatID%,,,%WDMcodecs%
+HKLM,Software\CLASSES\CLSID\%AMcatID%\Instance\%VBIcatID%,FriendlyName,,%WDMcodecs%
+HKLM,Software\CLASSES\CLSID\%AMcatID%\Instance\%VBIcatID%,CLSID,,"%VBIcatID%"
+[ccdecode.Device.Services]
+AddService = CCDECODE,0x00000002,ccdecode.ServiceInstall
+[ccdecode.ServiceInstall]
+DisplayName   = %VBICODEC.DeviceDesc%
+ServiceType   = %SERVICE_KERNEL_DRIVER%
+StartType     = %SERVICE_AUTO_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %12%\ccdecode.sys
+[Strings]
+SERVICE_KERNEL_DRIVER=1
+SERVICE_AUTO_START=2
+SERVICE_ERROR_NORMAL=1
+CLSID="{17CCA71B-ECD7-11D0-B908-00A0C9223196}"  
+VBIcatID="{07DAD660-22F1-11d1-A9F4-00C04FBBDE8F}"
+AMcatID="{DA4E3DA0-D07D-11d0-BD50-00A0C911CE86}"
+Msft=                  "Microsoft"
+MsftMfg=               "Microsoft"
+VBICODEC.DeviceDesc=   "Closed Caption Decoder"
+VBICODEC.FriendlyName= "CC Decoder"
+WDMcodecs=             "WDM Streaming VBI Codecs"

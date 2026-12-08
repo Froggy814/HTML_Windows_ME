@@ -1,0 +1,75 @@
+<?xml version="1.0" ?>
+<DataSpec GUID="47DE97C8-F86B-11d2-9628-00C04F68F2AF">
+    <WQL Namespace="root/cimv2\applications\microsoftIE" Class="MicrosoftIE_Cache">
+      select * from MicrosoftIE_Cache</WQL>
+    <WQL Namespace="root/cimv2\applications\microsoftIE" Class="MicrosoftIE_Certificate">
+      select * from MicrosoftIE_Certificate</WQL>
+    <WQL Namespace="root/cimv2\applications\microsoftIE" Class="MicrosoftIE_ConnectionSettings">
+      select * from MicrosoftIE_ConnectionSettings</WQL>
+    <WQL Namespace="root/cimv2\applications\microsoftIE" Class="MicrosoftIE_ConnectionSummary">
+      select * from MicrosoftIE_ConnectionSummary</WQL>
+    <WQL Namespace="root/cimv2\applications\microsoftIE" Class="MicrosoftIE_ElementSetting">
+      select * from MicrosoftIE_ElementSetting</WQL>
+    <WQL Namespace="root/cimv2\applications\microsoftIE" Class="MicrosoftIE_FileVersion">
+      select * from MicrosoftIE_FileVersion</WQL>
+    <WQL Namespace="root/cimv2\applications\microsoftIE" Class="MicrosoftIE_InternetExplorer">
+      select * from MicrosoftIE_InternetExplorer</WQL>
+    <WQL Namespace="root/cimv2\applications\microsoftIE" Class="MicrosoftIE_LanSettings">
+      select * from MicrosoftIE_LanSettings</WQL>
+    <WQL Namespace="root/cimv2\applications\microsoftIE" Class="MicrosoftIE_Object">
+      select * from MicrosoftIE_Object</WQL>
+    <WQL Namespace="root/cimv2\applications\microsoftIE" Class="MicrosoftIE_Publisher">
+      select * from MicrosoftIE_Publisher</WQL>
+    <WQL Namespace="root/cimv2\applications\microsoftIE" Class="MicrosoftIE_Security">
+      select * from MicrosoftIE_Security</WQL>
+    <WQL Namespace="root/cimv2\applications\microsoftIE" Class="MicrosoftIE_Summary">
+      select * from MicrosoftIE_Summary</WQL>
+	<WQL Namespace="root/pchealth" Class="PCH_Winsock">
+      select Version, Description, SystemStatus, MaxUDP, MaxSockets, Size, Name from PCH_Winsock</WQL>
+	<WQL Namespace="root/pchealth" Class="PCH_RunningTask">
+      select Name, Version, Manufacturer, Size, Description, Path, Type, PartOf, Date, Address from PCH_RunningTask</WQL>
+	<WQL Namespace="root/pchealth" Class="PCH_Module">
+      select Name, Version, Manufacturer, Description, Path, Type, PartOf, Date, Address, Size from PCH_Module</WQL>
+	<WQL Namespace="root/pchealth" Class="PCH_SysInfo">
+      select SystemID, OSName, OSVersion, Install, IEVersion, Uptime, Mode, Processor, SwapFile, RAM, 
+             ClockSpeed, OSLanguage, Manufacturer, Model, OSBuildNumber from PCH_SysInfo</WQL>
+	<WQL Namespace="root/pchealth" Class="PCH_DeviceDriver">
+      select Name, Filename, Size, Date, Version, Manufacturer from PCH_DeviceDriver</WQL>
+	<WQL Namespace="root/pchealth" Class="pch_device">
+      select Name, Category, regKey, HWRevision, Description from pch_device</WQL>
+	<WQL Namespace="root/pchealth" Class="PCH_ResourceDMA">
+      select Category, Channel, Mask, Name from PCH_ResourceDMA</WQL>
+	<WQL Namespace="root/pchealth" Class="PCH_ResourceIRQ">
+      select Category, Mask, Value, Name from PCH_ResourceIRQ</WQL>
+	<WQL Namespace="root/pchealth" Class="PCH_ResourceIORange">
+      select Category, Base, End, Alias, Decode, Name from PCH_ResourceIORange</WQL>
+	<WQL Namespace="root/pchealth" Class="PCH_ResourceMemRange">
+      select Category, Base, End, Name from PCH_ResourceMemRange
+    </WQL>
+    <WQL Namespace="root/cimv2" Class="Win32_NetworkConnection">
+      select Name, LocalName, RemoteName, ResourceType, Status FROM Win32_NetworkConnection
+    </WQL> 
+    <WQL Namespace="root/cimv2" Class="Win32_PrintJob">
+      select Name, Size, Status, TimeSubmitted, PagesPrinted FROM Win32_PrintJob
+    </WQL> 
+    <WQL Namespace="root/cimv2" Class="Win32_LogicalDisk">
+      select Description, MediaType, DeviceID, FileSystem, FreeSpace, Size FROM win32_LogicalDisk
+    </WQL> 
+    <WQL Namespace="root/cimv2" Class="Win32_ClassicCOMClassSetting">
+      Select ComponentID, Caption, Description, LocalServer32, ProgID, Version FROM Win32_ClassicCOMClassSetting WHERE Insertable=TRUE AND CONTROL=FALSE
+    </WQL> 
+    <WQL Namespace="root/cimv2" Class="Win32_CDROMDrive">
+      Select DeviceID, Drive, Description, DriveIntegrity, Manufacturer, SCSITargetID, TransferRate, VolumeName FROM Win32_CDROMDrive
+    </WQL> 
+    <WQL Namespace="root/Cimv2" Class="Win32_BIOS">
+      select ReleaseDate, Name, Version, SoftwareElementID, SoftwareElementState, TargetOperatingSystem from Win32_BIOS
+    </WQL> 
+    <WQL Namespace="root/pchealth" Class="PCH_PrinterDriver">
+      select Name, Filename, Size, Date, Version, Manufacturer, Path from PCH_PrinterDriver
+    </WQL>
+    <WQL Namespace="root/pchealth" Class="PCH_NetworkAdapter">
+      select ProductName, IRQNumber, IOPort, DHCPEnabled, AdapterType, DeviceID from PCH_NetworkAdapter
+    </WQL>
+</DataSpec>
+
+

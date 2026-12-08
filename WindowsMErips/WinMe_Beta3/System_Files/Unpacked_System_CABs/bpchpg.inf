@@ -1,0 +1,70 @@
+[version]
+signature="$CHICAGO$"
+AdvancedINF=2.5
+[SourceDisksNames]
+100="","",1
+[SourceDisksFiles]
+[DefaultInstall]
+CopyFiles = InfFiles, AdsRoot, Ads
+Uninstall=Uninstall
+CustomDestination=InstallDestination
+RunPreSetupCommands=PreSetupCommands
+[Uninstall]
+DelFiles = InfFiles, AdsRoot, Ads
+CustomDestination=InstallDestination
+CleanUp=1
+[DestinationDirs]
+InfFiles = 17
+AdsRoot  = 49000
+Ads      = 49000, bpchpg
+[InstallDestination]
+49000,49001,49002,49003=InstallDestination49000,7
+[InstallDestination49000]
+HKLM,"Software\Microsoft\TV Services",ProductDir,"BPC Software not present.. can not install",
+[PreSetupCommands]
+%25%\RunDll32 advpack.dll,LaunchINFSection %17%\bpchpg.inf, Uninstall,3
+[InfFiles]
+bpchpg.inf
+[AdsRoot]
+bpchpglg.dat
+bpchpglg.cat,tvxdup.015
+[Ads]
+citytv.gif,,,1
+comspan.gif,,,1
+gcad.gif,,,1
+grtv.gif,,,1
+hden0004.gif,,,1
+hden0005.gif,,,1
+hdeu0001.gif,,,1
+hdex0017.gif,,,1
+hdiv0003.gif,,,1
+hdiv0004.gif,,,1
+hdmi0003.gif,,,1
+hdmi0004.gif,,,1
+hdnb0035.gif,,,1
+hdnb0041.gif,,,1
+hdnb0042.gif,,,1
+hdns0017.gif,,,1
+hdsl0002.gif,,,1
+hdsl0003.gif,,,1
+hdtz0009.gif,,,1
+kcts.gif,,,1
+kiro.gif,,,1
+krongate.gif,,,1
+kstw.gif,,,1
+ktla.gif,,,1
+msnbc.gif,,,1
+much.gif,,,1
+nielsen.gif,,,1
+opb.gif,,,1
+sinclair.gif,,,1
+steep.gif,,,1
+tribune.gif,,,1
+tt.gif,,,1
+wdca.gif,,,1
+wgn.gif,,,1
+wkbd.gif,,,1
+wpix.gif,,,1
+wpsg.gif,,,1
+wsbk.gif,,,1
+wtog.gif,,,1

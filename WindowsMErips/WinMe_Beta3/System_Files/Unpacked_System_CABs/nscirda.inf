@@ -1,0 +1,437 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature=$CHICAGO$
+Class=Net
+Provider="Microsoft"
+DriverVer=03/29/2000, 1.11s
+[DestinationDirs]
+DefaultDestDir=11
+NSC_CopyFiles=11
+[Manufacturer]
+%NSC%=NSC_Devices
+%IBM%=IBM_Devices
+%NEC% = NEC_Devices
+%PUMA% = PUMA_Devices
+%ACER% = ACER_Devices
+%SONY% = SONY_Devices
+[ControlFlags]
+ExcludeFromSelect=*IBM0071,*NEC90A1,*NEC90D1,*NSC6001,*IBM37A0,*CHE0002,*SNY7001
+[NSC_Devices]
+%OEM87338.DeviceDesc% = OEM.ndi,        OEM87338    
+%*NSC6001.DeviceDesc% = *NSC6001.ndi,   *NSC6001    
+[ACER_Devices]
+%*CHE0002.DeviceDesc%  =  *CHE0002.ndi,	*CHE0002	
+[IBM_Devices]
+%*IBM37A0.DeviceDesc% = *IBM37A0.ndi,   *IBM37A0    
+%*IBM0071.DeviceDesc% = *IBM0071.ndi,   *IBM0071    
+[NEC_Devices]
+%*NEC90D1.DeviceDesc% = *NEC90D1.ndi,   *NEC90D1    
+%*NEC90A1.DeviceDesc% = *NEC90A1.ndi,   *NEC90A1    
+[PUMA_Devices]
+%*AEI0205.DeviceDesc%  =  PUMA108.ndi,	*AEI0205	
+[SONY_Devices]
+%*SNY7001.DeviceDesc% = *SNY7001.ndi,   *SNY7001    
+[PC87108.ndi]
+DeviceID=PC87108
+CopyFiles=NSC_CopyFiles
+AddReg=NSC_AddReg,PC87108_AddReg,UIR_AddReg,Dongle_Addreg,Help_AddReg,Speed_AddReg,Turnaround_Addreg
+LogConfig=PC87108_LogConfig
+MaxInstance=1
+[PC87308.ndi]
+DeviceID=PC87308
+CopyFiles=NSC_CopyFiles
+AddReg=NSC_AddReg,PC87308_AddReg,UIR_AddReg,Dongle_Addreg,Help_AddReg,Speed_AddReg,Turnaround_Addreg
+LogConfig=PC87308_LogConfig
+MaxInstance=1
+[PC87338.ndi]
+DeviceID=PC87338
+CopyFiles=NSC_CopyFiles
+AddReg=NSC_AddReg,PC87338_AddReg,UIR_AddReg,Dongle_Addreg,Help_AddReg,Speed_AddReg,Turnaround_Addreg
+LogConfig=PC87338_LogConfig
+MaxInstance=1
+[PC87560.ndi]
+DeviceID=PC87560
+CopyFiles=NSC_CopyFiles
+AddReg=NSC_AddReg,PC87560_AddReg,Dongle_Addreg,Help_AddReg,Speed_AddReg,Turnaround_Addreg
+MaxInstance=1
+[OEM.ndi]
+DeviceID=OEM87338
+CopyFiles=NSC_CopyFiles
+AddReg=NSC_AddReg,OEM87338_AddReg,Adv_UIR_AddReg,Dongle_Addreg,Help_AddReg,Speed_AddReg,Turnaround_Addreg
+MaxInstance=1
+DriverVer=03/29/2000
+[*NSC6001.ndi]
+DeviceID=*NSC6001
+CopyFiles=NSC_CopyFiles
+AddReg=NSC_AddReg,*NSC6001_AddReg,UIR_AddReg,Dongle_Addreg,Help_AddReg,Speed_AddReg,Turnaround_Addreg
+LogConfig=PC87338_LogConfig
+MaxInstance=1
+DriverVer=03/29/2000
+[*IBM0071.ndi]
+DeviceID=*IBM0071
+CopyFiles=NSC_CopyFiles
+AddReg=NSC_AddReg,*IBM0071_AddReg,UIR_AddReg,Dongle_Addreg,Help_AddReg,Speed_AddReg,Turnaround_Addreg
+LogConfig=PC87338_LogConfig
+MaxInstance=1
+DriverVer=03/29/2000
+[*IBM37A0.ndi]
+DeviceID=*IBM37A0
+CopyFiles=NSC_CopyFiles
+AddReg=NSC_AddReg,*IBM37A0_AddReg,UIR_AddReg,Dongle_Addreg,Help_AddReg,Speed_AddReg,Turnaround_Addreg
+LogConfig=PC87338_LogConfig
+MaxInstance=1
+DriverVer=03/29/2000
+[*CHE0002.ndi]
+DeviceID=*CHE0002
+CopyFiles=NSC_CopyFiles
+AddReg=NSC_AddReg,*CHE0002_AddReg,UIR_AddReg,Dongle_Addreg,Help_AddReg,Speed_AddReg,Turnaround_Addreg
+LogConfig=PC87338_LogConfig
+MaxInstance=1
+DriverVer=03/29/2000
+[*NEC90D1.ndi]
+DeviceID=*NEC90D1
+CopyFiles=NSC_CopyFiles
+AddReg=NSC_AddReg,*NEC90D1_AddReg,UIR_AddReg,Dongle_Addreg,Help_AddReg,Speed_AddReg,Turnaround_Addreg
+LogConfig=PC87338_LogConfig
+MaxInstance=1
+DriverVer=03/29/2000
+[*NEC90A1.ndi]
+DeviceID=*NEC90A1
+CopyFiles=NSC_CopyFiles
+AddReg=NSC_AddReg,*NEC90A1_AddReg,UIR_AddReg,Dongle_Addreg,Help_AddReg,Speed_AddReg,Turnaround_Addreg
+LogConfig=PC87338_LogConfig
+MaxInstance=1
+DriverVer=03/29/2000
+[PUMA108.ndi]
+DeviceID=PUMA108
+CopyFiles=NSC_CopyFiles
+AddReg=NSC_AddReg,PUMA108_AddReg,UIR_AddReg,Dongle_Addreg,Help_AddReg,Speed_AddReg,Turnaround_Addreg
+LogConfig=PC87338_LogConfig
+MaxInstance=1
+DriverVer=03/29/2000
+[*SNY7001.ndi]
+DeviceID=*SNY7001
+CopyFiles=NSC_CopyFiles
+AddReg=NSC_AddReg,*SNY7001_AddReg,UIR_AddReg,Dongle_Addreg,Help_AddReg,Speed_AddReg,Turnaround_Addreg
+LogConfig=PC87338_LogConfig
+MaxInstance=1
+DriverVer=03/29/2000
+[PC87108_LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=3F8-3FF(3FF::),2F8-2FF(3FF::),3E8-3EF(3FF::),2E8-2EF(3FF::)
+IRQConfig=3,4,5,7,9,11
+DMAConfig=0,1,3
+[PC87308_LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=3F8-3FF(3FF::),2F8-2FF(3FF::),3E8-3EF(3FF::),2E8-2EF(3FF::)
+IRQConfig=3,4,5,7,9,11
+DMAConfig=0,1,3
+[PC87338_LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=3F8-3FF(3FF::),2F8-2FF(3FF::),3E8-3EF(3FF::),2E8-2EF(3FF::)
+IRQConfig=3,4,5,7,9,11
+DMAConfig=0,1,3
+[PC87560_LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=3F8-3FF(3FF::),2F8-2FF(3FF::),3E8-3EF(3FF::),2E8-2EF(3FF::)
+IRQConfig=3,4,5,7,9,11
+[NSC_CopyFiles]
+nscirda.sys
+[NSC_AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,0,nscirda.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,MajorNdisVersion,1,04
+HKR,NDIS,MinorNdisVersion,1,00
+HKR,NDI\Interfaces,DefUpper,0,"ndisirda"
+HKR,NDI\Interfaces,UpperRange,0,"ndisirda"
+HKR,NDI,CardType,0,FORCEENUM
+HKR,Ndi,NetType,,1
+HKR,NDI,AdapterType,,"IrDA Infrared Miniport"
+HKR,NDI,NdiInstaller,,"ir_ndi.dll,IRWDM_NdiProc"
+HKR,Ndi\Compatibility,RequireAll,,"IRDA"
+[UIR_AddReg]
+HKR,,UartIoBaseAddress,1,02,00,00,00
+HKR,NDI\params\UartIoBaseAddress,resc,1,02,00,00,00
+HKR,NDI\params\UartIoBaseAddress,ParamDesc,,"UartIoBaseAddress"
+HKR,NDI\params\UartIoBaseAddress,flag,1,20,00,00,00
+HKR,,InterruptNumber,1,04,00,00,00
+HKR,NDI\params\InterruptNumber,resc,1,04,00,00,00
+HKR,NDI\params\InterruptNumber,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\InterruptNumber,flag,1,20,00,00,00
+HKR,,DMAChannel,1,03,00,00,00
+HKR,NDI\params\DMAChannel,resc,1,03,00,00,00
+HKR,NDI\params\DMAChannel,ParamDesc,,"DMA Channel"
+HKR,NDI\params\DMAChannel,flag,1,20,00,00,00
+[Adv_UIR_AddReg]
+HKR,NDI\params\UartIoBaseAddress,ParamDesc,,"UartIoBaseAddress"
+HKR,NDI\params\UartIoBaseAddress,flag,1,20,00,00,00
+HKR,NDI\params\UartIoBaseAddress,default,,"3E8"
+HKR,NDI\params\UartIoBaseAddress,type,,enum
+HKR,NDI\params\UartIoBaseAddress\enum,"3F8",,"COM1"
+HKR,NDI\params\UartIoBaseAddress\enum,"2F8",,"COM2"
+HKR,NDI\params\UartIoBaseAddress\enum,"3E8",,"COM3"
+HKR,NDI\params\UartIoBaseAddress\enum,"2E8",,"COM4"
+HKR,NDI\params\InterruptNumber,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\InterruptNumber,flag,1,20,00,00,00
+HKR,NDI\params\InterruptNumber,default,,"3"
+HKR,NDI\params\InterruptNumber,type,,enum
+HKR,NDI\params\InterruptNumber\enum,"3",,"3"
+HKR,NDI\params\InterruptNumber\enum,"4",,"4"
+HKR,NDI\params\InterruptNumber\enum,"5",,"5"
+HKR,NDI\params\InterruptNumber\enum,"6",,"6"
+HKR,NDI\params\InterruptNumber\enum,"7",,"7"
+HKR,NDI\params\InterruptNumber\enum,"9",,"9"
+HKR,NDI\params\InterruptNumber\enum,"10",,"10"
+HKR,NDI\params\InterruptNumber\enum,"11",,"11"
+HKR,NDI\params\DMAChannel,ParamDesc,,"DMA Channel"
+HKR,NDI\params\DMAChannel,flag,1,20,00,00,00
+HKR,NDI\params\DMAChannel,default,,"0"
+HKR,NDI\params\DMAChannel,type,,enum
+HKR,NDI\params\DMAChannel\enum,"0",,"0"
+HKR,NDI\params\DMAChannel\enum,"1",,"1"
+HKR,NDI\params\DMAChannel\enum,"2",,"2"
+HKR,NDI\params\DMAChannel\enum,"3",,"3"
+[PC87108_AddReg]
+HKR,NDI,DeviceID,,PC87108
+HKR,,AdapterName,0,MS$IR108
+HKR,,BoardType,0,"0"
+HKR,NDIS,LogDriverName,0,IR108
+HKR,,DriverDesc,0,%PC87108.DeviceDesc%
+HKR,NDI\Install,,0,PC87108.ndi		
+HKR,NDI\params\Dongle_A_Type,default,,"1"
+HKR,NDI\params\Dongle_B_Type,default,,"0"
+HKR,NDI\params\ConfigIoBaseAddress,ParamDesc,,"ConfigIoBaseAddress"
+HKR,NDI\params\ConfigIoBaseAddress,flag,1,20,00,00,00
+HKR,NDI\params\ConfigIoBaseAddress,default,,"398"
+HKR,NDI\params\ConfigIoBaseAddress,type,,enum
+HKR,NDI\params\ConfigIoBaseAddress\enum,"0EA",,"0x0EA"
+HKR,NDI\params\ConfigIoBaseAddress\enum,"150",,"0x150"
+HKR,NDI\params\ConfigIoBaseAddress\enum,"398",,"0x398"
+[PC87308_AddReg]
+HKR,NDI,DeviceID,,PC87308
+HKR,,AdapterName,0,MS$IR308
+HKR,,BoardType,0,"1"
+HKR,NDIS,LogDriverName,0,IR308
+HKR,,DriverDesc,0,%PC87308.DeviceDesc%
+HKR,NDI\Install,,0,PC87308.ndi		
+HKR,NDI\params\Dongle_A_Type,default,,"1"
+HKR,NDI\params\Dongle_B_Type,default,,"0"
+HKR,NDI\params\ConfigIoBaseAddress,ParamDesc,,"ConfigIoBaseAddress"
+HKR,NDI\params\ConfigIoBaseAddress,flag,1,20,00,00,00
+HKR,NDI\params\ConfigIoBaseAddress,default,,"15C"
+HKR,NDI\params\ConfigIoBaseAddress,type,,enum
+HKR,NDI\params\ConfigIoBaseAddress\enum,"02E",,"0x02E"
+HKR,NDI\params\ConfigIoBaseAddress\enum,"15C",,"0x15C"
+[PC87338_AddReg]
+HKR,NDI,DeviceID,,PC87338
+HKR,,AdapterName,0,MS$IR338
+HKR,,BoardType,0,"2"
+HKR,NDIS,LogDriverName,0,IR338
+HKR,,DriverDesc,0,%PC87338.DeviceDesc%
+HKR,NDI\Install,,0,PC87338.ndi		
+HKR,NDI\params\Dongle_A_Type,default,,"1"
+HKR,NDI\params\Dongle_B_Type,default,,"0"
+HKR,NDI\params\ConfigIoBaseAddress,ParamDesc,,"ConfigIoBaseAddress"
+HKR,NDI\params\ConfigIoBaseAddress,flag,1,20,00,00,00
+HKR,NDI\params\ConfigIoBaseAddress,default,,"398"
+HKR,NDI\params\ConfigIoBaseAddress,type,,enum
+HKR,NDI\params\ConfigIoBaseAddress\enum,"02E",,"0x02E"
+HKR,NDI\params\ConfigIoBaseAddress\enum,"15C",,"0x15C"
+HKR,NDI\params\ConfigIoBaseAddress\enum,"398",,"0x398"
+[OEM87338_AddReg]
+HKR,NDI,DeviceID,,OEM87338
+HKR,,AdapterName,0,MS$IROEM
+HKR,,BoardType,0,"3"
+HKR,NDIS,LogDriverName,0,IROEM
+HKR,,DriverDesc,0,%OEM87338.DeviceDesc%
+HKR,NDI\Install,,0,*OEM87338.ndi		
+HKR,NDI\params\Dongle_A_Type,default,,"1"
+HKR,NDI\params\Dongle_B_Type,default,,"0"
+[*NSC6001_AddReg]
+HKR,NDI,DeviceID,,*NSC6001
+HKR,,AdapterName,0,MS$IRPNP
+HKR,,BoardType,0,"3"
+HKR,NDIS,LogDriverName,0,IRPNP
+HKR,,DriverDesc,0,%*NSC6001.DeviceDesc%
+HKR,NDI\Install,,0,*NSC6001.ndi
+HKR,NDI\params\Dongle_A_Type,default,,"1"
+HKR,NDI\params\Dongle_B_Type,default,,"0"
+HKR,NDI\params\MaxConnectRate,default,,"4000000"
+[*IBM0071_AddReg]
+HKR,NDI,DeviceID,,*IBM0071
+HKR,,AdapterName,0,MS$IRPNP
+HKR,,BoardType,0,"3"
+HKR,NDIS,LogDriverName,0,IRPNP
+HKR,,DriverDesc,0,%*IBM0071.DeviceDesc%
+HKR,NDI\Install,,0,*IBM0071.ndi
+HKR,NDI\params\Dongle_A_Type,default,,"10"
+HKR,NDI\params\Dongle_B_Type,default,,"0"
+HKR,NDI\params\MaxConnectRate,default,,"4000000"
+[*SNY7001_AddReg]
+HKR,NDI,DeviceID,,*SNY7001
+HKR,,AdapterName,0,MS$IRPNP
+HKR,,BoardType,0,"3"
+HKR,NDIS,LogDriverName,0,IRPNP
+HKR,,DriverDesc,0,%*SNY7001.DeviceDesc%
+HKR,NDI\Install,,0,*SNY7001.ndi
+HKR,NDI\params\Dongle_A_Type,default,,"2"
+HKR,NDI\params\Dongle_B_Type,default,,"0"
+HKR,NDI\params\MaxConnectRate,default,,"4000000"
+[*IBM37A0_AddReg]
+HKR,NDI,DeviceID,,*IBM37A0
+HKR,,AdapterName,0,MS$IRPNP
+HKR,,BoardType,0,"1"
+HKR,NDIS,LogDriverName,0,IRPNP
+HKR,,DriverDesc,0,%*IBM37A0.DeviceDesc%
+HKR,NDI\Install,,0,*IBM37A0.ndi
+HKR,NDI\params\Dongle_A_Type,default,,"3"
+HKR,NDI\params\Dongle_B_Type,default,,"0"
+HKR,NDI\params\MaxConnectRate,default,,"4000000"
+[*CHE0002_AddReg]
+HKR,NDI,DeviceID,,*CHE0002
+HKR,,AdapterName,0,MS$IRPNP
+HKR,,BoardType,0,"3"
+HKR,NDIS,LogDriverName,0,IRPNP
+HKR,,DriverDesc,0,%*CHE0002.DeviceDesc%
+HKR,NDI\Install,,0,*CHE0002.ndi
+HKR,NDI\params\Dongle_A_Type,default,,"4"
+HKR,NDI\params\Dongle_B_Type,default,,"0"
+HKR,NDI\params\MaxConnectRate,default,,"4000000"
+[*NEC90A1_AddReg]
+HKR,NDI,DeviceID,,*NEC90A1
+HKR,,AdapterName,0,MS$IRPNP
+HKR,,BoardType,0,"3"
+HKR,NDIS,LogDriverName,0,IRPNP
+HKR,,DriverDesc,0,%*NEC90A1.DeviceDesc%
+HKR,NDI\Install,,0,*NEC90A1.ndi
+HKR,NDI\params\Dongle_A_Type,default,,"1"
+HKR,NDI\params\Dongle_B_Type,default,,"0"
+HKR,NDI\params\MaxConnectRate,default,,"115200"
+[*NEC90D1_AddReg]
+HKR,NDI,DeviceID,,*NEC90D1
+HKR,,AdapterName,0,MS$IRPNP
+HKR,,BoardType,0,"3"
+HKR,NDIS,LogDriverName,0,IRPNP
+HKR,,DriverDesc,0,%*NEC90D1.DeviceDesc%
+HKR,NDI\Install,,0,*NEC90D1.ndi
+HKR,NDI\params\Dongle_A_Type,default,,"1"
+HKR,NDI\params\Dongle_B_Type,default,,"0"
+HKR,NDI\params\MaxConnectRate,default,,"4000000"
+[*PUMA108_AddReg]
+HKR,NDI,DeviceID,,*PUMA108
+HKR,,AdapterName,0,MS$IRPNP
+HKR,,BoardType,0,"4"
+HKR,NDIS,LogDriverName,0,IRPNP
+HKR,,DriverDesc,0,%*PUMA108.DeviceDesc%
+HKR,NDI\Install,,0,*PUMA108.ndi
+HKR,NDI\params\Dongle_A_Type,default,,"1"
+HKR,NDI\params\Dongle_B_Type,default,,"0"
+HKR,NDI\params\MaxConnectRate,default,,"4000000"
+[PC87560_AddReg]
+HKR,NDI,DeviceID,,PC87560
+HKR,,AdapterName,0,MS$IR560
+HKR,,BoardType,0,"8"
+HKR,NDIS,LogDriverName,0,IR560
+HKR,,DriverDesc,0,%PC87560.DeviceDesc%
+HKR,NDI\Install,,0,PC87560.ndi		
+HKR,NDI\params\Dongle_A_Type,default,,"1"
+HKR,NDI\params\Dongle_B_Type,default,,"0"
+HKR,NDI\params\MaxConnectRate,default,,"4000000"
+[Dongle_Addreg]
+HKR,NDI\params\Dongle_A_Type,ParamDesc,,%Dongle_A%
+HKR,NDI\params\Dongle_A_Type,flag,1,20,00,00,00
+HKR,NDI\params\Dongle_A_Type,type,,enum
+HKR,NDI\params\Dongle_A_Type\enum,"0",,%DongleType_0%
+HKR,NDI\params\Dongle_A_Type\enum,"1",,%DongleType_1%
+HKR,NDI\params\Dongle_A_Type\enum,"2",,%DongleType_2%
+HKR,NDI\params\Dongle_A_Type\enum,"3",,%DongleType_3%
+HKR,NDI\params\Dongle_A_Type\enum,"4",,%DongleType_4%
+HKR,NDI\params\Dongle_A_Type\enum,"5",,%DongleType_5%
+HKR,NDI\params\Dongle_A_Type\enum,"6",,%DongleType_6%
+HKR,NDI\params\Dongle_A_Type\enum,"7",,%DongleType_7%
+HKR,NDI\params\Dongle_A_Type\enum,"8",,%DongleType_8%
+HKR,NDI\params\Dongle_A_Type\enum,"9",,%DongleType_9%
+HKR,NDI\params\Dongle_A_Type\enum,"10",,%DongleType_10%
+HKR,NDI\params\Dongle_A_Type\enum,"11",,%DongleType_11%
+HKR,NDI\params\Dongle_B_Type,ParamDesc,,%Dongle_B%
+HKR,NDI\params\Dongle_B_Type,flag,1,20,00,00,00
+HKR,NDI\params\Dongle_B_Type,default,,"0"
+HKR,NDI\params\Dongle_B_Type,type,,enum
+HKR,NDI\params\Dongle_B_Type\enum,"0",,%DongleType_0%
+HKR,NDI\params\Dongle_B_Type\enum,"1",,%DongleType_1%
+HKR,NDI\params\Dongle_B_Type\enum,"2",,%DongleType_2%
+HKR,NDI\params\Dongle_B_Type\enum,"3",,%DongleType_3%
+HKR,NDI\params\Dongle_B_Type\enum,"4",,%DongleType_4%
+HKR,NDI\params\Dongle_B_Type\enum,"5",,%DongleType_5%
+HKR,NDI\params\Dongle_B_Type\enum,"6",,%DongleType_6%
+HKR,NDI\params\Dongle_B_Type\enum,"7",,%DongleType_7%
+HKR,NDI\params\Dongle_B_Type\enum,"8",,%DongleType_8%
+HKR,NDI\params\Dongle_B_Type\enum,"9",,%DongleType_9%
+HKR,NDI\params\Dongle_B_Type\enum,"10",,%DongleType_10%
+HKR,NDI\params\Dongle_B_Type\enum,"11",,%DongleType_11%
+[Speed_Addreg]
+HKR,NDI\params\MaxConnectRate,ParamDesc,,%MaxConnectRate%
+HKR,NDI\params\MaxConnectRate,type,,enum
+HKR,NDI\params\MaxConnectRate\enum,"4000000",,"4,000,000 bps"
+HKR,NDI\params\MaxConnectRate\enum,"1152000",,"1,152,000 bps"
+HKR,NDI\params\MaxConnectRate\enum,"115200",, "  115,200 bps"
+HKR,NDI\params\MaxConnectRate\enum,"57600",,  "   57,600 bps"
+HKR,NDI\params\MaxConnectRate\enum,"38400",,  "   38,400 bps"
+HKR,NDI\params\MaxConnectRate\enum,"19200",,  "   19,200 bps"
+HKR,NDI\params\MaxConnectRate\enum,"9600",,   "    9,600 bps"
+[Turnaround_Addreg]
+HKR,NDI\params\TurnaroundTime,default,,"1000"
+HKR,NDI\params\TurnaroundTime,ParamDesc,,%TurnaroundTime%
+HKR,NDI\params\TurnaroundTime,type,,enum
+HKR,NDI\params\TurnaroundTime\enum,"10000",,"10,000 uSec"
+HKR,NDI\params\TurnaroundTime\enum,"5000",, " 5,000 uSec"
+HKR,NDI\params\TurnaroundTime\enum,"1000",, " 1,000 uSec"
+HKR,NDI\params\TurnaroundTime\enum,"500",,  "   500 uSec"
+HKR,NDI\params\TurnaroundTime\enum,"100",,  "   100 uSec"
+HKR,NDI\params\TurnaroundTime\enum,"50",,   "    50 uSec"
+HKR,NDI\params\TurnaroundTime\enum,"10",,   "    10 uSec"
+HKR,NDI\params\TurnaroundTime\enum,"0",,    "     0 uSec"
+[Help_Addreg]
+HKR,NDI,HelpText,0,%IRMINI_HELP%
+[SourceDisksFiles]
+nscirda.sys=1
+[Strings]
+IRMINI_HELP="The IrDA infrared port.  It can be used to establish wireless serial and network links to other computers."
+NSCIRDA.ServiceDesc="NSC Infrared Device Driver"
+PC87108.DeviceDesc="NSC PC87108 EB Fast Infrared Port"
+PC87308.DeviceDesc="NSC PC87308 EB Fast Infrared Port"
+PC87338.DeviceDesc="NSC PC87338 EB Fast Infrared Port"
+PC87560.DeviceDesc="NSC PC87560 EB Fast Infrared Port"
+OEM87338.DeviceDesc="IrDA Non-PNP Fast Infrared Port"
+*NSC6001.DeviceDesc="IrDA Fast Infrared Port"
+*SNY7001.DeviceDesc="Sony Fast Infrared Port"
+*IBM0071.DeviceDesc="IBM ThinkPad Fast Infrared Port"
+*IBM37A0.DeviceDesc="IBM Fast Infrared Port"
+*NEC90A1.DeviceDesc="NEC Fast Infrared Port"
+*NEC90D1.DeviceDesc="NEC Versa Notebooks Fast Infrared Port"
+*AEI0205.DeviceDesc="PUMA Fast Infrared Port"
+*CHE0002.DeviceDesc="Acer Laptop Fast Infrared Port"
+V_CLASSNAME="Network adapters"
+NSC=National Semiconductor
+IBM=IBM
+NEC=NEC
+PUMA=Puma Technologies
+ACER=Acer
+SONY=Sony
+Dongle_A="Infrared Transceiver A"
+Dongle_B="Infrared Transceiver B"
+DongleType_0="SIR Transceiver"
+DongleType_1="HP HSDL-1100/2100"
+DongleType_2="HP HSDL-2300/3600"
+DongleType_3="IBM 31T1100"
+DongleType_4="Sharp RY5HD01/KD01"
+DongleType_5="Sharp RY6FD11E"
+DongleType_6="Vishay TFDS-6000/6500"
+DongleType_7="Vishay TFDS-6101E/6501E"
+DongleType_8="Infineon IRMS/T6400"
+DongleType_9="TI TSLM1100"
+DongleType_10="IBM SC-20H2987"
+DongleType_11="Dell T-97"
+MaxConnectRate="Maxiumum Connect Rate"
+TurnaroundTime="Turnaround Delay"

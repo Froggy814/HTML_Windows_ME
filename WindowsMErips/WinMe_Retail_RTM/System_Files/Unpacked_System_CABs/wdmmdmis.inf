@@ -1,0 +1,354 @@
+[Version]
+Signature=$CHICAGO$
+Class=WDM_MODEM
+ClassGuid={5740B2FA-6888-445b-8820-1845CEA717B2}
+Provider=%Mfg%
+DriverVer=06/08/2000, 5.62
+LayoutFile=Layout.inf,layout1.inf,layout2.inf
+[ClassInstall]
+AddReg=ClassAddReg
+[ClassAddReg]
+HKR,,Installer,,"modem.cpl, WdmEnum_ClassInstall"
+HKR,,,,%Enumerator%
+HKR,,ICON,,-25
+[DestinationDirs]
+DefaultDestDir=10
+WDM.Drvrs=10,SYSTEM32\DRIVERS
+WDM1.Drvrs=10,SYSTEM32\DRIVERS
+WDM.VxD=11
+[ControlFlags]
+ExcludeFromSelect=*TOS700C
+ExcludeFromSelect=*TOS7011
+ExcludeFromSelect=*CPQAE36
+ExcludeFromSelect=*CPQAE38
+ExcludeFromSelect=*CPQB010
+ExcludeFromSelect=*CPQB013
+ExcludeFromSelect=*CPQB014
+ExcludeFromSelect=*CPQB015
+ExcludeFromSelect=*CPQB016
+ExcludeFromSelect=*CPQB018
+ExcludeFromSelect=*CPQB019
+ExcludeFromSelect=*CPQB021
+ExcludeFromSelect=*CPQB022
+ExcludeFromSelect=*CPQB024
+ExcludeFromSelect=*CPQB025
+ExcludeFromSelect=*CPQB029
+ExcludeFromSelect=*CPQB038
+ExcludeFromSelect=*CPQB039
+ExcludeFromSelect=*CPQB05B
+ExcludeFromSelect=*CPQB0A1
+ExcludeFromSelect=*CPQB0A2
+ExcludeFromSelect=*CPQB0A3
+ExcludeFromSelect=*CPQB0CC
+ExcludeFromSelect=*CPQB0CD
+ExcludeFromSelect=*CPQB0D2
+ExcludeFromSelect=*CPQB0D3
+ExcludeFromSelect=*CPQB122
+ExcludeFromSelect=*TWH0004
+ExcludeFromSelect=*TWH0006
+ExcludeFromSelect=*ACRD119
+ExcludeFromSelect=*ACRD219
+ExcludeFromSelect=*ACRD319
+ExcludeFromSelect=*ACRDB19
+ExcludeFromSelect=*HSM0A19
+ExcludeFromSelect=*HSM1A19
+ExcludeFromSelect=*HSM0A1B
+ExcludeFromSelect=*HSM0A29
+ExcludeFromSelect=*HSM0F19
+ExcludeFromSelect=*ACR0A19
+ExcludeFromSelect=*ACR1A19
+ExcludeFromSelect=*HSM0A1A
+ExcludeFromSelect=*HSM0F1A
+ExcludeFromSelect=*HSM0A1C
+ExcludeFromSelect=*HSM0140
+ExcludeFromSelect=*HSM0143
+ExcludeFromSelect=*HSM0B10
+ExcludeFromSelect=*HSM0B12
+ExcludeFromSelect=*HSM0142
+ExcludeFromSelect=*HSM0E19
+ExcludeFromSelect=*AEI2B10
+ExcludeFromSelect=*HSM0141
+ExcludeFromSelect=*HSM0340
+ExcludeFromSelect=*HSM0B11
+ExcludeFromSelect=*HSM0F19
+[Manufacturer]
+%String0%= Microsoft
+%String0%= Lucent
+[Lucent]
+%String1% = Lucent_WDMTos_DSVD, *TOS700C
+%String1% = Lucent_WDMTos_DSVD, *TOS7011
+%String1% = Compaq_WDM9_DF, *CPQAE36
+%String1% = Compaq_WDM10_DF, *CPQAE38
+%String1% = Compaq_WDM3_DF, *CPQB010
+%String1% = Compaq_WDM11_DF, *CPQB013
+%String1% = Compaq_WDM8_DF, *CPQB014
+%String1% = Compaq_WDM4_DF, *CPQB015
+%String1% = Compaq_WDM3_DF, *CPQB016
+%String1% = Compaq_WDM8_DF, *CPQB018
+%String1% = Compaq_WDM10_DF, *CPQB019
+%String1% = Compaq_WDM3_DF, *CPQB021
+%String1% = Compaq_WDM4_DF, *CPQB022
+%String1% = Compaq_WDM1_DF, *CPQB024
+%String1% = Compaq_WDM2_DF, *CPQB025
+%String1% = Compaq_WDM8_DF, *CPQB029
+%String1% = Compaq_WDM4_DF, *CPQB038
+%String1% = Compaq_WDM3_DF, *CPQB039
+%String1% = Compaq_WDM5_DF, *CPQB05B
+%String1% = Compaq_WDM7_DF, *CPQB0A1
+%String1% = Compaq_WDM3_DF, *CPQB0A2
+%String1% = Compaq_WDM4_DF, *CPQB0A3
+%String1% = Compaq_WDM6_DF, *CPQB0CC
+%String1% = Compaq_WDM6_DF, *CPQB0CD
+%String1% = Compaq_WDM3_DF, *CPQB0D2
+%String1% = Compaq_WDM3_DF, *CPQB0D3
+%String1% = Compaq_WDM6_DF, *CPQB122
+%String1% = Lucent_WDM_DF, *TWH0004
+%String1% = Lucent_WDM_DF, *TWH0006
+%String1% = Lucent_WDM_DF, *ACRD119
+%String1% = Lucent_WDM_DF, *ACRD219
+%String1% = Lucent_WDM_DF, *ACRD319
+%String1% = Lucent_WDM_DF, *ACRDB19
+%String1% = Lucent_WDM_DFV, *HSM0A19 						
+%String1% = Lucent_WDM_DFV, *HSM1A19					
+%String1% = Lucent_WDM_DFV, *HSM0A1B 
+%String1% = Lucent_WDM_DFV, *HSM0A29 
+%String1% = Modem_336_DF,  *HSM0F19 		
+%String1% = Lucent_WDM_DFV, *ACR0A19  					
+%String1% = Lucent_WDM_DFV, *ACR1A19					 
+%String1% = Lucent_WDM_DFV, *HSM0A1A 						
+%String1% = Lucent_WDM_DFV, *HSM0F1A 
+%String1% = Lucent_WDM_DFV, *HSM0A1C 
+%String1% = Lucent_WDM_DSVD, *HSM0140  						
+%String1% = Lucent_WDM_DSVD, *HSM0143					
+%String1% = Lucent_WDM_DSVD, *HSM0B10 	
+%String1% = Lucent_WDM_DSVD, *HSM0B12				
+%String1% = Lucent_WDM_DSVD, *HSM0142 					
+%String1% = Modem_336_DSVD, *HSM0E19 	
+%String1% = Lucent_WDM_NHS_DSVD, *AEI2B10 					
+%String1% = Lucent_WDM_DSVD, *HSM0141
+%String1% = Lucent_WDM_DSVD, *HSM0340
+%String1% = Lucent_WDM_DSVD, *HSM0B11
+%String1% = Lucent_WDM_DSVD, *HSM0F19
+[WDM.Drvrs]
+ltmdmnt.sys
+CCport.SYS
+[WDM1.Drvrs]
+ltmdmntt.sys
+CCport.SYS
+[WDM.vxd]
+wdmmdmld.vxd
+[Compaq_WDM1_DF]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Compaq_WDM1_DF.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM1_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM1_DF.HW]
+AddReg=Compaq_WDM_DF1AddReg.HW
+[Compaq_WDM_DF1AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF1"
+[Compaq_WDM2_DF]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Compaq_WDM2_DF.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM2_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM2_DF.HW]
+AddReg=Compaq_WDM_DF2AddReg.HW
+[Compaq_WDM_DF2AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF2"
+[Compaq_WDM3_DF]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Compaq_WDM3_DF.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM3_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM3_DF.HW]
+AddReg=Compaq_WDM_DF3AddReg.HW
+[Compaq_WDM_DF3AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF3"
+[Compaq_WDM4_DF]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Compaq_WDM4_DF.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM4_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM4_DF.HW]
+AddReg=Compaq_WDM_DF4AddReg.HW
+[Compaq_WDM_DF4AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF4"
+[Compaq_WDM5_DF]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Compaq_WDM5_DF.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM5_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM5_DF.HW]
+AddReg=Compaq_WDM_DF5AddReg.HW
+[Compaq_WDM_DF5AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF5"
+[Compaq_WDM6_DF]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Compaq_WDM6_DF.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM6_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM6_DF.HW]
+AddReg=Compaq_WDM_DF6AddReg.HW
+[Compaq_WDM_DF6AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF6"
+[Compaq_WDM7_DF]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Compaq_WDM7_DF.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM7_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM7_DF.HW]
+AddReg=Compaq_WDM_DF7AddReg.HW
+[Compaq_WDM_DF7AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF7"
+[Compaq_WDM8_DF]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Compaq_WDM8_DF.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM8_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM8_DF.HW]
+AddReg=Compaq_WDM_DF8AddReg.HW
+[Compaq_WDM_DF8AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF8"
+[Compaq_WDM9_DF]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Compaq_WDM9_DF.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM9_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM9_DF.HW]
+AddReg=Compaq_WDM_DF9AddReg.HW
+[Compaq_WDM_DF9AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF9"
+[Compaq_WDM10_DF]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Compaq_WDM10_DF.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM10_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM10_DF.HW]
+AddReg=Compaq_WDM_DF10AddReg.HW
+[Compaq_WDM_DF10AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF10"
+[Compaq_WDM11_DF]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Compaq_WDM11_DF.AddReg
+DriverVer=06/08/2000
+[Compaq_WDM11_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Compaq_WDM11_DF.HW]
+AddReg=Compaq_WDM_DF11AddReg.HW
+[Compaq_WDM_DF11AddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Compaq_WDM_DF11"
+[Lucent_WDM_DF]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Lucent_WDM_DF.AddReg
+DriverVer=06/08/2000
+[Lucent_WDM_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Lucent_WDM_DF.HW]
+AddReg=Lucent_WDM_DFAddReg.HW
+[Lucent_WDM_DFAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Lucent_WDM_DFV"
+[Lucent_WDMTos_DSVD]
+CopyFiles=WDM1.Drvrs,WDM.vxd
+AddReg=Lucent_WDMTos_DSVD.AddReg
+DriverVer=06/08/2000
+[Lucent_WDMTos_DSVD.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmntt.sys,ccport.sys"
+[Lucent_WDMTos_DSVD.HW]
+AddReg=Lucent_WDMTos_DSVDAddReg.HW
+[Lucent_WDMTos_DSVDAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\TOSHIBA_WDM_DSVD"
+[Lucent_WDM_DFV]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Lucent_WDM_DFV.AddReg
+DriverVer=06/08/2000
+[Lucent_WDM_DFV.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Lucent_WDM_DFV.HW]
+AddReg=Lucent_WDM_DFVAddReg.HW
+[Lucent_WDM_DFVAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Lucent_WDM_DFV"
+[Lucent_WDM_NHS_DSVD]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Lucent_WDM_NHS_DSVD.AddReg
+DriverVer=06/08/2000
+[Lucent_WDM_NHS_DSVD.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Lucent_WDM_NHS_DSVD.HW]
+AddReg=Lucent_WDM_NHS_DSVDAddReg.HW
+[Lucent_WDM_NHS_DSVDAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Lucent_WDM_NHS_DSVD"
+[Lucent_WDM_DSVD]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Lucent_WDM_DSVD.AddReg
+DriverVer=06/08/2000
+[Lucent_WDM_DSVD.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Lucent_WDM_DSVD.HW]
+AddReg=Lucent_WDM_DSVDAddReg.HW
+[Lucent_WDM_DSVDAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Lucent_WDM_DSVD"
+[Modem_336_DF]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Modem_336_DF.AddReg
+DriverVer=06/08/2000
+[Modem_336_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Modem_336_DF.HW]
+AddReg=Modem_336_DFAddReg.HW
+[Modem_336_DFAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Modem_336_DF"
+[Modem_336_DSVD]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=Modem_336_DSVD.AddReg
+DriverVer=06/08/2000
+[Modem_336_DSVD.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Modem_336_DSVD.HW]
+AddReg=Modem_336_DFAddReg.HW
+[Modem_336_DSVDAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Modem_336_DSVD"
+[ZOOM_WDM_DFV]
+CopyFiles=WDM.Drvrs,WDM.vxd
+AddReg=ZOOM_WDM_DFV.AddReg
+[ZOOM_WDM_DFV.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[ZOOM_WDM_DFV.HW]
+AddReg=ZOOM_WDM_DFVAddReg.HW
+[ZOOM_WDM_DFVAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\ZOOM_WDM_DFV"
+[PreCopySection]
+HKR,,NoSetupUI,,1
+[Strings]
+mfg= "Microsoft"
+String0 = "Microsoft"
+String1 = "WDM Communication Device"
+Enumerator = "WDM Modem Enumerator"

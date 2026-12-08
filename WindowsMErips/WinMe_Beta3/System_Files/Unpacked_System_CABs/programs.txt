@@ -1,0 +1,1157 @@
+----------------------------------------------
+     Microsoft Windows Millennium
+       README for Programs Information
+		April 2000            
+----------------------------------------------
+
+(c) Copyright Microsoft Corporation, 2000
+
+This document provides complementary or 
+late-breaking information to supplement 
+the Microsoft Millennium documentation.
+
+------------------------
+How to Use This Document
+------------------------
+
+To view Programs.txt on-screen in Notepad, 
+maximize the Notepad window.
+
+To print Programs.txt, open it in Notepad 
+or another word processor, and then on the 
+File menu, click Print. 
+
+The phone numbers listed in this document 
+are for use in the United States and Canada. 
+If you are outside the U.S. or Canada, 
+contact your local hardware or software 
+vendor for more information.
+
+--------
+CONTENTS
+--------
+
+MS-DOS-BASED AND WINDOWS-BASED PROGRAMS
+
+NOTES ON SPECIFIC MS-DOS-BASED 
+AND WINDOWS-BASED PROGRAMS
+
+
+MS-DOS-BASED AND WINDOWS-BASED PROGRAMS
+=======================================
+
+NOTE: All of the following references to software 
+are to versions available when Windows Millennium
+shipped. New versions may now be available.  
+
+For updated information about any of the 
+issues described here, contact your software vendor.
+
+
+My Holiday Mailing Labels v1.0
+-----------------------------------------
+This particular version of MyMailList & Address Book was not designed for
+Windows Millennium.  Users may experience minor issues if they use this
+ application on Millennium.  For more information, please check the Technical
+Support section of the MySoftware web site http://www.mysoftware.com."
+
+
+Drive Image 3.0
+-----------------------------------------
+This version of Drive Image may not work with Windows Millennium.  
+For more information please contact PowerQuest at 
+http://www.powerquest.com/windowsmillennium.html
+
+
+Norton 2000
+-----------------------------------------
+Norton 2000 was developed to run on Windows 95/98/NT.  
+For additional product information contact Symantec at 
+http://service.symantec.com
+
+
+Norton Your Eyes Only
+-----------------------------------------
+Norton Your Eyes Only was developed to run on Windows 
+95/98.  For additional product information contact 
+Symantec at http://service.symantec.com
+
+
+Juno v3.0.1092.2818
+-----------------------------------------
+This version of Juno may be incompatible with Millennium. 
+We invite you to visit our website to download the latest 
+version of our Juno software which is compatible with 
+Millennium at: http://www.juno.com/upgrade, or call 
+1-800-TRY-JUNO.
+
+
+Control It 5.0 & Nvidia display card
+-----------------------------------------
+Users who have an Nvidia card installed on their 
+computer and are using ControliT 5.0 may experience 
+compatibility issues. When trying to initiate a 
+Viewer mode session from host to client machine, the 
+host viewer may show  a blank black screen instead of 
+the remotes desktop
+
+
+Netsonic v2.5
+-----------------------------------------
+Netsonic 2.5 was not designed for Windows Millennium.  
+NetSonic 2.5 forces a continuous restart loop and the 
+uninstaller will not function properly.   Users may 
+experience this scenario when installing NetSonic 2.5 
+on a clean installation of Windows Millennium.  To 
+uninstall the app with SFP enabled, simply remove the 
+shortcut to webmain.exe from the startup group, right 
+click on the Gator icon in your system tray and choose 
+"exit". [REBOOT SYSTEM] Then you can uninstall normally.  
+For information about versions of NetSonic that have been 
+designed for Windows Millennium, please visit the vendors 
+website at: http://www.web3000.com , or contact their 
+technical support at http://www.web3000.com/support/.
+
+CuteFTP
+-----------------------------------------
+Every time a registered copy of CuteFTP is run, it 
+verifies that both your BIOS signature, and Windows 
+version haven't changed. This is in an effort to 
+combat illegal distribution of registered versions. 
+If you are upgrading you version of Windows, you 
+will need to re-enter your serial key to re-register 
+CuteFTP from the HELP menu. If you lost your serial 
+key, please contact: support@cuteftp.com
+
+
+GW Micro Window-Eyes v3.1
+-----------------------------------------
+This version of the product is not fully compatible 
+with Windows Millennium.  Because of changes to the 
+operating system the application will still read off 
+displayed text, but you may receive the error message 
+'Could not create hook' when the program initializes.  
+It is recommended that you visit the manufacturers 
+website (http://www.gwmicro.com) and download a patch 
+for this application to make it compatible with this 
+version of windows.
+
+
+Error in Using Data Access from Microsoft 
+Office Standard for Windows Version 7.0
+-----------------------------------------
+
+If you install Microsoft Office Standard for Windows 
+version 7.0 on a computer running WindowsMillennium, 
+a "Failure to load expression service" error 
+message appears when you use the Access ODBC driver 
+from Office programs such as Excel or Word.
+
+To correct this problem, obtain the free update of 
+Microsoft Office for Windows version 7.0b from 
+Microsoft Product Support. If you are in the U.S., 
+call the Microsoft Order Desk at (800) 360-7561 to 
+obtain a copy. If you are outside the U.S., contact 
+the Microsoft subsidiary in your area. To locate 
+your subsidiary, call the Microsoft International 
+Sales Information Center at (425) 936-8661.
+
+
+INSTALLING WIN32 SDK DEBUG COMPONENTS FROM
+THE MSDN CD-ROM
+==========================================
+
+The MSDN components might not work properly with 
+some Windows Millennium components. If you 
+install the SDK or DDK debug components, reinstall 
+Windows.
+
+
+Microsoft MS-DOS utilities running under 
+Windows Millennium
+---------------------------------------------------
+
+The MS-DOS utilities installed in the \Windows\Command 
+directory have been enhanced to work with Windows Millennium. 
+
+Do not use the disk repair utilities that shipped with 
+older versions of MS-DOS. Most of the other MS-DOS 
+utilities that worked with earlier versions of Windows 
+should continue to work with Windows Millennium.
+
+The following MS-DOS utility files are deleted after 
+you upgrade from an earlier version of Windows:
+
+	Defrag.hlp
+	Mwundel.exe
+	Mwundel.hlp
+	Networks.txt
+	OS2.txt
+	share.exe
+
+
+Disk Utilities
+--------------
+
+Disk utilities that perform low-level disk 
+functions, such as defragmenters, disk-repair 
+tools, and disk-compression utilities, often do not 
+function correctly on FAT32 drives.  Contact the 
+program vendor for information on Windows Millennium
+compatibility with older disk-compression utilities.
+
+
+Multiple Display (Multi Monitor) Issues
+---------------------------------------
+
+Some programs were not developed with the capabilities 
+to operate seamlessly in a multiple display environment. 
+As a result, these programs may exhibit abnormal behavior 
+while operating with more than one active monitor. For 
+more information about multiple monitor issues, see the
+file Display.txt, installed with WindowsMillennium.
+
+
+Reinstalling Programs
+---------------------
+
+If you are upgrading to Windows Millennium
+and install it in the same folder as your previous 
+version of Windows, you do not need to reinstall your 
+programs. If you install Windows Millennium in 
+a new folder, you must reinstall all of your Windows-
+based programs. Copying from your old Windows folder 
+to your new Windows Millennium folder is not sufficient.
+
+
+Antivirus software
+------------------
+
+Existing antivirus software running on Windows Millennium
+should be able to detect viruses, but they may not always 
+eliminate the viruses they find.  We recommend that you 
+update your antivirus software to a version that is 
+designed to run with Windows Millennium. Contact your 
+antivirus software vendor for an upgrade.
+
+
+Disk compression utilities
+--------------------------
+
+Windows Millennium is incompatible with 
+Stacker 4.1 and earlier versions. You need to 
+uninstall Stacker version 4.1 or earlier before 
+upgrading to Windows Millennium
+
+
+Universal Naming Convention (UNC) network 
+names and existing software
+-----------------------------------------
+
+There are three ways to assign a network 
+resource in Windows Millennium:
+
+- Assign a network resource by using its UNC 
+  name. UNC names are in the format \\server\share. 
+  Windows Millennium uses this method by default.
+
+- Assign a local name to the network resource. 
+  For example, assign one of your LPT ports to 
+  a network printer.
+
+- Assign a drive letter to a remote disk drive. 
+  This method was the default in Windows 95 and 
+  is still supported in Windows Millennium
+
+
+NOTES ON SPECIFIC MS-DOS-BASED AND 
+WINDOWS-BASED PROGRAMS
+==================================
+
+Adaptec EZ-SCSI 3.1
+-------------------
+
+When this program runs with Windows Millennium, 
+you may experience the following product limitations:
+
+-  The SCSI Power Management device driver included 
+   with Adaptec EZ-SCSI 3.1 is not compatible with 
+   Millennium.
+
+-  The SCSI tape backup package does not support 
+   backing up long file names.
+
+For information about Adaptec software products designed 
+specifically for Millennium, contact Adaptec directly at 
+(800) 959-7274 or (408) 945-8600.
+
+
+Adobe Photoshop 3.0.4
+---------------------
+
+If you have more than 2 GB of free space on your 
+start-up drive, Photoshop may be unable to run. 
+You may be able to work around this by setting a 
+large maximum size for your swap file.
+
+
+Adobe PhotoShop 4.0
+-------------------
+
+When you use the Color Range feature on the Select 
+menu, a page fault results. Adobe has a patch on its
+Web site (PhotoShop v. 4.01) which corrects this problem 
+at http://www.adobe.com/prodindex/photoshop/
+
+
+AH-64D Longbow (Jane's)
+-----------------------
+
+If you use the Microsoft Sidewinder Pro and switch 
+resolution from 640x480 to 320x240, the joystick will 
+stop responding. Press one of the arrow keys to restore 
+joystick input. A patch to correct this problem is 
+available via the vendor at http://www.janes.ea.com.
+
+
+Ami Pro v3.01
+-------------
+
+To run the Ami Pro v3.01 tutorial correctly, you must 
+set your Windows Millennium taskbar to Auto hide.
+
+To set your Windows Millennium taskbar to Auto hide:
+
+1. Click Start, point to Settings, and then 
+   click Taskbar and Start Menu.
+
+2. Click Taskbar Options.
+
+3. Select the Auto hide option.
+
+
+Astound 2.x
+-----------
+
+If you experience printing problems, open the 
+Properties dialog box for your printer and turn 
+off EMS spooling.
+
+
+ATM fonts
+---------
+
+ATM fonts do not appear on the font list when 
+certain printer drivers for fax programs are set 
+up as the default. You might have this problem 
+with some versions of WinFax, FaxWorks, and older 
+Quick Link 2 versions. A substitute TrueType 
+font is used instead.
+
+
+AT&T Mail Access PLUS
+---------------------
+
+If you use AT&T Mail Access PLUS for DOS or AT&T 
+Mail Access PLUS for Windows (earlier than version 2.7), 
+upgrade to the latest release of Access PLUS for Windows. 
+To order an Access PLUS upgrade or to get more information 
+about other AT&T messaging products and services, call 
+(800) 242-6005 and ask for Department 95.
+
+
+Chessmaster 4000 (Mindscape)
+----------------------------
+
+To run the Book Editor on Chessmaster 4000 without 
+experiencing video problems when you're dragging a window:
+
+1. Click Start, point to Programs, and then click Windows Explorer.
+
+2. Click View, and then click Folder Options. 
+
+3. Click the View tab.
+
+4. Under Advanced settings, click the Show window 
+   contents while dragging check box to clear it, 
+   and then click Apply.
+
+
+ClarisWorks for Windows 3.0 v1
+------------------------------
+
+To install ClarisWorks correctly, you must run the 
+SETUPCW program on disk 2. The Setup program on disk 1 
+does not install the program under Windows 98 Second 
+Edition. 
+
+
+Conner Tape Backup
+------------------
+
+Because of enhancements to the Windows Millennium file system 
+which supports long file names, the Conner tape backup 
+program does not work with Windows Millennium. For information 
+about an updated version of this utility, contact 
+Seagate at (405) 936-1630, or visit its Web site at 
+http://www.seagate.com.
+
+
+Dogz (PFMagic)
+-------------
+
+PFMagic Dogz 1.0 to 1.09Q does not run on Windows Millennium. 
+Contact the vendor about obtaining an updated version designed 
+to run in Windows  Millennium
+
+
+Doom 95 (id Software)
+---------------------------
+
+This game is known to malfunction with the S3 968 video 
+card.
+
+
+Director 4.04 (Macromedia)
+--------------------------
+
+This application will not start on a system with more than 
+2 gigabytes of free drive space. The workaround is to run 
+this program on a hard disk with less than 2 gigabytes of 
+free disk space or upgrade to version 5 or later.
+
+
+DragonDictate for Windows
+-------------------------
+
+For information about the availability of an upgrade 
+that may be compatible with Windows Millennium, 
+call Dragon Systems at (800) 825-5897 or (617) 965-5200. 
+
+
+Faxworks v3.0
+-------------
+
+If your default printer name is extremely long, you 
+may find that the Call Center dialog box does not 
+appear. If this happens, shorten the printer name or, 
+if you are printing to a network printer, capture 
+the printer port. 
+
+
+FaxWorks version 3.00f.041
+--------------------------
+
+The Advanced AGC option (audio gain control) is designed 
+to adjust incoming call voice volume. Do not use this 
+option with Windows Millennium. Using this option 
+creates a .tmp file in your Temp folder. The file gradually 
+fills the disk and causes a system lockup.
+
+
+Gold Disk Astound v2.0
+----------------------
+
+If you experience problems with embedded OLE objects, 
+contact the manufacturer for an updated patch.
+
+
+HiJaak Graphic Suite
+--------------------
+
+Some problems may occur when you run SMUGGLER.EXE 
+with Windows Millennium. To avoid problems:
+
+- Use the screen capture utility for only short 
+  periods of time.
+
+- Periodically restart your computer to regain 
+  system resources when you run SMUGGLER.EXE for 
+  long periods of time.
+
+For information about obtaining a Windows Millennium 
+version of this program, in the U.S., call Inset 
+Systems, Inc., at (800) DR-INSET. Outside the U.S., 
+call (203) 740-2400.
+
+
+IBM Client Access/400
+---------------------
+
+You need a patch to run this program with Windows
+Millennium. For more information, use the SNDPTFORD 
+command through Electronic Customer Support (ECS), and 
+then ask for APAR II08704. Or you can call (800) 274-0015, 
+and then:       
+                             
+1. Press 1 for the support line, and then enter 
+   your customer number.   
+         
+2. Press 1 for new call.      
+                                      
+3. Press 6 for PTF and ask for APAR II08704.                               
+  
+
+Learn to Speak French (Hyperglot)
+---------------------------------
+
+Learn to Speak French 4.02 (Hyperglot) does not 
+display correctly in 256 colors if Active Desktop is 
+enabled. Running the application with Active Desktop 
+enabled results in discoloration of dialog boxes. 
+Before running this application, make sure you disable 
+Active Desktop.
+
+To disable Active Desktop
+
+1. Right-click the desktop, and then point to 
+   Active Desktop.
+
+2. Click View As Web Page.
+ 
+
+Links LS 97 (Access)
+--------------------
+
+During Links LS 97 Setup, you are given the option to 
+Disable Task Scheduler. If you elect to do so, the 
+application may minimize to the taskbar and may only 
+be closed by pressing the CTRL+ALT+DEL keys, and then 
+choosing End Task for Links LS. Do not choose to disable 
+task scheduler. This does not occur with Links LS 98.
+
+
+Lotus Notes
+-----------
+
+To install Lotus Notes from a network computer, 
+you need to map a drive letter to the network computer.
+
+To map a drive letter to the network computer:
+
+1. Click Start, point to Programs, and then 
+   click Windows Explorer.
+
+2. On the Tools menu, click Map Network Drive.
+
+3. In the Path box, type the path to the 
+   network server, and then click OK.
+
+4. Click the drive you just mapped, and find 
+   the Lotus Notes setup program.
+
+5. Install Lotus Notes.
+
+
+Lotus Notes Windows Client 3.2
+------------------------------
+
+If you are using the NetBIOS interface over IPX 
+and the NetBEUI protocol stacks, you must 
+configure the port for NetBIOS using the unit 
+number that correctly corresponds to that protocol. 
+The default number for the first NetBIOS protocol 
+is initially set to 0; then any additional NetBIOS 
+interface starts at port 7 through 1. NetBIOS will 
+probably use 7 or 6 if NetBEUI is using 0. To make 
+changes, in the Lotus Notes Windows client, 
+click Tools, click Setup, and then click Ports. 
+
+
+MaxSoft-Ocron
+-------------
+
+Business Card Reader 2.0, ColorFax, ImagePhoto, 
+and Wordlinx 2.0 were written for Windows 3.1 and 
+may not work correctly with Windows Millennium. 
+If you are calling from within the U.S., call 
+MaxSoft-Ocron, Inc., at (510) 445-8610 for more 
+information. If you are calling from outside the U.S.,
+call the product support telephone number that came 
+with your copy of Perceive Personal OCR for Hand 
+Scanners
+
+
+MCS Stereo version 1.05
+-----------------------
+
+In the Windows Millennium operating system, you cannot 
+switch between standard and enhanced environments 
+in MCS Stereo version 1.05. If you do, the mixer 
+controls are disabled. To enable them, close 
+the program, and then reopen it. If you are in 
+the U.S., contact Animotion Development 
+Corporation for information about obtaining a 
+version of this program for WindowsMillennium. In the 
+U.S., call (205) 591-5715. Outside the U.S., 
+call the product support number that came with 
+your copy of MCS Stereo.
+
+
+MechWarrior 2 MS-DOS 1.1 (Activision)
+-------------------------------------
+
+This game does not work correctly on Windows  Millennium
+
+To correct this problem, download the Mech2v11.exe 
+patch provided by Activision from their Web site at 
+http://www.Activision.com/.
+
+
+Menuworks Total Security
+------------------------
+
+The security features of this product are incompatible 
+with the Windows Millennium file system. We strongly recommend 
+that you remove this software before you install 
+Windows Millennium
+
+
+MicroHelp Compression Plus 4.0
+------------------------------
+
+If you have problems installing Compression Plus on 
+Windows Millennium:
+
+1. Add the word "progman" to the end of the 
+   SHELL= line in your SYSTEM.INI file. For 
+   example:
+
+   shell=explorer.exe progman
+
+2. Restart your computer, and then reinstall 
+   MicroHelp Compression.
+
+3. Change your SYSTEM.INI file back to its 
+   original setting.
+
+
+Microsoft FORTRAN 5.1
+---------------------
+
+If you want to create QuickWin applications using 
+Microsoft FORTRAN 5.1 running on Windows Millennium, 
+either delete or comment out the following 
+line in the Fl.def file:
+
+     APPOADER '___MSLANGLOAD'
+
+After you remove this line, recompile any QuickWin 
+programs that were built with version 5.1.
+
+
+
+Microsoft Office 97 Service Releases (patches)
+----------------------------------------------
+
+If Windows 95 and Office 97 are installed on your 
+computer and you then upgrade to Windows Millennium, 
+the Office 97 Service Release 1 patch cannot be 
+installed on your system. However, if you install 
+the Office 97 Service Release 1 patch before you upgrade 
+to Windows Millennium, the patch should work correctly. 
+
+The Office 97 Service Release 2 patch has been released 
+and can be used on both Windows 95 and Windows 98 systems.
+
+The latest Office 97 Service Release patches can be 
+found at: 
+http://officeupdate.microsoft.com/downloadDetails/sr2off97detail.htm 
+
+
+Microtek ScanWizard 2.0b7
+-------------------------
+
+If you have problems installing this program, 
+perform the following procedure:
+
+1. Add the following line to the [Compatibility] 
+   section of your WIN.INI file:
+
+   DSHELL=0x00400000
+
+2. Restart your computer, and then reinstall 
+   Microtek ScanWizard.
+
+3. Remove the DSHELL line from your WIN.INI file.
+
+
+Midisoft Studio 4, Midisoft Recording Session 4, 
+MIDI Kit 1.0
+------------------------------------------------
+
+If you experience problems running these Midisoft titles, 
+see the vendor's Web page at
+http://www.midisoft.com/html/tech_support/faq/faq-st~1.htm 
+
+From this site, you can contact their technical support 
+for an updated Studio.exe file.
+
+
+Norton Backup
+-------------
+
+Windows Millennium requires new settings for 
+this program. Before you run Norton Backup, delete the 
+NBACKUP.PIF file located in the Norton Backup directory.
+
+
+Norton Disk Doctor 2.0 and 3.0 (Symantec)
+-----------------------------------------
+
+If you have Norton Utilities 2.0 or 3.0 installed  
+before upgrading to Windows Millennium, Norton      
+Disk Doctor will not run on an incorrect shutdown. 
+To enable Norton Disk Doctor to run on an incorrect 
+shutdown, either reinstall the application or perform 
+the following steps:
+
+1. Click Start, point to Programs, and then click 
+   MS-DOS Prompt.
+
+2. From the \Windows prompt, type CD COMMAND
+   and then press ENTER.
+
+3. Type COPY NDD.EXE SCANDISK.ALT and then 
+   press ENTER.
+
+4. Type EXIT to return to Windows. Your Norton Disk 
+   Doctor will now run correctly on improper shutdowns.
+
+
+Norton Navigator (Symantec)
+---------------------------
+
+Norton Navigator places shortcuts to the applets 
+contained in the Start menu. However, on a clean 
+install of Windows Millennium, Norton's 
+shortcuts are listed in the Start menu, but do not 
+have any file associations and do not launch any 
+applets.
+
+To fix this problem, manually edit and point these 
+shortcuts to the corresponding *.CPL file in your 
+\windows\system folder.
+
+
+Office Accelerator
+------------------
+
+Because there is no Print Manager, Office Accelerator 
+does not use the Office Accelerator menus. Instead, 
+to configure your printers, click Start, point to 
+Settings, and then click Printers.
+
+
+Paint Shop Pro v2.0
+-------------------
+
+You cannot use this program to draw capture 
+areas inside 32-bit programs, because 16-bit 
+programs do not see mouse movements over 32-bit 
+programs. All other mouse capture methods still 
+work; the program continues to work with 16-bit 
+programs. We recommend that you upgrade to the 
+latest version of this program.
+
+
+PC-cillin version 2.0 (Trend Micro, Inc.)
+-----------------------------------------
+
+Trend Micro PC-cillin will not uninstall correctly 
+after loading. In addition, Microsoft WordPad and 
+Microsoft Paint are disabled after PC-cillin is 
+installed. Reinstalling Microsoft WordPad and Microsoft 
+Paint corrects this problem. 
+
+
+PCTools Versions 7 Through 9
+----------------------------
+
+Shortcuts are not created during installation of 
+PCTOOLS versions 7 through 9 on Windows Millennium. 
+
+To create shortcuts after installation:
+
+1. Click Start, and then click Run.
+
+2. Type CPSDOS.GRP, and then press ENTER.
+
+PCTools are added to your Programs folder. For the 
+shortcuts to work, you must add the PCTOOLS folder 
+to the path in your AUTOEXEC.BAT file.
+
+Because of changes to the Windows 98 file system, 
+these disk utilities do not work correctly with 
+long file names. For information about purchasing 
+disk utilities that are designed for Windows 
+Millennium, contact Symantec.
+
+
+Personal Oracle 7.1 for Windows 3.1
+-----------------------------------
+
+This program cannot be installed on Windows Millennium
+because it requires a Win32s.dll that is no 
+longer used. For information about obtaining an updated 
+version for Windows Millennium, call Oracle 
+Corporation at (650) 506-7000, or contact your local 
+Oracle office.
+
+
+QuarkXPress 3.3
+---------------
+
+You might experience the following problems:
+
+- Out-of-memory error. Upgrading to QuarkXPress 3.32 
+  should solve the problem. You can download a patch 
+  from http://www.quark.com.
+
+- QuarkXPress 3.3/3.31x library windows may fail to 
+  display control box and menu items, rendering it 
+  impossible to resize or close library files. This 
+  problem will be corrected in the next version of 
+  QuarkXPress.
+
+- The QuarkXPress installer may stop at 99% complete 
+  when it is installed on some Windows 98 computers. 
+  To correctly complete the installation process, click 
+  Continue.
+
+
+Quickbooks 2.0
+--------------
+
+If you experience problems running Quickbooks 2.0 
+with Windows Millenium, add the following entry 
+to the [Compatibility] section of your WIN.INI file:
+
+	QBW=0x08000000
+
+
+Quickbooks 3.0
+--------------
+
+Before you minimize Quickbooks, be sure to register 
+the product. If you have already minimized it and 
+are experiencing problems running Quickbooks 3.0, 
+delete the QBW.INI file in your Quickbooks folder. 
+
+
+Quicken
+-------
+
+If you configured Quicken to use a printer other 
+than the system default printer or to use custom 
+fonts, you may lose these settings after you upgrade 
+to Windows Millennium. After you install Windows 
+Millennium, you can use Quicken to restore these 
+settings.
+
+
+Savage: The Ultimate Quest for Survival (Viridis)
+-------------------------------------------------
+
+This game has been known to stop responding during 
+Setup. It occasionally displays a double cursor, and it
+malfunctions with the S3 Trio64+ video card. To solve 
+these problems, restart your computer. If the problems 
+persist, the vendor recommends that you install the 
+16-bit version of this game. 
+
+
+Splice 2.0
+----------
+
+You may encounter a General Protection Fault if you 
+try to create an optimal palette with some video files. 
+This problem has been fixed by Asymetrix in the most 
+recent version (now called Digital Video Producer). A 
+free upgrade is available from Asymetrix for all 
+registered Splice users. For more information, contact 
+Asymetrix Technical Support at (425) 637-1600.
+
+
+Stacker 4.1 (Stac)
+------------------
+
+Windows Millennium does not run on a Stacker 
+compressed hard drive. If you currently have Stacker 
+v. 4.1 installed on your computer, uninstall Stacker 
+before you upgrade to Windows Millennium.
+
+
+SuperPrint
+----------
+
+SuperPrint 2.0 (which includes SuperQue) does not 
+work with Windows Millennium. For more 
+information about SuperQue 95, call (800) 366-7494.
+
+
+Talk-To Plus
+------------
+
+For information about a compatible Windows Millennium
+upgrade, call Dragon Systems at (800) 825-5897 
+or (617) 965-5200.
+
+
+Timeline
+--------
+
+You may have problems running existing macros with 
+Timeline. Timeline tries to use Window handles that 
+it has already freed and may cause an error. For 
+information about program updates, contact the vendor.
+
+
+Triple Play 98 (EA Sports)
+--------------------------
+
+The autorun feature on the Triple Play 98 CD-ROM might 
+cause a general protection fault. Use the Setup.exe 
+on the CD-ROM, or for further information, visit the 
+Electronic Arts Web site at http://www.easports.com/
+
+
+Typestry 2.0
+------------
+
+If you experience problems running Typestry 2.0, 
+obtain a patch from Pixar, Inc. Call the product 
+support number that came with your software. You 
+may also have problems using Typestry to print to 
+a PostScript printer under Windows Millennium. 
+The workaround is to use a non-PostScript or UniDrive 
+printer.
+
+
+Ultima VI/Wing Commander CD-ROM
+-------------------------------
+Because Windows Millennium does not support the 
+JOIN command, you need to run the Ultima VI/Wing Commander 
+CD-ROM from your hard drive. The procedure for doing this 
+is outlined below and in the documentation for this 
+CD-ROM game. Copy all programs to your hard drive, and 
+then run INSTALL.EXE to configure the program. You 
+need approximately 13 MB of space for Wing Commander 
+and 5 MB of space for Ultima VI.
+
+To copy all files for either Wing Commander
+   or Ultima VI:
+
+1. Click Start, point to Programs, and then 
+   click Explorer.
+
+2. Click your CD-ROM drive.
+
+3. Click the icon for the folder you want to copy, 
+   and then drag it to your hard disk icon.
+
+4. To configure the proper video and sound options, 
+   run the install program from your hard drive.
+
+
+Where In The USA Is Carmen San Diego? (Broderbund)
+--------------------------------------------------
+
+This program is unable to initialize graphics when run on 
+Windows Millennium in 16-bit color mode. This program 
+runs correctly using 256 colors.
+
+
+WinShield Version 1.0.1 (Kent Marsh) 
+------------------------------------
+
+If you have WinShield version 1.0.1 loaded on your computer, 
+do the following before you upgrade to Windows Millennium:
+
+1. Remove WinShield by using the Setup program found 
+   on the installation disks.
+
+2. When the uninstall is finished, upgrade to Windows Millennium.
+
+IMPORTANT: To avoid deletion of all devices in Device 
+Manager, install Windows  Millennium immediately after 
+WinShield is removed. Do not restart, use the Add New Hardware 
+wizard, or attempt to use Device Manager before the 
+Windows Millennium installation is complete. WinShield 
+version 1.5 does not exhibit this behavior.
+
+
+THIRD-PARTY MEMORY MANAGERS
+===========================
+
+386MAX 7.0
+----------
+
+Windows Millennium removes the following lines
+from the CONFIG.SYS file during setup:
+	
+	Device=\386MAX\ExtraDOS.max pro=\386MAX\ExtraDOS.pro
+	Install=\386MAX\ExtraDOS.max
+
+If Windows Millennium fails to start after Setup, perform 
+the following procedure:
+
+1. Refer to the \Manual\Readme.txt file (packaged 
+   with 386MAX) for information about specific software 
+   and hardware incompatibilities with the 386MAX software.
+
+2. Run the MAXIMIZE program:
+
+3. After MAXIMIZE restarts your computer for the 
+   first time, when you see the BIOS installed 
+   successfully! message, press CTRL. 
+
+4. Choose Safe Mode Command Prompt Only. 
+
+5. Open your CONFIG.SYS file using a text editor, 
+   such as MS-DOS Editor, and delete the following 
+   lines:
+
+	Device=\386MAX\ExtraDOS.max pro=\386MAX\ExtraDOS.pro
+	Install=\386MAX\ExtraDOS.max
+
+6. Open your 386MAX.PRO file, which is located in 
+   the folder where 386MAX is installed, and delete 
+   any of the following lines that are present:
+
+	Any line beginning with "PRGREG"
+	Any line beginning with "HPDAREG"
+	Any line beginning with "STACKREG"
+
+7. Restart your computer, and then follow these steps:
+
+   a. When the BIOS installed successfully! message appears, 
+      press CTRL.
+
+   b. Choose Command Prompt Only. MAXIMIZE should 
+      continue setting up.
+
+   c. Each time the computer restarts, repeat 
+      steps a and b until MAXIMIZE has finished.
+
+NOTE: If the message "ExtraDOS Error" appears, click OK.
+
+
+386MAX v7.02, BLUEMAX v7.02, and later versions
+-----------------------------------------------
+
+Version 7.02 and later of BLUEMAX and 386MAX are 
+designed to run with Windows Millennium. A 
+free update can be obtained from Qualitas, Inc., at 
+the following locations:
+
+	Qualitas BBS - Dial (301) 907-8030
+	CompuServe - PCVENA, GO QUALITAS
+	America Online - Keyword Qualitas
+	Qualitas Customer Service - (301) 907-7400
+
+If you have version 7.02 or later of these memory 
+managers, you do not need to follow the workarounds 
+described in the following sections. However, if 
+you install Windows Millennium on a system that 
+already has a later version of BLUEMAX or 386MAX, run the 
+MAXIMIZE utility to reinstall the ExtraDOS utility that
+Windows Millennium removes during Setup.
+
+
+BLUEMAX 7.0
+-----------
+
+Windows Millennium removes the following lines from the 
+CONFIG.SYS file during Setup:
+
+	Device=\BlueMAX\ExtraDOS.max pro=\BlueMAX\ExtraDOS.pro
+	Install=\BlueMAX\ExtraDOS.max
+
+If Windows Millennium fails to start after Setup:
+
+1. Refer to the \Manual\Readme.txt file (packaged 
+   with BlueMAX) about specific software and 
+   hardware incompatibilities with the BlueMAX 
+   software.
+
+2. Run the MAXIMIZE program.
+
+3. After MAXIMIZE restarts your computer 
+   for the first time, and you see the BIOS installed 
+   successfully! message, press CTRL.
+
+4. Choose Safe Mode Command Prompt Only. 
+
+5. Open your CONFIG.SYS file by using any 
+   text editor, such as MS-DOS Editor, and 
+   remove the following lines:
+
+	Device=\BlueMAX\ExtraDOS.max pro=\BlueMAX\ExtraDOS.pro
+	Install=\BlueMAX\ExtraDOS.max
+
+6. Open your BLUEMAX.PRO file, which is located in 
+   the directory where BlueMAX is installed, and remove 
+   the following lines if they exist:
+
+	Line beginning with "PRGREG"
+	Line beginning with "HPDAREG"
+	Line beginning with "STACKREG"
+
+7. Restart your computer, and then follow these steps:
+
+   a. When you see the BIOS installed successfully! message, 
+      press CTRL.
+
+   b. Click Command Prompt Only. MAXIMIZE should 
+      continue setting up.
+
+   c. Each time the computer restarts, repeat 
+      steps a and b until MAXIMIZE has finished.
+
+NOTE: If the message "ExtraDOS Error" appears, click OK.
+
+
+QEMM 7.01 - 8.01
+----------------
+
+Windows Millennium removes the following drivers 
+from the CONFIG.SYS file during Setup:
+
+	Dosdata.sys
+	Dos-up.sys
+	St-dbl.sys   (7.01-7.04)
+	St-dspc.sys  (7.5)
+
+After Setup, if Windows Millennium fails to start:
+
+1. Refer to the \Manual\Technotes\Readme.txt file 
+   (packaged with QEMM) for information about 
+   specific software and hardware incompatibilities 
+   with QEMM software.
+
+2. Check Stealthing Options. Change ST:M to 
+   ST:F on the Qemm386.sys line in the CONFIG.SYS 
+   file, and then restart your computer. If Windows 98
+   Second Edition fails again, delete the ST:M or ST:F  
+   from the Qemm386.sys line in the CONFIG.SYS file, and 
+   then restart your computer.
+
+3. Run QSETUP and turn off DOS-UP, Quickboot, 
+   and Stealthing Options (see previous step). 
+
+4. Run the OPTIMIZE program. 
+
+   NOTE: If DOS-UP or Stealthing is enabled in QSETUP, 
+   OPTIMIZE adds them to the CONFIG.SYS file. Currently, 
+   Windows Millennium may fail to start with DOSDATA.SYS 
+   and DOS-UP.SYS installed in the CONFIG.SYS file.
+
+DOSDATA.SYS, a portion of the DOS-UP features of 
+QEMM, causes the Windows 98 multiboot feature 
+to attempt to start Windows 98 even after you 
+select the Previous Version of MS-DOS option. To 
+bypass this situation, press F4 during the second 
+appearance of "Starting Windows 98." To correct 
+this problem permanently, remove DOSDATA.SYS and 
+DOS-UP.SYS from the CONFIG.DOS file. 

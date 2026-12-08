@@ -1,0 +1,251 @@
+*PPD-Adobe: "4.0"
+*% L200_471.spd: Simplified form of L200_471.ppd
+*PCFileName: "L200_471.PPD"
+*Product: "(Linotype)"
+*PSVersion: "(47.1) 0"
+*ModelName: "Linotronic 200"
+*NickName: "Linotronic 200 v47.1"
+*ColorDevice: False
+*FreeVM: "176232"
+*LanguageLevel: "1"
+*Password: "0"
+*ExitServer: "
+  count 0 eq {  % is the password on the stack?
+    true
+  }{
+    dup    % potential password
+    statusdict /checkpassword get exec not
+  } ifelse
+  {  %  if no password or not valid
+    (WARNING : Cannot perform the exitserver command.) =
+    (Password supplied is not valid.) =
+    (Please contact the author of this software.) = flush
+    quit
+  } if
+  serverdict /exitserver get exec
+"
+*End
+*DefaultResolution: 1693dpi
+*SetResolution 635dpi: "
+  count 0 eq {  % is the password on the stack?
+    true
+  }{
+    dup    % potential password
+    statusdict /checkpassword get exec not
+  } ifelse
+  {  %  if no password or not valid
+    (WARNING : Cannot set the resolution.) =
+    (Password supplied is not valid.) =
+    (Please contact the author of this software.) = flush
+    quit
+  } if
+  256 string
+  statusdict /li5backendparams get exec
+  length 0 eq
+  {
+    (WARNING : Cannot set the resolution through software) = flush
+    quit
+  } if
+  serverdict /exitserver get exec
+635 statusdict /setresolution get exec
+"
+*End
+*SetResolution 1270dpi: "
+  count 0 eq {  % is the password on the stack?
+    true
+  }{
+    dup    % potential password
+    statusdict /checkpassword get exec not
+  } ifelse
+  {  %  if no password or not valid
+    (WARNING : Cannot set the resolution.) =
+    (Password supplied is not valid.) =
+    (Please contact the author of this software.) = flush
+    quit
+  } if
+  256 string
+  statusdict /li5backendparams get exec
+  length 0 eq
+  {
+    (WARNING : Cannot set the resolution through software) = flush
+    quit
+  } if
+  serverdict /exitserver get exec
+1270 statusdict /setresolution get exec
+"
+*End
+*SetResolution 1693dpi: "
+  count 0 eq {  % is the password on the stack?
+    true
+  }{
+    dup    % potential password
+    statusdict /checkpassword get exec not
+  } ifelse
+  {  %  if no password or not valid
+    (WARNING : Cannot set the resolution.) =
+    (Password supplied is not valid.) =
+    (Please contact the author of this software.) = flush
+    quit
+  } if
+  256 string
+  statusdict /li5backendparams get exec
+  length 0 eq
+  {
+    (WARNING : Cannot set the resolution through software) = flush
+    quit
+  } if
+  serverdict /exitserver get exec
+1693 statusdict /setresolution get exec
+"
+*End
+*?Resolution: "
+save
+  statusdict /resolution get exec
+  (          ) cvs print (dpi) = flush
+restore
+"
+*End
+*ScreenFreq: "105.0"
+*ScreenAngle: "45.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Letter.Transverse
+*PageSize Letter.Transverse: "Letter"
+*PageSize Ledger: "ledger"
+*PageSize A4.Transverse: "A4"
+*PageSize A5.Transverse: "A5"
+*PageSize ISOB5.Transverse: "B5"
+*PageSize Letter: "letter"
+*PageSize Legal: "legal"
+*PageSize Tabloid: "11x17"
+*PageSize A3: "a3"
+*PageSize A4: "a4"
+*PageSize A5: "a5"
+*PageSize ISOB5: "b5"
+*?PageSize: "
+ save
+ mark  statusdict /pageparams get exec  exch pop
+  7 dict
+     dup [612 792] (Letter) put
+     dup [612 1008] (Legal) put
+     dup [792 1224] (Tabloid) put
+     dup [840 1191] (A3) put
+     dup [596 842] (A4) put
+     dup [420 596] (A5) put
+     dup [499 709] (ISOB5) put
+  5 dict
+     dup [792 612] (Letter.Transverse) put
+     dup [792 1224] (Ledger) put
+     dup [842 596] (A4.Transverse) put
+     dup [596 420] (A5.Transverse) put
+     dup [709 499] (ISOB5.Transverse) put
+  3 -1 roll 1 eq { pop } { exch pop }ifelse
+  (Unknown) exch
+  { exch aload pop
+    4 index eq exch 5 index eq and
+    { exch pop exit } { pop } ifelse
+  } bind forall = flush cleartomark
+restore
+"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Letter.Transverse
+*PageRegion Letter.Transverse: "Letter"
+*PageRegion Ledger: "ledger"
+*PageRegion A4.Transverse: "A4"
+*PageRegion A5.Transverse: "A5"
+*PageRegion ISOB5.Transverse: "B5"
+*PageRegion Letter: "letter"
+*PageRegion Legal: "legal"
+*PageRegion Tabloid: "11x17"
+*PageRegion A3: "a3"
+*PageRegion A4: "a4"
+*PageRegion A5: "a5"
+*PageRegion ISOB5: "b5"
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter.Transverse
+*ImageableArea Letter.Transverse: "0 1 612 792 "
+*ImageableArea Ledger: "1 0 1224 792 "
+*ImageableArea A4.Transverse: "0 1 595 841 "
+*ImageableArea A5.Transverse: "0 1 419 595 "
+*ImageableArea ISOB5.Transverse: "0 1 499 709 "
+*ImageableArea Letter: "1 0 612 792 "
+*ImageableArea Legal: "0 1 612 1008 "
+*ImageableArea Tabloid: "0 1 792 1224 "
+*ImageableArea A3: "0 1 842 1191 "
+*ImageableArea A4: "1 0 596 840 "
+*ImageableArea A5: "1 0 420 595 "
+*ImageableArea ISOB5: "1 0 498 709 "
+*?ImageableArea: "
+save
+  /cvp {(                ) cvs print ( ) print } bind def
+  /upperright {10000 mul floor 10000 div} bind def
+  /lowerleft {10000 mul ceiling 10000 div} bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {lowerleft cvp} repeat
+  exch 2 {upperright cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter.Transverse
+*PaperDimension Letter.Transverse: "612 792"
+*PaperDimension Ledger: "1224 792"
+*PaperDimension A4.Transverse: "595 842"
+*PaperDimension A5.Transverse: "420 595"
+*PaperDimension ISOB5.Transverse: "499 709"
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension Tabloid: "792 1224"
+*PaperDimension A3: "842 1191"
+*PaperDimension A4: "596 840"
+*PaperDimension A5: "420 595"
+*PaperDimension ISOB5: "499 709"
+*CustomPageSize True: "exch pop statusdict /setpageparams get exec"
+*ParamCustomPageSize Width: 1 points 0 842
+*ParamCustomPageSize Height: 2 points 0 2000
+*ParamCustomPageSize WidthOffset/Margins: 3 points 0 842
+*ParamCustomPageSize HeightOffset: 4 points 0 0
+*ParamCustomPageSize Orientation: 5 int 0 1
+*MaxMediaWidth: "842"
+*RequiresPageRegion All: True
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Cassette
+*InputSlot Cassette: ""
+*CloseUI: *InputSlot
+*OpenGroup: Imagesetter
+*OpenUI *MirrorPrint/Mirror: Boolean
+*OrderDependency: 50 AnySetup *MirrorPrint
+*DefaultMirrorPrint: False
+*MirrorPrint True: "statusdict /mirrorprint true put"
+*MirrorPrint False: "statusdict /mirrorprint false put"
+*?MirrorPrint: "save statusdict /mirrorprint get
+        {(True)}{(False)}ifelse = flush restore"
+*End
+*CloseUI: *MirrorPrint
+*OpenUI *NegativePrint/Negative: Boolean
+*OrderDependency: 50 AnySetup *NegativePrint
+*DefaultNegativePrint: False
+*NegativePrint True: "statusdict /negativeprint true put"
+*NegativePrint False: "statusdict /negativeprint false put"
+*?NegativePrint: "save statusdict /negativeprint get
+        {(True)}{(False)}ifelse = flush restore"
+*End
+*CloseUI: *NegativePrint
+*CloseGroup: Imagesetter
+*DefaultFont: Courier
+*Font Courier: Standard "(001.004)" Standard ROM
+*Font Courier-Bold: Standard "(001.004)" Standard ROM
+*Font Courier-BoldOblique: Standard "(001.004)" Standard ROM
+*Font Courier-Oblique: Standard "(001.004)" Standard ROM
+*Font Helvetica: Standard "(001.001)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.001)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.001)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.001)" Standard ROM
+*Font Symbol: Special "(001.001)" Special ROM
+*Font Times-Bold: Standard "(001.001)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.001)" Standard ROM
+*Font Times-Italic: Standard "(001.001)" Standard ROM
+*Font Times-Roman: Standard "(001.001)" Standard ROM

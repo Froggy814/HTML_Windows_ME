@@ -1,0 +1,77 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature="$CHICAGO$"
+Provider=%V_MS%
+Class=Net
+ClassGUID={4d36e972-e325-11ce-bfc1-08002be10318}
+DriverVer=06/08/2000
+[Manufacturer]
+%V_DIGITAL%=Digital
+[DIGITAL]
+%PCI\VEN_4143&DEV_32.DeviceDesc%=A351.ndi,PCI\VEN_102F&DEV_0020&SUBSYS_00781011
+[A351.ndi]
+AddReg=A351.ndi.reg
+DriverVer=06/08/2000
+[A351.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_4143&DEV_32"
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,dglpa.sys
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS,LogDriverName,,"dglpa"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Interfaces,DefUpper,,"ndisatm"
+HKR,Ndi\Interfaces,UpperRange,,"ndisatm"
+HKR,Ndi\Compatibility,RequireAll,,"ATMUNI"
+HKR,Ndi\Install,ndis3,,"dglpa.ndis3"
+HKR,Ndi\params\BusNumber,ParamDesc,,"Bus Number"
+HKR,Ndi\params\BusNumber,default,,0
+HKR,Ndi\params\BusNumber,min,,0
+HKR,Ndi\params\BusNumber,max,,7
+HKR,Ndi\params\BusNumber,step,,1
+HKR,Ndi\params\BusNumber,base,,10
+HKR,Ndi\params\BusNumber,type,,int
+HKR,NDI\params\BusNumber,flag,1,20,00,00,00
+HKR,Ndi\params\SlotNumber,ParamDesc,,"Slot Number"
+HKR,Ndi\params\SlotNumber,default,,0
+HKR,Ndi\params\SlotNumber,min,,0
+HKR,Ndi\params\SlotNumber,max,,7
+HKR,Ndi\params\SlotNumber,step,,1
+HKR,Ndi\params\SlotNumber,base,,10
+HKR,Ndi\params\SlotNumber,type,,int
+HKR,NDI\params\SlotNumber,flag,1,20,00,00,00
+HKR,Ndi\params\ReceiveBuffersForUbr,ParamDesc,,"Receive Buffers For UBR"
+HKR,Ndi\params\ReceiveBuffersForUbr,default,,15
+HKR,Ndi\params\ReceiveBuffersForUbr,min,,15
+HKR,Ndi\params\ReceiveBuffersForUbr,max,,32
+HKR,Ndi\params\ReceiveBuffersForUbr,step,,1
+HKR,Ndi\params\ReceiveBuffersForUbr,base,,10
+HKR,Ndi\params\ReceiveBuffersForUbr,type,,int
+HKR,NDI\params\ReceiveBuffersForUbr,flag,1,20,00,00,00
+HKR,Ndi\params\ReceiveBufferSizeForUbr,ParamDesc,,"Receive Buffer Size For UBR"
+HKR,Ndi\params\ReceiveBufferSizeForUbr,default,,4096
+HKR,Ndi\params\ReceiveBufferSizeForUbr,min,,4096
+HKR,Ndi\params\ReceiveBufferSizeForUbr,max,,16384
+HKR,Ndi\params\ReceiveBufferSizeForUbr,step,,4096
+HKR,Ndi\params\ReceiveBufferSizeForUbr,base,,10
+HKR,Ndi\params\ReceiveBufferSizeForUbr,type,,int
+HKR,NDI\params\ReceiveBufferSizeForUbr,flag,1,20,00,00,00
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,"FFFFFFFFFFFF"
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,0
+[dglpa.ndis3]
+CopyFiles=dglpa.ndis3.CopyFiles
+[dglpa.ndis3.CopyFiles]
+dglpa.sys
+[DestinationDirs]
+DefaultDestDir               =11 
+dglpa.ndis3.CopyFiles       =11
+[Strings]
+V_MS="Microsoft"
+V_DIGITAL="Digital Equipment"
+PCI\VEN_4143&DEV_32.DeviceDesc="Digital ATM Adapter (ATMworks 351 ATM PCI NIC)"

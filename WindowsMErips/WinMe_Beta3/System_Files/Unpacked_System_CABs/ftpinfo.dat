@@ -1,0 +1,154 @@
+;*MSWEBPOST*
+; The line above must appear EXACTLY as shown
+;[Example Provider -- this string is what the user sees]
+;UploadURL=				The FTP server to upload to.  (use http post if prefixed with "http://")
+;DisplayURL=			The Server to show the completed project.  %1 is the username, %2!ls! is the folder.
+;CantDisplayURL=		If the above won't work, then this is set to 1.
+;MessageBeforeStart=	A message to show before uploading to this provider. | will be replaced with newline.
+;Anonymous=				If 1 then login as 'anonymous' and require the password to be an email name.
+;MakePassword=			If 1 then makeup the password based on userid and posting domain.
+;MainHomePage=			Name of the 'default' document in a folder
+;CaseSensitive=			If 1 then this provider is case-sensitive.
+;PassiveMode=			If 1 then use passive FTP semantics
+;NoFolders=				If 1 then cannot specify a sub-folder to upload to.
+;Apps=					Bitfield.  If bit 1 set then applies to HP, if 2 set then PI, 3 = MM
+;PreUploadURL=			URL to request post instructions from.  If a prepost URL is present
+;						then the UploadURL is ignored.  uses http post
+;
+; On all replacements:
+;	%1 is the username
+;	%2 is the upload-folder
+
+
+[POPcast]
+DisplayURL=http://www.popcast.com
+MainHomePage=index.html
+Apps=7
+Anonymous=0
+PassiveMode=0
+PreUploadURL=http://moviemaker.popcast.com/publish/post.asp
+NoFolders=1
+
+[Acme City]
+DisplayURL=http://%4!ls!.acmecity.com/%5!ls!/%6!ls!%2!ls!
+DisplayURL1=http://acmecity.com/
+DisplayURL2=http://acmecity.com/
+DisplayURL4=http://www.acmecity.com/
+UploadURL=acmecity.com
+MainHomePage=index.html
+Apps=7
+CaseSensitive=1
+CantDisplayURL=1
+CustomField1=Community
+CustomField2=Genre
+CustomField3=Number
+
+[AOL]
+UploadURL=members.aol.com
+DisplayURL=http://members.aol.com/%1!ls!%2!ls!
+MessageBeforeStart="Please ensure that AOL is running on your computer and that you are not in a 'Free' area of AOL.||The above applies to LAN connections as well."
+Apps=7
+Anonymous=1
+MakePassword=1
+MainHomePage=index.html
+CaseSensitive=1
+
+;[Earthlink]
+;DisplayURL=http://home.earthlink.net/~%1!ls!%2!ls!
+;UploadURL=ftp-www.earthlink.net
+;MainHomePage=index.html
+;Apps=7
+;CaseSensitive=1
+
+[Fortune City]
+DisplayURL=http://%4!ls!.fortunecity.com/%5!ls!/%6!ls!%2!ls!
+DisplayURL1=http://www.fortunecity.com
+DisplayURL2=http://www.fortunecity.com
+DisplayURL4=http://www.fortunecity.com
+UploadURL=ftp.fortunecity.com
+MainHomePage=index.html
+Apps=7
+CaseSensitive=1
+CantDisplayURL=1
+CustomField1=Neighborhood
+CustomField2=Area
+CustomField3=Number
+
+;[Geocities]
+;UploadURL=ftp.geocities.com
+;DisplayURL=http://geocities.com
+;Apps=7
+;MainHomePage=index.html
+;CaseSensitive=1
+;CantDisplayURL=1
+
+;[MindSpring]
+;DisplayURL=http://home.mindspring.com/~%1!ls!%2!ls!
+;UploadURL=home.mindspring.com/www
+;MainHomePage=index.html
+;Apps=7
+;CaseSensitive=1
+
+[TalkCity]
+DisplayURL=http://home.talkcity.com/%4!ls!/%1!ls!%2!ls!
+DisplayURL1=http://www.talkcity.com
+DisplayURL2=http://www.talkcity.com
+DisplayURL4=http://www.talkcity.com
+MessageBeforeStart="If you have recently signed up for Web hosting on this site,|then please wait for about four hours before you post for the first time"
+UploadURL=home.talkcity.com
+MainHomePage=index.html
+Apps=7
+CaseSensitive=1
+CantDisplayURL=1
+CustomField1=Neighborhood
+
+[MSN]
+DisplayURL=http://homepages.msn.com/%4!ls!/%1!ls!%2!ls!
+DisplayURL1=http://homepages.msn.com
+DisplayURL2=http://homepages.msn.com
+DisplayURL4=http://homepages.msn.com
+UploadURL=homepages.msn.com
+MainHomePage=index.html
+Apps=7
+CaseSensitive=1
+CantDisplayURL=1
+CustomField1=Neighborhood
+
+[Tripod]
+UploadURL=ftp.tripod.com
+DisplayURL=http://members.tripod.com/%1!ls!%2!ls!
+Apps=7
+MainHomePage=index.html
+CaseSensitive=1
+
+[XOOM]
+UploadURL=ftp.xoom.com
+DisplayURL=http://members.xoom.com/%1!ls!%2!ls!
+Apps=7
+MainHomePage=index.html
+CaseSensitive=1
+
+; This section is providers we know don't work with our system.
+; <display-string>=<string-to-look-for-in-ftp-address>
+[_UNSUPPORTED]
+HotBot=hotbot.com
+FreeTown=freetown.com
+Angelfire=angelfire.com
+
+; This section is providers that have become obsolete
+; <provider-name>=<message-to-show-user>
+; | will be replaced with newline.
+[_OBSOLETE]
+;example="I'm sorry example has changed the way they upload web-pages and the program can no longer be used to upload to them.|Please select another provider."
+
+;
+; Global settings, keep this at the end as its used as an integrity check.
+;
+[_OPTIONS]
+;old
+;RefreshURL=http://home-publishing.com/SKU/WebPostUpdate.asp?Lang=US&App=%1!d!
+;SignUpUrl=http://home-publishing.com/ReDir.asp?Prod=%s&Area=FTPUploadDialog&Dest=FTPInfo
+
+;new
+RefreshURL=http://www.microsoft.com/isapi/redir.dll?PRD=%s&PVER=%s&PLCID=%s&OLCID=%s&CLCID=%s&AR=%s
+SignUpUrl=http://www.microsoft.com/isapi/redir.dll?PRD=%s&PVER=%s&PLCID=%s&OLCID=%s&CLCID=%s&AR=%s

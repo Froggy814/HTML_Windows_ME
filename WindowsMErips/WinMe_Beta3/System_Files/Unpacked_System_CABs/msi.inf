@@ -1,0 +1,49 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature="$CHICAGO$"
+SetupClass=BASE
+[BaseWinOptions]
+MSI.Inst
+[MSI.Inst]
+CopyFiles=MSI.Files, MSI.COPY.INF
+AddReg=MSI.Reg
+[DefaultInstall]
+CopyFiles=MSI.Files
+AddReg=MSI.Reg
+[MSI.Files]
+MSI.DLL
+MSIEXEC.EXE
+MSIHND.DLL
+MSPATCHA.DLL
+MSIMSG.DLL,,,4
+[MSI.COPY.INF]
+MSI.INF
+[MSI.REG]
+HKCR,".msi","",0x00020002,"Msi.Package"
+HKCR,".msp","",0x00020002,"Msi.Patch"
+HKCR,"Msi.Package","EditFlags",0x10001,00,00,10,00
+HKCR,"Msi.Package\shell","",0,"Open,Repair,Uninstall"
+HKCR,"Msi.Package\shell\Open","",0,"%MSI_INSTALL%"
+HKCR,"Msi.Package\shell\Open\command","",0,"""%11%\msiexec.exe"" /i ""%1"" %*"
+HKCR,"Msi.Package\shell\Repair","",0,"%MSI_REPAIR%"
+HKCR,"Msi.Package\shell\Repair\command","",0,"""%11%\msiexec.exe"" /f ""%1"" %*"
+HKCR,"Msi.Package\shell\Uninstall","",0,"%MSI_UNINSTALL%"
+HKCR,"Msi.Package\shell\Uninstall\command","",0,"""%11%\msiexec.exe"" /x ""%1"" %*"
+HKCR,"Msi.Patch","",0,"Open"
+HKCR,"Msi.Patch","EditFlags",0x10001,00,00,10,00
+HKCR,"Msi.Patch\shell\Open","",0,"%MSI_PATCH%"
+HKCR,"Msi.Patch\shell\Open\command","",0,"""%11%\msiexec.exe"" /p ""%1"" %*"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\msiexec.exe","",0,"""%11%\msiexec.exe"""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\msiexec.exe","Path",0,"""%11%"""
+HKLM,%KEY_RUNONCE%,"MSI_Extensions",,"""%11%\msiexec.exe"" /d"
+HKLM,%KEY_RUNONCE%,"MSI_SelfReg",,"regsvr32.exe /s ""%11%\msi.dll"""
+[DestinationDirs]
+MSI.Files                = 11 
+MSI.COPY.INF             = 17 
+[strings]
+KEY_RUNONCE    = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+MSI_INSTALL="&Install"
+MSI_REPAIR="Re&pair"
+MSI_NETWORK="Install to Networ&k"
+MSI_UNINSTALL="&Uninstall"
+MSI_PATCH="&Apply Patch"

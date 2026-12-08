@@ -1,0 +1,342 @@
+<HTML>
+<HEAD>	
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+<TITLE>The Internet and Networking menu</TITLE>
+<META NAME="KEYWORDS" CONTENT="tour; Tour; Windows Millennium Edition tour; tour of Windows Millennium Edition;">
+<META NAME="DESCRIPTION" CONTENT="Take a brief tour of Windows Millennium Edition">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<LINK HREF="css/tour.css" REL="stylesheet" TYPE="text/css"> 
+
+<SCRIPT ID=clientEventHandlersJS LANGUAGE=javascript>
+<!--
+
+function document_onkeypress() {
+top.HandleKeys(window.event.keyCode,window.event.shiftKey,window.event.altKey,window.event.ctrlKey)
+
+}
+
+//-->
+</SCRIPT>
+
+<SCRIPT LANGUAGE=javascript FOR=document EVENT=onkeypress>
+<!--
+ document_onkeypress()
+//-->
+</SCRIPT>
+
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+
+
+function inintro(){
+
+var frm = parent.frames
+frm.content.location="in_infra.htm";
+fnfocus(1);
+
+}
+
+
+function whneed(){
+
+var frm = parent.frames
+frm.content.location="in_wyfra.htm";
+fnfocus(2);
+
+}
+
+function whpro(){
+
+var frm = parent.frames
+frm.content.location="in_wwfra.htm";
+fnfocus(3);
+
+}
+
+function sharfold(){
+
+var frm = parent.frames
+frm.content.location="in_sifra.htm";
+fnfocus(4);
+
+}
+
+function sharprint(){
+
+var frm = parent.frames
+frm.content.location="in_spfra.htm";
+fnfocus(5);
+
+}
+
+function sharint(){
+
+var frm = parent.frames
+frm.content.location="in_scfra.htm";
+fnfocus(6);
+
+}
+
+function fnkey(i)
+{
+	switch(i)
+	{
+		case 1:
+				if(event.keyCode==13)
+				{
+					inintro();					
+					break;
+				}
+						
+		case 2:
+				if(event.keyCode==13)
+				{
+					whneed();					
+					break;
+				}
+				
+		case 3:
+				if(event.keyCode==13)
+				{
+					whpro();					
+					break;
+				}
+				
+		case 4:
+				if(event.keyCode==13)
+				{
+					sharfold();					
+					break;
+				}
+				
+		case 5:			
+				if(event.keyCode==13)
+				{
+					sharprint();					
+					break;
+				}		
+				
+		case 6:			
+				if(event.keyCode==13)
+				{
+					sharint();					
+					break;
+				}								
+	 					
+	}			
+	
+}	
+
+function fnfocus(i)
+{
+	document.all("INMN1").style.backgroundColor="#ffcc66";
+	document.all("INMN1").style.color="#000000";
+	document.all("INMN1").style.fontWeight="normal";
+
+	document.all("INMN2").style.backgroundColor="#ffcc66";
+	document.all("INMN2").style.color="#000000";
+	document.all("INMN2").style.fontWeight="normal";
+
+	document.all("INMN3").style.backgroundColor="#ffcc66";
+	document.all("INMN3").style.color="#000000";
+	document.all("INMN3").style.fontWeight="normal";
+	
+	document.all("INMN4").style.backgroundColor="#ffcc66";
+	document.all("INMN4").style.color="#000000";
+	document.all("INMN4").style.fontWeight="normal";
+	
+	document.all("INMN5").style.backgroundColor="#ffcc66";
+	document.all("INMN5").style.color="#000000";
+	document.all("INMN5").style.fontWeight="normal";
+	
+	document.all("INMN6").style.backgroundColor="#ffcc66";
+	document.all("INMN6").style.color="#000000";
+	document.all("INMN6").style.fontWeight="normal";
+		
+	switch(i)
+	{
+	case 1:
+		document.all("INMN1").style.backgroundColor="white";
+		document.all("INMN1").style.color="#FFCC00";
+		document.all("INMN1").style.fontWeight="bold";
+		break;
+		
+	case 2:
+		document.all("INMN2").style.backgroundColor="white";
+		document.all("INMN2").style.color="#FFCC00";
+		document.all("INMN2").style.fontWeight="bold";
+		break;
+		
+	case 3:
+		document.all("INMN3").style.backgroundColor="white";
+		document.all("INMN3").style.color="#FFCC00";
+		document.all("INMN3").style.fontWeight="bold";
+		break;
+	
+	case 4:
+		document.all("INMN4").style.backgroundColor="white";
+		document.all("INMN4").style.color="#FFCC00";
+		document.all("INMN4").style.fontWeight="bold";
+		break;	
+	
+	case 5:
+		document.all("INMN5").style.backgroundColor="white";
+		document.all("INMN5").style.color="#FFCC00";
+		document.all("INMN5").style.fontWeight="bold";
+		break;			
+		
+	case 6:
+		document.all("INMN6").style.backgroundColor="white";
+		document.all("INMN6").style.color="#FFCC00";
+		document.all("INMN6").style.fontWeight="bold";
+		break;				
+
+			
+	}
+}
+
+
+//-->
+
+</SCRIPT>
+<BASE TARGET="right_frame">
+</HEAD>
+
+<BODY onLoad="fnfocus(4)" CLASS="in-MenuBackground">
+<TABLE CELLPADDING="1" CELLSPACING="0" BORDER="0" WIDTH="100%" CLASS="indent">
+
+<TR>
+	<TD WIDTH="50%" VALIGN="BOTTOM" HEIGHT="62px">         
+	</TD>  
+</TR>
+
+
+<TR ID="tocM_1">
+<TD ID="INMN1" WIDTH="100%" HEIGHT="25px" onClick="inintro();" onfocus="fnfocus(1)" TABINDEX="4" onkeypress="fnkey(1)"> 
+
+<DIV CLASS="tocM">
+Introduction
+</DIV>
+
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+<TR ID="tocM_2">
+<TD ID="INMN2" WIDTH="100%" HEIGHT="25px" onclick="whneed();" onfocus="fnfocus(2)" TABINDEX="5" onkeypress="fnkey(2)"> 
+
+<DIV CLASS="tocM">
+What you'll <BR>need
+</DIV>
+
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+
+<TR ID="tocM_3">
+<TD ID="INMN3" WIDTH="100%" HEIGHT="25px" onclick="whpro();" onfocus="fnfocus(3)" TABINDEX="6" onkeypress="fnkey(3)"> 
+
+<DIV CLASS="tocM">
+What Windows <BR>ME provides
+</DIV>
+
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+
+<TR ID="tocM_4">
+<TD ID="INMN4" WIDTH="100%" HEIGHT="25px"  onclick="sharfold();" onfocus="fnfocus(4)" TABINDEX="1" onkeypress="fnkey(4)"> 
+
+<DIV CLASS="tocM">
+Sharing files <BR>and folders
+</DIV>
+
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+<TR ID="tocM_5">
+<TD ID="INMN5" WIDTH="100%" HEIGHT="25px" onclick="sharprint();" onfocus="fnfocus(5)" TABINDEX="2" onkeypress="fnkey(5)"> 
+<DIV CLASS="tocM">
+ Sharing printers
+</DIV>
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+<TR ID="tocM_6">
+<TD ID="INMN6" WIDTH="100%" HEIGHT="25px" onclick="sharint();" onfocus="fnfocus(6)" TABINDEX="3" onkeypress="fnkey(6)"> 
+
+<DIV CLASS="tocM">
+Sharing an <BR>Internet<BR>Connection
+</DIV>
+
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+
+</TABLE>
+
+</BODY>
+</HTML>

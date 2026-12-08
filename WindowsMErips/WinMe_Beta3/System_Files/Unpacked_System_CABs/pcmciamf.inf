@@ -1,0 +1,25 @@
+[Version]
+Signature="$CHICAGO$"
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Class=MultiFunction
+ClassGUID={4d36e971-e325-11ce-bfc1-08002be10318}
+Provider=%MS%
+DriverVer=03/29/2000
+[ClassInstall]
+Addreg=MFReg
+ClassOrder=CLASS_ORDER_MULTI
+[MFReg]
+HKR,,,,%MFClassName%
+[Manufacturer]
+%MFCName%=MFCParent
+[MFCParent]
+%MFCParent.DeviceDesc%=MFCPCCard,*PCMCIA\MFC
+[MFCPCCard]
+AddReg=MFCPCCard.Reg
+[MFCPCCard.Reg]
+HKR,,DevLoader,,*PCCARD
+[Strings]
+MS="Microsoft"
+MFClassName="Multi-function adapters"
+MFCName="(Multi-function PC Card Parent Driver)"
+MFCParent.DeviceDesc="Multi-function PC Card Parent"

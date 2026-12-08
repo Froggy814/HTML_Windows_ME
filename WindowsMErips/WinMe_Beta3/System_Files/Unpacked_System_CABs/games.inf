@@ -1,0 +1,520 @@
+[Version]
+Signature="$Chicago$"
+SetupClass=BASE
+LayoutFile = layout.inf, layout1.inf, layout2.inf
+[BaseWinOptions] 
+Games.Reg
+[Games.Reg]
+CopyFiles=Games.Install.Inf
+AddReg=Games.Option.AddReg
+[Games.Install.Inf]
+games.inf
+[Games.Option.AddReg]
+HKLM,%KEY_OPTIONAL%,"GamesTop",,"GamesTop"
+HKLM,%KEY_OPTIONAL%\GamesTop,INF,,"games.inf"
+HKLM,%KEY_OPTIONAL%\GamesTop,Section,,"GamesTop"
+HKLM,%KEY_OPTIONAL%\GamesTop,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"GamesL",,"GamesL"
+HKLM,%KEY_OPTIONAL%\GamesL,INF,,"games.inf"
+HKLM,%KEY_OPTIONAL%\GamesL,Section,,"GamesL"
+HKLM,%KEY_OPTIONAL%\GamesL,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"GameZone",,"GameZone"
+HKLM,%KEY_OPTIONAL%\GameZone,INF,,"games.inf"
+HKLM,%KEY_OPTIONAL%\GameZone,Section,,"GamesI"
+HKLM,%KEY_OPTIONAL%\GameZone,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"GamesP",,"GamesP"
+HKLM,%KEY_OPTIONAL%\GamesP,INF,,"games.inf"
+HKLM,%KEY_OPTIONAL%\GamesP,Section,,"GamesP"
+HKLM,%KEY_OPTIONAL%\GamesP,Installed,,"0"
+[Optional Components] 
+GamesTop
+GamesL
+GamesI
+GamesP
+[GamesTop]
+OptionDesc  = %GamesTop_Desc%
+Tip         = %GamesTop_Tip%
+Installtype = 0
+IconIndex   = 34        
+[GamesL]
+OptionDesc      = %GamesL_Desc%
+Tip             = %GamesL_Tip%
+Parent          = GamesTop
+CopyFiles       = wingames.files, wingames.sys, GamesL.Help
+DelFiles        = wingames.del.files
+UpdateInis      = wingames.links
+AddReg          = wingames.install.reg, GamesL.Help.Reg
+InstallType     = 10    
+IconIndex       = 34    
+Uninstall       = GamesL.Remove
+PerUserInstall  = wingames.links.pui
+[GamesI]
+OptionDesc      =  %ZONEGAMES_PRODUCT_NAME%
+Tip             =  %ZONEGAMES_OPTION_TIP%
+Parent          =  GamesTop
+CopyFiles       =  ShellFiles, HeartsFiles, SpadesFiles, CheckersFiles, ReversiFiles, BackgammonFiles, HelpFiles 
+AddReg          =  Games.COM.Reg, GamesI.Help.Reg, Game.Ren.Reg, GameZone.Option.MarkInstalled, AddZonePathToReg
+UpdateInis      =  ZoneGameLinks
+InstallType     =  10  
+IconIndex       =  34 
+Uninstall       =  GamesI.Remove
+PerUserInstall  =  ZoneGameLinks.pui
+[GamesP]
+OptionDesc      = %GamesP_Desc%
+Tip             = %GamesP_Tip%
+Parent          = GamesTop
+Copyfiles       = PBBase, SpidBase, GamesP.Help
+Delfiles        = PBWin.Del, Del.SpidBase, PBHelp.Del
+AddReg          = GamesP.Reg, GameP.Option.MarkInstalled, GamesP.Help.Reg
+UpdateInis      = PB.GamesLink
+InstallType     = 10
+IconIndex       = 34
+Uninstall       = GamesP_Remove
+PerUserInstall  = PBGameLinks.pui
+[GamesP_Remove]
+DelFiles    = GamesP.Help, PBBase, SpidBase, GamesP.Help.Reg
+AddReg      = GameP.Option.MarkRemoved
+DelReg      = GamesP.Reg,GamesP.Help.Reg
+UpdateInis  = PBGames.Del.Link
+PerUserInstall  = Del.PBGameLinks.pui
+[GamesI.Remove]
+AddReg        =  GamesI.Remove.RunOnce
+[GamesI.Remove.RunOnce]
+HKLM,%KEY_RUNONCE%,"OE_GameZone_Remove_1",,"rundll32.exe advpack.dll,LaunchINFSection %17%\games.inf,GamesI.Remove.All"
+[GamesI.Remove.All]
+AddReg          =  Game.Option.MarkRemoved
+DelFiles        =  HelpFiles.Remove, ShellFiles.Remove, HeartsFiles.Remove, SpadesFiles.Remove, CheckersFiles.Remove, ReversiFiles.Remove, BackgammonFiles.Remove
+DelReg          =  GamesI.Help.Reg, DelFreeZoneFromReg 
+DelDirs         =  Games.Remove.Dirs
+UpdateInis      =  Del.ZoneGameLinks
+PerUserInstall  =  Del.ZoneGameLinks.pui
+[DestinationDirs]
+DefaultDestDirs         = 28700,%INSTALL_PATH%      
+ShellFiles              = 28700,%INSTALL_PATH%      
+HeartsFiles             = 28700,%INSTALL_PATH%      
+SpadesFiles             = 28700,%INSTALL_PATH%      
+CheckersFiles           = 28700,%INSTALL_PATH%      
+ReversiFiles            = 28700,%INSTALL_PATH%      
+BackgammonFiles         = 28700,%INSTALL_PATH%      
+Games.Install.Inf       = 17                        
+HelpFiles               = 18                        
+GamesL.help             = 18
+ShellFiles.Remove       = 28700,%INSTALL_PATH%      
+HeartsFiles.Remove      = 28700,%INSTALL_PATH%      
+SpadesFiles.Remove      = 28700,%INSTALL_PATH%      
+CheckersFiles.Remove    = 28700,%INSTALL_PATH%      
+ReversiFiles.Remove     = 28700,%INSTALL_PATH%      
+BackgammonFiles.Remove  = 28700,%INSTALL_PATH%      
+HelpFiles.Remove        = 18                        
+wingames.files          = 25
+wingames.del.files      = 25
+wingames.sys            = 11
+PBBase                  = 28700,%Plus_Desc%\%Pinball_SFN%
+GamesP.Help             = 18
+SpidBase                = 28700,%Plus_Desc%\%Spider_SFN%
+Del.SpidBase            = 28700,%Plus_Desc%\%Spider_SFN%
+PBHelp.Del              = 28700,%Plus_Desc%\%Pinball_SFN%
+PBWin.Del               = 25
+[PBBase]
+font.dat
+pinball.dat
+pinball.exe
+pinball.mid
+pinball2.mid
+sound1.wav
+sound104.wav
+sound105.wav
+sound108.wav
+sound111.wav
+sound112.wav
+sound12.wav
+sound13.wav
+sound131.wav
+sound136.wav
+sound14.wav
+sound16.wav
+sound17.wav
+sound18.wav
+sound181.wav
+sound19.wav
+sound20.wav
+sound21.wav
+sound22.wav
+sound24.wav
+sound240.wav
+sound243.wav
+sound25.wav
+sound26.wav
+sound27.wav
+sound28.wav
+sound29.wav
+sound3.wav
+sound30.wav
+sound34.wav
+sound35.wav
+sound36.wav
+sound38.wav
+sound39.wav
+sound4.wav
+sound42.wav
+sound43.wav
+sound45.wav
+sound49.wav
+sound49d.wav
+sound5.wav
+sound50.wav
+sound528.wav
+sound53.wav
+sound54.wav
+sound55.wav
+sound560.wav
+sound563.wav
+sound57.wav
+sound58.wav
+sound6.wav
+sound65.wav
+sound68.wav
+sound7.wav
+sound713.wav
+sound735.wav
+sound8.wav
+sound827.wav
+sound9.wav
+sound999.wav
+table.bmp
+wavemix.inf
+[GamesP.Help]
+pinball.cnt
+pinball.hlp
+pinball.chm
+spider.chm
+[GamesP.Help.Reg]
+HKLM,%REG_PATH_HELP%,"spider.chm",,"%18%"
+[PBHelp.Del]
+pinball.cnt
+pinball.hlp
+pinball.chm
+[SpidBase]
+spider.exe
+[GamesP.Reg]
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\spider.exe",,,"%28700%\%Plus_Desc%\%Spider_SFN%\spider.exe"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\pinball.exe",,,"%28700%\%Plus_Desc%\%Pinball_SFN%\pinball.exe"
+[Del.SpidBase]
+wind.wav
+cardsw.wav
+[PBWin.Del]
+spider.exe
+[GameP.Option.MarkInstalled]
+HKLM,%KEY_OPTIONAL%\GamesP,Installed,,"1"
+[GameP.Option.MarkRemoved]
+HKLM,%KEY_OPTIONAL%\GamesP,Installed,,"0"
+[PBGameLinks.pui]
+GUID = "PerUser_PBGame_Inis"
+DisplayName = %PUI_DESC_PBGAMES%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_PBGame_Inis 64 %17%\games.inf"
+DontAsk = 2
+[PerUser_PBGame_Inis]
+UpdateInis = PB.GamesLink
+[Del.PBGameLinks.pui]
+GUID = "PerUser_PBGame_Inis"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_PBGame_Rem_Inis 64 %17%\games.inf"
+[PerUser_PBGame_Rem_Inis]
+UpdateInis = PBGames.Del.Link
+[PB.GamesLink]
+setup.ini, progman.groups, , "PBGroup=%ZONEGAMES_DESC%" 
+setup.ini, PBGroup,, """%Spider_Desc%"", """"""%28700%\%Plus_Desc%\%Spider_SFN%\SPIDER.EXE"""""",,,,,,""%SPIDERSOL_TOOLTIP%"""
+setup.ini, PBGroup,, """%Pinball_Desc%"",""""""%28700%\%Plus_Desc%\%Pinball_SFN%\PINBALL.EXE"""""",,,,,,""%PINBALL_TOOLTIP%"""
+[PBGames.Del.Link]
+setup.ini, progman.groups, , "PBGroup=%ZONEGAMES_DESC%" 
+setup.ini, PBGroup,, """%Spider_Desc%"""
+setup.ini, PBGroup,, """%Pinball_Desc%"""
+[ShellFiles]
+zClientm.exe
+ZNetM.dll
+Cmnclim.dll    
+zoneclim.dll
+Cmnresm.dll    
+ZCorem.dll    
+zonelibM.dll
+UniAnsi.dll
+zeeverm.dll
+[ShellFiles.Remove]
+zClientm.exe,,,1
+ZNetM.dll,,,1
+Cmnclim.dll,,,1    
+zoneclim.dll,,,1
+Cmnresm.dll,,,1    
+ZCorem.dll,,,1    
+zonelibM.dll,,,1
+UniAnsi.dll,,,1
+zeeverm.dll,,,1
+[HeartsFiles]
+hrtz.dll
+Hrtzres.dll    
+hrtzzm.exe
+[HeartsFiles.Remove]
+hrtz.dll,,,1
+Hrtzres.dll,,,1    
+hrtzzm.exe,,,1
+[SpadesFiles]
+shvl.dll
+Shvlres.dll    
+shvlzm.exe
+[SpadesFiles.Remove]
+shvl.dll,,,1
+Shvlres.dll,,,1    
+shvlzm.exe,,,1
+[CheckersFiles]
+chkr.dll    
+chkrres.dll    
+chkrzm.exe    
+[CheckersFiles.Remove]
+chkr.dll,,,1    
+chkrres.dll,,,1    
+chkrzm.exe,,,1    
+[ReversiFiles]
+rvse.dll
+Rvseres.dll    
+Rvsezm.exe    
+[ReversiFiles.Remove]
+rvse.dll,,,1
+Rvseres.dll,,,1    
+Rvsezm.exe,,,1    
+[BackgammonFiles]
+bckg.dll    
+bckgres.dll    
+bckgzm.exe    
+[BackgammonFiles.Remove]
+bckg.dll,,,1    
+bckgres.dll,,,1    
+bckgzm.exe,,,1    
+[HelpFiles]
+bckg.chm    
+chkr.chm
+rvse.chm
+shvl.chm
+hrtz.chm
+[HelpFiles.Remove]
+bckg.chm,,,1    
+chkr.chm,,,1
+rvse.chm,,,1
+shvl.chm,,,1
+hrtz.chm,,,1
+[Games.Remove.Dirs]
+%28700%/"MSNGam~2\WINDOWS"
+%28700%/"MSNGam~2"
+%28700%/"MSNGam~1\Windows"
+%28700%/"MSNGam~1"
+%28700%/"MSN Gaming Zone\Windows"
+%28700%/"MSN Gaming Zone"
+[Games.COM.Reg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_GameZone_Install_1",,""""%28700%\%INSTALL_PATH_LFN%\zclientm.exe""" /regserver"
+[GamesI.Help.Reg]
+HKLM,%REG_PATH_HELP%,"chkr.chm",,"%18%"
+HKLM,%REG_PATH_HELP%,"bckg.chm",,"%18%"
+HKLM,%REG_PATH_HELP%,"rvse.chm",,"%18%"
+HKLM,%REG_PATH_HELP%,"shvl.chm",,"%18%"
+HKLM,%REG_PATH_HELP%,"hrtz.chm",,"%18%"
+[AddZonePathToReg]
+HKLM,%ZONE_REG_PATH%,"Path",,%28700%\%MSNGZ_FOLDER_LFN%
+[DelFreeZoneFromReg]
+HKLM,%FREE_REG_PATH%,"",,""
+HKCU,%FREE_REG_PATH%,"",,""
+[Game.Ren.Reg]
+HKLM,%Key_RENAME%\ZoneFolder_Rename_Sys,,,"%28700%"
+HKLM,%Key_RENAME%\ZoneFolder_Rename_Sys,%MSNGZ_FOLDER_DEL%,,%MSNGZ_FOLDER_BETA%  
+HKLM,%Key_RENAME%\ZoneFolder_Rename_Sys,%MSNGZ_FOLDER_SFN%,,%MSNGZ_FOLDER_TEMP%  
+HKLM,%Key_RENAME%\ZoneFolder_Rename_Sys,%MSNGZ_FOLDER_TEMP%,,%MSNGZ_FOLDER_LFN%  
+[GameZone.Option.MarkInstalled]
+HKLM,%KEY_OPTIONAL%\GameZone,Installed,,"1"
+[Game.Option.MarkRemoved]
+HKLM,%KEY_OPTIONAL%\GameZone,Installed,,"0"
+[ZoneGameLinks.pui]
+GUID = "PerUser_ZoneGame_Inis"
+DisplayName = %PUI_DESC_GAMES%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_ZoneGame_Inis 64 %17%\games.inf"
+DontAsk = 2
+[PerUser_ZoneGame_Inis]
+UpdateInis = ZoneGameLinks
+[Del.ZoneGameLinks.pui]
+GUID = "PerUser_ZoneGame_Inis"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_ZoneGame_Rem_Inis 64 %17%\games.inf"
+[PerUser_ZoneGame_Rem_Inis]
+UpdateInis = Del.ZoneGameLinks
+[ZoneGameLinks]
+setup.ini, progman.groups, , "ZoneGroup=%ZONEGAMES_DESC%" 
+setup.ini, ZoneGroup,, """%SPADES_DESC%"", """"""%28700%\%MSNGZ_FOLDER_LFN%\Windows\shvlzm.exe"""""",,,,,,""%ISPADES_TOOLTIP%"""      
+setup.ini, ZoneGroup,, """%HEARTS_DESC%"", """"""%28700%\%MSNGZ_FOLDER_LFN%\Windows\hrtzzm.exe"""""",,,,,,""%IHEARTS_TOOLTIP%"""      
+setup.ini, ZoneGroup,, """%BACKGAMMON_DESC%"", """"""%28700%\%MSNGZ_FOLDER_LFN%\Windows\bckgzm.exe"""""",,,,,,""%BACKGAMMON_TOOLTIP%"""  
+setup.ini, ZoneGroup,, """%CHECKERS_DESC%"", """"""%28700%\%MSNGZ_FOLDER_LFN%\Windows\chkrzm.exe"""""",,,,,,""%CHECKERS_TOOLTIP%"""    
+setup.ini, ZoneGroup,, """%REVERSI_DESC%"", """"""%28700%\%MSNGZ_FOLDER_LFN%\Windows\rvsezm.exe"""""",,,,,,""%IREVERSI_TOOLTIP%"""     
+[Del.ZoneGameLinks]
+setup.ini, progman.groups, , "ZoneGroup=%ZONEGAMES_DESC%" 
+setup.ini, ZoneGroup,, """%SPADES_DESC%"""
+setup.ini, ZoneGroup,, """%HEARTS_DESC%"""
+setup.ini, ZoneGroup,, """%BACKGAMMON_DESC%"""
+setup.ini, ZoneGroup,, """%CHECKERS_DESC%"""
+setup.ini, ZoneGroup,, """%REVERSI_DESC%"""
+setup.ini, progman.groups, , "ZoneGroup2=%OLD_GAMES_DESC%" 
+setup.ini, ZoneGroup2,, """%SPADES_DESC%"""      
+setup.ini, ZoneGroup2,, """%HEARTS_DESC%"""      
+setup.ini, ZoneGroup2,, """%BACKGAMMON_DESC%"""  
+setup.ini, ZoneGroup2,, """%CHECKERS_DESC%"""    
+setup.ini, ZoneGroup2,, """%REVERSI_DESC%"""     
+[GamesL.Remove]
+DelFiles    = wingames.files, GamesL.help
+UpdateInis  = del.wingames.links
+AddReg      = wingames.remove.reg
+DelReg      = GamesL.Help.Reg
+PerUserInstall = del.wingames.links.pui
+[wingames.files]
+freecell.exe
+mshearts.exe
+winmine.exe
+sol.exe
+[GamesL.help]
+mshearts.chm
+sol.chm
+freecell.chm
+winmine.chm
+[GamesL.Help.Reg]
+HKLM,%REG_PATH_HELP%,"mshearts.chm",,"%18%"
+HKLM,%REG_PATH_HELP%,"sol.chm",,"%18%"
+HKLM,%REG_PATH_HELP%,"freecell.chm",,"%18%"
+HKLM,%REG_PATH_HELP%,"winmine.chm",,"%18%"
+[wingames.del.files]
+cards.dll
+freecell.hlp
+mshearts.hlp
+winmine.hlp
+[wingames.sys]
+cards.dll
+[wingames.links.pui]
+GUID = "PerUser_Wingames_Inis"
+DisplayName = %PUI_DESC_WINGAMES%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Wingames_Inis 64 %17%\appletpp.inf"
+DontAsk = 2
+[PerUser_Wingames_Inis]
+UpdateInis  = wingames.links
+[del.wingames.links.pui]
+GUID = "PerUser_Wingames_Inis"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Wingames_Rem_Inis 64 %17%\appletpp.inf"
+[PerUser_Wingames_Rem_Inis]
+UpdateInis  = del.wingames.links
+[wingames.links]
+setup.ini, progman.groups, , "group6=%GAMES_DESC0%"         
+setup.ini, group6,, """%Minesweeper_Desc%"", """"""WINMINE.EXE"""""",,,,winmine,,""%MINESWEEPER_TOOLTIP%"""  
+setup.ini, group6,, """%Leg_Hearts_Desc%"", """"""MSHEARTS.EXE"""""",,,,,,""%LEG_HEARTS_TOOLTIP%"""
+setup.ini, group6,, """%FreeCell_Desc%"", """"""FREECELL.EXE"""""",,,,,, ""%FREECELL_TOOLTIP%"""
+setup.ini, group6,, """%Leg_Sol_Desc%"", """"""SOL.EXE"""""",,,,,,""%SOL_TOOLTIP%"""
+setup.ini, progman.groups,, "OldGames=%Games_WIN31%" 
+setup.ini, OldGames,, "%FreeCell_WIN31%"             
+setup.ini, OldGames,, "%Hearts_WIN31%"               
+setup.ini, OldGames,, "%MineSweeper_WIN31%"          
+setup.ini, progman.groups,, "OldGames2=%OLD_GAMES_DESC%" 
+setup.ini, OldGames2,, """%OLD_FreeCell_DESC%"""
+setup.ini, OldGames2,, """%OLD_Hearts_DESC%"""
+setup.ini, OldGames2,, """%OLD_Minesweeper_DESC%"""
+setup.ini, OldGames2,, """%OLD_WinMine_DESC%"""
+setup.ini, OldGames2,, """%OLD_Solitaire_DESC%"""
+setup.ini, OldGames2,, """%OLD_Solitair_DESC%"""
+[del.wingames.links]
+setup.ini, progman.groups,, "group6=%GAMES_DESC0%"         
+setup.ini, group6,, """%Minesweeper_Desc%"""
+setup.ini, group6,, """%Leg_Hearts_Desc%"""
+setup.ini, group6,, """%FreeCell_Desc%"""
+setup.ini, group6,, """%Leg_Sol_Desc%"""
+setup.ini, progman.groups,, "OldGames2=%OLD_GAMES_DESC%" 
+setup.ini, OldGames2,, """%OLD_FreeCell_DESC%"""
+setup.ini, OldGames2,, """%OLD_Hearts_DESC%"""
+setup.ini, OldGames2,, """%OLD_Minesweeper_DESC%"""
+setup.ini, OldGames2,, """%OLD_WinMine_DESC%"""
+setup.ini, OldGames2,, """%OLD_Solitaire_DESC%"""
+setup.ini, OldGames2,, """%OLD_Solitair_DESC%"""
+[wingames.install.reg]
+HKLM,%KEY_OPTIONAL%\GamesL,Installed,,"1"
+[wingames.remove.reg]
+HKLM,%KEY_OPTIONAL%\GamesL,Installed,,"0"
+[Strings]
+OLD_FreeCell_DESC   = "FreeCell"
+OLD_Hearts_DESC   = "Hearts"
+OLD_Minesweeper_DESC  = "Minesweeper"
+OLD_WinMine_DESC  = "WinMine"
+OLD_Solitaire_DESC  = "Solitaire"
+OLD_Solitair_DESC  = "Solitair"
+OLD_GAMES_DESC         = "Accessories\Games"           
+ZONEGAMES_DESC         = "Games" 
+SPADES_DESC            = "Internet Spades"
+HEARTS_DESC            = "Internet Hearts"
+BACKGAMMON_DESC        = "Internet Backgammon"
+CHECKERS_DESC          = "Internet Checkers"
+REVERSI_DESC           = "Internet Reversi"
+PUI_DESC_GAMES         = "Windows Setup - Internet Games"
+PUI_DESC_PBGAMES       = "Windows Setup - Plus! Games"
+GAMES_DESC0            = "Games"
+GamesTop_Desc          = "Games"
+GamesTop_Tip           = "Includes Classic, Internet, and Plus! Gaming Options for Windows."
+ZONEGAMES_PRODUCT_NAME = "Internet Games" 
+ZONEGAMES_OPTION_TIP   = "Lets you play multiplayer computer games with other people on the Internet.  Includes Spades, Backgammon, Hearts, Checkers, and Reversi."
+GamesL_Desc            = "Classic Games"
+GamesL_Tip             = "Installs your favorite Windows games, Solitaire, Hearts, Freecell, and MineSweeper."
+GamesP_Desc            = "Plus! Games"
+Plus_Desc              = "Plus!"
+GamesP_Tip             = "Plus! Games include Pinball, and Spider Solitaire"
+GamesI_Desc            = "Internet Games"
+GamesI_Tip             = "Lets you play multiplayer computer games with other people on the Internet.  Includes Spades, Backgammon, Hearts, Checkers, and Reversi."
+Minesweeper_Desc       = "Minesweeper"
+Minesweeper_ShortDesc  = "WinMine"
+Leg_Hearts_Desc        = "Classic Hearts"
+Leg_Hearts_SFN         = "Hearts"
+FreeCell_Desc          = "FreeCell"
+Leg_Sol_Desc           = "Classic Solitaire"
+Sol_ShortDesc          = "Solitair"
+Spider_Desc            = "Spider Solitaire"
+Spider_SFN             = "Spider"
+Games_WIN31            = "" 
+FreeCell_WIN31         = "" 
+Hearts_WIN31           = "" 
+MineSweeper_WIN31      = "" 
+PROGRAMF               = "Progra~1"          
+ACCESSOR               = "Access~1"          
+SYSTEM                 = "System"            
+PLUS!                  = "Plus!"             
+PUI_VERSION            = "4,90,1,1"
+PUI_DESC_WINGAMES      = "Windows Setup - Classic Games"
+Pinball_Desc           = "Pinball"
+Pinball_SFN            = "Pinball"
+KEY_RUNONCE        = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+KEY_RENAME         = "Software\Microsoft\Windows\CurrentVersion\RenameFiles"
+KEY_OPTIONAL       = "Software\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_DEL            = "Software\Microsoft\Windows\CurrentVersion\DeleteFiles"
+OLD_REG_PATH       = "Software\Microsoft\Internet Gaming Zone\Windows"
+FREE_REG_PATH      = "Software\Microsoft\zone.com\Free Games 1.0"
+ZONE_REG_PATH      = "Software\Microsoft\zone.com\Common"
+REG_PATH_HELP      = "Software\Microsoft\Windows\HTML Help"
+INSTALL_PATH       = "MSNGam~1\Windows" 
+INSTALL_PATH_LFN   = "MSN Gaming Zone\Windows" 
+INSTALL_PATH_DEL   = "MSNGam~2\Windows"
+MSNGZ_FOLDER_SFN   = "MSNGam~1"
+MSNGZ_FOLDER_LFN   = "MSN Gaming Zone"
+MSNGZ_FOLDER_BETA  = "MSN Gaming Zone Beta"
+MSNGZ_FOLDER_TEMP  = "MSNGZ00"
+MSNGZ_FOLDER_DEL   = "MSNGam~2"
+SOL_TOOLTIP        = "Begins the Solitaire card game."
+LEG_HEARTS_TOOLTIP = "Begins the Hearts card game."
+FREECELL_TOOLTIP   = "Begins the Freecell card game."
+MINESWEEPER_TOOLTIP= "Begins a game of Minesweeper."
+ISPADES_TOOLTIP    = "Begins a game of Spades on the Internet."
+IHEARTS_TOOLTIP    = "Begins a game of Hearts on the Internet."
+BACKGAMMON_TOOLTIP = "Begins a game of Backgammon on the Internet."
+CHECKERS_TOOLTIP   = "Begins a game of Checkers on the Internet."
+IREVERSI_TOOLTIP   = "Begins a game of Reversi on the Internet."
+SPIDERSOL_TOOLTIP  = "Begins a game of Spider Solitaire."
+PINBALL_TOOLTIP    = "Begins a game of Pinball."

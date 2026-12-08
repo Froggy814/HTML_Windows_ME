@@ -1,0 +1,98 @@
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+
+<public:component>
+
+<public:attach event="oncontentready"   onevent="try { onContentReady(); } catch(e) {}"  />
+<!--<public:attach event="ondocumentready"  onevent="try { onContentReady(); } catch(e) {}"  />-->
+
+<public:method name="UpdateState"/>
+
+</public:component>
+
+<BODY>
+	<DIV ID=idContainer CLASS=MenuSeparator>
+	  &nbsp;
+	</DIV>
+</BODY>
+
+<script>
+
+var oSep = null;
+
+/////////////////////////////////////////////////////////////////////////////
+
+function onContentReady()
+{
+	if(oSep) return; // Already initialized.
+
+	element.appendChild( idContainer );
+
+	oSep = element.all.item( "idContainer" );
+}
+
+/////////////////////////////////////////////////////////////////////////////
+
+function IsVisible( obj )
+{
+	if( obj                 &&
+	    obj.stateVisibility &&
+		obj.GetWidth( obj.stateSaveSpace ) > 0)
+	{	
+		return true;
+	}
+
+	return false;
+}
+
+function FindMenu( obj, dir )
+{
+	while(obj)
+	{
+		if(obj.tagName == "TD")
+		{
+			var child = obj.firstChild;
+
+			if(dir > 0 && child.tagName == "menuseparator") return null;
+
+			if(child.tagName == "menu" &&
+		       IsVisible( child )       )
+			{
+				// Don't display a separator next to an highlighted button.
+				if(child.stateActivation == "current")
+				{
+					return null;
+				}
+
+				return child;
+			}
+		}
+
+		obj = dir > 0 ? obj.nextSibling : obj.previousSibling;
+	}
+
+	return null;
+}
+
+function UpdateState()
+{
+	var objPrev    = FindMenu( element.parentElement.previousSibling, -1 );
+	var objNext    = FindMenu( element.parentElement.nextSibling    ,  1 );
+	var visibility = "none";
+
+	if(objPrev && objNext)
+	{
+// DEBUG
+//		alert( element.id + " " + objPrev.id + " " + objNext.id );
+
+		visibility = "";
+	}
+
+	if(element.style.display != visibility)
+	{
+		element.style.display = visibility;
+	}
+}
+
+</script>

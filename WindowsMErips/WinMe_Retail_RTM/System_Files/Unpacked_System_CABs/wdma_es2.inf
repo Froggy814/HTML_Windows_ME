@@ -1,0 +1,435 @@
+[Version]
+Signature="$CHICAGO$"
+Class=MEDIA
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+provider=%MSFT%
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+DriverVer=06/08/2000
+[Manufacturer]
+%ESSMfgName%=ESS
+[ControlFlags]
+ExcludeFromSelect = *
+[ESS]
+%Solo1.DeviceDesc%=SOLO_Device,           PCI\VEN_125D&DEV_1969
+%Maestro1.DeviceDesc%=MAESTRO,      PCI\VEN_1285&DEV_0100
+%Maestro2.DeviceDesc%=MAESTRO,      PCI\VEN_125D&DEV_1968
+%MaestroSB.DeviceDesc%=STUB_DEVICE, MAESTRO_HWSBNODE
+[MAESTRO]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+CopyFiles=MAESTRO.CopyList
+AddReg=MAESTRO.AddReg
+KnownFiles = ESS.KnownFiles
+DriverVer=06/08/2000
+[MAESTRO.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,ESSMaestro.I.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,ESSMaestro.I.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,ESSMaestro.I.Wave
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Topology%,ESSMaestro.I.Topology
+AddInterface=%KSCATEGORY_TOPOLOGY%,%KSNAME_Topology%,ESSMaestro.I.Topology
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_MSynth%,ESSMaestro.I.MSynth
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_MSynth%,ESSMaestro.I.MSynth
+[SOLO_Device]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+CopyFiles=SOLO.CopyList
+AddReg=SOLO.AddReg
+KnownFiles = ESS.KnownFiles
+DriverVer=06/08/2000
+[SOLO_Device.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,ESSSolo.I.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,ESSSolo.I.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,ESSSolo.I.Wave
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Topology%,ESSSolo.I.Topology
+AddInterface=%KSCATEGORY_TOPOLOGY%,%KSNAME_Topology%,ESSSolo.I.Topology
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_UART%,ESSSolo.I.UART
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_UART%,ESSSolo.I.UART
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_UART%,ESSSolo.I.UART
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_FMSynth%,ESSSolo.I.FMSynth
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_FMSynth%,ESSSolo.I.FMSynth
+[STUB_DEVICE]
+[ESSMaestro.I.Wave]
+AddReg=ESSMaestro.I.Wave.AddReg
+[ESSMaestro.I.Wave.AddReg]
+HKR,,FriendlyName,,%ESSMaestro.Wave.szPname%
+HKR,,CLSID,,%Proxy.CLSID%
+[ESSMaestro.I.Topology]
+AddReg=ESSMaestro.I.Topo.AddReg
+[ESSMaestro.I.Topo.AddReg]
+HKR,,FriendlyName,,%ESSMaestro.Topology.szPname%
+[ESSMaestro.I.UART]
+AddReg=ESSMaestro.I.UART.AddReg
+[ESSMaestro.I.UART.AddReg]
+HKR,,FriendlyName,,%ESSMaestro.UART.szPname%
+HKR,,CLSID,,%Proxy.CLSID%
+[ESSMaestro.I.FMSynth]
+AddReg=ESSMaestro.I.FMSynth.AddReg
+[ESSMaestro.I.FMSynth.AddReg]
+HKR,,FriendlyName,,%ESSMaestro.FMSynth.szPname%
+HKR,,CLSID,,%Proxy.CLSID%
+[ESSMaestro.I.MSynth]
+AddReg=ESSMaestro.I.MSynth.AddReg
+[ESSMaestro.I.MSynth.AddReg]
+HKR,,FriendlyName,,%ESSMaestro.MSynth.szPname%
+[ESSSolo.I.Wave]
+AddReg=ESSSolo.I.Wave.AddReg
+[ESSSolo.I.Wave.AddReg]
+HKR,,FriendlyName,,%ESSSolo.Wave.szPname%
+HKR,,CLSID,,%Proxy.CLSID%
+[ESSSolo.I.Topology]
+AddReg=ESSSolo.I.Topo.AddReg
+[ESSSolo.I.Topo.AddReg]
+HKR,,FriendlyName,,%ESSSolo.Topology.szPname%
+[ESSSolo.I.UART]
+AddReg=ESSSolo.I.UART.AddReg
+[ESSSolo.I.UART.AddReg]
+HKR,,FriendlyName,,%ESSSolo.UART.szPname%
+HKR,,CLSID,,%Proxy.CLSID%
+[ESSSolo.I.FMSynth]
+AddReg=ESSSolo.I.FMSynth.AddReg
+[ESSSolo.I.FMSynth.AddReg]
+HKR,,FriendlyName,,%ESSSolo.FMSynth.szPname%
+HKR,,CLSID,,%Proxy.CLSID%
+[DestinationDirs]
+MAESTRO.CopyList        = 10,system32\drivers 
+SOLO.CopyList           = 10,system32\drivers 
+[MAESTRO.CopyList]
+maestro.sys
+[SOLO.CopyList]
+solo.sys
+[MAESTRO.AddReg]
+HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
+HKR,,Driver,,MAESTRO.SYS
+HKR,,NTMPDriver,,"MAESTRO.sys,sbemul.sys"
+HKR,Drivers,SubClasses,,"wave,midi,mixer"
+HKR,Drivers\wave\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\wave\wdmaud.drv, Description,,%*ESS.DeviceDesc%
+HKR,Drivers\midi\wdmaud.drv, Description,,%WDM_MIDI%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%*ESS.DeviceDesc%
+HKLM,%MediaCategories%\%ESSGUID.20db%,Name,,%ESSNode.20db%
+HKLM,%MediaCategories%\%ESSGUID.20db%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.PcBeep%,Name,,%ESSPin.PcBeep%
+HKLM,%MediaCategories%\%ESSGUID.PcBeep%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.AuxA%,Name,,%ESSPin.AuxA%
+HKLM,%MediaCategories%\%ESSGUID.AuxA%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.AuxB%,Name,,%ESSPin.AuxB%
+HKLM,%MediaCategories%\%ESSGUID.AuxB%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.Mixer%,Name,,%ESSNode.Mixer%
+HKLM,%MediaCategories%\%ESSGUID.Mixer%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.ES978Play%,Name,,%String.ES978Play%
+HKLM,%MediaCategories%\%GUID.ES978Play%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.ES978Rec%,Name,,%String.ES978Rec%
+HKLM,%MediaCategories%\%GUID.ES978Rec%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.RemoteAC97%,Name,,%String.RemoteAC97%
+HKLM,%MediaCategories%\%GUID.RemoteAC97%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.Aux%,Name,,%String.Aux%
+HKLM,%MediaCategories%\%GUID.Aux%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.AuxVol%,Name,,%String.AuxVol%
+HKLM,%MediaCategories%\%GUID.AuxVol%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.AuxMute%,Name,,%String.AuxMute%
+HKLM,%MediaCategories%\%GUID.AuxMute%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.AuxInVol%,Name,,%String.AuxInVol%
+HKLM,%MediaCategories%\%GUID.AuxInVol%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.AuxInMute%,Name,,%String.AuxInMute%
+HKLM,%MediaCategories%\%GUID.AuxInMute%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.IIS%,Name,,%String.IIS%
+HKLM,%MediaCategories%\%GUID.IIS%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.IISVol%,Name,,%String.IISVol%
+HKLM,%MediaCategories%\%GUID.IISVol%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.IISMute%,Name,,%String.IISMute%
+HKLM,%MediaCategories%\%GUID.IISMute%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.IISInVol%,Name,,%String.IISInVol%
+HKLM,%MediaCategories%\%GUID.IISInVol%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.IISInMute%,Name,,%String.IISInMute%
+HKLM,%MediaCategories%\%GUID.IISInMute%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.HostAudio%,Name,,%String.HostAudio%
+HKLM,%MediaCategories%\%GUID.HostAudio%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.HostVol%,Name,,%String.HostVol%
+HKLM,%MediaCategories%\%GUID.HostVol%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.HostMute%,Name,,%String.HostMute%
+HKLM,%MediaCategories%\%GUID.HostMute%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.Mono%,Name,,%String.Mono%
+HKLM,%MediaCategories%\%GUID.Mono%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.MonoVol%,Name,,%String.MonoVol%
+HKLM,%MediaCategories%\%GUID.MonoVol%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.MonoMute%,Name,,%String.MonoMute%
+HKLM,%MediaCategories%\%GUID.MonoMute%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.Phone%,Name,,%String.Phone%
+HKLM,%MediaCategories%\%GUID.Phone%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.PhoneVol%,Name,,%String.PhoneVol%
+HKLM,%MediaCategories%\%GUID.PhoneVol%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.PhoneMute%,Name,,%String.PhoneMute%
+HKLM,%MediaCategories%\%GUID.PhoneMute%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.Video%,Name,,%String.Video%
+HKLM,%MediaCategories%\%GUID.Video%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.VideoVol%,Name,,%String.VideoVol%
+HKLM,%MediaCategories%\%GUID.VideoVol%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.VideoMute%,Name,,%String.VideoMute%
+HKLM,%MediaCategories%\%GUID.VideoMute%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.Headphones%,Name,,%String.Headphones%
+HKLM,%MediaCategories%\%GUID.Headphones%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.HeadphonesVol%,Name,,%String.HeadphonesVol%
+HKLM,%MediaCategories%\%GUID.HeadphonesVol%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.HeadphonesMute%,Name,,%String.HeadphonesMute%
+HKLM,%MediaCategories%\%GUID.HeadphonesMute%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.WaveOut%,Name,,%String.WaveOut%
+HKLM,%MediaCategories%\%GUID.WaveOut%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.WaveOutVol%,Name,,%String.WaveOutVol%
+HKLM,%MediaCategories%\%GUID.WaveOutVol%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.WaveOutMute%,Name,,%String.WaveOutMute%
+HKLM,%MediaCategories%\%GUID.WaveOutMute%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.DockedSpeakers%,Name,,%String.DockedSpeakers%
+HKLM,%MediaCategories%\%GUID.DockedSpeakers%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%GUID.EnableSPDIF%,Name,,%String.EnableSPDIF%
+HKLM,%MediaCategories%\%GUID.EnableSPDIF%,Display,1,00,00,00,00
+HKR,,"BugFix",01,00,00,00,00
+HKR,,"RunTime",01,03,00,00,00
+[SOLO.AddReg]
+HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
+HKR,,Driver,,SOLO.SYS
+HKR,,NTMPDriver,,"SOLO.sys,sbemul.sys"
+HKR,Drivers,SubClasses,,"wave,midi,mixer"
+HKR,Drivers\wave\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\wave\wdmaud.drv, Description,,%*ESS.DeviceDesc%
+HKR,Drivers\midi\wdmaud.drv, Description,,%WDM_MIDI%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%*ESS.DeviceDesc%
+HKLM,%MediaCategories%\%ESSGUID.WaveOut%,Name,,%ESSPin.WaveOut%
+HKLM,%MediaCategories%\%ESSGUID.WaveOut%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.Synth%,Name,,%ESSPin.Synth%
+HKLM,%MediaCategories%\%ESSGUID.Synth%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.Cd%,Name,,%ESSPin.Cd%
+HKLM,%MediaCategories%\%ESSGUID.Cd%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.LineIn%,Name,,%ESSPin.LineIn%
+HKLM,%MediaCategories%\%ESSGUID.LineIn%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.Mic%,Name,,%ESSPin.Mic%
+HKLM,%MediaCategories%\%ESSGUID.Mic%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.AuxB%,Name,,%ESSPin.AuxB%
+HKLM,%MediaCategories%\%ESSGUID.AuxB%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.PCSpeaker%,Name,,%ESSPin.PCSpeaker%
+HKLM,%MediaCategories%\%ESSGUID.PCSpeaker%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.3DEffect%,Name,,%ESSNode.3DEffect%
+HKLM,%MediaCategories%\%ESSGUID.3DEffect%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.RecMon%,Name,,%ESSNode.RecMon%
+HKLM,%MediaCategories%\%ESSGUID.RecMon%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.IISVolume%,Name,,%ESSNode.IISVolume%
+HKLM,%MediaCategories%\%ESSGUID.IISVolume%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.IISMute%,Name,,%ESSNode.IISMute%
+HKLM,%MediaCategories%\%ESSGUID.IISMute%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.IISPin%,Name,,%ESSPin.IISPin%
+HKLM,%MediaCategories%\%ESSGUID.IISPin%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.PhoneVolume%,Name,,%ESSNode.PhoneVolume%
+HKLM,%MediaCategories%\%ESSGUID.PhoneVolume%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.PhoneMute%,Name,,%ESSNode.PhoneMute%
+HKLM,%MediaCategories%\%ESSGUID.PhoneMute%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%ESSGUID.PhonePin%,Name,,%ESSPin.PhonePin%
+HKLM,%MediaCategories%\%ESSGUID.PhonePin%,Display,1,00,00,00,00
+HKR,,"BugFix",01,00,00,00,00
+HKR,,"RunTime",01,07,00,00,00
+HKR,,"MicMute",01,01,00,00,00
+HKR,,"LineInMute",01,01,00,00,00
+HKR,,"WaveoutInMute",01,01,00,00,00
+[ESS.KnownFiles]
+SOLO.SYS.4.10 = safe,backup
+[STUB_DEVICE.NTX86]
+[STUB_DEVICE.NTX86.SERVICES]
+AddService=,0x2
+[MAESTRO.NTX86]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+CopyFiles=MAESTRO.CopyList
+AddReg=MAESTRO.AddReg
+DriverVer=06/08/2000
+[MAESTRO.NTX86.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,ESSMaestro.I.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,ESSMaestro.I.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,ESSMaestro.I.Wave
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Topology%,ESSMaestro.I.Topology
+AddInterface=%KSCATEGORY_TOPOLOGY%,%KSNAME_Topology%,ESSMaestro.I.Topology
+[MAESTRO.NTX86.Services]
+AddService = maestro,   0x00000002,     maestro_Service_Inst
+[SOLO_Device.NTX86]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+CopyFiles=SOLO.CopyList
+AddReg=SOLO.AddReg
+DriverVer=06/08/2000
+[SOLO_Device.NTX86.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,ESSSolo.I.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,ESSSolo.I.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,ESSSolo.I.Wave
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Topology%,ESSSolo.I.Topology
+AddInterface=%KSCATEGORY_TOPOLOGY%,%KSNAME_Topology%,ESSSolo.I.Topology
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_UART%,ESSSolo.I.UART
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_UART%,ESSSolo.I.UART
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_UART%,ESSSolo.I.UART
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_FMSynth%,ESSSolo.I.FMSynth
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_FMSynth%,ESSSolo.I.FMSynth
+[SOLO_Device.NTX86.Services]
+AddService = solo,      0x00000002,     solo_Service_Inst
+[maestro_Service_Inst]
+DisplayName    = %maestro.SvcDesc%
+ServiceType    = 1                  
+StartType      = 3                  
+ErrorControl   = 1                  
+ServiceBinary  = %10%\system32\drivers\maestro.sys
+[solo_Service_Inst]
+DisplayName    = %solo.SvcDesc%
+ServiceType    = 1                  
+StartType      = 3                  
+ErrorControl   = 1                  
+ServiceBinary  = %10%\system32\drivers\solo.sys
+[Strings]
+MSFT="Microsoft"
+MFClassName="Multi-function adapters"
+ESSMfgName="ESS Technology, Inc."
+*ESS.DeviceDesc="ESS AudioDrive (WDM)"
+ESSMaestro.Wave.szPname="ESS Maestro"
+ESSMaestro.Topology.szPname="ESS Maestro"
+ESSMaestro.Synth.szPname="ESS Maestro"
+ESSMaestro.UART.szPname="ESS Maestro MPU-401"
+ESSMaestro.FMSynth.szPname="ESS Maestro FM Synthesizer"
+ESSMaestro.MSynth.szPname="Maestro DLS Synthesizer"
+ESSSolo.Wave.szPname="ESS Solo"
+ESSSolo.Topology.szPname="ESS Solo"
+ESSSolo.Synth.szPname="ESS Solo"
+ESSSolo.UART.szPname="ESS Solo MPU-401"
+ESSSolo.FMSynth.szPname="ESS Solo FM Synthesizer"
+Maestro1.DeviceDesc="ESS Maestro1 PCI AudioDrive (WDM)"
+Maestro2.DeviceDesc="ESS Maestro2 PCI AudioDrive (WDM)"
+Maestro2E.DeviceDesc="ESS Maestro2E PCI AudioDrive (WDM)"
+Maestro_T.DeviceDesc="ESS Maestro PCI for Toshiba Laptop (WDM)"
+MaestroSB.DeviceDesc="ESS MaestroX Sound Blaster Compatible (WDM)"
+Solo1.DeviceDesc="ESS Solo1 PCI AudioDrive (WDM)"
+GUID.PcBeep             ="{9DBBDD22-5CF6-11d1-88B4-00C09F002B8F}"
+String.PcBeep           ="Pc Beep"
+GUID.AuxA               ="{9DBBDD23-5CF6-11d1-88B4-00C09F002B8F}"
+String.AuxA             ="Aux A"
+GUID.AuxB               ="{9DBBDD24-5CF6-11d1-88B4-00C09F002B8F}"
+String.AuxB             ="Aux B"
+GUID.20db               ="{9DBBDD21-5CF6-11d1-88B4-00c09F002B8F}"
+String.20db             ="+20dB Gain"
+GUID.Mixer              ="{9DBBDD25-5CF6-11d1-88B4-00C09F002B8F}"
+String.Mixer            ="Mixer"
+GUID.ES978Play          ="{B6755560-26D8-11d2-9265-DABF9A2C015A}"
+String.ES978Play        ="ES978 Playback"
+GUID.ES978Rec           ="{B6755561-26D8-11d2-9265-DABF9A2C015A}"
+String.ES978Rec         ="ES978 Recording"
+GUID.RemoteAC97         ="{B6755562-26D8-11d2-9265-DABF9A2C015A}"
+String.RemoteAC97       ="Remote AC97"
+GUID.Aux                ="{B6755563-26D8-11d2-9265-DABF9A2C015A}"
+String.Aux              ="Aux"
+GUID.AuxVol             ="{B6755564-26D8-11d2-9265-DABF9A2C015A}"
+String.AuxVol           ="Aux Volume"
+GUID.AuxMute            ="{B6755565-26D8-11d2-9265-DABF9A2C015A}"
+String.AuxMute          ="Aux Mute"
+GUID.AuxInVol           ="{B6755566-26D8-11d2-9265-DABF9A2C015A}"
+String.AuxInVol         ="Aux In Vol"
+GUID.AuxInMute          ="{B6755567-26D8-11d2-9265-DABF9A2C015A}"
+String.AuxInMute        ="Aux In Mute"
+GUID.IIS                ="{B6755568-26D8-11d2-9265-DABF9A2C015A}"
+String.IIS              ="IIS"
+GUID.IISVol             ="{B6755569-26D8-11d2-9265-DABF9A2C015A}"
+String.IISVol           ="IIS Volume"
+GUID.IISMute            ="{B675556A-26D8-11d2-9265-DABF9A2C015A}"
+String.IISMute          ="IIS Mute"
+GUID.IISInVol           ="{B675556B-26D8-11d2-9265-DABF9A2C015A}"
+String.IISInVol         ="IIS In Volume"
+GUID.IISInMute          ="{B675556C-26D8-11d2-9265-DABF9A2C015A}"
+String.IISInMute        ="IIS In Mute"
+GUID.HostAudio          ="{B675556D-26D8-11d2-9265-DABF9A2C015A}"
+String.HostAudio        ="Host Audio"
+GUID.HostVol            ="{B675556E-26D8-11d2-9265-DABF9A2C015A}"
+String.HostVol          ="Host Audio Vol"
+GUID.HostMute           ="{B675556F-26D8-11d2-9265-DABF9A2C015A}"
+String.HostMute         ="Host Audio Mute"
+GUID.Mono               ="{B6755570-26D8-11d2-9265-DABF9A2C015A}"
+String.Mono             ="Mono"
+GUID.MonoVol            ="{B6755571-26D8-11d2-9265-DABF9A2C015A}"
+String.MonoVol          ="Mono Volume"
+GUID.MonoMute           ="{B6755572-26D8-11d2-9265-DABF9A2C015A}"
+String.MonoMute         ="Mono Mute"
+GUID.Phone              ="{B6755573-26D8-11d2-9265-DABF9A2C015A}"
+String.Phone            ="Phone"
+GUID.PhoneVol           ="{B6755574-26D8-11d2-9265-DABF9A2C015A}"
+String.PhoneVol         ="Phone Volume"
+GUID.PhoneMute          ="{B6755575-26D8-11d2-9265-DABF9A2C015A}"
+String.PhoneMute        ="Phone Mute"
+GUID.Video              ="{B6755576-26D8-11d2-9265-DABF9A2C015A}"
+String.Video            ="Video"
+GUID.VideoVol           ="{B6755577-26D8-11d2-9265-DABF9A2C015A}"
+String.VideoVol         ="Video Volume"
+GUID.VideoMute          ="{B6755578-26D8-11d2-9265-DABF9A2C015A}"
+String.VideoMute        ="Video Mute"
+GUID.Headphones         ="{B6755579-26D8-11d2-9265-DABF9A2C015A}"
+String.Headphones       ="Headphones"
+GUID.HeadphonesVol      ="{B675557A-26D8-11d2-9265-DABF9A2C015A}"
+String.HeadphonesVol    ="Headphones Vol"
+GUID.HeadphonesMute     ="{B675557B-26D8-11d2-9265-DABF9A2C015A}"
+String.HeadphonesMute   ="Headphones Mute"
+GUID.WaveOut            ="{B675557C-26D8-11d2-9265-DABF9A2C015A}"
+String.WaveOut          ="Wave Out"
+GUID.WaveOutVol         ="{B675557D-26D8-11d2-9265-DABF9A2C015A}"
+String.WaveOutVol       ="Wave Out Vol"
+GUID.WaveOutMute        ="{B675557E-26D8-11d2-9265-DABF9A2C015A}"
+String.WaveOutMute      ="Wave Out Mute"
+GUID.DockedSpeakers     ="{B675557F-26D8-11d2-9265-DABF9A2C015A}"
+String.DockedSpeakers   ="Docked Speakers"
+GUID.EnableSPDIF        ="{B6755580-26D8-11d2-9265-DABF9A2C015A}"
+String.EnableSPDIF      ="Enable SPDIF"
+ESSGUID.WaveOut   ="{D6C86C60-51D8-11d1-A482-006097C79D21}"
+ESSGUID.Synth     ="{D6C86C61-51D8-11d1-A482-006097C79D21}"
+ESSGUID.Cd        ="{D6C86C62-51D8-11d1-A482-006097C79D21}"
+ESSGUID.LineIn    ="{D6C86C63-51D8-11d1-A482-006097C79D21}"
+ESSGUID.Mic       ="{D6C86C64-51D8-11d1-A482-006097C79D21}"
+ESSGUID.PCSpeaker ="{D6C86C66-51D8-11d1-A482-006097C79D21}"
+ESSGUID.3DEffect  ="{D6C86C67-51D8-11d1-A482-006097C79D21}"
+ESSGUID.RecMon    ="{D6C86C68-51D8-11d1-A482-006097C79D21}"
+ESSGUID.20db      ="{9DBBDD21-5Cf6-11d1-88B4-00c09F002B8F}"
+ESSGUID.PcBeep    ="{9DBBDD22-5Cf6-11d1-88B4-00c09F002B8F}"
+ESSGUID.AuxA      ="{9DBBDD23-5Cf6-11d1-88B4-00c09F002B8F}"
+ESSGUID.AuxB      ="{9DBBDD24-5Cf6-11d1-88B4-00c09F002B8F}"
+ESSGUID.Mixer     ="{9DBBDD25-5Cf6-11d1-88B4-00c09F002B8F}"
+ESSGUID.IISVolume ="{4AABCD47-FB00-11d1-9B43-006097C79D21}"
+ESSGUID.IISMute   ="{4AABCD48-FB00-11d1-9B43-006097C79D21}"
+ESSGUID.IISPin    ="{4AABCD41-FB00-11d1-9B43-006097C79D21}"
+ESSGUID.PhoneVolume = "{7DCEDC62-0F43-11D2-905C-A4841B262922}"
+ESSGUID.PhoneMute   = "{7DCEDC61-0F43-11D2-905C-A4841B262922}"
+ESSGUID.PhonePin    = "{7DCEDC60-0F43-11D2-905C-A4841B262922}"
+ESSPin.WaveOut    ="WaveOut"
+ESSPin.Synth      ="Synthesizer"
+ESSPin.Cd         ="CD"
+ESSPin.LineIn     ="Line In"
+ESSPin.Mic        ="Microphone"
+ESSPin.PCSpeaker  ="PC Speaker"
+ESSNode.3DEffect  ="3D Effect Enable"
+ESSNode.RecMon    ="Record Monitor"
+ESSNode.20db      ="+20dB Gain"
+ESSPin.PcBeep     ="Pc Beep"
+ESSPin.AuxA       ="Aux A"
+ESSPin.AuxB       ="Aux B"
+ESSNode.Mixer     ="Mixer"
+ESSPin.IISPin     ="IIS"
+ESSNode.IISVolume ="IIS Volume"
+ESSNode.IISMute   ="IIS Mute"
+ESSPin.PhonePin     ="Phone"
+ESSNode.PhoneVolume ="Phone Volume"
+ESSNode.PhoneMute   ="Phone Mute"
+MediaCategories="SYSTEM\CurrentControlSet\Control\MediaCategories"
+WDM_MIDI="WDM-based Device"
+Proxy.CLSID="{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+KSCATEGORY_AUDIO="{6994AD04-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_RENDER="{65E8773E-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_CAPTURE="{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_TOPOLOGY="{DDA54A40-1E4C-11D1-A050-405705C10000}"
+KSNAME_Wave="Wave"
+KSNAME_UART="UART"
+KSNAME_MSYNTH="MaestroSynth"
+KSNAME_FMSynth="FMSynth"
+KSNAME_Topology="Topology"
+KSNAME_Wavetable="Wavetable"
+maestro.SvcDesc = "ESS Maestro Audio Driver (WDM)"
+solo.SvcDesc = "ESS Solo Audio Driver (WDM)"

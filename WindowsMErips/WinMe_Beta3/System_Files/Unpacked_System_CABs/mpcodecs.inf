@@ -1,0 +1,136 @@
+[Version]
+Signature="$Chicago$"
+SetupClass = BASE
+LayoutFile=LAYOUT.INF, layout1.inf, layout2.inf
+[BaseWinOptions]
+Install.SP
+[Install.SP]
+AddReg=AddReg.Pncodec,AddReg.Pnfilter,AddReg.VdoWave,AddReg.lhacm,AddReg.l3codecx,AddReg.vivog723,AddReg.vivoh263,AddReg.RegDLLs,AddReg.VdoWave.95
+UpdateInis=Inis.Install.Codecs
+DelReg=DelReg.Vox
+CopyFiles=WMPlayerCopy.Codecs,WMPlayerCopy.Core,WMPlayerCopy.INF
+[DefaultInstall]
+AddReg=AddReg.Pncodec,AddReg.Pnfilter,AddReg.VdoWave,AddReg.lhacm,AddReg.l3codecx,AddReg.vivog723,AddReg.vivoh263,AddReg.RegDLLs,AddReg.VdoWave.95
+UpdateInis=Inis.Install.Codecs
+DelReg=DelReg.Vox
+CopyFiles=WMPlayerCopy.Codecs,WMPlayerCopy.Core,WMPlayerCopy.INF
+[DefaultInstall.NT]
+AddReg=AddReg.Tiger,AddReg.Pncodec,AddReg.Pnfilter,AddReg.VdoWave,AddReg.lhacm,AddReg.l3codecx,AddReg.vivog723,AddReg.vivoh263,AddReg.DuckTM
+DelReg=DelReg.Vox
+[UndoIn.Uninstall]
+regsvr32 /s /u """%11%\acelpdec.ax"""
+regsvr32 /s /u """%11%\mpg4ds32.ax"""
+regsvr32 /s /u """%11%\voxmsdec.ax"""
+regsvr32 /s /u """%11%\voxmvdec.ax"""
+regsvr32 /s /u """%11%\l3codecx.ax"""
+regsvr32 /s /u """%11%\clramd.ax"""
+regsvr32 /s /u """%11%\tm20dec.ax"""
+regsvr32 /s /u """%11%\vvaudflt.ax"""
+regsvr32 /s /u """%11%\vvvidflt.ax"""
+regsvr32 /s /u """%24%\%Program_Files%\%MPDir%\qnspro.dll"""
+regsvr32 /s /u """%11%\LMRTREND.dll"""
+regsvr32 /s /u """%11%\msadds32.ax""" 
+[DestinationDirs]
+WMPlayerCopy.Core   =30800
+WMPlayerCopy.Tiger  =30800
+WMPlayerCopy.Codecs =11
+WMPlayerCopy.INF    =17
+[WMPlayerCopy.Codecs]
+acelpdec.ax,,,97
+l3codecx.ax,,,97
+lhacm.acm,,,97
+mpg4ds32.ax,,,97
+msadds32.ax,,,97
+clramd.ax,,,97
+clrviddc.dll,,,97
+vdowave.drv,,,97 
+vdodec32.dll,,,97 
+decvw_32.dll,,,97 
+vvaudflt.ax,,,97
+vvvidflt.ax,,,97
+voxmsdec.ax,,,97
+msms001.vwp,,,97
+voxmvdec.ax,,,97
+mvoiced.vwp,,,97
+lmrt.dll,,,97
+lmrtrend.dll,,,97
+[WMPlayerCopy.Duck]
+tm20dec.ax,,,97
+[WMPlayerCopy.Core]
+[WMPlayerCopy.Tiger]
+qnspro.dll,,,97
+[WMPlayerCopy.INF]
+mpcodecs.inf,,,97
+[Inis.Install.Codecs]
+system.ini, drivers32,, "msacm.lhacm=lhacm.acm" 
+system.ini, drivers32,, "VIDC.VDOM=vdowave.drv" 
+system.ini,drivers32,"msacm.voxacm=*"
+system.ini,drivers32,"msacm.voxacm150=*"
+[AddReg.VdoWave.95] 
+HKLM, "SYSTEM\CurrentControlSet\Control\MediaResources\icm\VIDC.VDOM", "Driver",, "vdowave.drv" 
+HKLM, "SYSTEM\CurrentControlSet\Control\MediaResources\icm\VIDC.VDOM", "FriendlyName",, "VDOnet VDOWave Video Codec" 
+HKLM, "SYSTEM\CurrentControlSet\Control\MediaResources\icm\VIDC.VDOM", "Description",, "VDOnet VDOWave Video Codec" 
+[AddReg.RegDLLs]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","WM_CodecReg_1",2,"%11%\regsvr32 /s """%11%\acelpdec.ax""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","WM_CodecReg_2",2,"%11%\regsvr32 /s """%11%\mpg4ds32.ax""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","WM_CodecReg_3",2,"%11%\regsvr32 /s """%11%\voxmsdec.ax""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","WM_CodecReg_4",2,"%11%\regsvr32 /s """%11%\voxmvdec.ax""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","WM_CodecReg_5",2,"%11%\regsvr32 /s """%11%\l3codecx.ax""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","WM_CodecReg_6",2,"%11%\regsvr32 /s """%11%\clramd.ax""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","WM_CodecReg_7",2,"%11%\regsvr32 /s """%11%\tm20dec.ax""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","WM_CodecReg_8",2,"%11%\regsvr32 /s """%11%\vvaudflt.ax""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","WM_CodecReg_9",2,"%11%\regsvr32 /s """%11%\vvvidflt.ax""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","WM_CodecReg_10",2,"%11%\regsvr32 /s """%11%\msadds32.ax""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","WM_TigerReg_1",2,"%11%\regsvr32 /s """%24%\%Program_Files%\%MPDir%\qnspro.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","WM_LMRTReg_1",2,"%11%\regsvr32 /s """%11%\LMRT.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","WM_LMRTReg_2",2,"%11%\regsvr32 /s """%11%\LMRTREND.dll""""
+[AddReg.Tiger]
+HKCR,"NSM","Source Filter",,"%TIGER_GUID%"
+HKLM,"%KEY_MEDIA_PLAYER%","TigerDir","","%24%\%Program_Files%\%MPDir%"
+HKCR,"nsm",,,"URL: NSM Protocol"
+HKCR,"nsm","URL Protocol"
+HKCR,"nsm\shell\open\command",,0,"""%24%\%Program_Files%\%MPDir%\%MPLAYER2_APPNAME%"" ""%L"""
+HKCR,"NSM","Animation",,"dxmasf.dll,150"
+[AddReg.PNCodec]
+[AddReg.Pnfilter]
+[DelReg.VOX]
+HKLM, "Software\Microsoft\Windows NT\CurrentVersion\Drivers32","msacm.voxacm"
+HKLM, "Software\Microsoft\Windows NT\CurrentVersion\Drivers32","msacm.voxacm150"
+HKLM, "SOFTWARE\Debug\voxdcmp2.ax"
+HKLM, "SOFTWARE\Debug\voxcmp2.ax"
+HKLM, "SOFTWARE\Debug\voxsrc2.ax"
+HKLM, "SOFTWARE\Debug\voxdcmp.ax"
+HKLM, "SOFTWARE\Debug\voxcmp.ax"
+HKLM, "SOFTWARE\Debug\voxsrc.ax"
+HKCR, "CLSID\{73F7A062-8829-11D1-B550-006097242D8D}"
+HKCR, "CLSID\{73F7A063-8829-11D1-B550-006097242D8D}"
+[AddReg.VDOWave]
+[AddReg.lhacm]
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32","msacm.lhacm",,"lhacm.acm"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\drivers.desc","lhacm.acm",,"Lernout And Hauspie Codecs"
+[AddReg.l3codecx]
+[AddReg.vivog723]
+HKCR, "CLSID\{00000111-0000-0010-8000-00AA00389B71}","VerMS" ,3, 00, 00, 03, 00
+HKCR, "CLSID\{00000111-0000-0010-8000-00AA00389B71}","VerLS" ,3, 00, 00, 00, 00
+[AddReg.vivoh263]
+[AddReg.DuckTM]
+[Strings]
+KEY_NETSHOW             = "Software\Microsoft\NetShow\Player"
+NETSHOW_APPNAME         = "mplayer2.exe"
+TIGER_GUID              = "{65B28ABC-DE95-11D0-B605-00A0C92B5010}"
+TIGER_LANGUAGE          = "EN"
+TIGER_VERSION           = "3,0,0,2700"
+PN_GUID                 = "{CFCDAA03-8BE4-11CF-B84B-0020AFBBCCFA}"
+PN_LANGUAGE             = "EN"
+PN_VERSION              = "4,0,20,155"
+PN_DISPLAYNAME_LOC      = "Media Player support for RealAudio and RealVideo version 4 and earlier files"
+PNCodec_Desc = "Media Player support for RealAudio and RealVideo version 4 and earlier codecs"
+KEY_DIRECTSHOW          = "Software\Microsoft\DirectShow"
+FILE_RM                 = "RealMedia file"
+TYPE_RM                 = "*.ra;*.rm;*.ram;*.rmm"
+PNF_GUID                = "{32CB4536-2EB2-11d1-BD46-00C04FB6B4CA}"
+PNFilter_Desc = "Media Player support for RealAudio and RealVideo version 4 and earlier files"
+MPDir		 = "Windows Media Player"
+MPLAYER2_APPNAME	    = "MPlayer2.exe"
+Program_Files       = "Program Files"
+KEY_MEDIA_PLAYER = "Software\Microsoft\MediaPlayer"

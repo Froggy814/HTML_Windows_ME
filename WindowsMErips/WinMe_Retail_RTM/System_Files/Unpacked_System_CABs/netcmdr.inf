@@ -1,0 +1,50 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Signature=$CHICAGO$
+Class=MultiFunction
+Provider=%DMM%
+DriverVer=06/08/2000
+[Manufacturer]
+%DMM%   =       NetCmdrMf
+[NetCmdrMf]
+%NetCmdrDesc%  =        NetCmdrMf.Install, *DMM1280
+[NetCmdrMf.Install]
+AddReg=NetCmdrMf.AddReg.HKR, NetCmdrMf.AddReg.Caps, NetCmdrMf.AddReg.AutoRun
+DriverVer=06/08/2000
+[NetCmdrMf.Install.HW]
+AddReg=NetCmdrMf.AddReg.HW
+[NetCmdrMf.AddReg.HW]
+HKR,Child0000,HardwareID,,NetCmdrPlatfmID                       
+HKR,Child0000,ResourceMap,1,00,01
+HKR,Child0001,HardwareID,,NetCmdrWandisID                       
+HKR,Child0001,ResourceMap,1,00,01
+[NetCmdrMf.AddReg.HKR]
+HKR,,DevLoader,,*CONFIGMG
+HKR,,Enumerator,,*CONFIGMG
+HKR,,CMDrivFlags,1,03,00,00,00
+HKR,,NetCmdrID,,%NetCmdrID%
+[NetCmdrMf.AddReg.Caps]
+HKLM,%NetCmdrKey%\Capabilities,MaxPhoneNumbers,,"2"
+HKLM,%NetCmdrKey%\Capabilities\RingPatterns\1,Cadence,,"2000,4000"
+HKLM,%NetCmdrKey%\Capabilities\RingPatterns\2,Cadence,,"800,400,800,4000"
+HKLM,%NetCmdrKey%\Capabilities\RingPatterns\3,Cadence,,"400,200,400,200,800,4000"
+HKLM,%NetCmdrKey%\Capabilities\RingPatterns\4,Cadence,,"200,200,800,200,200,4400"
+HKLM,%NetCmdrKey%\Capabilities\SwitchTypes\1,Code,,"0"
+HKLM,%NetCmdrKey%\Capabilities\SwitchTypes\1,Name,,"Unknown"
+HKLM,%NetCmdrKey%\Capabilities\SwitchTypes\2,Code,,"2"
+HKLM,%NetCmdrKey%\Capabilities\SwitchTypes\2,Name,,"AT&T 5-ESS (Custom)"
+HKLM,%NetCmdrKey%\Capabilities\SwitchTypes\3,Code,,"4"
+HKLM,%NetCmdrKey%\Capabilities\SwitchTypes\3,Name,,"AT&T 5-ESS (National ISDN-1)"
+HKLM,%NetCmdrKey%\Capabilities\SwitchTypes\4,Code,,"8"
+HKLM,%NetCmdrKey%\Capabilities\SwitchTypes\4,Name,,"Northern Telecom DMS-100 (Custom)"
+HKLM,%NetCmdrKey%\Capabilities\SwitchTypes\5,Code,,"4"
+HKLM,%NetCmdrKey%\Capabilities\SwitchTypes\5,Name,,"Northern Telecom DMS-100 (National ISDN-1)"
+HKLM,%NetCmdrKey%\Capabilities\SwitchTypes\6,Code,,"4"
+HKLM,%NetCmdrKey%\Capabilities\SwitchTypes\6,Name,,"Siemens (National ISDN-1)"
+[NetCmdrMf.AddReg.AutoRun]
+[DestinationDirs]
+DefaultDestDir=11
+[Strings]
+DMM                     =       "Diamond Multimedia"
+NetCmdrDesc     =       "NetCommander ISDN (Parent Device)"
+NetCmdrKey  =  "SOFTWARE\Diamond Multimedia\NetCommander"

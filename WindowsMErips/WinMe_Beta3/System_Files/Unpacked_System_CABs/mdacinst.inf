@@ -1,0 +1,220 @@
+[Version]
+signature="$CHICAGO$"
+SetupClass=BASE
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+[BaseWinOptions]
+MDAC_Install
+[MDAC_Install]
+CopyFiles=ADODir, MSADCDir, OLEDBDir, SystemDir, WinDir, InfDir, HelpDir, DAODir
+AddReg=System.Ren.Reg, Ado.Ren.Reg, MDAC.Reg, ADODir.Reg, MSADCDir.Reg, OLEDBDir.Reg, SystemDir.Reg, DAODir.Reg, RenameAppDir
+[DestinationDirs]
+ADODir          =28730,System\%DefaultADO%
+MSADCDir        =28730,System\%DefaultADC%
+OLEDBDir        =28730,System\%DefaultOLEDB%
+DAODir		=28740,%DefaultDAO%
+SystemDir       =11
+WinDir          =10
+SystemDir.Ren   =11
+InfDir          =17
+HelpDir         =18
+[System.Ren.Reg]
+HKLM,%RENAME%\MDAC_Rename_Sys,,,"%11%"
+HKLM,%RENAME%\MDAC_Rename_Sys,"msjetol1.dll",,"msjetoledb40.dll"
+[Ado.Ren.Reg]
+HKLM,%RENAME%\MDAC_Rename_Ado,,,"%28730%\System\%DefaultADO%"
+HKLM,%RENAME%\MDAC_Rename_Ado,"mdacrdme.htm",,"MDACReadMe.htm"
+[DAODir]
+dao360.dll
+[ADODir]
+msader15.dll
+msado15.dll
+msador15.dll
+msadrh15.dll
+msadomd.dll
+msadox.dll
+adojavas.inc
+adovbs.inc
+adoapt15.reg
+adofre15.reg
+makapt15.bat
+makfre15.bat
+msjro.dll
+msado20.tlb
+msado21.tlb
+mdacrdme.htm
+[MSADCDir]
+msadce.dll
+msadcer.dll
+msadcf.dll
+msadcfr.dll
+msadco.dll
+msadcor.dll
+msadcs.dll
+msadds.dll
+msaddsr.dll
+msdaprst.dll
+msdaprsr.dll
+msdarem.dll
+msdaremr.dll
+msdfmap.dll
+handler.reg
+handsafe.reg
+handunsf.reg
+adcjavas.inc
+adcvbs.inc
+[OLEDBDir]
+msdaps.dll
+msxactps.dll
+oledb32.dll
+oledb32x.dll
+oledb32r.dll
+msdadc.dll
+msdaenum.dll
+msdaer.dll
+msdatt.dll
+msdatl2.dll
+msdasql.dll
+msdasqlr.dll
+msdasc.dll
+msdaosp.dll
+msdaora.dll
+sqloledb.dll
+sqlsoldb.hlp
+msdaurl.dll
+oledbjvs.inc
+oledbvbs.inc
+[HelpDir]
+drvvfp.chm
+msdasc.chm
+msorcl32.chm
+odbcinst.chm
+odbcjet.chm
+[SystemDir]
+mswstr10.dll
+odbcji32.dll
+odbcjt32.dll
+oddbse32.dll
+odexl32.dll
+odpdx32.dll
+odtext32.dll
+odfox32.dll
+msjtes40.dll
+vbajet32.dll
+expsrv.dll
+msjet40.dll
+msjint40.dll
+msjter40.dll
+mswdat10.dll
+msrd3x40.dll
+msrd2x40.dll
+msrepl40.dll
+msexcl40.dll
+msexch40.dll
+msltus40.dll
+mspbde40.dll
+mstext40.dll
+msxbde40.dll
+msjetol1.dll
+odbc32.dll
+odbccp32.dll
+odbcint.dll
+odbccr32.dll
+odbccu32.dll
+odbcad32.exe
+ds16gt.dll
+odbc16gt.dll
+ds32gt.dll
+odbc32gt.dll
+odbccp32.cpl
+odbctrac.dll
+odbcconf.exe
+odbcconf.rsp
+mscpxl32.dll
+12520850.cpx
+12520437.cpx
+msorcl32.dll
+msdatsrc.tlb
+dbmsrpcn.dll
+dbmsspxn.dll
+dbnmpntw.dll
+dbmssocn.dll
+instcat.sql
+dbmsshrn.dll
+dbmsvinn.dll
+sqlsrv32.dll
+odbcbcp.dll
+sqlsodbc.hlp
+cliconfg.exe
+cliconfg.dll
+cliconf.hlp
+vfpodbc.dll
+mtxdm.dll
+mtxoci.dll
+sqlwoa.dll
+sqlstr.dll
+sqlwid.dll
+msdart32.dll
+odbcconf.dll
+[WinDir]
+msdfmap.ini,,16
+[InfDir]
+mdacinst.inf
+[MDAC.Reg]
+HKLM,"%KEY_RUNONCE%","MDAC_InstODBCDrivers",0x00000000,"%11%\odbcconf @%11%\odbcconf.rsp"
+[ADODir.Reg]
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_7",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultADO%\msado15.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_14",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultADO%\msador15.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_21",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultADO%\msadrh15.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_28",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultADO%\msadomd.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_35",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultADO%\msadox.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_105",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultADO%\msjro.dll"""
+[MSADCDir.Reg]
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_623",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultADC%\msadce.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_637",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultADC%\msadcf.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_651",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultADC%\msadco.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_672",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultADC%\msadds.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_686",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultADC%\msdaprst.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_700",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultADC%\msdarem.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_721",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultADC%\msdfmap.dll"""
+[OLEDBDir.Reg]
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_455",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultOLEDB%\msdaps.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_462",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultOLEDB%\msxactps.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_469",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultOLEDB%\oledb32.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_476",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultOLEDB%\oledb32x.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_497",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultOLEDB%\msdaenum.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_511",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultOLEDB%\msdatt.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_525",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultOLEDB%\msdasql.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_574",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultOLEDB%\msdaosp.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_581",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultOLEDB%\msdaora.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_826",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultOLEDB%\sqloledb.dll"""
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_830",0,"%11%\regsvr32.exe /s ""%28730%\System\%DefaultOLEDB%\msdaurl.dll"""
+[SystemDir.Reg]
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_196",0,"%11%\regsvr32.exe /s %11%\msjtes40.dll"
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_217",0,"%11%\regsvr32.exe /s %11%\msjet40.dll"
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_245",0,"%11%\regsvr32.exe /s %11%\msrd3x40.dll"
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_252",0,"%11%\regsvr32.exe /s %11%\msrd2x40.dll"
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_280",0,"%11%\regsvr32.exe /s %11%\msexcl40.dll"
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_287",0,"%11%\regsvr32.exe /s %11%\msexch40.dll"
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_294",0,"%11%\regsvr32.exe /s %11%\msltus40.dll"
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_301",0,"%11%\regsvr32.exe /s %11%\mspbde40.dll"
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_308",0,"%11%\regsvr32.exe /s %11%\mstext40.dll"
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_315",0,"%11%\regsvr32.exe /s %11%\msxbde40.dll"
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_322",0,"%11%\regsvr32.exe /s %11%\msjetoledb40.dll"
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_323",0,"%11%\regsvr32.exe /s %11%\msorcl32.dll"
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_325",0,"%11%\regsvr32.exe /s %11%\msdart32.dll"
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_330",0,"%11%\regsvr32.exe /s %11%\odbcconf.dll"
+[DAODir.Reg]
+HKLM,"%KEY_RUNONCE%","RegSvr_MDAC_900",0,"%11%\regsvr32.exe /s ""%28740%\%DefaultDAO%\dao360.dll"""
+[RenameAppDir]
+HKLM,"%RENAME%\DefaultOLEDB",,,"%28730%\System"
+HKLM,"%RENAME%\DefaultOLEDB","%DefaultOLEDB%",,"$!$!DATA.IE5"
+HKLM,"%RENAME%\DefaultOLEDB","$!$!DATA.IE5",,"%LDefaultOLEDB%"
+[Strings]
+FULLINSTALLVER="2.50.4403.12"
+KEY_RUNONCE   ="Software\Microsoft\Windows\CurrentVersion\RunOnce"
+RENAME        ="Software\Microsoft\Windows\CurrentVersion\RenameFiles"
+DefaultADO    ="ado"
+DefaultADC    ="msadc"
+DefaultOLEDB  ="oledb~1"
+LDefaultOLEDB ="ole db"
+DefaultDAO    ="DAO"

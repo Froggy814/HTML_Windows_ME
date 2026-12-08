@@ -1,0 +1,73 @@
+[Version]
+Signature="$Chicago$"
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+[BaseWinOptions]
+InstallWMFSDK
+[InstallWMFSDK] 
+RequiredEngine=setupapi
+CopyFiles   =WMPCopy.System, WMCopy.WinDir, CopyINF
+AddReg=DelayReg.OCX,Reg.Codecs
+[DelayReg.OCX]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMFSDK_Install_1",, "%11%\regsvr32 /s """%11%\wmstream.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMFSDK_Install_2",, "%11%\regsvr32 /s """%11%\wmnetmgr.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMFSDK_Install_4",, "%11%\regsvr32 /s """%11%\wmvdmod.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMFSDK_Install_5",, "%11%\regsvr32 /s """%11%\wmvdmoe.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMFSDK_Install_6",, "%11%\regsvr32 /s """%11%\wmadmod.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMFSDK_Install_7",, "%11%\regsvr32 /s """%11%\wmadmoe.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMFSDK_Install_8",, "%11%\regsvr32 /s """%11%\mpg4dmod.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMFSDK_Install_9",, "%11%\regsvr32 /s """%11%\wmsdmod.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMFSDK_Install_10",, "%11%\regsvr32 /s """%11%\wmsdmoe.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMFSDK_Install_11",, "%11%\regsvr32 /s """%11%\wmidx.ocx""""
+[DefaultInstall.NT]
+CopyFiles   =WMPCopy.System, WMCopy.WinDir, CopyINF
+RegisterOCXs=WMPOCX.Register
+AddReg=AddReg.Uninst,Reg.Codecs
+[Uninstall]
+RequiredEngine=setupapi
+DelFiles   =WMPCopy.System, WMCopy.WinDir
+UnRegisterOCXs=WMPOCX.Register
+[Reg.Codecs]
+HKCR, "Windows Media\WMSDK\AudioEncode", "353",,""
+HKCR, "Windows Media\WMSDK\AudioEncode", "304",,""
+HKCR, "Windows Media\WMSDK\VideoEncode", "MP43",,""
+HKCR, "Windows Media\WMSDK\VideoEncode", "MP4S",,""
+HKCR, "Windows Media\WMSDK\VideoEncode", "WMV1",,""
+HKCR, "Windows Media\WMSDK\VideoEncode", "MSS1",,""
+[AddReg.Uninst]
+[DestinationDirs]
+WMPCopy.System=11
+WMCopy.WinDir = 25
+CopyINF=17
+[WMPOCX.Register]
+"%11%\wmstream.dll"
+"%11%\wmnetmgr.dll"
+"%11%\wmidx.ocx"
+"%11%\wmadmoe.dll"
+"%11%\wmadmod.dll"
+"%11%\wmsdmoe.dll"
+"%11%\wmsdmod.dll"
+"%11%\wmvdmoe.dll"
+"%11%\wmvdmod.dll"
+"%11%\mpg4dmod.dll"
+[CopyINF]
+wmfsdk.inf
+[WMCopy.WinDir]
+wmsysprf.prx
+[WMPCopy.System] 
+wmasf.dll,,,97
+wmvcore.dll,,,97
+wmidx.ocx,,,97
+wmstream.dll,,,97
+wmnetmgr.dll,,,97
+msdmo.dll,,,97
+wmadmoe.dll,,,97
+wmadmod.dll,,,97
+wmsdmoe.dll,,,97
+wmsdmod.dll,,,97
+wmvdmoe.dll,,,97
+wmvdmod.dll,,,97
+mpg4dmod.dll,,,97
+[Strings]
+KEY_NETSHOW =  "Software\Microsoft\NetShow\Player"
+LANGUAGE="EN"

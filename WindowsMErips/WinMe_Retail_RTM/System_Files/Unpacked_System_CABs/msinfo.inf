@@ -1,0 +1,759 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[BaseWinOptions]
+Msinfo.reg
+Msinfo2.reg
+CDM.base
+Sigver.Base
+[Msinfo.reg]
+CopyFiles  =msinfo.cf.inf, MSInfo.copy, MSInfo.sys.copy, Help.CF, Help.Chm.Copy, Help.Win.Copy, Help.Win.Htm, web.help.copy
+AddReg     =MSInfo.register
+DelReg     =MSInfoDel.reg
+UpdateInis =MSInfo.update.ini, support.url.ini
+DelFiles   =setup.inf.del, solstice.delfile, sw.delfile, MSInfo.del, Help.delfile
+PerUserInstall = Msinfo.pui
+[Msinfo2.reg]
+CopyFiles  =bugrep.copy, drwatson.win.copy, online.copy.win, Cabview.copy.dll, hwinfo.copy, HelpDesk.CF
+AddReg     =drwatson.reg, Cabview.add.reg, Hwinfo.reg
+DelReg     =old_hwinfo.reg
+UpdateInis =drwatson.ini
+DelFiles   =drwatson.del.files, Cabview.delete.dll, hwinfo.del
+PerUserInstall = Msinfo2.pui
+[CDM.base]
+CopyFiles  = codedlm.copy.sys, CDM.icon.copy
+[DestinationDirs]
+drwatson.win.copy               =25
+drwatson.del.files              =11
+hwinfo.copy                     =25
+hwinfo.del                      =25
+MSInfo.copy                     =28742,%MSInfo% 
+MSInfo.del                      =28742,%MSInfo%
+MSInfo.sys.copy                 =11
+Msinfo.cf.inf                   =17   
+HelpDesk.CF                     =25
+Help.delfile                    =18   
+Help.CF                         =18   
+Help.Chm.Copy                   =18   
+Help.Win.Copy                   =25
+Help.Win.Htm                    =18,kb
+codedlm.copy.sys                =11
+Online.copy.win                 =25
+Cabview.copy.dll                =11
+Cabview.delete.dll              =11,%Cabview_Des% 
+setup.inf.del                   =17 
+bugrep.copy                     =10,DRWATSON   
+sw.delfile                      =29000 
+solstice.delfile                =25
+CDM.icon.copy                   =25
+Sigver.Win                      =25
+web.help.copy                   =25,web
+[Sigver.Base]
+CopyFiles = Sigver.Win
+[Sigver.Win]
+sigverif.exe
+htmlhelp.htm
+runhelp.cab
+[Help.delfile]
+tshoot98.chm
+tshoot.ocx
+nm3bnts.chm
+eudcedit.chm
+[sw.delfile]
+swinst4.exe
+[solstice.delfile]
+setupslt.exe
+[Cabview.copy.dll]
+cabview.dll
+[Cabview.delete.dll]
+cabview.dll
+[cabview.add.reg]
+HKCR,CLSID\{0CD7A5C0-9F37-11CE-AE65-08002B2E1262},,,"Cabinet"
+HKCR,CLSID\{0CD7A5C0-9F37-11CE-AE65-08002B2E1262}\InProcServer32,,,"%11%\cabview.dll"
+HKCR,CLSID\{0CD7A5C0-9F37-11CE-AE65-08002B2E1262}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,CLSID\{0CD7A5C0-9F37-11CE-AE65-08002B2E1262}\DefaultIcon,,,"%11%\cabview.dll"
+HKCR,CLSID\{0CD7A5C0-9F37-11CE-AE65-08002B2E1262}\shell\open,,,%Open_DESC%
+HKCR,CLSID\{0CD7A5C0-9F37-11CE-AE65-08002B2E1262}\shell\open\command,,,"explorer /root,{0CD7A5C0-9F37-11CE-AE65-08002B2E1262},%%1"
+HKCR,.cab,,,"CLSID\{0CD7A5C0-9F37-11CE-AE65-08002B2E1262}"
+[setup.inf.del]
+kbdhid.inf
+[HelpDesk.CF]
+cloud.gif
+hlpbell.gif
+hlpcd.gif
+hlpglobe.gif
+hlplogo.gif
+hlpstep1.gif
+hlpstep2.gif
+hlpstep3.gif
+support.txt
+[msinfo.del]
+msinfo32.cnt
+[web.help.copy]
+offline.htm
+[MSInfo.copy]
+msinfo32.exe
+msupdate.ocx
+msisys.ocx
+msiav.ocx
+msicdrom.ocx
+msiolerg.ocx
+msiprint.ocx
+txtview.ocx
+[MSInfo.sys.copy]
+eyedog.ocx
+br549.ocx
+membg.htm
+[MSInfo.register]
+HKLM,"Software\Microsoft\Shared Tools\MSInfo","Path",0,"%28742%\%MSInfo%\MSInfo32.exe"
+HKLM,"Software\Microsoft\Shared Tools\MSInfo\Clients","%10%\Explorer.EXE",,
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\MSInfo32.EXE",,0,"%28742%\%MSInfo%\MSInfo32.EXE"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\MSInfo32.EXE","Path",0,"%28742%\%MSInfo%\;"
+HKLM,"%MSINFO_TOOLS%",,,
+HKLM,"%MSINFO_TOOLS%\ScanDisk",,0,"%SCANDISK_NAME%"
+HKLM,"%MSINFO_TOOLS%\ScanDisk","command",0,"scandskw.exe"
+HKLM,"%MSINFO_TOOLS%\ScanDisk","description",0,"%SCANDISK_DESC%"
+HKLM,"%MSINFO_TOOLS%\SysEdit",,0,"%SYSEDIT_NAME%"
+HKLM,"%MSINFO_TOOLS%\SysEdit","command",0,"%11%\msconfig.exe"
+HKLM,"%MSINFO_TOOLS%\SysEdit","cabcommand",0,"%11%\msconfig.exe"
+HKLM,"%MSINFO_TOOLS%\SysEdit","cabparameters",0,"%%2"
+HKLM,"%MSINFO_TOOLS%\SysEdit","description",0,"%SYSEDIT_DESC%"
+HKLM,"%MSINFO_TOOLS%\DrWatson",,0,"%drwatson_desc%"
+HKLM,"%MSINFO_TOOLS%\DrWatson","command",0,"DrWatson.exe"
+HKLM,"%MSINFO_TOOLS%\DrWatson","cabcommand",0,"DrWatson.exe"
+HKLM,"%MSINFO_TOOLS%\DrWatson","cabparameters",0,"%%2\%%1"
+HKLM,"%MSINFO_TOOLS%\DrWatson","cabextensions",0,"WLG"
+HKLM,"%MSINFO_TOOLS%\DrWatson","description",0,"%DRWATSON_DESC_MSI%"
+HKLM,"%MSINFO_TOOLS%\ASD",,0,"%ASD_NAME%"
+HKLM,"%MSINFO_TOOLS%\ASD","command",0,"asd.exe"
+HKLM,"%MSINFO_TOOLS%\ASD","description",0,"%ASD_DESC%"
+HKLM,"%MSINFO_TOOLS%\ScanReg",,0,"%SCANREG_NAME%"
+HKLM,"%MSINFO_TOOLS%\ScanReg","command",0,"scanregw.exe"
+HKLM,"%MSINFO_TOOLS%\ScanReg","description",0,"%SCANREG_DESC%"
+HKLM,"%MSINFO_TOOLS%\SigVerif",,0,"%SIGVERIF_NAME%"
+HKLM,"%MSINFO_TOOLS%\SigVerif","command",0,"%10%\sigverif.exe"
+HKLM,"%MSINFO_TOOLS%\SigVerif","description",0,"%SIGVERIF_DESC%"
+HKLM,"Software\Microsoft\Shared Tools\MSInfo\Tools\OpenCABTemp",,0,"%OPENTEMP_NAME%"
+HKLM,"Software\Microsoft\Shared Tools\MSInfo\Tools\OpenCABTemp","cabcommand",0,"explorer"
+HKLM,"Software\Microsoft\Shared Tools\MSInfo\Tools\OpenCABTemp","cabparameters",0,"%%2"
+HKLM,"%MSINFO_TOOLS%\UPWIZUN",,0,"%UPWIZUN_NAME%"
+HKLM,"%MSINFO_TOOLS%\UPWIZUN","command",0,"%10%\upwizun.exe"
+HKLM,"%MSINFO_TOOLS%\UPWIZUN","description",0,"%UPWIZUN_DESC%"
+HKLM,"%MSINFO_TOOLS%\HELPCTR",,0,"%HLPCTR%"
+HKLM,"%MSINFO_TOOLS%\HELPCTR","command",0,"%25%\PCHEALTH\HELPCTR\BINARIES\HELPCTR.EXE"
+HKLM,"%MSINFO_TOOLS%\HELPCTR","description",0,"%HLPCTR%"
+HKLM,"%MSINFO_TOOLS%\HELPCTR","description",0,"%HLPCTR_DESC%"
+HKLM,"%MSINFO_TOOLS%\SFC",,,
+HKLM,"%MSINFO_TOOLS%\SFC","command",,
+HKLM,"%MSINFO_TOOLS%\SFC","description",,
+HKLM,"%MSINFO_TOOLS%\WINREP",,,
+HKLM,"%MSINFO_TOOLS%\WINREP","command",,
+HKLM,"%MSINFO_TOOLS%\WINREP","description",,
+HKLM,"%MSINFO_TOOLS%\VCMUI",,,
+HKLM,"%MSINFO_TOOLS%\VCMUI","command",,
+HKLM,"%MSINFO_TOOLS%\VCMUI","description",,
+HKLM,"%MSINFO_TOOLS%\IERepair",,,
+HKLM,"%MSINFO_TOOLS%\IERepair","command",,
+HKLM,"%MSINFO_TOOLS%\IERepair","description",,
+HKLM,"%MSINFO_TOOLS%\IERepair","parameters",,
+HKLM,"Software\Microsoft\Shared Tools\MSInfo","cabdefaultopen",0,"*.nfo|hwinfo.dat"
+HKLM,"Software\Microsoft\Shared Tools\MSInfo\Categories",,0,"%LBL_SYSTEM_INFO%"
+HKLM,"Software\Microsoft\Shared Tools\MSInfo\Categories","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"Software\Microsoft\Shared Tools\MSInfo\Categories","MSInfoView",1,00,00,00,00
+HKLM,"%MSINFO_CAT_RES%",,0,"%LBL_RESOURCE%"
+HKLM,"%MSINFO_CAT_RES%","Rank",1,10,00,00,00
+HKLM,"%MSINFO_CAT_RES%\Conflicts",,0,"%LBL_RESOURCE_CONFLICTS%"
+HKLM,"%MSINFO_CAT_RES%\Conflicts","Rank",1,10,00,00,00
+HKLM,"%MSINFO_CAT_RES%\Conflicts","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_RES%\Conflicts","MSInfoView",1,07,00,00,00
+HKLM,"%MSINFO_CAT_RES%\DMA",,0,"%LBL_RESOURCE_DMA%"
+HKLM,"%MSINFO_CAT_RES%\DMA","Rank",1,20,00,00,00
+HKLM,"%MSINFO_CAT_RES%\DMA","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_RES%\DMA","MSInfoView",1,0B,00,00,00
+HKLM,"%MSINFO_CAT_RES%\Forced",,0,"%LBL_RESOURCE_FORCED%"
+HKLM,"%MSINFO_CAT_RES%\Forced","Rank",1,30,00,00,00
+HKLM,"%MSINFO_CAT_RES%\Forced","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_RES%\Forced","MSInfoView",1,08,00,00,00
+HKLM,"%MSINFO_CAT_RES%\IO",,0,"%LBL_RESOURCE_IO%"
+HKLM,"%MSINFO_CAT_RES%\IO","Rank",1,40,00,00,00
+HKLM,"%MSINFO_CAT_RES%\IO","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_RES%\IO","MSInfoView",1,0A,00,00,00
+HKLM,"%MSINFO_CAT_RES%\IRQs",,0,"%LBL_RESOURCE_IRQS%"
+HKLM,"%MSINFO_CAT_RES%\IRQs","Rank",1,50,00,00,00
+HKLM,"%MSINFO_CAT_RES%\IRQs","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_RES%\IRQs","MSInfoView",1,09,00,00,00
+HKLM,"%MSINFO_CAT_RES%\Memory",,0,"%LBL_RESOURCE_MEMORY%"
+HKLM,"%MSINFO_CAT_RES%\Memory","Rank",1,60,00,00,00
+HKLM,"%MSINFO_CAT_RES%\Memory","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_RES%\Memory","MSInfoView",1,0C,00,00,00
+HKLM,"%MSINFO_CAT_COM%",,0,"%LBL_COMPONENTS%"
+HKLM,"%MSINFO_CAT_COM%","Rank",1,20,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Multimedia",,0,"%LBL_COMPONENTS_MM%"
+HKLM,"%MSINFO_CAT_COM%\Multimedia","Rank",1,10,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Multimedia","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_COM%\Multimedia","MSInfoView",1,04,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Multimedia\Audio",,0,"%LBL_COMPONENTS_MM_AUDIO%"
+HKLM,"%MSINFO_CAT_COM%\Multimedia\Audio","Rank",1,10,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Multimedia\Audio","CLSID",0,"{%CLSID_MSIAV%}"
+HKLM,"%MSINFO_CAT_COM%\Multimedia\Audio","MSInfoView",1,01,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Multimedia\Video",,0,"%LBL_COMPONENTS_MM_VIDEO%"
+HKLM,"%MSINFO_CAT_COM%\Multimedia\Video","Rank",1,20,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Multimedia\Video","CLSID",0,"{%CLSID_MSIAV%}"
+HKLM,"%MSINFO_CAT_COM%\Multimedia\Video","MSInfoView",1,02,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Multimedia\CDROM",,0,"%LBL_COMPONENTS_MM_CDROM%"
+HKLM,"%MSINFO_CAT_COM%\Multimedia\CDROM","Rank",1,30,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Multimedia\CDROM","CLSID",0,"{%CLSID_MSICDROM%}"
+HKLM,"%MSINFO_CAT_COM%\Display",,0,"%LBL_COMPONENTS_DISPLAY%"
+HKLM,"%MSINFO_CAT_COM%\Display","Rank",1,20,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Display","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_COM%\Display","MSInfoView",1,06,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Input",,0,"%LBL_COMPONENTS_INPUT%"
+HKLM,"%MSINFO_CAT_COM%\Input","Rank",1,30,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Input","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_COM%\Input","MSInfoView",1,01,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Network",,0,"%LBL_COMPONENTS_NETWORK%"
+HKLM,"%MSINFO_CAT_COM%\Network","Rank",1,40,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Network","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_COM%\Network","MSInfoView",1,02,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Network\Winsock",,0,"%LBL_COMPONENTS_WINSOCK%"
+HKLM,"%MSINFO_CAT_COM%\Network\Winsock","Rank",1,80,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Network\Winsock","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_COM%\Network\Winsock","MSInfoView",1,0e,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Ports",,0,"%LBL_COMPONENTS_PORTS%"
+HKLM,"%MSINFO_CAT_COM%\Ports","Rank",1,50,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Ports","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_COM%\Ports","MSInfoView",1,05,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Storage",,0,"%LBL_COMPONENTS_STORAGE%"
+HKLM,"%MSINFO_CAT_COM%\Storage","Rank",1,60,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Storage","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_COM%\Storage","MSInfoView",1,03,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Printing",,0,"%LBL_COMPONENTS_PRINTING%"
+HKLM,"%MSINFO_CAT_COM%\Printing","Rank",1,70,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Printing","CLSID",0,"{%CLSID_MSIPRINT%}"
+HKLM,"%MSINFO_CAT_COM%\USB",,0,"%LBL_COMPONENTS_USB%"
+HKLM,"%MSINFO_CAT_COM%\USB","Rank",1,78,00,00,00
+HKLM,"%MSINFO_CAT_COM%\USB","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_COM%\USB","MSInfoView",1,0d,00,00,00
+HKLM,"%MSINFO_CAT_COM%\History",,0,"%LBL_COMPONENTS_HISTORY%"
+HKLM,"%MSINFO_CAT_COM%\History","Rank",1,80,00,00,00
+HKLM,"%MSINFO_CAT_COM%\History","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_COM%\History","MSInfoView",1,00,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Modem",,0,"%LBL_COMPONENTS_MODEM%"
+HKLM,"%MSINFO_CAT_COM%\Modem","Rank",1,38,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Modem","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_COM%\Modem","MSInfoView",1,0f,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Miscellaneous",,0,"%LBL_COMPONENTS_MISC%"
+HKLM,"%MSINFO_CAT_COM%\Miscellaneous","Rank",1,34,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Miscellaneous","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_COM%\Miscellaneous","MSInfoView",1,10,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Infrared",,0,"%LBL_COMPONENTS_INFRARED%"
+HKLM,"%MSINFO_CAT_COM%\Infrared","Rank",1,28,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Infrared","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_COM%\Infrared","MSInfoView",1,11,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Problem Devices",,0,"%LBL_COMPONENTS_PROBLEM%"
+HKLM,"%MSINFO_CAT_COM%\Problem Devices","Rank",1,74,00,00,00
+HKLM,"%MSINFO_CAT_COM%\Problem Devices","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_COM%\Problem Devices","MSInfoView",1,12,00,00,00
+HKLM,"%MSINFO_CAT_COM%\System",,0,"%LBL_COMPONENTS_SYSTEM%"
+HKLM,"%MSINFO_CAT_COM%\System","Rank",1,80,00,00,00
+HKLM,"%MSINFO_CAT_COM%\System","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_CAT_COM%\System","MSInfoView",1,14,00,00,00
+HKLM,"%MSINFO_CAT_SW%",,0,"%LBL_SOFTWARE%"
+HKLM,"%MSINFO_CAT_SW%","Rank",1,30,00,00,00
+HKLM,"%MSINFO_CAT_SW%\Drivers",,0,"%LBL_SOFTWARE_DRIVERS%"
+HKLM,"%MSINFO_CAT_SW%\Drivers","Rank",1,10,00,00,00
+HKLM,"%MSINFO_CAT_SW%\Drivers\Kernel",,0,"%LBL_SOFTWARE_DRIVERS_KERNEL%"
+HKLM,"%MSINFO_CAT_SW%\Drivers\Kernel","Rank",1,10,00,00,00
+HKLM,"%MSINFO_CAT_SW%\Drivers\Kernel","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_CAT_SW%\Drivers\Kernel","MSInfoView",1,03,00,00,00
+HKLM,"%MSINFO_CAT_SW%\Drivers\MSDOS",,0,"%LBL_SOFTWARE_DRIVERS_MSDOS%"
+HKLM,"%MSINFO_CAT_SW%\Drivers\MSDOS","Rank",1,20,00,00,00
+HKLM,"%MSINFO_CAT_SW%\Drivers\MSDOS","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_CAT_SW%\Drivers\MSDOS","MSInfoView",1,05,00,00,00
+HKLM,"%MSINFO_CAT_SW%\Drivers\User",,0,"%LBL_SOFTWARE_DRIVERS_USER%"
+HKLM,"%MSINFO_CAT_SW%\Drivers\User","Rank",1,30,00,00,00
+HKLM,"%MSINFO_CAT_SW%\Drivers\User","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_CAT_SW%\Drivers\User","MSInfoView",1,04,00,00,00
+HKLM,"%MSINFO_CAT_SW%\16Bit",,0,"%LBL_SOFTWARE_16BIT%"
+HKLM,"%MSINFO_CAT_SW%\16Bit","Rank",1,20,00,00,00
+HKLM,"%MSINFO_CAT_SW%\16Bit","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_CAT_SW%\16Bit","MSInfoView",1,07,00,00,00
+HKLM,"%MSINFO_CAT_SW%\32Bit",,0,"%LBL_SOFTWARE_32BIT%"
+HKLM,"%MSINFO_CAT_SW%\32Bit","Rank",1,30,00,00,00
+HKLM,"%MSINFO_CAT_SW%\32Bit","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_CAT_SW%\32Bit","MSInfoView",1,06,00,00,00
+HKLM,"%MSINFO_CAT_SW%\Running",,0,"%LBL_SOFTWARE_RUNNING%"
+HKLM,"%MSINFO_CAT_SW%\Running","Rank",1,40,00,00,00
+HKLM,"%MSINFO_CAT_SW%\Running","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_CAT_SW%\Running","MSInfoView",1,01,00,00,00
+HKLM,"%MSINFO_CAT_SW%\Startup",,0,"%LBL_SOFTWARE_STARTUP%"
+HKLM,"%MSINFO_CAT_SW%\Startup","Rank",1,50,00,00,00
+HKLM,"%MSINFO_CAT_SW%\Startup","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_CAT_SW%\Startup","MSInfoView",1,02,00,00,00
+HKLM,"%MSINFO_CAT_SW%\Hooks",,0,"%LBL_SOFTWARE_HOOKS%"
+HKLM,"%MSINFO_CAT_SW%\Hooks","Rank",1,60,00,00,00
+HKLM,"%MSINFO_CAT_SW%\Hooks","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_CAT_SW%\Hooks","MSInfoView",1,08,00,00,00
+HKLM,"%MSINFO_CAT_SW%\OLE",,0,"%LBL_SOFTWARE_OLE%"
+HKLM,"%MSINFO_CAT_SW%\OLE","Rank",1,70,00,00,00
+HKLM,"%MSINFO_CAT_SW%\OLE\INI",,0,"%LBL_SOFTWARE_OLE_INI%"
+HKLM,"%MSINFO_CAT_SW%\OLE\INI","Rank",1,10,00,00,00
+HKLM,"%MSINFO_CAT_SW%\OLE\INI","CLSID",0,"{%CLSID_MSIOLERG%}"
+HKLM,"%MSINFO_CAT_SW%\OLE\INI","MSInfoView",1,02,00,00,00
+HKLM,"%MSINFO_CAT_SW%\OLE\Registry",,0,"%LBL_SOFTWARE_OLE_REG%"
+HKLM,"%MSINFO_CAT_SW%\OLE\Registry","Rank",1,20,00,00,00
+HKLM,"%MSINFO_CAT_SW%\OLE\Registry","CLSID",0,"{%CLSID_MSIOLERG%}"
+HKLM,"%MSINFO_CAT_SW%\OLE\Registry","MSInfoView",1,01,00,00,00
+HKLM,"%KEY_RUNONCE%","MSI_RegSvr_MSISYS.OCX",0,"%11%\regsvr32.exe /s %28740%\%MSInfo%\msisys.ocx"
+HKLM,"%KEY_RUNONCE%","MSI_RegSvr_EyeDog.OCX",0,"%11%\regsvr32.exe /s %11%\EyeDog.OCX"
+HKLM,"%KEY_RUNONCE%","MSI_RegSvr_br549.OCX",0,"%11%\regsvr32.exe /s %11%\br549.OCX"
+HKLM,"%KEY_RUNONCE%","MSI_RegSvr_MSIAV.OCX",0,"%11%\regsvr32.exe /s %28740%\%MSInfo%\msiav.ocx"
+HKLM,"%KEY_RUNONCE%","MSI_RegSvr_MSICDROM.OCX",0,"%11%\regsvr32.exe /s %28740%\%MSInfo%\msicdrom.ocx"
+HKLM,"%KEY_RUNONCE%","MSI_RegSvr_MSIOLERG.OCX",0,"%11%\regsvr32.exe /s %28740%\%MSInfo%\msiolerg.ocx"
+HKLM,"%KEY_RUNONCE%","MSI_RegSvr_MSIPRINT.OCX",0,"%11%\regsvr32.exe /s %28740%\%MSInfo%\msiprint.ocx"
+HKLM,"%KEY_RUNONCE%","MSI_RegSvr_TXTVIEW.OCX",0,"%11%\regsvr32.exe /s %28740%\%MSInfo%\txtview.ocx"
+HKLM,"%KEY_RUNONCE%","MSI_RegSvr_MSUPDATE.OCX",0,"%11%\regsvr32.exe /s %28740%\%MSInfo%\msupdate.ocx"
+HKLM,"%MSINFO_FILTERS%",,,
+HKLM,"%MSINFO_FILTERS_WLG%",,0,"%WLG_DESC%"
+HKLM,"%MSINFO_FILTERS_WLG%","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_FILTERS_WLG%\SysInfo",,0,"%SYSINFO%"
+HKLM,"%MSINFO_FILTERS_WLG%\SysInfo","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_FILTERS_WLG%\SysInfo","MSInfoView",1,00,00,00,00
+HKLM,"%MSINFO_FILTERS_WLG%\Tasks",,0,"%TASKS%"
+HKLM,"%MSINFO_FILTERS_WLG%\Tasks","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_FILTERS_WLG%\Tasks","MSInfoView",1,01,00,00,00
+HKLM,"%MSINFO_FILTERS_WLG%\Startup",,0,"%STARTUP%"
+HKLM,"%MSINFO_FILTERS_WLG%\Startup","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_FILTERS_WLG%\Startup","MSInfoView",1,02,00,00,00
+HKLM,"%MSINFO_FILTERS_WLG%\Kernel",,0,"%KERNEL%"
+HKLM,"%MSINFO_FILTERS_WLG%\Kernel","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_FILTERS_WLG%\Kernel","MSInfoView",1,03,00,00,00
+HKLM,"%MSINFO_FILTERS_WLG%\User",,0,"%USER%"
+HKLM,"%MSINFO_FILTERS_WLG%\User","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_FILTERS_WLG%\User","MSInfoView",1,04,00,00,00
+HKLM,"%MSINFO_FILTERS_WLG%\MS-DOS",,0,"%Drv_MSDOS%"
+HKLM,"%MSINFO_FILTERS_WLG%\MS-DOS","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_FILTERS_WLG%\MS-DOS","MSInfoView",1,05,00,00,00
+HKLM,"%MSINFO_FILTERS_WLG%\32Bit",,0,"%32BIT%"
+HKLM,"%MSINFO_FILTERS_WLG%\32Bit","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_FILTERS_WLG%\32Bit","MSInfoView",1,06,00,00,00
+HKLM,"%MSINFO_FILTERS_WLG%\16Bit",,0,"%16BIT%"
+HKLM,"%MSINFO_FILTERS_WLG%\16Bit","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_FILTERS_WLG%\16Bit","MSInfoView",1,07,00,00,00
+HKLM,"%MSINFO_FILTERS_WLG%\Hooks",,0,"%HOOKS%"
+HKLM,"%MSINFO_FILTERS_WLG%\Hooks","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_FILTERS_WLG%\Hooks","MSInfoView",1,08,00,00,00
+HKLM,"%MSINFO_FILTERS_WLG%\Diagnosis",,0,"%DIAGNOSIS%"
+HKLM,"%MSINFO_FILTERS_WLG%\Diagnosis","CLSID",0,"{%CLSID_MSISYS%}"
+HKLM,"%MSINFO_FILTERS_WLG%\Diagnosis","MSInfoView",1,09,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%",,0,"%DAT_DESC%"
+HKLM,"%MSINFO_FILTERS_DAT%","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\System",,0,"%LBL_COMPONENTS_SYSTEM%"
+HKLM,"%MSINFO_FILTERS_DAT%\System","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\System","MSInfoView",1,14,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Devices",,0,"%DEVICES%"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\History",,0,"%HISTORY%"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\History","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\History","MSInfoView",1,00,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Infrared",,0,"%LBL_COMPONENTS_INFRARED%"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Infrared","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Infrared","MSInfoView",1,11,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Input",,0,"%INPUT%"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Input","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Input","MSInfoView",1,01,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Miscellaneous",,0,"%LBL_COMPONENTS_MISC%"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Miscellaneous","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Miscellaneous","MSInfoView",1,10,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Modem",,0,"%LBL_COMPONENTS_MODEM%"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Modem","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Modem","MSInfoView",1,0f,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Network",,0,"%NETWORK%"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Network","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Network","MSInfoView",1,02,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Network\Winsock",,0,"%LBL_COMPONENTS_WINSOCK%"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Network\Winsock","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Network\Winsock","MSInfoView",1,0e,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Problem Devices",,0,"%LBL_COMPONENTS_PROBLEM%"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Problem Devices","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Problem Devices","MSInfoView",1,12,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Storage",,0,"%STORAGE%"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Storage","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Storage","MSInfoView",1,03,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Multimedia",,0,"%MULTIMEDIA%"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Multimedia","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Multimedia","MSInfoView",1,04,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Ports",,0,"%PORTS%"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Ports","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Ports","MSInfoView",1,05,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Display",,0,"%DISPLAY%"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Display","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\Display","MSInfoView",1,06,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\USB",,0,"%LBL_COMPONENTS_USB%"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\USB","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Devices\USB","MSInfoView",1,0d,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Resources",,0,"%RESOURCES%"
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\Conflicts",,0,"%CONFLICTSS%"
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\Conflicts","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\Conflicts","MSInfoView",1,07,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\Forced",,0,"%FORCED%"
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\Forced","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\Forced","MSInfoView",1,08,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\IRQs",,0,"%IRQRES%"
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\IRQs","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\IRQs","MSInfoView",1,09,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\IO",,0,"%IORES%"
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\IO","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\IO","MSInfoView",1,0A,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\DMA",,0,"%DMARES%"
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\DMA","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\DMA","MSInfoView",1,0B,00,00,00
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\Memory",,0,"%MEMORY%"
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\Memory","CLSID",0,"{%CLSID_EYEDOG%}"
+HKLM,"%MSINFO_FILTERS_DAT%\Resources\Memory","MSInfoView",1,0C,00,00,00
+HKLM,"%MSINFO_FILTERS_TXT%",,0,"%TXT_DESC%"
+HKLM,"%MSINFO_FILTERS_TXT%","CLSID",0,"{%CLSID_TXTVIEW%}"
+[Msinfo.pui]
+GUID = "PerUser_Msinfo"
+DisplayName = %PUI_DESC_MSINFO%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Msinfo 64 %17%\msinfo.inf"
+[PerUser_Msinfo]
+UpdateInis  = MSInfo.update.ini
+[MSInfo.update.ini]
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"         
+setup.ini, group11,,"""%MSInfo_Desc%"",""""""%28742%\%MSInfo%\MSInfo32.EXE"""""",,,,,,""%MSINFO_TOOLTIP%"""      
+setup.ini, group11,,"""%tuneup_Desc%"",""""""%25%\tuneup.exe"""""",,,,,,""%Tuneup_ToolTip%"""      
+[Msinfo.cf.inf]
+msinfo.inf
+tshoot00.inf
+[codedlm.copy.sys]
+hwagent.dll
+[hwinfo.copy]
+hwinfo.exe
+tuneup.exe
+upwizun.exe
+[hwinfo.del]
+dosrep.exe
+dosrep.ini
+[Help.CF]
+access.cnt
+bnts.dll
+camera.hlp
+common.hlp
+msbackup.hlp
+drvspace.hlp
+drvspace.cnt
+display.hlp
+dijoy.cnt
+dijoy.hlp
+dvdplay.hlp
+dvdplay.cnt
+msbackup.cnt
+msbackup.hlp
+freecell.cnt
+freecell.hlp
+hardware.hlp
+hpplot.hlp
+htmhlp98.cnt
+htmhlp98.hlp
+infrared.cnt
+infrared.hlp
+interwiz.hlp
+glossary.hlp
+magnify.hlp
+mds.cnt
+mds.hlp
+msconfig.hlp
+msconfig.cnt
+mshearts.hlp
+msimn.hlp
+ndsnp.cnt
+ndsnp.hlp
+network.cnt
+nocontnt.cnt
+osk.hlp
+packager.hlp
+pinball.hlp
+pingname.bat
+pingnum.bat
+plus!.cnt
+plus!.hlp
+pnpwhenu.hlp
+pwrmn.cnt
+pwrmn.hlp
+ratings.cnt
+regedit.cnt
+rnaapp.cnt
+rnaapp.hlp
+shell.hlp
+signin.hlp
+sigverif.hlp
+sniffpol.dll
+sol.cnt
+sol.hlp
+spider.hlp
+sstub.dll
+telnet.cnt
+tshoot.dll
+unimdm.hlp
+users.hlp
+winhlp32.cnt
+winhlp32.hlp
+[Help.Chm.Copy]
+98update.chm
+access.chm
+brief.chm
+calc.chm
+clipbrd.hlp
+clipbrd.chm
+clipbook.chm
+common.chm
+compfldr.chm
+cpanel.chm
+drvspace.chm
+dialer.chm
+dvdplay.chm
+camera.chm
+find.chm
+folderop.chm
+qsonline.chm
+license.chm
+htmhlp98.chm
+msbackup.chm
+msinfo32.chm
+hypertrm.chm
+infrared.chm
+infinst.chm
+mobsync.chm
+mouse.chm
+msconfig.chm
+mspaint.chm
+mstask.chm
+mtshelp.chm
+ndsnp.chm
+netwatch.chm
+network.chm
+notepad.chm
+osk.chm
+packager.chm
+progman.chm
+qsonline.chm
+regedit.chm
+rnaapp.chm
+shared.chm
+sndvol32.chm
+soundrec.chm
+sysmon.chm
+telnet.chm
+tshoot00.chm
+users.chm
+vpn.chm
+webhelp.chm
+wscript.hlp
+whatnew.chm
+windows.chm
+winfile.chm
+winpopup.chm
+wordpad.chm
+hs.chm
+webfoldr.chm
+[Help.Win.Copy]
+readm_01.htz
+readm_02.htz
+backgrnd.gif
+readme.htm
+htmlhelp.ini
+winlogo.gif
+display.txt
+faq.txt
+general.txt
+network.txt
+tips.txt
+license.txt,lic_help.txt
+programs.txt
+mouse.txt
+hardware.txt
+printers.txt
+[Help.Win.Htm]
+capwd.htm
+cpticons.htm
+dll.htm
+kbquery.htm
+rstdef.htm
+sfp.htm
+stacks.htm
+tsmodems.htm
+[online.copy.win]
+script.doc
+[drwatson.del.files]
+drwatson.exe
+drwatson.pif
+asd.exe
+[drwatson.win.copy]
+drwatson.exe
+[DrWatson.reg]
+HKLM,"%KEY_RUNONCE%",Register_DrWatson,0,"%10%\drwatson.exe /install"
+[bugrep.copy]
+frame.htm
+[Msinfo2.pui]
+GUID = "PerUser_Msinfo2"
+DisplayName = %PUI_DESC_MSINFO2%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Msinfo2 64 %17%\msinfo.inf"
+[PerUser_Msinfo2]
+UpdateInis  = drwatson.ini
+[drwatson.ini]
+setup.ini, progman.groups,, "group1=%Startup_DESC%"   
+setup.ini, group1,,"""%drwatson_desc%"""
+[MSInfoDel.reg]
+HKLM,"%MSINFO_TOOLS%\RedEdit"
+HKLM,"%MSINFO_TOOLS%\RegEdit"
+HKLM,"Software\Microsoft\Shared Tools\MSInfo\Categories"
+HKLM,"%MSINFO_FILTERS%"
+HKLM,"%EMIRegKey%"
+[Hwinfo.reg]
+HKLM,%KEY_RUNONCE%,PostSetup_HwInfo,,"%25%\hwinfo.exe"
+[old_hwinfo.reg]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunService,"%hwinfo_desc%",,"%25%\hwinfo.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RunServices,"%hwinfo_desc%",,"%25%\hwinfo.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\Run,"%hwinfo_desc%",,"%25%\hwinfo.exe"
+[Strings]
+EMIRegKey               ="System\CurrentControlSet\Control\Error Message Instrument"
+KEY_RENAME              ="SOFTWARE\Microsoft\Windows\CurrentVersion\RenameFiles"
+KEY_RUNONCE             ="SOFTWARE\Microsoft\Windows\CurrentVersion\Runonce"
+MSINFO_TOOLS            ="Software\Microsoft\Shared Tools\MSInfo\Tools"
+MSINFO_CAT_RES          ="Software\Microsoft\Shared Tools\MSInfo\Categories\Resources"
+MSINFO_CAT_COM          ="Software\Microsoft\Shared Tools\MSInfo\Categories\Components"
+MSINFO_CAT_SW           ="Software\Microsoft\Shared Tools\MSInfo\Categories\Software"
+MSINFO_FILTERS          ="Software\Microsoft\Shared Tools\MSInfo\File Filters"
+MSINFO_FILTERS_WLG      ="Software\Microsoft\Shared Tools\MSInfo\File Filters\WLG"
+MSINFO_FILTERS_DAT      ="Software\Microsoft\Shared Tools\MSInfo\File Filters\DAT"
+MSINFO_FILTERS_TXT      ="Software\Microsoft\Shared Tools\MSInfo\File Filters\TXT"
+CLSID_MSISYS            ="A3BE0BAE-8D9C-11D0-8A91-00AA0069B846"
+CLSID_EYEDOG            ="06A7EC63-4E21-11D0-A112-00A0C90543AA"
+ClSID_BR549             ="167701E3-FDCF-11D0-A48E-006097C549FF"
+WLG_DESC                ="Dr.Watson Log File (*.WLG)|*.WLG|"
+DAT_DESC                ="HWInfo Files (HWINFO.DAT)|*.DAT|"
+TXT_DESC                ="Text Files (*.TXT)|*.TXT|"
+CLSID_MSIAV             ="B32468E3-AC49-11D0-B1C6-00AA00C1AC85"
+CLSID_MSICDROM          ="3A5C5663-A234-11D0-B1C1-00AA00C1AC85"
+CLSID_MSIOLERG          ="270ECFF3-9CBD-11D0-B1C0-00AA00C1AC85"
+CLSID_MSIPRINT          ="72B3AC44-9A43-11D0-B1C0-00AA00C1AC85"
+CLSID_TXTVIEW           ="0208DCA4-B681-11D0-B1C8-00AA00C1AC85"
+Bigbell_LFN             ="Big Bell.gif"
+Blank_LFN               ="Blank.html"
+Help_LFN                ="helppic.html"
+Local_LFN               ="LocalHelp.html"
+Webres_LFN              ="WebResource.html"
+LBL_SYSTEM_INFO                         ="System Information"
+LBL_RESOURCE                            ="Hardware Resources"
+LBL_RESOURCE_CONFLICTS          ="Conflicts/Sharing"
+LBL_RESOURCE_DMA                        ="DMA"
+LBL_RESOURCE_FORCED                     ="Forced Hardware"
+LBL_RESOURCE_IO                         ="I/O"
+LBL_RESOURCE_IRQS                       ="IRQs"
+LBL_RESOURCE_MEMORY                     ="Memory"
+LBL_COMPONENTS                          ="Components"
+LBL_COMPONENTS_MM                       ="Multimedia"
+LBL_COMPONENTS_MM_AUDIO         ="Audio Codecs"
+LBL_COMPONENTS_MM_VIDEO         ="Video Codecs"
+LBL_COMPONENTS_MM_CDROM         ="CD-ROM"
+LBL_COMPONENTS_DISPLAY          ="Display"
+LBL_COMPONENTS_INPUT            ="Input"
+LBL_COMPONENTS_NETWORK          ="Network"
+LBL_COMPONENTS_WINSOCK          ="WinSock"
+LBL_COMPONENTS_PORTS            ="Ports"
+LBL_COMPONENTS_STORAGE          ="Storage"
+LBL_COMPONENTS_SYSTEM           ="System"
+LBL_COMPONENTS_PRINTING         ="Printing"
+LBL_COMPONENTS_PROBLEM          ="Problem Devices"
+LBL_COMPONENTS_USB                              ="USB"
+LBL_COMPONENTS_HISTORY          ="History"
+LBL_COMPONENTS_MODEM            ="Modem"
+LBL_COMPONENTS_MISC             ="Miscellaneous"
+LBL_COMPONENTS_INFRARED         ="Infrared"
+LBL_SOFTWARE                            ="Software Environment"
+LBL_SOFTWARE_DRIVERS            ="Drivers"
+LBL_SOFTWARE_DRIVERS_KERNEL     ="Kernel Drivers"
+LBL_SOFTWARE_DRIVERS_MSDOS      ="MS-DOS Drivers"
+LBL_SOFTWARE_DRIVERS_USER       ="User-Mode Drivers"
+LBL_SOFTWARE_16BIT                      ="16-bit Modules Loaded"
+LBL_SOFTWARE_32BIT                      ="32-bit Modules Loaded"
+LBL_SOFTWARE_RUNNING            ="Running Tasks"
+LBL_SOFTWARE_STARTUP            ="Startup Programs"
+LBL_SOFTWARE_HOOKS            ="System Hooks"
+LBL_SOFTWARE_OLE                        ="OLE Registration"
+LBL_SOFTWARE_OLE_INI            ="INI File"
+LBL_SOFTWARE_OLE_REG            ="Registry"
+LBL_TXTVIEW                                     ="File Contents"
+tuneup_Desc             ="Maintenance Wizard"
+SYSTOOLS_DESC           ="Accessories\System Tools"
+Desktop                 ="Desktop"
+Start                   ="startm~1"
+Programs                ="programs"
+drwatson_desc           ="Dr Watson"
+hwinfo_desc             ="Hardware Information Services"
+Startup_DESC            ="Startup"
+MSInfo_Desc             ="System Information"
+MSInfo                  ="MSInfo"
+SCANDISK_NAME           ="ScanDisk"
+SYSEDIT_NAME            ="System Configuration Utility"
+DRWATSON_NAME           ="Dr. Watson"
+ASD_NAME                ="Automatic Skip Driver Agent"
+SCANREG_NAME            ="Registry Checker"
+SIGVERIF_NAME           ="Signature Verification Tool"
+SFC_NAME                ="System File Checker"
+VCMUI_NAME              ="Version Conflict Manager"
+OPENTEMP_NAME           ="CAB Contents"
+UPWIZUN_NAME            ="Update Wizard Uninstall"
+VCMUI_DESC              ="Runs Version Conflict Manager"
+SCANDISK_DESC           ="Runs Windows ScanDisk"
+SIGVERIF_DESC           ="Runs Signature Verification Tool"
+SYSEDIT_DESC            ="Runs Windows system configuration utility"
+DRWATSON_DESC_MSI       ="Loads Windows Dr. Watson utility"
+ASD_DESC                ="Runs the Automatic Skip Driver agent"
+SCANREG_DESC            ="Runs the Windows Registry Checker"
+SFC_DESC                ="Runs the System File Checker utility"
+UPWIZUN_DESC            ="Runs Update Wizard Uninstall"
+WINREP_DESC             ="Runs the Windows Report Tool"
+SYSINFO                 ="System Information"
+TASKS                   ="Running Tasks"
+STARTUP                 ="Startup Programs"
+KERNEL                  ="Kernel Drivers"
+USER                    ="User-mode Drivers"
+Drv_MSDOS               ="MS-DOS Drivers"
+32BIT                   ="32-bit Modules Loaded"
+16BIT                   ="16-bit Modules Loaded"
+HOOKS                   ="System Hooks"
+DIAGNOSIS               ="Diagnosis"
+DEVICES                 ="Devices"
+BASIC                   ="Basic"
+ADVANCED                ="Advanced"
+RESOURCES               ="Hardware Resources"
+Cabview_Des             ="ShellExt"
+Open_DESC               ="View"
+HISTORY                 ="History"
+INPUT                   ="Input"
+NETWORK                 ="Network"
+STORAGE                 ="Storage"
+MULTIMEDIA              ="Multimedia"
+PORTS                   ="Ports"
+DISPLAY                 ="Display"
+CONFLICTSS              ="Conflicts/Sharing"
+FORCED                  ="Forced Hardware"
+IRQRES                  ="IRQ's"
+IORES                   ="I/O"
+DMARES                  ="DMA"
+MEMORY                  ="Memory"
+FAVORITES_SFN           ="Favori~1"
+FAVORITES_LFN           ="Favorites"
+HLPCTR                  ="Help and Support"
+HLPCTR_DESC             ="Runs Help and Support for your system"
+PUI_VERSION             = "4,90,1,1"
+PUI_DESC_MSINFO         = "Windows Setup - System Information"
+PUI_DESC_MSINFO2        = "Windows Setup - System Information"
+Tuneup_ToolTip          = "Optimizes your computer's performance."
+MSINFO_TOOLTIP          = "Stores and displays information about your computer configuration."

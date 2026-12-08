@@ -1,0 +1,33 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature="$CHICAGO$"
+SetupClass=BASE
+[BaseWinOptions]
+NetDiag.Inst
+[NetDiag.Inst]
+CopyFiles=NetDiag.Files, NetDiag.COPY.INF
+AddReg=NetDiag.Reg
+[DefaultInstall]
+CopyFiles=NetDiag.Files
+AddReg=NetDiag.Reg
+RegisterDlls=NetDiag.Register.Add
+[NetDiag.Files]
+NET.DLL
+[NetDiag.COPY.INF]
+NetDiag.INF
+[NetDiag.REG]
+HKLM,%KEY_RUNONCE%,RegNETDIAG,0,"%11%\regsvr32 /s %11%\WBEM\net.dll"
+[NetDiag.Register.Add]
+11,wbem,net.dll,1
+[NetDiag.Register.Del]
+11,wbem,net.dll,1
+[DestinationDirs]
+NetDiag.Files                = 11,wbem
+NetDiag.COPY.INF             = 17 
+[strings]
+KEY_RUNONCE    = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+MSI_INSTALL="&Install"
+MSI_REPAIR="Re&pair"
+MSI_NETWORK="Install to Networ&k"
+MSI_UNINSTALL="&Uninstall"
+MSI_PATCH="&Apply Patch"

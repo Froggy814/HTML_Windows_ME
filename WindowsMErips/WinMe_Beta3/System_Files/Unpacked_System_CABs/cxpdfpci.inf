@@ -1,0 +1,57 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature=$CHICAGO$
+Class=CXP
+Provider=%String0%
+DriverVer=03/29/2000
+[DestinationDirs]
+DefaultDestDir=11
+[Manufacturer]
+%String1%=DIGI
+[DIGI]
+%String2%=CxpPCI1ST.Install,MF\DIGIPCI1ST_DEV0
+%String3%=CxpPCI1U.Install,MF\DIGIPCI1U_DEV0
+[CxpPCI1U.Install]
+AddReg=CxpU.Reg,DigiDebug.AddReg,DigiULine0.Params,AddReg=Cxp.reg
+[CxpPCI1ST.Install]
+AddReg=CxpST.Reg,DigiDebug.AddReg,DigiSTLine0.Params,AddReg=Cxp.reg
+[CxpU.reg]
+HKR,,DevLoader,0,Digicxp.vxd
+HKR,,CxpAdapterName,,"DATAFIRE - PCI 1 U"
+[CxpST.reg]
+HKR,,DevLoader,0,Digicxp.vxd
+HKR,,CxpAdapterName,,"DATAFIRE - PCI 1 ST"
+[Cxp.reg]
+HKR,,NetPath,,""
+[DigiSTLine0.Params]
+HKR,,FirmwarePath,,"82000158.bin"
+HKR,,Line0.SwitchStyle,,"5"
+HKR,,Line0.LogicalTerminals,,"2"
+HKR,,Line0.TerminalManagement,0,0
+HKR,,Line0.LTerm0.TEI,,"127"
+HKR,,Line0.LTerm0.SPID,,""
+HKR,,Line0.LTerm0.DN,,""
+HKR,,Line0.LTerm0.SubAddress,,""
+HKR,,Line0.LTerm1.TEI,,"127"
+HKR,,Line0.LTerm1.SPID,,""
+HKR,,Line0.LTerm1.DN,,""
+HKR,,Line0.LTerm1.SubAddress,,""
+[DigiULine0.Params]
+HKR,,FirmwarePath,,"DF-PCI-U.bin"
+HKR,,Line0.SwitchStyle,,"5"
+HKR,,Line0.LogicalTerminals,,"2"
+HKR,,Line0.TerminalManagement,0,0
+HKR,,Line0.LTerm0.TEI,,"127"
+HKR,,Line0.LTerm0.SPID,,""
+HKR,,Line0.LTerm0.DN,,""
+HKR,,Line0.LTerm0.SubAddress,,""
+HKR,,Line0.LTerm1.TEI,,"127"
+HKR,,Line0.LTerm1.SPID,,""
+HKR,,Line0.LTerm1.DN,,""
+HKR,,Line0.LTerm1.SubAddress,,""
+[ControlFlags]
+[Strings]
+String0="Digi International"
+String1="Digi International"
+String2="Digi DataFire PCI 1 S/T (CXP)"
+String3="Digi DataFire PCI 1 U  (CXP)"

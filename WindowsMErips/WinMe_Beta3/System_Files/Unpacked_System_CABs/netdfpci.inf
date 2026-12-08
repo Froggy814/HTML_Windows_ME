@@ -1,0 +1,109 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature=$CHICAGO$
+Class=Net
+Provider=%String0%
+DriverVer=03/29/2000
+[ClassInstall]
+[DestinationDirs]
+DefaultDestDir=11
+[Manufacturer]
+%String1%=DIGI
+[DIGI]
+%String2%=DatafirePCI1ST.ndi,MF\DIGIPCI1ST_DEV1
+%String3%=DatafirePCI1U.ndi,MF\DIGIPCI1U_DEV1
+[DatafirePCI1ST.ndi]
+AddReg=NDI.reg,DataFirePCI1ST.Params,Line0.Params,DigiLine0.Params
+LogConfig=Datafire.LogConfig
+[DatafirePCI1U.ndi]
+AddReg=NDI.reg,DataFirePCI1U.Params,Line0.Params,DigiLine0.Params
+LogConfig=Datafire.LogConfig
+[NDI.reg]
+HKR,,DevLoader,0,*ndis
+HKR,,DeviceVxDs,0,digicbri.sys
+HKR,,EnumPropPages,0,netdi.dll
+HKR,NDIS,LogDriverName,0,digicbri
+HKR,NDIS,MajorNdisVersion,0,04
+HKR,NDIS,MinorNdisVersion,0,00
+HKR,Ndi\Interfaces,DefUpper,0,ndiswan
+HKR,Ndi\Interfaces,DefLower,0,isdn
+HKR,Ndi\Interfaces,UpperRange,0,ndiswan
+HKR,Ndi\Interfaces,LowerRange,0,isdn
+HKR,Ndi\Compatibility,RequireAll,0,NDISWAN
+HKR,Ndi\Install,ndiswan,0,DataFire.ndiswanx
+HKR,Ndi\params\CheckAddress1,ParamDesc,,%PARAM_CHECKADDRESS1%
+HKR,Ndi\params\CheckAddress1,default,,1
+HKR,Ndi\params\CheckAddress1,type,,enum
+HKR,Ndi\params\CheckAddress1\enum,"0",,%PARM_NO%
+HKR,Ndi\params\CheckAddress1\enum,"1",,%PARM_YES%
+HKR,Ndi\params\CheckSubAddress1,ParamDesc,,%PARAM_CHECKSUBADDRESS1%
+HKR,Ndi\params\CheckSubAddress1,default,,1
+HKR,Ndi\params\CheckSubAddress1,type,,enum
+HKR,Ndi\params\CheckSubAddress1\enum,"0",,%PARM_NO%
+HKR,Ndi\params\CheckSubAddress1\enum,"1",,%PARM_YES%
+HKR,Ndi\params\CheckAddress2,ParamDesc,,%PARAM_CHECKADDRESS2%
+HKR,Ndi\params\CheckAddress2,default,,1
+HKR,Ndi\params\CheckAddress2,type,,enum
+HKR,Ndi\params\CheckAddress2\enum,"0",,%PARM_NO%
+HKR,Ndi\params\CheckAddress2\enum,"1",,%PARM_YES%
+HKR,Ndi\params\CheckSubAddress2,ParamDesc,,%PARAM_CHECKSUBADDRESS2%
+HKR,Ndi\params\CheckSubAddress2,default,,1
+HKR,Ndi\params\CheckSubAddress2,type,,enum
+HKR,Ndi\params\CheckSubAddress2\enum,"0",,%PARM_NO%
+HKR,Ndi\params\CheckSubAddress2\enum,"1",,%PARM_YES%
+[DataFirePCI1ST.Params]
+HKR,,BoardType,,"DATAFIRE - PCI 1 ST"
+HKR,,BoardName,,"DATAFIRE - PCI 1 ST"
+HKR,,PnPID,,"VEN_114F&DEV_0007"
+HKR,Ndi,DeviceID,0,MF\DIGIPCI1ST_DEV1
+HKR,,NumberOfLines,0,1
+HKR,TAPI,Properties,1,00,00,00,00
+HKR,TAPI,DeviceCaps,1,14,00,00,00,00,00,00,00,00,00,00,00,01,00,00,00,00,00,00,00
+HKR,,CxpAdapterName,,"DATAFIRE - PCI 1 ST"
+HKR,,AdapterName,,"DATAFIRE - PCI 1 ST"
+[DataFirePCI1U.Params]
+HKR,,BoardType,,"DATAFIRE - PCI 1 U"
+HKR,,BoardName,,"DATAFIRE - PCI 1 U"
+HKR,,PnPID,,"VEN_114F&DEV_0019"
+HKR,Ndi,DeviceID,0,MF\DIGIPCI1U_DEV1
+HKR,,NumberOfLines,0,1
+HKR,TAPI,Properties,1,00,00,00,00
+HKR,TAPI,DeviceCaps,1,14,00,00,00,00,00,00,00,00,00,00,00,01,00,00,00,00,00,00,00
+HKR,,CxpAdapterName,,"DATAFIRE - PCI 1 U"
+HKR,,AdapterName,,"DATAFIRE - PCI 1 U"
+[Line0.Params]
+HKR,TAPI\Line0,SwitchType,1,00,00,00,00
+HKR,TAPI\Line0,Properties,1,00,00,00,00
+HKR,TAPI\Line0,LineCaps,1,1c,00,00,00,01,00,00,00,03,00,00,00,ef,00,00,00,07,00,00,00,02,00,00,00,00,00,00,00
+HKR,TAPI\Line0\Channel0,Phone,0,
+HKR,TAPI\Line0\Channel0,SPID,0,
+HKR,TAPI\Line0\Channel0,Properties,1,00,00,00,00
+HKR,TAPI\Line0\Channel0,ChannelCaps,1,03,00,00,00
+HKR,TAPI\Line0\Channel1,Phone,0,
+HKR,TAPI\Line0\Channel1,SPID,0,
+HKR,TAPI\Line0\Channel1,Properties,1,00,00,00,00
+HKR,TAPI\Line0\Channel1,ChannelCaps,1,03,00,00,00
+[DigiLine0.Params]
+HKR,,Line0.SwitchStyle,,"5"
+HKR,,Line0.LogicalTerminals,,"2"
+HKR,,Line0.TerminalManagement,0,0
+HKR,,Line0.LTerm0.TEI,,"127"
+HKR,,Line0.LTerm0.SPID,,""
+HKR,,Line0.LTerm0.DN,,""
+HKR,,Line0.LTerm0.SubAddress,,""
+HKR,,Line0.LTerm1.TEI,,"127"
+HKR,,Line0.LTerm1.SPID,,""
+HKR,,Line0.LTerm1.DN,,""
+HKR,,Line0.LTerm1.SubAddress,,""
+[ControlFlags]
+[Strings]
+String0="Digi International"
+String1="Digi International"
+String2="Digi DataFire PCI 1 S/T (Net)"
+String3="Digi DataFire PCI 1 U (Net)"
+PARAM_CHECKADDRESS1="Check Address (1)"
+PARAM_CHECKADDRESS2="Check Address (2)"
+PARAM_CHECKSUBADDRESS1="Check Sub-Address (1)"
+PARAM_CHECKSUBADDRESS2="Check Sub-Address (2)"
+PARM_YES="On"
+PARM_No="Off"

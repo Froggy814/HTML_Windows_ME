@@ -1,0 +1,47 @@
+
+<HTML XMLNS:helpcenter>
+
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+
+<public:component>
+
+<public:property name="noTopRight"  />
+<public:property name="noLowerLeft" />
+<public:property name="noLowerRight"/>
+
+</public:component>
+
+
+
+<BODY>
+  <TABLE ID=idContainer WIDTH=100% HEIGHT=100% BORDER=0 CELLSPACING=0 CELLPADDING=0>
+  	<TR HEIGHT=100%>
+  	  <TD VALIGN=middle>
+ 	    <IMG ID=imgLL CLASS="FlippableImage" SRC="hcp://system/images/Home_lowerLeft.jpg">
+  	  </TD>
+      <TD ID=NoLoc2 WIDTH=100%>
+	    &nbsp;
+      </TD>
+ 	  <TD VALIGN=bottom>
+        <IMG ID=imgLR CLASS="FlippableImage" SRC="hcp://system/images/Home_lowerRight.jpg">
+      </TD>
+  	</TR>
+  </TABLE>
+</BODY>
+
+<script>
+
+element.className    = "Banner-Absolute";
+element.style.width  = "100%";
+element.style.height = "100%";
+
+element.appendChild( idContainer );
+
+if(noLowerLeft ) element.all("imgLL").style.display = "none";
+if(noLowerRight) element.all("imgLR").style.display = "none";
+
+</script>
+
+

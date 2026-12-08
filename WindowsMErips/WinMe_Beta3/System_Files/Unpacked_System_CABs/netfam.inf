@@ -1,0 +1,52 @@
+[version]
+LayoutFile=layout.inf,layout1.inf,layout2.inf
+signature="$CHICAGO$"
+Class=NetClient
+provider=%V_MS%
+DriverVer=03/29/2000
+[ClassInstall]
+AddReg=NetClientReg
+[NetClientReg]
+HKR,,,,%V_CLASSNAME%
+HKR,,Installer,,"netdi.dll"
+HKR,,Icon,,-7
+HKR,,NoUseClass,,1
+[Manufacturer]
+%V_MS%=MS
+[MS]
+%FAMILY.DeviceDesc%=  FAMILY.ndi,  FAMILY
+[FAMILY.ndi]
+AddReg=FAMILY.ndi.reg
+DeviceID=FAMILY
+[FAMILY.ndi.reg]
+HKR,Ndi,NetType,,1
+HKR,Ndi,DeviceID,,FAMILY
+HKR,Ndi\Interfaces,DefLower,,"netbios,ipxDHost"
+HKR,Ndi\Interfaces,LowerRange,,"netbios,ipxDHost"
+HKR,Ndi\Install,,,"FAMILY.Install"
+HKR,Ndi\Remove,,,"FAMILY.Remove"
+HKR,Ndi,NetworkProvider,,%FAMILY.DeviceDesc%
+HKR,Ndi,HelpText,,%FAMILY_HELP%
+[FAMILY.Install]
+AddReg=NPSTUB.AddReg
+CopyFiles=NPSTUB.Files
+[NPSTUB.AddReg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",NPSTUB,,
+HKLM,"SYSTEM\CurrentControlSet\Services\NPSTUB\NetworkProvider",Name,,%FAMILY.DeviceDesc%
+HKLM,"SYSTEM\CurrentControlSet\Services\NPSTUB\NetworkProvider",ProviderPath,,"ienpstub.dll"
+HKLM,"SYSTEM\CurrentControlSet\Services\NPSTUB\NetworkProvider",RealDLL,,"mslocusr.dll"
+HKLM,"SYSTEM\CurrentControlSet\Services\NPSTUB\NetworkProvider",Description,,%FAMILY.DeviceDesc%
+HKLM,"SYSTEM\CurrentControlSet\Services\NPSTUB\NetworkProvider",NetID,1,00,00,01,00
+HKLM,"SYSTEM\CurrentControlSet\Services\NPSTUB\NetworkProvider",CallOrder,1,00,00,00,40
+[NPSTUB.Files]
+IENPSTUB.dll
+MSLOCUSR.dll
+[FAMILY.Remove]
+DelReg=NPSTUB.AddReg
+[DestinationDirs]
+NPSTUB.Files            = 11    
+[strings]
+V_MS="Microsoft"
+V_CLASSNAME="Network Client"
+FAMILY.DeviceDesc= "Microsoft Family Logon"
+FAMILY_HELP="When Windows starts, Microsoft Family Logon displays a list of users with access to this computer. To log on to Windows, click a user, and then type the correct password."

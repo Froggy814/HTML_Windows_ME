@@ -1,0 +1,56 @@
+[version]
+LayoutFile=Layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=Net
+provider=%DMM%
+DriverVer=03/29/2000
+[Manufacturer]
+%DMM% =  NetCmdrWandis
+[NetCmdrWandis]
+%NetCmdrWandisDesc%  =  NetCmdrWandis.Install, NetCmdrWandisID
+[NetCmdrWandis.Install]
+AddReg=NetCmdr.AddReg.ndi, NetCmdr.AddReg.GenResources, NetCmdr.AddReg.GenParams, NetCmdr.AddReg.DevID
+LogConfig=NetCmdr.LogConfig
+[NetCmdr.AddReg.DevID]
+HKR,Ndi,DeviceID,,"NetCmdrWandisID"        
+[NetCmdr.LogConfig]
+[NetCmdr.AddReg.ndi]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,ncwandis.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"NETCMDR"
+HKR,NDIS,MajorNdisVersion,HEX,03
+HKR,NDIS,MinorNdisVersion,HEX,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndiswan"
+HKR,Ndi\Interfaces,DefLower,,"isdn"
+HKR,Ndi\Interfaces,UpperRange,,"ndiswan"
+HKR,Ndi\Interfaces,LowerRange,,"isdn"
+HKR,Ndi,InstallInf,,"NDISWAN.INF"
+HKR,Ndi\Compatibility,RequireAll,,"NDISWAN"
+HKR,Ndi\Install,ndiswan,,"NetCmdr.ndiswan"
+HKLM,SYSTEM\CurrentControlSet\Services\RemoteAccess\Authentication\Class\isdn\PPPMAC,,,
+HKR,,NumberOfLines,,1
+HKR,TAPI,Properties,1,00,00,00,00
+HKR,TAPI,DeviceCaps,1,14,00,00,00, 02,00,00,00, 00,00,00,00, 01,00,00,00, 01,00,00,00
+HKR,TAPI\Line0,Properties,1,00,00,00,00
+HKR,TAPI\Line0,LineCaps,1,1c,00,00,00, 00,00,00,00, 03,00,00,00, 0F,00,00,00, 07,00,00,00, 02,00,00,00, 02,00,00,00
+HKR,TAPI\Line0\Channel0,Properties,1,00,00,00,00
+HKR,TAPI\Line0\Channel0,ChannelCaps,1,04,00,00,00
+HKR,TAPI\Line0\Channel1,Properties,1,00,00,00,00
+HKR,TAPI\Line0\Channel1,ChannelCaps,1,04,00,00,00
+[NetCmdr.AddReg.GenResources]
+[NetCmdr.AddReg.GenParams]
+[NetCmdr.ndiswan]
+CopyFiles=NetCmdr.ndiswan.CopyFiles
+[NetCmdr.ndiswan.CopyFiles]
+ncwandis.sys          
+ncvector.vxd
+[DestinationDirs]
+DefaultDestDir             =  11    
+NetCmdr.ndiswan.CopyFiles  =  11    
+NetCmdr.CopyFile.inf       =  17    
+[ControlFlags]
+ExcludeFromSelect   =   NetCmdrWandisID
+[strings]
+DMM="Diamond Multimedia"
+NetCmdrWandisDesc="NetCommander ISDN (WANDIS Adapter)"

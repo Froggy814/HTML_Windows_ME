@@ -1,0 +1,438 @@
+[Version]
+Signature="$CHICAGO$"
+Class=PrinterUpgrade
+Provider=Microsoft
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+NoSetupInf=1
+DriverVer=03/29/2000
+[ClassInstall]
+AddReg=ClassReg
+[ClassReg]
+HKR,,,,%ClassName%
+HKR,,Installer,,MSPRINT.DLL
+HKR,,Icon,,-4
+HKR,,NoUseClass,,1
+[Manufacturer]
+"Microsoft"
+[Microsoft]
+"Windows Printing System"         = WPS.DRV,Windows_Printing_System
+"Canon LBP-430W"                  = WPSSS.DRV,Canon_LBP-430W,CanonLBP-430W738F
+"EPSON ActionLaser 1300/W"        = WPSER.DRV,EPSON_ActionLaser_1300/W,EPSONActionLaser_1306420
+"EPSON EPL-5500/W"                = WPSEQ.DRV,EPSON_EPL-5500/W,EPSONEPL-5500D14E
+"Lexmark WinWriter 100"           = WPSLI.DRV,Lexmark_WinWriter_100,LexmarkWinWriter_10084E6
+"Lexmark WinWriter 200"           = WPSLB.DRV,Lexmark_WinWriter_200,LexmarkWinWriter_2008416
+"Lexmark WinWriter 400"           = WPSLL.DRV,Lexmark_WinWriter_400,Lexmark_Internationa2F10
+"Lexmark WinWriter 600"           = WPSLX.DRV,Lexmark_WinWriter_600,Lexmark_InternationaEFB1
+"NEC SuperScript Color 3000"      = WPSNC3.DRV,NEC_SuperScript_Color_3000,NECSuperScript_Color775F
+"Olivetti PG304"                  = WPSOO.DRV,Olivetti_PG304,OlivettiOlivetti_PG33FC4
+"Samsung MyLaser-4"               = WPSML4.DRV,Samsung_MyLaser-4,SAMSUNGML-84D432
+"Samsung MyLaser-5"               = WPSML.DRV,Samsung_MyLaser-5,SAMSUNGML-8514F3
+"Samsung MyLaser-6"               = WPSML6.DRV,Samsung_MyLaser-6,SAMSUNGML-8675B7
+[WPS.DRV]
+CopyFiles=WPS_FILES
+DriverFile=WPSLJ.DRV
+DataSection=WPS_DATA
+DriverVer=03/29/2000
+[WPSEQ.DRV]
+CopyFiles=WPS_FILES
+DriverFile=WPSEQ.DRV
+DataSection=WPS_DATA
+DriverVer=03/29/2000
+[WPSER.DRV]
+CopyFiles=WPS_FILES
+DriverFile=WPSER.DRV
+DataSection=WPS_DATA
+DriverVer=03/29/2000
+[WPSLI.DRV]
+CopyFiles=WPS_FILES
+DriverFile=WPSLI.DRV
+DataSection=WPS_DATA
+DriverVer=03/29/2000
+[WPSLB.DRV]
+CopyFiles=WPS_FILES
+DriverFile=WPSLB.DRV
+DataSection=WPS_DATA
+DriverVer=03/29/2000
+[WPSLL.DRV]
+CopyFiles=WPS_FILES
+DriverFile=WPSLL.DRV
+DataSection=WPS_DATA
+DriverVer=03/29/2000
+[WPSLX.DRV]
+CopyFiles=WPS_FILES
+DriverFile=WPSLX.DRV
+DataSection=WPS_DATA
+DriverVer=03/29/2000
+[WPSML.DRV]
+CopyFiles=WPS_FILES
+DriverFile=WPSML.DRV
+DataSection=WPS_DATA
+DriverVer=03/29/2000
+[WPSML4.DRV]
+CopyFiles=WPS_FILES
+DriverFile=WPSML4.DRV
+DataSection=WPS_DATA
+DriverVer=03/29/2000
+[WPSML6.DRV]
+CopyFiles=WPS_FILES
+DriverFile=WPSML6.DRV
+DataSection=WPS_DATA
+DriverVer=03/29/2000
+[WPSSS.DRV]
+CopyFiles=WPS_FILES
+DriverFile=WPSSS.DRV
+DataSection=WPS_DATA
+DriverVer=03/29/2000
+[WPSOO.DRV]
+CopyFiles=WPS_FILES
+DriverFile=WPSOO.DRV
+DataSection=WPS_DATA
+DriverVer=03/29/2000
+[WPSNC3.DRV]
+CopyFiles=WPS_FILES
+DriverFile=WPSNC3.DRV
+DataSection=WPS_DATA
+DriverVer=03/29/2000
+[WPS_FILES]
+WPSMON.DLL
+WPSMON16.DLL
+WPS_UPDT.DLL
+[WPS_DATA]
+DefaultDataType=EMF
+LanguageMonitor="WPS Monitor,wpsmon.dll"
+VendorSetup="wps_updt.dll,WPS_Update"
+[DestinationDirs]
+DefaultDestDir=11
+[Strings]
+ClassName="Printer Upgrades"
+[Setup Printer Mapping]
+"Agfa Compugraphic Genics"       = "HP LaserJet 2000"
+"Apricot Laser"                  = "HP LaserJet Plus"
+"AST TurboLaser/PS"              = "AST TurboLaser-PS"
+"Canon BJ-10e"                   = "Canon Bubble-Jet BJ-10e"
+"Canon BJ-200"                   = "Canon Bubble-Jet BJ-200"
+"Canon BJ-200e"                  = "Canon Bubble-Jet BJ-200e"
+"Canon BJ-230"                   = "Canon Bubble-Jet BJ-230"
+"Canon BJC-70"                   = "Canon Bubble-Jet BJC-70"
+"Canon BJC-600"                  = "Canon Bubble-Jet BJC-600"
+"Canon BJC-600e"                 = "Canon Bubble-Jet BJC-600e"
+"Canon BJC-800"                  = "Canon Bubble-Jet BJC-800"
+"Canon BJC-4000"                 = "Canon Bubble-Jet BJC-4000"
+"Canon Bubble-Jet"               = "Canon Bubble-Jet BJ-130e"
+"Canon LBP-8II"                  = "Canon LBP-8 II"
+"Canon LBP-8III/LBP-4"           = "Canon LBP-8 III"
+"Digital PrintServer 20/turbo"   = "Digital turbo PrintServer 20"
+"Digital PrintServer 40"         = "Digital PrintServer 40 Plus"
+"Fujitsu DL 1100 Colour"         = "Fujitsu DL 1100 Color"
+"HP DeskJet PLUS Printer"        = "HP DeskJet Plus"
+"HP DeskJet Printer"             = "HP DeskJet"
+"HP DeskJet 1200C PostScript"    = "HP DeskJet 1200C/PS"
+"HP DeskJet 1200C/PS v1"         = "HP DeskJet 1200C/PS"
+"HP DeskJet 310"                 = "HP DeskJet 310 Printer"
+"HP DeskJet 310 (Monochrome)"    = "HP DeskJet 310 Printer"
+"HP DeskJet 320"                 = "HP DeskJet 320 Printer"
+"HP DeskJet 320 (Monochrome)"    = "HP DeskJet 320 Printer"
+"HP DeskJet 500 Printer"         = "HP DeskJet 500"
+"HP DeskJet 510 Printer"         = "HP DeskJet 510"
+"HP DeskJet 500C"                = "HP DeskJet 500C Printer"
+"HP DeskJet 500C (Monochrome)"   = "HP DeskJet 500C Printer"
+"HP DeskJet 520"                 = "HP DeskJet 520 Printer"
+"HP DeskJet 540"                 = "HP DeskJet 540 Printer"
+"HP DeskJet 540 (Monochrome)"    = "HP DeskJet 540 Printer"
+"HP DeskJet 550C (Monochrome)"   = "HP DeskJet 550C Printer"
+"HP DeskJet 550C"                = "HP DeskJet 550C Printer"
+"HP DeskJet 560C"                = "HP DeskJet 560C Printer"
+"HP DeskJet 600 Printer"         = "HP DeskJet 540 Printer"
+"HP DeskJet 660C Printer"        = "HP DeskJet 550C Printer"
+"HP DeskJet 850C Printer"        = "HP DeskJet 550C Printer"
+"HP DeskJet Portable"            = "HP DeskJet Portable Printer"
+"HP LaserJet 4 Plus/4M Plus"     = "HP LaserJet 4 Plus"
+"HP LaserJet 4/4M Plus PS 300"   = "HP LaserJet 4/4M Plus PS"
+"HP LaserJet 4/4M Plus PS 600"   = "HP LaserJet 4/4M Plus PS"
+"HP LaserJet 4/4M PS 300 dpi"    = "HP LaserJet 4/4M PostScript"
+"HP LaserJet 4/4M PS 600 dpi"    = "HP LaserJet 4/4M PostScript"
+"HP LaserJet 4P/4MP PS 300 dpi"  = "HP LaserJet 4P/4MP PostScript"
+"HP LaserJet 4P/4MP PS 600 dpi"  = "HP LaserJet 4P/4MP PostScript"
+"HP LaserJet 4Si/4SiMX PS 300dpi"= "HP LaserJet 4Si/4SiMX PS"
+"HP LaserJet 4Si/4SiMX PS 600dpi"= "HP LaserJet 4Si/4SiMX PS"
+"HP LaserJet 4MV PostScript"     = "HP LaserJet 4V/4MV PostScript"
+"HP LaserJet IID PostScript"     = "HP LaserJet IID PS Cartridge"
+"HP LaserJet IIP PostScript"     = "HP LaserJet IIP PS Cartridge"
+"HP LaserJet III PostScript"     = "HP LaserJet III PS Cartridge"
+"HP LaserJet IIID PostScript"    = "HP LaserJet IIID PS Cartridge"
+"HP LaserJet IIIP PostScript"    = "HP LaserJet IIIP PS Cartridge"
+"HP PaintJet Series 1.0 Driver"  = "HP PaintJet"
+"HP PaintJet XL300"              = "HP PaintJet XL 300"
+"IBM Color Printer"              = "Generic / Text Only"
+"IBM ExecJet"                    = "IBM ExecJet 4072"
+"IBM Laser Printer 4019"         = "IBM 4019 LaserPrinter"
+"IBM Laser Printer 4029"         = "IBM 4029 LaserPrinter"
+"IBM 4029 Accelerator"           = "IBM 4029 LaserPrinter"
+"IBM LaserPrinter 4019 PS17"     = "IBM 4019 LaserPrinter PS17"
+"IBM LaserPrinter 4019 PS39"     = "IBM 4019 LaserPrinter PS39"
+"IBM LaserPrinter 4029 PS17"     = "IBM 4029 LaserPrinter PS17"
+"IBM LaserPrinter 4029 PS39"     = "IBM 4029 LaserPrinter PS39"
+"IBM LP4037 5E Printer"          = "IBM 4037 5E"
+"IBM PS/1"                       = "IBM 2390 PS/1" 
+"IBM5204 drv"                    = "IBM QuickWriter 5204"
+"Kyocera F-Series (USA)"         = "Kyocera F-1000"
+"Kyocera F-5000 (USA)"           = "Kyocera F-5000"
+"Linotronic 200/230"             = "Linotronic 200"
+"Linotronic 300 v49.3"           = "Linotronic 300 v47.1"
+"NEC Silentwriter2 90"           = "NEC Silentwriter2 Model 90" 
+"NEC Silentwriter LC890"         = "NEC Silentwriter LC 890"
+"NEC Silentwriter LC890XL"       = "NEC Silentwriter LC 890XL"
+"Okidata 92/93-IBM"              = "Okidata ML 92-IBM"
+"Okidata OL830/PS"               = "Okidata OL830 PostScript"
+"Okidata OL410e 600mode"         = "Okidata OL-410e"
+"Oki OL840/PS"                   = "Oki OL-840/PS"
+"Olivetti PG 303"                = "Apple LaserWriter Plus"
+"Olivetti PG 308 HS Postscript"  = "Apple LaserWriter Plus"
+"Panasonic KX-P4455 v51.4"       = "Panasonic KX-P4455"
+"QMS ColorScript 100"            = "QMS ColorScript 100 Model 10"
+"Star NX-2480 Rainbow"           = "Star NX-2480"
+"TI microLaser Pro 600/pcl5"     = "TI microLaser Pro 600"
+"TI microLaser Pro PS23"         = "TI microLaser Pro 600 2014 PS23"
+"TI microLaser Pro 600 L2 PS23"  = "TI microLaser Pro 600 2014 PS23"
+[Printer Mapping]
+"HP LaserJet 4ML"                = "HP LaserJet 4ML"
+"HP LaserJet 4L"                 = "HP LaserJet 4L"
+"HP LaserJet 4 Plus/4M Plus"     = "HP LaserJet 4 Plus"
+"HP LaserJet 4/4M"               = "HP LaserJet 4"
+"HP LaserJet 4P/4MP"             = "HP LaserJet 4P"
+"HP LaserJet 4Si/4Si MX"         = "HP LaserJet 4Si"
+"HP LaserJet 4Si/4SiMX"          = "HP LaserJet 4Si"
+"HP LaserJet 4V/4MV"             = "HP LaserJet 4V"
+"HP LaserJet 5P/5MP"             = "HP LaserJet 5P"
+"HPGL Plotter"                   = "HP ColorPro"
+"Matrix"                         = "Generic / Text Only"
+"PostScript (MGXPS24)"           = "Apple LaserWriter Plus"
+"PostScript (Micrografx)"        = "Apple LaserWriter Plus"
+"PaintJet (Micrografx)"          = "HP PaintJet"
+"TeleGrafx - MAGICorp"           = "Generic / Text Only"
+"TeleGrafx - Slidemasters"       = "Generic / Text Only"
+"Toshiba Printer"                = "Toshiba P351"
+"VideoShow"                      = "Generic / Text Only"
+[3.0 Format]
+"Epson 9 pin"                    = "EPSON9drv",                 0,    "Printer",      "00"
+"Epson 24 pin"                   = "EPSON24drv",                0,    "Printer",      "0"
+"Epson GQ-3500"                  = "intl",                      0,    "sCountry",     "United States"
+"Fujitsu Dot Matrix"             = "Fujitsu Dot Matrix",        0,    "Printer Type", "9 Pins"
+"HP DeskJet Family"              = "DESKJET,",                  1,    "prtindex",     "0"
+"HP PaintJet Series"             = "HP PaintJet Series,",       1,    "Printer",      "1"
+"HP Plotter"                     = "HPPLOT",                    0,    "__USEPORT__",  "ColorPro"
+"IBM Proprinter 24"              = "Proprinter 24 drv",         0,    "Printer",      "0"
+"IBM Proprinters"                = "PROPRINTERdrv",             0,    "Printer",      "0"
+"NEC Pinwriter"                  = "NEC Pinwriter",             0,    "Pinwriter",    "0"
+"Okidata 24 pin"                 = "Okidata 24 pin drv",        0,    "Printer",      "0"
+"Okidata 9 Pin"                  = "Okidata 9 pin drv",         0,    "Printer",      "0"
+"Okidata 9 Pin IBM"              = "Okidata 9 pin IBM drv",     0,    "Printer",      "0"
+"PCL / HP LaserJet"              = "HPPCL,",                    1,    "prtindex",     "0"
+"PostScript Printer"             = "PostScript,",               1,    "device",       "2"
+[Epson 9 pin]
+"00" = "Epson FX-80"
+"01" = "Epson FX-100"
+"02" = "Epson FX-80+"
+"03" = "Epson FX-100+"
+"04" = "Epson FX-85"
+"05" = "Epson FX-185"
+"06" = "Epson FX-86e"
+"07" = "Epson FX-850"
+"08" = "Epson JX-80"
+"09" = "Epson EX-800"
+"10" = "Epson LX-80"
+"11" = "Epson LX-86"
+"12" = "Epson LX-800"
+"13" = "Epson DFX-5000"
+"14" = "Epson APL-750"
+"15" = "Epson APL-1000"
+"16" = "Epson MX-80"
+"17" = "Epson MX-100"
+"18" = "Epson RX-80"
+"19" = "Epson RX-100"
+[Epson 24 pin]
+"0" = "Epson LQ-500"
+"1" = "Epson LQ-800"
+"2" = "Epson LQ-850"
+"3" = "Epson LQ-1500"
+"4" = "Epson LQ-2500"
+"5" = "Epson SQ-2500"
+"6" = "Epson APL-750"
+"7" = "Epson LQ-500"
+[Epson GQ-3500]
+"United States"    = "HP LaserJet Plus"
+"Canada (English)" = "HP LaserJet Plus"
+"Canada (French)"  = "HP LaserJet Plus"
+[Fujitsu Dot Matrix]
+"9 Pins"  = "Fujitsu DX 2100"
+"24 Pins" = "Fujitsu DL 2400"
+[HP DeskJet Family]
+"0" = "HP DeskJet"
+"1" = "HP DeskJet"
+"2" = "HP DeskJet"
+"3" = "HP DeskJet Plus"
+"4" = "HP DeskJet Plus"
+"5" = "HP DeskJet Plus"
+"6" = "HP DeskJet Plus"
+"7" = "HP DeskJet Plus"
+[HP PaintJet Series]
+"1" = "HP PaintJet"
+"2" = "HP PaintJet XL"
+[HP Plotter]
+"ColorPro"          = "HP ColorPro"
+"ColorPro with GEC" = "HP ColorPro with GEC"
+"7470A"             = "HP 7470A"
+"7475A"             = "HP 7475A"
+"7550A"             = "HP 7550A"
+"7580A"             = "HP 7580A"
+"7580B"             = "HP 7580B"
+"7585A"             = "HP 7585A"
+"7585B"             = "HP 7585B"
+"7586B"             = "HP 7586B"
+"DraftPro"          = "HP DraftPro"
+"DraftPro DXL"      = "HP DraftPro DXL"
+"DraftPro EXL"      = "HP DraftPro EXL"
+"DraftMaster I"     = "HP DraftMaster I"
+"DraftMaster II"    = "HP DraftMaster II" 
+[IBM Proprinter 24]
+"0" = "IBM Proprinter X24"
+"1" = "IBM Proprinter XL24"
+"2" = "IBM Proprinter X24e"
+"3" = "IBM Proprinter XL24e"
+[IBM Proprinters]
+"0" = "IBM Proprinter"
+"1" = "IBM Proprinter II"
+"2" = "IBM Proprinter XL"
+"3" = "IBM Proprinter XL II"
+"4" = "IBM Proprinter III"
+[NEC Pinwriter]
+"0" = "NEC Pinwriter CP6"
+"1" = "NEC Pinwriter CP7"
+"2" = "NEC Pinwriter P2200"
+"3" = "NEC Pinwriter P5200"
+"4" = "NEC Pinwriter P5300"
+"5" = "NEC Pinwriter P5XL"
+"6" = "NEC Pinwriter P6"
+"7" = "NEC Pinwriter P7"
+[Okidata 24 pin]
+"0" = "Okidata ML 393"
+"1" = "Okidata ML 393C"
+"2" = "Okidata ML 390"
+[Okidata 9 Pin]
+"0" = "Okidata ML 192"
+"1" = "Okidata ML 193"
+"2" = "Okidata ML 320"
+"3" = "Okidata ML 321"
+[Okidata 9 Pin IBM]
+"0" = "Okidata ML 192-IBM"
+"1" = "Okidata ML 193-IBM"
+"2" = "Okidata ML 320-IBM"
+"3" = "Okidata ML 321-IBM"
+[PCL / HP LaserJet]
+"0"  = "HP LaserJet Series II"
+"1"  = "HP LaserJet Series II"
+"2"  = "HP LaserJet Series II"
+"3"  = "HP LaserJet Series II"
+"4"  = "HP LaserJet IID"
+"5"  = "HP LaserJet IID"
+"6"  = "HP LaserJet IID"
+"7"  = "HP LaserJet IID"
+"8"  = "HP LaserJet IIP"
+"9"  = "HP LaserJet IIP"
+"10" = "HP LaserJet IIP"
+"11" = "HP LaserJet IIP"
+"12" = "HP LaserJet IIP"
+"13" = "HP LaserJet Plus"
+"14" = "HP LaserJet Plus"
+"15" = "HP LaserJet 500+"
+"16" = "HP LaserJet 500+"
+"17" = "HP LaserJet 2000"
+"18" = "HP LaserJet 2000"
+"19" = "HP LaserJet 2000"
+"20" = "HP LaserJet 2000"
+"21" = "HP LaserJet 2000"
+"22" = "HP LaserJet"
+"23" = "HP LaserJet 2000"
+"24" = "HP LaserJet Plus"
+"25" = "HP LaserJet Plus"
+"26" = "HP LaserJet Plus"
+"27" = "HP LaserJet Plus"
+"28" = "Epson EPL-6000"
+"29" = "Epson EPL-6000"
+"30" = "Epson EPL-6000"
+"31" = "HP LaserJet Plus"
+"32" = "HP LaserJet Plus"
+"33" = "HP LaserJet Plus"
+"34" = "Kyocera F-1000"
+"35" = "Kyocera F-1000"
+"36" = "Kyocera F-1000"
+"37" = "Kyocera F-1000"
+"38" = "Kyocera F-1000"
+"39" = "Kyocera F-1000"
+"40" = "Kyocera F-1000"
+"41" = "Kyocera F-1000"
+"42" = "Kyocera F-1000"
+"43" = "Kyocera F-1000"
+"44" = "NEC Silentwriter LC 860 Plus"
+"45" = "NEC Silentwriter LC 860 Plus"
+"46" = "NEC Silentwriter LC 860 Plus"
+"47" = "NEC Silentwriter LC 860 Plus"
+"48" = "NEC Silentwriter LC 860 Plus"
+"49" = "NEC Silentwriter LC 860 Plus"
+"50" = "Okidata LaserLine 6"
+"51" = "Olivetti PG 108"
+"52" = "Olivetti PG 108"
+"53" = "Olivetti PG 108"
+"54" = "Olivetti PG 108"
+"55" = "Olivetti PG 208 M2"
+"56" = "Olivetti PG 208 M2"
+"57" = "Olivetti PG 208 M2"
+"58" = "Olivetti PG 208 M2"
+"59" = "Olivetti PG 308 HS"
+"60" = "Olivetti ETV 5000"
+"61" = "QuadLaser I"
+"62" = "Tandy LP-1000"
+"63" = "Tegra Genesis"
+"64" = "Toshiba PageLaser12"
+"65" = "Toshiba PageLaser12"
+"66" = "Wang LDP8"
+"67" = "Wang LDP8"
+"68" = "Wang LDP8"
+"69" = "Wang LDP8"
+[PostScript Printer]
+"1"  = "Apple LaserWriter"
+"2"  = "Apple LaserWriter Plus"
+"3"  = "Apple LaserWriter Plus"
+"4"  = "Apple LaserWriter II NT"
+"5"  = "Apple LaserWriter II NTX"
+"6"  = "AST TurboLaser-PS"
+"7"  = "Dataproducts LZR-2665"
+"8"  = "IBM Personal Pageprinter"
+"9"  = "IBM Personal Page Printer II-30"
+"10" = "IBM Personal Page Printer II-31"
+"11" = "Linotronic 200"
+"12" = "Linotronic 330"
+"13" = "Linotronic 530"
+"14" = "QMS ColorScript 100 Model 10"
+"15" = "NEC Silentwriter LC 890"
+"16" = "QMS-PS 800"
+"17" = "QMS-PS 800 Plus"
+"18" = "QMS-PS 810"
+"19" = "PostScript Printer"
+"20" = "PostScript Printer"
+"21" = "Varityper VT-600"
+"22" = "Apple LaserWriter Plus"
+"23" = "Apple LaserWriter Plus"
+"24" = "Apple LaserWriter Plus"
+"25" = "Apple LaserWriter Plus"
+"26" = "Digital LN03R ScriptPrinter"
+"27" = "Digital PrintServer 40 Plus"
+"28" = "NEC Colormate PS/40"
+"29" = "NEC Silentwriter LC 890XL"
+"30" = "Apple LaserWriter Plus"
+"31" = "Apple LaserWriter Plus"
+"32" = "Apple LaserWriter Plus"
+[WPD_NickNames]
+"EPSON EPL-7500"            = "Epson EPL-7500"
+"IBM 4019 v52.1 (17 Fonts)" = "IBM 4019 LaserPrinter PS17"
+"IBM 4019 v52.1 (39 Fonts)" = "IBM 4019 LaserPrinter PS39"

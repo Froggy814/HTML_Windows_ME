@@ -1,0 +1,36 @@
+[version]
+signature="$CHICAGO$"
+SetupClass=BASE
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+[BaseWinOptions]
+regwiz.reg
+[DestinationDirs]
+regwiz.files             = 11    
+regwiz.files.inf         = 17    
+[regwiz.reg]
+CopyFiles       =regwiz.files, regwiz.files.inf
+AddReg          =RegWizRegEntry1, RegWizRegEntry2
+DelReg          =RegWiz.DelReg
+UpdateInis      =regwiz.inis
+[regwiz.files]
+regwizC.DLL     
+Regwiz.exe      
+oemreg.dll      
+oemreg.bin      
+sysinv.dll      
+[regwiz.files.inf]
+regwiz.inf
+[RegWizRegEntry1]
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce","regwizc.dll",,"%11%\regsvr32.exe /s %11%\regwizc.dll"
+[RegWiz.DelReg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion,"InventoryPath"
+[RegWizRegEntry2]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion,"RegistrationExtDLL",,"OEMREG.DLL"
+HKLM,"SOFTWARE\Microsoft\Shared Tools\Registration Wizard\1.0","Location",,"%11%"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion,"RegDone",,""
+[regwiz.inis]
+setup.ini, progman.groups,, "Access_grp=%APPS_DESC%"
+setup.ini, Access_grp,,"""%OLR_Link_Desc%"""
+[Strings]
+APPS_DESC = "Accessories" 
+OLR_Link_Desc = "Online Registration" 

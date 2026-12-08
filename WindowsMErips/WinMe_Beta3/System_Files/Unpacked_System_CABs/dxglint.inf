@@ -1,0 +1,26 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Signature=$CHICAGO$
+Class="3D Accelerators"
+Provider=%String0%
+DriverVer=03/29/2000
+[ClassInstall]
+AddReg=3DAcc_Reg
+ClassOrder=CLASS_ORDER_SYSTEM
+[3DAcc_Reg]
+HKR,,,,%String4%
+[Manufacturer]
+%String1%=3Dlabs
+[3Dlabs]
+%String2%=Delta,PCI\VEN_3D3D&DEV_0003
+%String3%=Permedia,PCI\VEN_3D3D&DEV_1004
+[GlintSX]
+[GlintTX]
+[Delta]
+[Permedia]
+[Strings]
+String0="3Dlabs Incorporated"
+String1="3Dlabs Incorporated"
+String2="Delta Geometry Processor"
+String3="Permedia"
+String4="3D Accelerators"

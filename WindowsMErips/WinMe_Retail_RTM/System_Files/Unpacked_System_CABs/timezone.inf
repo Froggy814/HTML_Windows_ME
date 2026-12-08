@@ -1,0 +1,847 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[BaseWinOptions]
+Install_TimeZone
+[Install_TimeZone]
+AddReg=timezone
+DelReg=timezone.old
+[timezone.old]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones"
+[timezone]
+HKLM,"System\CurrentControlSet\control\TimeZoneInformation",ActiveTimeBias,3,0x00,0x00,0x00,0x00
+HKLM,"System\CurrentControlSet\control\TimeZoneInformation",StandardName,2,"!!!First Boot!!!"
+HKLM,"System\CurrentControlSet\control\TimeZoneInformation",DaylightName,2,"!!!First Boot!!!"
+HKLM,"System\CurrentControlSet\control\TimeZoneInformation",Bias,3,0x00,0x00,0x00,0x00
+HKLM,"System\CurrentControlSet\control\TimeZoneInformation",StandardBias,3,0x00,0x00,0x00,0x00
+HKLM,"System\CurrentControlSet\control\TimeZoneInformation",DaylightBias,3,0x00,0x00,0x00,0x00
+HKLM,"System\CurrentControlSet\control\TimeZoneInformation",StandardStart,3,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+HKLM,"System\CurrentControlSet\control\TimeZoneInformation",DaylightStart,3,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones",,,%GMT_MINUS_08_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Dateline",Display,,%GMT_MINUS_12_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Dateline",Dlt,,%GMT_MINUS_12_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Dateline",Std,,%GMT_MINUS_12_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Dateline",MapID,,"24,25"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Dateline",TZI,1,\
+d0,02,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Samoa",Display,,%GMT_MINUS_11_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Samoa",Dlt,,%GMT_MINUS_11_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Samoa",Std,,%GMT_MINUS_11_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Samoa",MapID,,"26,27"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Samoa",TZI,1,\
+94,02,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Hawaiian",Display,,%GMT_MINUS_10_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Hawaiian",Dlt,,%GMT_MINUS_10_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Hawaiian",Std,,%GMT_MINUS_10_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Hawaiian",MapID,,"28,29"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Hawaiian",TZI,1,\
+58,02,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Alaskan",Display,,%GMT_MINUS_09_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Alaskan",Dlt,,%GMT_MINUS_09_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Alaskan",Std,,%GMT_MINUS_09_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Alaskan",MapID,,"30,31"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Alaskan",TZI,1,\
+1c,02,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,04,00,00,00,01,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Pacific",Display,,%GMT_MINUS_08_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Pacific",Dlt,,%GMT_MINUS_08_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Pacific",Std,,%GMT_MINUS_08_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Pacific",MapID,,"32,33"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Pacific",TZI,1,\
+e0,01,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,04,00,00,00,01,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Mountain",Display,,%GMT_MINUS_07_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Mountain",Dlt,,%GMT_MINUS_07_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Mountain",Std,,%GMT_MINUS_07_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Mountain",MapID,,"34,35"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Mountain",TZI,1,\
+a4,01,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,04,00,00,00,01,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\US Mountain",Display,,%GMT_MINUS_07_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\US Mountain",Dlt,,%GMT_MINUS_07_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\US Mountain",Std,,%GMT_MINUS_07_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\US Mountain",MapID,,"-1,87"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\US Mountain",TZI,1,\
+a4,01,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central",Display,,%GMT_MINUS_06_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central",Dlt,,%GMT_MINUS_06_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central",Std,,%GMT_MINUS_06_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central",MapID,,"36,37"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central",TZI,1,\
+68,01,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,04,00,00,00,01,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Canada Central",Display,,%GMT_MINUS_06_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Canada Central",Dlt,,%GMT_MINUS_06_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Canada Central",Std,,%GMT_MINUS_06_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Canada Central",MapID,,"-1,86"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Canada Central",TZI,1,\
+68,01,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Mexico",Display,,%GMT_MINUS_06_C_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Mexico",Dlt,,%GMT_MINUS_06_C_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Mexico",Std,,%GMT_MINUS_06_C_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Mexico",MapID,,"-1,85"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Mexico",TZI,1,\
+68,01,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,04,00,00,00,01,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central America",Display,,%GMT_MINUS_06_D_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central America",Dlt,,%GMT_MINUS_06_D_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central America",Std,,%GMT_MINUS_06_D_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central America",MapID,,"-1,85"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central America",TZI,1,\
+68,01,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Eastern",Display,,%GMT_MINUS_05_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Eastern",Dlt,,%GMT_MINUS_05_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Eastern",Std,,%GMT_MINUS_05_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Eastern",MapID,,"38,39"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Eastern",TZI,1,\
+2c,01,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,04,00,00,00,01,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\US Eastern",Display,,%GMT_MINUS_05_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\US Eastern",Dlt,,%GMT_MINUS_05_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\US Eastern",Std,,%GMT_MINUS_05_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\US Eastern",MapID,,"-1,84"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\US Eastern",TZI,1,\
+2c,01,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SA Pacific",Display,,%GMT_MINUS_05_C_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SA Pacific",Dlt,,%GMT_MINUS_05_C_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SA Pacific",Std,,%GMT_MINUS_05_C_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SA Pacific",MapID,,"-1,83"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SA Pacific",TZI,1,\
+2c,01,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Atlantic",Display,,%GMT_MINUS_04_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Atlantic",Dlt,,%GMT_MINUS_04_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Atlantic",Std,,%GMT_MINUS_04_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Atlantic",MapID,,"40,41"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Atlantic",TZI,1,\
+f0,00,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,04,00,00,00,01,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SA Western",Display,,%GMT_MINUS_04_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SA Western",Dlt,,%GMT_MINUS_04_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SA Western",Std,,%GMT_MINUS_04_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SA Western",MapID,,"-1,82"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SA Western",TZI,1,\
+f0,00,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Pacific SA",Display,,%GMT_MINUS_04_C_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Pacific SA",Dlt,,%GMT_MINUS_04_C_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Pacific SA",Std,,%GMT_MINUS_04_C_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Pacific SA",MapID,,"-1,82"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Pacific SA",TZI,1,\
+f0,00,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,03,00,06,00,02,00,00,00,00,00,00,00,00,00,\
+00,00,0a,00,06,00,02,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Newfoundland",Display,,%GMT_MINUS_0330_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Newfoundland",Dlt,,%GMT_MINUS_0330_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Newfoundland",Std,,%GMT_MINUS_0330_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Newfoundland",MapID,,"-1,81"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Newfoundland",TZI,1,\
+d2,00,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,04,00,00,00,01,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. South America",Display,,%GMT_MINUS_03_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. South America",Dlt,,%GMT_MINUS_03_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. South America",Std,,%GMT_MINUS_03_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. South America",MapID,,"-1,80"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. South America",TZI,1,\
+b4,00,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,02,00,00,00,02,00,02,00,00,00,00,00,00,00,\
+00,00,0a,00,00,00,03,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SA Eastern",Display,,%GMT_MINUS_03_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SA Eastern",Dlt,,%GMT_MINUS_03_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SA Eastern",Std,,%GMT_MINUS_03_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SA Eastern",MapID,,"42,43"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SA Eastern",TZI,1,\
+b4,00,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Greenland",Display,,%GMT_MINUS_03_C_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Greenland",Dlt,,%GMT_MINUS_03_C_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Greenland",Std,,%GMT_MINUS_03_C_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Greenland",MapID,,"-1,80"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Greenland",TZI,1,\
+b4,00,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,04,00,00,00,01,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Mid-Atlantic",Display,,%GMT_MINUS_02_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Mid-Atlantic",Dlt,,%GMT_MINUS_02_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Mid-Atlantic",Std,,%GMT_MINUS_02_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Mid-Atlantic",MapID,,"44,45"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Mid-Atlantic",TZI,1,\
+78,00,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,09,00,00,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Azores",Display,,%GMT_MINUS_01_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Azores",Dlt,,%GMT_MINUS_01_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Azores",Std,,%GMT_MINUS_01_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Azores",MapID,,"46,47"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Azores",TZI,1,\
+3c,00,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,03,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Cape Verde",Display,,%GMT_MINUS_01_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Cape Verde",Dlt,,%GMT_MINUS_01_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Cape Verde",Std,,%GMT_MINUS_01_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Cape Verde",MapID,,"46,47"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Cape Verde",TZI,1,\
+3c,00,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\GMT",Display,,%GMT_PLUS_00_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\GMT",Dlt,,%GMT_PLUS_00_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\GMT",Std,,%GMT_PLUS_00_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\GMT",MapID,,"0,1"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\GMT",TZI,1,\
+00,00,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,01,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Greenwich",Display,,%GMT_PLUS_00_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Greenwich",Dlt,,%GMT_PLUS_00_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Greenwich",Std,,%GMT_PLUS_00_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Greenwich",MapID,,"88,89"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Greenwich",TZI,1,\
+00,00,00,00,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central Europe",Display,,%GMT_PLUS_01_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central Europe",Dlt,,%GMT_PLUS_01_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central Europe",Std,,%GMT_PLUS_01_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central Europe",MapID,,"-1,66"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central Europe",TZI,1,\
+c4,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,03,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central European",Display,,%GMT_PLUS_01_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central European",Dlt,,%GMT_PLUS_01_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central European",Std,,%GMT_PLUS_01_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central European",MapID,,"2,3"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central European",TZI,1,\
+c4,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,03,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Romance",Display,,%GMT_PLUS_01_C_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Romance",Dlt,,%GMT_PLUS_01_C_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Romance",Std,,%GMT_PLUS_01_C_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Romance",MapID,,"-1,64"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Romance",TZI,1,\
+c4,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,03,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\W. Europe",Display,,%GMT_PLUS_01_D_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\W. Europe",Dlt,,%GMT_PLUS_01_D_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\W. Europe",Std,,%GMT_PLUS_01_D_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\W. Europe",MapID,,"2,3"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\W. Europe",TZI,1,\
+c4,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,03,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\W. Central Africa",Display,,%GMT_PLUS_01_E_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\W. Central Africa",Dlt,,%GMT_PLUS_01_E_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\W. Central Africa",Std,,%GMT_PLUS_01_E_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\W. Central Africa",MapID,,"-1,66"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\W. Central Africa",TZI,1,\
+c4,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. Europe",Display,,%GMT_PLUS_02_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. Europe",Dlt,,%GMT_PLUS_02_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. Europe",Std,,%GMT_PLUS_02_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. Europe",MapID,,"4,5"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. Europe",TZI,1,\
+88,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,09,00,00,00,05,00,01,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Egypt",Display,,%GMT_PLUS_02_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Egypt",Dlt,,%GMT_PLUS_02_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Egypt",Std,,%GMT_PLUS_02_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Egypt",MapID,,"4,68"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Egypt",TZI,1,\
+88,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,09,00,03,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,05,00,05,00,01,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\FLE",Display,,%GMT_PLUS_02_C_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\FLE",Dlt,,%GMT_PLUS_02_C_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\FLE",Std,,%GMT_PLUS_02_C_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\FLE",MapID,,"-1,67"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\FLE",TZI,1,\
+88,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,04,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,03,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\GTB",Display,,%GMT_PLUS_02_D_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\GTB",Dlt,,%GMT_PLUS_02_D_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\GTB",Std,,%GMT_PLUS_02_D_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\GTB",MapID,,"-1,67"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\GTB",TZI,1,\
+88,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,03,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Israel",Display,,%GMT_PLUS_02_E_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Israel",Dlt,,%GMT_PLUS_02_E_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Israel",Std,,%GMT_PLUS_02_E_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Israel",MapID,,"-1,70"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Israel",TZI,1,\
+88,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\South Africa",Display,,%GMT_PLUS_02_F_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\South Africa",Dlt,,%GMT_PLUS_02_F_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\South Africa",Std,,%GMT_PLUS_02_F_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\South Africa",MapID,,"4,69"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\South Africa",TZI,1,\
+88,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Russian",Display,,%GMT_PLUS_03_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Russian",Dlt,,%GMT_PLUS_03_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Russian",Std,,%GMT_PLUS_03_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Russian",MapID,,"6,7"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Russian",TZI,1,\
+4c,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,03,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Arab",Display,,%GMT_PLUS_03_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Arab",Dlt,,%GMT_PLUS_03_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Arab",Std,,%GMT_PLUS_03_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Arab",MapID,,"-1,71"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Arab",TZI,1,\
+4c,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. Africa",Display,,%GMT_PLUS_03_C_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. Africa",Dlt,,%GMT_PLUS_03_C_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. Africa",Std,,%GMT_PLUS_03_C_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. Africa",MapID,,"-1,71"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. Africa",TZI,1,\
+4c,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Arabic",Display,,%GMT_PLUS_03_D_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Arabic",Dlt,,%GMT_PLUS_03_D_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Arabic",Std,,%GMT_PLUS_03_D_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Arabic",MapID,,"-1,71"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Arabic",TZI,1,\
+4c,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,01,00,04,00,00,00,00,00,00,00,\
+00,00,04,00,00,00,01,00,03,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Iran",Display,,%GMT_PLUS_0330_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Iran",Dlt,,%GMT_PLUS_0330_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Iran",Std,,%GMT_PLUS_0330_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Iran",MapID,,"-1,72"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Iran",TZI,1,\
+2e,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,09,00,02,00,04,00,02,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,01,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Arabian",Display,,%GMT_PLUS_04_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Arabian",Dlt,,%GMT_PLUS_04_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Arabian",Std,,%GMT_PLUS_04_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Arabian",MapID,,"8,9"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Arabian",TZI,1,\
+10,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Caucasus",Display,,%GMT_PLUS_04_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Caucasus",Dlt,,%GMT_PLUS_04_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Caucasus",Std,,%GMT_PLUS_04_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Caucasus",MapID,,"8,9"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Caucasus",TZI,1,\
+10,ff,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,03,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Afghanistan",Display,,%GMT_PLUS_0430_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Afghanistan",Dlt,,%GMT_PLUS_0430_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Afghanistan",Std,,%GMT_PLUS_0430_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Afghanistan",MapID,,"-1,73"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Afghanistan",TZI,1,\
+f2,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Ekaterinburg",Display,,%GMT_PLUS_05_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Ekaterinburg",Dlt,,%GMT_PLUS_05_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Ekaterinburg",Std,,%GMT_PLUS_05_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Ekaterinburg",MapID,,"10,11"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Ekaterinburg",TZI,1,\
+d4,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,03,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\West Asia",Display,,%GMT_PLUS_05_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\West Asia",Dlt,,%GMT_PLUS_05_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\West Asia",Std,,%GMT_PLUS_05_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\West Asia",MapID,,"10,11"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\West Asia",TZI,1,\
+d4,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\India",Display,,%GMT_PLUS_0530_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\India",Dlt,,%GMT_PLUS_0530_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\India",Std,,%GMT_PLUS_0530_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\India",MapID,,"-1,74"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\India",TZI,1,\
+b6,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Nepal",Display,,%GMT_PLUS_0545_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Nepal",Dlt,,%GMT_PLUS_0545_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Nepal",Std,,%GMT_PLUS_0545_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Nepal",MapID,,"-1,74"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Nepal",TZI,1,\
+a7,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central Asia",Display,,%GMT_PLUS_06_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central Asia",Dlt,,%GMT_PLUS_06_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central Asia",Std,,%GMT_PLUS_06_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central Asia",MapID,,"12,13"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central Asia",TZI,1,\
+98,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Sri Lanka",Display,,%GMT_PLUS_06_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Sri Lanka",Dlt,,%GMT_PLUS_06_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Sri Lanka",Std,,%GMT_PLUS_06_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Sri Lanka",MapID,,"-1,74"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Sri Lanka",TZI,1,\
+98,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\N. Central Asia",Display,,%GMT_PLUS_06_C_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\N. Central Asia",Dlt,,%GMT_PLUS_06_C_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\N. Central Asia",Std,,%GMT_PLUS_06_C_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\N. Central Asia",MapID,,"12,13"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\N. Central Asia",TZI,1,\
+98,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,03,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Myanmar",Display,,%GMT_PLUS_0630_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Myanmar",Dlt,,%GMT_PLUS_0630_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Myanmar",Std,,%GMT_PLUS_0630_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Myanmar",MapID,,"-1,74"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Myanmar",TZI,1,\
+7a,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SE Asia",Display,,%GMT_PLUS_07_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SE Asia",Dlt,,%GMT_PLUS_07_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SE Asia",Std,,%GMT_PLUS_07_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SE Asia",MapID,,"14,15"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\SE Asia",TZI,1,\
+5c,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\North Asia",Display,,%GMT_PLUS_07_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\North Asia",Dlt,,%GMT_PLUS_07_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\North Asia",Std,,%GMT_PLUS_07_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\North Asia",MapID,,"14,15"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\North Asia",TZI,1,\
+5c,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,03,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\China",Display,,%GMT_PLUS_08_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\China",Dlt,,%GMT_PLUS_08_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\China",Std,,%GMT_PLUS_08_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\China",MapID,,"-1,75"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\China",TZI,1,\
+20,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Singapore",Display,,%GMT_PLUS_08_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Singapore",Dlt,,%GMT_PLUS_08_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Singapore",Std,,%GMT_PLUS_08_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Singapore",MapID,,"16,17"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Singapore",TZI,1,\
+20,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Taipei",Display,,%GMT_PLUS_08_C_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Taipei",Dlt,,%GMT_PLUS_08_C_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Taipei",Std,,%GMT_PLUS_08_C_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Taipei",MapID,,"16,17"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Taipei",TZI,1,\
+20,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\W. Australia",Display,,%GMT_PLUS_08_D_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\W. Australia",Dlt,,%GMT_PLUS_08_D_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\W. Australia",Std,,%GMT_PLUS_08_D_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\W. Australia",MapID,,"16,17"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\W. Australia",TZI,1,\
+20,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\North Asia East",Display,,%GMT_PLUS_08_E_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\North Asia East",Dlt,,%GMT_PLUS_08_E_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\North Asia East",Std,,%GMT_PLUS_08_E_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\North Asia East",MapID,,"16,17"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\North Asia East",TZI,1,\
+20,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,03,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Korea",Display,,%GMT_PLUS_09_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Korea",Dlt,,%GMT_PLUS_09_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Korea",Std,,%GMT_PLUS_09_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Korea",MapID,,"18,19"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Korea",TZI,1,\
+e4,fd,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Tokyo",Display,,%GMT_PLUS_09_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Tokyo",Dlt,,%GMT_PLUS_09_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Tokyo",Std,,%GMT_PLUS_09_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Tokyo",MapID,,"18,19"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Tokyo",TZI,1,\
+e4,fd,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Yakutsk",Display,,%GMT_PLUS_09_C_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Yakutsk",Dlt,,%GMT_PLUS_09_C_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Yakutsk",Std,,%GMT_PLUS_09_C_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Yakutsk",MapID,,"18,19"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Yakutsk",TZI,1,\
+e4,fd,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,03,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\AUS Central",Display,,%GMT_PLUS_0930_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\AUS Central",Dlt,,%GMT_PLUS_0930_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\AUS Central",Std,,%GMT_PLUS_0930_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\AUS Central",MapID,,"-1,76"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\AUS Central",TZI,1,\
+c6,fd,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Cen. Australia",Display,,%GMT_PLUS_0930_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Cen. Australia",Dlt,,%GMT_PLUS_0930_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Cen. Australia",Std,,%GMT_PLUS_0930_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Cen. Australia",MapID,,"-1,76"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Cen. Australia",TZI,1,\
+c6,fd,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,0a,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\AUS Eastern",Display,,%GMT_PLUS_10_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\AUS Eastern",Dlt,,%GMT_PLUS_10_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\AUS Eastern",Std,,%GMT_PLUS_10_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\AUS Eastern",MapID,,"20,21"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\AUS Eastern",TZI,1,\
+a8,fd,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,0a,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. Australia",Display,,%GMT_PLUS_10_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. Australia",Dlt,,%GMT_PLUS_10_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. Australia",Std,,%GMT_PLUS_10_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. Australia",MapID,,"20,21"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\E. Australia",TZI,1,\
+a8,fd,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Tasmania",Display,,%GMT_PLUS_10_C_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Tasmania",Dlt,,%GMT_PLUS_10_C_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Tasmania",Std,,%GMT_PLUS_10_C_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Tasmania",MapID,,"20,-1"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Tasmania",TZI,1,\
+a8,fd,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,0a,00,00,00,01,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Vladivostok",Display,,%GMT_PLUS_10_D_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Vladivostok",Dlt,,%GMT_PLUS_10_D_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Vladivostok",Std,,%GMT_PLUS_10_D_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Vladivostok",MapID,,"-1,77"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Vladivostok",TZI,1,\
+a8,fd,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,0a,00,00,00,05,00,03,00,00,00,00,00,00,00,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\West Pacific",Display,,%GMT_PLUS_10_E_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\West Pacific",Dlt,,%GMT_PLUS_10_E_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\West Pacific",Std,,%GMT_PLUS_10_E_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\West Pacific",MapID,,"-1,77"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\West Pacific",TZI,1,\
+a8,fd,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Time Zones\Syd2000",Display,,%GMT_PLUS_10_F_DESC%
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Time Zones\Syd2000",Dlt,,%GMT_PLUS_10_F_DAYLIGHT%
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Time Zones\Syd2000",Std,,%GMT_PLUS_10_F_STANDARD%
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Time Zones\Syd2000",MapID,,"20,21"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Time Zones\Syd2000",TZI,1,\
+a8,fd,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,03,00,00,00,05,00,02,00,00,00,00,00,00,00,\
+00,00,08,00,00,00,05,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central Pacific",Display,,%GMT_PLUS_11_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central Pacific",Dlt,,%GMT_PLUS_11_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central Pacific",Std,,%GMT_PLUS_11_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central Pacific",MapID,,"22,23"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Central Pacific",TZI,1,\
+6c,fd,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Fiji",Display,,%GMT_PLUS_12_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Fiji",Dlt,,%GMT_PLUS_12_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Fiji",Std,,%GMT_PLUS_12_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Fiji",MapID,,"24,25"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Fiji",TZI,1,\
+30,fd,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\New Zealand",Display,,%GMT_PLUS_12_B_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\New Zealand",Dlt,,%GMT_PLUS_12_B_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\New Zealand",Std,,%GMT_PLUS_12_B_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\New Zealand",MapID,,"78,79"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\New Zealand",TZI,1,\
+30,fd,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,03,00,00,00,03,00,02,00,00,00,00,00,00,00,\
+00,00,0a,00,00,00,01,00,02,00,00,00,00,00,00,00
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Tonga",Display,,%GMT_PLUS_13_A_DESC%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Tonga",Dlt,,%GMT_PLUS_13_A_DAYLIGHT%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Tonga",Std,,%GMT_PLUS_13_A_STANDARD%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Tonga",MapID,,"78,79"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Time Zones\Tonga",TZI,1,\
+f4,fc,ff,ff,00,00,00,00,c4,ff,ff,ff,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+[Strings]
+GMT_MINUS_12_A_DESC     = "(GMT-12:00) Eniwetok, Kwajalein"
+GMT_MINUS_12_A_DAYLIGHT = "Dateline Daylight Time"
+GMT_MINUS_12_A_STANDARD = "Dateline Standard Time"
+GMT_MINUS_11_A_DESC     = "(GMT-11:00) Midway Island, Samoa"
+GMT_MINUS_11_A_DAYLIGHT = "Samoa Daylight Time"
+GMT_MINUS_11_A_STANDARD = "Samoa Standard Time"
+GMT_MINUS_10_A_DESC     = "(GMT-10:00) Hawaii"
+GMT_MINUS_10_A_DAYLIGHT = "Hawaiian Daylight Time"
+GMT_MINUS_10_A_STANDARD = "Hawaiian Standard Time"
+GMT_MINUS_09_A_DESC     = "(GMT-09:00) Alaska"
+GMT_MINUS_09_A_DAYLIGHT = "Alaskan Daylight Time"
+GMT_MINUS_09_A_STANDARD = "Alaskan Standard Time"
+GMT_MINUS_08_A_DESC     = "(GMT-08:00) Pacific Time (US & Canada); Tijuana"
+GMT_MINUS_08_A_DAYLIGHT = "Pacific Daylight Time"
+GMT_MINUS_08_A_STANDARD = "Pacific Standard Time"
+GMT_MINUS_07_A_DESC     = "(GMT-07:00) Mountain Time (US & Canada)"
+GMT_MINUS_07_A_DAYLIGHT = "Mountain Daylight Time"
+GMT_MINUS_07_A_STANDARD = "Mountain Standard Time"
+GMT_MINUS_07_B_DESC     = "(GMT-07:00) Arizona"
+GMT_MINUS_07_B_DAYLIGHT = "US Mountain Daylight Time"
+GMT_MINUS_07_B_STANDARD = "US Mountain Standard Time"
+GMT_MINUS_06_A_DESC     = "(GMT-06:00) Central Time (US & Canada)"
+GMT_MINUS_06_A_DAYLIGHT = "Central Daylight Time"
+GMT_MINUS_06_A_STANDARD = "Central Standard Time"
+GMT_MINUS_06_B_DESC     = "(GMT-06:00) Saskatchewan"
+GMT_MINUS_06_B_DAYLIGHT = "Canada Central Daylight Time"
+GMT_MINUS_06_B_STANDARD = "Canada Central Standard Time"
+GMT_MINUS_06_C_DESC     = "(GMT-06:00) Mexico City"
+GMT_MINUS_06_C_DAYLIGHT = "Mexico Daylight Time"
+GMT_MINUS_06_C_STANDARD = "Mexico Standard Time"
+GMT_MINUS_06_D_DESC     = "(GMT-06:00) Central America"
+GMT_MINUS_06_D_DAYLIGHT = "Central America Daylight Time"
+GMT_MINUS_06_D_STANDARD = "Central America Standard Time"
+GMT_MINUS_05_A_DESC     = "(GMT-05:00) Eastern Time (US & Canada)"
+GMT_MINUS_05_A_DAYLIGHT = "Eastern Daylight Time"
+GMT_MINUS_05_A_STANDARD = "Eastern Standard Time"
+GMT_MINUS_05_B_DESC     = "(GMT-05:00) Indiana (East)"
+GMT_MINUS_05_B_DAYLIGHT = "US Eastern Daylight Time"
+GMT_MINUS_05_B_STANDARD = "US Eastern Standard Time"
+GMT_MINUS_05_C_DESC     = "(GMT-05:00) Bogota, Lima, Quito"
+GMT_MINUS_05_C_DAYLIGHT = "SA Pacific Daylight Time"
+GMT_MINUS_05_C_STANDARD = "SA Pacific Standard Time"
+GMT_MINUS_04_A_DESC     = "(GMT-04:00) Atlantic Time (Canada)"
+GMT_MINUS_04_A_DAYLIGHT = "Atlantic Daylight Time"
+GMT_MINUS_04_A_STANDARD = "Atlantic Standard Time"
+GMT_MINUS_04_B_DESC     = "(GMT-04:00) Caracas, La Paz"
+GMT_MINUS_04_B_DAYLIGHT = "SA Western Daylight Time"
+GMT_MINUS_04_B_STANDARD = "SA Western Standard Time"
+GMT_MINUS_04_C_DESC     = "(GMT-04:00) Santiago"
+GMT_MINUS_04_C_DAYLIGHT = "Pacific SA Daylight Time"
+GMT_MINUS_04_C_STANDARD = "Pacific SA Standard Time"
+GMT_MINUS_0330_A_DESC     = "(GMT-03:30) Newfoundland"
+GMT_MINUS_0330_A_DAYLIGHT = "Newfoundland Daylight Time"
+GMT_MINUS_0330_A_STANDARD = "Newfoundland Standard Time"
+GMT_MINUS_03_A_DESC     = "(GMT-03:00) Brasilia"
+GMT_MINUS_03_A_DAYLIGHT = "E. South America Daylight Time"
+GMT_MINUS_03_A_STANDARD = "E. South America Standard Time"
+GMT_MINUS_03_B_DESC     = "(GMT-03:00) Buenos Aires, Georgetown"
+GMT_MINUS_03_B_DAYLIGHT = "SA Eastern Daylight Time"
+GMT_MINUS_03_B_STANDARD = "SA Eastern Standard Time"
+GMT_MINUS_03_C_DESC     = "(GMT-03:00) Greenland"
+GMT_MINUS_03_C_DAYLIGHT = "Greenland Daylight Time"
+GMT_MINUS_03_C_STANDARD = "Greenland Standard Time"
+GMT_MINUS_02_A_DESC     = "(GMT-02:00) Mid-Atlantic"
+GMT_MINUS_02_A_DAYLIGHT = "Mid-Atlantic Daylight Time"
+GMT_MINUS_02_A_STANDARD = "Mid-Atlantic Standard Time"
+GMT_MINUS_01_A_DESC     = "(GMT-01:00) Azores"
+GMT_MINUS_01_A_DAYLIGHT = "Azores Daylight Time"
+GMT_MINUS_01_A_STANDARD = "Azores Standard Time"
+GMT_MINUS_01_B_DESC     = "(GMT-01:00) Cape Verde Is."
+GMT_MINUS_01_B_DAYLIGHT = "Cape Verde Daylight Time"
+GMT_MINUS_01_B_STANDARD = "Cape Verde Standard Time"
+GMT_PLUS_00_A_DESC     = "(GMT) Greenwich Mean Time : Dublin, Edinburgh, Lisbon, London"
+GMT_PLUS_00_A_DAYLIGHT = "GMT Daylight Time"
+GMT_PLUS_00_A_STANDARD = "GMT Standard Time"
+GMT_PLUS_00_B_DESC     = "(GMT) Casablanca, Monrovia"
+GMT_PLUS_00_B_DAYLIGHT = "Greenwich Daylight Time"
+GMT_PLUS_00_B_STANDARD = "Greenwich Standard Time"
+GMT_PLUS_01_A_DESC     = "(GMT+01:00) Belgrade, Bratislava, Budapest, Ljubljana, Prague"
+GMT_PLUS_01_A_DAYLIGHT = "Central Europe Daylight Time"
+GMT_PLUS_01_A_STANDARD = "Central Europe Standard Time"
+GMT_PLUS_01_B_DESC     = "(GMT+01:00) Sarajevo, Skopje, Sofija, Vilnius, Warsaw, Zagreb"
+GMT_PLUS_01_B_DAYLIGHT = "Central European Daylight Time"
+GMT_PLUS_01_B_STANDARD = "Central European Standard Time"
+GMT_PLUS_01_C_DESC     = "(GMT+01:00) Brussels, Copenhagen, Madrid, Paris"
+GMT_PLUS_01_C_DAYLIGHT = "Romance Daylight Time"
+GMT_PLUS_01_C_STANDARD = "Romance Standard Time"
+GMT_PLUS_01_D_DESC     = "(GMT+01:00) Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna"
+GMT_PLUS_01_D_DAYLIGHT = "W. Europe Daylight Time"
+GMT_PLUS_01_D_STANDARD = "W. Europe Standard Time"
+GMT_PLUS_01_E_DESC     = "(GMT+01:00) West Central Africa"
+GMT_PLUS_01_E_DAYLIGHT = "W. Central Africa Daylight Time"
+GMT_PLUS_01_E_STANDARD = "W. Central Africa Standard Time"
+GMT_PLUS_02_A_DESC     = "(GMT+02:00) Bucharest"
+GMT_PLUS_02_A_DAYLIGHT = "E. Europe Daylight Time"
+GMT_PLUS_02_A_STANDARD = "E. Europe Standard Time"
+GMT_PLUS_02_B_DESC     = "(GMT+02:00) Cairo"
+GMT_PLUS_02_B_DAYLIGHT = "Egypt Daylight Time"
+GMT_PLUS_02_B_STANDARD = "Egypt Standard Time"
+GMT_PLUS_02_C_DESC     = "(GMT+02:00) Helsinki, Riga, Tallinn"
+GMT_PLUS_02_C_DAYLIGHT = "FLE Daylight Time"
+GMT_PLUS_02_C_STANDARD = "FLE Standard Time"
+GMT_PLUS_02_D_DESC     = "(GMT+02:00) Athens, Istanbul, Minsk"
+GMT_PLUS_02_D_DAYLIGHT = "GTB Daylight Time"
+GMT_PLUS_02_D_STANDARD = "GTB Standard Time"
+GMT_PLUS_02_E_DESC     = "(GMT+02:00) Jerusalem"
+GMT_PLUS_02_E_DAYLIGHT = "Jerusalem Daylight Time"
+GMT_PLUS_02_E_STANDARD = "Jerusalem Standard Time"
+GMT_PLUS_02_F_DESC     = "(GMT+02:00) Harare, Pretoria"
+GMT_PLUS_02_F_DAYLIGHT = "South Africa Daylight Time"
+GMT_PLUS_02_F_STANDARD = "South Africa Standard Time"
+GMT_PLUS_03_A_DESC     = "(GMT+03:00) Moscow, St. Petersburg, Volgograd"
+GMT_PLUS_03_A_DAYLIGHT = "Russian Daylight Time"
+GMT_PLUS_03_A_STANDARD = "Russian Standard Time"
+GMT_PLUS_03_B_DESC     = "(GMT+03:00) Kuwait, Riyadh"
+GMT_PLUS_03_B_DAYLIGHT = "Arab Daylight Time"
+GMT_PLUS_03_B_STANDARD = "Arab Standard Time"
+GMT_PLUS_03_C_DESC     = "(GMT+03:00) Nairobi"
+GMT_PLUS_03_C_DAYLIGHT = "E. Africa Daylight Time"
+GMT_PLUS_03_C_STANDARD = "E. Africa Standard Time"
+GMT_PLUS_03_D_DESC     = "(GMT+03:00) Baghdad"
+GMT_PLUS_03_D_DAYLIGHT = "Arabic Daylight Time"
+GMT_PLUS_03_D_STANDARD = "Arabic Standard Time"
+GMT_PLUS_0330_A_DESC     = "(GMT+03:30) Tehran"
+GMT_PLUS_0330_A_DAYLIGHT = "Iran Daylight Time"
+GMT_PLUS_0330_A_STANDARD = "Iran Standard Time"
+GMT_PLUS_04_A_DESC     = "(GMT+04:00) Abu Dhabi, Muscat"
+GMT_PLUS_04_A_DAYLIGHT = "Arabian Daylight Time"
+GMT_PLUS_04_A_STANDARD = "Arabian Standard Time"
+GMT_PLUS_04_B_DESC     = "(GMT+04:00) Baku, Tbilisi, Yerevan"
+GMT_PLUS_04_B_DAYLIGHT = "Caucasus Daylight Time"
+GMT_PLUS_04_B_STANDARD = "Caucasus Standard Time"
+GMT_PLUS_0430_A_DESC     = "(GMT+04:30) Kabul"
+GMT_PLUS_0430_A_DAYLIGHT = "Afghanistan Daylight Time"
+GMT_PLUS_0430_A_STANDARD = "Afghanistan Standard Time"
+GMT_PLUS_05_A_DESC     = "(GMT+05:00) Ekaterinburg"
+GMT_PLUS_05_A_DAYLIGHT = "Ekaterinburg Daylight Time"
+GMT_PLUS_05_A_STANDARD = "Ekaterinburg Standard Time"
+GMT_PLUS_05_B_DESC     = "(GMT+05:00) Islamabad, Karachi, Tashkent"
+GMT_PLUS_05_B_DAYLIGHT = "West Asia Daylight Time"
+GMT_PLUS_05_B_STANDARD = "West Asia Standard Time"
+GMT_PLUS_0530_A_DESC     = "(GMT+05:30) Calcutta, Chennai, Mumbai, New Delhi"
+GMT_PLUS_0530_A_DAYLIGHT = "India Daylight Time"
+GMT_PLUS_0530_A_STANDARD = "India Standard Time"
+GMT_PLUS_0545_A_DESC     = "(GMT+05:45) Kathmandu"
+GMT_PLUS_0545_A_DAYLIGHT = "Nepal Daylight Time"
+GMT_PLUS_0545_A_STANDARD = "Nepal Standard Time"
+GMT_PLUS_06_A_DESC     = "(GMT+06:00) Astana, Dhaka"
+GMT_PLUS_06_A_DAYLIGHT = "Central Asia Daylight Time"
+GMT_PLUS_06_A_STANDARD = "Central Asia Standard Time"
+GMT_PLUS_06_B_DESC     = "(GMT+06:00) Sri Jayawardenepura"
+GMT_PLUS_06_B_DAYLIGHT = "Sri Lanka Daylight Time"
+GMT_PLUS_06_B_STANDARD = "Sri Lanka Standard Time"
+GMT_PLUS_06_C_DESC     = "(GMT+06:00) Almaty, Novosibirsk"
+GMT_PLUS_06_C_DAYLIGHT = "N. Central Asia Daylight Time"
+GMT_PLUS_06_C_STANDARD = "N. Central Asia Standard Time"
+GMT_PLUS_0630_A_DESC     = "(GMT+06:30) Rangoon"
+GMT_PLUS_0630_A_DAYLIGHT = "Myanmar Daylight Time"
+GMT_PLUS_0630_A_STANDARD = "Myanmar Standard Time"
+GMT_PLUS_07_A_DESC     = "(GMT+07:00) Bangkok, Hanoi, Jakarta"
+GMT_PLUS_07_A_DAYLIGHT = "SE Asia Daylight Time"
+GMT_PLUS_07_A_STANDARD = "SE Asia Standard Time"
+GMT_PLUS_07_B_DESC     = "(GMT+07:00) Krasnoyarsk"
+GMT_PLUS_07_B_DAYLIGHT = "North Asia Daylight Time"
+GMT_PLUS_07_B_STANDARD = "North Asia Standard Time"
+GMT_PLUS_08_A_DESC     = "(GMT+08:00) Beijing, Chongqing, Hong Kong, Urumqi"
+GMT_PLUS_08_A_DAYLIGHT = "China Daylight Time"
+GMT_PLUS_08_A_STANDARD = "China Standard Time"
+GMT_PLUS_08_B_DESC     = "(GMT+08:00) Kuala Lumpur, Singapore"
+GMT_PLUS_08_B_DAYLIGHT = "Malay Peninsula Daylight Time"
+GMT_PLUS_08_B_STANDARD = "Malay Peninsula Standard Time"
+GMT_PLUS_08_C_DESC     = "(GMT+08:00) Taipei"
+GMT_PLUS_08_C_DAYLIGHT = "Taipei Daylight Time"
+GMT_PLUS_08_C_STANDARD = "Taipei Standard Time"
+GMT_PLUS_08_D_DESC     = "(GMT+08:00) Perth"
+GMT_PLUS_08_D_DAYLIGHT = "W. Australia Daylight Time"
+GMT_PLUS_08_D_STANDARD = "W. Australia Standard Time"
+GMT_PLUS_08_E_DESC     = "(GMT+08:00) Irkutsk, Ulaan Bataar"
+GMT_PLUS_08_E_DAYLIGHT = "North Asia East Daylight Time"
+GMT_PLUS_08_E_STANDARD = "North Asia East Standard Time"
+GMT_PLUS_09_A_DESC     = "(GMT+09:00) Seoul"
+GMT_PLUS_09_A_DAYLIGHT = "Korea Daylight Time"
+GMT_PLUS_09_A_STANDARD = "Korea Standard Time"
+GMT_PLUS_09_B_DESC     = "(GMT+09:00) Osaka, Sapporo, Tokyo"
+GMT_PLUS_09_B_DAYLIGHT = "Tokyo Daylight Time"
+GMT_PLUS_09_B_STANDARD = "Tokyo Standard Time"
+GMT_PLUS_09_C_DESC     = "(GMT+09:00) Yakutsk"
+GMT_PLUS_09_C_DAYLIGHT = "Yakutsk Daylight Time"
+GMT_PLUS_09_C_STANDARD = "Yakutsk Standard Time"
+GMT_PLUS_0930_A_DESC     = "(GMT+09:30) Darwin"
+GMT_PLUS_0930_A_DAYLIGHT = "AUS Central Daylight Time"
+GMT_PLUS_0930_A_STANDARD = "AUS Central Standard Time"
+GMT_PLUS_0930_B_DESC     = "(GMT+09:30) Adelaide"
+GMT_PLUS_0930_B_DAYLIGHT = "Cen. Australia Daylight Time"
+GMT_PLUS_0930_B_STANDARD = "Cen. Australia Standard Time"
+GMT_PLUS_10_A_DESC     = "(GMT+10:00) Canberra, Melbourne, Sydney"
+GMT_PLUS_10_A_DAYLIGHT = "AUS Eastern Daylight Time"
+GMT_PLUS_10_A_STANDARD = "AUS Eastern Standard Time"
+GMT_PLUS_10_B_DESC     = "(GMT+10:00) Brisbane"
+GMT_PLUS_10_B_DAYLIGHT = "E. Australia Daylight Time"
+GMT_PLUS_10_B_STANDARD = "E. Australia Standard Time"
+GMT_PLUS_10_C_DESC     = "(GMT+10:00) Hobart"
+GMT_PLUS_10_C_DAYLIGHT = "Tasmania Daylight Time"
+GMT_PLUS_10_C_STANDARD = "Tasmania Standard Time"
+GMT_PLUS_10_D_DESC     = "(GMT+10:00) Vladivostok"
+GMT_PLUS_10_D_DAYLIGHT = "Vladivostok Daylight Time"
+GMT_PLUS_10_D_STANDARD = "Vladivostok Standard Time"
+GMT_PLUS_10_E_DESC     = "(GMT+10:00) Guam, Port Moresby"
+GMT_PLUS_10_E_DAYLIGHT = "West Pacific Daylight Time"
+GMT_PLUS_10_E_STANDARD = "West Pacific Standard Time"
+GMT_PLUS_10_F_DESC     = "(GMT+10:00) Canberra, Melbourne, Sydney (Year 2000 only)"
+GMT_PLUS_10_F_DAYLIGHT = "Syd2000 Daylight Time"
+GMT_PLUS_10_F_STANDARD = "Syd2000 Standard Time"
+GMT_PLUS_11_A_DESC     = "(GMT+11:00) Magadan, Solomon Is., New Caledonia"
+GMT_PLUS_11_A_DAYLIGHT = "Central Pacific Daylight Time"
+GMT_PLUS_11_A_STANDARD = "Central Pacific Standard Time"
+GMT_PLUS_12_A_DESC     = "(GMT+12:00) Fiji, Kamchatka, Marshall Is."
+GMT_PLUS_12_A_DAYLIGHT = "Fiji Daylight Time"
+GMT_PLUS_12_A_STANDARD = "Fiji Standard Time"
+GMT_PLUS_12_B_DESC     = "(GMT+12:00) Auckland, Wellington"
+GMT_PLUS_12_B_DAYLIGHT = "New Zealand Daylight Time"
+GMT_PLUS_12_B_STANDARD = "New Zealand Standard Time"
+GMT_PLUS_13_A_DESC     = "(GMT+13:00) Nuku'alofa"
+GMT_PLUS_13_A_DAYLIGHT = "Tonga Daylight Time"
+GMT_PLUS_13_A_STANDARD = "Tonga Standard Time"

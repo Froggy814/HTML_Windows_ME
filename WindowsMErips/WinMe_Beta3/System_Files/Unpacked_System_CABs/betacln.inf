@@ -1,0 +1,218 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[BaseWinOptions]
+BETACLEAN_BASE
+[DefaultInstall]
+DelFiles   = Beta.del.win,Beta.del.sys,Beta.del.welcome,Beta.del.sys32.drv,Beta.del.inf,Beta.dx.del,Beta.dx5.del,PCH.bin.del,AC.del,Movie.del,MovieT.del
+DelReg     = Beta.delreg, AC.delreg, Movie.DelReg
+AddReg     = Beta.addreg
+UpdateInis = Beta.inis
+[BETACLEAN_BASE]
+DelFiles   = Beta.del.win,Beta.del.sys,Beta.del.welcome,Beta.del.sys32.drv,Beta.del.inf,Beta.dx.del,Beta.dx5.del,PCH.bin.del,AC.del,Movie.del,MovieT.del
+DelReg     = Beta.delreg, AC.delreg, Movie.DelReg
+AddReg     = Beta.addreg
+UpdateInis = Beta.inis
+[Beta.addreg]
+HKLM,%KEY_CDZERO%,%KEY_CDVOL%,1,00,00,00,00,FF,00,00,00
+HKCU,"Control Panel\Desktop",PaintDesktopVersion,,"1"
+[AC.delreg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\MEDIACTR.EXE",,,
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\PHOTOCTR.EXE",,,
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\GAMECTR.EXE",,,
+[Beta.delreg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","Run Relstudy",,
+[Movie.delreg]
+HKCR, "Windows Movie Maker Project\DefaultIcon",,,
+HKCR, "Windows Movie Maker Project\Shell\Open\Command",,,
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\moviemk.exe",,,
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\moviemk.exe",,,
+[DestinationDirs]
+Beta.copy.win      = 25
+Beta.copy.inf      = 17
+Beta.del.win       = 25
+Beta.del.sys       = 11
+Beta.del.sys32.drv = 25,System32\Drivers
+Beta.del.welcome   = 25,%AppDataShort%\%MSSharedShort%\Welcome
+Beta.del.inf       = 17
+Beta.del.help      = 18
+Beta.dx.del        = 28700,%DirectX%
+Beta.dx5.del       = 28700,%DirectX%\setup
+PCH.bin.del        = 10,PCHealth\HelpCtr\Binaries
+AC.del             = 25,Activity
+Movie.del          = 28700,WINDOW~2
+MovieT.del         = 28700,WINDOW~2\TOUR
+[Beta.copy.win]
+[Beta.copy.inf]
+[PCH.bin.del]
+marscore.dll
+[Movie.del]
+moviemk.chm
+ftpinfo.dat
+wmmfilt.dll
+wmmres.dll
+wmmutil.dll
+moviemk.exe
+ftpinfo.shp
+window~1.col
+[MovieT.del]
+mmtourfx.css
+mmtourui.css
+plcehldr.gif
+tour.hta
+tour.ico
+[AC.del]
+gamectr.exe
+mediactr.exe
+photoctr.exe
+[Beta.dx.del]
+dxtool.exe
+dxbug.exe
+dxinfo.exe
+devnode1.dll
+devnode2.dll
+[Beta.dx5.del]
+dxbug.exe
+[Beta.del.win]
+helpdesk.htm
+bugrep.url
+filelogo.htm
+welcome.htm
+vcheck.exe
+icwdetct.exe
+wuicw.ini
+wu1.htm
+wu2.htm
+wu3.htm
+wuwoman.jpg
+wupdinfo.dll
+wuau.chm
+license.txt
+wutrytxt.gif
+icwthnks.gif
+icwlogo.gif
+relnotes.rtf
+betagide.rtf
+appnotes.doc
+readme.txt
+defrag16.exe
+applog.exe
+offline.htm
+relstudy.exe,,1
+[Beta.del.sys]
+wbemcpl.cpl
+datamine.dll
+deluxecd.dll
+dplayer.dll
+musicnet.dll
+shplay.dll
+wuaupd.dll
+[Beta.del.welcome]
+welcom98.mpg
+betagide.wbm
+relnote.wbm
+memphis.htm
+main.htm
+[Beta.del.sys32.drv]
+gm8.dls
+[Beta.del.inf]
+agt16.inf
+msgame.reg
+directx.inf
+[Beta.del.help]
+camera.hlp
+winmine.hlp
+poledit.hlp
+filexfer.hlp
+filexfer.cnt
+filexfer.chm
+[Beta.inis]
+setup.ini, progman.groups, , "ZoneGroup=%GAME_DESC%" 
+setup.ini, ZoneGroup,, """%O_SPADES_DESC%"""         
+setup.ini, ZoneGroup,, """%O_HEARTS_DESC%"""         
+setup.ini, ZoneGroup,, """%O_BACKGAMMON_DESC%"""     
+setup.ini, ZoneGroup,, """%O_CHECKERS_DESC%"""       
+setup.ini, ZoneGroup,, """%O_REVERSI_DESC%"""        
+setup.ini, progman.groups,,"ZoneIE=%IEGAME_DESC%"    
+setup.ini, ZoneIE,, """%O_SPADES_DESC%"""            
+setup.ini, ZoneIE,, """%O_HEARTS_DESC%"""            
+setup.ini, ZoneIE,, """%O_BACKGAMMON_DESC%"""        
+setup.ini, ZoneIE,, """%O_CHECKERS_DESC%"""          
+setup.ini, ZoneIE,, """%O_REVERSI_DESC%"""           
+setup.ini, progman.groups,,"Entertainment=%ENTER_DESC%"  
+setup.ini, MovieMk,, """%MEDIAPAD_DIR_LFN%"""            
+[strings]
+KEY_CURRENT    = "SOFTWARE\Microsoft\Windows\CurrentVersion"
+KEY_RUN        = "SOFTWARE\Microsoft\Windows\CurrentVersion\Run"
+KEY_UNINSTALL  = "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"
+KEY_OPTIONAL   = "Software\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_JOYOEM     = "System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM"
+KEY_CDZERO     = "System\CurrentControlSet\Control\MediaResources\mci\cdaudio\unit 0"
+KEY_CDVOL      = "Volume Settings"
+ZoneIE                  = "Acessories\Internet Games"
+IE_QuickLaunch_Path     = "Applic~1\Micros~1\Intern~1\QuickL~1"
+IE_QuickLaunch_Old1     = "The Internet"
+IE_QuickLaunch_Old2     = "Internet Explorer"
+TV_QuickLanuch_Old      = "TV Viewer"
+AppDataShort            = "Applic~1"
+MSSharedShort           = "Micros~1"
+cdm_Desc                = "Windows Update Manager"
+cdm_old_Desc            = "Internet System Update"
+Win_Update_Desc         = "Windows Update"
+Mem_Update_Desc         = "Memphis Helpdesk"
+DESKTOP                 = "Desktop"
+ACCESSORIES             = "Accessories"
+Welcome_Desc            = "Welcome To Windows"
+ACCESSIB_GROUP_NAME     = "Accessories\Accessibility"
+SFN_ENTER_DESC          = "Entert~1"
+ENTER_DESC              = "Entertainment"
+GAMES_DESC              = "Accessories\Games"
+MAGNIFY_NAME            = "Microsoft Magnifier"
+DIALER_DESC             = "Phone Dialer"
+Dialer_ShortDesc        = "Dialer"
+old_sysinfo_Desc        = "Microsoft System Information Utility"
+old1_sysinfo_Desc       = "Tune-Up Scheduler"
+old2_sysinfo_Desc       = "Windows Tune-Up Wizard"
+old3_sysinfo_Desc       = "Windows Tune-Up"
+bugrep_Desc             = "Memphis Bug Reporting"
+OLD_winbeta_Desc        = "Memphis Beta Tester Web Site"
+winbeta_Desc            = "Windows 98 Beta Tester Web Site"
+FAVORITES               = "Favorites"
+Winupd_Desc             = "Windows Update"
+Cdmupd_Desc             = "CDM"
+vcheck_Desc             = "Vertical Checkers"
+OldRel_DESC             = "Memphis Release Notes"
+WBEM_DESC               = "WBEM Security"
+old_Wbem_Desc           = "WBEM User Manager"
+SoundRec_Desc           = "Sound Recorder"
+SoundRec_ShortDesc      = "Recorder"
+SndvolLinkDesc          = "Volume Control"
+SndVolLinkShortDesc     = "Volume"
+DVDPlayerLinkDesc       = "DVD Player"
+DVDPlayerLinkShortDesc  = "DVDPlay"
+old_cvt_Desc            = "FAT32 Converter"
+SYSTOOLS_DESC           = "Accessories\System Tools"
+compagt_Desc            = "Compression Agent"
+old_drvspace_Desc       = "DriveSpace"
+old_resmeter_Desc       = "Resource Meter"
+old_mssu_Desc           = "Microsoft System Information Utility"
+old_msinfo_Desc         = "Microsoft System Information"
+START                   = "StartM~1"
+PROGRAMS                = "Programs"
+OLD_ACCWIZ_NAME         = "Accessibility Settings Wizard"
+ProgramsFolder          = "Programs"
+DOC_GRP                 = "Documents"
+Readme                  = "Readme"
+Readme_Loc              = "$!$!$w95" 
+Relnote_Lnk_DESC        = "Memphis Release Notes"
+Guide_Lnk_DESC          = "Memphis Beta Guide"
+OLDREADME_DESC          = "Release Notes"
+DirectX                 = "DirectX"
+O_GAME_DESC             = "Games"
+O_SPADES_DESC           = "Online Spades"
+O_HEARTS_DESC           = "Online Hearts"
+O_BACKGAMMON_DESC       = "Online Backgammon"
+O_CHECKERS_DESC         = "Online Checkers"
+O_REVERSI_DESC          = "Online Reversi"
+MEDIAPAD_DIR_LFN        = "Windows Movie Maker"

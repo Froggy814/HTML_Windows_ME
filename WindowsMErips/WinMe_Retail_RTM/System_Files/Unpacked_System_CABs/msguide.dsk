@@ -1,0 +1,53 @@
+<HTML>
+	<HEAD>
+		<TITLE>Microsoft Program Guide</TITLE>
+	</HEAD>
+	<FRAMESET
+		FRAMEBORDER=0
+		FRAMESPACING=0
+		COLS="*, 218"
+	>
+		<FRAMESET
+			FRAMEBORDER=0
+			FRAMESPACING=0
+			ROWS="*, 65"
+		>
+			<FRAME
+				NAME="EPG"
+				NORESIZE
+				SCROLLING=no
+				SRC="epg.htm"
+			>
+			<FRAME
+				NAME="AdSpace"
+				NORESIZE
+				SCROLLING=no
+				SRC="epgad.htm"
+			>
+		</FRAMESET>
+		<FRAMESET
+			FRAMEBORDER=0
+			FRAMESPACING=0
+			ROWS="*, 105, 65"
+		>
+			<FRAME
+				NAME="PSP"
+				NORESIZE
+				SCROLLING=no
+				SRC="psp.htm"
+			>
+			<FRAME
+				NAME="Options"
+				NORESIZE
+				SCROLLING=no
+				SRC="options.htm"
+			>
+			<FRAME
+				NAME="Banner"
+				NORESIZE
+				SCROLLING=no
+				SRC="banner.htm"
+			>
+		</FRAMESET>
+	</FRAMESET>
+</HTML>

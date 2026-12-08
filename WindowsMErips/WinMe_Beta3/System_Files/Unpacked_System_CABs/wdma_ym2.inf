@@ -1,0 +1,281 @@
+[Version]
+Signature="$CHICAGO$"
+Class=MEDIA
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+provider=%MSFT%
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+DriverVer=03/29/2000
+[Manufacturer]
+%YamahaMfg%=Yamaha
+[ControlFlags]
+ExcludeFromSelect = *
+[Yamaha]
+%*WDM_DS1Legacy.DeviceDesc%=WDM_Le, *YMH0100
+%*WDM_DS1Native.DeviceDesc%=WDM_Na, PCI\VEN_1073&DEV_0004
+%*WDM_DS1Native.DeviceDesc%=WDM_Na, PCI\VEN_1073&DEV_0006
+%*WDM_DS1Native.DeviceDesc%=WDM_Na, PCI\VEN_1073&DEV_0008
+%*WDM_DS1Native.DeviceDesc%=WDM_Na, PCI\VEN_1073&DEV_000A
+%*WDM_DS1Native.DeviceDesc%=WDM_Na, PCI\VEN_1073&DEV_000C
+%*WDM_DS1Native.DeviceDesc%=WDM_Na, PCI\VEN_1073&DEV_000D
+%*WDM_DS1Native.DeviceDesc%=WDM_Na, PCI\VEN_1073&DEV_0010
+%*WDM_DS1Native.DeviceDesc%=WDM_Na, PCI\VEN_1073&DEV_0020
+%*PNPB02F.DeviceDesc%=MSJSTICK, *YMH0101
+[DestinationDirs]
+WDM_Na.CopyList = 10,system32\drivers 
+WDM_Le.CopyList = 10,system32\drivers 
+MSJSTICK.CopyList      = 11          
+GAMEPORT.CopyList	   = 11
+GAMEENUM.CopyList	   = 10,system32\drivers 
+[MSJSTICK]
+LogConfig=BasicJoyStick.LC0,BasicJoystick.LC1
+CopyFiles=MSJSTICK.CopyList, GAMEPORT.CopyList
+AddReg=JOYSTICK.AddReg, MSJSTICK.AddReg
+UpdateInis=MSJSTICK.UpdateInis
+KnownFiles=MSJSTICK.KnownFiles
+DriverVer=03/29/2000
+[BasicJoyStick.LC0]
+ConfigPriority=HARDWIRED
+IOConfig=201-201(3ff::)
+[BasicJoyStick.LC1]
+ConfigPriority=HARDWIRED
+IOConfig=200-207(3ff::)
+[MSJSTICK.CopyList]
+vjoyd.vxd,,
+msjstick.drv,,
+[MSJSTICK.KnownFiles]
+essjoy.vxd.4.3.0=force
+essjoy.drv.4.3.0=force
+vjoyd.vxd = safe
+[GAMEPORT.CopyList]
+msanalog.vxd,,
+[JOYSTICK.AddReg]
+HKR,,DevLoader,,mmdevldr.vxd
+HKR,Drivers,MIGRATED,,0
+HKR,Drivers\joystick,,,
+[MSJSTICK.AddReg]
+HKR,,Driver,,vjoyd.vxd
+HKR,Drivers\joystick\msjstick.drv,Description,,%*PNPB02F.DeviceDesc%
+HKR,Drivers\joystick\msjstick.drv,Driver,,msjstick.drv
+HKR,Drivers,SubClasses,,"joystick"
+[MSJSTICK.UpdateInis]
+system.ini,drivers,"joystick="
+[WDM_Na]
+AlsoInstall=KS.Registration(ks.inf), WDMAUDIO.Registration(wdmaudio.inf)
+CopyFiles=WDM_Na.CopyList
+AddReg=WDM_Na.AddReg,WDM_DS1GUID.AddReg,WDM_DS1CUSTOM.AddReg
+KnownFiles = YMH.KnownFiles
+DriverVer=03/29/2000
+[WDM_Na.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wav1%,YmhAud.Interface.Wav1
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wav1%,YmhAud.Interface.Wav1
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wav1%,YmhAud.Interface.Wav1
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_AC97%,YmhAud.Interface.AC97
+AddInterface=%KSCATEGORY_TOPOLOGY%,%KSNAME_AC97%,YmhAud.Interface.AC97
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_DMUS%,YmhAud.Interface.DMus
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_DMUS%,YmhAud.Interface.DMus
+AddInterface=%KSCATEGORY_SYNTHESIZER%,%KSNAME_DMUS%,YmhAud.Interface.DMus
+[YmhAud.Interface.Wav1]
+AddReg=YmhAud.Interface.Wav1.AddReg
+[YmhAud.Interface.Wav1.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%YmhAud.Wav1.szPname%
+[YmhAud.Interface.AC97]
+AddReg=YmhAud.Interface.AC97.AddReg
+[YmhAud.Interface.AC97.AddReg]
+HKR,,FriendlyName,,%YmhAud.AC97.szPname%
+[YmhAud.Interface.DMus]
+AddReg=YmhAud.Interface.DMus.AddReg
+[YmhAud.Interface.DMus.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%YmhAud.DMus.szPname%
+[WDM_Na.AddReg]
+HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
+HKR,,Driver,,ds1wdm.sys
+HKR,,NTMPDriver,,"ds1wdm.sys,sbemul.sys"
+HKR,Drivers,SubClasses,,"wave,midi,mixer"
+HKR,Drivers\wave\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\wave\wdmaud.drv,Description,,%*WDM_DS1Native.DeviceDesc%
+HKR,Drivers\midi\wdmaud.drv,Description,,%*WDM_DMUSIC.DeviceDesc%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%*WDM_DS1Native.DeviceDesc%
+[WDM_DS1GUID.AddReg]
+HKLM,%MediaCategories%\%DS1GUID.Mic1%,Name,,%DS1Pin.Mic1%
+HKLM,%MediaCategories%\%DS1GUID.Mic1%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%DS1GUID.LineIn%,Name,,%DS1Pin.LineIn%
+HKLM,%MediaCategories%\%DS1GUID.LineIn%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%DS1GUID.CD%,Name,,%DS1Pin.CD%
+HKLM,%MediaCategories%\%DS1GUID.CD%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%DS1GUID.Video%,Name,,%DS1Pin.Video%
+HKLM,%MediaCategories%\%DS1GUID.Video%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%DS1GUID.Aux%,Name,,%DS1Pin.Aux%
+HKLM,%MediaCategories%\%DS1GUID.Aux%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%DS1GUID.Phone%,Name,,%DS1Pin.Phone%
+HKLM,%MediaCategories%\%DS1GUID.Phone%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%DS1GUID.PCBeep%,Name,,%DS1Pin.PCBeep%
+HKLM,%MediaCategories%\%DS1GUID.PCBeep%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%DS1GUID.Master%,Name,,%DS1Pin.Master%
+HKLM,%MediaCategories%\%DS1GUID.Master%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%DS1GUID.Mono%,Name,,%DS1Pin.Mono%
+HKLM,%MediaCategories%\%DS1GUID.Mono%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%DS1GUID.AGC%,Name,,%DS1Pin.AGC%
+HKLM,%MediaCategories%\%DS1GUID.AGC%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%DS1GUID.FM%,Name,,%DS1Pin.FM%
+HKLM,%MediaCategories%\%DS1GUID.FM%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%DS1GUID.SMIX%,Name,,%DS1Pin.SMIX%
+HKLM,%MediaCategories%\%DS1GUID.SMIX%,Display,1,00,00,00,00
+[WDM_DS1CUSTOM.AddReg]
+HKLM,%CustomizeYamaha%,MaxModVoices,  1,38,00,00,00
+HKLM,%CustomizeYamaha%,MaxWodVoices,  1,04,00,00,00
+HKLM,%CustomizeYamaha%,EnableControls,1,01,01,00,00,00,00,00,00,00,00, 01,00,00,00,00,00,00,00,00,00, 00,00,00,00,00,01,01,01,01,01, 01,01,01,01,01,01,01,01,01,00, 00,00,01,01,00,01,01,00,01,00, 01,00,01,00,01,00,01,00,01,00, 00,00,00,00,00,00,00,00,00,00, 00,00,00,00,00,00,00,00,00,00, 00,01,01,01,01 
+HKLM,%CustomizeYamaha%,VolumeMax,	  1,96,00,00,00,00,00,00,00,00,00, 00,00,00,00,00,00,00,00,00,00, 00,00,00,00,00,96,00,A2,00,A2, 00,A2,00,A2,00,A2,00,A2,00,A2, 00,00,96,00,00,00,AC,00,AC,00, AC,00,AC,00,AC,00,AC,00,AC,00, 00,00,00,00,00,00,00,00,00,00, 00,00,00,00,00,00,00,00,00,00, 00,96,00,96,00
+HKLM,%CustomizeYamaha%,VolumeMin,	  1,67,00,00,00,00,00,00,00,00,00, 00,00,00,00,00,00,00,00,00,00, 00,00,00,00,00,69,00,73,00,73, 00,73,00,73,00,73,00,73,00,73, 00,00,7A,00,00,00,96,00,96,00, 96,00,96,00,96,00,96,00,96,00, 00,00,00,00,00,00,00,00,00,00, 00,00,00,00,00,00,00,00,00,00, 00,67,00,7E,00
+HKLM,%CustomizeYamaha%,ControlsDef,   1,90,00,00,00,00,00,00,00,00,00, 01,00,00,00,00,00,00,00,00,00, 00,00,00,00,00,90,00,9C,00,9C, 01,9C,01,9C,00,9C,00,9C,00,9C, 00,00,88,00,00,00,A1,00,A1,00, A1,00,A1,00,A1,00,A1,00,A1,00, 00,00,00,00,00,00,00,00,00,00, 00,00,00,00,00,00,00,00,00,00, 00,90,00,8A,00
+[WDM_DIRECTMUSIC.AddReg]
+HKLM,%YamahaDMusicPort%,DefaultOutputPort,0,"{93701B63-79C6-11d2-AFC5-00AA005104EC}"
+[WDM_Na.CopyList]
+ds1wdm.sys
+[WDM_Le]
+AlsoInstall=KS.Registration(ks.inf), WDMAUDIO.Registration(wdmaudio.inf)
+CopyFiles=WDM_Le.CopyList
+AddReg=WDM_Le.AddReg
+KnownFiles = YMH.KnownFiles
+DriverVer=03/29/2000
+[WDM_Le.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_FMSyn2%,WDM.Interface.FMSyn2
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_FMSyn2%,WDM.Interface.FMSyn2
+[WDM.Interface.FMSyn2]
+AddReg=WDM.Interface.FMSyn2.AddReg
+[WDM.Interface.FMSyn2.AddReg]
+HKR,,FriendlyName,,%WDM.FMSyn2.szPname%
+HKR,,CLSID,,%Proxy.CLSID%
+[WDM.Interface.UART]
+AddReg=WDM.Interface.UART.AddReg
+[WDM.Interface.UART.AddReg]
+HKR,,FriendlyName,,%WDM.UART.szPname%
+HKR,,CLSID,,%Proxy.CLSID%
+[WDM_Le.AddReg]
+HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
+HKR,,Driver,,ds1wdm.sys
+HKR,,NTMPDriver,,"ds1wdm.sys,sbemul.sys"
+HKR,Drivers,SubClasses,,"wave,midi,mixer"
+HKR,Drivers\wave\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\wave\wdmaud.drv,Description,,%*WDM_DS1Legacy.DeviceDesc%
+HKR,Drivers\midi\wdmaud.drv,Description,,%WDM_MIDI%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%*WDM_DS1Legacy.DeviceDesc%
+[WDM_Le.CopyList]
+ds1wdm.sys
+[YMH.KnownFiles]
+DS1WDM.SYS.4.90 = safe,backup
+[MSJSTICK.NTX86]
+CopyFiles=GAMEENUM.CopyList
+DriverVer=03/29/2000
+[MSJSTICK.NTX86.Services]
+AddService = gameenum,%SPSVCINST_ASSOCSERVICE%,GamePort_Service_Inst
+[GAMEENUM.CopyList]
+gameenum.sys
+[GamePort_Service_Inst]
+DisplayName    = %gameport.SvcDesc%
+ServiceType    = 1                  
+StartType      = 3                  
+ErrorControl   = 1                  
+ServiceBinary  = %10%\system32\drivers\gameenum.sys
+LoadOrderGroup = Extended Base
+[WDM_Na.NTX86]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+CopyFiles=WDM_Na.CopyList
+AddReg=WDM_Na.AddReg,WDM_DS1GUID.AddReg,WDM_DS1CUSTOM.AddReg,WDM_DIRECTMUSIC.AddReg
+DriverVer=03/29/2000
+[WDM_Na.NTX86.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wav1%,YmhAud.Interface.Wav1
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wav1%,YmhAud.Interface.Wav1
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wav1%,YmhAud.Interface.Wav1
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_AC97%,YmhAud.Interface.AC97
+AddInterface=%KSCATEGORY_TOPOLOGY%,%KSNAME_AC97%,YmhAud.Interface.AC97
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_DMUS%,YmhAud.Interface.DMus
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_DMUS%,YmhAud.Interface.DMus
+AddInterface=%KSCATEGORY_SYNTHESIZER%,%KSNAME_DMUS%,YmhAud.Interface.DMus
+[WDM_Na.NTX86.Services]
+AddService = ds1, 0x00000002, ds1_Service_Inst
+[WDM_Le.NTX86]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration,WDMAUDIO.Registration
+CopyFiles=WDM_Le.CopyList
+AddReg=WDM_Le.AddReg
+DriverVer=03/29/2000
+[WDM_Le.NTX86.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_UART%,WDM.Interface.UART
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_FMSyn2%,WDM.Interface.FMSyn2
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_FMSyn2%,WDM.Interface.FMSyn2
+[WDM_Le.NTX86.Services]
+AddService = ds1, 0x00000002, ds1_Service_Inst
+[ds1_Service_Inst]
+DisplayName    = %wdm_DS1Native.SvcDesc%
+ServiceType    = 1                  
+StartType      = 3                  
+ErrorControl   = 1                  
+ServiceBinary  = %10%\system32\drivers\ds1wdm.sys
+[Strings]
+YMH="Yamaha "
+YamahaMfg="Yamaha"
+MSFT="Microsoft"
+*WDM_DS1Legacy.DeviceDesc="YAMAHA Legacy DS1 WDM Driver"
+*WDM_DS1Native.DeviceDesc="YAMAHA Native DS1 WDM Driver"
+*WDM_DMUSIC.DeviceDesc="Yamaha Direct Music(WDM)"
+*PNPB02F.DeviceDesc="Game port for Yamaha DS1"
+YmhAud.Wav1.szPname="Yamaha PCI Audio (DS1x Native)"
+YmhAud.AC97.szPname="AC97 Topo"
+YmhAud.DMus.szPname="Yamaha DMusic"
+WDM.FMSyn2.szPname="Yamaha PCI FM Synthesizer"
+WDM.UART.szPname="Yamaha PCI External MIDI"
+DS1GUID.Mic1	="{48F3FC01-BDB3-11d1-BDBA-00AA00374674}"
+DS1GUID.LineIn	="{48F3FC03-BDB3-11d1-BDBA-00AA00374674}"
+DS1GUID.CD      ="{48F3FC04-BDB3-11d1-BDBA-00AA00374674}"
+DS1GUID.Video	="{48F3FC05-BDB3-11d1-BDBA-00AA00374674}"
+DS1GUID.Aux		="{48F3FC06-BDB3-11d1-BDBA-00AA00374674}"
+DS1GUID.Phone	="{48F3FC07-BDB3-11d1-BDBA-00AA00374674}"
+DS1GUID.PCBeep	="{48F3FC08-BDB3-11d1-BDBA-00AA00374674}"
+DS1GUID.Master	="{48F3FC09-BDB3-11d1-BDBA-00AA00374674}"
+DS1GUID.Mono	="{48F3FC0A-BDB3-11d1-BDBA-00AA00374674}"
+DS1GUID.AGC		="{AA6FBBA1-BE52-11d1-BDBA-00AA00374674}"
+DS1GUID.FM		="{8F89D0C2-C495-11d1-981C-006008034FD1}"
+DS1GUID.SMIX 	="{9FE6E641-E99A-11d1-8A41-00A0C9776188}"
+DS1Pin.Mic1		="Microphone"
+DS1Pin.LineIn	="Line"
+DS1Pin.CD		="CD Audio"
+DS1Pin.Video	="Video"
+DS1Pin.Aux		="Auxilliary"
+DS1Pin.Phone	="Telephone"
+DS1Pin.PCBeep	="PC Beep"
+DS1Pin.Master	="Volume"
+DS1Pin.Mono		="Mono Out"
+DS1Pin.AGC		="Mic 20dB Enable"
+DS1Pin.FM		="MIDI"
+DS1Pin.SMIX		="Stereo Out"
+MediaCategories="SYSTEM\CurrentControlSet\Control\MediaCategories"
+CustomizeYamaha="SYSTEM\CurrentControlSet\Services\YAMAHA\Driver\DSXGWDM"
+YamahaDMusicPort="SOFTWARE\Microsoft\DirectMusic\Defaults"
+WDM_MIDI="WDM-based Device"
+KSCATEGORY_AUDIO="{6994AD04-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_RENDER="{65E8773E-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_CAPTURE="{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_TOPOLOGY="{DDA54A40-1E4C-11D1-A050-405705C10000}"
+KSCATEGORY_SYNTHESIZER="{DFF220F3-F70F-11D0-B917-00A0C9223196}"
+Proxy.CLSID="{17CCA71B-ECD7-11D0-B908-00A0C9223196}" 
+KSNAME_Wav1="Wave"
+KSNAME_DMUS="DMusic"
+KSNAME_AC97="Topology"
+KSNAME_FMSyn2="FMSynth"
+KSNAME_UART="UART"
+wdm_DS1Native.SvcDesc="Yamaha DS1 Audio Driver (WDM)"
+SPSVCINST_ASSOCSERVICE= 0x00000002
+StdMfg="(Standard system devices)"
+gameport.SvcDesc="Game port for Yamaha DS1"

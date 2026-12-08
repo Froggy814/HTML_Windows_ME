@@ -1,0 +1,266 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider=%Msft%
+DriverVer=03/29/2000, 5.50.5075.1
+[ControlFlags]
+ExcludeFromSelect=*
+[Manufacturer]
+%IntelMfg%=Intel
+%SonyMfg%=Sony
+%TIMfg%=TI
+[DestinationDirs]
+DefaultDestDir=11               
+Intel.USBDCam.DelDrivers=10,system
+Sony.1394DCam.DelDrivers=10,system
+TI.1394DCam.DelDrivers=10,system
+Intel.USBDCam.CopyDrivers=10,system32\drivers
+Sony.1394DCam.CopyDrivers=10,system32\drivers
+TI.1394DCam.CopyDrivers=10,system32\drivers
+Intel.USBDCam.CopyCODEC=11
+Sony.1394DCam.CopyCODEC=11
+TI.1394DCam.CopyCODEC=11
+[Intel]
+%USB\VID_04C8&PID_0720.DeviceDesc%=Intel.USBDCam,USB\VID_04C8&PID_0720
+[Intel.USBDCam]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf, dshowext.inf
+Needs=      KS.Registration,KSCAPTUR.Registration, DSHOWEXT.Registration
+AddReg=     Intel.USBDCam.AddReg
+UpdateInis= Intel.USBDCam.UpdateIni
+DelFiles=   Intel.USBDCam.DelDrivers
+CopyFiles=  Intel.USBDCam.CopyDrivers, Intel.USBDCam.CopyCODEC
+SubClass=StillImage
+DeviceType=3
+DeviceSubType=0x1
+Capabilities=0x00000031
+DeviceData=Intel.USBDCam.DeviceData
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[Intel.USBDCam.NT]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf, dshowext.inf
+Needs=      KS.Registration,KSCAPTUR.Registration.NT, DSHOWEXT.Registration
+AddReg=     Intel.USBDCam.AddReg
+UpdateInis= Intel.USBDCam.UpdateIni
+CopyFiles=  Intel.USBDCam.CopyDrivers, Intel.USBDCam.CopyCODEC
+SubClass=StillImage
+DeviceType=3
+DeviceSubType=0x1
+Capabilities=0x00000031
+DeviceData=Intel.USBDCam.DeviceData
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[Intel.USBDCam.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,usbintel.sys
+HKR,,OkToHibernate,3,01
+HKR,,DontSuspendIfStreamsAreRunning,3,01
+HKR,,PageOutWhenUnopened,3,01
+HKR,Settings,Brightness,0x00010001,0x3c
+HKR,Settings,Contrast,0x00010001,0x30
+HKR,Settings,Saturation,0x00010001,0x54
+HKR,Settings,Sharpness,0x00010001,0x54
+HKR,Settings,WhiteBalance,0x00010001,0x114
+HKR,,HardwareConfig,1,1
+HKR,,USDClass,,"{0527d1d0-88c2-11d2-82c7-00c04f8ec183}"
+[Intel.USBDCam.UpdateIni]
+system.ini,drivers32,,"VIDC.IYUV=iyuv_32.dll"
+[Intel.USBDCam.DelDrivers]
+ks.sys,,,1
+stream.sys,,,1
+usbcamd2.sys,,,1
+intelcam.sys,,,1
+usbintel.sys,,,1
+imagecls.sys,,,1
+[Intel.USBDCam.CopyDrivers]
+stream.sys
+usbintel.sys
+usbcamd2.sys
+[Intel.USBDCam.CopyCODEC]
+iyuv_32.dll
+[Intel.USBDCam.DeviceData] 
+Server=local
+UI DLL=sti.dll
+UI Class ID={5d8ef5a3-ac13-11d2-a093-00c04f72dc3c}
+[Intel.USBDCam.Interfaces]
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,Intel.USBDCam.Interface
+[Intel.USBDCam.NT.Interfaces]
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,Intel.USBDCam.Interface
+[Intel.USBDCam.Interface]
+AddReg=Intel.USBDCam.Intf.AddReg
+[Intel.USBDCam.Intf.AddReg]
+HKR,,CLSID,,%ProxyVCap.CLSID%
+HKR,,FriendlyName,,%USB\VID_04C8&PID_0720.DeviceDesc%
+HKR,PageAliases,"{71F96464-78F3-11d0-A18C-00A0C9118956}",1,21,E8,C2,3D, 13,47, d2,11, 0xba, 0x41, 0x0, 0xa0, 0xc9, 0xd, 0x2b, 0x5
+HKR,PinFactory\1\Interfaces\{5BB95400-52BB-11d2-BA41-00A0C90D2B05},,,
+[Intel.USBDCam.NT.Services]
+AddService = DCamUSBIntel,0x00000002,Intel.USBDCam.ServiceInstall
+[Intel.USBDCam.ServiceInstall]
+DisplayName   = %USB\VID_04C8&PID_0720.DeviceDesc%
+ServiceType   = %SERVICE_KERNEL_DRIVER%
+StartType     = %SERVICE_DEMAND_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %12%\usbintel.sys
+[Sony]
+%1394\SONY&CCM-DS250.DeviceDesc%=Sony.1394DCam,1394\SONY&CCM-DS250_1.08
+%1394\SONY&CCM-DS250.DeviceDesc%=Sony.1394DCam,1394\SONY&CCM-DS250_1.07
+%1394\SONY&CCM-DS250.DeviceDesc%=Sony.1394DCam,1394\A02D&100
+[Sony.1394DCam]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration
+AddReg=     Sony.1394DCam.AddReg
+UpdateInis= Sony.1394DCam.UpdateIni
+DelFiles=   Sony.1394DCam.DelDrivers
+CopyFiles=  Sony.1394DCam.CopyDrivers, Sony.1394DCam.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   Sony.1394DCam.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[Sony.1394DCam.NT]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration.NT
+AddReg=     Sony.1394DCam.AddReg
+UpdateInis= Sony.1394DCam.UpdateIni
+CopyFiles=  Sony.1394DCam.CopyDrivers, Sony.1394DCam.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   Sony.1394DCam.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[Sony.1394DCam.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,sonydcam.sys
+HKR,Settings,Brightness,0x00010001,12
+HKR,Settings,Hue,0x00010001,128
+HKR,Settings,Saturation,0x00010001,25
+HKR,Settings,Sharpness,0x00010001,15
+HKR,Settings,WhiteBalance,0x00010001,160
+HKR,Settings,Zoom,0x00010001,640
+HKR,Settings,Focus,0x00010001,1600
+HKR,,HardwareConfig,1,1
+HKR,,USDClass,,"{0527d1d0-88c2-11d2-82c7-00c04f8ec183}"
+[Sony.1394DCam.UpdateIni]
+system.ini, drivers32,,"VIDC.UYVY=msyuv.dll"
+[Sony.1394DCam.DelDrivers]
+ks.sys,,,1
+stream.sys,,,1
+sonydcam.sys,,,1
+[Sony.1394DCam.CopyDrivers]
+stream.sys
+sonydcam.sys
+[Sony.1394DCam.CopyCODEC]
+msyuv.dll
+[Sony.1394DCam.DeviceData]
+Server=local
+UI DLL=sti.dll
+UI Class ID={5d8ef5a3-ac13-11d2-a093-00c04f72dc3c}
+[Sony.1394DCam.Interfaces]
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,Sony.1394DCam.Interface
+[Sony.1394DCam.NT.Interfaces]
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,Sony.1394DCam.Interface
+[Sony.1394DCam.Interface]
+AddReg=Sony.1394DCam.Intf.AddReg
+[Sony.1394DCam.Intf.AddReg]
+HKR,,CLSID,,%ProxyVCap.CLSID%
+HKR,,FriendlyName,,%1394\SONY&CCM-DS250.DeviceDesc%
+[Sony.1394DCam.NT.Services]
+AddService = sonydcam,0x00000002,Sony.1394DCam.ServiceInstall
+[Sony.1394DCam.ServiceInstall]
+DisplayName   = %1394\SONY&CCM-DS250.DeviceDesc%
+ServiceType   = %SERVICE_KERNEL_DRIVER%
+StartType     = %SERVICE_DEMAND_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %12%\sonydcam.sys
+[TI]
+%1394\TI&MC680-DCC.DeviceDesc%=TI.1394DCam,1394\TI&MC680-DCC_V0.9
+%1394\TI&MC680-DCC.DeviceDesc%=TI.1394DCam,1394\A02D&100
+[TI.1394DCam]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration
+AddReg=     TI.1394DCam.AddReg
+UpdateInis= TI.1394DCam.UpdateIni
+DelFiles=   TI.1394DCam.DelDrivers
+CopyFiles=  TI.1394DCam.CopyDrivers, TI.1394DCam.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   TI.1394DCam.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[TI.1394DCam.NT]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf
+Needs=      KS.Registration,KSCAPTUR.Registration.NT
+AddReg=     TI.1394DCam.AddReg
+UpdateInis= TI.1394DCam.UpdateIni
+CopyFiles=  TI.1394DCam.CopyDrivers, TI.1394DCam.CopyCODEC
+SubClass=     StillImage
+DeviceType=   3
+DeviceSubType=0x1
+Capabilities= 0x00000031
+DeviceData=   TI.1394DCam.DeviceData
+ICMProfiles=  "sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[TI.1394DCam.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,sonydcam.sys
+HKR,Settings,Brightness,0x00010001,120
+HKR,Settings,Hue,0x00010001,0xffffffff
+HKR,Settings,Saturation,0x00010001,0xffffffff
+HKR,Settings,Sharpness,0x00010001,2
+HKR,Settings,WhiteBalance,0x00010001,112
+HKR,Settings,Zoom,0x00010001,0xffffffff
+HKR,Settings,Focus,0x00010001,80
+HKR,,HardwareConfig,1,1
+HKR,,USDClass,,"{0527d1d0-88c2-11d2-82c7-00c04f8ec183}"
+[TI.1394DCam.UpdateIni]
+system.ini, drivers32,,"VIDC.UYVY=msyuv.dll"
+[TI.1394DCam.DelDrivers]
+ks.sys,,,1
+stream.sys,,,1
+sonydcam.sys,,,1
+[TI.1394DCam.CopyDrivers]
+stream.sys
+sonydcam.sys
+[TI.1394DCam.CopyCODEC]
+msyuv.dll
+[TI.1394DCam.DeviceData]
+Server=local
+UI DLL=sti.dll
+UI Class ID={5d8ef5a3-ac13-11d2-a093-00c04f72dc3c}
+[TI.1394DCam.Interfaces]
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,TI.1394DCam.Interface
+[TI.1394DCam.NT.Interfaces]
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,TI.1394DCam.Interface
+[TI.1394DCam.Interface]
+AddReg=TI.1394DCam.Intf.AddReg
+[TI.1394DCam.Intf.AddReg]
+HKR,,CLSID,,%ProxyVCap.CLSID%
+HKR,,FriendlyName,,%1394\TI&MC680-DCC.DeviceDesc%
+[TI.1394DCam.NT.Services]
+AddService = sonydcam,0x00000002,TI.1394DCam.ServiceInstall
+[TI.1394DCam.ServiceInstall]
+DisplayName   = %1394\TI&MC680-DCC.DeviceDesc%
+ServiceType   = %SERVICE_KERNEL_DRIVER%
+StartType     = %SERVICE_DEMAND_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %12%\sonydcam.sys
+[Strings]
+ProxyVCap.CLSID="{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+KSCATEGORY_CAPTURE="{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+SERVICE_KERNEL_DRIVER=1
+SERVICE_DEMAND_START=3
+SERVICE_ERROR_NORMAL=1
+Msft="Microsoft"
+IntelMfg="Intel"
+USB\VID_04C8&PID_0720.DeviceDesc="USB Video Camera for Intel Proshare technology"
+SonyMfg="Sony"
+1394\SONY&CCM-DS250.DeviceDesc="Sony 1394 CCM-DS250 Desktop Camera"
+TIMfg="TI"
+1394\TI&MC680-DCC.DeviceDesc="TI 1394 MC680-DCC Desktop Camera"

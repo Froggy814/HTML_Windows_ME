@@ -1,0 +1,22 @@
+[Version]
+signature="$CHICAGO$"
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=Base
+[BaseWinOptions]
+Register_USP10
+[Register_USP10]
+CopyFiles=usp.files, usp.inf
+AddReg=usp.Add.Reg
+[DestinationDirs]
+usp.files=11
+usp.inf=17
+[usp.files]
+usp10.dll
+[usp.inf]
+usp10.inf
+[usp.Add.Reg]
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{3bf42070-b3b1-11d1-b5c5-0000f8051515}","ComponentID",,"USP10"
+HKLM,"SOFTWARE\Microsoft\Active Setup\ClsidFeature","{b1ad7c1e-c217-11d1-b367-00c04fb9fbed}",,"{3bf42070-b3b1-11d1-b5c5-0000f8051515}"
+HKLM,"SOFTWARE\Microsoft\Active Setup\FeatureComponentID","{3bf42070-b3b1-11d1-b5c5-0000f8051515}",,"USP10"
+[Strings]
+DisplayDesc = "Microsoft Uniscribe"

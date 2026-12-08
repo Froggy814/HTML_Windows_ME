@@ -1,0 +1,85 @@
+[Version]
+signature="$CHICAGO$"
+Class=MEDIA
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider=%PHIL%
+LayoutFile=layout.inf,layout1.inf,layout2.inf
+DriverVer=06/08/2000, 5.00.2090.1
+[DestinationDirs]
+DefaultDestDir=11
+[phdsext.Registration.675]
+AddReg=PlugIns.675
+CopyFiles=Filters.Files.675
+[phdsext.Registration.680]
+AddReg=PlugIns.680
+CopyFiles=Filters.Files.680
+[Filters.Files.675]
+dshowext.ax
+phdsext.ax
+[PlugIns.675]
+HKCR,CLSID\{5BB95400-52BB-11d2-BA41-00A0C90D2B05},,,%PlugIn_IStillStreamConfig%
+HKCR,CLSID\{5BB95400-52BB-11d2-BA41-00A0C90D2B05}\InprocServer32,,,dshowext.ax
+HKCR,CLSID\{5BB95400-52BB-11d2-BA41-00A0C90D2B05}\InprocServer32,ThreadingModel,,Both
+HKLM,System\CurrentControlSet\Control\MediaInterfaces\{5BB95400-52BB-11d2-BA41-00A0C90D2B05},,,%PlugIn_IStillStreamConfig%
+HKLM,System\CurrentControlSet\Control\MediaInterfaces\{5BB95400-52BB-11d2-BA41-00A0C90D2B05},IID,1,00,54,b9,5b,bb,52, d2,11, 0xba, 0x41, 0x0, 0xa0, 0xc9, 0xd, 0x2b, 0x5 
+HKCR,CLSID\{5BB95401-52BB-11d2-BA41-00A0C90D2B05},,,%PropPage_StillStreamConfig%
+HKCR,CLSID\{5BB95401-52BB-11d2-BA41-00A0C90D2B05}\InprocServer32,,,dshowext.ax
+HKCR,CLSID\{5BB95401-52BB-11d2-BA41-00A0C90D2B05}\InprocServer32,ThreadingModel,,Both
+HKLM,System\CurrentControlSet\Control\MediaSets\{5BB95400-52BB-11d2-BA41-00A0C90D2B05}\PropertyPages\{5BB95401-52BB-11d2-BA41-00A0C90D2B05},,,%PropPage_StillStreamConfig%
+HKLM,System\CurrentControlSet\Control\MediaCategories\%GUID.Still%\PropertyPages\{5BB95401-52BB-11d2-BA41-00A0C90D2B05},,,
+HKCR,CLSID\%CLSID_PCA675VC%,,,%PlugIn%
+HKCR,CLSID\%CLSID_PCA675VC%\InprocServer32,,,phdsext.ax
+HKCR,CLSID\%CLSID_PCA675VC%\InprocServer32,ThreadingModel,,Both
+HKLM,System\CurrentControlSet\Control\MediaInterfaces\%CLSID_PCA675VC%,,,%PlugIn%
+HKLM,System\CurrentControlSet\Control\MediaInterfaces\%CLSID_PCA675VC%,IID,1,00,C3,DB,35, 8F,F9, D2,11, 0xAF, 0xD0, 0x00, 0x10, 0x4B, 0x13, 0xEA, 0xF2
+HKCR,CLSID\%CLSID_PropPage_Image_PCA675VC%,,,%PropPage_i%
+HKCR,CLSID\%CLSID_PropPage_Image_PCA675VC%\InprocServer32,,,phdsext.ax
+HKCR,CLSID\%CLSID_PropPage_Image_PCA675VC%\InprocServer32,ThreadingModel,,Both
+HKCR,CLSID\%CLSID_PropPage_Camera_PCA675VC%,,,%PropPage_c%
+HKCR,CLSID\%CLSID_PropPage_Camera_PCA675VC%\InprocServer32,,,phdsext.ax
+HKCR,CLSID\%CLSID_PropPage_Camera_PCA675VC%\InprocServer32,ThreadingModel,,Both
+HKLM,System\CurrentControlSet\Control\MediaSets\%CLSID_PCA675VC%\PropertyPages\%CLSID_PropPage_Image_PCA675VC%,,,%PropPage_i%
+HKLM,System\CurrentControlSet\Control\MediaSets\%CLSID_PCA675VC%\PropertyPages\%CLSID_PropPage_Camera_PCA675VC%,,,%PropPage_c%
+[Filters.Files.680]
+dshowext.ax
+phdsext.ax
+[PlugIns.680]
+HKCR,CLSID\{5BB95400-52BB-11d2-BA41-00A0C90D2B05},,,%PlugIn_IStillStreamConfig%
+HKCR,CLSID\{5BB95400-52BB-11d2-BA41-00A0C90D2B05}\InprocServer32,,,dshowext.ax
+HKCR,CLSID\{5BB95400-52BB-11d2-BA41-00A0C90D2B05}\InprocServer32,ThreadingModel,,Both
+HKLM,System\CurrentControlSet\Control\MediaInterfaces\{5BB95400-52BB-11d2-BA41-00A0C90D2B05},,,%PlugIn_IStillStreamConfig%
+HKLM,System\CurrentControlSet\Control\MediaInterfaces\{5BB95400-52BB-11d2-BA41-00A0C90D2B05},IID,1,00,54,b9,5b,bb,52, d2,11, 0xba, 0x41, 0x0, 0xa0, 0xc9, 0xd, 0x2b, 0x5 
+HKCR,CLSID\{5BB95401-52BB-11d2-BA41-00A0C90D2B05},,,%PropPage_StillStreamConfig%
+HKCR,CLSID\{5BB95401-52BB-11d2-BA41-00A0C90D2B05}\InprocServer32,,,dshowext.ax
+HKCR,CLSID\{5BB95401-52BB-11d2-BA41-00A0C90D2B05}\InprocServer32,ThreadingModel,,Both
+HKLM,System\CurrentControlSet\Control\MediaSets\{5BB95400-52BB-11d2-BA41-00A0C90D2B05}\PropertyPages\{5BB95401-52BB-11d2-BA41-00A0C90D2B05},,,%PropPage_StillStreamConfig%
+HKLM,System\CurrentControlSet\Control\MediaCategories\%GUID.Still%\PropertyPages\{5BB95401-52BB-11d2-BA41-00A0C90D2B05},,,
+HKCR,CLSID\%CLSID_PCA680VC%,,,%PlugIn%
+HKCR,CLSID\%CLSID_PCA680VC%\InprocServer32,,,phdsext.ax
+HKCR,CLSID\%CLSID_PCA680VC%\InprocServer32,ThreadingModel,,Both
+HKLM,System\CurrentControlSet\Control\MediaInterfaces\%CLSID_PCA680VC%,,,%PlugIn%
+HKLM,System\CurrentControlSet\Control\MediaInterfaces\%CLSID_PCA680VC%,IID,1,00,C3,DB,35, 8F,F9, D2,11, 0xAF, 0xD0, 0x00, 0x10, 0x4B, 0x13, 0xEA, 0xF2
+HKCR,CLSID\%CLSID_PropPage_Image_PCA680VC%,,,%PropPage_c%
+HKCR,CLSID\%CLSID_PropPage_Image_PCA680VC%\InprocServer32,,,phdsext.ax
+HKCR,CLSID\%CLSID_PropPage_Image_PCA680VC%\InprocServer32,ThreadingModel,,Both
+HKCR,CLSID\%CLSID_PropPage_Camera_PCA680VC%,,,%PropPage_c%
+HKCR,CLSID\%CLSID_PropPage_Camera_PCA680VC%\InprocServer32,,,phdsext.ax
+HKCR,CLSID\%CLSID_PropPage_Camera_PCA680VC%\InprocServer32,ThreadingModel,,Both
+HKLM,System\CurrentControlSet\Control\MediaSets\%CLSID_PCA680VC%\PropertyPages\%CLSID_PropPage_Image_PCA680VC%,,,%PropPage_i%
+HKLM,System\CurrentControlSet\Control\MediaSets\%CLSID_PCA680VC%\PropertyPages\%CLSID_PropPage_Camera_PCA680VC%,,,%PropPage_c%
+[Strings]
+MediaCategories="SYSTEM\CurrentControlSet\Control\MediaCategories"
+GUID.Still="{FB6C428a-0353-11d1-905F-0000C0CC16BA}"
+PHIL= "Philips"
+PropPage_StillStreamConfig="StillStreamConfig Property Page"
+PlugIn_IStillStreamConfig= "WDM StillStreamConfig Interface Handler"
+PlugIn_CustomCameraProp= " WDM Custom ICustomCamera Interface handler"
+PlugIn="PlugIn_PCA675VCCameraProps"
+CLSID_PCA675VC="{35DBC300-F98F-11D2-AFD0-00104B13EAF2}"
+CLSID_PCA680VC="{35DBC300-F98F-11D2-AFD0-00104B13EAF2}"
+CLSID_PropPage_Image_PCA675VC="{D4301F00-DD3E-11d2-AFD0-00104B13EAF2}"
+CLSID_PropPage_Camera_PCA675VC="{D4301F01-DD3E-11d2-AFD0-00104B13EAF2}"
+CLSID_PropPage_Image_PCA680VC="{D4301F00-DD3E-11d2-AFD0-00104B13EAF2}"
+CLSID_PropPage_Camera_PCA680VC="{D4301F01-DD3E-11d2-AFD0-00104B13EAF2}"
+PropPage_i="PropPage_Image_PCA675-680VCCamera"
+PropPage_c="PropPage_Camera_PCA675-680VCCamera"

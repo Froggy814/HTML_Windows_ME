@@ -1,0 +1,35 @@
+[Version]
+Signature="$CHICAGO$"
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Class=Image
+SetupClass=BASE
+Provider=%Msft%
+DriverVer=03/29/2000
+[BaseWinOptions]
+PhotoctrSetup
+[PhotoctrSetup]
+CopyFiles=Photoctr.Sys.Files, Photoctr.Inf.Files
+DelFiles=
+Addreg=PhotoctrClassReg
+[DestinationDirs]
+Photoctr.Sys.Files    =11     
+Photoctr.Inf.Files    =17     
+[Photoctr.Sys.Files]
+printimg.exe
+[Photoctr.Inf.Files]
+photoctr.inf
+[PhotoctrClassReg]
+HKCR,%JPGP%,,, """%11%\printimg.exe"" ""%1"""
+HKCR,%GIFP%,,, """%11%\printimg.exe"" ""%1"""
+HKCR,%PNGP%,,, """%11%\printimg.exe"" ""%1"""
+HKCR,%JPGT%,,, """%11%\printimg.exe"" ""%1"" ""%2"""
+HKCR,%GIFT%,,, """%11%\printimg.exe"" ""%1"" ""%2"""
+HKCR,%PNGT%,,, """%11%\printimg.exe"" ""%1"" ""%2"""
+[Strings]
+Msft    = "Microsoft"
+JPGP = "jpegfile\shell\print\command"
+JPGT = "jpegfile\shell\printto\command"
+GIFP = "giffile\shell\print\command"
+GIFT = "giffile\shell\printto\command"
+PNGP = "pngfile\shell\print\command"
+PNGT = "pngfile\shell\printto\command"

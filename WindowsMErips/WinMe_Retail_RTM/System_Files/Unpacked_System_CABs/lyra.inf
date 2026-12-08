@@ -1,0 +1,33 @@
+[Version]
+Signature="$Chicago$"
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+[BaseWinOptions]
+InstallLyra
+[InstallLyra] 
+RequiredEngine=setupapi
+CopyFiles   =WMPCopy.System, CopyINF
+AddReg=DelayReg.OCX
+[DelayReg.OCX]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPLyra_Install_1",, "%11%\regsvr32 /s """%11%\lyrasp.dll""""
+[DefaultInstall.NT]
+CopyFiles   =WMPCopy.System, CopyINF
+RegisterOCXs=WMPOCX.Register
+AddReg=AddReg.Uninst
+[Uninstall]
+RequiredEngine=setupapi
+DelFiles   =WMPCopy.System
+UnRegisterOCXs=WMPOCX.Register
+[AddReg.Uninst]
+[DestinationDirs]
+WMPCopy.System=11
+CopyINF=17
+[CopyINF]
+lyra.inf
+[WMPCopy.System] 
+wmplenc.dll,,,97
+lyrasp.dll,,,97
+[WMPOCX.Register]
+"%11%\lyrasp.dll"
+[Strings]
+LANGUAGE="EN"

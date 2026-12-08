@@ -1,0 +1,15 @@
+[Version]
+Signature="$CHICAGO$"
+Layoutfile= layout.inf, layout1.inf, layout2.inf
+provider=%MS%
+DriverVer=03/29/2000
+[BaseWinOptions]
+RegCustomInf
+[RegCustomInf]
+Copyfiles=Custom.inf.copy
+[Custom.inf.copy]
+custom.inf
+[DestinationDirs]
+Custom.inf.copy = 17  
+[Strings]
+MS="Microsoft"

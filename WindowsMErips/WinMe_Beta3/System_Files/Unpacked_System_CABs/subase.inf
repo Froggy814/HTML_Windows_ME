@@ -1,0 +1,2093 @@
+
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+
+[DestinationDirs]
+sys.files           = 11    ; LDID_SYS
+ios.files           = 12    ; LDID_IOS
+ios.files.del       = 12
+VxD.Files           = 22    ; LDID_VMM32
+VxD.Del.Files       = 11    ; LDID_SYS
+vmm32.Del.Files     = 22    ; LDID_VMM32
+winother.files      = 11
+winalign.copy       = 11
+winother.files.shared = 25  ; LDID_SHARED
+win.devices.files   = 10    ; LDID_WIN
+win.devices.files.machine = 10
+winboot.devices.files     = 26    ; LDID_WINBOOT
+cmd.files           = 13    ; LDID_CMD
+cmd.del.file        = 13    ; LDID_CMD
+boot.files          = 30    ; LDID_BOOT
+setup.files.inf     = 17    ; LDID_INF
+setup.files.win     = 25
+setup.files.machine = 10
+setup.files.sys     = 11
+setup.files.cmd     = 13
+setup.delfiles      = 11
+setup.del.inf       = 17
+setup.delfiles.win  = 10
+net.help.files      = 18    ; LDID_HELP
+ole.help.files      = 18
+base.help.files     = 18
+Del.Win.Files       = 25
+Del.Windows.Files   = 10    ; LDID_WIN
+base.help.winhelp   = 25
+base.help.sys       = 11
+printer.files.sys   = 11
+wdm.files           = 10,system32\drivers
+catalog.files       = 10,inf\catalog
+Dell.Del.Files      = 30,Dell
+swmidi.del.file     = 10,system32\drivers
+
+[BaseWinOptions]
+winbase
+winapps
+command
+setup
+basehelp
+printer
+pcmcia
+
+[winbase]
+OptionDesc = %WINBASE%
+CopyFiles  = sys.files, ios.files, VxD.Files, wdm.files, catalog.files
+DelFiles   = VxD.Del.Files, ios.files.del,old.license.del, Dell.Del.Files, vmm32.Del.File, Del.Win.Files, Del.Windows.Files
+UpdateInis = winbase.inis, winbase.setupini.inis
+UpdateIniFields = winbase.inifields
+AddReg     = winbase.reg
+DelReg     = winbase.del.reg, winbase.delreg.hkcu
+PerUserInstall = winbase.pui
+
+[winapps]
+CopyFiles = winother.files.shared, winother.files, winalign.copy
+UpdateInis = deldirs.inis, winother.links, winother.oldlinks
+AddReg = fixup.addreg, winalign.addreg, app.reg
+PerUserInstall = winapps.pui
+
+[command]
+CopyFiles    = boot.files, cmd.files, win.devices.files, winboot.devices.files, win.devices.files.machine
+DelFiles     = cmd.del.file
+UpdateCfgSys = config_default
+UpdateAutoBat= autoexec_default
+
+[setup]
+CopyFiles  = setup.files.win,setup.files.machine,setup.files.sys,setup.files.inf,setup.files.cmd
+DelFiles   = setup.delfiles, setup.delfiles.win, swmidi.del.file, setup.del.inf
+AddReg     = setup.addreg
+DelReg     = setup.delreg
+UpdateInis = setup.inis
+PerUserInstall = setup.pui
+
+[basehelp]
+CopyFiles = net.help.files, ole.help.files, base.help.files, base.help.winhelp, base.help.sys
+
+[printer]
+OptionDesc = %PRINTER%
+CopyFiles  = printer.files.sys
+UpdateInis = printer.inis
+
+[pcmcia]
+UpdateInis              = pcmcia.inis
+UpdateIniFields = pcmcia.inifields
+UpdateCfgSys    = pcmcia.cfgsys
+UpdateAutoBat   = pcmcia.autobat
+
+[winbase.inis]
+;Additions go here:
+system.ini,boot,,"user.exe=user.exe"
+system.ini,boot,,"gdi.exe=gdi.exe"
+system.ini,boot,,"sound.drv=mmsound.drv"
+system.ini,boot,,"dibeng.drv=dibeng.dll"
+system.ini,386Enh,,"device=*dynapage"
+win.ini,Pscript.Drv,,"ATMWorkaround=1"
+
+; Set COMM.DRV unless preserving a known win3.1 driver
+system.ini,boot,"comm.drv=*vcoscomm.drv","~CommDrvTemp~=*",3
+system.ini,boot,"comm.drv=*r0dmdcom.drv","~CommDrvTemp~=*",3
+system.ini,boot,"comm.drv=*brmfcomm.drv","~CommDrvTemp~=*",3
+system.ini,boot,,"comm.drv=comm.drv"
+system.ini,boot,"~CommDrvTemp~=*","comm.drv=*",3
+
+;Remove Glide stuff
+system.ini,boot,"mouse.drv=*glide.drv",,1
+system.ini,386Enh,"mouse=*glide.386",,1
+
+; Set default mouse unless there is any mouse driver
+system.ini,boot,"mouse.drv=*","~mouse.drv~=*",2
+system.ini,boot,,"mouse.drv=mouse.drv"
+system.ini,boot,"~mouse.drv~=*","mouse.drv=*",2
+
+; Set *VCD unless preserving a known win3.1 VCD
+system.ini,386Enh,"device=*r0dmdvcd.386","~VCDTemp~=*",3
+system.ini,386Enh,,"device=*vcd"
+system.ini,386Enh,"~VCDTemp~=*","device=*vcd",3
+system.ini,386Enh,,"device=*vpd"
+
+; Install "device=*int13"
+system.ini, 386Enh,, "device=*int13"
+
+wininit.ini, CombineVxDs,,"%22%\biosxlat.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\combuff.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\configmg.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\dosmgr.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\dynapage.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\ebios.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\ifsmgr.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\int13.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\ios.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\mtrr.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\ntkern.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\pageswap.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\parity.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\perf.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\reboot.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\shell.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\spooler.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\udf.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\v86mmgr.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vcache.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vcd.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vcdfsd.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vcomm.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vcond.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vdd.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vdef.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vdmad.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vfat.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vfbackup.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vkd.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vmcpd.vxd=%11%\vmm32.vxd"
+
+
+wininit.ini, CombineVxDs,,"%22%\vmouse.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vmpoll.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vpd.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vpicd.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vpowerd.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vsd.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vtd.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vtdapi.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vwin32.vxd=%11%\vmm32.vxd"
+wininit.ini, CombineVxDs,,"%22%\vxdldr.vxd=%11%\vmm32.vxd"
+
+system.ini,386Enh,,"maxbps=270"
+system.ini,keyboard,,"keyboard.dll="
+system.ini,boot,,"keyboard.drv=keyboard.drv"
+;Keep some things in the extensions section for compatibility with cc-Mail
+;win.ini,Extensions,,"txt=notepad.exe ^.txt"
+;win.ini,Extensions,,"bmp=mspaint.exe ^.bmp" ; moved to applets.inx
+
+;Turn on bootgui in msdos.sys (formerly winboot.ini) always.
+%31%\msdos.sys,Options,,"BootGUI=1"
+%31%\msdos.sys,Options,,"DoubleBuffer=1"
+
+;Remove Network option so it doesn't appear in boot menu
+%31%\msdos.sys,Options,"Network*=*"
+
+;Add default autoscan switch to msdos.sys if it doesn't already exist
+%31%\msdos.sys,Options,"AutoScan=*","~AutoScanTemp~=*",2
+%31%\msdos.sys,Options,,"AutoScan=1"
+%31%\msdos.sys,Options,"~AutoScanTemp~=*","AutoScan=*",2
+
+;fixes registry/win.ini sync probs:
+win.ini,Desktop,"WallpaperOriginX=*"
+win.ini,Desktop,"WallpaperOriginY=*"
+
+;Delete any old VSHARE
+system.ini,386Enh,"device=*vshare"
+
+;Delete any old VPOWERD
+system.ini,386Enh,"device=vpowerd.386"
+system.ini,386Enh,"device=*vpowerd"
+
+;Delete problematic drivers
+system.ini,386Enh,"device=*pcomm.vxd"
+system.ini,386Enh,"device=*pcomm.386"
+system.ini,386Enh,"device=*pcomm2.386"
+system.ini,386Enh,"device=*pumair.386"
+system.ini,386Enh,"device=*pumafir.386"
+system.ini,386Enh,"device=*pcomm"
+system.ini,386Enh,"device=*cssafe95.386"
+system.ini,386Enh,"device=*csldr.386"
+system.ini,386Enh,"device=*csdvxd.386"
+system.ini,386Enh,"device=*mh32bit.386"
+
+;Delete win400i.386 (unsafe)
+system.ini,386Enh,"device=*win400i.386"
+
+;Delete SoftRam for Win 3.x
+system.ini,386Enh,"device=*softram1.386"
+system.ini,386Enh,"device=*softram2.386"
+
+;Remove MWave stuff
+;system.ini,386Enh,"device=*vmwgames.386"
+system.ini,386Enh,"device=*vmwwinds.386"
+;system.ini,386Enh,"device=*vmwave.386"
+
+system.ini,386Enh,"device=umaxis11.386"
+
+[winbase.inifields]
+system.ini, NonWindowsApp, localtsrs,dosedit
+system.ini, NonWindowsApp, localtsrs,ced
+system.ini, NonWindowsApp, localtsrs,pced
+
+; Remove Win3.1x display utilities
+win.ini, windows, load,*atikey.exe,,1
+win.ini, windows, load,*stbvisn.exe,,1
+win.ini, windows, load,*hawkeye.exe,,1
+win.ini, windows, load,*mgactrl.exe,,1
+
+; Remove Compaq PnP support (replaced w/ built-in Win 95 PnP)
+win.ini, windows, load,*cpqevent.exe,,1
+win.ini, windows, run,*cpqevent.exe,,1
+
+; Remove Toshiba's maxtime utility which trashes the tray's buttons
+win.ini, windows, load,*maxtime.exe,,1
+win.ini, windows, run,*maxtime.exe,,1
+
+; Remove plugin a common shareware shell extension
+win.ini, windows, load,*plugin.exe,,1
+win.ini, windows, run,*plugin.exe,,1
+
+; Remove iconhearit which was shipped free to some people
+win.ini, windows, load,*ihearit.exe,,1
+win.ini, windows, run,*ihearit.exe,,1
+
+; Remove SoftRam for Win 3.x
+win.ini, windows, load,*sr-start.exe,,1
+
+; Remove MWave stuff
+;win.ini, windows, run,*mws.exe,,1
+;win.ini, windows, run,*mwmwin.exe,,1
+
+[setup.pui]
+GUID = "PerUser_LinkBar_URLs"
+DisplayName = %PUI_DESC_LINKBAR_URLS%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "%13%\sulfnbk.exe /L"
+
+[winbase.pui]
+GUID = "PerUser_winbase_Links"
+DisplayName = %PUI_DESC_WINBASE_LINKS%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_winbase_Links 64 %17%\subase.inf"
+
+[PerUser_winbase_Links]
+AddReg      = winbase.addreg.hkcu
+DelReg      = winbase.delreg.hkcu
+UpdateInis  = winbase.setupini.inis
+
+[winbase.setupini.inis]
+;Create StartUp Folder and modify links in it:
+setup.ini, progman.groups,, "group1=""%StartUp_DESC%"""  ;creates folder
+setup.ini, group1,, """%PenPal_DESC%"""                  ;deletes existing link from StartUp folder
+
+;Create Links that will show up in the Programs Folder (Not in a sub-folder)
+;This replaces the old 'Main' folder/group:
+setup.ini, progman.groups,, "group0="            ;creates "null" folder
+setup.ini, group0,, """%Explorer_DESC%"""        ;deletes previous link (name oblsolete) not needed for final product
+setup.ini, group0,, """%WinExplorer_DESC%"""     ;delete the old link
+setup.ini, group0,, """%MSDOSPrmpt_DESC%"""      ;delete the old link
+setup.ini, group0,, """%MSDOSPrmpt_ShortDESC%""" ;delete the old link
+setup.ini, group0,, """Agent 95"""
+setup.ini, group0,, """Agent 97"""
+
+; And delete "Printers" and Explorer from MAIN group so it doesn't show up on Start Menu on subsequent installs:
+setup.ini, progman.groups,, "group3=%MAIN_DESC%"      ;creates folder
+setup.ini, group3,, """%Printers_DESC%"""             ;deletes link
+setup.ini, group3,, """%WinExplorer_DESC%"""          ;deletes link
+setup.ini, group3,, """%CPanel_DESC%"""               ;deletes link
+
+[winbase.delreg.hkcu]
+;remove Mediamatics key
+HKCU,Software\Mediamatics\EffectFilters\ColorEffects,PermitColorEffects
+
+[winbase.addreg.hkcu]
+;set screensaver timeout to 14 minutes (840 seconds)
+HKCU,"Control Panel\Desktop",ScreenSaveTimeOut,,%SS_TIMEOUT%
+
+[winbase.reg]
+;Register shared MSVCP DLLs:
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%11%\msvcp50.dll,1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%11%\msvcp60.dll,1,01,00,00,00
+;Register GDI+ dll
+HKLM,%KEY_RUNONCE%,imaging.dll,,"%11%\regsvr32.exe /s %11%\imaging.dll"
+;Register mslocusr.dll
+HKLM,"%KEY_RUNONCEEX%\102","009",2,"%11%\mslocusr.dll|DllRegisterServer"
+;Register Fautlog.txt
+HKLM,"%KEY_CURRENT%\Fault","LogFile",,"%10%\Faultlog.txt"
+
+;Media content directory
+HKLM,%KEY_CURRENT%,MediaPath,,"%25%\%media_dir%"
+;Local machine, non-user specific configurations
+HKLM,%KEY_CURRENT%,ConfigPath,,"%10%\config"
+;Setup root directory for winboot.sys
+HKLM,%KEY_CURRENT%,SystemRoot,,%10%
+;Keep track of the previous windows dir
+HKLM,%KEY_CURRENT%,OldWinDir,,"%33%"
+
+  ; Rename Desktop to LFN
+HKLM,%KEY_RENAME%\Desktop1,,,%25%
+HKLM,%KEY_RENAME%\Desktop1,%Desktop%,,!$!$!$!$.DSK
+HKLM,%KEY_RENAME%\Desktop1,!$!$!$!$.DSK,,"%DesktopLong%"
+
+; Mark setuplog.txt, setuplog.old, msdos.---  w/ the HIDDEN attrib on first boot:
+; (Note that you need to use CAPS so the filesystem doesn't treat is as a LFN)
+; R=1; H=2; S=4; HR=3; HS=6; SHR=7
+HKLM,%KEY_RENAME%\Boot,,,%30%
+HKLM,%KEY_RENAME%\Boot,SETUPLOG.TXT,,"SETUPLOG.TXT,2"
+HKLM,%KEY_RENAME%\Boot,SETUPLOG.OLD,,"SETUPLOG.OLD,2"
+HKLM,%KEY_RENAME%\Boot,"MSDOS.---",,"MSDOS.---,2"
+
+; Add location of Product and other info for Registration Wizard
+HKLM,%KEY_CURRENT%,ProductName,,"%ProductName%"
+
+; Mark MFC 3.01 DLL's as read only so MSVC 2.00 setup doesn't overwrite them with 3.00 versions
+;HKLM,%KEY_RENAME%\Sys,,,%11%
+;HKLM,%KEY_RENAME%\Sys,MFC30.DLL,,"MFC30.DLL,1"
+;HKLM,%KEY_RENAME%\Sys,MFCANS32.DLL,,"MFCANS32.DLL,1"
+;HKLM,%KEY_RENAME%\Sys,MFCUIA32.DLL,,"MFCUIA32.DLL,1"
+;HKLM,%KEY_RENAME%\Sys,MFCO30.DLL,,"MFCO30.DLL,1"
+;HKLM,%KEY_RENAME%\Sys,MFCD30.DLL,,"MFCD30.DLL,1"
+;HKLM,%KEY_RENAME%\Sys,MFCN30.DLL,,"MFCN30.DLL,1"
+
+; Set policies update mode for policy downloader
+HKLM,System\CurrentControlSet\Control\Update,UpdateMode,3,01
+
+;Sets the Processor update devnode
+HKLM,ENUM\Root\PROCESSOR_UPDATE\0000,HardwareID,,"PROCESSOR_UPDATE"
+
+;Sets CONFIGMG default values
+HKLM,%KEY_CFGMGR%,StaticVxD,,"*CONFIGMG"
+HKLM,%KEY_CFGMGR%,Start,1,00
+HKLM,%KEY_CFGMGR%,SysDM,,"SYSDM.CPL"
+HKLM,%KEY_CFGMGR%,SysDMFunc,,"DMSetupDevnode"
+HKLM,%KEY_CFGMGR%,Detect,,"SYSDM.CPL"
+HKLM,%KEY_CFGMGR%,DetectFunc,,"DMRedetect"
+HKLM,%KEY_CFGMGR%,Private,,"SYSDM.CPL"
+HKLM,%KEY_CFGMGR%,PrivateFunc,,"DMPrivateProblem"
+HKLM,%KEY_CFGMGR%,RemoveRomOkay,,"SYSDM.CPL"
+HKLM,%KEY_CFGMGR%,RemoveRomOkayFunc,,"DMRemoveRomOkay"
+HKLM,%KEY_CFGMGR%,AskForConfig,,"SYSDM.CPL"
+HKLM,%KEY_CFGMGR%,AskForConfigFunc,,"DMAskForConfig"
+HKLM,%KEY_CFGMGR%,AskForUndock,,"SYSDM.CPL"
+HKLM,%KEY_CFGMGR%,AskForUndockFunc,,"DMAskForUndock"
+HKLM,%KEY_CFGMGR%\SpannableBus,PCI,1,
+HKLM,%KEY_CFGMGR%\SpannableBus,ISAPNP,1,
+HKLM,%KEY_CFGMGR%\PnPBus,PCI,1,
+HKLM,%KEY_CFGMGR%\PnPBus,BIOS,1,
+HKLM,%KEY_CFGMGR%\PnPBus,EISA,1,
+HKLM,%KEY_CFGMGR%\PnPBus,USB,1,
+HKLM,%KEY_CFGMGR%\PnPBus,HID,1,
+HKLM,%KEY_CFGMGR%\PnPBus,1394,1,
+HKLM,%KEY_CFGMGR%\PnPBus,ISAPNP,1,
+HKLM,%KEY_CFGMGR%\PnPBus,MF,1,
+HKLM,%KEY_CFGMGR%\PnPBus,ACPI,1,
+HKLM,%KEY_CFGMGR%\PreInstall\1394_609E&10483\Hardware,Class,,"SBP2"
+HKLM,%KEY_CFGMGR%\PreInstall\1394_609E&10483\Hardware,DeviceDesc,,"SBP2 Compliant IEEE 1394 device"
+HKLM,%KEY_CFGMGR%\PreInstall\1394_609E&10483\Hardware,UpperFilters,,ntmap.sys
+HKLM,%KEY_CFGMGR%\PreInstall\1394_609E&10483\Software,DevLoader,,*NTKERN
+HKLM,%KEY_CFGMGR%\PreInstall\1394_609E&10483\Software,NTMPDriver,,sbp2port.sys
+HKLM,%KEY_CFGMGR%\PreInstall\SBP2_GenDisk\Hardware,Class,,"Storage"
+HKLM,%KEY_CFGMGR%\PreInstall\SBP2_GenDisk\Hardware,DeviceDesc,,"1394/USB Disk"
+HKLM,%KEY_CFGMGR%\PreInstall\SBP2_GenDisk\Software,DevLoader,,"*IOS,*NTKERN"
+HKLM,%KEY_CFGMGR%\PreInstall\SBP2_GenDisk\Software,PortDriver,,NTMAPHLP.PDR
+HKLM,%KEY_CFGMGR%\PreInstall\SBP2_GenDisk\Software,PreloadDrivers,,""
+
+;Sets VPOWERD default values
+HKLM,%KEY_VPOWERD%,StaticVxD,,"*VPOWERD"
+HKLM,%KEY_VPOWERD%,Start,1,00
+
+;Add the rt.sys service
+HKLM,System\CurrentControlSet\Services\rt,Group,,"Base"
+HKLM,System\CurrentControlSet\Services\rt,ImagePath,,"\SystemRoot\system32\drivers\rt.sys"
+HKLM,System\CurrentControlSet\Services\rt,Start,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\rt,Type,1,01,00,00,00
+HKLM,System\CurrentControlSet\Services\rt,ErrorControl,1,01,00,00,00
+
+;Set WDMFS default values
+HKLM,%KEY_WDMFS%,ImagePath,,"\SystemRoot\System32\Drivers\wdmfs.sys"
+HKLM,%KEY_WDMFS%,ErrorControl,1,01,00,00,00
+HKLM,%KEY_WDMFS%,Start,1,01,00,00,00
+HKLM,%KEY_WDMFS%,Type,1,01,00,00,00
+HKLM,%KEY_WDMFS%,DisplayName,0,"WDM Windows File System Mapper"
+
+;Sets NTKERN default values
+HKLM,%KEY_NTKERN%,StaticVxD,,"*NTKERN"
+HKLM,%KEY_NTKERN%,Start,1,00
+
+;Sets values as required by NT drivers loaded via NTKERN
+HKLM,%KEY_MULTIFUNC%\0,Component Information,1,00,00,00,00,00,00,00,00,00,00,00,00,FF,FF,FF,FF
+HKLM,%KEY_MULTIFUNC%\0,Configuration Data,1,01,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+HKLM,%KEY_MULTIFUNC%\0,Identifier,,"ISA"
+HKLM,%KEY_GROUPORDER%,Base,1,0D,00,00,00,\
+                             01,00,00,00,\
+                             02,00,00,00,\
+                             03,00,00,00,\
+                             04,00,00,00,\
+                             05,00,00,00,\
+                             06,00,00,00,\
+                             07,00,00,00,\
+                             08,00,00,00,\
+                             09,00,00,00,\
+                             0A,00,00,00,\
+                             0B,00,00,00,\
+                             0C,00,00,00,\
+                             0D,00,00,00
+
+
+;set the printers that need to be specially handled in GDI
+HKLM,"System\CurrentControlSet\Control\GDI\SpecialPrinters",PrinterList,1,\
+     48,50,46,44,4A,43,30,30,00,\
+     48,50,46,44,4A,43,30,31,00,\
+     48,50,46,44,4A,43,30,32,00,\
+     48,50,46,44,4A,43,30,33,00,\
+     48,50,46,44,4A,43,30,34,00,\
+     48,50,46,44,4A,43,30,35,00,\
+     48,50,46,44,4A,43,30,36,00,\
+     48,50,46,44,4A,43,30,37,00,\
+     48,50,46,44,4A,43,30,38,00,\
+     48,50,46,44,4A,43,30,39,00,\
+     48,50,46,44,4A,43,31,30,00,\
+     48,50,46,44,4A,43,31,31,00,\
+     48,50,46,44,4A,43,31,32,00,\
+     48,50,46,44,4A,43,31,33,00,\
+     48,50,46,44,4A,43,31,34,00,\
+     48,50,46,44,4A,43,31,35,00,\
+     48,50,46,44,4A,43,31,36,00,\
+     48,50,46,44,4A,43,31,37,00,\
+     48,50,46,44,4A,43,31,38,00,\
+     48,50,46,44,4A,43,31,39,00,\
+     48,50,46,44,4A,43,32,30,00,\
+     48,50,46,44,4A,43,32,31,00,\
+     48,50,46,44,4A,43,32,32,00,\
+     48,50,46,44,4A,43,32,33,00,\
+     48,50,52,44,4A,43,30,39,00,\
+     48,50,4D,44,4A,43,57,41,00,\
+     48,50,4F,44,4A,43,30,35,00,\
+     48,50,4F,44,4A,43,30,38,00,00
+
+; indicate that the data stored under KEY_SERVICEGRP is unicode
+HKLM,%KEY_SERVICEGRP%,_T_List_Type,1,07,00,00,00
+HKLM,%KEY_SERVICEGRP%,List,1,\
+  53,00,79,00,73,00,74,00,65,00,6d,00,20,00,42,00,75,00,73,00,\
+  20,00,45,00,78,00,74,00,65,00,6e,00,64,00,65,00,72,00,00,00,53,00,43,00,\
+  53,00,49,00,20,00,6d,00,69,00,6e,00,69,00,70,00,6f,00,72,00,74,00,00,00,70,\
+  00,6f,00,72,00,74,00,00,00,50,00,72,00,69,00,6d,00,61,00,72,00,79,00,20,00,\
+  64,00,69,00,73,00,6b,00,00,00,53,00,43,00,53,00,49,00,20,00,63,00,6c,00,61,\
+  00,73,00,73,00,00,00,53,00,43,00,53,00,49,00,20,00,43,00,44,00,52,00,4f,00,\
+  4d,00,20,00,63,00,6c,00,61,00,73,00,73,00,00,00,66,00,69,00,6c,00,74,00,65,\
+  00,72,00,00,00,62,00,6f,00,6f,00,74,00,20,00,66,00,69,00,6c,00,65,00,20,00,\
+  73,00,79,00,73,00,74,00,65,00,6d,00,00,00,42,00,61,00,73,00,65,00,00,00,50,\
+  00,6f,00,69,00,6e,00,74,00,65,00,72,00,20,00,50,00,6f,00,72,00,74,00,00,00,\
+  4b,00,65,00,79,00,62,00,6f,00,61,00,72,00,64,00,20,00,50,00,6f,00,72,00,74,\
+  00,00,00,50,00,6f,00,69,00,6e,00,74,00,65,00,72,00,20,00,43,00,6c,00,61,00,\
+  73,00,73,00,00,00,4b,00,65,00,79,00,62,00,6f,00,61,00,72,00,64,00,20,00,43,\
+  00,6c,00,61,00,73,00,73,00,00,00,56,00,69,00,64,00,65,00,6f,00,20,00,49,00,\
+  6e,00,69,00,74,00,00,00,56,00,69,00,64,00,65,00,6f,00,00,00,56,00,69,00,64,\
+  00,65,00,6f,00,20,00,53,00,61,00,76,00,65,00,00,00,66,00,69,00,6c,00,65,00,\
+  20,00,73,00,79,00,73,00,74,00,65,00,6d,00,00,00,45,00,76,00,65,00,6e,00,74,\
+  00,20,00,6c,00,6f,00,67,00,00,00,53,00,74,00,72,00,65,00,61,00,6d,00,73,00,\
+  20,00,44,00,72,00,69,00,76,00,65,00,72,00,73,00,00,00,4e,00,44,00,49,00,53,\
+  00,00,00,54,00,44,00,49,00,00,00,4e,00,65,00,74,00,42,00,49,00,4f,00,53,00,\
+  47,00,72,00,6f,00,75,00,70,00,00,00,53,00,70,00,6f,00,6f,00,6c,00,65,00,72,\
+  00,47,00,72,00,6f,00,75,00,70,00,00,00,4e,00,65,00,74,00,44,00,44,00,45,00,\
+  47,00,72,00,6f,00,75,00,70,00,00,00,50,00,61,00,72,00,61,00,6c,00,6c,00,65,\
+  00,6c,00,20,00,61,00,72,00,62,00,69,00,74,00,72,00,61,00,74,00,6f,00,72,00,\
+  00,00,65,00,78,00,74,00,65,00,6e,00,64,00,65,00,64,00,20,00,62,00,61,00,73,\
+  00,65,00,00,00,52,00,65,00,6d,00,6f,00,74,00,65,00,56,00,61,00,6c,00,69,00,\
+  64,00,61,00,74,00,69,00,6f,00,6e,00,00,00,50,00,43,00,49,00,20,00,43,00,6f,\
+  00,6e,00,66,00,69,00,67,00,75,00,72,00,61,00,74,00,69,00,6f,00,6e,00,00,00
+
+;Sets default values
+HKLM,%KEY_SVCSVXD%\VWIN32,StaticVxD,,"*VWIN32"
+HKLM,%KEY_SVCSVXD%\VWIN32,Start,1,00
+HKLM,%KEY_SVCSVXD%\VFBACKUP,StaticVxD,,"*VFBACKUP"
+HKLM,%KEY_SVCSVXD%\VFBACKUP,Start,1,00
+HKLM,%KEY_SVCSVXD%\VCOMM,StaticVxD,,"*VCOMM"
+HKLM,%KEY_SVCSVXD%\VCOMM,Start,1,00
+HKLM,%KEY_SVCSVXD%\VCOMM,EnablePowerManagement,3,01,00,00,00
+HKLM,%KEY_SVCSVXD%\COMBUFF,StaticVxD,,"*COMBUFF"
+HKLM,%KEY_SVCSVXD%\COMBUFF,Start,1,00
+HKLM,%KEY_SVCSVXD%\IFSMGR,StaticVxD,,"*IFSMGR"
+HKLM,%KEY_SVCSVXD%\IFSMGR,Start,1,00
+HKLM,%KEY_SVCSVXD%\IOS,StaticVxD,,"*IOS"
+HKLM,%KEY_SVCSVXD%\IOS,Start,1,00
+HKLM,%KEY_SVCSVXD%\MTRR,StaticVxD,,"*MTRR"
+HKLM,%KEY_SVCSVXD%\MTRR,Start,1,00
+HKLM,%KEY_SVCSVXD%\SPOOLER,StaticVxD,,"*SPOOLER"
+HKLM,%KEY_SVCSVXD%\SPOOLER,Start,1,00
+HKLM,%KEY_SVCSVXD%\UDF,StaticVxD,,"*UDF"
+HKLM,%KEY_SVCSVXD%\UDF,Start,1,00
+HKLM,%KEY_SVCSVXD%\VFAT,StaticVxD,,"*VFAT"
+HKLM,%KEY_SVCSVXD%\VFAT,Start,1,00
+HKLM,%KEY_SVCSVXD%\VCACHE,StaticVxD,,"*VCACHE"
+HKLM,%KEY_SVCSVXD%\VCACHE,Start,1,00
+HKLM,%KEY_SVCSVXD%\VCOND,StaticVxD,,"*VCOND"
+HKLM,%KEY_SVCSVXD%\VCOND,Start,1,00
+HKLM,%KEY_SVCSVXD%\VCDFSD,StaticVxD,,"*VCDFSD"
+HKLM,%KEY_SVCSVXD%\VCDFSD,Start,1,00
+HKLM,%KEY_SVCSVXD%\VXDLDR,StaticVxD,,"*VXDLDR"
+HKLM,%KEY_SVCSVXD%\VXDLDR,Start,1,00
+HKLM,%KEY_SVCSVXD%\VDEF,StaticVxD,,"*VDEF"
+HKLM,%KEY_SVCSVXD%\VDEF,Start,1,00
+HKLM,%KEY_SVCSVXD%\VPICD,StaticVxD,,"*VPICD"
+HKLM,%KEY_SVCSVXD%\VPICD,Start,1,00
+HKLM,%KEY_SVCSVXD%\VTD,StaticVxD,,"*VTD"
+HKLM,%KEY_SVCSVXD%\VTD,Start,1,00
+HKLM,%KEY_SVCSVXD%\REBOOT,StaticVxD,,"*REBOOT"
+HKLM,%KEY_SVCSVXD%\REBOOT,Start,1,00
+HKLM,%KEY_SVCSVXD%\VDMAD,StaticVxD,,"*VDMAD"
+HKLM,%KEY_SVCSVXD%\VDMAD,Start,1,00
+HKLM,%KEY_SVCSVXD%\VSD,StaticVxD,,"*VSD"
+HKLM,%KEY_SVCSVXD%\VSD,Start,1,00
+HKLM,%KEY_SVCSVXD%\V86MMGR,StaticVxD,,"*V86MMGR"
+HKLM,%KEY_SVCSVXD%\V86MMGR,Start,1,00
+HKLM,%KEY_SVCSVXD%\PAGESWAP,StaticVxD,,"*PAGESWAP"
+HKLM,%KEY_SVCSVXD%\PAGESWAP,Start,1,00
+HKLM,%KEY_SVCSVXD%\DOSMGR,StaticVxD,,"*DOSMGR"
+HKLM,%KEY_SVCSVXD%\DOSMGR,Start,1,00
+HKLM,%KEY_SVCSVXD%\VMPOLL,StaticVxD,,"*VMPOLL"
+HKLM,%KEY_SVCSVXD%\VMPOLL,Start,1,00
+HKLM,%KEY_SVCSVXD%\SHELL,StaticVxD,,"*SHELL"
+HKLM,%KEY_SVCSVXD%\SHELL,Start,1,00
+HKLM,%KEY_SVCSVXD%\PARITY,StaticVxD,,"*PARITY"
+HKLM,%KEY_SVCSVXD%\PARITY,Start,1,00
+HKLM,%KEY_SVCSVXD%\BIOSXLAT,StaticVxD,,"*BIOSXLAT"
+HKLM,%KEY_SVCSVXD%\BIOSXLAT,Start,1,00
+HKLM,%KEY_SVCSVXD%\VMCPD,StaticVxD,,"*VMCPD"
+HKLM,%KEY_SVCSVXD%\VMCPD,Start,1,00
+HKLM,%KEY_SVCSVXD%\VTDAPI,StaticVxD,,"*VTDAPI"
+HKLM,%KEY_SVCSVXD%\VTDAPI,Start,1,00
+HKLM,%KEY_SVCSVXD%\PERF,StaticVxD,,"*PERF"
+HKLM,%KEY_SVCSVXD%\PERF,Start,1,00
+HKLM,%KEY_FILESYSTEM%\,ACDriveSpinDown,3,08,07,00,00
+HKLM,%KEY_FILESYSTEM%\,BatDriveSpinDown,3,b4,00,00,00
+HKLM,%KEY_FILESYSTEM%\,ACSpinDownPrevious,3,00,00,00,00
+HKLM,%KEY_FILESYSTEM%\,BatSpinDownPrevious,3,00,00,00,00
+; Run once entry to flush the registry
+HKLM,%KEY_RUNONCE%,"@NetDi_RegFlush",,"FlushRegistry"
+HKLM,%KEY_RUNONCE%,NetSetup,,"rundll.exe netdi.dll,FirstBootCall"
+
+; Run once entry to launch RunOnce wrapper
+; WARNING: Do not change this Key or Value without talking to Program Mgmt first.
+;   use "-a" option to give automatic reboot w/ countdown dialog
+HKLM,%KEY_RUNONCE%,Wrapper,,"runonce.exe -a"
+; Run once wrapper entry to fill caches with control panel info:
+HKLM, %KEY_RUNONCE%\Setup,"%CplInit_Desc%",,"RUNDLL32.EXE SHELL32.DLL,Control_FillCache_RunDLL"
+; Run Once Wrapper entry to run Group converter:
+HKLM,%KEY_RUNONCE%\Setup,"%Grpconv_Desc%",,"%25%\grpconv.exe -s"
+; Run Once Wrapper entry to run winhelp initialization:
+HKLM,%KEY_RUNONCE%\Setup,"%HelpInit_Desc%",,"%25%\winhlp32.exe -g windows.hlp"
+; Run once entry to flush the registry
+HKLM,%KEY_RUNONCE%,"@DevMgr_RegFlush",,"FlushRegistry"
+; Run once entry for DMFirstTimeSetup
+HKLM,%KEY_RUNONCE%,ClassSetup,,"rundll.exe sysdm.cpl,DMFirstTimeSetup"
+; Run once entry to set configure wake up devices
+HKLM,%KEY_RUNONCE%,">ConfigureWakeUpDevices",,"rundll32.exe devmgr32.dll,ConfigureWakeUpDevices"
+; Run once wrapper entry to copy entries from apps.inf to the registry
+HKLM, %KEY_RUNONCE%,"%ConfigMSDOS_Desc%",,"RUNDLL.EXE PIFMGR.DLL,InitPIFRegEntries"
+; Run once entry to configure ActMovie
+HKLM, %KEY_RUNONCE%,"%ConfigAM2_Desc%",,"%11%\actmovie.exe /Backup"
+; Run once entry to move contents under Multimedia folder to Entertainment folder
+HKLM, %KEY_RUNONCE%,"^MM2ENT",,"%25%\mm2ent.exe"
+; To tell SETUPX we're in 1st/2nd boot
+HKLM,%KEY_SETUP%,"HWSetup",,"1"
+; To tell RunOnce to restore the wallpaper from HKLM,%KEY_CURRENT%\Setup,"WallPaper"
+HKLM,%KEY_CURRENT%\Setup,"WallPaperRestore",,"1"
+; Set Wallpaper that comes up during runonce (this gets replaced by user's orig. wallpaper after runonce is done)
+; these wallpaper keys should not be made peruser install.
+HKU,".Default\Control Panel\Desktop","Wallpaper",,"%25%\1stboot.bmp"
+HKU,".Default\Control Panel\Desktop","TileWallpaper",,1
+;set screensaver timeout to 14 minutes (840 seconds)
+HKU,".Default\Control Panel\Desktop",ScreenSaveTimeOut,,%SS_TIMEOUT%
+HKLM,%KEY_RENAME%\Win,,,%25%
+HKLM,%KEY_RENAME%\Win,setup.bmp,,"%SETUP_BMP%.bmp"
+
+; Fill in the list of VMM32 combined files
+HKLM,%KEY_VMM32FILES%,biosxlat.vxd,1,
+HKLM,%KEY_VMM32FILES%,combuff.vxd,1,
+HKLM,%KEY_VMM32FILES%,configmg.vxd,1,
+HKLM,%KEY_VMM32FILES%,dosmgr.vxd,1,
+HKLM,%KEY_VMM32FILES%,dynapage.vxd,1,
+HKLM,%KEY_VMM32FILES%,ebios.vxd,1,
+HKLM,%KEY_VMM32FILES%,ifsmgr.vxd,1,
+HKLM,%KEY_VMM32FILES%,int13.vxd,1,
+HKLM,%KEY_VMM32FILES%,ios.vxd,1,
+HKLM,%KEY_VMM32FILES%,mtrr.vxd,1,
+HKLM,%KEY_VMM32FILES%,ntkern.vxd,1,
+HKLM,%KEY_VMM32FILES%,pageswap.vxd,1,
+HKLM,%KEY_VMM32FILES%,parity.vxd,1,
+HKLM,%KEY_VMM32FILES%,perf.vxd,1,
+HKLM,%KEY_VMM32FILES%,reboot.vxd,1,
+HKLM,%KEY_VMM32FILES%,shell.vxd,1,
+HKLM,%KEY_VMM32FILES%,spooler.vxd,1,
+HKLM,%KEY_VMM32FILES%,udf.vxd,1,
+HKLM,%KEY_VMM32FILES%,v86mmgr.vxd,1,
+HKLM,%KEY_VMM32FILES%,vcache.vxd,1,
+HKLM,%KEY_VMM32FILES%,vcd.vxd,1,
+HKLM,%KEY_VMM32FILES%,vcdfsd.vxd,1,
+HKLM,%KEY_VMM32FILES%,vcomm.vxd,1,
+HKLM,%KEY_VMM32FILES%,vcond.vxd,1,
+HKLM,%KEY_VMM32FILES%,vdd.vxd,1,
+HKLM,%KEY_VMM32FILES%,vdef.vxd,1,
+HKLM,%KEY_VMM32FILES%,vdmad.vxd,1,
+HKLM,%KEY_VMM32FILES%,vfat.vxd,1,
+HKLM,%KEY_VMM32FILES%,vfbackup.vxd,1,
+HKLM,%KEY_VMM32FILES%,vkd.vxd,1,
+HKLM,%KEY_VMM32FILES%,vmcpd.vxd,1,
+HKLM,%KEY_VMM32FILES%,vmouse.vxd,1,
+HKLM,%KEY_VMM32FILES%,vmpoll.vxd,1,
+HKLM,%KEY_VMM32FILES%,vpd.vxd,1,
+HKLM,%KEY_VMM32FILES%,vpicd.vxd,1,
+HKLM,%KEY_VMM32FILES%,vpowerd.vxd,1,
+HKLM,%KEY_VMM32FILES%,vsd.vxd,1,
+HKLM,%KEY_VMM32FILES%,vtd.vxd,1,
+HKLM,%KEY_VMM32FILES%,vtdapi.vxd,1,
+HKLM,%KEY_VMM32FILES%,vwin32.vxd,1,
+HKLM,%KEY_VMM32FILES%,vxdldr.vxd,1,
+
+; Disable Shutdown to DOS-Mode
+HKLM,%KEY_WINOLDAPP%,"NoRealMode",,"1"
+
+; Set the Protected classes initially to IGNORE
+HKLM,%KEY_DRIVERSIGN%,Display,65537,0
+HKLM,%KEY_DRIVERSIGN%,Media,65537,0
+
+; Set the automatic skip device GUIDs
+HKLM,%KEY_ASDLIST%\{CF2524C0-29AE-11CF-97EA-00AA0034319D},Problem,,"Starting a device"
+HKLM,%KEY_ASDLIST%\{9B4E7760-3196-11CF-97EA-00AA0034319D},Problem,,"Enumerating a device"
+HKLM,%KEY_ASDLIST%\{E8CF9400-29AE-11CF-97EA-00AA0034319D},Problem,,"Calling a PnP BIOS"
+HKLM,%KEY_ASDLIST%\{F1D8CF80-29AE-11CF-97EA-00AA0034319D},Problem,,"Calling a PCI BIOS"
+HKLM,%KEY_ASDLIST%\{C318AA20-2D79-11CF-8E30-08002B3638A6},Problem,,"Calling a VESA BIOS"
+HKLM,%KEY_ASDLIST%\{4CB1C7E0-2D65-11CF-8E30-08002B3638A6},Problem,,"POSTing a Video BIOS"
+HKLM,%KEY_ASDLIST%\{C8DD9DE0-9D61-11d0-B91D-0000C004AA0B},Problem,,"Mapping Address Space"
+HKLM,%KEY_ASDLIST%\{0E278800-7c3f-11d0-b51f-00aa00342f9f},Problem,,"Setting a graphics device power state"
+HKLM,%KEY_ASDLIST%\{e400b42c-f2b8-11d0-920f-00a024df156e},Problem,,"POSTing a Video BIOS after Standby"
+HKLM,%KEY_ASDLIST%\{AFC706E0-0CC2-11D1-B946-0000F803D4B0},Problem,,"Getting PCI IRQ routing table from PCIBIOS 2.1 call"
+
+[winbase.del.reg]
+HKLM,"Software\Microsoft\RealTime","DisableRtExecutive"
+HKLM,"Software\Microsoft\RealTime",
+HKCU,"Control Panel\Desktop","WallpaperOriginX"
+HKCU,"Control Panel\Desktop","WallpaperOriginY"
+HKLM,"System\CurrentControlSet\Control\AttemptingSomethingDangerous"
+HKLM,"System\CurrentControlSet\Control\ASD\Prob",
+HKLM,"System\CurrentControlSet\Services\Arbitrators",
+HKLM,%KEY_VMM32FILES%,bios.vxd
+HKLM,%KEY_VMM32FILES%,vshare.vxd
+HKLM,%KEY_UPDATE%,
+HKLM, %KEY_SVCSVXD%\BIOS,StaticVxD
+HKLM, %KEY_SVCSVXD%\BIOS,Start
+HKLM, %KEY_SVCSVXD%\VSHARE,
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Setup\Music"
+HKLM,"%KEY_SVCSVXD%\Agent 95"
+HKLM,"%KEY_RUN%","Agent 95"
+HKLM,"%KEY_SVCSVXD%\Agent 97"
+HKLM,"%KEY_RUN%","Agent 97"
+HKLM,"%KEY_CURRENT%\RunServices","%TaskMon_RunDesc%"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Reinstall"
+HKLM,"%KEY_RUN%","Sleep Manager"
+HKLM,"%KEY_RUN%","CD-Speedster StartUp"
+HKLM,"%KEY_RUN%","cwcdschk.exe"
+HKLM,System\CurrentControlSet\Services\VxD\LMUL,
+;Removes the Processor update devnode
+HKLM,ENUM\Root\Processor_Update\0000,HardwareID,,"Processor_Update"
+; Clean up old W95/W98 VRML from setup optional components
+HKLM,%KEY_OPTIONAL%\MSVRML2,,,,
+; Cleanup removed frontpage express
+HKLM,%KEY_OPTIONAL%\FrontPageExpress,,,,
+; Cleanup removed WPW
+HKLM,%KEY_OPTIONAL%\WebPost,,,,
+; Cleanup removed CHAT
+HKLM,%KEY_OPTIONAL%\CCHAT,,,,
+; Cleanup removed GroupPol
+HKLM,%KEY_OPTIONAL%\GroupPol,,,,
+; Cleanup removed Wallet
+HKLM,%KEY_OPTIONAL%\Wallet.Install,,,,
+; Cleanup removed WaveTop
+HKLM,%KEY_OPTIONAL%\WaveTop,,,,
+; Clean up old driver signing key
+HKLM,%KEY_DRIVERSIGN2%
+; Clean up VFIXD, VRTWD, and VIASPOXD
+HKLM,"%KEY_SVCSVXD%\VFIXD"
+HKLM,"%KEY_SVCSVXD%\VIASPOXD"
+HKLM,"%KEY_SVCSVXD%\VRTWD"
+
+[sys.files]
+autochk.exe
+advapi32.dll
+ctl3d.dll
+ctl3d32.dll
+ctl3dv2.dll
+comdlg32.dll,,,8
+comm.drv
+commctrl.dll, kommctrl.dll, kommctrl.dll
+conlock.mod
+crtdll.dll,,,8
+dbghelp.dll
+dibeng.dll,,,1
+dxapi.sys
+filesec.vxd
+gdi.exe,,,1
+gdi32.dll,,,9
+glu32.dll,,,8
+imaging.dll
+iosclass.dll
+conagent.exe
+imm32.dll
+kernel32.dll,,,9
+keyboard.drv
+krnl386.exe,,,1
+lpt.vxd,,,33
+lptenum.vxd,,,1
+lz32.dll,,,8
+lzexpand.dll
+mf3216.dll
+mfc30.dll
+mkcompat.exe
+msgsrv32.exe,,,8
+mouse.drv
+mouhid.vxd
+msmouse.vxd,,,32
+msshrui.dll
+msvcrt.dll,,,32
+riched.dll,,,32
+riched20.dll,,,32
+riched32.dll,,,32
+mfc40.dll,,,32
+msvcrt20.dll,,,32
+msvbvm50.dll,,,32
+msvbvm60.dll,,,32
+msvcp50.dll,,,32
+msvcp60.dll,,,32
+ntdll.dll
+olecli32.dll,,,40
+olesvr32.dll,,,40
+opengl32.dll,,,8
+msimg32.dll,,,8
+pkpd.dll
+pkpd32.dll
+redirect.mod
+serial.vxd,,,33
+serialui.dll,,,32
+serenum.vxd,,,1
+setup4.dll,,,1
+sucatreg.exe
+threed.vbx
+msconfig.exe
+mmsound.drv
+smartvsd.vxd
+sti.dll
+stimon.exe
+sti_ci.dll
+sysclass.dll,,,1
+systhunk.dll,,,1
+unicode.bin
+user.exe,,,1
+user32.dll,,,9
+vdmdbg.dll
+vfd.vxd,,,1
+ver.dll,ver.new,,8
+version.dll
+vmm32.vxd,,,1
+win32s16.dll
+winaspi.dll,,,32
+winoa386.mod,winoa386.new
+wnaspi32.dll,,,32
+wow32.dll
+hid.dll
+wdmaud.drv
+ksuser.dll
+cmdninst.exe
+regenv32.exe,,,1
+mslocusr.dll
+
+[VxD.Files]
+;Copy these to the \system\vmm32 dir to be bound into VMM32.VxD:
+biosxlat.vxd,,,1
+combuff.vxd,,,1
+configmg.vxd,,,1
+ntkern.vxd,,,1
+dosmgr.vxd,,,1
+ebios.vxd,,,1
+mtrr.vxd,,,1
+pageswap.vxd,,,1
+parity.vxd,,,1
+reboot.vxd,,,1
+shell.vxd,,,1
+v86mmgr.vxd,,,1
+vcd.vxd,,,1
+vpd.vxd,,,1
+vdmad.vxd,,,1
+vmcpd.vxd,,,1
+vmpoll.vxd,,,1
+vpicd.vxd,,,1
+vpowerd.vxd,,,1
+vsd.vxd,,,1
+vtd.vxd,,,1
+vtdapi.vxd,,,1
+vwin32.vxd,,,1
+vfbackup.vxd,,,1
+vcomm.vxd,,,1
+ifsmgr.vxd,,,1
+ios.vxd,,,1
+spooler.vxd,,,1
+udf.vxd,,,1
+vfat.vxd,,,1
+vcache.vxd,,,1
+vcond.vxd,,,1
+vcdfsd.vxd,,,1
+int13.vxd,,,1
+vxdldr.vxd,,,1
+vdef.vxd,,,1
+dynapage.vxd,,,1
+perf.vxd,,,1
+vkd.vxd,,,1
+vmouse.vxd,,,1
+
+[VxD.Del.Files]
+;Delete these from the system dir since they are now replaced w/ .vxd files
+vshare.vxd
+biosxlat.386
+combuff.386
+configmg.386
+dos386.exe
+dosmgr.386
+ebios.386
+pageswap.386
+parity.386
+reboot.386
+shell.386
+v86mmgr.386
+vcd.386
+vpd.386
+vdmad.386
+vmcpd.386
+vmpoll.386
+vpicd.386
+vsd.386
+vtd.386
+vtdapi.386
+vwin32.386
+vfbackup.386
+vcomm.386
+ifsmgr.386
+ios.386
+spooler.386
+vfat.386
+vcache.386
+vcond.386
+vcdfsd.386
+int13.386
+vxdldr.386
+vdef.386
+dynapage.386
+perf.386
+lpt.386
+lptenum.386
+pagefile.386
+pagefile.vxd
+peloader.386
+serial.386
+vfd.386
+vshare.386
+isapnp.386
+dosnet.386
+vpowerd.vxd
+
+[ios.files]
+apix.vxd,,,32
+bigmem.drv
+cdfs.vxd
+cdtsd.vxd
+cdvsd.vxd
+disktsd.vxd
+diskvsd.vxd
+esdi_506.pdr
+hsflop.pdr
+necatapi.vxd
+scsi1hlp.vxd
+scsiport.pdr
+voltrack.vxd
+rmm.pdr
+torisan3.vxd
+atapchng.vxd
+
+[ios.files.del]
+;Delete these--they have been replaced w/ .vxd versions
+apix.386
+cdfs.386
+cdtsd.386
+cdvsd.386
+disktsd.386
+diskvsd.386
+scsi1hlp.386
+voltrack.386
+comspeed.vxd,,,1
+;CD-Speedstar causes faults in win98
+cdspeedr.vxd,,,1
+
+[Dell.Del.Files]
+;fix for boot
+usbinfo.exe
+
+[vmm32.Del.File]
+;left by a QFE that needs to be cleaned up
+bios.vxd
+qemmfix.vxd
+vshare.vxd
+
+[winother.files]
+APPWIZ.CPL
+clusalgo.dll
+commdlg.dll, commdlg.new,,8
+dataclen.dll
+ddeml.dll
+deskcp16.dll
+devmgr32.dll
+DSKMAINT.DLL,,,32
+enumfile.dll
+fiolog.vxd
+main.cpl
+maincp16.dll
+timedate.cpl
+mspcic.dll
+desk.cpl, deskw95.cpl
+olecli.dll
+olesvr.dll
+pifmgr.dll
+runonce.exe
+sysdm.cpl
+toolhelp.dll
+win87em.dll
+sage.dll
+powerold.dll
+tmapi.dll
+wmicore.dll
+wmiexe.exe
+wmi.dll
+
+[winalign.copy]
+walign.exe
+winalign.dll
+winali.ini
+winalx.ini
+
+[winother.files.shared]
+cleanmgr.exe
+DEFRAG.EXE
+CVTAPLOG.EXE
+taskmon.exe
+notepad.exe
+SCANDSKW.EXE
+ScanRegW.exe
+ScanReg.ini
+winupd.ico
+mm2ent.exe
+
+[Del.Win.Files]
+vcmui.exe
+
+[Del.Windows.Files]
+logow.sys
+
+[winapps.pui]
+GUID = "PerUser_winapps_Links"
+DisplayName = %PUI_DESC_WINAPPS_LINKS%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_winapps_Links 64 %17%\subase.inf"
+
+[PerUser_winapps_Links]
+UpdateInis  = winother.links, winother.oldlinks
+
+[winother.links]
+;create link for Accessories 
+setup.ini, progman.groups,, "group4=%APPS_DESC%"
+setup.ini, group4,, """%Notepad_DESC%"", """"""NOTEPAD.EXE"""""",,,,,,""%NOTEPAD_TOOLTIP%"""
+setup.ini, group4,, """%MSDOSPrmpt_DESC%"", command.com, PIFMGR.DLL, 0,,%10%,%MSDOSPrmpt_ShortDESC%"  ;add new link
+setup.ini, group4,, """%WinExplorer_DESC%"", ""Explorer.exe"", EXPLORER.EXE, 1,,,%WinExplorer_ShortDESC%"
+;create link to Defrag:
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"
+setup.ini, group11,, """%Defrag_Desc%"", """"""DEFRAG.EXE"""""",,,,,,""%DEFRAG_TOOLTIP%"""
+;create link to ScanDisk (for Windows):
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"
+setup.ini, group11,, """%Fixdrive_Desc%"", """"""SCANDSKW.EXE"""""",,,,,,""%SCANDISK_TOOLTIP%"""
+
+;create link to cleanup mgr
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"
+setup.ini, group11,, """%Cleanmgr_Desc%"", """"""%25%\CLEANMGR.EXE"""""",,,,,,""%DISKCLEANUP_DESC%"""
+
+setup.ini, group11,, """%SFC_Desc%"""
+setup.ini, group11,, """%Old_SFC_Desc%"""
+setup.ini, group11,,"""%VersionConflict_Desc%"""
+
+[winother.oldlinks]
+;delete old links:
+setup.ini, progman.groups,, "groupPrograms="
+setup.ini, groupPrograms,, """%Old_NetMeeting_DESC%"""
+setup.ini, progman.groups,, "groupOldIETools=%OldIETools_DESC%"
+setup.ini, groupOldIETools,, """%OldIE_Desc%"""
+
+[deldirs.inis]
+  ; delete Scanreg directory
+wininit.ini, DIRNUL,,"%25%\scanreg=1"
+  ; delete ReinstallBackups directory
+wininit.ini, DIRNUL,,"%11%\reinst~1=1"
+
+[fixup.addreg]
+; Run scanregw every boot
+HKLM,%KEY_RUN%,"%ScanRegW_RunDesc%",,"%25%\scanregw.exe /autorun"
+; Run taskmon
+HKLM,"%KEY_RUN%","%TaskMon_RunDesc%",,"%25%\taskmon.exe"
+HKLM,"%KEY_CURRENT%\TaskMon","ExcludeApps",,"START\DEFRAG\CVTAPLOG\SETUP\INSTALL\TASKMON\SCANDSKW\SFC"
+HKLM,"%KEY_CURRENT%\TaskMon","Stopper",,"zdbui32"
+; Exclude files from refrag
+HKLM,"%KEY_CURRENT%\Applets\Defrag\AppStartParams","ExcludeFiles",,"CLASSES.DAT\SYSTEM.DAT\USER.DAT\SYSTEM.INI\WIN.INI"
+; Disk Cleanup registry entries
+HKLM,"%KEY_CURRENT%\Explorer\MyComputer\CleanupPath",,,"%25%\cleanmgr.exe /d %%c"
+
+[winalign.addreg]
+  ; Run walign in Runonce\Setup
+HKLM,%KEY_RUNONCE%\Setup,"%Walign_RO_Desc%",,"%11%\walign.exe"
+  ; Run task manager in RunServices
+HKLM,%KEY_CURRENT%\RunServices,"%TS%",,"%11%\mstask.exe"
+
+[boot.files]
+command.new, command.com,,1
+sulogo.sys,,,1
+
+
+
+winboot.new, winboot.sys,,1
+
+
+[winboot.devices.files]
+aspi2hlp.sys,,,1
+CMD640X.SYS
+CMD640X2.SYS
+dblbuff.sys
+setver.win,setver.exe
+ifshlp.sys,,,1
+himem.sys,,,1
+
+[win.devices.files]
+emm386.exe
+ramdrive.sys
+smartdrv.exe
+
+[win.devices.files.machine]
+ios.ini
+win.com,,,1
+asd.exe
+pmts.exe
+pmres.exe
+
+[cmd.files]
+; NOTE: If you add/remove any files from this section, make sure you do the same
+;       to the [del.win.reboot] section right below it, and that you check to
+;       see if they should be deleted in the [del.old.msdos.files] section as well.
+ansi.sys
+attrib.exe
+chkdsk.exe
+choice.com
+country.sys
+Debug.exe
+deltree.exe
+diskcopy.com
+doskey.com
+edit.com
+edit.hlp
+ega.cpi
+extract.exe
+fc.exe
+fdisk.exe
+find.exe
+format.com
+keyboard.sys
+label.exe
+mem.exe
+mode.com
+more.com
+move.exe
+mscdex.exe
+scandisk.exe
+scandisk.ini
+sort.exe
+scanreg.exe
+start.exe
+subst.exe
+sys.com
+xcopy.exe
+xcopy32.exe
+xcopy32.mod
+
+[cmd.del.file]
+bootdisk.bat
+keyb.com
+display.sys
+nlsfunc.exe
+
+[config_default]
+DevDefXms=himem.sys,10-23-92,4.00
+DevUmbProv=emm386.exe,10-23-92,4.00
+DevXmsProv=386max.sys
+DevXmsProv=bluemax.sys
+DevXmsProv=qemm386.sys
+DevXmsProv=rm386.exe
+DevRename=emm386.sys,emm386.exe
+DevRename=emm386.dos,emm386.exe
+DevDelete=smartdrv.sys,10-23-92,4.00
+DevDelete=smartdrv.exe     ;to remove double_buffering
+Files=30
+Buffers=30,0
+Stacks=9,256
+Fcbs=4
+DOS=high,noumb,auto
+PreFixPath=26,25,10,13
+RemOldPath=33,32
+TmpDir=27,TEMP ; line to Validate the TMP and TEMP variables in CONFIG.SYS
+;RemKey=LastDrive
+shell=command.com
+DevDelete=ctcm.exe
+;DevDelete=ifshlp.sys ;dont remove this since we dont remove dos=noauto
+DevDelete=dlshelp.sys
+DevDelete=fastopen
+DevDelete=fastopen.exe
+DevDelete=append
+DevDelete=append.exe
+DevDelete=share.exe
+DevDelete=share.com
+DevDelete=share
+DevDelete=mirror.exe
+DevDelete=mirror.com
+DevDelete=mirror
+DevDelete=ega.sys
+DevDelete=DRIVER.SYS
+DevDelete=cs.exe
+DevDelete=csalloc.exe
+DevDelete=redirect.exe
+
+;PCTOOLS MS-DOS Shell:
+DevDelete=PCSHELL
+DevDelete=PCSHELL.EXE
+
+;Old Iclandic keybd drivers:
+DevDelete=ISLAND.SYS
+DevDelete=ISL861.SYS
+DevDelete=ISL850.SYS
+DevDelete=MEMDRV.EXE
+
+; Remove TSR that Carbon Copy installs:
+DevDelete=doshost.exe
+
+; Remove TSR that comes installed on at&t globalyst 360 pentium
+DevDelete=wbide.exe
+
+; Remove Video 7 VGA driver:
+DevDelete=RAMBIOS.SYS
+
+; Remove MS-DOS 6.x UNDELTE utility
+DevDelete=undelete.exe
+
+; BlueMax utility that does things that Windows now does autoematically:
+DevDelete=EXTRADOS.MAX
+
+; QEMM 7,x utilities that do things that Win 95 now does automatically:
+DevDelete=DOSDATA.SYS
+DevDelete=DOS-UP.SYS
+DevDelete=ST-DBL.SYS
+DevDelete=ST-DSPC.SYS
+
+; Remove Compaq PnP handler (replace w/ built-in Win 95 PnP)
+DevDelete=CPQCM.SYS
+
+DevDelete=DWCFGMG.SYS    ;Intel PnP handler
+DevDelete=ADI2C130.SYS   ;Appian PCI IDE Controller driver
+DevDelete=um8673.sys     ;Compaq
+
+;3rd party remote net TSRs:
+DevDelete = rln.exe
+DevDelete = rlnAsync.exe
+DevDelete = S64DDPMS     ;Stealth 64 PCI driver
+DevDelete = S64DDPMS.COM
+DevDelete = PCDISK.EXE   ;Zenith Znote driver
+
+; Remove Anti-Virus Programs
+DevDelete = vsafe.sys    ;Central Point
+DevDelete = vsafe.com
+DevDelete = vdefend.sys  ;PC-Tools
+DevDelete = vdefend.com
+DevDelete = vwatch.com
+DevDelete = vaccine.exe  ;Vaccine Antivirus Program
+DevDelete = virstop.exe  ;F-Prot Anti-Virus
+DevDelete = navtsr.exe   ;Norton Anti-virus
+DevDelete = nav_.sys
+DevDelete = nav.drv
+DevDelete = nav&.sys
+
+;Remove lines that start any of the following disk caches:
+DevDelete       = cache-at.sys  ; Golden Bow Software
+DevDelete       = cache-em.sys
+DevDelete       = cache.exe     ; Disk Cache Utility
+DevDelete       = cacheclk.exe  ;Helix MultiMedia Cloaking Ver 1.0
+DevDelete       = cloaking.exe
+DevDelete       = mouseclk.exe
+DevDelete       = fast512.sys
+DevDelete       = fast.exe
+DevDelete       = faste.exe
+DevDelete       = fastx.exe
+DevDelete       = flash.exe     ; Flash Disk Cache Utility"hyper386.exe ;"Hyper Disk Cache Utility
+DevDelete       = hyper286.exe  ; Hyper Disk Cache Utility"
+DevDelete       = hyper386.exe  ; Shareware disk cache
+DevDelete       = hyperdkc.exe  ; Hyper Disk Cache Utility
+DevDelete       = hyperdke.exe
+DevDelete       = hyperdkx.exe
+DevDelete       = ibmcache.sys
+DevDelete       = icache.sys
+DevDelete       = l.com         ; Lightning Disk Cache
+DevDelete       = mcache.sys    ; Paul Mace Utilites
+DevDelete       = ncache.exe    ; Norton Disk Cache Utility
+DevDelete       = ncache2.exe
+DevDelete       = pc-cache.com  ; PC Tools Disk Cache Utility
+DevDelete       = pc-kwik.exe   ; PC-Kwik Disk Cache Utility
+DevDelete       = pcache.com    ; Print cache
+DevDelete       = pckkey.exe    ; Multisoft Super PC Kwik Windows driver
+DevDelete       = pckscrn.exe
+DevDelete       = pckwin.sys
+DevDelete       = poweron.bat   ; Batch file which turns on Super PC Kwik (from v 3.1 PowerPack)
+DevDelete       = qcache.exe    ; 386 Max Disk Cache Utility
+DevDelete       = qcache.win    ; 386 Max/BlueMax Disk Cache Utility
+DevDelete       = scpcdext.exe  ; Norton CD-ROM Cache
+DevDelete       = sdcdext.exe
+DevDelete       = scplus.exe    ; SpeedCache for Disks and CD-ROM
+DevDelete       = speedrv.exe   ; Norton Speed Drive
+DevDelete       = super.exe     ; Super PC Kwik
+DevDelete       = superon.bat   ; Batch file which turns on Super PC Kwik
+DevDelete       = superpck.exe  ; Multisoft Super PC Kwik disk cache
+DevDelete       = zcache.sys    ; Zenith Data Systems OEM from DOS 3.3 & 4.01
+;Remove the following from previous versions of OEM-DOS
+DevDelete       = astcache.sys  ; AST 3.30
+DevDelete       = cache.sys     ; Compaq 3.20, Dell 3.30
+DevDelete       = cacher.sys    ; AST 3.30, Olivetti 3.30
+DevDelete       = cemm.exe      ; DOS 3.20, 3.21, 3.30, 3.31, 4.00
+DevDelete       = cemmp.exe     ; DOS 3.20, 3.21, 3.30, 3.31, 4.00, Compaq 5.00
+DevDelete       = enhdisk.sys   ; Compaq 3.20, 3.31, 4.00
+DevDelete       = emmdrv.sys    ; NCR 3.30
+DevDelete       = fastdisk.sys  ; AST 3.30
+DevDelete       = hardrive.sys  ; HP 3.20, 3.30, 4.00
+DevDelete       = hpdcache.sys  ; HP 4.0
+DevDelete       = kboard.sys    ; Toshiba 3.20
+DevDelete       = mlpart.sys    ; Tandy 3.20, 3.30
+DevDelete       = olicache.sys  ; Olivetti 3.30
+DevDelete       = ramboost.exe  ; IBM 6.3
+DevDelete       = shelldrv.sys  ; NCR 3.30
+DevDelete       = spooler.sys   ; Tandy 3.20, 3.30
+DevDelete       = xdisk.sys     ; Unisys 3.20
+DevDelete       = xma2ems.sys   ; DOS 4.00
+DevDelete       = xmaem.sys
+DevDelete       = zspool.sys    ; Zenith 3.20, 3.21
+;For non MS-DOS operating systems:
+DevDelete = delwatch.exe
+DevDelete = delpurge.exe
+DevDelete = diskmap.exe
+DevDelete = diskopt.exe
+DevDelete = dpms.exe
+DevDelete = emmxma.sys
+DevDelete = fastopen.exe
+DevDelete = hidos.sys
+;DevDelete = lock.exe
+DevDelete = login.exe
+DevDelete = memmax.exe
+DevDelete = nwcache.exe
+DevDelete = password.exe
+DevDelete = pckwik.sys
+DevDelete = rendir.exe
+DevDelete = script.exe
+DevDelete = superpck.exe
+DevDelete = taskmax.exe
+DevDelete = taskmgr.exe
+DevDelete = touch.exe
+DevDelete = vdisk.sys
+DevDelete = xdel.exe
+DevDelete = xdir.exe
+; Fix the path to keyboard.sys in the install=key line
+CfgFixArgs= keyb
+;conv memory problems
+DevDelete = Panning.sys
+DevDelete = Cardxtnd.sys
+DevDelete = Sscbto95.sys
+DevDelete = Cs.sys
+DevDelete = Cardid.sys
+
+
+[autoexec_default]
+; CmdDelete will remove any lines that launch a filename with the .exe, .com, .bat or no extension.
+; The ",1" flag after the filename will only remark-out the, it will not delete it (i.e. it will
+; add "REM -- By Windows Setup" to the beginning of the line
+
+CmdDelete=smartdrv
+CmdDelete=dosshell
+CmdDelete=fastopen,1
+CmdDelete=append,1
+CmdDelete=share
+CmdDelete=mirror
+CmdDelete=win
+CmdDelete=setcfg    ;used in M5.
+;CmdRename=
+PreFixPath=26,25,10,13
+RemOldPath=33,32
+UnSet=comspec
+TmpDir=27,TEMP ;If TEMP and TMP environment variables are not set,
+               ;create a TEMP dir off of LDID_MACHINE and add
+               ;SET TMP and SET TEMP entries in autoexec.bat pointing
+               ;to the new directory
+
+CmdDelete=redirect
+
+;PCTOOLS MS-DOS Shell:
+CmdDelete=PCSHELL
+;Remove DTC driver:
+CmdDelete=ascsi
+; Comment-out MS-DOS 6.x utilities:
+CmdDelete=undelete,1
+CmdDelete=drvspace,1
+CmdDelete=dblspace,1
+; Remove TSR that Carbon Copy installs:
+CmdDelete=doshost
+;DELL system menu:
+CmdDelete=DELLMENU,1
+; Remove TSR that comes installed on at&t globalyst 360 pentium
+CmdDelete=wbide
+;remove HP sound card util
+CmdDelete=setupsa
+;comment-out SB utils
+CmdDelete=aweutil,1
+CmdDelete=ctcu,1
+;remove CD-ROM detection utility
+CmdDelete=dskcddet
+
+;3rd party remote net TSRs:
+CmdDelete = rln
+CmdDelete = rlnAsync
+CmdDelete = S64DDPMS  ;Stealth 64 PCI driver
+; Rem out NECs DOS Audio sound card hot key mixer
+CmdDelete = csachmx1,1
+; Remove Anti-Virus Programs
+CmdDelete = vsafe        ;Central Point/MS-DOS 6
+CmdDelete = vdefend      ;PC-Tools
+CmdDelete = vwatch
+CmdDelete = vaccine      ;Vaccine Antivirus Program
+CmdDelete = virstop      ;F-Prot Anti-Virus
+CmdDelete = navtsr       ;Norton Anti-virus
+;Remove lines that start any of the following disk caches:
+CmdDelete       = cache-at      ; Golden Bow Software
+CmdDelete       = cache-em
+CmdDelete       = cache
+CmdDelete       = cacheclk      ;Helix MultiMedia Cloaking Ver 1.0
+CmdDelete       = fast512
+CmdDelete       = fast
+CmdDelete       = faste
+CmdDelete       = fastx
+CmdDelete       = flash         ; Flash Disk Cache Utility"hyper386.exe ;"Hyper Disk Cache Utility
+CmdDelete       = hyper286      ; Hyper Disk Cache Utility"
+CmdDelete       = hyper386      ; Shareware disk cache
+CmdDelete       = hyperdkc      ; Hyper Disk Cache Utility
+CmdDelete       = hyperdke
+CmdDelete       = hyperdkx
+CmdDelete       = ibmcache
+CmdDelete       = icache
+CmdDelete       = l             ; Lightning Disk Cache
+CmdDelete       = mcache        ; Paul Mace Utilites
+CmdDelete       = mouseclk
+CmdDelete       = ncache        ; Norton Disk Cache Utility
+CmdDelete       = ncache2
+CmdDelete       = pc-cache      ; PC Tools Disk Cache Utility
+CmdDelete       = pc-kwik       ; PC-Kwik Disk Cache Utility
+CmdDelete       = pckwin        ; Multisoft Super PC Kwik Windows driver
+CmdDelete       = pckscrn
+CmdDelete       = pckkey
+CmdDelete       = poweron.bat,1 ; Batch file which turns on Super PC Kwik (from v 3.1 PowerPack) (REM out line)
+CmdDelete       = qcache        ; 386 Max Disk Cache Utility
+CmdDelete       = scpcdext      ; Norton CD-ROM Cache
+CmdDelete       = sdcdext
+CmdDelete       = scplus        ; SpeedCache for Disks and CD-ROM
+CmdDelete       = speedrv       ; Norton Speed Drive
+CmdDelete       = super         ; Super PC Kwik
+CmdDelete       = superon,1     ; Batch file which turns on Super PC Kwik (REM out line)
+CmdDelete       = superpck      ; Multisoft Super PC Kwik disk cache
+CmdDelete       = zcache        ; Zenith Data Systems OEM from DOS 3.3 & 4.01
+CmdDelete       = pcache        ; Print cache
+
+;For non MS-DOS operating systems:
+CmdDelete = diskopt
+CmdDelete = delq
+CmdDelete = delpurge
+CmdDelete = delwatch
+CmdDelete = diskmap
+CmdDelete = dpms
+CmdDelete = eraq
+;CmdDelete = lock
+;CmdDelete = login
+CmdDelete = memmax
+CmdDelete = nwcache
+CmdDelete = password
+CmdDelete = ramboost
+CmdDelete = rendir
+CmdDelete = script
+CmdDelete = taskmax
+CmdDelete = taskmgr
+CmdDelete = touch
+CmdDelete = xdel
+CmdDelete = xdir
+
+; Rem lines out in autoexec.bat or any batch file executed
+; by autoexec.bat which has a copy,del,move,rename, command
+; followed by one of these file names somewhere on it's
+; commandline
+; Review:  Do we need this list anymore as we un-conditionally Rem out the
+; Cpy, Ren and Del lines.
+RemCpyRenDel = config.sys
+RemCpyRenDel = autoexec.bat
+RemCpyRenDel = protocol.ini
+RemCpyRenDel = win.ini
+RemCpyRenDel = system.ini
+CmdFixArgs = keyb
+
+[setup.files.inf]
+drivers.ddb
+oemcpl.inf
+ati_9xaa.inf
+ati_9xae.inf
+atitunep.inf
+atividin.inf
+ativmdxx.inf
+atixbar.inf
+biosinfo.inf
+bt829.inf
+cpuid.inf
+1394.inf
+usbntmap.inf
+avc.inf
+netcrawl.inf
+ntmap.inf
+dbc.inf
+sbp2.inf
+adapter.inf
+apps.inf
+awupd.inf
+mscdrom.inf
+diskdrv.inf
+dshowext.inf
+dvd.inf
+fonts.inf
+gps.inf
+keyboard.inf
+ks.inf
+kscaptur.inf
+ksfilter.inf
+icam3.inf
+icam4usb.inf
+image.inf
+infrared.inf
+joystick.inf
+locale.inf
+content.inf
+; lvcam.inf
+; lvsound.inf
+; lvcomp.inf
+machine.inf
+machine2.inf
+mf.inf
+midi.inf
+msdet.inf
+milldisp.inf
+msdv.inf
+61883.inf
+dxtrid.inf
+dxmga.inf
+dxglint.inf
+dxmm3dfx.inf
+nvms.inf
+msati.inf
+nmgc.inf
+nmgc5.inf
+nmgc6.inf
+i81xw9x.inf
+mschips.inf
+mscirrus.inf
+mss3.inf
+dxi128.inf
+dxtseng.inf
+msddraw.inf
+nv3ms.inf
+msfdc.inf
+mshdc.inf
+msmouse.inf
+msports.inf
+msprint.inf
+msprint2.inf
+msprint3.inf
+msprint4.inf
+multilng.inf
+nodriver.inf
+pcmcia.inf
+pcmciamf.inf
+phil1vid.inf
+phil2vid.inf
+phdsext.inf
+prtupd.inf
+scsi.inf
+setupc.inf
+sb16awe.inf
+sti.inf
+subase.inf
+swenum.inf
+unknown.inf
+taishid.inf
+usb.inf
+usb8023.inf
+usbstor.inf
+wdmaudio.inf
+wdma_adi.inf
+wdma_ava.inf
+wdma_azt.inf
+wdma_csc.inf
+wdma_csf.inf
+wdma_ctl.inf
+wdma_ens.inf
+wdma_ess.inf
+wdma_es2.inf
+wdma_es3.inf
+wdma_m2e.inf
+wdma_int.inf
+wdma_ne2.inf
+wdma_neo.inf
+wdma_usb.inf
+wdma_ym2.inf
+wdma_ymh.inf
+wdma_wss.inf
+wstcodec.inf
+vidcap.inf
+wave.inf
+msdsound.inf
+
+[setup.files.cmd]
+sulfnbk.exe
+
+[setup.files.sys]
+setupx.dll
+setupx32.dll
+msprint.dll
+msprint2.dll
+sysdetmg.dll
+mydocs.dll
+
+[setup.files.win]
+logos.sys          ;shutdown logo
+setup.bmp          ;setup wash
+1stboot.bmp        ;1st boot bitmap
+winver.exe
+
+[setup.files.machine]
+wininit.exe,,,1
+keyb.sys
+nlsfunc.sys
+
+
+[setup.delfiles]
+setupx.w95         ;copy of previous version of setupx.dll
+ieremove.exe
+sfc.exe
+sfcdll.dll
+sysedit.com
+
+[setup.del.inf]
+pwsinfo.inf
+usbprint.inf
+usbstop.inf
+
+[setup.delfiles.win]
+  ; delete Dell's AutoShutdown app
+pssvc.exe,,,1
+default.sfc
+sfcsync.txt
+
+
+[swmidi.del.file]
+swmidi.sys
+
+[base.help.files]
+license.txt
+apps.chm
+mouse.hlp
+mouse.cnt
+notepad.cnt
+notepad.hlp
+progman.cnt
+progman.hlp
+windows.cnt
+windows.hlp
+winfile.cnt
+winfile.hlp
+winhlp32.hlp
+
+[base.help.winhelp]
+winhelp.exe
+winhlp32.exe
+
+[base.help.sys]
+ftsrch.dll
+stem0409.dll
+whlp16t.dll
+whlp32t.dll
+
+[net.help.files]
+NETWORK.HLP
+
+[ole.help.files]
+
+[printer.files.sys]
+control.inf
+msprint.dll
+msprint2.dll
+spool32.exe
+spoolss.dll
+winspl16.drv
+winspool.drv
+spbanner.wmf
+usbmon.dll
+
+[printer.inis]
+win.ini,windows,,"NullPort=None"
+win.ini,ports,,"LPT1:="
+win.ini,ports,,"LPT2:="
+win.ini,ports,,"LPT3:="
+win.ini,ports,,"COM1:=9600,n,8,1,x"
+win.ini,ports,,"COM2:=9600,n,8,1,x"
+win.ini,ports,,"COM3:=9600,n,8,1,x"
+win.ini,ports,,"COM4:=9600,n,8,1,x"
+win.ini,ports,,"FILE:="
+win.ini,windows,"spooler=",
+win.ini,windows,"DosPrint=",
+
+[wdm.files]
+rt.sys,,,32
+drmk.sys,,,32
+wdmfs.sys,,,32
+wmidrv.sys,,,32
+wmilib.sys,,,32
+wdmaud.sys,,,32
+swmidi.sys,,,32
+redbook.sys,,,32
+sbemul.sys,,,32
+ks.sys,,,32
+sysaudio.sys,,,32
+portcls.sys,,,32
+stream.sys,,,32
+usbaudio.sys,,,32
+kmixer.sys,,,32
+dmusic.sys,,,32
+usbcamd.sys,,,32
+
+[catalog.files]
+system.cat,catalog.cab
+
+[setup.addreg]
+  ; create path to the OLS directory, relative to source path
+HKLM,"%KEY_SETUP%",OLSSrcPath,,"%1%\OLS"
+HKLM,"%KEY_SETUP%",SetupBinary,,"catalog.cab"
+
+  ; register MyDocs DLL
+HKLM,"%KEY_RUNONCE%","RegSvr_MyDocs",0,"%11%\regsvr32.exe /s %11%\MyDocs.DLL"
+  ; register Disk Cleanup system data cleaner
+HKLM,"%KEY_RUNONCE%","RegSvr_DiskCleanup",0,"%11%\regsvr32.exe /s %11%\DataClen.DLL"
+  ; register VB Runtime DLL
+HKLM,"%KEY_RUNONCE%","RegSvr_MsVbVm50",0,"%11%\regsvr32.exe /s %11%\MSVBVM50.DLL"
+HKLM,"%KEY_RUNONCE%","RegSvr_MsVbVm60",0,"%11%\regsvr32.exe /s %11%\MSVBVM60.DLL"
+  ; Disable the progress UI for Personalized Settings
+HKLM,"Software\Microsoft\Active Setup\Installed Components",NoProgressUI,1,01,00,00,00
+  ; Run SUCATREG.EXE to register driver catalogs
+HKLM,%KEY_RUNONCE%,SUCATREG,,"%11%\SUCATREG.EXE /C /SFP /regcert"
+  ; register USBMON.dll
+HKLM,"System\CurrentControlSet\Control\Print\Monitors\usbmon","Driver",0,"USBMON.DLL"
+
+
+
+  ; Rename Wallpaper to LFN
+HKLM,%KEY_RENAME%\WallpaperDir,,,"%25%\Web\Wallpaper"
+HKLM,%KEY_RENAME%\WallpaperDir,%wallpaper%,,!$!$!$!$.wal
+HKLM,%KEY_RENAME%\WallpaperDir,!$!$!$!$.wal,,"%wallpaperLong%"
+
+[setup.delreg]
+  ; remove MyDocs shell extension
+HKLM,"%KEY_CURRENT%\Explorer\Desktop\NameSpace\{450D8FBA-AD25-11D0-98A8-0800361B1103}"
+HKCR,"CLSID\{450D8FBA-AD25-11D0-98A8-0800361B1103}"
+  ; remove Dell's AutoShutdown
+HKLM,"%KEY_RUNSVCS%",AutoShutdown
+  ; remove Dr. Solomons av
+HKLM,"%KEY_SVCSVXD%\WinGuard"
+HKLM,"%KEY_RUNSVCS%","Winguard"
+HKLM,"%KEY_SETUP%\Migration\600","WAB Setup Migration"
+HKLM,"%KEY_SETUP%\Migration\650","OE Setup Migration"
+  ; Remove autocheck
+HKLM,%KEY_CURRENT%\RunServices,"%Autochk%"
+
+[setup.inis]
+;;;system.ini,386Enh,"device=*lex01.386"
+
+
+;PCMCIA stuff for removing real-mode drivers
+;Update this if you change PCMCIA.INF
+
+; Remove entries from system.ini and win.ini
+[pcmcia.inis]
+; compaq
+system.ini,386Enh,"device=cs.386"
+system.ini,386Enh,"device=cpqevent.386"
+system.ini,386Enh,"device=ssvrdd.386"
+system.ini,386Enh,"device=ssvcd311.386"
+system.ini,386Enh,"device=pccard.386"
+system.ini,386Enh,"device=pccardrm.386"
+
+
+; Phoenix
+system.ini,386Enh,"device=PCMVCD.386"
+
+
+; SystemSoft
+system.ini,386Enh,"device=cs_pmc.386"
+system.ini,386Enh,"device=vpmc.386"
+system.ini,386Enh,"device=NMCMSSND.386"
+
+[pcmcia.inifields]
+system.ini,boot,drivers,sswincs.dll
+system.ini,boot,drivers,nmcmssnd.drv
+
+
+; SystemSoft
+system.ini,boot,drivers,cardpwrd.drv
+system.ini,boot,drivers,pmc.drv
+
+; Win.ini (load = and run = ) values to be removed
+win.ini,windows,load,*cpqevent.exe,,1
+win.ini,windows,run,*cpqevent.exe,,1
+
+win.ini, windows, load,*pccard.exe,,1
+win.ini,windows,run,*pccard.exe,,1
+
+win.ini, windows, load,*cardview.exe,,1
+win.ini,windows,run,*cardview.exe,,1
+
+; Remove real-mode drivers from config.sys
+[pcmcia.cfgsys]
+
+; Databook
+DevDelete = CARDSOCK.SYS
+DevDelete = CTALKCS.EXE
+DevDelete = CARDTALK.SYS
+DevDelete = ARIMATN.SYS
+DevDelete = CARDTALK.EXE
+
+; SystemSoft
+DevDelete = SS365SL.EXE
+DevDelete = SS365SLB.EXE
+DevDelete = CS.EXE
+DevDelete = SSDBOOK.EXE
+DevDelete = SSCIRRUS.EXE
+DevDelete = SSVLSI.EXE
+DevDelete = CIC.EXE
+DevDelete = MS-FLASH.SYS
+DevDelete = RALLOC.EXE
+DevDelete = SCARD29.EXE
+DevDelete = SRAMDRV.EXE
+DevDelete = S_IDE.EXE
+DevDelete = CARDID.EXE
+DevDelete = ATAINIT.EXE
+DevDelete = ATADRV.EXE
+DevDelete = CSALLOC.EXE
+DevDelete = CARDINFO.EXE
+DevDelete = SS365LP.EXE
+DevDelete = SSVADEM.EXE
+DevDelete = SSIBM720.EXE
+DevDelete = MTDDRV.EXE
+DevDelete = MTSRAM.EXE
+DevDelete = CARD_BAP.EXE
+DevDelete = PCIC.EXE
+DevDelete = MEMDRV.EXE
+DevDelete = DBLFLASH.EXE
+DevDelete = SS6941.EXE
+DevDelete = SS6942.EXE
+DevDelete = SSPPEC.EXE
+DevDelete = MTAA.EXE
+DevDelete = MTAB.EXE
+DevDelete = MTI1.EXE
+DevDelete = MTI2P.EXE
+DevDelete = MTAMP.EXE
+DevDelete = SSMSFLSH.EXE
+DevDelete = FTL.EXE
+DevDelete = CS_APM.EXE
+DevDelete = CARDLITE.EXE
+DevDelete = SSTPIC95.EXE
+
+; Phoenix/Toshiba
+DevDelete = CACCESS.SYS
+DevDelete = PCMP615B.EXE
+DevDelete = PCMCS.EXE
+DevDelete = PCMMTD.EXE
+DevDelete = PCMATA.SYS
+DevDelete = PCMATADD.SYS
+DevDelete = PCMSCD.EXE
+DevDelete = PCMFDD.EXE
+DevDelete = PCMFFCS.EXE
+DevDelete = PCMSS.EXE
+DevDelete = CNFIGNAM.EXE
+DevDelete = PCM.EXE
+DevDelete = PCMRMAN.EXE
+DevDelete = PCMRMAN.SYS
+DevDelete = PCMSSCL.EXE
+DevDelete = PCMSSDB.EXE
+DevDelete = PCMSSIT.EXE
+DevDelete = PCMSSRC.EXE
+DevDelete = PCMSSVD.EXE
+DevDelete = PCMWARN.EXE
+DevDelete = PCMCS95.EXE
+
+; Award
+DevDelete = PCSS.EXE
+DevDelete = SSPCIC.EXE
+DevDelete = SSPHIC.EXE
+DevDelete = SSTACT.EXE
+DevDelete = SSTCIC.EXE
+DevDelete = SSTPP163.EXE
+DevDelete = PCCS.EXE
+DevDelete = PCRM.EXE
+DevDelete = PCENABLE.EXE
+DevDelete = PCDISK.EXE
+DevDelete = PCPREP.EXE
+DevDelete = PCCARD.EXE
+DevDelete = SS82086.SYS
+DevDelete = PCDIRTY.EXE
+DevDelete = DOSCARD.EXE
+DevDelete = TOPIC.SYS
+
+; Compaq
+DevDelete = PCMSMIX.EXE
+
+; IBM
+DevDelete = IBMDOSCS.SYS
+DevDelete = PCMCIA.SYS
+DevDelete = IBMDSS01.SYS
+DevDelete = IBM2SS01.SYS
+DevDelete = DICRMU01.SYS
+DevDelete = ICRMU01.SYS
+DevDelete = $ICPMDOS.SYS
+DevDelete = $ICPMOS2.SYS
+DevDelete = PCMCIAON.EXE
+DevDelete = PCMCIAOF.EXE
+DevDelete = EZPLAY.EXE
+DevDelete = EZPLAYW.EXE
+DevDelete = AUTODRV.SYS
+DevDelete = AUTODRV2.SYS
+DevDelete = SRAMDRV2.SYS
+DevDelete = DISKDRV.SYS
+DevDelete = IBM2SS02.SYS
+DevDelete = IBM2SS03.SYS
+DevDelete = IBMDSS02.SYS
+DevDelete = IBMDSS03.SYS
+DevDelete = SS2PCIC1.SYS
+DevDelete = SSDPCIC1.SYS
+DevDelete = SS2TCIC1.SYS
+DevDelete = SSDTCIC1.SYS
+DevDelete = VPCMCIA.SYS
+DevDelete = IBMDOSCS.SYS
+DevDelete = IBMDSCSE.SYS
+DevDelete = RMUDOSAT.SYS
+DevDelete = PCM2FLSH.SYS
+DevDelete = PAWATA.SYS
+DevDelete = PAWATAS.SYS
+DevDelete = PAWATASF.SYS
+DevDelete = FLSH2MTD.SYS
+DevDelete = PCMSSDIF.SYS
+DevDelete = FLSHDMTD.SYS
+DevDelete = EZLAUNCH.EXE
+
+; TDK
+DevDelete = TDKMODEM.EXE
+DevDelete = MODINSTL.EXE
+DevDelete = MODACTIV.EXE
+DevDelete = SET3300.COM
+DevDelete = TDKCARD.EXE
+DevDelete = SSDOS.COM
+
+; HP
+DevDelete = OBSS.EXE
+
+; Enablers
+DevDelete = ENABLEEA.EXE
+DevDelete = SKTNDIS.EXE
+DevDelete = MA460.SYS
+DevDelete = cendis.exe
+DevDelete = b8895.com
+DevDelete = modem.exe
+DevDelete = PCMSM.COM
+DevDelete = ETHERNET.SYS
+DevDelete = POINTETH.SYS
+DevDelete = TOSHETH.SYS
+DevDelete = PCMDMCS.COM
+DevDelete = PCMNICCS.DOS
+DevDelete = CONXDRV.EXE
+DevDelete = PMODEM.SYS
+DevDelete = PCMCIA1.SYS
+DevDelete = PCMCIA2.SYS
+DevDelete = SETPCMC.EXE
+DevDelete = PCMCIA.EXE
+DevDelete = S-PCMCIA.EXE
+DevDelete = T-PCMCIA.EXE
+DevDelete = MSETUP.EXE
+DevDelete = PRR.EXE
+DevDelete = MODCFG.EXE
+DevDelete = ADAPTER.EXE
+DevDelete = SS365SL.EXE
+DevDelete = SSDBOOK.EXE
+DevDelete = CS.EXE
+DevDelete = CSALLOC.EXE
+DevDelete = PCMDM.COM
+DevDelete = ECCTEST.EXE
+DevDelete = POINTETH.SYS
+DevDelete = TOSHETH.SYS
+DevDelete = SHARPETH.SYS
+DevDelete = PCMDM.DOS
+DevDelete = NICESS.COM
+DevDelete = VMISS.SYS
+DevDelete = FJTMAC.DOS
+DevDelete = PSETUP.EXE
+DevDelete = POINTETH.SYS
+DevDelete = TOSHTR.SYS
+DevDelete = TOKENRNG.SYS
+DevDelete = POINTTR.SYS
+DevDelete = PDLTOK.DOS
+DevDelete = PCMDMCS.COM
+DevDelete = PCMNICCS.DOS
+DevDelete = SETMHZ.EXE
+DevDelete = NMCMSSND.SYS
+DevDelete = SWAPBOX.SYS
+DevDelete = 1130_XX.SYS
+
+; Remove real-mode drivers from autoexec.bat
+[pcmcia.autobat]
+CmdDelete = ENABLEEA
+CmdDelete = SKTNDIS
+CmdDelete = SETMHZ
+CmdDelete = CS_APM
+CmdDelete = CECFG
+CmdDelete = OBSS
+CmdDelete = WJSSENAB
+CmdDelete = CEMCFG
+CmdDelete = CE2CFG
+CmdDelete = CXCFG
+CmdDelete = CFG2INI
+
+[Strings]
+;Non-Localizable strings:
+KEY_CURRENT      = "Software\Microsoft\Windows\CurrentVersion"
+KEY_SETUP        = "Software\Microsoft\Windows\CurrentVersion\Setup"
+KEY_RUNONCE      = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+KEY_RUNONCEEX    = "Software\Microsoft\Windows\CurrentVersion\RunOnceEx"
+KEY_RUNSVCS      = "Software\Microsoft\Windows\CurrentVersion\RunServices"
+KEY_OPTIONAL     = "Software\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_RENAME       = "Software\Microsoft\Windows\CurrentVersion\RenameFiles"
+KEY_DEL          = "Software\Microsoft\Windows\CurrentVersion\DeleteFiles"
+KEY_CFGMGR       = "System\CurrentControlSet\Services\VxD\CONFIGMG"
+KEY_VPOWERD      = "System\CurrentControlSet\Services\VxD\VPOWERD"
+KEY_MULTIFUNC    = "Hardware\Description\System\MultifunctionAdapter"
+KEY_GROUPORDER   = "System\CurrentControlSet\Control\GroupOrderList"
+KEY_SERVICEGRP   = "System\CurrentControlSet\Control\ServiceGroupOrder"
+KEY_NTKERN       = "System\CurrentControlSet\Services\VxD\NTKern"
+KEY_SVCSVXD      = "System\CurrentControlSet\Services\VxD"
+KEY_RUN          = "Software\Microsoft\Windows\CurrentVersion\Run"
+KEY_VMM32FILES   = "System\CurrentControlSet\Control\VMM32Files"
+KEY_INSTALLED    = "System\CurrentControlSet\Control\InstalledFiles"
+KEY_ASDLIST      = "System\CurrentControlSet\Control\ASD\List"
+KEY_FILESYSTEM   = "System\CurrentControlSet\Control\FileSystem"
+KEY_WDMFS        = "System\CurrentControlSet\Services\WDMFS"
+KEY_UPDATE       = "System\CurrentControlSet\Services\UPDATE"
+KEY_WMIDRV       = "System\CurrentControlSet\Services\WMIDRV"
+KEY_WINOLDAPP    = "Software\Microsoft\Windows\CurrentVersion\Policies\WinOldApp"
+KEY_DRIVERSIGN   = "Software\Microsoft\Driver Signing\Classes"
+KEY_DRIVERSIGN2  = "Software\Microsoft\Driver Signing"
+wallpaper        = "wallpapr.htm"
+wallpaperLong    = "Windows98.htm"
+;Localizable strings:
+Desktop          = "Desktop"
+DesktopLong      = "Desktop"
+MSN_d2_Desc      = "The Microsoft Network"
+ProductName      = "Microsoft Windows ME"
+NULL             = ""
+WINBASE          = "Base Windows Components"
+PRINTER          = "Temporary Printer Files"
+SRCPATH          = "Distribution directory"
+SYSTOOLS_DESC    = "Accessories\System Tools"
+WinBug_DESC      = "WinBug"
+ConfigMSDOS_Desc = "MS-DOS program settings"
+ConfigAM2_Desc   = "DirectShow Configuration"
+CplInit_Desc     = "Control Panel"
+HelpInit_Desc    = "Windows Help"
+Grpconv_Desc     = "Programs on the Start menu" ;MUST MATCH EXACTLY WITH Grpconv_Desc in WINVER.INX
+APPS_DESC        = "Accessories"
+IE302_Desc       = "Internet Explorer Setup"
+Notepad_DESC     = "Notepad"
+desktop_DESC     = "Desktop"
+media_dir        = "media"
+CPanel_DESC      = "Control Panel"
+Printers_DESC    = "Printers"
+Fileman_DESC     = "File Manager"
+Defrag_Desc      = "Disk Defragmenter"
+Fixdrive_Desc    = "ScanDisk"
+SFC_Desc         = "System File Checker"
+Old_SFC_Desc     = "Sys File Checker"
+SETUP_BMP        = "Setup"          ; localized name for setup wallpaper
+DOC_GRP          = "Documents"    ; needs to match what's used in grpconv source - NO SPACES!
+Readme           = "Readme"
+Readme_Loc       = "$!$!$w95" ; for non-US replace w/ localized name for Readme
+ProgramsFolder   = "Programs"
+ScanRegW_RunDesc = "ScanRegistry"
+TaskMon_RunDesc  = "TaskMonitor"
+PenPal_DESC      = "Pen Palette"
+StartUp_DESC     = "StartUp"
+Explorer_DESC    = "Explorer"
+WinExplorer_DESC = "Windows Explorer"
+WinExplorer_ShortDESC = "Wexplore"
+MSDOSPrmpt_DESC  = "MS-DOS Prompt"
+MSDOSPrmpt_ShortDESC  = "Dosprmpt"
+MAIN_DESC        = "Main"
+VersionConflict_Desc = "Version Conflict Manager"
+Cleanmgr_Desc    = "Disk Cleanup"
+Walign_RO_Desc   = "Tuning up Application Start"
+TS               = "SchedulingAgent"
+AUTOCHK          = "CheckScanDisk"
+
+Program_Files    = "Program Files"
+PROGRAMF         = "Progra~1"          ; first 6 chars of Program_Files, + "~1"
+Accessories      = "Accessories"
+ACCESSOR         = "Access~1"          ; first 6 chars of Accessories, + "~1"
+
+Old_NetMeeting_DESC = "Microsoft NetMeeting"
+OldIETools_DESC     = "Accessories\Internet Tools"
+OldIE_Desc          = "Internet Explorer"
+
+SS_TIMEOUT          = "840"
+
+PUI_VERSION             = "4,90,1,1"
+PUI_DESC_WINBASE_LINKS  = "Windows Setup - Start Menu"
+PUI_DESC_WINAPPS_LINKS  = "Windows Setup - Start Menu"
+PUI_DESC_LINKBAR_URLS   = "Windows Setup - Links Bar"
+DISKCLEANUP_DESC        = "Clears your hard disk of unnecessary files to free disk space."
+DEFRAG_TOOLTIP          = "Defragments your disk so that your computer runs faster and more efficiently."
+SCANDISK_TOOLTIP        = "Checks for and repairs disk errors."
+NOTEPAD_TOOLTIP         = "Creates and edits text files using basic text formatting."

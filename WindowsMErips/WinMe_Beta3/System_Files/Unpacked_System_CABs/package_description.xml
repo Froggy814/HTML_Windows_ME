@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<HELPCENTERPACKAGE>
+	<VERSION VALUE="4.90.2.2445" /> 
+	<PRODUCT ID="TSHOOT" /> 
+    <TRUSTED_CONTENT>
+        <TRUSTED ACTION="ADD" URI="hcp://help/tshoot00"/>
+    </TRUSTED_CONTENT>
+</HELPCENTERPACKAGE>

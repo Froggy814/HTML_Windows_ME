@@ -1,0 +1,74 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Net
+ClassGUID={4d36e972-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=06/08/2000
+[Manufacturer]
+%V_Socket%=Socket
+[Socket]
+%SocketEA.DeviceDesc%=SocketEA.ndi,PCMCIA\Socket_Communications_Inc-Socket_EA_PCMCIA_LAN_Adapter_Revision_D-FC8B,*pnp80d4
+[SocketEA.ndi]
+AddReg=SocketEA.ndi.reg,ne2000.ndi.reg 
+DriverVer=06/08/2000
+[SOCKetEA.ndi.reg]
+HKR,Ndi,DeviceID,,"Socket_Communications_Inc-Socket_EA_PCMCIA_LAN_Adapter_Revision_D-FC8B"
+HKR,Ndi,MatchAndMoveID,,"*pnp80d6,*pnp80d4"
+[ne2000.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,socket.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"SOCKET"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"ne2000.ndis3"
+HKR,,INTERRUPT,1,04,00,00,00
+HKR,,IOBASE,1,02,00,00,00
+HKR,Ndi\params\ConnectorType,ParamDesc,,"Connector Type"
+HKR,Ndi\params\ConnectorType,default,,0
+HKR,Ndi\params\ConnectorType,type,,enum
+HKR,Ndi\params\ConnectorType\enum,0,,"Twisted Pair (TP)"
+HKR,Ndi\params\ConnectorType\enum,1,,"Coax (BNC)"
+HKR,NDI\params\ConnectorType,flag,1,20,00,00,00
+HKR,NDI,CardType,,"PCMCIA"
+HKR,Override,0000,1, \
+00,04,00,00, \
+00,00,00,00, \
+24,00,00,00, \
+02,00,00,00, \
+01,00,0C,00, \
+00,00,00,00, \
+00,00,00,00, \
+E0,FF,20,00, \
+20,01,D0,03, \
+00,00,00,00, \
+65,00,00,00, \
+14,00,00,00, \
+04,00,00,00, \
+00,00,00,00, \
+FF,FF,00,00, \
+20,00,00,00, \
+19,00,00,00, \
+7C,89,00,00, \
+01,00,02,00, \
+32,32,32,02, \
+00,00,01,00, \
+00,00,00,01, \
+0B, \
+00,00,00,00
+[ne2000.ndis3]
+CopyFiles=ne2000.ndis3.CopyFiles
+[ne2000.ndis3.CopyFiles]
+socket.vxd
+[DestinationDirs]
+DefaultDestDir              =11 
+ne2000.ndis3.CopyFiles      =11
+[strings]
+V_MS="Microsoft"
+V_Socket="Socket Communications"
+SocketEA.DeviceDesc="Socket EA Credit Card Ethernet Adapter"

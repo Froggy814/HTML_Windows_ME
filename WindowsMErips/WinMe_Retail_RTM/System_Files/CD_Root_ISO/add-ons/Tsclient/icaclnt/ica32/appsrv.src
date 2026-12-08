@@ -1,0 +1,97 @@
+;**********************************************************************
+;**
+;** APPSRV.INI - Application Server Configuration File.
+;**
+;** This file contains user settings which define application
+;** servers and other preferences.
+;**
+;**********************************************************************
+
+[WFClient]
+Version=2
+LogFile=wfclient.log
+LogFileWin16=wfcwin.log
+LogFileWin32=wfcwin32.log
+LogAppend=Off
+LogConnect=On
+LogErrors=On
+LogTransmit=Off
+LogReceive=Off
+LogKeyboard=Off
+Hotkey1Char=F1
+Hotkey1Shift=Shift
+Hotkey2Char=F3
+Hotkey2Shift=Shift
+Hotkey3Char=F2
+Hotkey3Shift=Shift
+Hotkey4Char=F1
+Hotkey4Shift=Ctrl
+Hotkey5Char=F2
+Hotkey5Shift=Ctrl
+Hotkey6Char=F2
+Hotkey6Shift=Alt
+Hotkey7Char=plus
+Hotkey7Shift=Alt
+Hotkey8Char=minus
+Hotkey8Shift=Alt
+Hotkey9Char=F3
+HotKey9Shift=Ctrl
+DisableSound=Off
+DisableCtrlAltDel=On
+MouseTimer=0
+KeyboardTimer=0
+ColorMismatchPrompt_Have16_Want256=On
+ColorMismatchPrompt_Have64K_Want256=On
+ColorMismatchPrompt_Have16M_Want256=On
+DosConnectTTY=On
+ConnectTTY=Off
+ConnectTTYDelay=1000
+TcpBrowserAddress=
+IpxBrowserAddress=
+NetBiosBrowserAddress=
+BrowserRetry=3
+BrowserTimeout=1000
+LanaNumber=0
+ScriptDriver=SCRIPT.DDL
+ScriptDriverWin16=SCRIPTW.DLL
+ScriptDriverWin32=SCRIPTN.DLL
+ScriptFile=
+PersistentCacheEnabled=Off
+PersistentCacheSize=0x0
+PersistentCacheMinBitmap=0x0
+PersistentCachePath=Cache
+UpdatesAllowed=On
+COMAllowed=On
+CPMAllowed=On
+VSLAllowed=On
+CDMAllowed=On
+MaximumCompression=Off
+
+[Smartcard]
+;=========================================================================================
+;== When SmartcardRequired=yes, connecting to a remote application will 
+;   require a smartcard provided that no other remote applications are currently executing.
+;   N.B. When enabled with the 32-bit DOS client this also prevents the use of insecure 
+;   command line options including /iniappsrv. 
+;== Omitted entry defaults to 'Off'.
+;=========================================================================================
+SmartcardRequired=no
+;=========================================================================================
+;== Setting a bypass switch to yes tells the system to get its User information from the 
+;   commandline or appsrv.ini file instead of the smartcard.
+;== Omitted entries default to 'No'.
+;=========================================================================================
+BypassSmartcardDomain=no
+BypassSmartcardUsername=no
+BypassSmartcardPassword=no
+;=========================================================================================
+;== Supported Smartcards
+;== MPCOS       - cards by Gemplus
+;== TB-1000     - cards by Microcard
+;-----------------------------------------------------------------------------------------
+;== Supported values for CardReader key
+;== GCR410      - Gemplus GCR410 Smartcard reader
+;=========================================================================================
+CardReader=GCR410
+ReaderPort=COM2
+Timeout=1000    ; given in milli-seconds

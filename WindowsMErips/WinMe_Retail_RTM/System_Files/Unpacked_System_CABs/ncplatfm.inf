@@ -1,0 +1,27 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature=$CHICAGO$
+Class=NoDriver
+Provider=%DMM%
+DriverVer=06/08/2000
+[Manufacturer]
+%DMM%	=	NetCmdrPlatfm
+[NetCmdrPlatfm]
+%NetCmdrPlatfmDesc%	=	NetCmdrPlatfm.Install, NetCmdrPlatfmID
+[NetCmdrPlatfm.Install]
+CopyFiles=NetCmdrPlatfm.CopyFiles.Sys
+AddReg=NetCmdrPlatfm.AddReg.HKR
+DriverVer=06/08/2000
+[NetCmdrPlatfm.AddReg.HKR]
+HKR,,DevLoader,0,ncdriver.vxd
+HKR,,InfPath,0,ncPlatfm.inf
+[DestinationDirs]
+DefaultDestDir=11
+[NetCmdrPlatfm.CopyFiles.Sys]
+ncdriver.vxd 
+ncvector.vxd
+[ControlFlags]
+ExcludeFromSelect	=	NetCmdrPlatfmID
+[Strings]
+DMM="Diamond Multimedia"
+NetCmdrPlatfmDesc="NetCommander ISDN (Platform Device)"

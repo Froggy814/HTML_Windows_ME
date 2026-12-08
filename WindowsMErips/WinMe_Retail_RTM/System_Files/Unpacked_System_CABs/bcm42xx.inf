@@ -1,0 +1,116 @@
+[version]
+	Signature	= "$Windows NT$"
+	Class		= Net
+	ClassGUID	= {4d36e972-e325-11ce-bfc1-08002be10318}
+	Provider	= %Msft%
+	LayoutFile	= layout.inf, layout1.inf, layout2.inf
+DriverVer=06/08/2000
+[Manufacturer]
+	%V_BCM% = Broadcom
+	%V_DMD% = Diamond
+	%V_3CM%	= 3Com
+	%V_DLK%	= D-Link
+	%V_NTG% = Netgear
+[Broadcom]
+%BCM42XX.DeviceDesc%	= BCM42XX,	PCI\VEN_FEDA&DEV_A0FA 
+[Diamond]
+%D2910.DeviceDesc%	= D2910, 	PCI\VEN_FEDA&DEV_A0FA&SUBSYS_0B5E1092&REV_01 
+[3Com]
+%3C410.DeviceDesc%	= 3C410, 	PCI\VEN_FEDA&DEV_A0FA&SUBSYS_410010B7
+[D-Link]
+%DHN520.DeviceDesc%	= DHN520, 	PCI\VEN_FEDA&DEV_A0FA&SUBSYS_05202001&REV_01
+[Netgear]
+%PA301.DeviceDesc% 	= PA301, 	PCI\VEN_FEDA&DEV_A0FA&SUBSYS_30001385
+[BCM42XX.NT]
+	Characteristics	= 0x4			
+	BusType		= 5			
+	AddReg		= Generic.reg, BCM42XX.reg 
+	CopyFiles	= Generic.files.NT
+DriverVer=06/08/2000
+[D2910.NT]
+	Characteristics	= 0x4			
+	BusType		= 5			
+	AddReg		= Generic.reg, D2910.reg
+	CopyFiles	= Generic.files.NT
+DriverVer=06/08/2000
+[3C410.NT]
+	Characteristics	= 0x4			
+	BusType		= 5			
+	AddReg		= Generic.reg, 3C410.reg
+	CopyFiles	= Generic.files.NT
+DriverVer=06/08/2000
+[DHN520.NT]
+	Characteristics	= 0x4			
+	BusType		= 5			
+	AddReg		= Generic.reg, DHN520.reg
+	CopyFiles	= Generic.files.NT
+DriverVer=06/08/2000
+[PA301.NT]
+	Characteristics	= 0x4			
+	BusType		= 5			
+	AddReg		= Generic.reg, PA301.reg
+	CopyFiles	= Generic.files.NT
+DriverVer=06/08/2000
+[BCM42XX.NT.Services]
+	AddService = BCM42XX, 2, BCM42XX.Service, common.EventLog
+[D2910.NT.Services]
+	AddService = BCM42XX, 2, BCM42XX.Service, common.EventLog
+[3C410.NT.Services]
+	AddService = BCM42XX, 2, BCM42XX.Service, common.EventLog
+[DHN520.NT.Services]
+	AddService = BCM42XX, 2, BCM42XX.Service, common.EventLog
+[PA301.NT.Services]
+	AddService = BCM42XX, 2, BCM42XX.Service, common.EventLog
+[Generic.reg]
+	HKR,	Ndi,		Service,		0,	"BCM42XX"
+	HKR,	Ndi\Interfaces,	UpperRange,		,	"ndis5"
+	HKR,	Ndi\Interfaces,	LowerRange,		,	"ethernet"
+	HKR,	,		InstanceNumber,		0,	"1"
+[BCM42XX.reg]
+	HKR,	Ndi,	HelpText,		,	%BCM42XX_HELP%
+[D2910.reg]
+	HKR,	Ndi,	HelpText,		,	%D2910_HELP%
+[3C410.reg]
+	HKR,	Ndi,	HelpText,		,	%3C410_HELP%
+[DHN520.reg]
+	HKR,	Ndi,	HelpText,		,	%DHN520_HELP%
+[PA301.reg]
+	HKR,	Ndi,	HelpText,		,	%PA301_HELP%
+[BCM42XX.Service]
+	DisplayName	= %BCM42XX.Service.DispName%
+	ServiceType	= 1			
+	StartType	= 2			
+	ErrorControl	= 1			
+	ServiceBinary	= %12%\bcm42xx5.sys
+	LoadOrderGroup	= NDIS
+[common.EventLog]
+	AddReg = common.AddEventLog.reg
+[common.AddEventLog.reg]
+	HKR,	,	EventMessageFile,	0x00020000,	"%%SystemRoot%%\System32\netevent.dll"
+	HKR,	,	TypesSupported,		0x00010001,	7
+[Generic.files.NT]
+	BCM42XX5.SYS
+[DestinationDirs]
+        Generic.files.NT = 11
+[strings]
+Msft = "Microsoft"
+V_BCM = "Broadcom"
+BCM42XX.DeviceDesc = "Broadcom iLine10(tm) Network Adapter"
+BCM42XX_HELP = "The Broadcom iLine10(tm) Network Adapter provides local area networking over existing phone wiring."
+BCM42XX.Service.DispName = "Broadcom iLine10(tm) Network Adapter Driver"
+V_DMD = "Diamond"
+D2910.DeviceDesc = "HomeFree Phoneline 10Mb PCI Adapter"
+D2910_HELP = "The HomeFree Phoneline 10Mb PCI Adapter provides local area networking over existing phone wiring."
+D2910.Service.DispName = "HomeFree Phoneline 10Mb PCI Adapter Driver"
+V_3CM = "3Com"
+3C410.DeviceDesc = "3Com HomeConnect(tm) 10M PCI Phoneline Adapter"
+3C410_HELP = "The 3Com 3C410 HomeConnect(tm) 10M Network Adapter provides local area networking over existing phone wiring."
+3C410.Service.DispName = "3Com 3C410 HomeConnect(tm) 10M Network Adapter Driver"
+V_DLK = "D-Link"
+DHN520.DeviceDesc = "D-Link DHN-520 10Mb Home Phoneline NIC"
+DHN520_HELP = "The D-Link DHN-520 10Mb Home Phoneline NIC provides local area networking over existing phone wiring."
+DHN520.Service.DispName = "D-Link DHN-520 10Mb Home Phoneline NIC"
+V_NTG = "Netgear"
+PA301.DeviceDesc = "NETGEAR Phoneline10X PCI Card"
+PA301_HELP = "The NETGEAR PA301 Phoneline10X Network Adapter provides local area networking over existing phone wiring."
+PA301.Service.DispName = "NETGEAR PA301 Phoneline10X Network Adapter Driver"

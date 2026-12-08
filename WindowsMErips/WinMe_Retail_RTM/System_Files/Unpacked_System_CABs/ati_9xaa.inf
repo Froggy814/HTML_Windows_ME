@@ -1,0 +1,320 @@
+[version]
+Class=DISPLAY
+signature="$CHICAGO$"
+Provider=%MS%
+DriverVer=06/08/2000
+LayoutFile=layout.inf,layout1.inf,layout2.inf
+[Manufacturer]
+"%Mfg%"=Mfg
+[Mfg]
+"%R128% GL SD AGP"=	128_AGP_ENU,    PCI\VEN_1002&DEV_5246&SUBSYS_00081002, PCI\VEN_1002&DEV_5246
+"%R128% VR SD AGP"=	128_AGP_ENU,    PCI\VEN_1002&DEV_524C&SUBSYS_00081002, PCI\VEN_1002&DEV_524C
+"%R128% GL SD PCI"=	128_PCI_ENU,    PCI\VEN_1002&DEV_5245&SUBSYS_00081002, PCI\VEN_1002&DEV_5245
+"%R128% GL SG TV AGP"=	128_AGP_ENU,    PCI\VEN_1002&DEV_5246&SUBSYS_00441002, PCI\VEN_1002&DEV_5246
+"%R128% GL SD TV AGP"=	128_AGP_ENU,    PCI\VEN_1002&DEV_5246&SUBSYS_00481002, PCI\VEN_1002&DEV_5246
+"%R128% VR SD TV AGP"=	128_AGP_ENU,    PCI\VEN_1002&DEV_524C&SUBSYS_00481002, PCI\VEN_1002&DEV_524C
+"%R128% GL SG TV AGP 2X"=	128_AGP_ENU,    PCI\VEN_1002&DEV_5246&SUBSYS_00441002, PCI\VEN_1002&DEV_5246
+"%R128% GL SD TV AGP 2X"=	128_AGP_ENU,    PCI\VEN_1002&DEV_5245&SUBSYS_00181002, PCI\VEN_1002&DEV_5245
+"%R128% GL AGP"=		128_AGP_ENU,    PCI\VEN_1002&DEV_5246&SUBSYS_00681002, PCI\VEN_1002&DEV_5246
+"%R128% GL PCI"=		128_PCI_ENU,    PCI\VEN_1002&DEV_5245&SUBSYS_00681002, PCI\VEN_1002&DEV_5245
+"%R128% GL SG AGP"=	128_AGP_ENU,    PCI\VEN_1002&DEV_5246&SUBSYS_00041002, PCI\VEN_1002&DEV_5246
+"%R128% GL RE PCI"=	128_PCI_ENU,    PCI\VEN_1002&DEV_5245&SUBSYS_52451002, PCI\VEN_1002&DEV_5245
+"%R128% GL RF AGP"=	128_AGP_ENU,    PCI\VEN_1002&DEV_5246&SUBSYS_52461002, PCI\VEN_1002&DEV_5246
+"%R128% VR RK PCI"=	128_PCI_ENU,    PCI\VEN_1002&DEV_524B&SUBSYS_524B1002, PCI\VEN_1002&DEV_524B
+"%R128% VR RL AGP"=	128_AGP_ENU,    PCI\VEN_1002&DEV_524C&SUBSYS_524C1002, PCI\VEN_1002&DEV_524C
+"%R128% VR SE PCI"=	128_PCI_ENU,    PCI\VEN_1002&DEV_5345&SUBSYS_53451002, PCI\VEN_1002&DEV_5345
+"%R128% VR SF AGP 2X"=	128_AGP_ENU,    PCI\VEN_1002&DEV_5346&SUBSYS_53461002, PCI\VEN_1002&DEV_5346
+"%R128% VR SG AGP 4X"=	128_AGP_ENU,    PCI\VEN_1002&DEV_5347&SUBSYS_53471002, PCI\VEN_1002&DEV_5347
+"%R128% GL SK PCI"=	128_PCI_ENU,    PCI\VEN_1002&DEV_534B&SUBSYS_534B1002, PCI\VEN_1002&DEV_534B
+"%R128% GL SL AGP 2X"=	128_AGP_ENU,    PCI\VEN_1002&DEV_534C&SUBSYS_534C1002, PCI\VEN_1002&DEV_534C
+"%R128% GL SM AGP 4X"=	128_AGP_ENU,    PCI\VEN_1002&DEV_534D&SUBSYS_534D1002, PCI\VEN_1002&DEV_534D
+"%R128% (AIW) "=	128_AGP_ENU,    PCI\VEN_1002&DEV_5246&SUBSYS_52461002, PCI\VEN_1002&DEV_5246
+"%R128% (AIW) "=	128_PCI_ENU,    PCI\VEN_1002&DEV_5246&SUBSYS_00681002, PCI\VEN_1002&DEV_5246
+"%R128% (AIW) "=	128_AGP_ENU,    PCI\VEN_1002&DEV_5246&SUBSYS_52461002, PCI\VEN_1002&DEV_5246
+"%R128% (AIW) "=	128_PCI_ENU,    PCI\VEN_1002&DEV_5246&SUBSYS_00281002, PCI\VEN_1002&DEV_5246
+"%R128P% (AIW) "= 	128_AGP_ENU,    PCI\VEN_1002&DEV_5046&SUBSYS_50461002
+"%R128P%"=	128_AGP_ENU,    PCI\VEN_1002&DEV_5046&SUBSYS_04041002
+"%R128P%"=	128_AGP_ENU,    PCI\VEN_1002&DEV_5046&SUBSYS_04081002
+"%R128% GL PCI"       =   128_PCI_ENU,    PCI\VEN_1002&DEV_5245
+"%R128% GL AGP"       =   128_AGP_ENU,    PCI\VEN_1002&DEV_5246
+"%R128% VR PCI"       =   128_PCI_ENU,    PCI\VEN_1002&DEV_524B
+"%R128% VR AGP"       =   128_AGP_ENU,    PCI\VEN_1002&DEV_524C
+"%R128% 4X PCI"       =   128_PCI_ENU,    PCI\VEN_1002&DEV_5345
+"%R128% 4X AGP 2X"    =   128_AGP_ENU,    PCI\VEN_1002&DEV_5346
+"%R128% 4X AGP 4X"    =   128_AGP_ENU,    PCI\VEN_1002&DEV_5347
+"%R128% 4X"           =   128_AGP_ENU,    PCI\VEN_1002&DEV_5348
+"%R128% 4X PCI"       =   128_PCI_ENU,    PCI\VEN_1002&DEV_534B
+"%R128% 4X AGP 2X"    =   128_AGP_ENU,    PCI\VEN_1002&DEV_534C
+"%R128% 4X AGP 4X"    =   128_AGP_ENU,    PCI\VEN_1002&DEV_534D
+"%R128% 4X"           =   128_AGP_ENU,    PCI\VEN_1002&DEV_534E
+"%R128P% PCI"      =   128_PCI_ENU,    PCI\VEN_1002&DEV_5041
+"%R128P% AGP 2X"   =   128_AGP_ENU,    PCI\VEN_1002&DEV_5042
+"%R128P% AGP 4X"   =   128_AGP_ENU,    PCI\VEN_1002&DEV_5043
+"%R128P% PCI TMDS"    = 128_PCI_ENU,  PCI\VEN_1002&DEV_5044
+"%R128P% AGP 2X TMDS"  = 128_AGP_ENU,  PCI\VEN_1002&DEV_5045
+"%R128P% AGP 4X"  = 128_AGP_ENU,  VEN_1002&DEV_5046&SUBSYS_00041002, VEN_1002&DEV_5046&SUBSYS_00081002,VEN_1002&DEV_5046&SUBSYS_00141002, VEN_1002&DEV_5046&SUBSYS_00181002
+"%R128P% PCI"           = 128_PCI_ENU,  PCI\VEN_1002&DEV_5047
+"%R128P% AGP 2X"        = 128_AGP_ENU,  PCI\VEN_1002&DEV_5048
+"%R128P% AGP 4X"        = 128_AGP_ENU,  PCI\VEN_1002&DEV_5049
+"%R128P% PCI TMDS"     = 128_PCI_ENU,  PCI\VEN_1002&DEV_504A
+"%R128P% AGP 2X TMDS"  = 128_AGP_ENU,  PCI\VEN_1002&DEV_504B
+"%R128P% AGP 4X TMDS"  = 128_AGP_ENU,  PCI\VEN_1002&DEV_504C
+"%R128P% PCI"           = 128_PCI_ENU,  PCI\VEN_1002&DEV_504D
+"%R128P% AGP 2X"        = 128_AGP_ENU,  PCI\VEN_1002&DEV_504E
+"%R128P% AGP 4X"        = 128_AGP_ENU,  PCI\VEN_1002&DEV_504F
+"%R128P% PCI TMDS"     = 128_PCI_ENU,  PCI\VEN_1002&DEV_5050
+"%R128P% AGP 2X TMDS"  = 128_AGP_ENU,  PCI\VEN_1002&DEV_5051
+"%R128P% AGP 4X TMDS"  = 128_AGP_ENU,  PCI\VEN_1002&DEV_5052
+"%R128P% PCI"           = 128_PCI_ENU,  PCI\VEN_1002&DEV_5053
+"%R128P% AGP 2X"        = 128_AGP_ENU,  PCI\VEN_1002&DEV_5054
+"%R128P% AGP 4X"        = 128_AGP_ENU,  PCI\VEN_1002&DEV_5055
+"%R128P% PCI TMDS"     = 128_PCI_ENU,  PCI\VEN_1002&DEV_5056
+"%R128P% AGP 2X TMDS"  = 128_AGP_ENU,  PCI\VEN_1002&DEV_5057
+"%R128P% AGP 4X TMDS"  = 128_AGP_ENU,  PCI\VEN_1002&DEV_5058
+[128_AGP_ENU]
+CopyFiles=128_Copy, 128_TB, SysFiles, IniFiles
+DelFiles=MACXW4_DelFiles
+DelReg=MACXW4_DelReg
+AddReg=MACXW4_AddReg, 128_AddReg, MACXW4_AddReg_ENU, MACXW4_AddReg_AGP, DriverInfoAddReg
+UpdateInis=128_UpdateInis, 128_AGP_UpdateInis
+UninstallFiles= UninstHlp
+CleanFiles=128_Copy 
+UninstallReg= MACXW4_AddReg_ENU
+CleanReg=MACXW4_AddReg, 128_AddReg, DriverInfoAddReg
+UninstallUpdateInis=128_UpdateInis, 128_AGP_UpdateInis
+DriverVer=06/08/2000
+[128_PCI_ENU]
+CopyFiles=128_Copy, 128_TB, SysFiles, IniFiles
+DelFiles=MACXW4_DelFiles
+DelReg=MACXW4_DelReg
+AddReg=MACXW4_AddReg, 128_AddReg, MACXW4_AddReg_ENU, DriverInfoAddReg
+UpdateInis=128_UpdateInis
+UninstallFiles=UninstHlp
+CleanFiles=128_Copy
+UninstallReg=MACXW4_AddReg_ENU
+CleanReg=MACXW4_AddReg, 128_AddReg, DriverInfoAddReg
+UninstallUpdateInis=128_UpdateInis
+DriverVer=06/08/2000
+[MACXW4_DelReg]
+HKR,,DevLoader
+HKR,,Ver
+HKR,DEFAULT
+HKR,MODES
+HKR,CURRENT
+HKLM,"%SYS_DISP0%\TVOut"
+HKLM,"%SYS_DISP0%\Modes\TVOut"
+HKLM,"%SW_DSP_PSH%\ATIPages"
+HKLM,"%SW_DSP_PSH%\ATIPagesX"
+HKLM,"%SW_DSP_PSH%\ATIPagesEx"
+HKLM,"%SW_DSK_PSH%\ATIPages"
+HKLM,"%SW_DSK_PSH%\ATIPagesX"
+HKLM,"%SW_DSK_PSH%\ATIPagesEx"
+HKLM,"ENUM\DISPLAY"
+HKLM,"SOFTWARE\ATI Technologies\Driver\OpenGL"
+HKLM,"Software\Microsoft\Windows NT\CurrentVersion\OpenGLDrivers\ATI ICD Settings"
+HKR,"%SX_PSH%\ATIPagesX"
+HKR,"%SX_PSH%\ATIPagesX2"
+HKR,"%SX_PSH%\ATIPagesEx"
+HKLM,%SWAD%,"TV"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\ATI Mach64 Display Driver"
+HKLM,"SOFTWARE\ATI Technologies\Driver\VxD\PCIUseAGPMem"
+HKLM,%SWAD%,"LCD",1,0
+HKLM,"%SW_DSK%\Icon"
+HKR,INFO
+HKR,"INFO\INFO\DAL",DALRestrictedModes
+HKR,"INFO\INFO\DAL",DALNonStandardModes
+HKLM,"SOFTWARE\ATI Technologies\Driver\OpenGL"
+HKLM,"Software\Microsoft\Windows NT\CurrentVersion\OpenGLDrivers\ATI ICD Settings"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\OPenGLdrivers","atio9xaa",,"atio9xaa.dll"
+[MACXW4_DelReg_Pages]
+HKLM,"%SW_DSP_PSH%\DriverPages"
+HKLM,"%SW_DSP_PSH%\ATIPages"
+HKLM,"%SW_DSP_PSH%\ATIPagesX"
+HKLM,"%SW_DSP_PSH%\ATIPagesEx"
+HKLM,"%SW_DSK_PSH%\ATIPages"
+HKLM,"%SW_DSK_PSH%\ATIPagesX"
+HKLM,"%SW_DSK_PSH%\ATIPagesEx"
+HKR,"%SX_PSH%\ATIPagesX"
+HKR,"%SX_PSH%\ATIPagesX2"
+HKR,"%SX_PSH%\ATIPagesEx"
+[128_AddReg]
+HKR,DEFAULT,drv,,"ATI_DRAA.DRV"
+HKR,DEFAULT,drv2,,"ATI_DRAA.DRV"
+HKR,DEFAULT,vdd,,"*vdd,*vflatd"
+HKR,DEFAULT,minivdd,,"ATI_VXAA.VXD"
+HKR,DEFAULT,minivdd2,,"ATI_VXAA.VXD"
+HKR,DEFAULT,RefreshRate,,0
+HKR,DEFAULT,DDC,,"1"
+HKR,"INFO\INFO",INIT,1,1
+HKR,"INFO\INFO\ddhal",Path,,"%a%sddhal"
+HKR,"INFO\INFO\ddhal",AntiAlias,,"1"
+HKR,"INFO\INFO\ddhal",Palette,,"0"
+HKR,"INFO\INFO\ddhal",Break,,"0"
+HKR,"INFO\INFO\ddhal",Primary,,"1"
+HKR,"INFO\INFO\ddhal",EnableKatmai,,"1"
+HKR,"INFO\INFO\ddhal",ZBufferBitDepth,,"0"
+HKR,"INFO\INFO\ddhal",DitherInit,,"1"
+HKR,"INFO\INFO\ddhal",SysMemBlts,,"1"
+HKR,"INFO\INFO\ddhal",CompressedTexture,,"0"
+HKR,"INFO\INFO\ddhal",PGF,,"4"
+HKR,"INFO\INFO\DVD",Path,,"DVD"
+HKR,"INFO\INFO\DVD",3,,"Atimiaxx.dll"
+HKR,"INFO\INFO\DAL",Path,,"%a%sDAL"
+HKR,"INFO\INFO\DAL",DALRULE_NOFORCEBOOT,1,01,00,00,00
+HKR,"INFO\INFO\DAL",DALRestrictedModes,1,00,00,00,00,00,00,2B,00,00,00,00,00,00,00,2F,00,00,05,C0,03,00,00,00,00
+HKR,"INFO\INFO\DAL",DALNonStandardModes,1,00,08,00,06,00,00,00,00,80,07,a0,05,00,00,00,00,80,07,b0,04,00,00,00,00,80,07,38,04,00,00,00,00,08,07,a0,05,00,00,00,00,40,07,70,05,00,00,00,00,00,07,40,05,00,00,00,00,50,03,E0,01,00,00,00,00
+HKR,"INFO\INFO\VxD",Path,,"%a%sVxD"
+HKR,"INFO\INFO\VxD",HMDL_UseAGP,1,01,00,00,00
+HKR,"INFO\INFO\2D",Path,,"%a"
+HKR,"INFO\INFO\2D",CmdThrottle,1,00,00,10,00
+[MACXW4_AddReg]
+HKR,DEFAULT,Mode,,"8,640,480"
+HKR,,ReleaseVersion,,"06.32-A1B"
+HKR,,Ver,,"4.00"
+HKR,,DevLoader,,"*vdd"
+HKR,"MODES\4\640,480",drv,,"vga.drv"
+HKR,"MODES\4\640,480",vdd,,"*vdd"
+HKR,"MODES\8\640,480",,,"60,72,75,85,90,100,120,160,200"
+HKR,"MODES\8\800,600",,,"56,60,70,72,75,85,90,100,120,160,200"
+HKR,"MODES\8\848,480",,,"60,88"
+HKR,"MODES\8\1024,768",,,"60,70,72,75,85,90,100"
+HKR,"MODES\8\1152,864",,,"60,70,75,85,100"
+HKR,"MODES\8\1280,1024",,,"60,70,75,85,90,100"
+HKR,"MODES\8\1600,1200",,,"60,70,75,85"
+HKR,"MODES\8\1792,1344",,,"60"
+HKR,"MODES\8\1800,1440",,,"60,70"
+HKR,"MODES\8\1856,1392",,,"60,72"
+HKR,"MODES\8\1920,1080",,,"60,70,75"
+HKR,"MODES\8\1920,1200",,,"60,72,75,76,80,85"
+HKR,"MODES\8\1920,1440",,,"60"
+HKR,"MODES\8\2048,1536",,,"60,70,75"
+HKR,"MODES\16\640,480"
+HKR,"MODES\16\800,600"
+HKR,"MODES\16\848,480"
+HKR,"MODES\16\1024,768"
+HKR,"MODES\16\1152,864"
+HKR,"MODES\16\1280,1024"
+HKR,"MODES\16\1600,1200"
+HKR,"MODES\16\1792,1344"
+HKR,"MODES\16\1800,1440"
+HKR,"MODES\16\1856,1392"
+HKR,"MODES\16\1920,1080"
+HKR,"MODES\16\1920,1200"
+HKR,"MODES\16\1920,1440"
+HKR,"MODES\16\2048,1536"
+HKR,"MODES\32\640,480"
+HKR,"MODES\32\800,600"
+HKR,"MODES\32\848,480"
+HKR,"MODES\32\1024,768"
+HKR,"MODES\32\1152,864"
+HKR,"MODES\32\1280,1024"
+HKR,"MODES\32\1600,1200"
+HKR,"MODES\32\1792,1344"
+HKR,"MODES\32\1800,1440"
+HKR,"MODES\32\1856,1392"
+HKR,"MODES\32\1920,1080"
+HKR,"MODES\32\1920,1200"
+HKR,"MODES\32\1920,1440"
+HKR,"MODES\32\2048,1536"
+HKLM,"%SWAD%",BMDefault,,"0"
+HKLM,"%SWAD%",PMBIOS,,"0"
+HKLM,"%SWAD%",MPP,,"1"
+[MACXW4_AddReg_AGP]
+[MACXW4_AddReg_ENU]
+HKLM,%SW_ATI_SET%,,,"ATI Icon Settings"
+HKLM,%SW_DSP_SET%,,,"Display Settings"
+HKLM,%SW_DEV_SET%,,,"Device Settings"
+HKLM,%SW_HLP_DRV%,,,"ATI Desktop"
+HKLM,%SW_HLP_TVOUT%,,,"ATI Television Display"
+HKLM,%SW_PRO_DRV%,,,"ATI Desktop"
+HKLM,%SW_PRO_TVOUT%,,,"ATI Television Display"
+HKLM,%SW_HLP_FP%,,,"ATI Flat Panel"
+[DriverInfoAddReg]
+HKLM,Software\InstalledOptions\%DriverOEM%\%DriverFamily%\%DriverMfgr%\%DriverProduct%,Description,,%DriverDescription%
+HKLM,Software\InstalledOptions\%DriverOEM%\%DriverFamily%\%DriverMfgr%\%DriverProduct%,CurrentVer,,%DriverOEMVersion%
+HKLM,Software\InstalledOptions\%DriverOEM%\%DriverFamily%\%DriverMfgr%\%DriverProduct%,Ver_%DriverOEMVersion%,,%DriverVersionID%
+HKLM,Software\InstalledOptions\%DriverOEM%\%DriverFamily%\%DriverMfgr%\%DriverProduct%,BaseDriverFileName,,%BaseDriverFileName%
+HKLM,Software\InstalledOptions\%DriverOEM%\%DriverFamily%\%DriverMfgr%\%DriverProduct%,BaseDriverFileVersion,,%BaseDriverFileVersion%
+[MACXW4_CleanReg]
+HKR,"ENUM",device1
+HKR,"ENUM",device2
+HKR,"ENUM",device3
+HKR,"ENUM",device4
+HKR,"ENUM",device5
+HKR,"ENUM"
+[MACXW4_DelFiles]
+ati64hlp.stb,,,1
+ati64hl2.stb,,,1
+atio9xaa.dll,,,1
+[UninstHlp]
+Atfenuxx.hlp
+Attenuxx.hlp
+atpenuxx.hlp
+atvenuxx.hlp
+[DestinationDirs]
+DefaultDestDir=11               	
+SysFiles=11
+IniFiles=10
+MACXW4_DelFiles=11
+[SysFiles]
+[128_TB]
+[128_Copy]
+ATI_DRAA.DRV
+ATI_VXAA.VXD
+ATI_Q9AA.DLL
+ATI_I9AA.DLL
+ATI_3DAA.DLL
+ATI_VPAA.DLL
+[IniFiles]
+[VPM_UpdateInis]
+[128_AGP_UpdateInis]
+[128_UpdateInis]
+[Strings]
+ClassName="Display"
+Mfg="ATI Technologies Inc"
+MS="Microsoft"
+DriverMfgr="ATI Technologies Inc."			
+DriverVersionID="6.32" 					
+BaseDriverFileName="Ati_draa.drv"                       
+BaseDriverFileVersion="4.11.6262" 			
+DriverOEM="ATI Technologies Inc."			
+DriverFamily="Video" 					
+DriverProduct="ATI Rage128" 				
+DriverDescription="Graphic Driver" 			
+DriverOEMVersion="A1B" 					
+SW_DSK="Software\ATI Technologies\Desktop"
+SW_DSK_ICO="Software\ATI Technologies\Desktop\IconTA"
+SW_PS_ATIPX="Software\Microsoft\Windows\CurrentVersion\Controls Folder\Display\shellex\PropertySheetHandlers\ATIPagesX"
+SW_FLT_SET="Software\ATI Technologies\Desktop\IconTA\Help\ATI Flat Panel"
+SW_ATI_SET="Software\ATI Technologies\Desktop\IconTA\Settings\ATI Icon Settings"
+SW_DSP_SET="Software\ATI Technologies\Desktop\IconTA\Settings\Display Settings"
+SW_DEV_SET="Software\ATI Technologies\Desktop\IconTA\Settings\Device Settings"
+SW_HLP_DRV="Software\ATI Technologies\Desktop\IconTA\Help\ATI Display Driver"
+SW_HLP_FP="Software\ATI Technologies\Desktop\IconTA\Help\ATI Flat Panel"
+SW_HLP_TVOUT="Software\ATI Technologies\Desktop\IconTA\Help\ATI TV Out"
+SW_PRO_DRV="Software\ATI Technologies\Desktop\IconTA\Problem\ATI Display Driver"
+SW_PRO_TVOUT="Software\ATI Technologies\Desktop\IconTA\Problem\ATI TV Out"
+SW_MS_RUN="Software\Microsoft\Windows\CurrentVersion\Run"
+SW_MS_RUS="Software\Microsoft\Windows\CurrentVersion\RunServices"
+SW_MS_RUO="Software\Microsoft\Windows\CurrentVersion\RunOnce"
+SW_DSP_PSH="Software\Microsoft\Windows\CurrentVersion\Controls Folder\Display\shellex\PropertySheetHandlers"
+SW_DSK_PSH="Software\Microsoft\Windows\CurrentVersion\Controls Folder\Desktop\shellex\PropertySheetHandlers"
+SYS_DISP0="System\CurrentControlSet\Services\Class\DISPLAY\ATI\00"
+SX_PSH="shellex\PropertySheetHandlers"
+SSAD="Software\ATI Technologies\Driver\DDmodes\"
+SWAD="Software\ATI Technologies\Driver"
+HKQS="SOFTWARE\ATI Technologies\Driver\QS"
+DPSC="CLSID\{E62DCD80-C262-11d1-A419-006097923041}"
+DAOS="CLSID\{2EADFE65-C751-11D1-A636-0000E8DB1EA2}"
+ATPS="CLSID\{F2B8E361-D2E2-11D1-A41F-00609729B902}"
+SW_DSK_UI="SOFTWARE\ATI Technologies\Desktop\UIO"
+SW_DSK_HD="Software\ATI Technologies\Desktop\IconTA\Help\ATI Display Driver"
+SW_DSK_HT="Software\ATI Technologies\Desktop\IconTA\Help\ATI TV Out"
+SW_DSK_PD="Software\ATI Technologies\Desktop\IconTA\Problem\ATI Display Driver"
+SW_DSK_PT="Software\ATI Technologies\Desktop\IconTA\Problem\ATI TV Out"
+SW_DSK_DW="Software\ATI Technologies\Desktop\Display Weights"
+SW_DSK_QU="Software\ATI Technologies\Desktop\IconTA\Programs\Quake II"
+TKML="CLSID\{EBB5845F-CA80-11CF-BD3C-008029E89281}\InProcServer32"
+TKM2="CLSID\{700B1221-CAFF-11d1-B9DE-000000001B1B}\InProcServer32"
+R128="ATI Rage 128"
+R128P="ATI Rage 128 PRO"

@@ -1,0 +1,24 @@
+<?XML version="1.0"?>
+<!DOCTYPE SOFTPKG SYSTEM "http://www.microsoft.com/standards/osd/osd.dtd">
+<?XML::namespace href="http://www.microsoft.com/standards/osd/msicd.dtd" as="msicd"?>
+
+<SoftPkg NAME="DirectAnimation Java Classes" VERSION="5,1,15,1014">
+<!-- created by DUBuild version 4.79.2252 -->
+
+    <Title>DirectAnimation Java Classes</Title>
+
+    <MSICD::Java>
+
+        <Package NAME="com.ms.dxmedia" VERSION="5,1,15,1014">
+            <Implementation/>
+            <System/>
+        </Package>
+
+        <Package NAME="com.ms.dxmedia.rawcom" VERSION="5,1,15,1014">
+            <Implementation/>
+            <System/>
+        </Package>
+
+    </MSICD::Java>
+
+</SoftPkg>

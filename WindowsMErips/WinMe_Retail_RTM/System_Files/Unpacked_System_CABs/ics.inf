@@ -1,0 +1,414 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Provider=%MS%
+SetupClass=BASE
+DriverVer=06/08/2000
+[DestinationDirs]
+MS_ICS_CopyFiles       =25    
+MS_ICS_HLP_CopyFiles   =18    
+MS_ICS_SYS_CopyFiles   =11    
+MS_ICS_BASE_SYS_CopyFiles =11    
+MS_ICS_DelFiles        =25    
+MS_ICS_INF_DelFiles    =17    
+MS_ICS_SYS_DelFiles    =11    
+MS_ICS_INF_CopyFiles   =17    
+MS_ICS_SETUP_CopyFiles =11    
+MS_ICS_BASE_WIN_CopyFiles =10    
+MS_ICS_BASE_SYS_UpgradeDelFiles=11    
+[DefaultInstall]
+AddReg=MS_ICS_Maintenance_AddReg
+CopyFiles=MS_ICS_CopyFiles, MS_ICS_INF_CopyFiles, MS_ICS_SYS_CopyFiles, MS_ICS_HLP_CopyFiles, MS_ICS_SETUP_CopyFiles
+[BaseWinOptions]
+MS_ICS_Cleanup
+MS_ICS_Maintenance
+[MS_ICS_Cleanup]
+[MS_ICS_Maintenance]
+AddReg=MS_ICS_Maintenance_AddReg
+CopyFiles=MS_ICS_INF_CopyFiles, MS_ICS_SETUP_CopyFiles, MS_ICS_BASE_SYS_CopyFiles, MS_ICS_BASE_WIN_CopyFiles
+DelFiles=MS_ICS_BASE_SYS_UpgradeDelFiles
+UpdateInis=HNW.Inis
+PerUserInstall=HNW_links_pui
+[HNW_links_pui]
+GUID="PerUser_HNW_Inis"
+DisplayName=%HNW_Desc_Setup%
+Version=%PUI_VERSION%
+IsInstalled=1
+StubPath="rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_HNW_Inis 64 %17%\ICS.inf"
+[PerUser_HNW_Inis]
+UpdateInis=HNW.Inis
+[HNW.Inis]
+setup.ini, progman.groups,, "Comm_Group=%COMM_DESC%"  
+setup.ini, Comm_Group,, """%HNW_Desc%"", """"""%10%\NETCONN.EXE"""""",,,,,,""%HNW_TIP%"""    
+setup.ini, progman.groups,, "ITools_Group=%ITOOLS_DESC%"    
+setup.ini, ITools_Group,, """%Icssetup_Desc%"""           
+setup.ini, ITools_Group,, """%Icssetup_ShortDesc%"""      
+[MS_ICS_INF_CopyFiles]
+ics.inf
+icshare.inf
+icsharep.inf
+[MS_ICS_SETUP_CopyFiles]
+issetup.dll
+[MS_ICS_BASE_WIN_CopyFiles]
+netconn.exe
+[MS_ICS_BASE_SYS_CopyFiles]
+icsapi32.dll
+icsrmt.dll
+icshare.vxd
+icsharep.vxd
+icsmgr.exe
+icsconfg.dll
+nconn16.dll
+nconn32.dll
+[MS_ICS_BASE_SYS_UpgradeDelFiles]
+netconn.exe
+icssetup.exe
+[MS_ICS_Maintenance_AddReg]
+HKLM, SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents,"ICS",,"ICS"
+HKLM, SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\ICS,INF,,"ics.inf"
+HKLM, SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\ICS,Section,,"ICS"
+HKLM, SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\ICS,Installed,,"0"
+HKCR,"CLSID\%CLSID_HNW%",,,"%HNW_Desc%"
+HKCR,"CLSID\%CLSID_HNW%","InfoTip",,"%HNW_TIP%"
+HKCR,"CLSID\%CLSID_HNW%\DefaultIcon",,,"%10%\NETCONN.EXE,0"
+HKCR,"CLSID\%CLSID_HNW%\ShellFolder",Attributes,%REGDW%,0x00000000
+HKCR,"CLSID\%CLSID_HNW%\Shell\Open\Command",,,"%10%\NETCONN.EXE"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Explorer\NetworkNeighborhood\NameSpace\%CLSID_HNW%",,,"%CLSID_HNW%"
+[Optional Components]
+ICS
+[ICS]
+OptionDesc=%ICS_Desc%
+Tip=%ICS_Tip%
+Parent = CommApps
+CopyFiles=MS_ICS_CopyFiles, MS_ICS_SYS_CopyFiles, MS_ICS_HLP_CopyFiles
+DelFiles=MS_ICS_DelFiles, MS_ICS_SYS_DelFiles
+AddReg=MS_ICS_Reg, MS_ICS_Autodial_Reg
+DelReg=MS_ICS_DelReg
+InstallType = 0                
+IconIndex= 22                  
+ValidateProc= ISSETUP.DLL, IcsSetupCallback
+Uninstall=MS_ICS_Uninstall
+PerUserInstall = ICS.pui
+[MS_ICS_Uninstall]
+AddReg=MS_ICS_Uninstall_Reg, MS_ICS_Autodial_Uninstall_Reg
+DelReg=MS_ICS_Uninst_DelReg
+Reboot=1
+[ICS.pui]
+GUID = "PerUser_ICS_Inis"
+DisplayName = %PUI_DESC_ICS%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_ICS_Inis 64 %17%\ics.inf"
+DontAsk = 2
+[PerUser_ICS_Inis]
+[ICS.Uninstall.pui]
+GUID = "PerUser_ICS_Inis"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_ICS_Uninstall 64 %17%\ics.inf"
+[PerUser_ICS_Uninstall]
+[MS_ICS_CopyFiles]
+[MS_ICS_HLP_CopyFiles]
+[MS_ICS_SYS_CopyFiles]
+[MS_ICS_DelFiles]
+[MS_ICS_SYS_DelFiles]
+[MS_ICS_Fields]
+[MS_ICS_Reg]
+HKLM, SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\ICS,Installed,,"1"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings",SharingDLL,,"icsconfg.dll"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Settings
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Settings\General
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Settings\General,RunWizard,2,"1"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Settings\General,ExternalAdapter,2,""
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Settings\General,DialupEntry,,"<autodial>"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Settings\General,EnableDHCP,,"1"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Settings\General,EnableLogging,,"0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Settings\General,HangupTimer,2,"300"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Settings\General,InternalAdapter,2,""
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Settings\General,IntranetInfo,2,"192.168.0.1,255.255.255.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Settings\General,InternalBinding,2,""
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Settings\General,ShowTrayIcon,2,"1"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Settings\General,Enabled,2,"1"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Settings\General,EnableBeacon,2,"1"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Settings\General,Options,3,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Addressing
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Addressing\Settings
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Addressing\Active
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Addressing\Static
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Addressing\Settings,Start,,"192.168.0.2"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Addressing\Settings,Stop,,"192.168.0.253"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Addressing\Static\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Addressing\Static\0000,Name,,"Localhost"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Addressing\Static\0000,IPAddress,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Addressing\Static\0000,MacAddress,1,00,00,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Addressing\Static\0000,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\NameResolution
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\NameResolution\Settings
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\NameResolution\Settings,Default,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active,CESERVICES,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active,CUSEEME,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active,FTP,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active,H323,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active,MSTERMINAL,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active,NOTES,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active,ORACLE,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active,PPTP,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active,QUAKE,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active,SMB,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active,PCAW,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active,LAPLNK,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active,VDOPHONE,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active,PROCOMM,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Active,XWINDOWS,,"0.0.0.0"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CESERVICES
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CESERVICES,Name,,"Microsoft Windows CE Services"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CESERVICES,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CESERVICES\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CESERVICES\0000,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CESERVICES\0000,Port,,"5678-5679"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CESERVICES\0000,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME,Name,,"CuSeeMe"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0000,Type,,"UDP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0000,Port,,"7648"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0000,Translation,,"CUSEEME"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0001
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0001,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0001,Port,,"7648"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0001,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0002
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0002,Type,,"UDP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0002,Port,,"7649"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0002,Translation,,"CUSEEME"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0003
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0003,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0003,Port,,"7649"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0003,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0004
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0004,Type,,"UDP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0004,Port,,"24032"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\CUSEEME\0004,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\DPLAY
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\DPLAY,Name,,"Direct Play"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\DPLAY,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\DPLAY\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\DPLAY\0000,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\DPLAY\0000,Port,,"47624"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\DPLAY\0000,Translation,,"DPLAY"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\DPLAY\0001
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\DPLAY\0001,Type,,"UDP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\DPLAY\0001,Port,,"47624"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\DPLAY\0001,Translation,,"DPLAY"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\FTP
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\FTP,Name,,"FTP Server"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\FTP,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\FTP\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\FTP\0000,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\FTP\0000,Port,,"21"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\FTP\0000,Translation,,"FTP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\IRC
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\IRC,Name,,"IRC Server"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\IRC,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\IRC\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\IRC\0000,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\IRC\0000,Port,,"6667"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\IRC\0000,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\IRC\0001
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\IRC\0001,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\IRC\0001,Port,,"7000"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\IRC\0001,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\H323
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\H323,Name,,"Microsoft NetMeeting"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\H323,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\H323\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\H323\0000,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\H323\0000,Port,,"1720"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\H323\0000,Translation,,"H323"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\H323\0001
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\H323\0001,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\H323\0001,Port,,"1503"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\H323\0001,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\HTTP
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\HTTP,Name,,"Web Server"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\HTTP,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\HTTP\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\HTTP\0000,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\HTTP\0000,Port,,"80"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\HTTP\0000,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\MSTERMINAL
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\MSTERMINAL,Name,,"Microsoft Terminal Server"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\MSTERMINAL,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\MSTERMINAL\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\MSTERMINAL\0000,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\MSTERMINAL\0000,Port,,"3389"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\MSTERMINAL\0000,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\ORACLE
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\ORACLE,Name,,"Oracle"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\ORACLE,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\ORACLE\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\ORACLE\0000,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\ORACLE\0000,Port,,"1524-1527"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\ORACLE\0000,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\ORACLE\0001
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\ORACLE\0001,Type,,"UDP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\ORACLE\0001,Port,,"1524-1527"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\ORACLE\0001,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PPTP
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PPTP,Name,,"Microsoft Virtual Private Networking"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PPTP,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PPTP\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PPTP\0000,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PPTP\0000,Port,,"1723"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PPTP\0000,Translation,,"PPTP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\QUAKE
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\QUAKE,Name,,"Quake"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\QUAKE,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\QUAKE\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\QUAKE\0000,Type,,"UDP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\QUAKE\0000,Port,,"26000"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\QUAKE\0000,Translation,,"QUAKE"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\QUAKE\0001
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\QUAKE\0001,Type,,"UDP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\QUAKE\0001,Port,,"27500"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\QUAKE\0001,Translation,,"QUAKE"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\QUAKE\0002
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\QUAKE\0002,Type,,"UDP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\QUAKE\0002,Port,,"27910"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\QUAKE\0002,Translation,,"QUAKE"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SMB
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SMB,Name,,"Microsoft File Sharing"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SMB,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SMB\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SMB\0000,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SMB\0000,Port,,"135-139"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SMB\0000,Translation,,"BLOCK"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SMB\0001
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SMB\0001,Type,,"UDP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SMB\0001,Port,,"135-139"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SMB\0001,Translation,,"BLOCK"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC,Name,,"SIP Music"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0000,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0000,Port,,"5060"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0000,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0001
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0001,Type,,"UDP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0001,Port,,"5060"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0001,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW,Name,,"PCAnyWhere"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0000,Type,,"UDP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0000,Port,,"5631"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0000,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0001
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0001,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0001,Port,,"5631"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0001,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0002
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0002,Type,,"UDP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0002,Port,,"5632"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0002,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0003
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0003,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0003,Port,,"5632"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0003,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0004
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0004,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0004,Port,,"65301"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PCAW\0004,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\LAPLNK
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\LAPLNK,Name,,"LapLink"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\LAPLNK,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\LAPLNK\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\LAPLNK\0000,Type,,"UDP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\LAPLNK\0000,Port,,"1547"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\LAPLNK\0000,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\LAPLNK\0001
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\LAPLNK\0001,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\LAPLNK\0001,Port,,"1547"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\LAPLNK\0001,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\VDOPHONE
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\VDOPHONE,Name,,"VDOPhone"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\VDOPHONE,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\VDOPHONE\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\VDOPHONE\0000,Type,,"UDP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\VDOPHONE\0000,Port,,"32649"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\VDOPHONE\0000,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\VDOPHONE\0001
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\VDOPHONE\0001,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\VDOPHONE\0001,Port,,"7000"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\VDOPHONE\0001,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\VDOPHONE\0002
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\VDOPHONE\0002,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\VDOPHONE\0002,Port,,"7010"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\VDOPHONE\0002,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PROCOMM
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PROCOMM,Name,,"ProCommPlus47"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PROCOMM,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PROCOMM\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PROCOMM\0000,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PROCOMM\0000,Port,,"5414"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\PROCOMM\0000,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC,Name,,"Unknown"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0000,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0000,Port,,"3264"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0000,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0001
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0001,Type,,"UDP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0001,Port,,"3264"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\SIPMUSIC\0001,Translation,,"NORMAL"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\XWINDOWS
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\XWINDOWS,Name,,"X-Windows Server"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\XWINDOWS,Options,1,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\XWINDOWS\0000
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\XWINDOWS\0000,Type,,"TCP"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\XWINDOWS\0000,Port,,"6000"
+HKLM,SYSTEM\CurrentControlSet\Services\ICSharing\Mappings\Installed\XWINDOWS\0000,Translation,,"NORMAL"
+[MS_ICS_Autodial_Reg]
+HKLM,"System\CurrentControlSet\Services\RemoteAccess",EnableRasDisconnect,1,00,00,00,01
+HKLM,"System\CurrentControlSet\Services\RemoteAccess",EnablePerConnectoidRedial,1,00,00,00,01
+HKLM,"System\CurrentControlSet\Services\RemoteAccess\LocalNameResolution",IsLocalNameDllName32,,"icsapi32.dll"
+HKLM,"System\CurrentControlSet\Services\RemoteAccess\LocalNameResolution",IsLocalNameFcnName32,,"IcsNodeNameIsLocal"
+HKLM,"Software\Microsoft\Mobile\Sens",Configured,1,00,00,00,00
+[MS_ICS_Autodial_Uninstall_Reg]
+HKLM,"System\CurrentControlSet\Services\RemoteAccess",EnableRasDisconnect,1,00,00,00,00
+HKLM,"System\CurrentControlSet\Services\RemoteAccess",EnablePerConnectoidRedial,1,00,00,00,00
+HKLM,"Software\Microsoft\Mobile\Sens",Configured,1,00,00,00,06
+[MS_ICS_DelReg]
+[MS_ICS_Uninstall_Reg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\ICS,Installed,,"0"
+[MS_ICS_Uninst_DelReg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Internet Settings","SharingDLL"
+HKLM,"System\CurrentControlSet\Services\RemoteAccess\LocalNameResolution","IsLocalNameDllName32"
+HKLM,"System\CurrentControlSet\Services\RemoteAccess\LocalNameResolution","IsLocalNameFcnName32"
+HKLM,"System\CurrentControlSet\Services\VXD\MSTCP","IcsLocalDomainName"
+[Strings]
+CLSID_HNW="{B45EE8BF-8131-47A3-8E6D-92252F331CFF}"
+REGDW=0x00010001
+MS              = "Microsoft"
+ICS_Desc     = "Internet Connection Sharing"
+ICS_ShortDesc = "ICS"
+ICS_Tip      = "Allow multiple computers to share a single Internet connection."
+ICS_Infotip  = "Allow multiple computers to share a single Internet connection. The Internet connection can be a Dial-Up Networking Connection or a direct Intenet connection such as a cable modem or ADSL modem."
+HNW_Desc_Setup = "Windows Setup - Home Networking Wizard"
+PUI_VERSION     = "4,90,1,1"
+PUI_DESC_ICS    = "Windows Setup - Internet Connection Sharing" 
+ITOOLS_DESC        = "Accessories\Internet Tools"
+Icssetup_Desc      = "Internet Connection Sharing Setup"
+Icssetup_ShortDesc = "Icsset"
+HNW_Desc   = "Home Networking Wizard"
+HNW_ShortDesc = "Home Network"
+COMM_DESC       = "Accessories\Communications"
+HNW_TIP         = "Sets up your computers to share resources and an Internet connection."

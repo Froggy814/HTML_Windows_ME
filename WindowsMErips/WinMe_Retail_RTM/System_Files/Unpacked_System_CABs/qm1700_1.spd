@@ -1,0 +1,239 @@
+*PPD-Adobe: "4.0"
+*% QM1700_1.spd: Simplified form of QM1700_1.ppd
+*PCFileName: "QM1700_1.PPD"
+*Product: "(QMS-PS 1700)"
+*PSVersion: "(52.4) 0"
+*ModelName: "QMS-PS 1700"
+*NickName: "QMS-PS 1700 v52.4"
+*FreeVM: "454000"
+*LanguageLevel: "1"
+*ColorDevice: False
+*Password: "0"
+*ExitServer: "
+  count 0 eq {  % is the password on the stack?
+    true
+  }{
+    dup % potential password
+    statusdict /checkpassword get exec not
+  } ifelse
+  {  %  if no password or not valid
+    (WARNING : Cannot perform the exitserver command.) =
+    (Password supplied is not valid.) =
+    (Please contact the author of this software.) = flush
+    quit
+  } if
+  serverdict /exitserver get exec
+"
+*End
+*OpenUI *Resolution: PickOne
+*DefaultResolution: 600dpi 
+*Resolution 300dpi: "300 statusdict /setresolution get exec" 
+*Resolution 600dpi: "600 statusdict /setresolution get exec" 
+*?Resolution: "
+save
+  statusdict /resolution get exec
+  128 string cvs print (dpi) = flush
+restore
+"
+*End
+*CloseUI: *Resolution
+*ScreenFreq: "60.0"
+*ScreenAngle: "45.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter: "statusdict /lettertray get exec"
+*PageSize Legal: "statusdict /legaltray get exec"
+*PageSize A4: "statusdict /a4tray get exec"
+*PageSize Executive: "statusdict /executivetray get exec"
+*PageSize Monarch/Monarch Envelope: "
+  3 statusdict /setpapertray get exec monarcenvelope"
+*End
+*PageSize Comm10/Common #10 Envelope: "
+ 3 statusdict /setpapertray get exec com10envelope"
+*End
+*PageSize DL/DL Envelope: "
+  3 statusdict /setpapertray dlenvelope"
+*End
+*?PageSize: "
+save 
+4 dict 
+  dup /letter (Letter) put
+  dup /legal (Legal) put
+  dup /a4 (A4) put
+  dup /executivepage (Executive) put
+  statusdict /papersize get exec
+  3 1 roll  {get} stopped {(Unknown)}if
+  exch  not { print (.Transverse) }if
+  = flush
+restore 
+"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion Legal: "legal"
+*PageRegion A4: "a4"
+*PageRegion Executive: "executivepage"
+*PageRegion Monarch/Monarch Envelope: "monarcenvelope"
+*PageRegion Comm10/Common #10 Envelope: "com10envelope"
+*PageRegion DL/DL Envelope: "dlenvelope"
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "12 10 601 781 "
+*ImageableArea Legal: "12 10 601 997 "
+*ImageableArea A4: "12 10 584 831 "
+*ImageableArea Executive: "12 10 511 746 "
+*ImageableArea Monarch/Monarch Envelope: "12 1 279 530"
+*ImageableArea Comm10/Common #10 Envelope: "12 1 298 674"
+*ImageableArea DL/DL Envelope: "12 1 313 613"
+*?ImageableArea: "
+save
+  /cvp { (                ) cvs print ( ) print } bind def
+  /upperright {10000 mul floor 10000 div} bind def
+  /lowerleft {10000 mul ceiling 10000 div} bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {lowerleft cvp} repeat
+  exch 2 {upperright cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension A4: "595 842"
+*PaperDimension Executive: "522 756"
+*PaperDimension Monarch/Monarch Envelope: "279 540"
+*PaperDimension Comm10/Common #10 Envelope: "297 684"
+*PaperDimension DL/DL Envelope: "312 624"
+*RequiresPageRegion All: True
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Upper
+*InputSlot Upper: "1 statusdict /setpapertray get exec"
+*InputSlot Lower: "2 statusdict /setpapertray get exec"
+*InputSlot Envelope: "3 statusdict /setpapertray get exec"
+*?InputSlot: "
+save
+  [ (Unknown) (Upper) (Lower) (Envelope) ]
+  statusdict /papertray get exec
+  {get exec} stopped { pop pop (Unknown)} if = flush
+restore 
+"
+*End
+*CloseUI: *InputSlot
+*OpenUI *ManualFeed: PickOne
+*OrderDependency: 20 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*ManualFeed True: "statusdict /manualfeed true put"
+*ManualFeed False: "statusdict /manualfeed false put"
+*?ManualFeed: "
+save
+  statusdict /manualfeed get
+  {(True)}{(False)}ifelse = flush
+restore
+"
+*End
+*CloseUI: *ManualFeed
+*OpenUI *OutputOrder: PickOne
+*DefaultOutputOrder: Normal
+*OutputOrder Normal: "1 statusdict /setoutputtray get exec"
+*OutputOrder Reverse: "2 statusdict /setoutputtray get exec"
+*?OutputOrder: "
+save
+  [ (Unknown) (Normal) (Reverse) ]
+  statusdict /outputtray get exec
+  {get exec} stopped { pop pop (Unknown)} if = flush
+restore
+"
+*End
+*CloseUI: *OutputOrder
+*OpenUI *OutputBin: PickOne
+*DefaultOutputBin: Upper
+*OutputBin Upper: "1 statusdict /setoutputtray get exec"
+*OutputBin Side: "2 statusdict /setoutputtray get exec"
+*?OutputBin: "
+save
+  [ (Unknown) (Upper) (Side) ]
+  statusdict /outputtray get exec
+  {get exec} stopped { pop pop (Unknown)} if = flush
+restore
+"
+*End
+*CloseUI: *OutputBin
+*OpenUI *Duplex: PickOne
+*Duplex None: "
+  false statusdict /setduplexmode get exec false statusdict /settumble get exec
+"
+*End
+*Duplex DuplexNoTumble: "
+  true statusdict /setduplexmode get exec false statusdict /settumble get exec
+"
+*End
+*Duplex DuplexTumble: "
+  true statusdict /setduplexmode get exec true statusdict /settumble get exec
+"
+*End
+*?Duplex: "
+save
+statusdict /duplexmode get exec
+{ statusdict /tumble get exec
+  { (DuplexTumble) }
+  { (DuplexNoTumble) }
+  ifelse
+}
+{ (None)}
+ifelse
+= flush
+restore
+"
+*End
+*CloseUI: *Duplex
+*DefaultFont: Courier
+*Font AGaramond-Bold: Standard "(001.000)" Standard ROM
+*Font AGaramond-BoldItalic: Standard "(001.000)" Standard ROM
+*Font AGaramond-Italic: Standard "(001.000)" Standard ROM
+*Font AGaramond-Regular: Standard "(001.000)" Standard ROM
+*Font AGaramond-Semibold: Standard "(001.000)" Standard ROM
+*Font AGaramond-SemiboldItalic: Standard "(001.000)" Standard ROM
+*Font AvantGarde-Book: Standard "(001.002)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.002)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.003)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.003)" Standard ROM
+*Font Bookman-Demi: Standard "(001.001)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.001)" Standard ROM
+*Font Bookman-Light: Standard "(001.001)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.001)" Standard ROM
+*Font Courier: Standard "(002.003)" Standard ROM
+*Font Courier-Bold: Standard "(002.003)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002.003)" Standard ROM
+*Font Courier-Oblique: Standard "(002.003)" Standard ROM
+*Font Helvetica: Standard "(001.006)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.007)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.007)" Standard ROM
+*Font Helvetica-Condensed: Standard "(001.001)" Standard ROM
+*Font Helvetica-Condensed-Bold: Standard "(001.002)" Standard ROM
+*Font Helvetica-Condensed-BoldObl: Standard "(001.002)" Standard ROM
+*Font Helvetica-Condensed-Oblique: Standard "(001.001)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.006)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.007)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.006)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.006)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.006)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.004)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.003)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.004)" Standard ROM
+*Font Palatino-Bold: Standard "(001.002)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.002)" Standard ROM
+*Font Palatino-Italic: Standard "(001.002)" Standard ROM
+*Font Palatino-Roman: Standard "(001.001)" Standard ROM
+*Font Symbol: Special "(001.007)" Special ROM
+*Font Times-Bold: Standard "(001.007)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.009)" Standard ROM
+*Font Times-Italic: Standard "(001.007)" Standard ROM
+*Font Times-Roman: Standard "(001.007)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.003)" Standard ROM
+*Font ZapfDingbats: Special "(001.002)" Special ROM

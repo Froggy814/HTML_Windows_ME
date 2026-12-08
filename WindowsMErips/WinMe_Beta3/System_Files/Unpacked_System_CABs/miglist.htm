@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+    <title>out of box experience</title>
+    <LINK REL="stylesheet" TYPE="text/css" HREF="oobestyl.css">
+
+</head>
+
+<body  onload="window.parent.Miglist_LoadMe();window.parent.Agent_Activate('MigList');"
+    onunload="window.parent.Agent_Deactivate();"
+  style="background-image: url(../images/watermrk.gif);background-color:white; background-position: bottom center;  background-repeat: no-repeat;">
+
+<table border=0 cellpadding=0 cellspacing=0 width=100% height=100%><tr><td ID=leftmargincell width=7%></td>
+<td ID=maincell valign=middle class="text-primary">
+<br><br>
+
+<span id=MigListTitle   style="display:none" class="title"><ID id="isp2_intro">Select your Internet Service Provider</ID></span>
+<span id=MigListNoOffer style="display:none" class="title"><ID id="isp2_intro2">Contact your Internet Service Provider</ID></span>
+
+<br><br>
+
+<span id=MigListTxt style="display:none" class="text-primary">
+<ID id="isp2_txt1">
+Select your Internet service provider, then click <b>Next</b>.</id>
+
+</span>
+
+<span id=MigListTxtNoOffer style="display:none" class="text-primary">
+<ID id="isp2_txt2">
+Windows Welcome cannot retrieve your account settings from your Internet service provider. After Windows Welcome has finished, please contact your Internet service provider for help in configuring your Internet account on this computer.
+</ID>
+</span>
+
+<br><br>
+<div>
+<INPUT type="text" ID=selectedISPName style="display:none" READONLY value="" style="" size=45 TABINDEX=-1>
+</div>
+
+<br><br>
+
+<select id=selISPDropList style="display:none" size=12 width=450>
+<script language="javascript">
+document.write(window.parent.external.get_ISPList);
+</script>
+<OPTION><ID id="isp2_option">My ISP is not on the list</ID>
+</select>
+
+<table border=0 class="buttonposition4">
+    <tr>
+  <td width=99%>
+  </td>
+  <td>
+   <BUTTON ID="btnSkip" class="buttons" TABINDEX=2 ACCESSKEY="S"> <u>S</u>kip </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnBack" class="buttons" TABINDEX=3 ACCESSKEY="B"> <u>B</u>ack </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnNext" class="buttons" TABINDEX=4 ACCESSKEY="N"> <u>N</u>ext </BUTTON>
+  </td>
+    </tr>
+</table>
+
+<td ID=rightmargincell width=7%>
+</td></tr>
+</table>
+
+
+</body>
+</html>

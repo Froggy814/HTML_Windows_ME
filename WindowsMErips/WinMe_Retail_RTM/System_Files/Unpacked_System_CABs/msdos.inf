@@ -1,0 +1,730 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[Data]
+NumFreeBootEntries = 20
+NumFreeHostEntries = 20
+MinSwapFile        = 24117248   
+DifDrvSwapAdd      = 20971520   
+EBDTolerance       = 10         
+CompressFactor=15               
+StacOldCmprsFactor=20           
+[DestinationDirs]
+EBD_CopyFiles      = 2, EBD     
+EBD_CopyFiles2     = 2, EBD
+EBD_MSCDEX         = 2, EBD     
+defaultdestdir     = 10         
+MSDOS_INF_COPY     = 17         
+CMDINIT_COPY       = 13         
+CMDINIT_DEL        = 13         
+PNPCleanup.files   = 17         
+740C.del.inf       = 17         
+740C.del.other     = 17,OTHER   
+SBSCfgSysCopy      = 26         
+SBSAutoModeCopy    = 26         
+SBSAutoKeybCopy    = 26         
+Scoopy.del         = 10, SYSTEM32\DRIVERS
+Scoopy.del.inf     = 17
+RBDelBoot          = 10, OPTIONS\CABS
+DelOPKFiles        = 10, OPTIONS
+DelLFNBKFile       = 30         
+CopyOPKFiles       = 11
+RBCopyBoot         = 30         
+RBCopyCommand      = 10         
+IP_MSMouse         = 11         
+HighPoint.IOS      = 12         
+HighPoint.INF      = 17         
+HighPoint.OTHER    = 17,OTHER   
+MouseWare.INF	   = 17
+Backup_WinModem    = 17
+Ren_WinModem	   = 17	
+[BaseWinOptions]
+MSDOS_BASE
+[MSDOS_BASE]
+CopyFiles = MSDOS_INF_COPY, CMDINIT_COPY
+DelFiles = CMDINIT_DEL
+AddReg   = MSDOS_ADDREG
+RenFiles = Backup_WinModem
+[Backup_WinModem]
+winmodem.bak,winmodem.inf
+[Restore_WinModem]
+RenFiles = Ren_WinModem
+[Ren_WinModem]
+winmodem.inf,winmodem.bak
+[MSDOS_INF_COPY]
+msdos.inf
+[CMDINIT_COPY]
+cmdinit.bat,,,16
+[CMDINIT_DEL]
+keyb.com 
+[MSDOS_ADDREG]
+HKLM,%KEY_RUNONCE%,RestoreCfgAuto,,"RUNDLL.EXE %11%\SETUPX.DLL,CfgClean1stBoot /RESTORE %17%\msdos.inf"
+HKLM,%KEY_RUNONCE%,EnableDevices,,"RUNDLL.EXE %11%\SETUPX.DLL,EnableDevices %17%\msdos.inf"
+HKLM,%KEY_RUNONCE%,RestoreWinModem,,"RUNDLL.EXE %11%\setupx.dll,InstallHinfSection Restore_WinModem 64 %17%\msdos.inf"
+[SetupListNonSrcDiskFiles]
+CHKSTATE.SYS
+MEMMAKER.EXE
+MEMMAKER.INF
+MEMMAKER.HLP
+SIZER.EXE
+[dospath_key_files]
+MODE.EXE
+MODE.COM
+FDISK.EXE
+FDISK.COM
+FORMAT.EXE
+FORMAT.COM
+GRAPHICS.EXE
+GRAPHICS.COM
+JOIN.EXE
+JOIN.COM
+SUBST.EXE
+SUBST.COM
+[KnownOkTasks]
+atikey.exe
+autorun.exe
+systray.exe
+batmeter.exe
+cab32.exe
+clipsrv.exe
+clock.exe
+comctl32.dll
+commctrl.dll
+dash.exe
+ddeml.dll
+directcc.exe
+drwatson.exe
+exiticon.exe
+explorer.exe
+fileman.exe
+iexplore.exe
+imejp98m.exe
+internat.exe
+iware.exe       
+krnl386.exe
+mapix32.dll
+mmmixer.dll
+mmsystem.dll
+mmtask.tsk
+mplayer.exe
+msgsrv32.exe
+msndc.exe
+msnviewr.exe
+mcdetect.exe
+ndw.exe
+ndwmain.exe
+ndwin2.dll
+netdde.exe
+nwpopup.exe
+nwin2.dll
+nwres2.dll
+penpal.exe
+penwin.dll
+pmnotfy.exe
+pointer.dll
+pointer.exe
+printman.exe
+progman.exe
+runonce.exe
+scout.exe
+shdocvw.dll
+shell32.dll
+setup.exe
+setupx.dll
+scout.exe
+sndevnts.drv
+spool32.exe
+suwin.exe
+tabworks.exe
+tapeng.exe
+taskman.exe
+tracker.bin
+tuibar.exe
+user.exe
+winfile.exe
+winhelp.exe
+winmine.exe
+winmm16.dll
+winsetup.bin
+winsetup.exe
+w9xsetup.bin
+winver.exe
+wndt.exe 
+wnom.dll 
+wnlssub.exe
+fastboot.exe
+findfast.exe
+msoffice.exe
+smsrun16.exe
+pcmwin16.exe
+usertsr.exe
+sage.exe
+microsoftexplorer.exe
+lnet32.exe
+shdoc401.dll
+browseui.dll
+tpwrmgr.exe
+Backweb.exe
+WFXMOD32.EXE
+[740CBIOS]
+memory=f000,e010,S,"TOSHIBA"
+memory=f000,e000,S,"740C"
+[Toshiba740C.Mfg]
+740CBIOS
+[740C.del.inf]
+cs4232.inf
+[740C.del.other]
+%MSFT%~1.inf
+[Toshiba740C]
+DelFiles=740C.del.inf,740C.del.other
+[Scoopy.reg]
+HKLM,"%KEY_RUN%","ASShutter"
+[Scoopy.del]
+scoopy.sys,,,1
+[Scoopy.del.inf]
+scoopy.inf
+[ScoopyRemove]
+DelReg=Scoopy.reg
+Delfiles=Scoopy.del, Scoopy.del.inf
+[LibrettoffBIOS]
+memory=fdff,0004,S,"Libretto ff"
+[Librettoff.Mfg]
+LibrettoffBIOS
+[Libretto1000BIOS]
+memory=fdff,0004,S,"Libretto SS 1000"
+[Libretto1000.Mfg]
+Libretto1000BIOS
+[Libretto1010BIOS]
+memory=fdff,0004,S,"Libretto SS 1010"
+[Libretto1010.Mfg]
+Libretto1010BIOS
+[Portege3000BIOS]
+memory=fdff,0009,S,"PORTEGE3000"
+[Portege3000.Mfg]
+Portege3000BIOS
+[Portege3010BIOS]
+memory=fdff,0009,S,"PORTEGE3010"
+[Portege3010.Mfg]
+Portege3010BIOS
+[Portege3020BIOS]
+memory=fdff,0009,S,"PORTEGE3020"
+[Portege3020.Mfg]
+Portege3020BIOS
+[Portege6000BIOS]
+memory=fdff,0009,S,"PORTEGE6000"
+[Portege6000.Mfg]
+Portege6000BIOS
+[Satellite2510BIOS]
+memory=fdff,0007,S,"Satellite2510"
+[Satellite2510.Mfg]
+Satellite2510BIOS
+[Satellite2520BIOS]
+memory=fdff,0007,S,"Satellite2520"
+[Satellite2520.Mfg]
+Satellite2520BIOS
+[Satellite2530BIOS]
+memory=fdff,0007,S,"Satellite2530"
+[Satellite2530.Mfg]
+Satellite2530BIOS
+[Satellite2540BIOS]
+memory=fdff,0007,S,"Satellite2540"
+[Satellite2540.Mfg]
+Satellite2540BIOS
+[ToshPwrRem.Reg]
+HKLM,"%KEY_RUN%",PowerTray
+HKLM,"%KEY_CURVER%\Controls Folder\Power"
+[ToshPwrRem.Ini]
+system.ini,386Enh,"device=pwrsave.vxd"
+[ToshPowerRemove]
+DelReg     = ToshPwrRem.Reg
+UpdateInis = ToshPwrRem.Ini
+[MachineSpecificCleanup]
+Toshiba740C.Mfg,Toshiba740C
+Librettoff.Mfg,ScoopyRemove
+Libretto1000.Mfg,ToshPowerRemove
+Libretto1010.Mfg,ToshPowerRemove
+Portege3000.Mfg,ToshPowerRemove
+Portege3010.Mfg,ToshPowerRemove
+Portege3020.Mfg,ToshPowerRemove
+Portege6000.Mfg,ToshPowerRemove
+Satellite2510.Mfg,ToshPowerRemove
+Satellite2520.Mfg,ToshPowerRemove
+Satellite2530.Mfg,ToshPowerRemove
+Satellite2540.Mfg,ToshPowerRemove
+[RemoveHighPoint]
+Delfiles = HighPoint.IOS, HighPoint.INF, HighPoint.OTHER
+[HighPoint.IOS]
+hpt366.mpd
+hptpwr.vxd
+[HighPoint.INF]
+hpt366.inf
+[HighPoint.OTHER]
+highpo~1.inf
+[DriverSpecificCleanup]
+12,,hpt366.mpd,productversion,"Revision 1.11 ",RemoveHighPoint
+[CleanupUserProfiles]
+applic~1\micros~1\welcome\welcome.dat         
+applic~1\micros~1\welcome\weldata.exe        
+applic~1\micros~1\welcome\welcom98.wav       
+applic~1\micros~1\welcome\default.wbm       
+applic~1\micros~1\welcome\icw.wbm       
+applic~1\micros~1\welcome\logo.wbm       
+applic~1\micros~1\welcome\ms.wbm       
+applic~1\micros~1\welcome\regwiz.wbm       
+applic~1\micros~1\welcome\tour.wbm       
+applic~1\micros~1\welcome\tuneup.wbm       
+applic~1\micros~1\welcome\win.wbm   
+applic~1\micros~1\welcome,1
+startm~1\programs\access~1\system~1\welcom~1.lnk    
+[MouseWare]
+DelReg=MouseWare.Delreg
+DelFiles=MouseWare.INF
+UpdateInis=MouseWare.INI
+[MouseWare.INF]
+lmouse.inf
+[MouseWare.INI]
+system.ini,boot,"mouse.drv=*"
+system.ini,boot.description, "mouse.drv=*"
+system.ini,386Enh,"mouse=*","mouse=*vmouse,msmouse.vxd"
+[MouseWare.Delreg]
+HKLM,"Enum\ACPI\*PNP0F13"
+HKLM,"Enum\Bios\*PNP0F13"
+HKLM,"Enum\SERENUM\LGI8048"
+HKLM,"Enum\USB\VID_046D&PID_C001"
+HKLM,"Enum\USB\VID_046D&PID_C002"
+HKLM,"Enum\USB\VID_046D&PID_C003"
+HKLM,"Enum\HID\VID_046D&PID_C001"
+HKLM,"Enum\HID\VID_046D&PID_C002"
+HKLM,"Enum\HID\VID_046D&PID_C003"
+HKLM,"%KEY_RUN%","EM_EXEC"
+[CheckForBadApps]
+HKLM,"Enum\PCI\VEN_8086&DEV_2425&SUBSYS_80A71033&REV_01"
+HKLM,"Enum\PCI\VEN_8086&DEV_2415&SUBSYS_80D91033&REV_01"
+HKLM,"Software\Logitech\MouseWare\CurrentVersion\Setup","ProductID","9.00 ", MouseWare
+HKLM,"Software\Logitech\MouseWare\CurrentVersion\Setup","ProductID","MW.810", MouseWare
+HKLM,"Software\Logitech\MouseWare\CurrentVersion\Setup","ProductID","MW.820", MouseWare
+HKLM,"Software\Logitech\MouseWare\CurrentVersion\Setup","ProductID","MW.821", MouseWare
+[DisableDevices]
+HKLM,"ENUM\ROOT\IBMBAY2\0000"
+HKLM,"ENUM\MF\CHILD0000\PCI&VEN_125D&DEV_1988&SUBSYS_B2070E11&REV_10&BUS_00&DEV_0D&FUNC_00"
+HKLM,"ENUM\MF\CHILD0000\PCI&VEN_125D&DEV_1988&SUBSYS_B2070E11&REV_12&BUS_00&DEV_0D&FUNC_00"
+HKLM,"Enum\ISAPNP\CSC0225_DEV0000\FFFFFFFF"
+HKLM,"Enum\PCI\VEN_12EB&DEV_0003&SUBSYS_000312EB&REV_02\18F000"
+HKLM,"ENUM\PCI\VEN_125D&DEV_1978&SUBSYS_00AA1028&REV_10\BUS_00&DEV_08&FUNC_00"
+[KnownBlockApps]
+HKLM,%SOLOMONAV%,"Version",7.70,7.70,%NOINSTALL%
+HKLM,%KEY_SELECT%,"HomeDir",,,%SelectMsg%
+HKLM,%KEY_BLACKICE%,"Version",1.8.6.8,2.0.23,%BlackIceMsg%
+HKLM,%KEY_NORTONIS%,"DisplayVersion",1.0.0.0,1.0.0.0,%NortonISMsg%
+HKLM,%KEY_ACCESS_MNGR%\1.2,,,,%AccsMngrMSG%
+HKLM,%KEY_ACCESS_MNGR%\1.00,,,,%AccsMngrMSG%
+HKLM,%KEY_ENTERNET%\1.300,,,,%EnterNetMSG%
+HKLM,%KEY_ENTERNET%\1.34,,,,%EnterNetMSG%
+HKLM,%KEY_WINPOET%,"BuildInfo",19990526,20000407,%WinpoetMSG%
+[ToshibaBIOS]
+memory=f000,e010,S,"TOSHIBA"
+search=f000,0,ffff,S,"RSD PTR"
+[ToshibaMfg]
+ToshibaBIOS
+[KnownBlockDrivers]
+11,,ltmodem.vxd,ToshibaMfg,1.16.0.0,1.16.0.0,%ToshibaMsg1%
+11,,ltmodem.vxd,ToshibaMfg,2.16.0.0,2.16.0.0,%ToshibaMsg1%
+11,,spower.drv,ToshibaMfg,,,%ToshibaMsg2%
+10,MWW32\MODEM,MWWTT32.DLL,,0,2.60.35.0,%MWaveMsg%
+11,,MWWTTBLW.DLL,,,,%MWaveMsg%
+11,,sea_gull.exe,,,,%BestDefense%
+12,,safeboot.vxd,,,,%StopLight%
+11,,nt1003.sys,,0,4.0.1381.1,%BelkinMsg%
+[CopyDuplicateFiles]
+CopyFiles = IP_MSMouse
+[IP_MSMouse]
+msmouse.old,msmouse.vxd,,1024   
+[Cfg1stBootClean]
+386max
+386load
+emm386,highscan,1
+emm386
+qemm
+qemm386
+cardxtnd
+power,,1
+vc
+es1868,,1
+ibmtpcd,,1
+egret100,,1
+cpqidecd,,1
+[Auto1stBootClean]
+vshield
+aztpnp,,1
+pcscan
+guard
+tsrscan
+ibmavsh
+scanpm
+navdx
+navboot
+esscfg,,1
+essvol,,1
+resume
+aspiif,,1
+au30dos
+asp4dos
+cwcmidi
+sbeinit
+[Reg1stBootClean]
+HKLM,%KEY_RUN%,,navapw32.exe,0
+HKLM,%KEY_RUNSERVICES%,nprotect,,0
+HKLM,%KEY_RUNSERVICES%,,nprotect.vxd,0
+HKLM,%KEY_VXD%\NAVAP,StaticVxD,navap.vxd,1
+HKLM,%KEY_VXD%\SYMEVNT,StaticVxD,symevnt.386,1
+HKLM,%KEY_RUNONCE%,,mstinit.exe,0
+HKLM,%KEY_RUNSERVICES%,,mstask.exe,0
+HKLM,%KEY_RUNSERVICES%,,ssdpsrv.exe,0
+HKLM,%KEY_RUN%,,vshwin32.exe,0
+HKLM,%KEY_RUNSERVICES%,,vshwin32.exe,0
+HKLM,%KEY_RUN%,,webscanx.exe,0
+HKLM,%KEY_RUNSERVICES%,,webscanx.exe,0
+HKLM,%KEY_RUN%,,vsstat.exe,0
+HKLM,%KEY_RUNSERVICES%,,vsstat.exe,0
+HKLM,%KEY_RUN%,,vsecomr.exe,0
+HKLM,%KEY_RUNSERVICES%,,vsecomr.exe,0
+HKCU,AppEvents\Schemes\Apps\.Default\Close\.Current,,,0
+HKCU,AppEvents\Schemes\Apps\.Default\Open\.Current,,,0
+HKCU,AppEvents\Schemes\Apps\.Default\SystemExit\.Current,,,0
+HKCU,AppEvents\Schemes\Apps\.Default\SystemStart\.Current,,,0
+HKU,.Default\AppEvents\Schemes\Apps\.Default\Close\.Current,,,0
+HKU,.Default\AppEvents\Schemes\Apps\.Default\Open\.Current,,,0
+HKU,.Default\AppEvents\Schemes\Apps\.Default\SystemExit\.Current,,,0
+HKU,.Default\AppEvents\Schemes\Apps\.Default\SystemStart\.Current,,,0
+HKLM,%KEY_VXD%\APVXD,StaticVxD,,0
+HKLM,%KEY_VXD%\WinGuard,StaticVxD,,1
+HKLM,%KEY_RUN%,,tbload32.exe,0
+HKLM,%KEY_RUN%,,apvxdwin.exe,0
+HKLM,%KEY_RUNSERVICES%,,apvxdwin.exe,0
+HKLM,%KEY_RUNSERVICES%,,wgfe.exe,0
+HKLM,%KEY_RUNSERVICES%,,thotkey,0
+HKLM,%KEY_RUNSERVICES%,Winguard,,0
+HKLM,%KEY_RUN%,,dvp95.exe,0
+HKLM,%KEY_RUN%,,isrv95.exe,0
+HKLM,%KEY_RUN%,,realmon.exe,0
+HKLM,%KEY_RUN%,,virusafe,0
+HKLM,%KEY_RUN%,,msphone.exe,0
+HKLM,%KEY_RUNSERVICES%,,msphone.exe,0
+HKLM,%KEY_RUN%,,jogserv.exe,0
+HKLM,%KEY_RUN%,,hkserv.exe,0
+HKLM,%KEY_RUN%,,dmistart,0
+HKLM,%KEY_RUNSERVICES%,,dmistart,0
+HKLM,%KEY_RUNSERVICES%,,csinject,0
+HKLM,System\CurrentControlSet\control\MPRServices\CompaqAutoLogon,DllName,,1
+HKLM,System\CurrentControlSet\control\MPRServices\CompaqAutoLogon,EntryPoint,,1
+HKLM,%KEY_VXD%\RP32VXD,StaticVxD,rp32.vxd,0
+HKLM,%KEY_RUNSERVICES%,,rp32m.exe,0
+HKLM,%KEY_RUNSERVICES%,,cpqdmi.exe,0
+HKLM,%KEY_RUNSERVICES%,"wavetop receiver1",wtrctrl.exe,0
+HKLM,%KEY_RUNSERVICES%,"wavetop upload manager",waveum.exe,0
+HKLM,%KEY_RUN%,"wavetop receiver2",logicon.exe,0
+HKLM,%KEY_RUNSERVICES%,,StateMgr.exe,0
+HKLM,%KEY_RUNONCE%,,rstrui.exe,0
+HKCU,%KEY_SWPUBLISHING%,,State,0
+HKLM,%KEY_RUNSERVICES%,,iomon98.exe,0
+HKLM,%KEY_VXD%\ZVSwitch,,,0
+HKLM,%KEY_RUNSERVICES%,,vsmon.exe,0 
+HKLM,%KEY_VXD%\wsdrv,start,,0
+HKLM,%KEY_VXD%\wsdrv,StaticVxD,wsdrv.vxd,0
+HKLM,%KEY_RUNSERVICES%,,saservice.exe,0
+HKLM,%KEY_RUNSERVICES%,,MSDTC,0
+HKLM,%KEY_RUNSERVICES%,,awhost32.exe,0
+[BackupRegKeys]
+HKLM,"%KEY_KBD%\00000804","Layout File",,0
+HKLM,"%KEY_KBD%\00000804","AIMMFlags",,0
+HKLM,"%KEY_KBD%\00000404","Layout File",,0
+HKLM,"%KEY_KBD%\00000404","AIMMFlags",,0
+HKLM,"%KEY_KBD%\00000411","Layout File",,0
+HKLM,"%KEY_KBD%\00000411","AIMMFlags",,0
+HKLM,"%KEY_KBD%\00000412","Layout File",,0
+HKLM,"%KEY_KBD%\00000412","AIMMFlags",,0
+[CfgCleanKeep]
+country
+drivparm
+keyb
+menucolor
+menudefault
+menuitem
+numlock
+power
+set
+submenu
+switches
+DBLSPACE.SYS
+DBLSPACE.BIN
+DRVSPACE.SYS
+DRIVER.SYS
+asp.sys
+csp.sys
+MTMCDAE.SYS
+STACKER.COM
+SSWAP.COM
+aspi4dos.sys    
+aspi7dos.sys
+aspiedos.sys
+aspi2dos.sys
+int13fcam.sys
+aspidisk.sys
+aspifcam.sys
+fddevice.sys
+dcam1800.exe
+dcam950.exe
+dcam7ex.exe
+fdbios.sys
+slcd.sys
+pcds.sys
+dptddl.sys
+btdosm.sys
+btmdisk.sys
+aspimgr.sys
+uspi14.sys
+uspi24.sys
+ultrarem.sys
+rcd.sys
+dosoad.sys
+aspipc2.sys
+aspipc4.sys
+aspipc8.sys
+aspipc8p.sys
+aspippa3.sys
+ma100.sys
+ma120.sys
+ma130.sys
+ma13b.sys
+ma160.sys
+ma200.sys
+ma338.sys
+ma348.sys
+ma358.sys
+mamv1.sys
+tscsi.sys
+casmgr.exe
+faxpop.exe
+ibmcdrom.sys
+mtmcde.sys      
+tslcdr.sys      
+ultracd.sys     
+power.exe       
+cuni_asp.sys    
+aspils_d.sys    
+[AutoCleanKeep]
+set
+PATH
+net
+REM
+netstart
+echo
+Chcp
+keyb
+Mode
+Nlsfunc
+Prompt
+chkdsk
+ScanDisk
+sb16set
+sbconfig
+sbp-set
+STACKER.COM
+SSWAP.COM
+power.exe       
+[GenInstallEBD]
+CopyFiles=EBD_CopyFiles
+[GenInstallEBD2]
+CopyFiles=EBD_CopyFiles2
+[GenInstallMSCDEXEBD]
+CopyFiles=EBD_MSCDEX
+[EBD_CopyFiles]
+io.sys,winboot.ebd,,2
+autoexec.bat,autoexec.ebd,,2
+config.sys,config.ebd,,2
+setramd.bat,setramd.ebd,,2
+readme.txt,readme.ebd,,2
+findramd.exe,,,2
+fixit.bat,fixit.ebd,,2
+ramdrive.sys,ramdrive.ebd,,2
+aspi4dos.sys,,,2
+btcdrom.sys,,,2
+aspicd.sys,,,2
+btdosm.sys,,,2
+aspi2dos.sys,,,2
+aspi8dos.sys,,,2
+aspi8u2.sys,,,2
+flashpt.sys,,,2
+extract.exe,extract.ebd,,2
+fdisk.exe,,,2
+command.com,command.ebd,,2
+himem.sys,himem.ebd,,2
+oakcdrom.sys,,,2
+ebdundo.exe,,,2
+checksr.bat,,,2
+hibinv.exe,,,2
+[EBD_CopyFiles2]
+ebd.cab,,,2  
+[EBD_MSCDEX]
+mscdex.exe,,,2
+[BadCfgFiles]
+"SSTOR.SYS"   , "03/01/91", %IDS_ERR_SPEEDSTOR%
+"DMDRVR.BIN"  , "03/01/91", %IDS_ERR_DMDRVER%
+"FIXT_DRV.SYS", "00/00/00", %IDS_ERR_VFEATURE%
+[BadAutoexecCmd]
+"DELWATCH"    , "00/00/00", %IDS_ERR_DELWATCH%
+[NonMSDOSCfgSys]
+chain
+gosub
+hibuffers
+hidevice
+hidos
+hiinstall
+history
+return
+switch
+timeout
+BASEDEV
+DEVINFO
+DISKCACHE
+IFS
+IOPL
+LIBPATH
+MAXWAIT
+MEMMAN
+PRINTMONBUFSIZE
+PRIORITY_DISK_IO
+PROTECTONLY
+PROTSHELL
+SWAPPATH
+THREADS
+[NonMSDOSAutoBat]
+gosub
+hiload
+return
+switch
+[DriveProviders]
+aspidisk.sys
+aspi4dos.sys
+atdoshc.sys
+atdosxl.sys
+aspipc16.sys            
+dmdrvr.bin              
+fddevice.sys            
+scsidrvr.sys            
+sstordrv.sys            
+stachigh.sys            
+stacker.com             
+xtradrv.sys             
+[strings]
+IDS_ERR_SPEEDSTOR = "SpeedStor Partitions"
+IDS_ERR_DMDRVER   = "DiskManager Partitions"
+IDS_ERR_VFEATURE  = "Vfeature Deluxe"
+IDS_ERR_DELWATCH  = "Delwatch and Delpurge"
+KEY_CURVER        = "Software\Microsoft\Windows\CurrentVersion"
+KEY_RUN           = "Software\Microsoft\Windows\CurrentVersion\Run"
+KEY_RUNONCE       = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+KEY_RUNSERVICES   = "Software\Microsoft\Windows\CurrentVersion\RunServices"
+KEY_VXD           = "System\CurrentControlSet\Services\VxD"
+KEY_SWPUBLISHING  = "Software\Microsoft\Windows\CurrentVersion\WinTrust\Trust Providers\Software Publishing"
+KEY_KBD           = "System\CurrentControlSet\Control\keyboard layouts"
+KEY_SELECT        = "Software\Quarterdeck\Select-It\1.0"
+KEY_BLACKICE	  = "Software\Network ICE\BlackICE"
+KEY_NORTONIS	  = "Software\Microsoft\Windows\CurrentVersion\Uninstall\{E16453A0-3AED-11D3-AF47-00600811C705}"
+KEY_ACCESS_MNGR   = "Software\Bell Sympatico\Access Manager"
+KEY_ENTERNET      = "Software\NTS\EnterNet 300"
+KEY_WINPOET       = "Software\iVasion\WinPPPoverEthernet"
+ToshibaMsg1 = "This computer’s modem driver is not compatible with Windows Millennium. For information on upgrading the driver, see the Hardware Notes section in SETUP.TXT. This file is in the Win9x folder on the Windows Millennium CD."
+ToshibaMsg2 = "Toshiba Windows 95 Utilities is not compatible with Windows Millennium. To uninstall this service, refer to the Hardware Notes section in SETUP.TXT. This file is in the Win9x folder on your Windows Millennium CD."
+MWaveMsg   = "The modem driver isn't compatible with Windows Me. For information about updating your driver, see the Update.TXT file in the Drivers\Modem\IBM folder on the Windows Millennium Edition CD-ROM. Once you have upgraded your modem, you can continue Setup."
+SOLOMONAV  = "SOFTWARE\Dr Solomon's Software\Anti-Virus"
+NOINSTALL  = "You are attempting to run setup with a version of Dr. Solomon's Anti-Virus installed that is incompatible with this version of Windows. You will need to upgrade to version 7.71 or later, or uninstall this software before continuing."
+BestDefense= "Setup has detected that SOS-Best Defense is running on your machine. Please uninstall SOS-Best Defense using Add/Remove programs in Control Panel and then install Windows Millennium Edition."
+StopLight  = "Setup has detected that StopLight 95 is running on your machine. Please uninstall StopLight 95 using Add/Remove programs in Control Panel and then install Windows Millennium Edition."
+SelectMsg  = "Setup has detected Select-It running on your machine. Select-It has known compatibility issues with Windows Me. It is recommended that you uninstall Select-It by using Add/Remove programs in the Control Panel before upgrading to Windows Me."
+BlackIceMsg ="The version of BlackICE Defender detected on your computer must be uninstalled prior to migration to Windows Millennium. You may re-install BlackICE after your migration is complete."
+NortonISMsg ="Setup has detected that Norton Internet Security is running on your machine. Please uninstall Norton Internet Security using Add/Remove programs in Control Panel and then install Windows Millennium Edition."
+BelkinMsg   ="The driver NT1003.SYS is not compatible with Windows Me. You must connect to http://www.nogatech.com/vfw/vfwupdate.htm to get the updated driver. After you have updated your driver, you can continue setup or read Hardware.txt on the Windows Me CD."
+AccsMngrMSG ="Setup has determined that the version of Access Manager has known compatibility issue when installed on Windows Me. It is recommended that you contact your ISP for compatible versions before upgrading to Windows Me."
+EnterNetMSG ="Setup has determined that the version of Enternet 300 has known compatibility issue when installed on Windows Me. It is recommended that you contact your ISP for compatible versions before upgrading to Windows Me."
+WinpoetMSG  ="Setup has determined that the version of WinPoET installed on your computer has known compatibility issues on Windows Me. Before upgrading, It is recommended that you contact your ISP about obtaining an upgrade to the latest version of WinPoET."
+[PnpCleanup]
+DelReg = PnpCleanup.DelReg
+DelFiles=PNPCleanup.files
+[PNPCleanup.files]
+eisa.inf
+mca.inf
+[PnpCleanup.DelReg]
+HKLM,Config
+HKLM,Enum
+HKLM,Hardware
+HKLM,System\CurrentControlSet\Control\FileSystem
+HKLM,System\CurrentControlSet\Control\IDConfigDB
+HKLM,System\CurrentControlSet\Control\Keyboard Layouts
+HKLM,System\CurrentControlSet\Control\MediaProperties
+HKLM,System\CurrentControlSet\Control\MediaResources
+HKLM,System\CurrentControlSet\Control\NetworkProvider
+HKLM,System\CurrentControlSet\Control\Nls
+HKLM,System\CurrentControlSet\Control\PerfStats
+HKLM,System\CurrentControlSet\Control\SessionManager
+HKLM,System\CurrentControlSet\Control\Update
+HKLM,System\CurrentControlSet\Services
+[InstalledFilesCleanup]
+DelReg = InstalledFiles.DelReg
+[InstalledFiles.DelReg]
+HKLM,System\CurrentControlSet\Control\InstalledFiles
+[Cleanup.DelReg]
+[SBSIntlCfgSys]
+CopyFiles = SBSCfgSysCopy
+UpdateCfgSys=SBSDummy
+[SBSCfgSysCopy]
+Country.sys
+Display.sys
+[SBSIntlAutoMode]
+CopyFiles = SBSAutoModeCopy
+UpdateAutoBat=SBSDummy
+[SBSAutoModeCopy]
+mode.com
+[SBSIntlAutoKeyb]
+CopyFiles = SBSAutoKeybCopy
+UpdateAutoBat=SBSDummy
+[SBSAutoKeybCopy]
+keyb.sys
+[RestoreBoot]
+DelFiles = RBDelBoot
+CopyFiles = RBCopyBoot, RBCopyCommand, CopyOPKFiles
+AddReg  = RBAddReg, RestoreBoot.Done
+[CopyOPKFiles]
+regenv32.exe
+[RBDelBoot]
+winboot.sys
+winboot.lf
+command.com
+[RBCopyBoot]
+command.com
+io.sys,winboot.sys
+[RBCopyCommand]
+command.com, command.ebd
+[RBAddReg]
+HKLM,Software\Microsoft\Windows\CurrentVersion\RenameFiles\iosys,,,%30%
+HKLM,Software\Microsoft\Windows\CurrentVersion\RenameFiles\iosys,io.sys,,"io.sys,7"
+HKLM,Software\Microsoft\Windows\CurrentVersion\RenameFiles\commandcom,,,%30%
+HKLM,Software\Microsoft\Windows\CurrentVersion\RenameFiles\commandcom,command.com,,"command.com,7"
+[RestoreBoot.Done]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Setup",RestoreBoot,,"1"
+[OPKCleanUp]
+DelReg = Del.RestoreBoot
+Delfiles = DelOPKFiles, DelLFNBKFile
+[DelOPKFiles]
+afc.txt
+oemlcns.txt
+preptool.exe
+lfnbk.exe
+[DelLFNBKFile]
+lfnbk.dat
+[Del.RestoreBoot]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Setup",RestoreBoot
+HKLM,"System\CurrentControlSet\Services\VxD\VxDMon",OOBEInProgress
+HKLM,"Software\Microsoft\Windows\CurrentVersion",OOBEInProgress
+[SBSDummy]

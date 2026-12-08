@@ -1,0 +1,163 @@
+[Version]
+Signature="$CHICAGO$"
+Class=MEDIA
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+provider=%MSFT%
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+DriverVer=06/08/2000
+[Manufacturer]
+%NMGCMfgName%=NM6Audio
+[ControlFlags]
+ExcludeFromSelect = *
+[NM6Audio]
+%*WDM_NM6.DeviceDesc%=WDM_NM6, PCI\VEN_10C8&DEV_8006
+%*WDM_NM6.DeviceDesc%=WDM_NM6, PCI\VEN_10C8&DEV_8016
+%*WDM_NM6.DeviceDesc%=WDM_NM6, PCI\VEN_10C8&DEV_8006&SUBSYS_008B1028
+%*WDM_NM6.DeviceDesc%=WDM_NM6, PCI\VEN_10C8&DEV_8006&SUBSYS_00911028
+[DestinationDirs]
+NM6Audio.CopyList   = 10,system32\drivers 
+[PreCopySection]
+HKR,,NoSetupUI,,1
+[WDM_NM6]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+CopyFiles=NM6Audio.CopyList
+AddReg=WDM_NM6.AddReg, WDM_NM6_GUID.AddReg
+KnownFiles = NEO.KnownFiles
+DriverVer=06/08/2000
+[WDM_NM6.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,WDM_NM6.Interface.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,WDM_NM6.Interface.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,WDM_NM6.Interface.Wave
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Topology%,WDM_NM6.Interface.Topology
+[WDM_NM6.Interface.Wave]
+AddReg=WDM_NM6.Interface.Wave.AddReg
+[WDM_NM6.Interface.Wave.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%WDM_NM6.Wave.szPname%
+[WDM_NM6.Interface.Topology]
+AddReg=WDM_NM6.Interface.Topo.AddReg
+[WDM_NM6.Interface.Topo.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%WDM_NM6.Topology.szPname%
+[WDM_NM6.AddReg]
+HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
+HKR,,Driver,,NM6WDM.SYS
+HKR,,NTMPDriver,,"NM6WDM.sys,sbemul.sys"
+HKR,Drivers,SubClasses,,"wave,midi,mixer"
+HKR,Drivers\wave\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv, Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\aux\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\wave\wdmaud.drv, Description,,%*WDM_NM6.DeviceDesc%
+HKR,Drivers\midi\wdmaud.drv, Description,,%WDM_SWSYNTH%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%*WDM_NM6.DeviceDesc%
+HKR,Drivers\aux\wdmaud.drv,Description,,%*WDM_NM6.DeviceDesc%
+[WDM_NM6_GUID.AddReg]
+HKLM,%MediaCategories%\%NM6GUID.Pcbeep%,Name,,%NM6Pin.Pcbeep%
+HKLM,%MediaCategories%\%NM6GUID.Pcbeep%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.Phone%,Name,,%NM6Pin.Phone%
+HKLM,%MediaCategories%\%NM6GUID.Phone%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.Mic1%,Name,,%NM6Pin.Mic1%
+HKLM,%MediaCategories%\%NM6GUID.Mic1%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.Mic2%,Name,,%NM6Pin.Mic2%
+HKLM,%MediaCategories%\%NM6GUID.Mic2%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.LineIn%,Name,,%NM6Pin.LineIn%
+HKLM,%MediaCategories%\%NM6GUID.LineIn%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.Video%,Name,,%NM6Pin.Video%
+HKLM,%MediaCategories%\%NM6GUID.Video%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.Aux%,Name,,%NM6Pin.Aux%
+HKLM,%MediaCategories%\%NM6GUID.Aux%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.LineOut%,Name,,%NM6Pin.LineOut%
+HKLM,%MediaCategories%\%NM6GUID.LineOut%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.HPOut%,Name,,%NM6Pin.HPOut%
+HKLM,%MediaCategories%\%NM6GUID.HPOut%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.MonoOut%,Name,,%NM6Pin.MonoOut%
+HKLM,%MediaCategories%\%NM6GUID.MonoOut%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.I2S%,Name,,%NM6Pin.I2S%
+HKLM,%MediaCategories%\%NM6GUID.I2S%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.SPDIF%,Name,,%NM6Pin.SPDIF%
+HKLM,%MediaCategories%\%NM6GUID.SPDIF%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.DockMic%,Name,,%NM6Pin.DockMic%
+HKLM,%MediaCategories%\%NM6GUID.DockMic%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.DockLine%,Name,,%NM6Pin.DockLine%
+HKLM,%MediaCategories%\%NM6GUID.DockLine%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.DockCD%,Name,,%NM6Pin.DockCD%
+HKLM,%MediaCategories%\%NM6GUID.DockCD%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.DockAux%,Name,,%NM6Pin.DockAux%
+HKLM,%MediaCategories%\%NM6GUID.DockAux%,Display,1,00,00,00,00
+HKLM,%MediaCategories%\%NM6GUID.UseDKSPKER%,Name,,%NM6Node.UseDKSPKER%
+HKLM,%MediaCategories%\%NM6GUID.UseDKSPKER%,Display,1,00,00,00,00
+[NM6Audio.CopyList]
+nm6wdm.sys
+[NEO.KnownFiles]
+nmaudiod.drv = force
+nmaudiov.vxd = force
+[WDM_NM6.NTX86]
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+CopyFiles=NM6Audio.CopyList
+AddReg=WDM_NM6.AddReg, WDM_NM6_GUID.AddReg
+DriverVer=06/08/2000
+[WDM_NM6.NTX86.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,WDM_NM6.Interface.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,WDM_NM6.Interface.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,WDM_NM6.Interface.Wave
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Topology%,WDM_NM6.Interface.Topology
+[WDM_NM6.NTX86.Services]
+AddService = wdm_nm6,    0x00000002, wdm_nm6_Service_Inst
+[wdm_nm6_Service_Inst]
+DisplayName    = %wdm_nm6.SvcDesc%
+ServiceType    = 1                  
+StartType      = 3                  
+ErrorControl   = 1                  
+ServiceBinary  = %10%\system32\drivers\nm6wdm.sys
+[Strings]
+MSFT="Microsoft"
+NMGCMfgName="NeoMagic Corporation"
+*WDM_NM6.DeviceDesc="NeoMagic MagicMedia 256 + AC97 Driver (WDM)"
+WDM_NM6.Wave.szPname="NeoMagic Audio (WDM)"
+WDM_NM6.Topology.szPname="NeoMagic Mixer (WDM)"
+NM6GUID.Pcbeep    = "{BDC05F40-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.Phone     = "{BDC05F41-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.Mic1      = "{BDC05F42-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.Mic2      = "{BDC05F43-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.LineIn    = "{BDC05F44-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.Video     = "{BDC05F45-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.Aux       = "{BDC05F46-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.LineOut   = "{BDC05F47-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.HPOut     = "{BDC05F48-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.MonoOut   = "{BDC05F49-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.I2S       = "{BDC05F4A-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.SPDIF     = "{BDC05F4B-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.DockMic   = "{BDC05F4C-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.DockLine  = "{BDC05F4D-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.DockCD    = "{BDC05F4E-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.DockAux   = "{BDC05F4F-A91A-11D1-84AF-00A024947B4F}"
+NM6GUID.UseDKSPKER= "{BDC05F50-A91A-11D1-84AF-00A024947B4F}"
+NM6Pin.Pcbeep     = "PCBeep"
+NM6Pin.Phone      = "Phone"
+NM6Pin.Mic1       = "Microphone"
+NM6Pin.Mic2       = "Mic2"
+NM6Pin.LineIn     = "Line In"
+NM6Pin.Video      = "Video In"
+NM6Pin.Aux        = "ZV Audio"
+NM6Pin.LineOut    = "Master Volume"
+NM6Pin.HPOut      = "Line Out"
+NM6Pin.MonoOut    = "Mono Out"
+NM6Pin.I2S        = "I2S"
+NM6Pin.SPDIF      = "SPDIF"
+NM6Pin.DockMic    = "Dock Mic"
+NM6Pin.DockLine   = "Dock Line"
+NM6Pin.DockCD     = "Dock CD"
+NM6Pin.DockAux    = "Dock Aux"
+NM6Node.UseDKSPKER= "Enable Dock Speaker"
+MediaCategories="SYSTEM\CurrentControlSet\Control\MediaCategories"
+WDM_SWSYNTH="Microsoft SWSynth (WDM)"
+Proxy.CLSID="{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+KSCATEGORY_AUDIO="{6994AD04-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_RENDER="{65E8773E-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_CAPTURE="{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSNAME_Wave="Wave"
+KSNAME_Topology="Topology"
+wdm_nm6.SvcDesc = "NeoMagic MagicMedia 256 + AC97 Driver (WDM)"

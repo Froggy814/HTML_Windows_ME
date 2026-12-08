@@ -1,0 +1,378 @@
+[version]
+Signature   = "$Windows NT$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %Msft%
+LayoutFile  = layout.inf
+DriverVer=03/29/2000, 4.1.67.0
+[Manufacturer]
+%Intel%     = Intel
+%ATI%       = ATI
+%HPTX%      = HPTX
+%IBM%       = IBM
+%Microdyne% = Microdyne
+%NEC%       = NEC
+%Samsung%   = Samsung
+[ControlFlags]
+ExcludeFromSelect = PCI\VEN_8086&DEV_1229&REV_01, \
+                    PCI\VEN_8086&DEV_1229&REV_02, \
+                    PCI\VEN_8086&DEV_1229&REV_04, \
+                    PCI\VEN_8086&DEV_1229&REV_05, \
+                    PCI\VEN_8086&DEV_1229&REV_08, \
+                    PCI\VEN_1259&DEV_2560&REV_01, \
+                    PCI\VEN_103C&DEV_1200&REV_01, \
+                    PCI\VEN_1014&DEV_005C&REV_01, \
+                    PCI\VEN_1266&DEV_0001&REV_01, \
+                    PCI\VEN_10C3&DEV_1100&REV_01, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_00018086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_00028086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_00038086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_00048086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_00058086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_00068086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_00078086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_00088086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_00098086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_000A8086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_000B8086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_000C8086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_000D8086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_000E8086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_00108086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_00118086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_00128086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_00138086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_10098086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_80261033, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_100C8086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_10128086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_10138086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_10F08086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_200D8086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_200E8086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_30008086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_30018086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_30010E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_30028086, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_30020E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_30030E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_30040E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_30050E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_30060E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_30070E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_25601259, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_25611259, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_1200103C, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_10C0103C, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_10C3103C, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_10CA103C, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_10CB103C, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_005C1014, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_105C1014, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_305C1014, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_405C1014, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_00011266, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_110010C3, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_80001033, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_80161033, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_801F1033
+[Intel]
+%PCIE100B.DeviceDesc%      = E100B.ndi,     PCI\VEN_8086&DEV_1229&REV_01          
+%PCIE100B2.DeviceDesc%     = E100B.ndi,     PCI\VEN_8086&DEV_1229&REV_02          
+%PCIE100B2.DeviceDesc%     = D101.ndi,      PCI\VEN_8086&DEV_1229&REV_04          
+%PCIE100B2.DeviceDesc%     = D101.ndi,      PCI\VEN_8086&DEV_1229&REV_05          
+%PCIE100B2.DeviceDesc%     = D101.ndi,      PCI\VEN_8086&DEV_1229&REV_08          
+%PCIE100BTX.DeviceDesc%    = E100B.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_00018086 
+%PCIE100BT4.DeviceDesc%    = E100B.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_00028086 
+%PCIE10PPCI.DeviceDesc%    = E10P.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_00038086 
+%PCIE100RWU.DeviceDesc%    = E100B.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_00048086 
+%I557IFE.DeviceDesc%       = E100B.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_00058086 
+%I557IFEWFM.DeviceDesc%    = E100B.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_00068086 
+%I558IFE.DeviceDesc%       = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_00078086 
+%I558IFEWFM.DeviceDesc%    = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_00088086 
+%PCIE100PLUS.DeviceDesc%   = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_00098086 
+%PCIE100MAN.DeviceDesc%    = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_000A8086 
+%PCIE100PLUS.DeviceDesc%   = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_000B8086 
+%PCIE100MAN.DeviceDesc%    = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_000C8086 
+%PCIE100AOL.DeviceDesc%    = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_000D8086 
+%PCIE100MANAOL.DeviceDesc% = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_000E8086 
+%PCIE100S.DeviceDesc%      = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_00108086 
+%PCIE100S.DeviceDesc%      = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_00118086 
+%PCIE100SADV.DeviceDesc%   = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_00128086 
+%PCIE100SADV.DeviceDesc%   = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_00138086 
+%PCIE100SERVER.DeviceDesc% = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_10098086 
+%PCIE100SERV2.DeviceDesc%  = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_100C8086 
+%PCIE100SSVR.DeviceDesc%   = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_10128086 
+%PCIE100SSVR.DeviceDesc%   = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_10138086 
+%PCIE100DUAL.DeviceDesc%   = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_10F08086 
+%PCIE100CBLAN.DeviceDesc%  = E100B.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_200D8086 
+%PCIE100CBCOMBO.DeviceDesc%= E100B.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_200E8086 
+%I559IFE.DeviceDesc%       = D101.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_30008086 
+%I559IFEAOL.DeviceDesc%    = D101.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_30018086 
+%I559IFEAOLCPQ.DeviceDesc% = D101.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_30010E11 
+%I559IFEAOLII.DeviceDesc%  = D101.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_30028086 
+%I559IFEAOLCPQ.DeviceDesc% = D101.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_30020E11 
+%I559IFEAOLCPQ.DeviceDesc% = D101.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_30030E11 
+%I559IFEAOLCPQ.DeviceDesc% = D101.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_30040E11 
+%I559IFEAOLCPQ.DeviceDesc% = D101.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_30050E11 
+%I559IFEAOLCPQ.DeviceDesc% = D101.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_30060E11 
+%I559IFEAOLCPQ.DeviceDesc% = D101.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_30070E11 
+[ATI]
+%AT2560B.DeviceDesc%       = E100B.ndi,     PCI\VEN_1259&DEV_2560&REV_01          
+%AT2560C.DeviceDesc%       = E100B.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_25601259 
+%AT2560CFX.DeviceDesc%     = E100B.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_25611259 
+[HPTX]
+%HPTX1.DeviceDesc%         = HPTX.ndi,      PCI\VEN_103C&DEV_1200&REV_01          
+%HPTX2.DeviceDesc%         = HPTX.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_1200103C 
+%HPTX3.DeviceDesc%         = HPTX.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_10C0103C 
+%HPTX4.DeviceDesc%         = HPTX8.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_10C3103C 
+%HPTX5.DeviceDesc%         = HPTX8.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_10CA103C 
+%HPTX6.DeviceDesc%         = HPTX8.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_10CB103C 
+[IBM]
+%IBMFEB.DeviceDesc%        = IBMFE.ndi,     PCI\VEN_1014&DEV_005C&REV_01          
+%IBMFEC.DeviceDesc%        = IBMFE.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_005C1014 
+%IBMFED.DeviceDesc%        = IBMFE8.ndi,    PCI\VEN_8086&DEV_1229&SUBSYS_105C1014 
+%IBMFE3.DeviceDesc%        = IBMFE8.ndi,    PCI\VEN_8086&DEV_1229&SUBSYS_305C1014 
+%IBMFE4.DeviceDesc%        = IBMFE8.ndi,    PCI\VEN_8086&DEV_1229&SUBSYS_405C1014 
+[Microdyne]
+%ne100B.DeviceDesc%        = E100B.ndi,     PCI\VEN_1266&DEV_0001&REV_01          
+%ne100C.DeviceDesc%        = E100B.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_00011266 
+[NEC]
+%9821XB06.DeviceDesc%      = E100B.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_80001033 
+%PKUGX06.DeviceDesc%       = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_80161033 
+%PKUGX06.DeviceDesc%       = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_801F1033 
+%PKUGX06.DeviceDesc%       = D101.ndi,      PCI\VEN_8086&DEV_1229&SUBSYS_80261033 
+[Samsung]
+%F1100B.DeviceDesc%        = E100B.ndi,     PCI\VEN_10C3&DEV_1100&REV_01          
+%F1100C.DeviceDesc%        = E100B.ndi,     PCI\VEN_8086&DEV_1229&SUBSYS_110010C3 
+[E100B.ndi]
+Characteristics = 0x84 
+BusType         = 5    
+AddReg          = Speed100.reg, 82557.reg, e100b.reg
+CopyFiles       = e100b.CopyFiles
+DriverVer=03/29/2000
+[E100B.ndi.Services]
+AddService = E100B, 2, e100b.Service, common.EventLog
+[D101.ndi]
+Characteristics = 0x84 
+BusType         = 5    
+AddReg          = Speed100.reg, 82557.reg, 82558.reg, e100b.reg
+CopyFiles       = e100b.CopyFiles
+DriverVer=03/29/2000
+[D101.ndi.Services]
+AddService = E100B, 2, e100b.Service, common.EventLog
+[E10P.ndi]
+Characteristics = 0x84 
+BusType         = 5    
+AddReg          = Speed10.reg, 82557.reg, e100b.reg
+CopyFiles       = e100b.CopyFiles
+DriverVer=03/29/2000
+[E10P.ndi.Services]
+AddService = E100B, 2, e100b.Service, common.EventLog
+[HPTX.ndi]
+Characteristics = 0x84 
+BusType         = 5    
+AddReg          = Speed100.reg, 82557.reg, hp.reg
+CopyFiles       = hptx.CopyFiles
+DriverVer=03/29/2000
+[HPTX.ndi.Services]
+AddService = HPTX, 2, hptx.Service, common.EventLog
+[HPTX8.ndi]
+Characteristics = 0x84 
+BusType         = 5    
+AddReg          = Speed100.reg, 82557.reg, 82558.reg, hp.reg
+CopyFiles       = hptx.CopyFiles
+DriverVer=03/29/2000
+[HPTX8.ndi.Services]
+AddService = HPTX, 2, hptx.Service, common.EventLog
+[IBMFE.ndi]
+Characteristics = 0x84 
+BusType         = 5    
+AddReg          = Speed100.reg, 82557.reg, ibmfe.reg
+CopyFiles       = ibmfe.CopyFiles
+DriverVer=03/29/2000
+[IBMFE.ndi.Services]
+AddService = IBMFE, 2, ibmfe.Service, common.EventLog
+[IBMFE8.ndi]
+Characteristics = 0x84 
+BusType         = 5    
+AddReg          = Speed100.reg, 82557.reg, 82558.reg, ibmfe.reg
+CopyFiles       = ibmfe.CopyFiles
+DriverVer=03/29/2000
+[IBMFE8.ndi.Services]
+AddService = IBMFE, 2, ibmfe.Service, common.EventLog
+[Speed10.reg]
+HKR, Ndi\params\SpeedDuplex,       ParamDesc,  0, %SpeedDuplex%
+HKR, Ndi\params\SpeedDuplex,       default,    0, "1"
+HKR, Ndi\params\SpeedDuplex,       type,       0, "enum"
+HKR, Ndi\params\SpeedDuplex\enum,  "1",        0, %10Mb-Half-Duplex%
+HKR, Ndi\params\SpeedDuplex\enum,  "2",        0, %10Mb-Full-Duplex%
+[Speed100.reg]
+HKR, Ndi\params\SpeedDuplex,       ParamDesc,  0, %SpeedDuplex%
+HKR, Ndi\params\SpeedDuplex,       default,    0, "0"
+HKR, Ndi\params\SpeedDuplex,       type,       0, "enum"
+HKR, Ndi\params\SpeedDuplex\enum,  "0",        0, %AutoDetect%
+HKR, Ndi\params\SpeedDuplex\enum,  "1",        0, %10Mb-Half-Duplex%
+HKR, Ndi\params\SpeedDuplex\enum,  "2",        0, %10Mb-Full-Duplex%
+HKR, Ndi\params\SpeedDuplex\enum,  "3",        0, %100Mb-Half-Duplex%
+HKR, Ndi\params\SpeedDuplex\enum,  "4",        0, %100Mb-Full-Duplex%
+[82557.reg]
+HKR, Ndi\params\NumRfd,                ParamDesc,  0, %NumRfd% 
+HKR, Ndi\params\NumRfd,                default,    0, "48"
+HKR, Ndi\params\NumRfd,                min,        0, "1"
+HKR, Ndi\params\NumRfd,                max,        0, "1024"
+HKR, Ndi\params\NumRfd,                step,       0, "1"
+HKR, Ndi\params\NumRfd,                Base,       0, "10"
+HKR, Ndi\params\NumRfd,                type,       0, "int"
+HKR, Ndi\params\NumTcb,                ParamDesc,  0, %NumTcb% 
+HKR, Ndi\params\NumTcb,                default,    0, "32"
+HKR, Ndi\params\NumTcb,                min,        0, "1"
+HKR, Ndi\params\NumTcb,                max,        0, "64"
+HKR, Ndi\params\NumTcb,                step,       0, "1"
+HKR, Ndi\params\NumTcb,                Base,       0, "10"
+HKR, Ndi\params\NumTcb,                type,       0, "int"
+HKR, Ndi\params\NumCoalesce,           ParamDesc,  0, %NumCoalesce% 
+HKR, Ndi\params\NumCoalesce,           default,    0, "8"
+HKR, Ndi\params\NumCoalesce,           min,        0, "1"
+HKR, Ndi\params\NumCoalesce,           max,        0, "32"
+HKR, Ndi\params\NumCoalesce,           step,       0, "1"
+HKR, Ndi\params\NumCoalesce,           Base,       0, "10"
+HKR, Ndi\params\NumCoalesce,           type,       0, "int"
+HKR, Ndi\params\NetworkAddress,        ParamDesc,  0, %NetworkAddress%
+HKR, Ndi\params\NetworkAddress,        Default,    0, ""
+HKR, Ndi\params\NetworkAddress,        type,       0, "edit"
+HKR, NDI\params\NetworkAddress,        LimitText,  0, "12"
+HKR, NDI\params\NetworkAddress,        UpperCase,  0, "1"
+HKR, NDI\params\NetworkAddress,        optional,   0, "1"
+HKR,,                                  PcNic,      0, "0"
+HKR,,                                  Adaptive_IFS,0, "1"
+HKR,,                                  UcodeSW,    0, "1"
+HKR,,                                  Coalesce,   0, "0"
+HKR,,                                  CPUSaver,   0, "1536"
+HKR,,                                  MWIEnable,  0, "1"
+HKR,,                                  CryptoOnly, 0, "1"
+[82558.reg]
+HKR, Ndi\Params\PacketTagging,         ParamDesc,  0, %PacketTagging%
+HKR, Ndi\Params\PacketTagging,         default,    0, "0"
+HKR, Ndi\Params\PacketTagging\Enum,    "1",        0, %Enabled%
+HKR, Ndi\Params\PacketTagging\Enum,    "0",        0, %Disabled%
+HKR, Ndi\Params\PacketTagging,         type,       0, "enum"
+[e100b.reg]
+HKR, Ndi\Interfaces,           UpperRange,       0, "ndis5"
+HKR, Ndi\Interfaces,           LowerRange,       0, "ethernet"
+HKR, Ndi,                      Service,          0, "E100B"
+[e100b.CopyFiles]
+e100bnt5.sys,,,2
+[e100b.Service]
+DisplayName     = %e100bnt.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\e100bnt5.sys
+LoadOrderGroup  = NDIS
+[hp.reg]
+HKR, Ndi\Interfaces,           UpperRange,       0, "ndis5"
+HKR, Ndi\Interfaces,           LowerRange,       0, "ethernet"
+HKR, Ndi,                      Service,          0, "HPTX"
+[hptx.CopyFiles]
+hptxnt5.sys,,,2
+[hptx.Service]
+DisplayName     = %hptxnt.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\hptxnt5.sys
+LoadOrderGroup  = NDIS
+[ibmfe.reg]
+HKR, Ndi\Interfaces,           UpperRange,       0, "ndis5"
+HKR, Ndi\Interfaces,           LowerRange,       0, "ethernet"
+HKR, Ndi,                      Service,          0, "IBMFE"
+[ibmfe.CopyFiles]
+ibmfent5.sys,,,2
+[ibmfe.Service]
+DisplayName     = %ibmfent.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\ibmfent5.sys
+LoadOrderGroup  = NDIS
+[common.EventLog]
+AddReg = common.AddEventLog.reg
+[common.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll"
+HKR, , TypesSupported,   0x00010001, 7
+[DestinationDirs]
+e100b.CopyFiles = 12
+hptx.CopyFiles  = 12
+ibmfe.CopyFiles = 12
+[Strings]
+Msft                     = "Microsoft"
+Intel                    = "Intel"
+ATI                      = "Allied Telesyn"
+HPTX                     = "Hewlett Packard"
+IBM                      = "IBM"
+Microdyne                = "Microdyne"
+NEC                      = "NEC"
+Samsung                  = "Samsung"
+AutoDetect               = "Auto Detect"
+SpeedDuplex              = "Link Speed & Duplex"
+10Mb-Half-Duplex         = "10Mbps/Half Duplex"
+10Mb-Full-Duplex         = "10Mbps/Full Duplex"
+100Mb-Half-Duplex        = "100Mbps/Half Duplex"
+100Mb-Full-Duplex        = "100Mbps/Full Duplex"
+NetworkAddress           = "Locally Administered Address"
+NumRfd                   = "Receive Buffers"
+NumTcb                   = "Transmit Control Blocks"
+NumCoalesce              = "Coalesce Buffers"
+PacketTagging            = "802.1p QoS Packet Tagging"
+Enabled                  = "Enabled"
+Disabled                 = "Disabled"
+PCIE100BTX.DeviceDesc    = "Intel(R) PRO/100B PCI Adapter (TX)"
+PCIE100BT4.DeviceDesc    = "Intel(R) PRO/100B PCI Adapter (T4)"
+PCIE10PPCI.DeviceDesc    = "Intel(R) PRO/10+ PCI Adapter"
+PCIE100RWU.DeviceDesc    = "Intel(R) PRO/100 WfM PCI Adapter"
+I557IFE.DeviceDesc       = "Intel 82557-based Integrated Ethernet PCI (10/100)"
+I557IFEWFM.DeviceDesc    = "Intel 82557-based Integrated Ethernet with Wake on LAN*"
+I558IFE.DeviceDesc       = "Intel 82558-based Integrated Ethernet"
+I558IFEWFM.DeviceDesc    = "Intel 82558-based Integrated Ethernet with Wake on LAN*"
+PCIE100PLUS.DeviceDesc   = "Intel(R) PRO/100+ PCI Adapter"
+PCIE100MAN.DeviceDesc    = "Intel(R) PRO/100+ Management Adapter"
+PCIE100AOL.DeviceDesc    = "Intel(R) PRO/100+ Alert On LAN 2* Adapter"
+PCIE100MANAOL.DeviceDesc = "Intel(R) PRO/100+ Alert on LAN* Management Adapter"
+PCIE100SERVER.DeviceDesc = "Intel(R) PRO/100+ Server Adapter"
+PCIE100SERV2.DeviceDesc  = "Intel(R) PRO/100+ Server Adapter (PILA8470B)"
+PCIE100DUAL.DeviceDesc   = "Intel(R) PRO/100+ Dual Port Server Adapter"
+PCIE100CBLAN.DeviceDesc  = "Intel(R) PRO/100 CardBus II"
+PCIE100CBCOMBO.DeviceDesc= "Intel(R) PRO/100 LAN+Modem56 CardBus II"
+PCIE100B.DeviceDesc      = "Intel 8255x-based PCI Ethernet Adapter (10/100)"
+PCIE100B2.DeviceDesc     = "Intel 8255x-based PCI Ethernet Adapter (10/100)"
+PCIE100S.DeviceDesc      = "Intel(R) PRO/100 S Management Adapter"
+PCIE100SADV.DeviceDesc   = "Intel(R) PRO/100 S Advanced Management Adapter"
+PCIE100SSVR.DeviceDesc   = "Intel(R) PRO/100 S Server Adapter"
+I559IFE.DeviceDesc       = "Intel(R) 82559 Fast Ethernet LAN on Motherboard"
+I559IFEAOL.DeviceDesc    = "Intel(R) 82559 Fast Ethernet LOM with Basic Alert on LAN*"
+I559IFEAOLCPQ.DeviceDesc = "Intel(R) 82559 Fast Ethernet LOM with Alert on LAN*"
+I559IFEAOLII.DeviceDesc  = "Intel(R) 82559 Fast Ethernet LOM with Alert on LAN 2*"
+AT2560B.DeviceDesc       = "ATI AT-2560 Series PCI/100 Ethernet Adapter"
+AT2560C.DeviceDesc       = "ATI AT-2560 Series PCI/100 Ethernet Adapter"
+AT2560CFX.DeviceDesc     = "ATI AT-2560 Series PCI/100 Ethernet Adapter"
+HPTX1.DeviceDesc         = "HP 10/100TX PCI LAN Adapter"
+HPTX2.DeviceDesc         = "HP 10/100TX PCI LAN Adapter"
+HPTX3.DeviceDesc         = "HP NetServer 10/100TX PCI LAN Adapter"
+HPTX4.DeviceDesc         = "HP NetServer 10/100TX PCI LAN Adapter"
+HPTX5.DeviceDesc         = "HP NetServer 10/100TX PCI LAN Adapter"
+HPTX6.DeviceDesc         = "HP NetServer 10/100TX PCI LAN Adapter"
+IBMFEB.DeviceDesc        = "IBM 10/100 EtherJet PCI Adapter"
+IBMFEC.DeviceDesc        = "IBM 10/100 EtherJet PCI Adapter"
+IBMFED.DeviceDesc        = "IBM Netfinity 10/100 Ethernet Adapter"
+IBMFE3.DeviceDesc        = "IBM 10/100 EtherJet PCI Management Adapter"
+IBMFE4.DeviceDesc        = "IBM 10/100 EtherJet PCI Adapter with Alert on LAN"
+ne100B.DeviceDesc        = "Microdyne NE10/100 PCI Adapter"
+ne100C.DeviceDesc        = "Microdyne NE10/100 PCI Adapter"
+9821XB06.DeviceDesc      = "NEC PC-9821X-B06(or compatible) PCI Adapter"
+PKUGX06.DeviceDesc       = "NEC PK-UG-X006 or compatible Fast Ethernet Adapter"
+F1100B.DeviceDesc        = "Samsung SmartEther100 SC1100 LAN Adapter"
+F1100C.DeviceDesc        = "Samsung SmartEther100 SC1100 LAN Adapter"
+e100bnt.Service.DispName = "Intel PRO Adapter Driver"
+ibmfent.Service.DispName = "IBM 10/100 Ethernet PCI Adapter NT Driver"
+hptxnt.Service.DispName  = "HP 10/100TX PCI LAN Adapter NT Driver"

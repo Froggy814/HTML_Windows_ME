@@ -1,0 +1,121 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"  
+Class=Net
+provider=%V_SUBSPACE%
+DriverVer=06/08/2000
+[Manufacturer]
+%V_SUBSPACE%=SUBSPACECOMM
+[SUBSPACECOMM] 
+%SUB0000.DeviceDesc%		= SUB0000.ndi,	ISAPNP\SUB0000
+%SUB1000.DeviceDesc%		= SUB1000.ndi,	ISAPNP\SUB1000
+[SUB0000.ndi]
+AddReg=NDI.ISAPnP,NDI.reg,NetWarp.Gen.Resource,NetWarp.Params,Line0.Params
+LogConfig=SUB0000.LogConfig
+DriverVer=06/08/2000
+[SUB1000.ndi]
+AddReg=NDI.STPnP,NDI.reg,NetWarp.Gen.Resource,NetWarp.Params,Line0.Params
+LogConfig=SUB0000.LogConfig
+DriverVer=06/08/2000
+[NetWarp.LogConfig]
+ConfigPriority=HARDRECONFIG
+IRQConfig=5,7,10,11,12
+IOConfig=288-28F(FFFF:6:),238-23F(FFFF:6:),258-25F(FFFF:6:),300-30F(FFFF:6:),370-377(FFFF:6:),388-38F(FFFF:6:),3a8-38F(FFFF:6:)
+[SUB0000.LogConfig]
+ConfigPriority=HARDRECONFIG
+IRQConfig=3,5,7,9,10,11,12,15
+IOConfig=4@200-3FF0%3FFF(FFFF::)
+IOConfig=2@200-3FF0%3FFF(FFFF::)
+IOConfig=2@200-3FF0%3FFF(FFFF::)
+IOConfig=2@200-3FF0%3FFF(FFFF::)
+[NDI.ISAonly]
+HKR,,DeviceVxDs,,subspIAA.sys
+HKR,Ndi,DeviceID,,"*NetWarp"
+HKR,,Line0.SwitchType,, "1"
+HKR,TAPI\Line0,LineCaps,  1,   1c,00,00,00,   01,00,00,00,   03,00,00,00,   0f,00,00,00,   07,00,00,00,   02,00,00,00,	00,00,00,00
+HKR,Ndi\Install,ndiswan,,"NetWarp.ndiswan"
+HKR,Ndi\Remove,ndiswan,,"NetWarp.remove"
+[NDI.ISAPnP]
+HKR,,DeviceVxDs,,subspPnP.sys
+HKR,Ndi,DeviceID,,"ISAPNP\SUB0000"
+HKR,,Line0.SwitchType,, "1"
+HKR,TAPI\Line0,LineCaps,  1,   1c,00,00,00,   01,00,00,00,   03,00,00,00,   0f,00,00,00,   07,00,00,00,   02,00,00,00,	00,00,00,00
+HKR,Ndi\Install,ndiswan,,"NetWarp.PnP.ndiswan"
+HKR,Ndi\Remove,ndiswan,,"NetWarp.PnP.remove"
+[NDI.STPnP]
+HKR,,DeviceVxDs,,subspPnP.sys
+HKR,Ndi,DeviceID,,"ISAPNP\SUB1000"
+HKR,,Line0.SwitchType,, "10"
+HKR,TAPI\Line0,LineCaps,  1,   1c,00,00,00,   01,00,00,00,   03,00,00,00,   9f,00,00,00,   07,00,00,00,   02,00,00,00,	00,00,00,00
+HKR,Ndi\Install,ndiswan,,"NetWarp.PnP.ndiswan"
+HKR,Ndi\Remove,ndiswan,,"NetWarp.PnP.remove"
+[NDI.reg]
+HKR,,DevLoader,,*ndis
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"EasyISDN"
+HKR,NDIS,MajorNdisVersion,HEX,03
+HKR,NDIS,MinorNdisVersion,HEX,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndiswan"
+HKR,Ndi\Interfaces,DefLower,,"isdn"
+HKR,Ndi\Interfaces,UpperRange,,"ndiswan"
+HKR,Ndi\Interfaces,LowerRange,,"isdn"
+HKR,Ndi,HelpText,,"Philips' EasyISDN terminal adapter kit provides high-speed digital ISDN capabilities for the Internet and remote LAN access."
+HKR,Ndi,InstallInf,,"NDISWAN.INF"
+HKR,Ndi\Compatibility,RequireAll,,"NDISWAN"
+HKLM,SYSTEM\CurrentControlSet\Services\RemoteAccess\Authentication\Class\isdn\PPPMAC,,,
+[NetWarp.Gen.Resource]
+HKR,,InterruptNumber,1,04,00,00,00
+HKR,NDI\params\InterruptNumber,resc,1,04,00,00,00
+HKR,NDI\params\InterruptNumber,flag,1,20,00,00,00
+HKR,NDI\params\InterruptNumber,ParamDesc,,"Interrupt Number"
+HKR,,IOBaseAddress,1,02,00,00,00
+HKR,NDI\params\IOBaseAddress,resc,1,02,00,00,00
+HKR,NDI\params\IOBaseAddress,flag,1,20,00,00,00
+HKR,NDI\params\IOBaseAddress,ParamDesc,,"I/O Base Address"
+[NetWarp.Params]
+HKR,,AddressList,,"2 1 0"
+HKR,,BoardType,,"EasyISDN - ISA BR-ISDN U"
+HKR,,BoardName,,%NetWarp.DeviceID%
+HKR,,MediaType,,"ISDN"
+HKR,,DeviceName,,%NetWarp.DeviceID%
+HKR,,NumberOfLines,,"1"
+HKR,,LineType,,"1"
+HKR,,DebugFlags,,"0"
+HKR,TAPI,Properties,1,  00,00,00,00
+HKR,TAPI,DeviceCaps,1,  14,00,00,00,   00,00,00,00,   00,00,00,00,   01,00,00,00,   00,00,00,00
+[Line0.Params]
+HKR,,Line0.Speed,,   	"1"
+HKR,,Line0.LinkType,,	"2"
+HKR,,Line0.WaitForL3,,	"30"
+HKR,TAPI,ConfigFlags,1, 00,00,00,00
+HKR,TAPI,DeviceCaps,1, 14,00,00,00, 00,00,00,00, 00,00,00,00, 01,00,00,00, 01,00,00,00
+HKR,TAPI\Line0,ConfigFlags,1,00,00,00,00
+HKR,TAPI\Line0,Properties,1,   00,00,00,00
+HKR,TAPI\Line0,SwitchType,1,   00,00,00,00
+HKR,,Line0.Channel0.TEI,,"127"
+HKR,TAPI\Line0\Channel0,Phone,,""
+HKR,TAPI\Line0\Channel0,SPID,,""
+HKR,TAPI\Line0\Channel0,Properties, 1,   00,00,00,00
+HKR,TAPI\Line0\Channel0,ChannelCaps, 1,  03,00,00,00
+HKR,,Line0.Channel1.TEI,,"127"
+HKR,TAPI\Line0\Channel1,Phone,,""
+HKR,TAPI\Line0\Channel1,SPID,,""
+HKR,TAPI\Line0\Channel1,Properties, 1,   00,00,00,00
+HKR,TAPI\Line0\Channel1,ChannelCaps, 1,  03,00,00,00
+[NetWarp.PnP.remove]
+DelFiles=Netwarp.PnP.ndiswan.CopyFiles
+[NetWarp.PnP.ndiswan]
+CopyFiles=Netwarp.PnP.ndiswan.CopyFiles
+[Netwarp.PnP.ndiswan.CopyFiles]
+subspPnP.sys
+[DestinationDirs]
+DefaultDestDir     =11 
+NdisWan.CopyFiles  =11 
+[strings]
+V_SUBSPACE				= "Philips"
+SUB1000.DeviceDesc		= "Philips EasyISDN 128 S/T ISDN Modem"
+SUB1000.DeviceID		= "ISAPNP\SUB1000"
+SUB0000.DeviceDesc		= "Philips EasyISDN 128 U ISDN Modem"
+SUB0000.DeviceID		= "ISAPNP\SUB0000"
+NetWarp.DeviceDesc      = "NetWarp 128 U BR-ISDN ISA"
+NetWarp.DeviceID		= "Easy"

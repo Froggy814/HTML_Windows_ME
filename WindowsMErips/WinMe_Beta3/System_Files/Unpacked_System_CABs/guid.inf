@@ -1,0 +1,53 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[BaseWinOptions]
+GUID.Registration
+[GUID.Registration]
+AddReg     = register.system.guids
+[register.system.guids]
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%Win98SE_GUID%",,,"%Windows98SE_TITLE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%Win98SE_GUID%","IsInstalled",0x10001,01,00,00,00
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%Win98SE_GUID%","Locale",,"%LANG%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%Win98SE_GUID%","Version",,"%Windows98_VERSION%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%MSL_GUID%",,,"%MSL_TITLE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%MSL_GUID%","IsInstalled",0x10001,01,00,00,00
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%MSL_GUID%","Locale",,"%LANG%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%MSL_GUID%","Version",,"%MSL_VERSION%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%AA_GUID%",,,"%AA_TITLE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%AA_GUID%","IsInstalled",0x10001,01,00,00,00
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%AA_GUID%","Locale",,"%LANG%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%AA_GUID%","Version",,"%AA_VERSION%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%REG_GUID%",,,"%REG_TITLE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%REG_GUID%","IsInstalled",0x10001,01,00,00,00
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%REG_GUID%","Locale",,"%LANG%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%REG_GUID%","Version",,"%REG_VERSION%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CONT_GUID%",,,"%CONT_TITLE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CONT_GUID%","IsInstalled",0x10001,01,00,00,00
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CONT_GUID%","Locale",,"%LANG%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%CONT_GUID%","Version",,"%CONT_VERSION%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%MOB_GUID%",,,"%MOB_TITLE%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%MOB_GUID%","IsInstalled",0x10001,01,00,00,00
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%MOB_GUID%","Locale",,"%LANG%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%MOB_GUID%","Version",,"%MOB_VERSION%"
+[Strings]
+Windows98SE_TITLE	= "Windows 98 Second Edition"
+MSL_TITLE		= "Microsoft Libraries update"
+AA_TITLE		= "Active accessibility update"
+REG_TITLE		= "Registration wizard update"
+CONT_TITLE		= "Continuous windows operation fix"
+MOB_TITLE		= "Mobile processor update"
+LANG			= "EN"
+MSL_GUID		= "{893c7200-9dd-11d2-b0d6-00c04f777f0c}"
+MSL_VERSION		= "4,71,1015,0"
+Win98SE_GUID		= "{34718640-ecfa-11d2-b5da-00a0c90833e8}"
+Windows98_VERSION	= "4,10,2222,0"
+AA_GUID			= "{B9A1063C-F9CC-11D1-8E01-0020AFE53FCF}"
+AA_VERSION		= "4,2,2209,0"
+REG_GUID		= "{b59c7da0-daea-11d2-83c7-0000f8051539}"
+REG_VERSION		= "4,10,2150"
+CONT_GUID		= "{50daafc0-e217-11d2-83c7-0000f8051539}"
+CONT_VERSION		= "4,10,2012"
+MOB_GUID		= "{280ad020-daec-11d2-83c7-0000f8051539}"
+MOB_VERSION		= "4,10,2173"

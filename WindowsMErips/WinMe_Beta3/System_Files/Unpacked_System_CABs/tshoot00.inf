@@ -1,0 +1,135 @@
+ [version]
+Signature="$CHICAGO$"
+SetupClass=Base
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+[BaseWinOptions]
+TShoot_Inst
+[TShoot_Inst]
+RequiredEngine=setupapi,%BadAdvpackVer%
+CopyFiles=TShootFiles, TShootINF, TShootCab
+AddReg=TShootReg
+[Destinationdirs]
+TShootFiles    =18      
+TShootINF      =17      
+TShootCab      =10,PCHEALTH\HELPCTR\BATCH	
+[TShootINF]
+tshoot00.inf
+[TShootReg]
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0acdesktop","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0acdesktop","FName",,"w0acdesktop"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0acdesktop","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0acdesktop","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\W0autopowman","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\W0autopowman","FName",,"W0autopowman"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\W0autopowman","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\W0autopowman","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0display","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0display","FName",,"w0display"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0display","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0display","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\W0dos3pro","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\W0dos3pro","FName",,"W0dos3pro"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\W0dos3pro","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\W0dos3pro","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0dvd","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0dvd","FName",,"w0dvd"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0dvd","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0dvd","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0games","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0games","FName",,"w0games"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0games","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0games","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0hardware","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0hardware","FName",,"w0hardware"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0hardware","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0hardware","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0homenet","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0homenet","FName",,"w0homenet"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0homenet","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0homenet","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0ics","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0ics","FName",,"w0ics"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0ics","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0ics","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0ie","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0ie","FName",,"w0ie"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0ie","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0ie","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0ISP","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0ISP","FName",,"w0ISP"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0ISP","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0ISP","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0memory","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0memory","FName",,"w0memory"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0memory","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0memory","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0messaging","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0messaging","FName",,"w0messaging"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0messaging","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0messaging","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0modem","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0modem","FName",,"w0modem"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0modem","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0modem","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0networking","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0networking","FName",,"w0networking"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0networking","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0networking","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmaudio","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmaudio","FName",,"w0nmaudio"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmaudio","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmaudio","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmconnect","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmconnect","FName",,"w0nmconnect"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmconnect","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmconnect","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmprogshare","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmprogshare","FName",,"w0nmprogshare"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmprogshare","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmprogshare","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmstart","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmstart","FName",,"w0nmstart"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmstart","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmstart","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmvideo","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmvideo","FName",,"w0nmvideo"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmvideo","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0nmvideo","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0printing","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0printing","FName",,"w0printing"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0printing","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0printing","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\W0SMODE","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\W0SMODE","FName",,"W0SMODE"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\W0SMODE","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\W0SMODE","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0sound","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0sound","FName",,"w0sound"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0sound","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0sound","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0startup","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0startup","FName",,"w0startup"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0startup","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0startup","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0syssetup","FExtension",,".dsc"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0syssetup","FName",,"w0syssetup"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0syssetup","Version",,"3"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\w0syssetup","Path",,"%18%\tshoot00.chm"
+HKLM,"Software\Microsoft\%TShoot_DirName%\TroubleshooterList\tshoot00","CHMVersion",,"21"
+HKLM,Software\Microsoft\Windows\CurrentVersion\Runonce,"TShootDLL_Reg",,"%11%\regsvr32.exe /s %18%\TShoot.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\Runonce,"SniffpolDLL_Reg",,"%11%\regsvr32.exe /s %18%\sniffpol.dll"
+HKLM,Software\Microsoft\Windows\CurrentVersion\Runonce,"SStubDLL_Reg",,"%11%\regsvr32.exe /s %18%\sstub.dll"
+[TShootFiles]
+w0tshelp.hlp
+tshoot00.chm
+tshoot.dll
+sniffpol.dll
+sstub.dll
+bnts.dll
+[TShootCab]
+tshoot.cab
+[Strings]
+TShoot_Desc     = "Microsoft Local Troubleshooter"
+Tshootname      = "Troubleshooter installation CAB"
+TShoot_DirName  = "Tshoot"
+BadAdvpackVer   ="Incorrect version of advpack.dll. Please get new version from our web site."

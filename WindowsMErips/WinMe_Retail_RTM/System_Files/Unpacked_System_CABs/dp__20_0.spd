@@ -1,0 +1,402 @@
+*PPD-Adobe: "4.2"
+*% DP__20_0.spd: Simplified form of DP__20_0.ppd
+*PCFileName: "DP__20_0.PPD"
+*Product: "(ColorAge DocuPress)"
+*PSVersion: "(2003.4) 1"
+*ModelName: "DocuPress v2.0"
+*NickName: "Xerox MajestiK with DocuPress RIP"
+*ShortNickName: "Xerox MajestiK w/ DocuPress RIP"
+*ColorDevice: True
+*LanguageLevel: "2"
+*FreeVM: "16777216"
+*Protocols: TBCP
+*Password: "0"
+*ExitServer: "
+	count 0 eq {   true  }{ dup statusdict begin checkpassword 
+	not end  } ifelse  {   flush quit  } if  serverdict /exitserver
+	get exec "
+*End
+*DefaultResolution: 400dpi
+*?Resolution: "
+	save  initgraphics  0 0 moveto currentpoint matrix defaultmatrix
+	transform 0 72 lineto currentpoint matrix defaultmatrix transform
+	3 -1 roll sub dup mul 3 1 roll exch sub dup mul add sqrt round cvi
+	(  ) cvs print (dpi) =   flush restore "
+*End
+*ScreenFreq: "132.0"
+*ScreenAngle: "45.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 20 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter/US Letter: "statusdict begin lettertray end"
+*PageSize Legal/US Legal: "statusdict begin legaltray end"
+*PageSize Tabloid/US Tabloid: "statusdict begin 11x17tray end"
+*PageSize A4: "statusdict begin a4tray end"
+*PageSize A3: "statusdict begin a3tray end"
+*PageSize LetterSmall/US Letter Small: "statusdict begin lettertray end"
+*PageSize LegalSmall/US Legal Small:  "statusdict begin legaltray end"
+*PageSize TabloidSmall/US Tabloid Small:  "statusdict begin 11x17tray end"
+*PageSize A4Small/A4 Small: "statusdict begin a4tray end"
+*PageSize A3Small/A3 Small: "statusdict begin a3tray end"
+*?PageSize: "
+	save 7 dict dup /letter (Letter) put dup /legal 
+	(Legal) put dup /11x17 (Tabloid) put dup /a3 
+	(A3) put dup /a4 (A4) put dup /b4 (B4) put dup 
+	/b5 (B5) put statusdict begin papersize end 3 1 
+	roll  {get} stopped {(Unknown)}if  exch  not { print 
+	(.Transverse) }if = flush restore "
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 20 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter/US Letter: "letter"
+*PageRegion Legal/US Legal: "legal"
+*PageRegion Tabloid/US Tabloid: "11x17"
+*PageRegion A4: "a4"
+*PageRegion A3: "a3"
+*PageRegion LetterSmall/US Letter Small: "letter"
+*PageRegion LegalSmall/US Legal Small: "legal"
+*PageRegion TabloidSmall/US Tabloid Small: "11x17"
+*PageRegion A4Small/A4 Small: "a4"
+*PageRegion A3Small/A3 Small: "a3"
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Letter/US Letter: "0 0 612 792 "
+*ImageableArea Legal/US Legal: "0 0 612 1008 "
+*ImageableArea Tabloid/US Tabloid: "0 0 792 1224 "
+*ImageableArea A4: "0 0 595 842 "
+*ImageableArea A3: "0 0 842 1191 "
+*ImageableArea LetterSmall/US Letter Small: "32 32 580 760 "
+*ImageableArea LegalSmall/US Legal Small: "32 32 580 976 "
+*ImageableArea TabloidSmall/US Tabloid Small: "32 32 760 1192 "
+*ImageableArea A4Small/A4 Small: "32 32 563 810 "
+*ImageableArea A3Small/A3 Small: "32 32 810 1159 "
+*?ImageableArea: "
+	save /cvp {(  ) cvs print ( ) print } bind def
+	/upperright {10000 mul floor 10000 div} bind def
+	/lowerleft {10000 mul ceiling 10000 div} bind def
+	newpath clippath pathbbox 4 -2 roll exch 2 
+	{lowerleft cvp} repeat exch 2 {upperright cvp} 
+	repeat flush restore "
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter/US Letter: "612 792"
+*PaperDimension Legal/US Legal: "612 1008"
+*PaperDimension Tabloid/US Tabloid: "792 1224"
+*PaperDimension A4: "595 842"
+*PaperDimension A3: "842 1191"
+*PaperDimension LetterSmall/US Letter Small: "612 792"
+*PaperDimension LegalSmall/US Legal Small: "612 1008"
+*PaperDimension TabloidSmall/US Tabloid Small: "792 1224"
+*PaperDimension A4Small/A4 Small: "595 842"
+*PaperDimension A3Small/A3 Small: "842 1191"
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: AutoTray
+*InputSlot AutoTray/Automatic Tray Selection: " "
+*CloseUI: *InputSlot
+*DefaultOutputBin: OnlyOne
+*OpenUI *ManualFeed/Manual Feed:  Boolean
+*OrderDependency: 20 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*ManualFeed True: "<</ManualFeed true >>setpagedevice"
+*ManualFeed False: "<</ManualFeed false >>setpagedevice"
+*CloseUI: *ManualFeed
+*OpenUI *F01_MediaType/Media Type: PickOne
+*OrderDependency: 35 AnySetup *F01_MediaType
+*DefaultF01_MediaType: stdpaper
+*F01_MediaType stdpaper/Paper (Default):          ""
+*F01_MediaType thickpaper/Thick Paper:            "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (MT=3) >> setpagedevice} if end"
+*F01_MediaType transp/Transparency:               "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (MT=1) >> setpagedevice} if end"
+*F01_MediaType transpint/Transparency Interleave: "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (MT=2) >> setpagedevice} if end"
+*CloseUI: *F01_MediaType
+*OpenUI *F02_Collate/Page Ordering: PickOne
+*OrderDependency: 40 AnySetup *F02_Collate
+*DefaultF02_Collate: grp
+*F02_Collate grp/Group  (333222111) (Default): "
+	systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CL=0) 
+	>> setpagedevice} if end"
+*End
+*F02_Collate grprev/Group reverse  (111222333): "
+	systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CL=1) 
+	>> setpagedevice} if end"
+*End
+*F02_Collate col/Collate  (321321321): "
+	systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CL=2) 
+	>> setpagedevice} if end"
+*End
+*F02_Collate colrev/Collate reverse  (123123123): "
+	systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CL=3) 
+	>> setpagedevice} if end"
+*End
+*F02_Collate grpsort/Group in sorter  (111-222-333): "
+	systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CL=4) 
+	>> setpagedevice} if end"
+*End
+*F02_Collate grpsortrev/Group in sorter reverse  (333-222-111): "
+	systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CL=5) 
+	>> setpagedevice} if end"
+*End
+*F02_Collate colsort/Collate in sorter  (321-321-321): "
+	systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CL=6) 
+	>> setpagedevice} if end"
+*End
+*F02_Collate colsortrev/Collate in sorter reverse  (123-123-123): "
+	systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CL=7) 
+	>> setpagedevice} if end"
+*End
+*CloseUI: *F02_Collate
+*OpenUI *F03_Duplex/Duplex: PickOne
+*OrderDependency: 57 AnySetup *F03_Duplex
+*DefaultF03_Duplex: dupoff
+*F03_Duplex dupoff/Off (Default):      ""
+*F03_Duplex dupfront/Duplex Front:     "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (DP=1) >> setpagedevice} if end"
+*F03_Duplex dupback/Duplex Back:       "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (DP=2) >> setpagedevice} if end"
+*F03_Duplex dupboth/Duplex Both Sides: "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (DP=3) >> setpagedevice} if end"
+*CloseUI: *F03_Duplex
+*OpenUI *F04_Signature/Signature: PickOne
+*OrderDependency: 57 AnySetup *F04_Signature
+*DefaultF04_Signature: sigoff
+*F04_Signature sigoff/Off (Default):  ""
+*F04_Signature sigsig/Signature:      "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (SG=1) >> setpagedevice} if end"
+*F04_Signature sigbook/Booklet:       "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (SG=2) >> setpagedevice} if end"
+*F04_Signature sigclick/Click Saver:  "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (SG=3) >> setpagedevice} if end"
+*CloseUI: *F04_Signature
+*OpenUI *F05A_UseForm/Use Form: PickOne
+*OrderDependency: 57 AnySetup *F05A_UseForm
+*DefaultF05A_UseForm: uformoff
+*F05A_UseForm uformoff/None:      ""
+*F05A_UseForm formU1/1:          "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FM=201) >> setpagedevice} if end"
+*F05A_UseForm formU2/2:          "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FM=202) >> setpagedevice} if end"
+*F05A_UseForm formU3/3:          "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FM=203) >> setpagedevice} if end"
+*F05A_UseForm formU4/4:          "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FM=204) >> setpagedevice} if end"
+*F05A_UseForm formU5/5:          "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FM=205) >> setpagedevice} if end"
+*CloseUI: *F05A_UseForm
+*OpenUI *F05B_CreateForm/Create Form: PickOne
+*OrderDependency: 57 AnySetup *F05B_CreateForm
+*DefaultF05B_CreateForm: cformoff
+*F05B_CreateForm cformoff/None:      ""
+*F05B_CreateForm formC1/1:       "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FM=101) >> setpagedevice} if end"
+*F05B_CreateForm formC2/2:       "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FM=102) >> setpagedevice} if end"
+*F05B_CreateForm formC3/3:       "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FM=103) >> setpagedevice} if end"
+*F05B_CreateForm formC4/4:       "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FM=104) >> setpagedevice} if end"
+*F05B_CreateForm formC5/5:       "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FM=105) >> setpagedevice} if end"
+*CloseUI: *F05B_CreateForm
+*OpenUI *F06_FormRepeat/Form Size: PickOne
+*OrderDependency: 57 AnySetup *F06_FormRepeat
+*DefaultF06_FormRepeat: formrepoff
+*F06_FormRepeat formrepoff/None:  ""
+*F06_FormRepeat formr1/1 Page:    "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FR=1) >> setpagedevice} if end"
+*F06_FormRepeat formr2/2 Pages:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FR=2) >> setpagedevice} if end"
+*F06_FormRepeat formr3/3 Pages:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FR=3) >> setpagedevice} if end"
+*F06_FormRepeat formr4/4 Pages:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FR=4) >> setpagedevice} if end"
+*F06_FormRepeat formr5/5 Pages:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FR=5) >> setpagedevice} if end"
+*F06_FormRepeat formr6/6 Pages:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FR=6) >> setpagedevice} if end"
+*F06_FormRepeat formr7/7 Pages:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FR=7) >> setpagedevice} if end"
+*F06_FormRepeat formr8/8 Pages:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FR=8) >> setpagedevice} if end"
+*F06_FormRepeat formr9/9 Pages:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FR=9) >> setpagedevice} if end"
+*F06_FormRepeat formr10/10 Pages: "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (FR=10) >> setpagedevice} if end"
+*CloseUI: *F06_FormRepeat
+*OpenUI *F07_Orient/Mirror Image: PickOne
+*OrderDependency: 57 AnySetup *F07_Orient
+*DefaultF07_Orient: orientoff
+*F07_Orient orientoff/Off (Default):  ""
+*F07_Orient orienton/Mirror:          "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (OR=4) >> setpagedevice} if end"
+*CloseUI: *F07_Orient
+*OpenUI *F09_Output/Output Options: PickOne
+*OrderDependency: 57 AnySetup *F09_Output
+*DefaultF09_Output: outcopier
+*F09_Output outcopier/To Copier (Default):  ""
+*F09_Output outfile/To DiamondPress File:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (OU=2) >> setpagedevice} if end"
+*F09_Output outboth/To Both:                "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (OU=3) >> setpagedevice} if end"
+*CloseUI: *F09_Output
+*OpenUI *F10_ColorMode/Color Mode: PickOne
+*OrderDependency: 57 AnySetup *F10_ColorMode
+*DefaultF10_ColorMode: fullcolor
+*F10_ColorMode fullcolor/Standard (Default):  ""
+*F10_ColorMode blackonly/Force Black & White: "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CF=1) >> setpagedevice} if end"
+*F10_ColorMode forcecolor/Force Color:        "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CF=2) >> setpagedevice} if end"
+*F10_ColorMode coloronly/Color Pages Only:    "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CF=3) >> setpagedevice} if end"
+*CloseUI: *F10_ColorMode
+*OpenUI *F11_ColorDepth/Color Depth: PickOne
+*OrderDependency: 57 AnySetup *F11_ColorDepth
+*DefaultF11_ColorDepth: 8bit
+*F11_ColorDepth 8bit/Contone (Default): ""
+*F11_ColorDepth 1bit/Halftone:          "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CD=1) >> setpagedevice} if end"
+*CloseUI: *F11_ColorDepth
+*OpenUI *F12_CRD/Color Rendering: PickOne
+*OrderDependency: 57 AnySetup *F12_CRD
+*DefaultF12_CRD: caicv
+*F12_CRD caicv/ColorVantage (Default):  ""
+*F12_CRD photo/Photographic:			"systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CO=3) >> setpagedevice} if end"
+*F12_CRD spot/Spot Color:				"systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CO=4) >> setpagedevice} if end"
+*F12_CRD pres1/Presentation 1:			"systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CO=5) >> setpagedevice} if end"
+*F12_CRD pres2/Presentation 2:			"systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CO=6) >> setpagedevice} if end"
+*CloseUI: *F12_CRD
+*OpenUI *F13_Accounts/Account: PickOne
+*OrderDependency: 59 AnySetup *F13_Accounts
+*DefaultF13_Accounts: X0
+*F13_Accounts X0/Unspecified (Default):   ""
+*F13_Accounts X1/Account 1:     "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 1') >> setpagedevice} if end"
+*F13_Accounts X2/Account 2:     "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 2') >> setpagedevice} if end"
+*F13_Accounts X3/Account 3:     "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 3') >> setpagedevice} if end"
+*F13_Accounts X4/Account 4:     "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 4') >> setpagedevice} if end"
+*F13_Accounts X5/Account 5:     "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 5') >> setpagedevice} if end"
+*F13_Accounts X6/Account 6:     "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 6') >> setpagedevice} if end"
+*F13_Accounts X7/Account 7:     "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 7') >> setpagedevice} if end"
+*F13_Accounts X8/Account 8:     "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 8') >> setpagedevice} if end"
+*F13_Accounts X9/Account 9:     "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 9') >> setpagedevice} if end"
+*F13_Accounts X10/Account 10:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 10') >> setpagedevice} if end"
+*F13_Accounts X11/Account 11:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 11') >> setpagedevice} if end"
+*F13_Accounts X12/Account 12:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 12') >> setpagedevice} if end"
+*F13_Accounts X13/Account 13:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 13') >> setpagedevice} if end"
+*F13_Accounts X14/Account 14:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 14') >> setpagedevice} if end"
+*F13_Accounts X15/Account 15:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 15') >> setpagedevice} if end"
+*F13_Accounts X16/Account 16:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 16') >> setpagedevice} if end"
+*F13_Accounts X17/Account 17:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 17') >> setpagedevice} if end"
+*F13_Accounts X18/Account 18:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 18') >> setpagedevice} if end"
+*F13_Accounts X19/Account 19:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 19') >> setpagedevice} if end"
+*F13_Accounts X20/Account 20:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 20') >> setpagedevice} if end"
+*F13_Accounts X21/Account 21:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 21') >> setpagedevice} if end"
+*F13_Accounts X22/Account 22:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 22') >> setpagedevice} if end"
+*F13_Accounts X23/Account 23:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 23') >> setpagedevice} if end"
+*F13_Accounts X24/Account 24:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 24') >> setpagedevice} if end"
+*F13_Accounts X25/Account 25:   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (AC='Account 25') >> setpagedevice} if end"
+*CloseUI: *F13_Accounts
+*OpenUI *F14_Gamma/Gamma Control: PickOne
+*OrderDependency: 59 AnySetup *F14_Gamma
+*DefaultF14_Gamma: VIII
+*F14_Gamma II/2.2 (Lightest):   "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (GM=2.2) >> setpagedevice} if end"
+*F14_Gamma III/2.0:             "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (GM=2.0) >> setpagedevice} if end"
+*F14_Gamma IIII/1.8:            "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (GM=1.8) >> setpagedevice} if end"
+*F14_Gamma V/1.6:               "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (GM=1.6) >> setpagedevice} if end"
+*F14_Gamma VI/1.4:              "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (GM=1.4) >> setpagedevice} if end"
+*F14_Gamma VII/1.2:             "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (GM=1.2) >> setpagedevice} if end"
+*F14_Gamma VIII/1.0 (Default):  ""
+*F14_Gamma IX/0.83:             "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (GM=.83) >> setpagedevice} if end"
+*F14_Gamma X/0.71:              "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (GM=.71) >> setpagedevice} if end"
+*F14_Gamma XI/0.62:             "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (GM=.62) >> setpagedevice} if end"
+*F14_Gamma XII/0.55:            "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (GM=.55) >> setpagedevice} if end"
+*F14_Gamma XIV/0.45 (Darkest):  "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (GM=.45) >> setpagedevice} if end"
+*CloseUI: *F14_Gamma
+*OpenUI *F15_SpotMatch/Spotmatch: PickOne
+*OrderDependency: 56 AnySetup *F15_SpotMatch
+*DefaultF15_SpotMatch: smoff
+*F15_SpotMatch smoff/Off (Default): ""
+*F15_SpotMatch smon/On:             "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (SM=1) >> setpagedevice} if end"
+*F15_SpotMatch smauto/Auto:         "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (SM=2) >> setpagedevice} if end"
+*CloseUI: *F15_SpotMatch
+*OpenUI *F16_ColorVantage/ColorVantage: PickOne
+*OrderDependency: 55 AnySetup *F16_ColorVantage
+*DefaultF16_ColorVantage: cvon
+*F16_ColorVantage cvon/Standard (Default): ""
+*F16_ColorVantage cvswop/SWOP Calibrated:  "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CO=2) >> setpagedevice} if end"
+*F16_ColorVantage cvoff/Off:     		  "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (CO=0) >> setpagedevice} if end"
+*CloseUI: *F16_ColorVantage
+*OpenUI *F17_Debug/Debug PostScript: Boolean
+*OrderDependency: 57 AnySetup *F17_Debug
+*DefaultF17_Debug: False
+*F17_Debug False/Off (Default):  ""
+*F17_Debug True/On:              "systemdict begin currentpagedevice /CAI1 known {<< /CAI1 (DB=1) >> setpagedevice} if end"
+*CloseUI: *F17_Debug
+*OpenUI *FX_AboutPPD/About: PickOne
+*OrderDependency: 55 AnySetup *FX_AboutPPD
+*DefaultFX_AboutPPD: line1
+*FX_AboutPPD line1/PPD Information:  ""
+*FX_AboutPPD line2/Windows 95 Version: ""
+*FX_AboutPPD line3/Release 2.0.08X: ""
+*FX_AboutPPD line4/November 4, 1996: ""
+*CloseUI: *FX_AboutPPD
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *FI1_Sorter/Optional Sorter: PickOne
+*DefaultFI1_Sorter: False
+*FI1_Sorter False/Not Installed: ""
+*FI1_Sorter True/Installed: ""
+*CloseUI: *FI1_Sorter
+*CloseGroup: InstallableOptions
+*UIConstraints: *ManualFeed False *F01_MediaType thickpaper
+*UIConstraints: *F01_MediaType thickpaper *ManualFeed False
+*UIConstraints: *ManualFeed False *F01_MediaType transp
+*UIConstraints: *F01_MediaType transp *ManualFeed False
+*UIConstraints: *ManualFeed False *F01_MediaType transpint
+*UIConstraints: *F01_MediaType transpint *ManualFeed False
+*UIConstraints: *F10_ColorMode blackonly *F12_CRD photo
+*UIConstraints: *F12_CRD photo *F10_ColorMode blackonly
+*UIConstraints: *F10_ColorMode blackonly *F12_CRD spot
+*UIConstraints: *F12_CRD spot *F10_ColorMode blackonly
+*UIConstraints: *F10_ColorMode blackonly *F12_CRD pres1
+*UIConstraints: *F12_CRD pres1 *F10_ColorMode blackonly
+*UIConstraints: *F10_ColorMode blackonly *F12_CRD pres2
+*UIConstraints: *F12_CRD pres2 *F10_ColorMode blackonly
+*UIConstraints: *FI1_Sorter False *F02_Collate colsort
+*UIConstraints: *FI1_Sorter False *F02_Collate colsortrev
+*UIConstraints: *FI1_Sorter False *F02_Collate grpsort
+*UIConstraints: *FI1_Sorter False *F02_Collate grpsortrev
+*UIConstraints: *F05A_UseForm formU1 *F11_ColorDepth 1bit
+*UIConstraints: *F05A_UseForm formU2 *F11_ColorDepth 1bit
+*UIConstraints: *F05A_UseForm formU3 *F11_ColorDepth 1bit
+*UIConstraints: *F05A_UseForm formU4 *F11_ColorDepth 1bit
+*UIConstraints: *F05A_UseForm formU5 *F11_ColorDepth 1bit
+*UIConstraints: *F05B_CreateForm formC1 *F09_Output outcopier
+*UIConstraints: *F05B_CreateForm formC2 *F09_Output outcopier
+*UIConstraints: *F05B_CreateForm formC3 *F09_Output outcopier
+*UIConstraints: *F05B_CreateForm formC4 *F09_Output outcopier
+*UIConstraints: *F05B_CreateForm formC5 *F09_Output outcopier
+*UIConstraints: *F09_Output outcopier *F05B_CreateForm formC1 
+*UIConstraints: *F09_Output outcopier *F05B_CreateForm formC2
+*UIConstraints: *F09_Output outcopier *F05B_CreateForm formC3
+*UIConstraints: *F09_Output outcopier *F05B_CreateForm formC4
+*UIConstraints: *F09_Output outcopier *F05B_CreateForm formC5
+*UIConstraints: *F01_MediaType transp *F03_Duplex dupfront
+*UIConstraints: *F01_MediaType transp *F03_Duplex dupback
+*UIConstraints: *F01_MediaType transp *F03_Duplex dupboth
+*UIConstraints: *F01_MediaType transpint *F03_Duplex dupfront
+*UIConstraints: *F01_MediaType transpint *F03_Duplex dupback
+*UIConstraints: *F01_MediaType transpint *F03_Duplex dupboth
+*UIConstraints: *F03_Duplex dupfront *F01_MediaType transp 
+*UIConstraints: *F03_Duplex dupback *F01_MediaType transp 
+*UIConstraints: *F03_Duplex dupboth *F01_MediaType transp 
+*UIConstraints: *F03_Duplex dupfront *F01_MediaType transpint 
+*UIConstraints: *F03_Duplex dupback *F01_MediaType transpint 
+*UIConstraints: *F03_Duplex dupboth *F01_MediaType transpint 
+*UIConstraints: *F01_MediaType transp *F04_Signature sigbook
+*UIConstraints: *F01_MediaType transpint *F04_Signature sigbook
+*UIConstraints: *F04_Signature sigbook *F01_MediaType transp 
+*UIConstraints: *F04_Signature sigbook *F01_MediaType transpint 
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.002)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.003)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.003)" Standard ROM
+*Font Bookman-Demi: Standard "(001.001)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.001)" Standard ROM
+*Font Bookman-Light: Standard "(001.001)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.001)" Standard ROM
+*Font Courier: Standard "(002.002)" Standard ROM
+*Font Courier-Bold: Standard "(002.002)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002.002)" Standard ROM
+*Font Courier-Oblique: Standard "(002.002)" Standard ROM
+*Font Helvetica: Standard "(001.006)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.007)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.007)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.006)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.007)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.006)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.006)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.008)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.006)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.005)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.006)" Standard ROM
+*Font Palatino-Bold: Standard "(001.005)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.005)" Standard ROM
+*Font Palatino-Italic: Standard "(001.005)" Standard ROM
+*Font Palatino-Roman: Standard "(001.005)" Standard ROM
+*Font Symbol: Special "(001.003)" Special ROM
+*Font Times-Bold: Standard "(001.007)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.009)" Standard ROM
+*Font Times-Italic: Standard "(001.007)" Standard ROM
+*Font Times-Roman: Standard "(001.007)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.003)" Standard ROM
+*Font ZapfDingbats: Special "(001.002)" Special ROM

@@ -1,0 +1,198 @@
+-------------------------------------------------
+           Microsoft Windows Millennium Edition
+              README for Windows Report Tool
+ 	                 May 2000   
+     -------------------------------------------------
+	
+       (c) Copyright Microsoft Corporation, 2000
+
+This document provides complementary or late-breaking information to 
+supplement the Microsoft Millennium Edition (Windows Me) documentation.
+
+------------------------
+HOW TO USE THIS DOCUMENT
+------------------------
+
+To view this file on-screen in Notepad, maximize the 
+Notepad window.
+
+To print this file, open it in Notepad or another word 
+processor, and then on the File menu, click Print.
+
+The Windows Report Tool is used by support and development engineers 
+to make the Microsoft Windows operating system more robust by fixing 
+the problems you report. When you submit a report, the tool takes a 
+snapshot of your computer settings and selected system and application 
+files. 
+
+--------
+CONTENTS
+--------
+
+DESCRIBING THE PROBLEM	
+
+INCLUDING/EXCLUDING FILES FROM THE REPORT
+
+PROVIDING ACCURATE COMPUTER SETTINGS
+
+SENDING A REPORT
+
+UPDATING YOUR NAME AND ADDRESS
+
+WORKING WITH REPORTS
+
+CLEARING REPORT HISTORY
+
+
+DESCRIBING THE PROBLEM	
+======================
+
+To report a problem, perform the following procedure.
+
+1. In the Windows Report Tool dialog box, do the following: 
+
+     - Type a brief description of the problem, including the exact 
+       title and text of any error messages you see. 
+     - Describe what you expected to happen in addition to what actually 
+       occurred. 
+     - List and number the detailed steps required to duplicate the problem. 
+
+2. On the Options menu, click Collected Information. 
+
+3. Under Files to Copy, select or clear the check box next to each file name, 
+   to create a list of relevant system or application files you want copied and 
+   submitted with the report, and then click OK. 
+
+ Notes
+ * The Windows Report Tool automatically selects all files listed in 
+ Files to Copy. To include only required files in the report, click Clear All. 
+ The Windows Report Tool automatically includes all your computer's system 
+ settings in the report. 
+ 
+ * If you tried to fix the problem before creating and saving a report, the system 
+ settings in the report won't reflect the state of your computer when the problem 
+ occurred. If possible, restore the original settings, and reproduce the problem 
+ before you submit the report. 
+
+
+INCLUDING/EXCLUDING FILES FROM THE REPORT
+=========================================
+
+To include extra files in your report:
+
+1. On the Options menu, click Collected Information, and then click Add. 
+
+2. In the Select File to Include dialog box, find the file you want, and 
+   then click Open. The file is now included in the Files to Copy list. 
+
+
+To exclude files from a report :
+
+1. On the Options menu, click Collected Information. 
+
+2. Under Files to Copy, clear the check box next to each file name 
+   you do not want copied, and then click OK. 
+
+    Note
+    * To exclude all optional files from being copied, click Clear All. 
+
+
+PROVIDING ACCURATE COMPUTER SETTINGS
+====================================
+
+When you create a report, the Windows Report Tool automatically copies all 
+current system information from your computer. If you create the report 
+immediately after the problem occurs, the system settings that were in effect 
+when the problem occurred will be saved. You don’t need to do anything else.
+
+If you attempt to fix the problem and then decide to report it later, your 
+computer settings will be different from those that were in effect when the 
+problem occurred. Submitting such a report will provide inaccurate information.
+
+If you lose your Internet connection, save your report to a floppy disk. Open the 
+report on another computer, and submit it from there.
+
+
+SENDING A REPORT
+================
+
+To send a report:
+
+1. In the Windows Report Tool dialog box, describe the problem, verify the files to 
+   be copied, and then click Next. 
+
+2. Complete any required fields in the Windows Report Tool dialog box, and then 
+   click Send. 
+
+
+UPDATING YOUR NAME AND ADDRESS
+==============================
+
+To update your personal information:
+
+1. On the Options menu, click User Information.
+ 
+2. In the User Information dialog box, type the correct information, and then 
+   click OK. 
+
+ Note
+ * Previous changes made to the name or e-mail address in the Windows Report Tool 
+ dialog box will override the information in the User Information dialog box.
+
+
+WORKING WITH REPORTS
+====================
+
+To save a report:
+
+- On the File menu, click Save.
+
+ Note
+ * To automatically save each report you create and send, click the Options menu, and 
+ then click Auto Save On Submit. A check mark will appear next to this option when 
+ it is selected. 
+
+
+To edit a report:
+
+1. In the Windows Report Tool dialog box, click the File menu, and then click Open. 
+
+2. In the Open Report dialog box, click the report file name, and then click Open. 
+
+3. In the Windows Report Tool dialog box, you can make the following modifications:
+ 
+	- Edit the report’s description. 
+	- Select a different area for the report. 
+	- Change the files selected for the report by clicking Options and then 
+          clicking Collected Information. 
+
+4. When the edited report is complete, click Next. 
+
+ Note
+ * If you select Auto Save on Submit on the Options menu, your reports are 
+ automatically saved in your computer's Winrep folder when you click Next. 
+
+
+To print a report:
+
+- On the File menu, click Print.
+
+ Note
+ * You can also print reports that have been saved. 
+
+
+CLEARING REPORT HISTORY
+======================
+
+To clear your report history: 
+
+1. On the File menu, click History. 
+
+2. In the Submitted Report History dialog box, click Clear History.
+ 
+ Note
+ * Clearing your report history does not delete any reports saved to your computer 
+ or any reports previously sent. 
+
+
+

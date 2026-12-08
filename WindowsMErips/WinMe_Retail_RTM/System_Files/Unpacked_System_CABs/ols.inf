@@ -1,0 +1,515 @@
+[Version]
+Signature  = "$CHICAGO$"
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+SetupClass = BASE
+[DestinationDirs]
+ols.base.copy.inf        = 17
+ols.base.copy.win        = 25
+ols.base.del.txt         = 25,%Desktop%\%OnlineShort%
+ols.base.del.AOL         = 24,%OEM_PROGRAMF%\%OnlineShort%\%AOL%
+ols.base.del.ATT         = 24,%OEM_PROGRAMF%\%OnlineShort%\%ATT%
+ols.base.del.Compuserve  = 24,%OEM_PROGRAMF%\%OnlineShort%\%CompuShort%
+ols.base.del.Prodigy     = 24,%OEM_PROGRAMF%\%OnlineShort%\%Prodigy%
+ols.oc.copy.AOL          = 24,%OEM_PROGRAMF%\%OnlineShort%\%AOL%
+ols.oc.copy.ATT          = 24,%OEM_PROGRAMF%\%OnlineShort%\%ATT%
+ols.oc.copy.Compuserve   = 24,%OEM_PROGRAMF%\%OnlineShort%\%CompuShort%
+ols.oc.copy.Prodigy      = 24,%OEM_PROGRAMF%\%OnlineShort%\%Prodigy%
+ols.oc.copy.Earthlink    = 24,%OEM_PROGRAMF%\%OnlineShort%\%Earthlink.SFN%
+ols.oc.copy.MSN          = 24,%OEM_PROGRAMF%\%OnlineShort%\%MSNDir%
+ols.base.copy.MSN        = 24,%OEM_PROGRAMF%\%OnlineShort%\%MSNDir%
+ols.oc.copy.MSN.ocx      = 24,%OEM_PROGRAMF%\%OnlineShort%\%MSNDir%\OCX
+ols.oc.copy.System       = 25
+[BaseWinOptions]
+ols.base
+core.msn
+[ols.base]
+CopyFiles   = ols.base.copy.inf, ols.base.copy.win
+DelFiles    = ols.base.del.AOL, ols.base.del.ATT, ols.base.del.Compuserve, ols.base.del.Prodigy, ols.oc.copy.MSN, ols.oc.copy.AOL, ols.oc.copy.ATT, ols.oc.copy.Compuserve, ols.oc.copy.Prodigy, ols.oc.copy.Earthlink, ols.base.del.txt
+AddReg      = ols.oc.addreg, ols.base.addreg, ols.base.addreg.msn, ols.base.del.txt.addreg, ols.oc.addreg.common
+UpdateInis  = ols.base.inis, ols.base.inis.onetime, ols.oc.ini.common
+PerUserInstall = ols.pui
+[core.msn]
+CopyFiles   = ols.oc.copy.MSN, ols.oc.copy.System, ols.base.copy.msn, ols.oc.copy.msn.ocx
+AddReg      = ols.oc.addreg.MSN
+PerUserInstall = ols.msn.pui
+RegisterOCXs =RegisterOCXSection
+[ols.base.copy.inf]
+ols.inf
+[ols.base.copy.win]
+services.txt
+[ols.base.del.txt]
+abouto~1.txt
+aboutt~1.txt
+[ols.base.del.txt.addreg]
+HKLM,%KEY_DELETE%\OnlineServices,,0,"%25%\%Desktop%\%OnlineShort%"
+HKLM,%KEY_DELETE%\OnlineServices,Abouto~1.txt,0,"%LFN_OLS_TXT_1%"
+HKLM,%KEY_DELETE%\OnlineServices,Aboutt~1.txt,0,"%LFN_OLS_TXT_2%"
+[ols.base.addreg]
+HKLM,%KEY_RENAME%\Desktop1,,,%25%
+HKLM,%KEY_RENAME%\Desktop1,%Desktop%,,!$!$!$!$.DSK
+HKLM,%KEY_RENAME%\Desktop1,!$!$!$!$.DSK,,"%DesktopLong%"
+[ols.base.addreg.msn]              
+HKCU,"Software\Microsoft\MSN\Settings",IgnorePV,1,1
+HKLM,%KEY_RUNONCE%,"msnsetup",,"%11%\regsvr32.exe /s ""%24%\%OEM_PROGRAMF%\%OnlineShort%\%MSNDir%\OCX\msnsetup.dll"""
+[OlsPerUser]
+AddReg = ols.base.addreg.msn
+UpdateInis = ols.base.inis
+[ols.pui]
+GUID = "OlsPerUser"
+DisplayName = %PUI_DESC_OLS%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection OlsPerUser 64 %17%\ols.inf"
+DontAsk = 2
+[ols.base.del.AOL]
+aolsetup.exe
+setup25i.ex
+setup32.exe
+aol30us.exe
+aol30ca.exe
+aol30uk.exe
+[ols.base.del.ATT]
+attkit.exe
+accesbtn.gif
+attlogo.gif
+attwns.ico
+attwns1.htm
+attwnsvc.isp
+balloon.jpg
+blglobe.gif
+cancel.ins
+custcare.gif
+earth.gif
+easybtn.gif
+headline.htm
+jumper.gif
+mgrmap.gif
+onlinebt.gif
+reliabtn.gif
+roadpage.gif
+shopbtn.gif
+signbtn.gif
+signup_b.gif
+title2.gif
+univcard.gif
+wnmenu.htm
+wntext.htm
+worldbtn.gif
+[ols.base.del.Compuserve]
+cs3kit.exe
+cssetup.exe
+wowkit.exe
+[ols.base.del.Prodigy]
+prokit.exe
+[ols.base.inis]
+setup.ini, progman.groups,,"OLS_Menu=%OnlineLong%"
+setup.ini, OLS_Menu,, """%CompuDesc_OSR2%"""
+setup.ini, OLS_Menu,, """%ProdigyDesc_OSR2%"""
+setup.ini, OLS_Menu,, """%AOLDesc_OSR2%"""
+setup.ini, OLS_Menu,, """%ATTDesc_OSR2%"""
+setup.ini, OLS_Menu,, """%WOWDesc_OSR2%"""
+setup.ini, OLS_Menu,, """%CompuDesc_old%"""
+setup.ini, OLS_Menu,, """%CISDesc_osr25%"""
+setup.ini, OLS_Menu,, """%ProdigyDesc_osr25%"""
+setup.ini, OLS_Menu,, """%Setup_MSNDESC_osr25%"""
+setup.ini, OLS_Menu,, """%AOLDesc_win98old%"""
+setup.ini, progman.groups,,"OLS_Desktop=""..\..\%DesktopLong%\%OnlineLong%"""
+setup.ini, OLS_Desktop,, """%OnlineTxtLong%"""
+setup.ini, OLS_Desktop,, """%CompuDesc_OSR2%"""
+setup.ini, OLS_Desktop,, """%ProdigyDesc_OSR2%"""
+setup.ini, OLS_Desktop,, """%AOLDesc_OSR2%"""
+setup.ini, OLS_Desktop,, """%ATTDesc_OSR2%"""
+setup.ini, OLS_Desktop,, """%WOWDesc_OSR2%"""
+setup.ini, OLS_Desktop,, """%Old_Signup_Link%"""
+setup.ini, OLS_Desktop,, """%Setup_MSNDesc%"""
+setup.ini, OLS_Desktop,, """%CompuDesc_old%"""
+setup.ini, OLS_Desktop,, """%CISDesc_osr25%"""
+setup.ini, OLS_Desktop,, """%ProdigyDesc_osr25%"""
+setup.ini, OLS_Desktop,, """%Setup_MSNDESC_osr25%"""
+setup.ini, OLS_Desktop,, """%AOLDesc_win98old%"""
+setup.ini, progman.groups,, "groupOLS_Acc=%APPS_DESC%"
+setup.ini, groupOLS_Acc,, """%Signup_Link_Desc%"""
+setup.ini, groupOLS_Acc,, """%Old_Signup_Link%"""
+[ols.base.inis.onetime]
+setup.ini, OLS_Menu,, """%MSNDesc%"""
+setup.ini, OLS_Menu,, """%CompuDesc%"""
+setup.ini, OLS_Menu,, """%ProdigyDesc%"""
+setup.ini, OLS_Menu,, """%AOLDesc%"""
+setup.ini, OLS_Menu,, """%ATTDesc%"""
+setup.ini, OLS_Menu,, """%ATTOldDesc%"""
+setup.ini, OLS_Desktop,, """%MSNDesc%"""
+setup.ini, OLS_Desktop,, """%CompuDesc%"""
+setup.ini, OLS_Desktop,, """%ProdigyDesc%"""
+setup.ini, OLS_Desktop,, """%AOLDesc%"""
+setup.ini, OLS_Desktop,, """%ATTDesc%"""
+setup.ini, OLS_Desktop,, """%ATTOldDesc%"""
+[Optional Components]
+OLSTop
+AOL
+ATT
+Prodigy
+Earthlink
+[OLSTop]
+OptionDesc  = %OLSTop_Desc%
+Tip         = %OLSTop_Tip%
+IconIndex   = 7              
+[ols.oc.addreg]
+HKLM,%KEY_OPTIONAL%,"OLSTop",,"OLSTop"
+HKLM,%KEY_OPTIONAL%\OLSTop,INF,,"ols.inf"
+HKLM,%KEY_OPTIONAL%\OLSTop,Section,,"OLSTop"
+HKLM,%KEY_OPTIONAL%\OLSTop,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"AOL",,"AOL"
+HKLM,%KEY_OPTIONAL%\AOL,INF,,"ols.inf"
+HKLM,%KEY_OPTIONAL%\AOL,Section,,"AOL"
+HKLM,%KEY_OPTIONAL%\AOL,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"ATT",,"ATT"
+HKLM,%KEY_OPTIONAL%\ATT,INF,,"ols.inf"
+HKLM,%KEY_OPTIONAL%\ATT,Section,,"ATT"
+HKLM,%KEY_OPTIONAL%\ATT,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"Prodigy",,"Prodigy"
+HKLM,%KEY_OPTIONAL%\Prodigy,INF,,"ols.inf"
+HKLM,%KEY_OPTIONAL%\Prodigy,Section,,"Prodigy"
+HKLM,%KEY_OPTIONAL%\Prodigy,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"Earthlink",,"Earthlink"
+HKLM,%KEY_OPTIONAL%\Earthlink,INF,,"ols.inf"
+HKLM,%KEY_OPTIONAL%\Earthlink,Section,,"Earthlink"
+HKLM,%KEY_OPTIONAL%\Earthlink,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"MSN",,"MSN"
+HKLM,%KEY_OPTIONAL%\MSN,INF,,"ols.inf"
+HKLM,%KEY_OPTIONAL%\MSN,Section,,"MSN"
+HKLM,%KEY_OPTIONAL%\MSN,Installed,,"0"
+[ols.oc.ini.common]
+setup.ini, progman.groups,,"OLS_Menu=%OnlineLong%"
+setup.ini, progman.groups,,"OLS_Desktop=""..\..\%DesktopLong%\%OnlineLong%"""
+[ols.oc.addreg.common]
+HKLM,%KEY_RENAME%\OnlineProg1,,,%24%\%OEM_PROGRAMF%
+HKLM,%KEY_RENAME%\OnlineProg1,%OnlineShort%,,!$!$!.ME
+HKLM,%KEY_RENAME%\OnlineProg1,!$!$!.ME,,"%OnlineLong%"
+[AOL]
+OptionDesc  = %AOL_OCDesc%
+Tip         = %AOL_Tip%
+IconIndex   = 7              
+Parent      = OLSTop
+InstallType = 15
+CopyFiles   = ols.oc.copy.AOL
+AddReg      = ols.oc.addreg.common, ols.oc.addreg.AOL
+Uninstall   = ols.oc.del.AOL
+UpdateInis  = ols.oc.ini.AOL
+PerUserInstall = ols.aol.pui
+[ols.oc.del.AOL]
+DelFiles    = ols.oc.copy.AOL
+AddReg      = ols.oc.rem.addreg.AOL
+UpdateInis  = ols.oc.rem.ini.AOL
+PerUserInstall = ols.aol.pui.remove
+[ols.oc.copy.AOL]
+aolsetup.exe
+[ols.oc.addreg.AOL]
+HKLM,%KEY_OPTIONAL%\AOL,Installed,,"1"
+[ols.oc.rem.addreg.AOL]
+HKLM,%KEY_OPTIONAL%\AOL,Installed,,"0"
+HKLM,%KEY_DELETE%\DelOLS,"%AOL%",,"*%AOL%"
+[ols.oc.ini.AOL]
+setup.ini, progman.groups,,"OLS_Menu=%OnlineLong%"
+setup.ini, progman.groups,,"OLS_Desktop=""..\..\%DesktopLong%\%OnlineLong%"""
+setup.ini, OLS_Menu,, """%AOLDesc%"",     """"""%24%\%OEM_PROGRAMF%\%OnlineShort%\%AOL%\aolsetup.exe"""""",,,,,,""%AOL_TOOLTIP%"""
+setup.ini, OLS_Desktop,, """%AOLDesc%"",     ""%24%\%OEM_PROGRAMF%\%OnlineShort%\%AOL%\aolsetup.exe"""
+[ols.oc.rem.ini.AOL]
+setup.ini, progman.groups,,"OLS_Menu=%OnlineLong%"
+setup.ini, progman.groups,,"OLS_Desktop=""..\..\%DesktopLong%\%OnlineLong%"""
+setup.ini, OLS_Menu,, """%AOLDesc%"""
+setup.ini, OLS_Desktop,, """%AOLDesc%"""
+[OlsAolPerUser]
+UpdateInis  = ols.oc.ini.common, ols.oc.ini.AOL
+[ols.aol.pui]
+GUID = "OlsAolPerUser"
+DisplayName = %PUI_DESC_OLS_AOL%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection OlsAolPerUser 64 %17%\ols.inf"
+DontAsk = 2
+[OlsAolPerUserRemove]
+UpdateInis  = ols.oc.ini.common, ols.oc.rem.ini.AOL
+[ols.aol.pui.remove]
+GUID = "OlsAolPerUser"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection OlsAolPerUserRemove 64 %17%\ols.inf"
+[ATT]
+OptionDesc  = %ATT_OCDesc%
+Tip         = %ATT_Tip%
+IconIndex   = 7              
+Parent      = OLSTop
+InstallType = 15
+CopyFiles   = ols.oc.copy.ATT
+AddReg      = ols.oc.addreg.common, ols.oc.addreg.ATT
+Uninstall   = ols.oc.del.ATT
+UpdateInis  = ols.oc.ini.ATT
+PerUserInstall = ols.att.pui
+[ols.oc.del.ATT]
+DelFiles    = ols.oc.copy.ATT
+AddReg      = ols.oc.rem.addreg.ATT
+UpdateInis  = ols.oc.rem.ini.ATT
+PerUserInstall = ols.att.pui.remove
+[ols.oc.copy.ATT]
+attsetup.exe
+[ols.oc.addreg.ATT]
+HKLM,%KEY_OPTIONAL%\ATT,Installed,,"1"
+[ols.oc.rem.addreg.ATT]
+HKLM,%KEY_OPTIONAL%\ATT,Installed,,"0"
+HKLM,%KEY_DELETE%\DelOLS,"%ATT%",,"*%ATT%"
+[ols.oc.ini.ATT]
+setup.ini, progman.groups,,"OLS_Menu=%OnlineLong%"
+setup.ini, progman.groups,,"OLS_Desktop=""..\..\%DesktopLong%\%OnlineLong%"""
+setup.ini, OLS_Menu,, """%ATTDesc%"",""""""%24%\%OEM_PROGRAMF%\%OnlineShort%\%ATT%\attsetup.exe"""""",,,,,,""%ATT_TOOLTIP%"""
+setup.ini, OLS_Desktop,, """%ATTDesc%"",     ""%24%\%OEM_PROGRAMF%\%OnlineShort%\%ATT%\attsetup.exe"""
+[ols.oc.rem.ini.ATT]
+setup.ini, progman.groups,,"OLS_Menu=%OnlineLong%"
+setup.ini, progman.groups,,"OLS_Desktop=""..\..\%DesktopLong%\%OnlineLong%"""
+setup.ini, OLS_Menu,, """%ATTDesc%"""
+setup.ini, OLS_Desktop,, """%ATTDesc%"""
+[OlsAttPerUser]
+UpdateInis  = ols.oc.ini.common, ols.oc.ini.ATT
+[ols.att.pui]
+GUID = "OlsAttPerUser"
+DisplayName = %PUI_DESC_OLS_ATT%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection OlsAttPerUser 64 %17%\ols.inf"
+DontAsk = 2
+[OlsAttPerUserRemove]
+UpdateInis  = ols.oc.ini.common, ols.oc.rem.ini.ATT
+[ols.att.pui.remove]
+GUID = "OlsAttPerUser"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection OlsAttPerUserRemove 64 %17%\ols.inf"
+[Prodigy]
+OptionDesc  = %Prodigy_OCDesc%
+Tip         = %Prodigy_Tip%
+IconIndex   = 7              
+Parent      = OLSTop
+InstallType = 15
+CopyFiles   = ols.oc.copy.Prodigy
+AddReg      = ols.oc.addreg.common, ols.oc.addreg.Prodigy
+Uninstall   = ols.oc.del.Prodigy
+UpdateInis  = ols.oc.ini.Prodigy
+PerUserInstall = ols.prodigy.pui
+[ols.oc.del.Prodigy]
+DelFiles    = ols.oc.copy.Prodigy
+AddReg      = ols.oc.rem.addreg.Prodigy
+UpdateInis  = ols.oc.rem.ini.Prodigy
+PerUserInstall = ols.prodigy.pui.remove
+[ols.oc.copy.Prodigy]
+pro_acce.gif
+pro_acce.htm
+pro_can.ins
+pro_canc.gif
+pro_cont.htm
+pro_esp.isp
+pro_indx.htm
+pro_logo.gif
+pro_mail.gif
+pro_memb.gif
+pro_navi.htm
+pro_ols.isp
+pro_orb.ico
+pro_orga.htm
+pro_orga.gif
+pro_pcma.gif
+pro_pers.gif
+pro_pers.htm
+pro_reso.gif
+pro_reso.htm
+pro_sign.gif
+pro_site.gif
+pro_tria.gif
+pro_tria.htm
+pro_unta.gif
+pro_welc.gif
+[ols.oc.addreg.Prodigy]
+HKLM,%KEY_OPTIONAL%\Prodigy,Installed,,"1"
+[ols.oc.rem.addreg.Prodigy]
+HKLM,%KEY_OPTIONAL%\Prodigy,Installed,,"0"
+HKLM,%KEY_DELETE%\DelOLS,"%Prodigy%",,"*%Prodigy%"
+[ols.oc.ini.Prodigy]
+setup.ini, progman.groups,,"OLS_Menu=%OnlineLong%"
+setup.ini, progman.groups,,"OLS_Desktop=""..\..\%DesktopLong%\%OnlineLong%"""
+setup.ini, OLS_Menu,, """%ProdigyDesc%"", ""%29402%\isignup.exe %24%\%OEM_PROGRAMF%\%OnlineShort%\%Prodigy%\pro_indx.htm"",""%24%\%OEM_PROGRAMF%\%OnlineShort%\%PRODIGY%\pro_orb.ICO"",,,,,""%Prodigy_TOOLTIP%"""
+setup.ini, OLS_Desktop,, """%ProdigyDesc%"", ""%29402%\isignup.exe %24%\%OEM_PROGRAMF%\%OnlineShort%\%Prodigy%\pro_indx.htm"", ""%24%\%OEM_PROGRAMF%\%OnlineShort%\%PRODIGY%\pro_orb.ICO"",0"
+[ols.oc.rem.ini.Prodigy]
+setup.ini, progman.groups,,"OLS_Menu=%OnlineLong%"
+setup.ini, progman.groups,,"OLS_Desktop=""..\..\%DesktopLong%\%OnlineLong%"""
+setup.ini, OLS_Menu,, """%ProdigyDesc%"""
+setup.ini, OLS_Desktop,, """%ProdigyDesc%"""
+[OlsProdigyPerUser]
+UpdateInis  = ols.oc.ini.common, ols.oc.ini.Prodigy
+[ols.prodigy.pui]
+GUID = "OlsProdigyPerUser"
+DisplayName = %PUI_DESC_OLS_PRO%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection OlsProdigyPerUser 64 %17%\ols.inf"
+DontAsk = 2
+[OlsProdigyPerUserRemove]
+UpdateInis  = ols.oc.ini.common, ols.oc.rem.ini.Prodigy
+[ols.prodigy.pui.remove]
+GUID = "OlsProdigyPerUser"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection OlsProdigyPerUserRemove 64 %17%\ols.inf"
+[Earthlink]
+OptionDesc  = %Earthlink_OCDesc%
+Tip         = %Earthlink_Tip%
+IconIndex   = 7              
+Parent      = OLSTop
+InstallType = 15
+CopyFiles   = ols.oc.copy.Earthlink
+AddReg      = ols.oc.addreg.common, ols.oc.addreg.Earthlink
+Uninstall   = ols.oc.del.Earthlink
+UpdateInis  = ols.oc.ini.Earthlink
+PerUserInstall = ols.Earthlink.pui
+[ols.oc.del.Earthlink]
+DelFiles    = ols.oc.copy.Earthlink
+AddReg      = ols.oc.rem.addreg.Earthlink
+UpdateInis  = ols.oc.rem.ini.Earthlink
+PerUserInstall = ols.Earthlink.pui.remove
+[ols.oc.copy.Earthlink]
+logo.gif,elnklogo.gif
+earthlnk.ico
+link.isp
+yourinet.gif
+awards.gif
+button.gif
+earthlnk.htm
+join.gif
+[ols.oc.addreg.Earthlink]
+HKLM,%KEY_OPTIONAL%\Earthlink,Installed,,"1"
+[ols.oc.rem.addreg.Earthlink]
+HKLM,%KEY_OPTIONAL%\Earthlink,Installed,,"0"
+HKLM,%KEY_DELETE%\DelOLS,"%Earthlink.SFN%",,"*%Earthlink%"
+[ols.oc.ini.Earthlink]
+setup.ini, progman.groups,,"OLS_Menu=%OnlineLong%"
+setup.ini, progman.groups,,"OLS_Desktop=""..\..\%DesktopLong%\%OnlineLong%"""
+setup.ini, OLS_Menu,, """%EarthlinkDesc%"", ""%29402%\isignup.exe %24%\%OEM_PROGRAMF%\%OnlineShort%\%Earthlink.SFN%\earthlnk.htm"",""%24%\%OEM_PROGRAMF%\%OnlineShort%\%Earthlink.SFN%\earthlnk.ICO"",,,,,""%Earthlink_TOOLTIP%"""
+setup.ini, OLS_Desktop,, """%EarthlinkDesc%"", ""%29402%\isignup.exe %24%\%OEM_PROGRAMF%\%OnlineShort%\%Earthlink.SFN%\earthlnk.htm"", ""%24%\%OEM_PROGRAMF%\%OnlineShort%\%Earthlink.SFN%\earthlnk.ICO"",0"
+[ols.oc.rem.ini.Earthlink]
+setup.ini, progman.groups,,"OLS_Menu=%OnlineLong%"
+setup.ini, progman.groups,,"OLS_Desktop=""..\..\%DesktopLong%\%OnlineLong%"""
+setup.ini, OLS_Menu,, """%EarthlinkDesc%"""
+setup.ini, OLS_Desktop,, """%EarthlinkDesc%"""
+[OlsEarthlinkPerUser]
+UpdateInis  = ols.oc.ini.common, ols.oc.ini.Earthlink
+[ols.Earthlink.pui]
+GUID = "OlsEarthlinkPerUser"
+DisplayName = %PUI_DESC_OLS_ELNK%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection OlsEarthlinkPerUser 64 %17%\ols.inf"
+DontAsk = 2
+[OlsEarthlinkPerUserRemove]
+UpdateInis  = ols.oc.ini.common, ols.oc.rem.ini.Earthlink
+[ols.Earthlink.pui.remove]
+GUID = "OlsEarthlinkPerUser"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection OlsEarthlinkPerUserRemove 64 %17%\ols.inf"
+[ols.oc.copy.System]
+MSNCreat.exe
+[ols.oc.copy.MSN]
+Msnboot.exe
+[ols.base.copy.MSN]
+msn50.cab,WIN_ol.cab
+msnlogo.ico
+[ols.oc.copy.MSN.ocx]
+msnsetup.dll
+[ols.oc.addreg.MSN]
+HKLM,%KEY_RUNONCE%,"msncreat",,"%25%\MSNCreat.exe Install 600 455"
+HKLM,%KEY_OPTIONAL%\MSN,Installed,,"1"
+[ols.oc.rem.addreg.MSN]
+HKLM,%KEY_RUNONCE%,"msnicon",,"%25%\MSNCreat.exe remove Metro.inf Remove"
+HKLM,%KEY_OPTIONAL%\MSN,Installed,,"0"
+HKLM,%KEY_DELETE%\DelOLS,"%MSN%",,"*%MSN%"
+[OlsMsnPerUser]
+UpdateInis  = ols.oc.ini.common, ols.oc.ini.MSN
+[ols.msn.pui]
+GUID = "OlsMsnPerUser"
+DisplayName = %PUI_DESC_OLS_MSN%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection OlsMsnPerUser 64 %17%\ols.inf"
+DontAsk = 2
+[OlsMsnPerUserRemove]
+UpdateInis  = ols.oc.ini.common, ols.oc.rem.ini.MSN
+[ols.msn.pui.remove]
+GUID = "OlsMsnPerUser"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection OlsMsnPerUserRemove 64 %17%\ols.inf"
+[Strings]
+KEY_RUNONCE       = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+KEY_OPTIONAL      = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_RENAME        = "Software\Microsoft\Windows\CurrentVersion\RenameFiles"
+KEY_DELETE        = "Software\Microsoft\Windows\CurrentVersion\DeleteFiles"
+Desktop           = "Desktop"
+DesktopLong       = "Desktop"
+APPS_DESC         = "Accessories"       
+OEM_PROGRAMF      = "Progra~1"          
+OnlineShort       = "Online~1"
+OnlineLong        = "Online Services"
+Internet          = "Intern~1"
+ICW               = "Connec~1"
+CompuShort        = "Compus~1"
+CompuLong         = "CompuServe"
+AOL               = "AOL"
+ATT               = "AT&T"
+Prodigy           = "Prodigy"
+MSN               = "MSN"
+MSNDir            = "MSN50"
+Earthlink.SFN     = "EARTHL~1"
+Earthlink         = "EarthLink"
+AOLDesc_OSR2      = "AOL & Internet FREE Trial!"
+ATTDesc_OSR2      = "AT&T WorldNet Signup"
+CompuDesc_OSR2    = "Setup CompuServe 3.0"
+CompuDesc_old     = "Setup CompuServe"
+ProdigyDesc_OSR2  = "Prodigy Internet 1.2.4"
+WOWDesc_OSR2      = "Setup WOW! from CompuServe"
+CISDesc_osr25        ="Setup CompuServe"
+attDesc_osr25        ="AT&T WorldNet Service"
+ProdigyDesc_osr25    ="Try Prodigy Internet Free!"
+Setup_MSNDESC_osr25  = "Try The Microsoft Network"
+MSNDESC_osr25        = "The Microsoft Network"
+AOLDesc_win98old  = "AOL"
+AOLDesc           = "America Online"
+ATTDesc           = "AT&T WorldNet Service"
+CompuDesc         = "CompuServe"
+ProdigyDesc       = "Prodigy Internet"
+MSNDesc           = "The Microsoft Network"
+Setup_MSNDesc     = "Set Up The Microsoft Network"
+ATTOldDesc        = "AT&T WorldNet"
+Signup_Link_Desc  = "The Microsoft Network"
+Old_Signup_Link   = "Sign Up for The Microsoft Network"
+EarthlinkDesc     = "Earthlink Internet Services"
+OnlineTxtLong     = "About The Online Services"
+LFN_OLS_TXT_1     = "About Online Services.txt"               
+LFN_OLS_TXT_2     = "About The Online Services.txt"           
+OLSTop_Desc       = "Online Services"
+OLSTop_Tip        = "Adds support for America Online, AT&T WorldNet Service, Prodigy, and EarthLink Internet online services."
+AOL_OCDesc        = "America Online"
+AOL_Tip           = "Sets up your computer for the installation of America Online."
+ATT_OCDesc        = "AT&T WorldNet Service"
+ATT_Tip           = "Sets up your computer for the installation of AT&T WorldNet Service."
+MSN_OCDesc        = "The Microsoft Network"
+MSN_Tip           = "Sets up your computer for the installation of The Microsoft Network."
+Compuserve_OCDesc = "CompuServe"
+Compuserve_Tip    = "Sets up your computer for the installation of CompuServe."
+Prodigy_OCDesc    = "Prodigy Internet"
+Prodigy_Tip       = "Sets up your computer for the installation of Prodigy Internet."
+Earthlink_OCDesc      = "EarthLink"
+Earthlink_Tip         = "Sets up your computer for the installation of Earthlink Internet Services." 
+PUI_VERSION       = "4,90,1,1"
+PUI_DESC_OLS      = "Windows Setup - Online Services"
+PUI_DESC_OLS_AOL  = "Windows Setup - America Online"
+PUI_DESC_OLS_ATT  = "Windows Setup - AT&T WorldNet Service"
+PUI_DESC_OLS_CS   = "Windows Setup - CompuServe"
+PUI_DESC_OLS_PRO  = "Windows Setup - Prodigy Internet"
+PUI_DESC_OLS_ELNK = "Windows Setup - Earthlink Internet"
+PUI_DESC_OLS_MSN  = "Windows Setup - The Microsoft Network"
+AOL_TOOLTIP       = "Connects you to America Online if you have an Internet Connection."
+ATT_TOOLTIP       = "Connects you to ATT Worldnet Service if you have an Internet Connection."
+Prodigy_TOOLTIP       = "Connects you to Prodigy Internet if you have an Internet Connection."
+Earthlink_TOOLTIP     = "Connects you to Earthlink Internet if you have an Internet Connection."

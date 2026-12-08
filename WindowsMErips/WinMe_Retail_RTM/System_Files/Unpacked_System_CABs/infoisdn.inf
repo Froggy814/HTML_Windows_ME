@@ -1,0 +1,82 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=Net
+provider=%PROVIDER%         
+DriverVer=06/08/2000
+[Manufacturer]
+%MANUFACTURER%=CoreLogic    
+%PROVIDER%=CoreLogic    
+[CoreLogic]
+%INFOISDN.DeviceDesc%=INFOISDN.ndi, "*ICI1995"   
+[INFOISDN.ndi]
+AddReg=INFOISDN.ndi.reg,INFOISDN.Gen.Resources,INFOISDN.Gen.Params,INFOISDN.Line0.Gen.Params
+LogConfig=INFOISDN.LogConfig        
+DriverVer=06/08/2000
+[INFOISDN.LogConfig]
+IRQConfig=3,5,7,9,10,11,12,15   
+IOConfig=10@200-3FF%FFF0(3FF::)
+MemConfig=4000@C0000-DFFFF%FFFFC000
+ConfigPriority=HARDRECONFIG
+[INFOISDN.ndi.reg]
+HKR,,DevLoader,,*ndis                           
+HKR,,DeviceVxDs,,infoisdn.sys                   
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"INFOISDN"              
+HKR,NDIS,MajorNdisVersion,HEX,03                
+HKR,NDIS,MinorNdisVersion,HEX,0A                
+HKR,Ndi\Interfaces,DefUpper,,"ndiswan"
+HKR,Ndi\Interfaces,DefLower,,"isdn"
+HKR,Ndi\Interfaces,UpperRange,,"ndiswan"
+HKR,Ndi\Interfaces,LowerRange,,"isdn"
+HKR,Ndi,InstallInf,,"NDISWAN.INF"
+HKR,Ndi\Compatibility,RequireAll,,"NDISWAN"
+HKR,Ndi\Install,ndiswan,,"INFOISDN.ndiswan"
+HKLM,SYSTEM\CurrentControlSet\Services\RemoteAccess\Authentication\Class\isdn\PPPMAC,,,
+[INFOISDN.Gen.Resources]
+HKR,,InterruptNumber,1,04,00,00,00
+HKR,NDI\params\InterruptNumber,resc,1,04,00,00,00
+HKR,NDI\params\InterruptNumber,flag,1,20,00,00,00
+HKR,NDI\params\InterruptNumber,ParamDesc,,"Interrupt Level"
+HKR,,MemoryMappedBaseAddress,1,01,00,00,00
+HKR,NDI\params\MemoryMappedBaseAddress,resc,1,01,00,00,00
+HKR,NDI\params\MemoryMappedBaseAddress,flag,1,20,00,00,00
+HKR,NDI\params\MemoryMappedBaseAddress,ParamDesc,,"Memory Mapped Base Address"
+HKR,NDI\params\MemoryMappedBaseAddress,paragraph,,1
+HKR,,IOBaseAddress,1,02,00,00,00
+HKR,NDI\params\IOBaseAddress,resc,1,02,00,00,00
+HKR,NDI\params\IOBaseAddress,flag,1,20,00,00,00
+HKR,NDI\params\IOBaseAddress,ParamDesc,,"I/O Base Address"
+[INFOISDN.Gen.Params]
+HKR,,BoardType,,"isdn"
+HKR,,BoardName,,"CoreLogic NetViper-100 ISDN Adapter"
+HKR,,AddressList,,"010203040506"
+HKR,Ndi,DeviceID,,%NetViper100.DeviceID%    
+[INFOISDN.Line0.Gen.Params]
+HKR,,NumberOfLines,,1
+HKR,TAPI,Properties,1,00,00,00,00
+HKR,TAPI,DeviceCaps,1,14,00,00,00, 00,00,00,00, 00,00,00,00, 01,00,00,00, 00,00,00,00
+HKR,TAPI\Line0,Properties,1,00,00,00,00
+HKR,TAPI\Line0,SwitchType,1,00,00,00,00
+HKR,TAPI\Line0,LineCaps,1,1c,00,00,00, 01,00,00,00, 03,00,00,00, 8e,00,00,00, 07,00,00,00, 02,00,00,00, 00,00,00,00
+HKR,TAPI\Line0\Channel0,Properties,1,00,00,00,00
+HKR,TAPI\Line0\Channel0,ChannelCaps,1,03,00,00,00
+HKR,TAPI\Line0\Channel0,SPID,,""
+HKR,TAPI\Line0\Channel0,Phone,,""
+HKR,TAPI\Line0\Channel1,Properties,1,00,00,00,00
+HKR,TAPI\Line0\Channel1,ChannelCaps,1,03,00,00,00
+HKR,TAPI\Line0\Channel1,SPID,,""
+HKR,TAPI\Line0\Channel1,Phone,,""
+[INFOISDN.ndiswan]
+CopyFiles=INFOISDN.ndiswan.CopyFiles
+[INFOISDN.ndiswan.CopyFiles]
+infoisdn.sys                
+infoisdn.bin                
+[DestinationDirs]
+DefaultDestDir              =11 
+INFOISDN.ndiswan.CopyFiles  =11 
+[strings]
+PROVIDER="CoreLogic"
+MANUFACTURER="CoreLogic"
+INFOISDN.DeviceDesc="CoreLogic NetViper-100 ISDN Adapter"
+NetViper100.DeviceID = "*ICI1995"

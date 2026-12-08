@@ -1,0 +1,16 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Signature="$CHICAGO$"
+SetupClass=BASE
+[DestinationDirs]
+InetMail.Basewin.Copy = 17
+[BaseWinOptions]
+Register.InetMail
+[Register.InetMail]
+DelReg=InetMail.Basewin.Reg
+DelFiles=InetMail.Basewin.Copy
+[InetMail.Basewin.Reg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\InternetMail
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents,InternetMail
+[InetMail.Basewin.Copy]
+INETMAIL.INF

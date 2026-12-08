@@ -1,0 +1,177 @@
+*PPD-Adobe: "4.0"
+*% DPL85501.spd: Simplified form of DPL85501.ppd
+*PCFileName: "DPL85501.PPD"
+*Product: "(Dataproducts LZR 855)"
+*PSVersion: "(1.0) 0"
+*ModelName: "Dataproducts LZR 855"
+*NickName: "Dataproducts LZR 855 v1.0"
+*ShortNickName: "Dataproducts LZR 855 v1.0"
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *Option1/Optional Envelope Feeder: Boolean
+*DefaultOption1: False
+*Option1 True/Installed: ""
+*Option1 False/Not Installed: ""
+*CloseUI: *Option1
+*CloseGroup: InstallableOptions
+*UIConstraints: *Option1 False *InputSlot Envelope
+*ColorDevice: False
+*FreeVM: "353088"
+*LanguageLevel: "1"
+*Password: "0"
+*ExitServer: "
+  count 0 eq {  % is the password on the stack?
+    true
+  }{
+    dup    % potential password
+    statusdict /checkpassword get exec not
+  } ifelse
+  {  %  if no password or not valid
+    (WARNING : Cannot perform the exitserver command.) =
+    (Password supplied is not valid.) =
+    (Please contact the author of this software.) = flush
+    quit
+  } if
+  serverdict /exitserver get exec
+"
+*End
+*DefaultResolution: 300dpi
+*Resolution 300dpi: "300 statusdict /setresolution get exec"
+*?Resolution: "
+save
+  initgraphics
+  0 0 moveto currentpoint matrix defaultmatrix transform
+  0 72 lineto currentpoint matrix defaultmatrix transform
+  3 -1 roll sub dup mul
+  3 1 roll exch sub dup mul
+  add sqrt round cvi
+  (          ) cvs print (dpi) = flush
+restore
+"
+*End
+*ScreenFreq: "60.0"
+*ScreenAngle: "45.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter: "letter"
+*PageSize Legal: "legal"
+*PageSize A4: "a4"
+*PageSize Comm10: "com10envelope"
+*PageSize Monarch: "monarcenvelope"
+*PageSize DL: "dlenvelope"
+*PageSize C5: "c5envelope"
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion Legal: "legal"
+*PageRegion A4: "a4"
+*PageRegion Comm10: "com10envelope"
+*PageRegion Monarch: "monarcenvelope"
+*PageRegion DL: "dlenvelope"
+*PageRegion C5: "c5envelope"
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "20 8 597 784"
+*ImageableArea Legal: "20 15 597 993"
+*ImageableArea A4: "17 15 583 832"
+*ImageableArea Comm10: "15 15 282 669"
+*ImageableArea Monarch: "13 14 266 529"
+*ImageableArea DL: "14 8 297 616"
+*ImageableArea C5: "14 10 452 642"
+*?ImageableArea: "
+save
+  /cvp {(                ) cvs print ( ) print } bind def
+  /upperright {10000 mul floor 10000 div} bind def
+  /lowerleft {10000 mul ceiling 10000 div} bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {lowerleft cvp} repeat
+  exch 2 {upperright cvp} repeat flush
+restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension A4: "595 842"
+*PaperDimension Comm10: "297 684"
+*PaperDimension Monarch: "279 540"
+*PaperDimension DL: "312 624"
+*PaperDimension C5: "459 649"
+*RequiresPageRegion All: True
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Upper
+*InputSlot Upper/Upper tray: "0 statusdict /setpapertray get exec"
+*InputSlot Tray2/Lower tray: "1 statusdict /setpapertray get exec"
+*InputSlot Envelope/Envelope feeder: "0 statusdict /setpapertray get exec"
+*?InputSlot: "
+save
+  [ (Upper) (Lower) (Envelope) ]
+  statusdict /papertray get exec
+  {get exec} stopped { pop pop (Unknown)} if = flush
+restore
+"
+*End
+*CloseUI: *InputSlot
+*OpenUI *ManualFeed: Boolean
+*OrderDependency: 20 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*ManualFeed True: "statusdict /manualfeed true put"
+*ManualFeed False: "statusdict /manualfeed false put"
+*?ManualFeed: "
+save
+  statusdict /manualfeed get {(True)}{(False)}ifelse = flush
+restore
+"
+*End
+*CloseUI: *ManualFeed
+*OpenUI *OutputOrder: PickOne
+*OrderDependency: 50 AnySetup *OutputOrder
+*OutputOrder Normal: "0 statusdict /setoutputtray get exec"
+*OutputOrder Reverse: "1 statusdict /setoutputtray get exec"
+*?OutputOrder: "
+save
+  [ (Normal) (Reverse) ] statusdict /outputtray get exec
+  {get exec} stopped {pop pop (Unknown)} if = flush
+restore
+"
+*End
+*CloseUI: *OutputOrder
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.001)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.001)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.001)" Standard ROM
+*Font Bookman-Demi: Standard "(001.001)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.001)" Standard ROM
+*Font Bookman-Light: Standard "(001.001)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.001)" Standard ROM
+*Font Courier: Standard "(001.004)" Standard ROM
+*Font Courier-Bold: Standard "(001.004)" Standard ROM
+*Font Courier-BoldOblique: Standard "(001.004)" Standard ROM
+*Font Courier-Oblique: Standard "(001.004)" Standard ROM
+*Font Helvetica: Standard "(001.001)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.001)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.001)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.000)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.000)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.000)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.000)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.001)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.002)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.001)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.001)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.002)" Standard ROM
+*Font Palatino-Bold: Standard "(001.001)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.001)" Standard ROM
+*Font Palatino-Italic: Standard "(001.002)" Standard ROM
+*Font Palatino-Roman: Standard "(001.001)" Standard ROM
+*Font Symbol: Special "(001.001)" Special ROM
+*Font Times-Bold: Standard "(001.001)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.001)" Standard ROM
+*Font Times-Italic: Standard "(001.001)" Standard ROM
+*Font Times-Roman: Standard "(001.001)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.002)" Standard ROM
+*Font ZapfDingbats: Special "(001.000)" Special ROM

@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+<title>out of box experience</title>
+<LINK REL="stylesheet" TYPE="text/css" HREF="oobestyl.css">
+</head>
+
+<body  onload="window.parent.IspLoadMe();window.parent.Agent_Activate('ISP');"
+    onunload="window.parent.IspUnLoad();window.parent.Agent_Deactivate();"
+    tabindex=-1
+  style="background-image: url(../images/watermrk.gif);background-color:white; background-position: bottom center;  background-repeat: no-repeat;">
+
+
+
+<table border=0 cellpadding=0 cellspacing=0 width=100% height=100%><tr><td ID=leftmargincell width=7%></td>
+<td ID=maincell valign=middle class="text-primary">
+<br><br>
+
+<span class="title"><ID id= "ISP_str1">
+Do you want to get on the Internet?</ID>
+</span>
+
+<br><br><br>
+
+<span class="text-primary"><ID id= "ISP_str4">
+Please select an option and click </ID><span class="emphasis-lesser"><ID id=xx351>Next</ID></span><ID id=xy123> to continue.</ID></span>
+<br><br>
+<SPAN TABINDEX=-1 CLASS="contents">
+    <table border=0 cellpadding=4 cellspacing=0>
+    <tr>
+        <td width="5%" valign="center">
+<input TABINDEX=2 ID="radioGetNewISP" name="ISP" type="radio" onClick="window.parent.OnClick();" onfocus="window.parent.OnFocus();"></td>
+        <td width="95%" valign="center">
+<LABEL TABINDEX=-1 ACCESSKEY="S" id=ISP_New for="radioGetNewISP" class="text-primary">
+<u>S</u>ign up for <span class="emphasis-lesser"><ID id=cv435>MSN</ID></span><SPAN><ID id=xxd> Internet Access, or use my existing </ID></span><span class="emphasis-lesser"><ID id=cv45>MSN</ID></span><SPAN><ID id=xxc5> account.</ID></SPAN></LABEL></td>
+    </tr>
+
+    <tr>
+        <td><input TABINDEX=3 ID="radioMigrateISP" name="ISP" type="radio" onClick="window.parent.OnClick();" onfocus="window.parent.OnFocus();"></td>
+        <td><LABEL TABINDEX=-1 ACCESSKEY="U" id=ISP_Migrate for=radioMigrateISP class="text-primary"><ID id="ISP_str7"><u>U</u>se my existing Internet account with another service provider.</ID></LABEL></td>
+    </tr>
+    <tr>
+       <td><input TABINDEX=4 ID="radioSelectICS" name="ISP" type="radio" onClick="window.parent.OnClick();" onfocus="window.parent.OnFocus();"></td>
+       <td><LABEL TABINDEX=-1 ACCESSKEY="H" id=ISP_ICS for=radioSelectICS class="text-primary"><ID id="IDICS">Use the shared Internet connection on my <u>h</u>ome network.</ID></LABEL></td>
+    </tr>
+    <tr>
+        <td><input TABINDEX=5 ID="radioSkip" name="ISP" type="radio" onClick="window.parent.OnClick();" onfocus="window.parent.OnFocus();"></td>
+        <td><LABEL TABINDEX=-1 ACCESSKEY="D" id=skipISP for=radioSkip class="text-primary"><ID id="ISP_str73"><u>D</u>o not configure an Internet connection at this time.</ID></LABEL></td>
+    </tr>
+    </table>
+</SPAN>
+
+<script>
+ document.write(window.parent.g_ClickNextStr);
+</script>
+
+<table border=0 class="buttonposition4">
+    <tr>
+  <td width="99%">
+  </td>
+  <td>
+   <BUTTON ID="placeholder1" style="visibility:hidden" class="buttons" TABINDEX=-5 ACCESSKEY="S"> <u>S</u>kip </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnBack" class="buttons" TABINDEX=6 ACCESSKEY="B"> <u>B</u>ack </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnNext" class="buttons" TABINDEX=7 ACCESSKEY="N"> <u>N</u>ext </BUTTON>
+  </td>
+    </tr>
+</table>
+
+<td ID=rightmargincell width=7%>
+</td></tr>
+</table>
+
+
+</body>
+</html>
+

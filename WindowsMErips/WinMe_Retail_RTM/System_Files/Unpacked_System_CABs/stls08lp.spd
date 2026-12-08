@@ -1,0 +1,146 @@
+*Product: "(Star LaserPrinter 8 LincPage)"
+*% STLS08LP.spd: Simplified form of STLS08LP.ppd
+*PSVersion: "(6.0) 3"
+*NickName: "Star LaserPrinter 8 LincPage"
+*ColorDevice: False
+*Password: "0"
+*ExitServer: "serverdict begin exitserver"
+*FreeVM: "166886"
+*DefaultResolution: 300dpi
+*?Resolution: "
+save
+  initgraphics
+  0 0 moveto currentpoint matrix defaultmatrix transform
+  0 72 lineto currentpoint matrix defaultmatrix transform
+  3 -1 roll sub dup mul
+  3 1 roll exch sub dup mul
+  add sqrt round cvi
+  (          ) cvs print (dpi) = flush
+restore
+"
+*End
+*ScreenFreq: "60.0"
+*ScreenAngle: "45.0"
+*DefaultPageSize: A4
+*PageSize Letter: "letter"
+*PageSize Legal: "legal"
+*PageSize Note: "note"
+*PageSize A4: "a4"
+*PageSize B5: "b5"
+*PageSize LetterSmall: "lettersmall"
+*PageSize A4Small: "a4small"
+*?PageSize: "
+ save statusdict begin
+ /papersize where{ pop
+  12 dict begin
+   /lettertray (Letter) def /legaltray (Legal) def
+   /11x17tray (Tabloid) def /ledgertray (Ledger) def
+   /a3tray (A3) def /a4tray (A4) def
+   /a5tray (A5) def /b4tray (B4) def
+   /b5tray (B5) def /executivetray (Executive) def
+   papersize {
+     {load exec} stopped not{= flush}if
+   }{
+     {load exec} stopped not{print (.Transverse) = flush}if
+   }ifelse
+  end
+ }{
+  /pagetype where{pop[(Letter)(Legal)]pagetype dup 1 gt{pop 1}if get = flush}if
+ }ifelse
+ end restore
+"
+*End
+*DefaultPageRegion: A4
+*PageRegion Letter: "letter"
+*PageRegion Legal: "legal"
+*PageRegion Note: "note"
+*PageRegion A4: "a4"
+*PageRegion B5: "b5"
+*PageRegion LetterSmall: "lettersmall"
+*PageRegion A4Small: "a4small"
+*DefaultImageableArea: A4
+*ImageableArea Letter: "18 8 593 784 "
+*ImageableArea Legal: "65 42 547 966 "
+*ImageableArea Note: "30 31 582 761 "
+*ImageableArea A4: "18 23 577 819 "
+*ImageableArea B5: "3 4 497 705 "
+*ImageableArea LetterSmall: "30 31 582 761 "
+*ImageableArea A4Small: "29 31 566 811 "
+*?ImageableArea: "
+ save /cvp { cvi (            ) cvs print ( ) print } bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {ceiling cvp} repeat
+  exch 2 {floor cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: A4
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension Note: "612 792"
+*PaperDimension A4: "595 842"
+*PaperDimension B5: "516 729"
+*PaperDimension LetterSmall: "612 792"
+*PaperDimension A4Small: "595 842"
+*DefaultOutputBin: Upper
+*DefaultInputSlot: Upper
+*InputSlot Lower:"statusdict begin 1 settray end"
+*InputSlot Upper:"statusdict begin 0 settray end"
+*InputSlot AutoSelect:"statusdict begin 2 settray end"
+*InputSlot Envelope:"statusdict begin 4 settray end"
+*?InputSlot:"
+save statusdict begin
+5 dict begin
+/0 (Upper) def
+/1 (Lower) def
+/2 (AutoSelect) def
+/3 (Envelope) def
+papertray
+{( ) cvs cvn load exec} stopped not {=flush}{(Unknown) = flush} ifelse
+end
+end restore
+"
+*End
+*DefaultManualFeed: False
+*?ManualFeed: "statusdict /manualfeed get
+ {(True)}{(False)}ifelse = flush"
+*End
+*ManualFeed True: "statusdict begin /manualfeed true store end"
+*ManualFeed False: "statusdict begin /manualfeed false store end"
+*DefaultDuplex: None
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.001)"
+*Font AvantGarde-BookOblique: Standard "(001.001)"
+*Font AvantGarde-Demi: Standard "(001.001)"
+*Font AvantGarde-DemiOblique: Standard "(001.001)"
+*Font Bookman-Demi: Standard "(001.001)"
+*Font Bookman-DemiItalic: Standard "(001.001)"
+*Font Bookman-Light: Standard "(001.001)"
+*Font Bookman-LightItalic: Standard "(001.001)"
+*Font Courier: Standard "(001.001)"
+*Font Courier-Bold: Standard "(001.001)"
+*Font Courier-BoldOblique: Standard "(001.001)"
+*Font Courier-Oblique: Standard "(001.001)"
+*Font Helvetica: Standard "(001.001)"
+*Font Helvetica-Bold: Standard "(001.001)"
+*Font Helvetica-BoldOblique: Standard "(001.001)"
+*Font Helvetica-Narrow: Standard "(001.000)"
+*Font Helvetica-Narrow-Bold: Standard "(001.000)"
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.000)"
+*Font Helvetica-Narrow-Oblique: Standard "(001.000)"
+*Font Helvetica-Oblique: Standard "(001.001)"
+*Font NewCenturySchlbk-Bold: Standard "(001.002)"
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.001)"
+*Font NewCenturySchlbk-Italic: Standard "(001.001)"
+*Font NewCenturySchlbk-Roman: Standard "(001.002)"
+*Font Palatino-Bold: Standard "(001.000)"
+*Font Palatino-BoldItalic: Standard "(001.000)"
+*Font Palatino-Italic: Standard "(001.000)"
+*Font Palatino-Roman: Standard "(001.000)"
+*Font Symbol: Special "(001.001)"
+*Font Times-Bold: Standard "(001.001)"
+*Font Times-BoldItalic: Standard "(001.001)"
+*Font Times-Italic: Standard "(001.001)"
+*Font Times-Roman: Standard "(001.001)"
+*Font ZapfChancery-MediumItalic: Standard "(001.002)"
+*Font ZapfDingbats: Special "(001.000)"

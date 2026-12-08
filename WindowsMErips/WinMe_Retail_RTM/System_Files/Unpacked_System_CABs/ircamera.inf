@@ -1,0 +1,64 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Signature="$CHICAGO$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider=%Msft%
+DriverVer=06/08/2000
+[DestinationDirs]
+DefaultDestDir=11
+IrScan.TempFiles=10,temp 
+WebFiles=25,Web
+[Manufacturer]
+%Mfg%=Models
+[Models]
+%IrCam.DeviceDesc% = IrCam.Camera, WIA_IR_CAMERA_ID
+[IrCam.Camera]
+SubClass=StillImage
+DeviceType=2
+DeviceSubType=0x1
+Capabilities=0x00000031
+DeviceData=IrCam.DeviceData
+AddReg=IrCam.AddReg
+CopyFiles=IrCam.CopyFiles, WebFiles
+DelFiles=IrCam.DelSysFiles
+DelReg=IrCam.DelReg
+UninstallSection=Uninstall.IrCam
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[IrCam.DelReg]
+HKCR,CLSID\{26d2e349-10ca-4cc2-881d-3e8025d9b6de}\shellex\PropertySheetHandlers\{93177276-a601-46d2-8383-0f2761a49d47}
+HKCR,CLSID\{26d2e349-10ca-4cc2-881d-3e8025d9b6de}\shellex\ContextMenuHandlers\{93177276-a601-46d2-8383-0f2761a49d47}
+[IrCam.DeviceData]
+Server=local
+UI DLL=sti.dll
+UI Class ID={26d2e349-10ca-4cc2-881d-3e8025d9b6de}
+[IrCam.Events]
+Connected=%Connected%,{A28BBADE-64B6-11d2-A231-00C04FA31809},*
+[IrCam.AddReg]
+HKR,,HardwareConfig,1,1
+HKR,,USDClass,,"{26d2e349-10ca-4cc2-881d-3e8025d9b6de}"
+HKCR,CLSID\{26d2e349-10ca-4cc2-881d-3e8025d9b6de},,,"WIA IrCamera USD"
+HKCR,CLSID\{26d2e349-10ca-4cc2-881d-3e8025d9b6de}\InProcServer32,,,%11%\ircamera.dll
+HKCR,CLSID\{26d2e349-10ca-4cc2-881d-3e8025d9b6de}\InProcServer32,ThreadingModel,,Both
+HKCR,CLSID\{26d2e349-10ca-4cc2-881d-3e8025d9b6de}\shellex\PropertySheetHandlers\{0325b308-986b-4c9c-b0e6-d87d388b2c6a}
+HKCR,CLSID\{26d2e349-10ca-4cc2-881d-3e8025d9b6de}\shellex\ContextMenuHandlers\{0325b308-986b-4c9c-b0e6-d87d388b2c6a}
+HKCR,CLSID\{26d2e349-10ca-4cc2-881d-3e8025d9b6de}\shellex\WebViewHandler\{93177276-a601-46d2-8383-0f2761a49d47}
+[IrCam.CopyFiles]
+ircamera.dll
+[WebFiles]
+[IrCam.Camera.Services]
+AddService = IrCamscan, 0x00000002, IrCamScan.AddService
+[IrCamScan.AddService]
+DisplayName    = %IrCam.SvcDesc%
+ServiceType    = 1                  
+StartType      = 3                  
+ErrorControl   = 1                  
+ServiceBinary  = %12%\null.sys
+LoadOrderGroup = Base
+[Strings]
+Msft="Microsoft"
+Mfg="Microsoft"
+IrCam.DeviceDesc="WIA IrTran-P Camera Device"
+IrCam.SvcDesc="WIA IrTran-P Camera Driver"
+Connected="Camera connected"

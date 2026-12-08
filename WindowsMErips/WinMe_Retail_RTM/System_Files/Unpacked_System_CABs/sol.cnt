@@ -1,0 +1,6 @@
+:Base sol.hlp>proc4
+:Title Solitaire Help
+:Index Solitaire Help =sol.hlp
+1 The object of Solitaire=SOL_OBJECT
+1 Playing Solitaire=SOL_PLAY
+1 Choosing a scoring system=SOL_SCORING

@@ -1,0 +1,187 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[DestinationDirs]
+Register_Applets1.Copy     = 17     
+dxxspace.sys.files         = 11     
+dxxspace.win.files         = 25     
+dxxspace.ios.files         = 12     
+dxxspace.vmm32.files       = 22     
+dxxspace.plus.files        = 28700,%PLUS!%
+del.plus.system.files      = 28700,%PLUS!%\%SYSTEM%
+cvt.files                  = 13     
+cvt.files.sys              = 11     
+cvt16.files                = 25     
+cvt.pif.files              = 25,PIF 
+[BaseWinOptions]
+Register_Applets1
+CVT
+[Register_Applets1]
+AddReg    = Register_Applets1.AddReg
+DelReg    = Register_Applets1.DelReg
+CopyFiles = Register_Applets1.Copy
+DelFiles  = del.plus.system.files
+[Register_Applets1.Copy]
+applets1.inf
+[Register_Applets1.AddReg]
+HKLM,%KEY_OPTIONAL%,"CommApps",,"CommApps"
+HKLM,%KEY_OPTIONAL%\CommApps,INF,,"applets1.inf"
+HKLM,%KEY_OPTIONAL%\CommApps,Section,,"CommApps"
+HKLM,%KEY_OPTIONAL%\CommApps,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"DiskToolTop",,"DiskToolTop"
+HKLM,%KEY_OPTIONAL%\DiskToolTop,INF,,"applets1.inf"
+HKLM,%KEY_OPTIONAL%\DiskToolTop,Section,,"DiskToolTop"
+HKLM,%KEY_OPTIONAL%\DiskToolTop,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"Dxxspace",,"dxxspace"
+HKLM,%KEY_OPTIONAL%\dxxspace,INF,,"applets1.inf"
+HKLM,%KEY_OPTIONAL%\dxxspace,Section,,"dxxspace"
+HKLM,%KEY_OPTIONAL%\dxxspace,Installed,,"0"
+[Register_Applets1.DelReg]
+HKLM,%KEY_OPTIONAL%\backup
+HKLM,%KEY_OPTIONAL%,backup
+HKLM,%KEY_OPTIONAL%\msbackup
+HKLM,%KEY_OPTIONAL%,msbackup
+HKCR,.mtf
+HKCR,Backup.Set
+[Optional Components]
+CommApps
+DiskToolTop
+dxxspace
+[CommApps]
+OptionDesc  = %CommApps_DESC%
+Tip         = %CommApps_TIP%
+IconIndex   = 7                
+[DiskToolTop]
+OptionDesc  = %DiskToolTop_DESC%
+Tip         = %DiskToolTop_TIP%
+IconIndex   = 26               
+[dxxspace]
+OptionDesc  = %dxxspace_DESC%
+Tip         = %dxxspace_TIP%
+Parent      = DiskToolTop
+CopyFiles   = dxxspace.win.files, dxxspace.sys.files, dxxspace.ios.files, dxxspace.vmm32.files
+DelFiles    = dxxspace.plus.files
+UpdateCfgSys= dxxspace.dummy
+UpdateInis  = dxxspace.links
+DelReg      = dxxspace.install.reg   
+InstallType = 12                     
+IconIndex   = 33                     
+AddReg      = dxxspace.addreg
+PerUserInstall = dxxspace.links.pui
+[dxxspace.sys.files]
+mini.cab
+dskapi16.dll
+dskapi32.dll
+[dxxspace.ios.files]
+drvspacx.vxd
+[dxxspace.win.files]
+DRVSPACE.EXE
+[dxxspace.dummy]
+[dxxspace.vmm32.files]
+mrci2.vxd
+[dxxspace.plus.files]
+cmpagent.exe
+[del.plus.system.files]
+nocomp.exe
+nocomp.inf
+compext.dll
+[dxxspace.links.pui]
+GUID = "PerUser_dxxspace_Links"
+DisplayName = %PUI_DESC_DXXSPACE_LINKS%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_dxxspace_Links 64 %17%\applets1.inf"
+[PerUser_dxxspace_Links]
+UpdateInis  = dxxspace.links
+[dxxspace.links]
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"         
+setup.ini, group11,, """%DrvSpace_Desc%"", """"""DRVSPACE.EXE"""""",,,,,,""%DrvSpace_ToolTip%"""
+setup.ini, group11,, """%CmpAgent_Desc%"""
+[dxxspace.install.reg]
+HKLM,%KEY_OPTIONAL%,"Dxxspace",,"dxxspace"
+HKLM,%KEY_OPTIONAL%\dxxspace
+[dxxspace.addreg]
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\CMPAGENT.EXE",,,
+HKCR,CLSID\{7C7E55A0-4397-11CE-8B06-00AA0062C7BB}\InProcServer32,"ThreadingModel",,"Apartment"
+HKCR,Drive\shellex\PropertySheetHandlers\Compression,,,"{7C7E55A0-4397-11CE-8B06-00AA0062C7BB}"
+[CVT]
+CopyFiles      = cvt.files
+DelFiles       = cvt16.files, cvt.pif.files, cvt.files.sys
+AddReg         = CVT.remove.reg
+UpdateInis     = cvt.links.remove
+PerUserInstall = cvt.links.pui
+[cvt.files]
+cvt.exe
+[cvt16.files]
+cvt1.exe
+[cvt.files.sys]
+cvt16.dll
+cvt32.dll
+[cvt.pif.files]
+cvt.pif
+[cvt.links.remove]
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%"         
+setup.ini, group11,, """%Cvt_Desc%"""              
+[CVT.remove.reg]
+HKLM,%KEY_OPTIONAL%\CVT,,,
+[cvt.links.pui]
+GUID = "PerUser_CVT_Inis"
+DisplayName = %PUI_DESC_CVT%
+Version = %PUI_VERSION%
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_CVT_Inis 64 %17%\applets1.inf"
+DontAsk = 2
+[PerUser_CVT_Inis]
+UpdateInis  = cvt.links.remove
+[Strings]
+KEY_OPTIONAL   = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_RENAME     = "Software\Microsoft\Windows\CurrentVersion\RenameFiles"
+KEY_DEL        = "Software\Microsoft\Windows\CurrentVersion\DeleteFiles"
+PROGRAMF          = "Progra~1"          
+ACCESSOR          = "Access~1"          
+HyperTerminal     = "HyperTerminal"
+HYPERTER          = "Hypert~1"          
+OEM_HYPERTER      = "Hypert~1"          
+OldHyperTerminal  = "Old HyperTrm Folder (see release notes)" 
+PLUS!             = "Plus!"             
+SYSTEM            = "System"            
+CommApps_DESC    = "Communications"
+CommApps_TIP     = "Includes accessories to help you connect to other computers and online services."
+DiskToolTop_DESC = "System Tools"
+DiskToolTop_TIP  = "Includes utilities for compressing and maintaining your disks and other system utilities."
+InternetTop_DESC = "Internet Tools"
+InternetTop_TIP  = "Includes tools that help you use the Internet."
+APPS_DESC        = "Accessories"
+SYSTOOLS_DESC    = "Accessories\System Tools"    
+MSOLOPT_DESC     = "HyperTerminal"
+MSOLOPT_TIP      = "Provides a connection to other computers and online services via a modem."
+HypTrm_Desc      = "HyperTerminal"
+HypTrm_ShortDesc = "Hypertrm"
+HypTrm_File      = "HyperTerminal File"
+HyperTrm_ATT     = "AT&T Mail"
+HyperTrm_CIS     = "CompuServe"
+HyperTrm_MCI     = "MCI Mail"
+CONNECT          = "&Connect"
+DialerOpt_DESC   = "Phone Dialer"
+Dialer_TIP       = "Enables you to use your computer to dial a phone through a modem."
+DIALER_DESC      = "Phone Dialer"
+Dialer_ShortDesc = "Dialer"
+dxxspace_DESC      = "Disk compression tools"
+dxxspace_TIP       = "Utilities that will allow you to install disk compression after Windows is installed"
+DrvSpace_Desc      = "DriveSpace"
+DrvSpace_ToolTip   = "Compression utility used to create more space on floppy disks and certain hard drives."
+CmpAgent_Desc      = "Compression Agent"
+CmpAgent_ShortDesc = "CmpAgent"
+MSBUOPT_DESC    = "Backup"
+MSBUOPT_TIP     = "Program to backup and save data and files. Supports backup to floppy and tape drives."
+Backup_Desc     = "Backup"
+DESC_FC         = "File Set for Microsoft Backup"
+DESC_QIC        = "Backup File for Microsoft Backup"
+CVT_DESC        = "Drive Converter (FAT32)"
+CVT_TIP         = "Provides more usable space on large hard disks."
+Cvt_ShortDesc   = "Converts FAT16 disk drives to the FAT32 file system format."
+PUI_VERSION                 = "4,90,1,1"
+PUI_DESC_DXXSPACE_LINKS     = "Windows Setup - DriveSpace"
+PUI_DESC_MSBACKUP           = "Windows Setup - Backup"
+PUI_DESC_CVT                = "Windows Setup - FAT32 Converter"

@@ -1,0 +1,43 @@
+[Version] 
+Signature   = "$Chicago$" 
+LayoutFile=layout.inf, layout1.inf, layout2.inf 
+SetupClass=BASE  
+[BaseWinOptions]  
+Installmsaud  
+[Installmsaud] 
+CopyFiles  = CopyFiles.DLL, CopyINF 
+DelFiles=Files.Clean 
+UpdateInis = UpdateInis.95 
+AddReg = AddReg, AddReg.NT, AddUninst, OCX.Register, AddReg.95 
+DelReg     = Reg.Del 
+[DestinationDirs] 
+CopyFiles.DLL        = 11  
+DefaultDestDir       = 11  
+Files.Clean    = 11 
+CopyINF    = 17 
+[UpdateInis.95]  
+system.ini, drivers32,, "msacm.msaudio1=msaud32.acm" 
+[UpdateDMO.Reg]  
+HKCR,"windows media\WMSDK\AudioDecode\352","DllName",,"msaud32.acm" 
+HKCR,"windows media\WMSDK\AudioDecode\353","DllName",,"msaud32.acm" 
+[DelInis.95]  
+system.ini, drivers32,, "msacm.msaudio1" 
+[AddUninst] 
+[AddReg] 
+[AddReg.NT] 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32", "msacm.msaudio1",, "msaud32.acm" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\drivers.desc", "msaud32.acm",, "Windows Media Audio Codec" 
+[AddReg.95] 
+[DelReg] 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32", "msacm.msaudio1" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\drivers.desc", "msaud32.acm" 
+HKCR,"windows media\WMSDK\AudioDecode\352" 
+HKCR,"windows media\WMSDK\AudioDecode\353" 
+[Reg.Del] 
+[OCX.Register] 
+[CopyFiles.DLL] 
+msaud32.acm,,,97 
+[CopyINF] 
+msaud.inf 
+[Files.Clean] 
+[Strings] 

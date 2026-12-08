@@ -1,0 +1,363 @@
+*PPD-Adobe: "4.1"
+*% TKP480J1.spd: Simplified form of TKP480J1.ppd
+*LanguageEncoding: ISOLatin1
+*PCFileName: "TKP480J1.PPD"
+*Product: "(Phaser 480J)"
+*PSVersion: "(2013.113) 8"
+*ModelName: "Tektronix Phaser 480J"
+*ShortNickName: "Tektronix Phaser 480J"
+*NickName: "Tektronix Phaser 480J v2013.113"
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *Option1/Memory Configuration: PickOne
+*DefaultOption1: 32Meg
+*Option1 32Meg/32 MB Total RAM: ""
+*Option1 48Meg/48 MB Total RAM: ""
+*Option1 64Meg/64 MB Total RAM: ""
+*CloseUI: *Option1
+*OpenUI *Option2/Optional Hard Drive: Boolean
+*DefaultOption2: False
+*Option2 True/Installed: ""
+*Option2 False/Not Installed: ""
+*CloseUI: *Option2
+*OpenUI *Option3/Optional Ethernet Card: Boolean
+*DefaultOption3: False
+*Option3 True/Installed: ""
+*Option3 False/Not Installed: ""
+*CloseUI: *Option3
+*CloseGroup: InstallableOptions
+*LanguageLevel: "2"
+*Protocols: BCP
+*FreeVM: "2883200"
+*VMOption 32Meg/32 MB Total RAM: "2692608"
+*VMOption 48Meg/48 MB Total RAM: "5592576"
+*VMOption 64Meg/64 MB Total RAM: "8492544"
+*TTRasterizer: Type42
+*ColorDevice: True
+*Password: "()"
+*ExitServer: "
+  count 0 eq
+  { false } { true exch startjob } ifelse
+  not
+  { (WARNING: Cannot modify initial VM.) =
+    (Missing or invalid password.) =
+    (Please contact the author of this software.) = flush quit
+  } if
+"
+*End
+*DefaultResolution: 300dpi
+*Resolution 300dpi: "1 dict dup /HWResolution [300 300] put setpagedevice"
+*?Resolution: "
+  save currentpagedevice
+  /HWResolution get 0 get (      ) cvs print (dpi) = flush restore
+"
+*End
+*ScreenFreq: "300.0"
+*ScreenAngle: "0.0"
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 60 AnySetup *InputSlot
+*DefaultInputSlot: Cassette
+*InputSlot Cassette: ""
+*CloseUI: *InputSlot
+*OpenUI *ManualFeed: Boolean
+*OrderDependency: 80 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*ManualFeed True: "1 dict dup /ManualFeed true put setpagedevice"
+*ManualFeed False: "1 dict dup /ManualFeed false put setpagedevice"
+*?ManualFeed: "save
+   currentpagedevice /ManualFeed get
+  {(True)}{(False)}ifelse = flush 
+restore"
+*End
+*CloseUI: *ManualFeed
+*OpenUI *PageSize: PickOne
+*OrderDependency: 100 AnySetup *PageSize
+*DefaultPageSize: Tabloid
+*PageSize Letter: "2 dict dup /PageSize [612 792] put
+        dup /ImagingBBox null put setpagedevice
+"
+*End
+*PageSize A4: "2 dict dup /PageSize [595 842] put
+        dup /ImagingBBox null put setpagedevice
+"
+*End
+*PageSize Tabloid: "2 dict dup /PageSize [792 1224] put
+        dup /ImagingBBox null put setpagedevice
+"
+*End
+*PageSize A3: "2 dict dup /PageSize [842 1191] put
+        dup /ImagingBBox null put setpagedevice
+"
+*End
+*PageSize TabloidExtra: "2 dict dup /PageSize [907 1318] put
+        dup /ImagingBBox null put setpagedevice
+"
+*End
+*?PageSize: "
+  save currentpagedevice /PageSize get aload pop
+  2 copy gt {exch} if (Unknown)
+  5 dict
+   dup [612 792] (Letter) put
+   dup [595 842] (A4) put
+   dup [792 1224] (Tabloid) put
+   dup [842 1190] (A3) put
+   dup [907 1318] (TabloidExtra) put
+  { exch aload pop 4 index sub abs 5 le exch 5 index sub abs 5 le and
+        { exch pop exit } { pop } ifelse
+  } bind forall = flush pop pop
+  restore
+"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 120 AnySetup *PageRegion
+*DefaultPageRegion: Tabloid
+*PageRegion Letter: "
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A4: "
+    2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Tabloid: "
+    2 dict dup /PageSize [792 1224] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A3: "
+    2 dict dup /PageSize [842 1191] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion TabloidExtra: "
+    2 dict dup /PageSize [907 1318] put dup /ImagingBBox null put setpagedevice"
+*End
+*CloseUI: *PageRegion
+*DefaultImageableArea: Tabloid
+*ImageableArea Letter: "10.3 51.1 601.7 775.0"
+*ImageableArea A4: "9.6 51.1 585.7 824.9"
+*ImageableArea Tabloid: "10.1 51.1 781.9 1207.0"
+*ImageableArea A3: "10.1 51.1 831.8 1174.4"
+*ImageableArea TabloidExtra: "24.4 51.1 882.7 1287.6"
+*?ImageableArea: "
+  save
+  /cvp { (                ) cvs print ( ) print } bind def
+  /upperright {10000 mul floor 10000 div} bind def
+  /lowerleft {10000 mul ceiling 10000 div} bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {lowerleft cvp} repeat
+  exch 2 {upperright cvp} repeat flush
+  restore
+"
+*End
+*DefaultPaperDimension: Tabloid
+*PaperDimension Letter: "612 792"
+*PaperDimension A4: "595 842"
+*PaperDimension Tabloid: "792 1224"
+*PaperDimension A3: "842 1191"
+*PaperDimension TabloidExtra: "907 1318"
+*DefaultOutputBin: OnlyOne
+*RequiresPageRegion All: True
+*OpenUI *MediaType:  PickOne
+*OrderDependency: 140 AnySetup *MediaType
+*DefaultMediaType: Paper
+*MediaType Paper: "1 dict dup /MediaType (Paper) put setpagedevice"
+*MediaType Transparency: "1 dict dup /MediaType (Transparency) put setpagedevice"
+*?MediaType: "
+  save
+    currentpagedevice /MediaType
+     {get} stopped
+       {pop pop (Unknown)} {dup null eq {pop (Unknown)} if} ifelse
+    = flush
+  restore
+"
+*End
+*CloseUI: *MediaType
+*OpenUI *TekColor: PickOne
+*OrderDependency: 200 AnySetup *TekColor
+*DefaultTekColor: UsePrinterSetting/Use Printer Setting
+*TekColor NoAdjust/None: "mark
+  { 1 dict begin
+      /DeviceRenderingInfo 1 dict begin
+        /Type 2 def
+      currentdict end def
+    currentdict end
+  
+    setpagedevice
+  } stopped cleartomark"
+*End
+*TekColor VividBlue/Vivid Blue: " mark
+  { 1 dict begin
+      /DeviceRenderingInfo 2 dict begin
+        /Type 2 def
+        /VirtualColorDevice 2 dict begin
+          /Type 3 def
+          /ColorTransform /TekBlue def
+        currentdict end def
+      currentdict end def
+    currentdict end
+
+    setpagedevice
+  } stopped cleartomark"
+*End
+*TekColor SimulateDisplay/Simulate Display: " mark
+  { 1 dict begin
+      /DeviceRenderingInfo 2 dict begin
+        /Type 2 def
+        /VirtualColorDevice 2 dict begin
+          /Type 3 def
+          /ColorTransform /TekDisplay def
+        currentdict end def
+      currentdict end def
+    currentdict end
+  
+    setpagedevice
+  } stopped cleartomark"
+*End
+*TekColor SWOPPress/SWOP Press: " mark
+  { 1 dict begin
+      /DeviceRenderingInfo 2 dict begin
+        /Type 2 def
+        /VirtualColorDevice 2 dict begin
+          /Type 3 def
+          /ColorTransform /SWOP-Coated def
+        currentdict end def
+      currentdict end def
+    currentdict end
+  
+    setpagedevice
+  
+    } stopped cleartomark"
+*End
+*TekColor EuroscalePress/Euroscale Press: " mark
+  { 1 dict begin
+      /DeviceRenderingInfo 2 dict begin
+        /Type 2 def
+        /VirtualColorDevice 2 dict begin
+          /Type 3 def
+          /ColorTransform /Euroscale-Coated def
+        currentdict end def
+      currentdict end def
+    currentdict end
+  
+    setpagedevice
+  } stopped cleartomark"
+*End
+*TekColor CommercialPress/Commercial Press: " mark
+  { 1 dict begin
+      /DeviceRenderingInfo 2 dict begin
+        /Type 2 def
+        /VirtualColorDevice 2 dict begin
+          /Type 3 def
+          /ColorTransform /Commercial-Coated def
+        currentdict end def
+      currentdict end def
+    currentdict end
+  
+    setpagedevice
+  } stopped cleartomark"
+*End
+*TekColor UsePrinterSetting/Use Printer Setting: ""
+*?TekColor: "
+save
+  { currentpagedevice /DeviceRenderingInfo get
+    /VirtualColorDevice get
+    dup null eq
+    { pop (None) }
+    { /ColorTransform get
+      5 dict begin
+        /TekBlue           (Vivid Blue)       def
+        /TekDisplay        (Simulate Display) def
+        /SWOP-Coated       (SWOP Press)       def
+        /Euroscale-Coated  (Euroscale Press)  def
+        /Commercial-Coated (Commercial Press) def
+      currentdict end
+      exch get
+    } ifelse
+  } stopped
+  { % error in PostScript code execution
+    pop pop (Unknown)
+  } if
+  = flush
+restore
+"
+*End
+*CloseUI: *TekColor
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.002)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.003)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.003)" Standard ROM
+*Font Bookman-Demi: Standard "(001.003)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.003)" Standard ROM
+*Font Bookman-Light: Standard "(001.003)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.003)" Standard ROM
+*Font Courier: Standard "(002.003)" Standard ROM
+*Font Courier-Bold: Standard "(002.003)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002.003)" Standard ROM
+*Font Courier-Oblique: Standard "(002.003)" Standard ROM
+*Font GothicBBB-Medium-83pv-RKSJ-H: RKSJ "(003.001)" 83pv Disk
+*Font GothicBBB-Medium-Add-H: JIS "(003.001)" Add Disk
+*Font GothicBBB-Medium-Add-RKSJ-H: RKSJ "(003.001)" Add Disk
+*Font GothicBBB-Medium-Add-RKSJ-V: RKSJ "(003.001)" Add Disk
+*Font GothicBBB-Medium-Add-V: JIS "(003.001)" Add Disk
+*Font GothicBBB-Medium-EUC-H: EUC "(003.001)" JIS-83 Disk
+*Font GothicBBB-Medium-EUC-V: EUC "(003.001)" JIS-83 Disk
+*Font GothicBBB-Medium-Ext-H: JIS "(003.001)" Ext Disk
+*Font GothicBBB-Medium-Ext-RKSJ-H: RKSJ "(003.001)" Ext Disk
+*Font GothicBBB-Medium-Ext-RKSJ-V: RKSJ "(003.001)" Ext Disk
+*Font GothicBBB-Medium-Ext-V: JIS "(003.001)" Ext Disk
+*Font GothicBBB-Medium-H: JIS "(003.001)" JIS-83 Disk
+*Font GothicBBB-Medium-NWP-H: JIS "(003.001)" NWP Disk
+*Font GothicBBB-Medium-NWP-V: JIS "(003.001)" NWP Disk
+*Font GothicBBB-Medium-RKSJ-H: RKSJ "(003.001)" JIS-83 Disk
+*Font GothicBBB-Medium-RKSJ-UserGaiji: Special "(003.001)" Special Disk
+*Font GothicBBB-Medium-RKSJ-V: RKSJ "(003.001)" JIS-83 Disk
+*Font GothicBBB-Medium-V: JIS "(003.001)" JIS-83 Disk
+*Font GothicBBB-Medium.Oubun: Special "(003.001)" Special Disk
+*Font GothicBBB-Medium.Roman: Special "(003.001)" Special Disk
+*Font GothicBBB-Medium.Roman83pv: Special "(003.001)" Special Disk
+*Font GothicBBB-Medium.WP-Symbol: Special "(003.001)" Special Disk
+*Font Helvetica: Standard "(001.006)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.007)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.007)" Standard ROM
+*Font Helvetica-Condensed: Standard "(001.001)" Standard ROM
+*Font Helvetica-Condensed-Bold: Standard "(001.002)" Standard ROM
+*Font Helvetica-Condensed-BoldObl: Standard "(001.002)" Standard ROM
+*Font Helvetica-Condensed-Oblique: Standard "(001.001)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.006)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.007)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.006)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.006)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.008)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.006)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.005)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.006)" Standard ROM
+*Font Palatino-Bold: Standard "(001.005)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.005)" Standard ROM
+*Font Palatino-Italic: Standard "(001.005)" Standard ROM
+*Font Palatino-Roman: Standard "(001.005)" Standard ROM
+*Font Ryumin-Light-83pv-RKSJ-H: RKSJ "(003.000)" 83pv Disk
+*Font Ryumin-Light-Add-H: JIS "(003.000)" Add Disk
+*Font Ryumin-Light-Add-RKSJ-H: RKSJ "(003.000)" Add Disk
+*Font Ryumin-Light-Add-RKSJ-V: RKSJ "(003.000)" Add Disk
+*Font Ryumin-Light-Add-V: JIS "(003.000)" Add Disk
+*Font Ryumin-Light-EUC-H: EUC "(003.000)" JIS-83 Disk
+*Font Ryumin-Light-EUC-V: EUC "(003.000)" JIS-83 Disk
+*Font Ryumin-Light-Ext-H: JIS "(003.000)" Ext Disk
+*Font Ryumin-Light-Ext-RKSJ-H: RKSJ "(003.000)" Ext Disk
+*Font Ryumin-Light-Ext-RKSJ-V: RKSJ "(003.000)" Ext Disk
+*Font Ryumin-Light-Ext-V: JIS "(003.000)" Ext Disk
+*Font Ryumin-Light-H: JIS "(003.000)" JIS-83 Disk
+*Font Ryumin-Light-NWP-H: JIS "(003.000)" NWP Disk
+*Font Ryumin-Light-NWP-V: JIS "(003.000)" NWP Disk
+*Font Ryumin-Light-RKSJ-H: RKSJ "(003.000)" JIS-83 Disk
+*Font Ryumin-Light-RKSJ-UserGaiji: Special "(003.000)" Special Disk
+*Font Ryumin-Light-RKSJ-V: RKSJ "(003.000)" JIS-83 Disk
+*Font Ryumin-Light-V: JIS "(003.000)" JIS-83 Disk
+*Font Ryumin-Light.Oubun: Special "(003.000)" Special Disk
+*Font Ryumin-Light.Roman: Special "(003.000)" Special Disk
+*Font Ryumin-Light.Roman83pv: Special "(003.000)" Special Disk
+*Font Ryumin-Light.WP-Symbol: Special "(003.000)" Special Disk
+*Font Symbol: Special "(001.007)" Special ROM
+*Font Times-Bold: Standard "(001.007)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.009)" Standard ROM
+*Font Times-Italic: Standard "(001.007)" Standard ROM
+*Font Times-Roman: Standard "(001.007)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.006)" Standard ROM
+*Font ZapfDingbats: Special "(001.004)" Special ROM

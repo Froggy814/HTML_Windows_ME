@@ -1,0 +1,33 @@
+[Version]
+Signature="$Chicago$"
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+[BaseWinOptions]
+InstallSkins
+[InstallSkins] 
+RequiredEngine=setupapi
+AddReg=setskindir
+CopyFiles   =Copy.Skin
+[DestinationDirs]
+Copy.Skin =30800,Skins
+[setskindir]
+HKLM,"%KEY_WMP%","SkinsDir",0,"%30800%\Skins"
+[Strings]
+KEY_WMP = "SOFTWARE\Microsoft\MediaPlayer"
+LANGUAGE="EN"
+MP2_FOLDER = "Windows Media Player"
+PROGRAMFILES = "Program Files"
+[Copy.Skin] 
+classic.wmz 
+HEADSP~1.WMZ 
+roundlet.wmz 
+[AddReg.Rename]  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_0", , ,"%38000%"  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_0", "classic.wmz",,"temp0.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_0", "temp0.wmz",,"classic.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_1", , ,"%38000%"  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_1", "HEADSP~1.WMZ",,"temp1.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_1", "temp1.wmz",,"headspace.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_2", , ,"%38000%"  
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_2", "roundlet.wmz",,"temp2.wmz" 
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RenameFiles\WMP_Skins_2", "temp2.wmz",,"roundlet.wmz" 

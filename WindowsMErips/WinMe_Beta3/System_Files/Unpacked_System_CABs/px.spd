@@ -1,0 +1,86 @@
+*PSVersion: "(49.4) 2"
+*% PX.spd: Simplified form of PX.ppd
+*Product: "(Phaser PX)"
+*NickName: "Tektronix Phaser PX"
+*DefaultResolution: 300dpi
+*ColorDevice: True
+*FreeVM: "700000"
+*Password: "0"
+*ExitServer: "serverdict /exitserver get exec"
+*ScreenFreq: "60"
+*ScreenAngle: "37"
+*DefaultPageSize: Letter
+*PageSize Letter: "letter"
+*PageSize A4: "a4"
+*PageSize Legal: "legal"
+*PageSize A4.Special: "a4special"
+*?PageSize: "(Unknown) == flush"
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion A4: "a4"
+*PageRegion Legal: "legal"
+*PageRegion A4.Special: "a4special"
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "14 92 598 700 "
+*ImageableArea Legal: "14 115 598 893 "
+*ImageableArea A4: "14 92 581 750"
+*ImageableArea A4.Special: "14 115 581 893 "
+*?ImageableArea: "
+ save 
+ newpath clippath pathbbox
+ 4 2 roll 
+ exch
+ ceiling cvi (      ) cvs print ( ) print
+ ceiling cvi (      ) cvs print ( ) print
+ exch 
+ floor cvi (      ) cvs print ( ) print
+ floor cvi (      ) cvs print ( ) print
+ flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension A4: "595 842"
+*PaperDimension Legal: "612 1008"
+*PaperDimension A4.Special: "595 1008"
+*DefaultInputSlot: None
+*DefaultManualFeed: None
+*DefaultOutputBin: OnlyOne
+*DefaultDuplex: None
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)"
+*Font AvantGarde-BookOblique: Standard "(001.002)"
+*Font AvantGarde-Demi: Standard "(001.003)"
+*Font AvantGarde-DemiOblique: Standard "(001.003)"
+*Font Bookman-Demi: Standard "(001.001)"
+*Font Bookman-DemiItalic: Standard "(001.001)"
+*Font Bookman-Light: Standard "(001.001)"
+*Font Bookman-LightItalic: Standard "(001.001)"
+*Font Courier: Standard "(001.004)"
+*Font Courier-Bold: Standard "(001.004)"
+*Font Courier-BoldOblique: Standard "(001.004)"
+*Font Courier-Oblique: Standard "(001.004)"
+*Font Helvetica: Standard "(001.002)"
+*Font Helvetica-Bold: Standard "(001.002)"
+*Font Helvetica-BoldOblique: Standard "(001.002)"
+*Font Helvetica-Narrow: Standard "(001.001)"
+*Font Helvetica-Narrow-Bold: Standard "(001.002)"
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.002)"
+*Font Helvetica-Narrow-Oblique: Standard "(001.001)"
+*Font Helvetica-Oblique: Standard "(001.002)"
+*Font NewCenturySchlbk-Bold: Standard "(001.005)"
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.004)"
+*Font NewCenturySchlbk-Italic: Standard "(001.003)"
+*Font NewCenturySchlbk-Roman: Standard "(001.004)"
+*Font Palatino-Bold: Standard "(001.002)"
+*Font Palatino-BoldItalic: Standard "(001.002)"
+*Font Palatino-Italic: Standard "(001.002)"
+*Font Palatino-Roman: Standard "(001.001)"
+*Font Symbol: Special "(001.003)"
+*Font Times-Bold: Standard "(001.002)"
+*Font Times-BoldItalic: Standard "(001.004)"
+*Font Times-Italic: Standard "(001.002)"
+*Font Times-Roman: Standard "(001.002)"
+*Font ZapfChancery-MediumItalic: Standard "(001.003)"
+*Font ZapfDingbats: Special "(001.001)"

@@ -1,0 +1,234 @@
+[version]
+Signature    = "$Windows NT$"
+Class        = Net
+ClassGUID    = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider     = %Msft%
+LayoutFile   = layout.inf
+DriverVer=03/29/2000, 5.30.40.0
+[Manufacturer]
+%V_3COM%     = 3COM
+%V_FARALLON% = Farallon
+[ControlFlags]
+ExcludeFromSelect       = ISAPNP\TCM5090, \
+                          ISAPNP\TCM5091, \
+                          ISAPNP\TCM5094, \
+                          ISAPNP\TCM5095, \
+                          ISAPNP\TCM5098, \
+                          ISAPNP\FAR0002
+[3COM]
+%*pnp80F7.DeviceDesc%   = *pnp80F7.ndi,     *PNP80F7        
+%pnpTCM5090.DeviceDesc% = pnpTCM5090.ndi,   ISAPNP\TCM5090  
+%pnpTCM5091.DeviceDesc% = pnpTCM5091.ndi,   ISAPNP\TCM5091  
+%pnpTCM5094.DeviceDesc% = pnpTCM5094.ndi,   ISAPNP\TCM5094  
+%pnpTCM5095.DeviceDesc% = pnpTCM5095.ndi,   ISAPNP\TCM5095  
+%pnpTCM5098.DeviceDesc% = pnpTCM5098.ndi,   ISAPNP\TCM5098  
+%*TCM5090.DeviceDesc%   = *TCM5090.ndi,     EISA&*TCM5090   
+%*TCM5091.DeviceDesc%   = *TCM5091.ndi,     EISA&*TCM5091   
+%*TCM5092.DeviceDesc%   = *TCM5092.ndi,     EISA&*TCM5092   
+%*TCM5093.DeviceDesc%   = *TCM5093.ndi,     EISA&*TCM5093   
+%*TCM5094.DeviceDesc%   = *TCM5094.ndi,     EISA&*TCM5094   
+%*TCM5095.DeviceDesc%   = *TCM5095.ndi,     EISA&*TCM5095   
+%*TCM5098.DeviceDesc%   = *TCM5098.ndi,     EISA&*TCM5098   
+[Farallon]
+%Farallon2.DeviceDesc%  = Farallon2.ndi,    FAR002          
+%Farallon3.DeviceDesc%  = Farallon3.ndi,    ISAPNP\FAR0002  
+[*PNP80F7.ndi]
+Characteristics = 0x84
+BusType         = 1
+AddReg          = elnk3.reg, elnk3.params
+LogConfig       = *PNP80F7.LogConfig
+CopyFiles       = elnk3.Copyfiles
+DriverVer=03/29/2000
+[*PNP80F7.ndi.Services]
+AddService      = ELNK3, 2, elnk3.Service, elnk3.EventLog
+[*PNP80F7.LogConfig]
+ConfigPriority  = HARDRECONFIG
+IOConfig        = 10@200-3FF%FFF0(3FF::)
+IRQConfig       = 3, 5, 7, 9, 10, 11, 12, 15
+[pnpTCM5090.ndi]
+Characteristics = 0x84
+BusType         = 14
+AddReg          = elnk3.reg, elnk3.params
+CopyFiles       = elnk3.Copyfiles
+DriverVer=03/29/2000
+[pnpTCM5090.ndi.Services]
+AddService      = ELNK3, 2, elnk3.Service, elnk3.EventLog
+[pnpTCM5091.ndi]
+Characteristics = 0x84
+BusType         = 14
+AddReg          = elnk3.reg, elnk3.params
+CopyFiles       = elnk3.Copyfiles
+DriverVer=03/29/2000
+[pnpTCM5091.ndi.Services]
+AddService      = ELNK3, 2, elnk3.Service, elnk3.EventLog
+[pnpTCM5094.ndi]
+Characteristics = 0x84
+BusType         = 14
+AddReg          = elnk3.reg, elnk3.params
+CopyFiles       = elnk3.Copyfiles
+DriverVer=03/29/2000
+[pnpTCM5094.ndi.Services]
+AddService      = ELNK3, 2, elnk3.Service, elnk3.EventLog
+[pnpTCM5095.ndi]
+Characteristics = 0x84
+BusType         = 14
+AddReg          = elnk3.reg, elnk3.params
+CopyFiles       = elnk3.Copyfiles
+DriverVer=03/29/2000
+[pnpTCM5095.ndi.Services]
+AddService      = ELNK3, 2, elnk3.Service, elnk3.EventLog
+[pnpTCM5098.ndi]
+Characteristics = 0x84
+BusType         = 14
+AddReg          = elnk3.reg, elnk3.params
+CopyFiles       = elnk3.Copyfiles
+DriverVer=03/29/2000
+[pnpTCM5098.ndi.Services]
+AddService      = ELNK3, 2, elnk3.Service, elnk3.EventLog
+[*TCM5090.ndi]
+Characteristics  = 0x04
+BusType          = 2
+EisaCompressedId = 0x90506d50
+AdapterMask      = 0xffffffff
+AddReg           = elnk3.reg
+CopyFiles        = elnk3.Copyfiles
+DriverVer=03/29/2000
+[*TCM5090.ndi.Services]
+AddService       = ELNK3, 2, elnk3.Service, elnk3.EventLog
+[*TCM5091.ndi]
+Characteristics  = 0x04
+BusType          = 2
+EisaCompressedId = 0x91506d50
+AdapterMask      = 0xffffffff
+AddReg           = elnk3.reg
+CopyFiles        = elnk3.Copyfiles
+DriverVer=03/29/2000
+[*TCM5091.ndi.Services]
+AddService       = ELNK3, 2, elnk3.Service, elnk3.EventLog
+[*TCM5092.ndi]
+Characteristics  = 0x04
+BusType          = 2
+EisaCompressedId = 0x92506d50
+AdapterMask      = 0xffffffff
+AddReg           = elnk3.reg
+CopyFiles        = elnk3.Copyfiles
+DriverVer=03/29/2000
+[*TCM5092.ndi.Services]
+AddService       = ELNK3, 2, elnk3.Service, elnk3.EventLog
+[*TCM5093.ndi]
+Characteristics  = 0x04
+BusType          = 2
+EisaCompressedId = 0x93506d50
+AdapterMask      = 0xffffffff
+AddReg           = elnk3.reg
+CopyFiles        = elnk3.Copyfiles
+DriverVer=03/29/2000
+[*TCM5093.ndi.Services]
+AddService       = ELNK3, 2, elnk3.Service, elnk3.EventLog
+[*TCM5094.ndi]
+Characteristics  = 0x04
+BusType          = 2
+EisaCompressedId = 0x94506d50
+AdapterMask      = 0xffffffff
+AddReg           = elnk3.reg
+CopyFiles        = elnk3.Copyfiles
+DriverVer=03/29/2000
+[*TCM5094.ndi.Services]
+AddService       = ELNK3, 2, elnk3.Service, elnk3.EventLog
+[*TCM5095.ndi]
+Characteristics  = 0x04
+BusType          = 2
+EisaCompressedId = 0x95506d50
+AdapterMask      = 0xffffffff
+AddReg           = elnk3.reg
+CopyFiles        = elnk3.Copyfiles
+DriverVer=03/29/2000
+[*TCM5095.ndi.Services]
+AddService       = ELNK3, 2, elnk3.Service, elnk3.EventLog
+[*TCM5098.ndi]
+Characteristics  = 0x04
+BusType          = 2
+EisaCompressedId = 0x98506d50 
+AdapterMask      = 0xffffffff
+AddReg           = elnk3.reg
+CopyFiles        = elnk3.Copyfiles
+DriverVer=03/29/2000
+[*TCM5098.ndi.Services]
+AddService       = ELNK3, 2, elnk3.Service, elnk3.EventLog
+[Farallon2.ndi]
+Characteristics = 0x84
+BusType         = 1
+AddReg          = Farallon.reg, elnk3.params
+CopyFiles       = elnk3.Copyfiles
+DriverVer=03/29/2000
+[Farallon2.ndi.Services]
+AddService      = ELNK3, 2, Farallon.Service, elnk3.EventLog
+[Farallon3.ndi]
+Characteristics = 0x84
+BusType         = 14
+AddReg          = Farallon.reg, elnk3.params
+CopyFiles       = elnk3.Copyfiles
+DriverVer=03/29/2000
+[Farallon3.ndi.Services]
+AddService      = ELNK3, 2, Farallon.Service, elnk3.EventLog
+[elnk3.params]
+HKR, Ndi\params\MaxTransmits,   ParamDesc,      0, %MaxTransmits%
+HKR, Ndi\params\MaxTransmits,   type,           0, "int"
+HKR, Ndi\params\MaxTransmits,   default,        0, "6"
+HKR, Ndi\params\MaxTransmits,   min,            0, "2"
+HKR, Ndi\params\MaxTransmits,   max,            0, "50"
+HKR, Ndi\params\MaxTransmits,   step,           0, "1"
+HKR, Ndi\params\MaxTransmits,   optional,       0, "1"
+[elnk3.reg]
+HKR, Ndi,                       Service,        0, "ELNK3"
+HKR, Ndi\Interfaces,            UpperRange,     0, "ndis5"
+HKR, Ndi\Interfaces,            LowerRange,     0, "ethernet"
+[elnk3.Service]
+DisplayName     = %elnk3.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\elnk3.sys
+LoadOrderGroup  = NDIS
+[Farallon.reg]
+HKR, Ndi,                       Service,        0, "ELNK3"
+HKR, Ndi\Interfaces,            UpperRange,     0, "ndis5"
+HKR, Ndi\Interfaces,            LowerRange,     0, "ethernet"
+[Farallon.Service]
+DisplayName     = %Farallon.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\elnk3.sys
+LoadOrderGroup  = NDIS
+[elnk3.Copyfiles]
+elnk3.sys,,,2
+[elnk3.EventLog]
+AddReg = elnk3.AddEventLog.reg
+[elnk3.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll"
+HKR, , TypesSupported,   0x00010001, 7
+[DestinationDirs]
+elnk3.Copyfiles    = 12
+[Strings]
+Msft                      = "Microsoft"
+V_3COM                    = "3Com"
+V_FARALLON                = "Farallon"
+MaxTransmits              = "Maximum Transmits"
+*pnp80f7.DeviceDesc       = "3Com EtherLink III ISA (3C509/3C509b) in Legacy mode"
+pnpTCM5090.DeviceDesc     = "3Com EtherLink III ISA (3C509b-TP)"
+pnpTCM5091.DeviceDesc     = "3Com EtherLink III ISA (3C509b)"
+pnpTCM5094.DeviceDesc     = "3Com EtherLink III ISA (3C509b-Combo)"
+pnpTCM5095.DeviceDesc     = "3Com EtherLink III ISA (3C509b-TPO)"
+pnpTCM5098.DeviceDesc     = "3Com EtherLink III ISA (3C509b-TPC)"
+*TCM5090.DeviceDesc       = "3Com EtherLink III ISA (3C509b-TP) in EISA mode"
+*TCM5091.DeviceDesc       = "3Com EtherLink III ISA (3C509b) in EISA mode"
+*TCM5092.DeviceDesc       = "3Com EtherLink III EISA (3C579-TP)"
+*TCM5093.DeviceDesc       = "3Com EtherLink III EISA (3C579)"
+*TCM5094.DeviceDesc       = "3Com EtherLink III ISA (3C509b-Combo) in EISA mode"
+*TCM5095.DeviceDesc       = "3Com EtherLink III ISA (3C509b-TPO) in EISA mode"
+*TCM5098.DeviceDesc       = "3Com EtherLink III ISA (3C509b-TPC) in EISA mode"
+Farallon2.DeviceDesc      = "Farallon EtherWave PC-ISA Card"
+Farallon3.DeviceDesc      = "Farallon EtherWave Plug and Play PC-ISA Card"
+Farallon.Service.DispName = "Farallon EtherWave Ethernet Driver"
+elnk3.Service.DispName    = "3Com EtherLink III"

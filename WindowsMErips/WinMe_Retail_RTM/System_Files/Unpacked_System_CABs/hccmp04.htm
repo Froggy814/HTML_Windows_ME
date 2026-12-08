@@ -1,0 +1,314 @@
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+
+<public:component>
+
+<public:attach event="onclick"          onevent="onClick()"                              />
+<public:attach event="onfocus"          onevent="onFocus()"                              />
+<public:attach event="onmouseover"      onevent="onMouseOver()"                          />
+<public:attach event="onmouseout"       onevent="onMouseOut()"                           />
+<public:attach event="onblur"           onevent="onBlur()"                               />
+<public:attach event="onkeypress"       onevent="onKeyPress()"                           />
+<public:attach event="onpropertychange" onevent="onPropertyChange()"                     />
+
+<public:attach event="oncontentready"   onevent="try { onContentReady(); } catch(e) {}"  />
+
+<public:method name="UpdateState"/>
+<public:method name="GetWidth"/>
+
+<public:method name="Hide"/>
+<public:method name="Show"/>
+
+
+<public:property name="stateMode"       value="text"           />
+<public:property name="stateVisibility" value="true"           />
+<public:property name="stateActivation" value="wait"           />
+<public:property name="stateSaveSpace"  value=""               />
+<public:property name="tooltip"                                />
+<public:property name="context"                                />
+<public:property name="lookDisabled"                           />
+<public:property name="lookNormal"                             />
+<public:property name="lookOver"                               />
+<public:property name="classWait"       value="clsMenuWait"    />
+<public:property name="classDisabled"   value="clsMenuDisabled"/>
+<public:property name="classEnabled"    value="clsMenuEnabled" />
+<public:property name="classActive"     value="clsMenuActive"  />
+<public:property name="classCurrent"    value="clsMenuCurrent" />
+<public:property name="flip"                                   />
+<public:property name="action"                                 />
+<public:property name="actionCtx"                              />
+<public:property name="margin" value="0"                       />
+
+</public:component>
+
+<BODY>
+    <TABLE ID=idContainer BORDER=0 CELLSPACING=0 CELLPADDING=2>
+    <TR ID=idRow CLASS=NavBarRow>
+      <TD ID=idImgC CLASS=MenuButton style="height: 1.3em">
+        <IMG BORDER=0 ID=idImg VALIGN=absmiddle>
+      </TD>
+      <TD ID=idText CLASS=MenuButton style="height: 1.3em; vertical-align: middle; font-weight: bold">
+        &nbsp;
+      </TD>
+    </TR>
+    </TABLE>
+</BODY>
+
+<script>
+
+var oTable  = null;
+var oButton = null;
+var oImgC   = null;
+var oImg    = null;
+var oText   = null;
+
+
+var lWidthImage = 0;
+var lWidthText  = 0;
+
+/////////////////////////////////////////////////////////////////////////////
+
+function onContentReady()
+{
+    var text;
+
+    if(oButton) return; // Already initialized.
+
+    element.appendChild( idContainer );
+
+    oTable  = element.all.item( "idContainer" );
+    oButton = element.all.item( "idRow"       );
+    oImgC   = element.all.item( "idImgC"      );
+    oImg    = element.all.item( "idImg"       );
+    oText   = element.all.item( "idText"      );
+
+    oTable.style.marginLeft  = margin / 2;
+    oTable.style.marginRight = margin / 2;
+
+    if(lookNormal)
+    {
+        if(flip == "true")
+        {
+            oImg.style.filter = (window.document.documentElement.dir == "rtl" ? "flipH" : "");
+        }
+    }
+    else
+    {
+        oImgC.style.display = "none";
+    }
+
+    oTable.title    = tooltip;
+    oButton.title   = tooltip;
+    oImg.title      = tooltip;
+    oText.title     = tooltip;
+    oText.innerHTML = "<DIV NOWRAP>"+title+"</DIV>";
+
+    DisplayProperLook( stateActivation );
+}
+
+/////////////////////////////////////////////////////////////////////////////
+
+function onClick()
+{
+    if(stateActivation == "enabled")
+    {
+        var ctx = actionCtx;
+
+        if(action != null)
+        {
+            eval( action );
+        }
+    }
+}
+
+function onFocus()
+{
+    if(stateActivation == "enabled")
+    {
+        DisplayProperLook( "active" );
+    }
+}
+
+function onMouseOver()
+{
+    if(stateActivation == "enabled")
+    {
+        DisplayProperLook( "active" );
+    }
+}
+
+function onMouseOut()
+{
+    if(stateActivation == "enabled")
+    {
+        DisplayProperLook( "enabled" );
+    }
+}
+
+function onBlur()
+{
+    if(stateActivation == "enabled")
+    {
+        DisplayProperLook( "enabled" );
+    }
+}
+
+function onKeyPress()
+{
+    if(event.keyCode == 13)
+    {
+        onClick();
+    }
+}
+
+function onPropertyChange()
+{
+    if(event.propertyName == "stateMode"       ||
+       event.propertyName == "stateVisibility" ||
+       event.propertyName == "stateActivation" ||
+       event.propertyName == "stateSaveSpace"   )
+    {
+        DisplayProperLook( stateActivation );
+    }
+}
+
+/////////////////////////////////////////////////////////////////////////////
+
+function DisplayProperLook( state )
+{
+    var strOBJ_Visibility;
+    var strIMG_Visibility;
+    var strTXT_Visibility;
+    var strClass;
+    var srcImage;
+
+
+    if(!stateVisibility)
+    {
+        strOBJ_Visibility = "none";
+    }
+    else
+    {
+        strOBJ_Visibility = "";
+    }
+
+    if(stateSaveSpace)
+    {
+        strIMG_Visibility = lookNormal ? "" : "none";
+        strTXT_Visibility = "none";
+    }
+    else
+    {
+        strIMG_Visibility = (stateMode == "text") ? "none" : "";
+        strTXT_Visibility = (stateMode == "img" ) ? "none" : "";
+    }
+
+    switch(state)
+    {
+    default:
+    case "wait":
+        strClass = classWait;
+        srcImage = lookDisabled ? lookDisabled : lookNormal;
+        break;
+
+    case "disabled":
+        strClass = classDisabled;
+        srcImage = lookDisabled ? lookDisabled : lookNormal;
+        break;
+
+    case "enabled":
+        strClass = classEnabled;
+        srcImage = lookNormal;
+        break;
+
+    case "active":
+        strClass = classActive;
+        srcImage = lookOver ? lookOver : lookNormal;
+        break;
+
+    case "current":
+        strClass = classCurrent;
+        srcImage = lookOver ? lookOver : lookNormal;
+        break;
+    }
+
+    oButton.className = "NavBarRow " + strClass;
+
+    if(srcImage)
+    {
+        if(oImg.src != srcImage)
+        {
+            oImg.src = srcImage;
+        }
+    }
+
+    if(element.style.display != strOBJ_Visibility)
+    {
+        element.style.display = strOBJ_Visibility;
+    }
+
+    if(oImg.style.display != strIMG_Visibility)
+    {
+        oImg.style.display = strIMG_Visibility;
+    }
+
+    if(oText.style.display != strTXT_Visibility)
+    {
+        oText.style.display = strTXT_Visibility;
+    }
+}
+
+function GetWidth( savespace )
+{
+    var len;
+
+    switch(stateMode)
+    {
+    case "img" : len = oImg.scrollWidth                    ; break;
+    case "text": len =                    oText.scrollWidth; break;
+    default    : len = oImg.scrollWidth + oText.scrollWidth; break;
+    }
+
+    if(savespace)
+    {
+        len = lookNormal ? oImg.scrollWidth : 0;
+    }
+
+    return len;
+}
+
+function UpdateState( ctx )
+{
+    if(context == "Back")
+    {
+        stateActivation = pchealth.HelpSession.IsValid( -1 ) ? "enabled" : "disabled";
+    }
+    else if(context == "Forward")
+    {
+        stateActivation = pchealth.HelpSession.IsValid( 1 ) ? "enabled" : "disabled";
+    }
+    else
+    {
+        if(context)
+        {
+                stateActivation = (context == ctx) ? "current" : "enabled";
+        }
+        else
+        {
+            stateActivation = "enabled";
+        }
+    }
+}
+
+function Hide()
+{
+    stateVisibility = false;
+}
+
+function Show()
+{
+    stateVisibility = true;
+}
+
+</script>

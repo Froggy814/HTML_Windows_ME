@@ -1,0 +1,67 @@
+[Version] 
+Signature   = "$Chicago$" 
+LayoutFile=layout.inf, layout1.inf, layout2.inf 
+SetupClass=BASE  
+[BaseWinOptions]  
+Installmpeg4acm  
+[Installmpeg4acm] 
+CopyFiles  = CopyFiles.DLL, CopyINF 
+DelFiles=Files.Clean 
+UpdateInis = UpdateInis.95, UpdateDMO.Ini 
+AddReg     = AddReg,AddReg.95,AddReg.NT, AddUninst, OCX.Register 
+DelReg     = Reg.Del 
+[DefaultInstall.NT] 
+CopyFiles  = CopyFiles.DLL, CopyINF 
+DelFiles=Files.Clean 
+RegisterOCXs     = OCX.Register 
+AddReg     = AddReg,AddReg.NT, AddUninst 
+DelReg     = Reg.Del 
+UpdateInis = UpdateDMO.Ini 
+[Uninstall] 
+DelFiles  = CopyFiles.DLL 
+UnRegisterOCXs     = OCX.Register 
+DelReg     = DelReg 
+UpdateInis = DelInis.95 
+[DestinationDirs] 
+CopyFiles.DLL        = 11  
+DefaultDestDir       = 11  
+Files.Clean    = 11 
+CopyINF    = 17 
+[UpdateInis.95]  
+system.ini, drivers32,, "VIDC.MPG4=mpg4c32.dll" 
+system.ini, drivers32,, "VIDC.MP42=mpg4c32.dll" 
+[UpdateDMO.Ini]  
+[DelInis.95]  
+system.ini, drivers32,, "VIDC.MPG4" 
+system.ini, drivers32,, "VIDC.MP42" 
+WMCodec.ini, ICMCodecDrivers,, "VIDC.MPG4" 
+WMCodec.ini, ICMCodecDrivers,, "VIDC.MP42" 
+[AddUninst] 
+HKCR, "Software\Microsoft\Multimedia\Components\Installed\codec_mpeg4acm\Uninstall", "InstallFile",2, "%17%\mpeg4acm.inf" 
+HKCR, "Software\Microsoft\Multimedia\Components\Installed\codec_mpeg4acm\Uninstall", "InstallType",, "advinf" 
+[AddReg] 
+[AddReg.NT] 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32", "VIDC.MPG4",, "mpg4c32.dll" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32", "VIDC.MP42",, "mpg4c32.dll" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\drivers.desc", "mpg4c32.dll",, "Microsoft MPEG-4 Video Codec" 
+[AddReg.95] 
+HKLM, "SYSTEM\CurrentControlSet\Control\MediaResources\icm\VIDC.MPG4", "Driver",, "mpg4c32.dll" 
+HKLM, "SYSTEM\CurrentControlSet\Control\MediaResources\icm\VIDC.MP42", "Driver",, "mpg4c32.dll" 
+HKLM, "SYSTEM\CurrentControlSet\Control\MediaResources\icm\VIDC.MPG4", "FriendlyName",, "Microsoft MPEG-4 Video Codec" 
+HKLM, "SYSTEM\CurrentControlSet\Control\MediaResources\icm\VIDC.MP42", "FriendlyName",, "Microsoft MPEG-4 Video Codec" 
+HKLM, "SYSTEM\CurrentControlSet\Control\MediaResources\icm\VIDC.MPG4", "Description",, "Microsoft MPEG-4 Video Codec" 
+HKLM, "SYSTEM\CurrentControlSet\Control\MediaResources\icm\VIDC.MP42", "Description",, "Microsoft MPEG-4 Video Codec" 
+[DelReg] 
+HKLM, "SYSTEM\CurrentControlSet\Control\MediaResources\icm\VIDC.MPG4" 
+HKLM, "SYSTEM\CurrentControlSet\Control\MediaResources\icm\VIDC.MP42" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32", "VIDC.MPG4" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32", "VIDC.MP42" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\drivers.desc", "mpg4c32.dll" 
+[Reg.Del] 
+[OCX.Register] 
+[CopyFiles.DLL] 
+mpg4c32.dll,,,97 
+[CopyINF] 
+mpeg4acm.inf 
+[Files.Clean] 
+[Strings] 

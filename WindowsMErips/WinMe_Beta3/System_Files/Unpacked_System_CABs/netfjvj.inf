@@ -1,0 +1,123 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=Net
+provider=%V_MS%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_FJ%=FJ
+[FJ]
+%FMV_J181.DeviceDesc%=FMV_J181.ndi, PCMCIA\PCMCIA_MBH10302-01-066E 
+%FMV_J182.DeviceDesc%=FMV_J182.ndi, PCMCIA\FUJITSU-LAN_CARD(FMV-J182)-81B3 
+%FMV_J182.DeviceDesc%=FMV_J182.ndi, PCMCIA\FUJITSU-LAN_CARD(FMV-J182)-EA2E 
+%FMV_J182.DeviceDesc%=FMV_J182.ndi, PCMCIA\FUJITSU-LAN_CARD(FMV-J182)-B96A 
+[FMV_J181.ndi]
+AddReg=FMV_J181_A.ndi.reg,FMV_J18X.ndi.reg,FMV_J181_B.ndi.reg
+[FMV_J181_A.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\PCMCIA_MBH10302-01-066E"
+[FMV_J182.ndi]
+AddReg=FMV_J182_A.ndi.reg,FMV_J18X.ndi.reg
+[FMV_J182_A.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\FUJITSU-LAN_CARD(FMV-J182)-81B3"
+HKR,Ndi,DeviceID,,"PCMCIA\FUJITSU-LAN_CARD(FMV-J182)-EA2E"
+HKR,Ndi,DeviceID,,"PCMCIA\FUJITSU-LAN_CARD(FMV-J182)-B96A"
+[FMV_J18X.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,f3ab18xj.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"f3ab18xj"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"FJP02I$$"
+HKR,NDIS\NDIS2,FileName,,"fjp02i.dos"
+HKR,NDIS\ODI,DriverName,,"fjp02i"
+HKR,NDIS\ODI,FileName,,"fjp02i.com"
+HKR,Ndi\Interfaces,DefUpper,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis2,ndis3,odi"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,NDI,CardType,,"PCMCIA"
+HKR,Ndi\Install,ndis3,,"FMV_J18X.ndis3"
+HKR,,IRQLevel,1,04,00,00,00
+HKR,,IOPortAddress,1,02,00,00,00
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Local Node Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,12
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+HKR,NDI\params\MaxTransmits,ParamDesc,,"Maximum Transmits"
+HKR,NDI\params\MaxTransmits,flag,1,10,00,00,00
+HKR,NDI\params\MaxTransmits,type,,int
+HKR,NDI\params\Maxtransmits,default,,6 
+HKR,NDI\params\MaxTransmits,min,,1
+HKR,NDI\params\MaxTransmits,max,,40
+HKR,NDI\params\MaxTransmits,step,,1
+HKR,,AdapterType,,1
+[FMV_J181_B.ndi.reg]
+HKR,Override,0000,1,\
+00,04,00,00, \  
+00,00,00,00, \  
+24,00,00,00, \  
+02,00,00,00, \  
+01,00, \        
+0C,00, \        
+00,00, \        
+00,00, \        
+00,00, \        
+00, \           
+00, \           
+E0,FF, \        
+20,00, \        
+00,00, \        
+FF,FF, \        
+00,00, \        
+00, \           
+00, \           
+64,00,00,00, \  
+14,00,00,00, \  
+04,00,00,00, \  
+00,00, \        
+00,00, \        
+FF,FF, \        
+00,00, \        
+20,00,00,00, \  
+19,00,00,00, \  
+7C,89,00,00, \  
+00,00, \        
+02,00, \        
+32, \           
+32, \           
+32, \           
+02, \           
+E0,0F,00,00, \  
+00, \           
+00, \           
+00, \           
+01, \           
+0B, \           
+00,00,00,00
+[FMV_J18X.ndis3]
+CopyFiles=FMV_J18X.ndis3.CopyFiles
+[FMV_J18X.ndis3.CopyFiles]
+f3ab18xj.sys
+[FMV_J18X.ndis2]
+CopyFiles=FMV_J18X.ndis2.CopyFiles
+[FMV_J18X.ndis2.CopyFiles]
+fjp02i.dos
+[fjp02i.odi]
+CopyFiles=fjn00i.odi.CopyFiles
+[fjn00i.odi.CopyFiles]
+fjp02i.com
+[DestinationDirs]
+DefaultDestDir              =11 
+FMV_J18X.ndis3.CopyFiles    =11 
+FMV_J18X.ndis2.CopyFiles    =26 
+pfjp02i.odi.CopyFiles       =26 
+Inf.CopyFiles               =17
+[strings]
+V_MS="Microsoft"
+V_FJ="FUJITSU"
+FMV_J181.DeviceDesc="Fujitsu FMV-J181"
+FMV_J182.DeviceDesc="Fujitsu FMV-J182"

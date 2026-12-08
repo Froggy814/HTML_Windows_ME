@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+    <title>out of box experience</title>
+    <LINK REL="stylesheet" TYPE="text/css" HREF="../setup/oobestyl.css">
+</head>
+
+<body TABINDEX=-1 onload="window.parent.Pulse_LoadMe();window.parent.Agent_Activate('Pulse');"
+        onunload="window.parent.Agent_Deactivate();"
+  style="background-image: url(../images/watermrk.gif); background-color:white; background-position: bottom center;  background-repeat: no-repeat;">
+
+
+
+<table border=0 cellpadding=0 cellspacing=0 width=100% height=100%><tr><td ID=leftmargincell width=7%></td>
+<td ID=maincell valign=middle class="text-primary">
+<br><br>
+
+    <span class="title"></span><p><span class="title"><id id="pulse1">Call cannot be completed as dialed</id></span><br><br>
+    <span class="text-primary"><id id="pulse2">Windows Welcome could not detect whether your phone line requires tone or pulse dialing. Click the dialing method your phone uses and then click <b>Redial</b></id></span></p>
+
+    <p><span class="text-primary"><input id=tone type="radio" name="radiobutton" value="radiobutton" onclick="window.parent.OnClick();" TABINDEX=1 ACCESSKEY="T"><id id="pulse3"><u>T</u>one dialing<id></span></p>
+    <p><span class="text-primary"><input id=pulse type="radio" name="radiobutton" value="radiobutton" onclick="window.parent.OnClick();" TABINDEX=1 ACCESSKEY="P"><id id="pulse4"><u>P</u>ulse
+    dialing</id></span></p>
+    <p><span class="text-primary"><id id="pulse5">To continue without registering your computer, click <b>Skip</b>. </id></span></p>
+
+
+<table border=0 class="buttonposition4">
+    <tr>
+  <td width=99%>
+  </td>
+  <td>
+   <BUTTON ID=placeholder1 class="buttons" TABINDEX=-1 style="visibility:hidden"> S<u>k</u>ip </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnSkip" class="buttons" TABINDEX=2 ACCESSKEY="S"> <u>S</u>kip </BUTTON>
+   </td>
+  <td>
+   <BUTTON ID="btnNext" class="buttons" TABINDEX=3 ACCESSKEY="R"> <u>R</u>edial </BUTTON>
+  </td>
+    </tr>
+</table>
+</td>
+<td ID=rightmargincell width=7%>
+</td></tr>
+</table>
+
+
+</body>
+</html>

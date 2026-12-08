@@ -1,0 +1,82 @@
+    ---------------------------------------
+       Microsoft Windows Millennium Edition
+                README for Winshut
+                   February 2000
+     ---------------------------------------
+
+    (c) Copyright Microsoft Corporation, 2000
+
+
+This document provides complementary or late-breaking 
+information to supplement the Windows Millennium Edition 
+(Windows ME) documentation.
+
+
+------------------------
+HOW TO USE THIS DOCUMENT
+------------------------
+
+To view Winshut.txt on screen in Notepad, maximize the 
+Notepad window.
+
+To print Winshut.txt, open it in Notepad or another word 
+processor, and then on the File menu, click Print.
+
+
+-------------------------------------------------------
+
+Introduction
+------------
+Winshut.exe is a tool that you can use to test the various 
+Shutdown paths on your computer.
+
+
+Setting Up Winshut.exe
+----------------------
+To install Winshut.exe, copy it to your Windows folder.
+
+
+Running Winshut.exe
+-------------------
+To run Winshut.exe, carry out the following steps:
+
+1. Click Start, and then click Run.
+
+2. In the Open box, type Winshut.
+
+
+Running Multiple Tests
+----------------------
+To run multiple tests, carry out the following steps:
+
+1. Before you run the test again, open an MS-DOS Window by 
+   clicking Start, clicking Run, and then typing Command.
+
+2. At the command prompt, type Winshut /delete.
+
+   This deletes any Winshut settings in the registry. It 
+   also deletes the Winpass.log or Winfail.log in your 
+   Windows folder.
+
+
+Reporting Your Results
+----------------------
+To report your results, fill out the survey on the following 
+Web site:
+
+http://winbeta.microsoft.com/millennium/isapi/us/ShutDown/default.asp
+
+
+Uninstalling Winshut.exe
+------------------------
+To uninstall Winshut.exe, simply delete it from your Windows 
+folder.
+
+
+What to Do If You Find Failures
+-------------------------------
+. Do not file any bugs against Winshut.
+
+. Send mail to testshut@microsoft.com explaining your problem 
+  and the steps you took to troubleshoot the problem.
+

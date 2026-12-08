@@ -1,0 +1,116 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=NetTrans
+ClassGUID={4d36e975-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=06/08/2000
+[Manufacturer]
+%V_MS%=MS
+[MS]
+%WANATM.DeviceDesc%=   WANATM.ndi, WANATM
+%PPPATM.DeviceDesc%=   PPPATM.ndi, PPPATM
+[ControlFlags]
+ExcludeFromSelect=PPPATM
+[WANATM.ndi]
+AddReg=WANATM.ndi.reg
+DeviceID=WANATM
+MaxInstance=8
+DriverVer=06/08/2000
+[WANATM.ndi.reg]
+HKR,Ndi,DeviceID,,WANATM
+HKR,Ndi,MaxInstance,,8
+HKR,Ndi,NetType,,1 
+HKR,NDIS,LogDriverName,,WANATM
+HKR,NDIS,MiniportLogDriverName,,PPPATM
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"wanatm"
+HKR,Ndi\Interfaces,DefLower,,"ndisatm"
+HKR,Ndi\Interfaces,UpperRange,,"wanatm"
+HKR,Ndi\Interfaces,LowerRange,,"ndisatm"
+HKR,Ndi\Install,,,"WANATM.Install"
+HKR,Ndi\Remove,,,"WANATM.Remove"
+HKR,Ndi,HelpText,,%WANATM_HELP%
+HKR,Ndi\Compatibility,RequireAll,,"PPPATM"
+[WANATM.Install]
+AddReg=WANATM.AddReg, WANATM.IMDevNode.AddReg
+CopyFiles=WANATM.CopyFiles
+[WANATM.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,pppatm.sys
+HKR,,IntermediateProtocol,,1
+[WANATM.IMDevNode.AddReg]
+HKLM,System\CurrentControlSet\Services\Class\Ndis
+HKLM,System\CurrentControlSet\Services\Class\Ndis,,,"Network intermediate drivers"
+HKLM,System\CurrentControlSet\Services\Class\Ndis,Icon,,"-6"
+HKLM,System\CurrentControlSet\Services\Class\Ndis,NoUseClass,,"1"
+HKLM,System\CurrentControlSet\Services\Class\Ndis,DevLoader,,"*ndis"
+HKLM,Enum\Root\NDIS\WANATM
+HKLM,Enum\Root\NDIS\WANATM,DeviceDesc,,"PPP over ATM driver"
+HKLM,Enum\Root\NDIS\WANATM,Class,,"Ndis"
+HKLM,Enum\Root\NDIS\WANATM,ConfigFlags,1,10,00,00,00
+HKLM,Enum\Root\NDIS\WANATM,Driver,,"Ndis"
+[WANATM.IMDevNode.DelReg]
+HKLM,Enum\Root\NDIS\WANATM
+[WANATM.CopyFiles]
+[WANATM.Remove]
+DelReg=WANATM.IMDevNode.DelReg
+[PPPATM.ndi]
+AddReg=PPPATM.ndi.reg
+DeviceID=PPPATM
+MaxInstance=8
+DriverVer=06/08/2000
+[PPPATM.ndi.reg]
+HKR,Ndi,DeviceID,,PPPATM
+HKR,Ndi,MaxInstance,,8
+HKR,NDIS,LogDriverName,,PPPATM
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndiswan"
+HKR,Ndi\Interfaces,DefLower,,"wanatm"
+HKR,Ndi\Interfaces,UpperRange,,"ndiswan"
+HKR,Ndi\Interfaces,LowerRange,,"wanatm"
+HKR,Ndi\Install,,,"PPPATM.Install"
+HKR,Ndi\Remove,,,"PPPATM.Remove"
+HKR,Ndi,HelpText,,%PPPATM_HELP%
+HKR,Ndi\Compatibility,RequireAll,,"WANATM, NDISWAN"
+[PPPATM.Install]
+AddReg=PPPATM.AddReg
+CopyFiles=PPPATM.CopyFiles
+[PPPATM.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,pppatm.sys
+HKR,,Preemptable,1,00,00,00,00
+HKR,,RealClass,,Net
+HKR,,DeviceType,,"ATM"
+HKR,,BoardType,,"PPP ATM Adapter"
+HKR,,BoardName,,"PPP ATM Adapter"
+HKR,TAPI,ConfigFlags,1,00,00,00,00
+HKR,TAPI,DeviceCaps,1,14,00,00,00, 00,00,00,00, 00,00,00,00, 01,00,00,00, 01,00,00,00
+HKR,TAPI\Line0,ConfigFlags,1,00,00,00,00
+HKR,TAPI\Line0,LineCaps,1,1c,00,00,00, 00,00,00,00, 03,00,00,00, ff,00,00,00, 03,00,00,00, 02,00,00,00, 02,00,00,00
+HKR,TAPI\Line0,Properties,1,00,00,00,00, 00,00,00,00, 00,00,00,00
+HKR,TAPI\Line0\Channel0,ConfigFlags,1,00,00,00,00
+HKR,TAPI\Line0\Channel0,Properties,1,00,00,00,00, 00,00,00,00, 00,00,00,00
+HKR,TAPI\Line0\Channel0,SPID,,""
+HKR,TAPI\Line0\Channel0,Phone,,""
+HKR,TAPI\Line0\Channel1,ConfigFlags,1,00,00,00,00
+HKR,TAPI\Line0\Channel1,Properties,1,00,00,00,00, 00,00,00,00, 00,00,00,00
+HKR,TAPI\Line0\Channel1,SPID,,""
+HKR,TAPI\Line0\Channel1,Phone,,""
+[PPPATM.CopyFiles]
+[PPPATM.Remove]
+AddReg=PPPATM.Rmv.AddReg
+[PPPATM.Rmv.AddReg]
+[DestinationDirs]
+DefaultDestDir     = 11
+WANATM.CopyFiles  = 11
+PPPATM.CopyFiles  = 11
+[strings]
+V_MS="Microsoft"
+V_CLASSNAME="Network Protocol"
+WANATM.DeviceDesc="PPP over ATM (protocol)"
+WANATM_HELP="Supports Dial-Up Networking over ATM devices (e.g. xDSL modems)"
+PPPATM.DeviceDesc="PPP over ATM (miniport)"
+PPPATM_HELP="Supports Dial-Up Networking over ATM devices (e.g. xDSL modems)"

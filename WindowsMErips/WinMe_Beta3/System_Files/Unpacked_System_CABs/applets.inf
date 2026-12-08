@@ -1,0 +1,743 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[DestinationDirs]
+Register_Applets.Copy      = 17  
+cabinet.copy               = 11    
+mfcdlls.files              = 11    
+mspaint.files.win          = 28710
+mspaint.del.files          = 25
+mspaint.files.hlp          = 18    
+mspaint.pbrush             = 25
+Calc.copy                  = 25     
+Calc.hlp.copy              = 18     
+Calc.del                   = 25     
+flywinss.copy              = 11    
+flywinss.del               = 25    
+Bezier.copy                = 11    
+Bezier.del                 = 25    
+plus.sys.copy              = 11    
+Ssmyst.copy                = 11    
+Ssmyst.del                 = 25    
+Sstars.copy                = 11    
+Sstars.del                 = 25    
+scrnsave.copy              = 11    
+scrnsave.del               = 25    
+ssmarque.copy              = 11    
+ssmarque.del               = 25    
+ss3dfo.copy                = 11    
+ss3dfo.del                 = 25    
+ssmaze.copy                = 11    
+ssmaze.del                 = 25    
+sspipes.copy               = 11    
+sspipes.del                = 25    
+sstext3d.copy              = 11    
+sstext3d.del               = 25    
+ssflwbox.copy              = 11    
+ssflwbox.del               = 25    
+winbmps.files              = 25    
+[BaseWinOptions]
+Register_Applets
+[Register_Applets]
+AddReg=Register_Applets.AddReg, plus.addreg, plus.hkcu.addreg, sage.addreg
+CopyFiles=Register_Applets.Copy, plus.sys.copy, cabinet.copy
+UpdateInis = plus.inis
+PerUserInstall = applets.pui
+[Register_Applets.Copy]
+applets.inf
+[cabinet.copy]
+cabinet.dll
+[Register_Applets.AddReg]
+HKLM,%KEY_OPTIONAL%,"AccessTop",,"AccessTop"
+HKLM,%KEY_OPTIONAL%\AccessTop,INF,,"applets.inf"
+HKLM,%KEY_OPTIONAL%\AccessTop,Section,,"AccessTop"
+HKLM,%KEY_OPTIONAL%\AccessTop,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"Mspaint",,"mspaint"
+HKLM,%KEY_OPTIONAL%\mspaint,INF,,"applets.inf"
+HKLM,%KEY_OPTIONAL%\mspaint,Section,,"mspaint"
+HKLM,%KEY_OPTIONAL%\mspaint,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"Calc",,"Calc"
+HKLM,%KEY_OPTIONAL%\Calc,INF,,"applets.inf"
+HKLM,%KEY_OPTIONAL%\Calc,Section,,"Calc"
+HKLM,%KEY_OPTIONAL%\Calc,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"screensavers",,"screensavers"
+HKLM,%KEY_OPTIONAL%\screensavers,INF,,"applets.inf"
+HKLM,%KEY_OPTIONAL%\screensavers,Section,,"screensavers"
+HKLM,%KEY_OPTIONAL%\screensavers,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"flywinss",,"flywinss"
+HKLM,%KEY_OPTIONAL%\flywinss,INF,,"applets.inf"
+HKLM,%KEY_OPTIONAL%\flywinss,Section,,"flywinss"
+HKLM,%KEY_OPTIONAL%\flywinss,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"Bitmaps",,"Bitmaps"
+HKLM,%KEY_OPTIONAL%\Bitmaps,INF,,"applets.inf"
+HKLM,%KEY_OPTIONAL%\Bitmaps,Section,,"bitmaps"
+HKLM,%KEY_OPTIONAL%\Bitmaps,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"SSOpenGL",,"SSOpenGL"
+HKLM,%KEY_OPTIONAL%\SSOpenGL,INF,,"applets.inf"
+HKLM,%KEY_OPTIONAL%\SSOpenGL,Section,,"SSOpenGL"
+HKLM,%KEY_OPTIONAL%\SSOpenGL,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"scrnsave",,"scrnsave"
+HKLM,%KEY_OPTIONAL%\scrnsave,INF,,"applets.inf"
+HKLM,%KEY_OPTIONAL%\scrnsave,Section,,"scrnsave"
+HKLM,%KEY_OPTIONAL%\scrnsave,Installed,,"0"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%11%\cabinet.dll,1,01,00,00,00
+[Optional Components]
+AccessTop
+screensavers
+mspaint
+Calc
+flywinss
+bitmaps
+SSOpenGL
+scrnsave
+[AccessTop]
+OptionDesc  = %AccessTop_DESC%
+Tip         = %AccessTop_TIP%
+IconIndex       = 26                     
+[screensavers]
+OptionDesc  = %SCREENSAVER_DESC%
+Tip         = %SCREENSAVER_TIP%
+Parent      = AccessTop
+IconIndex       = 38                     
+[flywinss]
+OptionDesc  = %flywinssOpt_DESC%
+Tip         = %flywinss_TIP%
+Parent      = screensavers
+CopyFiles   = flywinss.copy
+DelFiles    = flywinss.del
+AddReg      = flywinss.install.reg
+InstallType = 10               
+IconIndex       = 38                     
+Uninstall   = flywinss_remove
+[flywinss_remove]
+AddReg      = flywinss.remove.reg
+[Calc]
+OptionDesc  = %CalcOpt_DESC%
+Tip         = %Calc_TIP%
+Parent      = AccessTop
+CopyFiles   = Calc.copy, Calc.hlp.copy
+DelFiles    = Calc.del
+UpdateInis  = Calc.links
+AddReg      = Calc.install.reg
+InstallType = 10              
+IconIndex       = 30                     
+Uninstall   = Calc_remove
+PerUserInstall = Calc.links.pui
+[Calc_remove]
+DelFiles    = Calc.copy, Calc.hlp.copy
+AddReg      = Calc.remove.reg
+UpdateInis  = Calc.links.remove
+PerUserInstall = Calc.links.remove.pui
+[mspaint]
+OptionDesc  = %MSPAINTOPT_DESC%
+Tip         = %MSPAINTOPT_TIP%
+Parent      = AccessTop
+CopyFiles   = mspaint.files.win, mspaint.files.hlp, mfcdlls.files, mspaint.pbrush
+DelFiles    = mspaint.del.files
+UpdateInis  = mspaint.links
+AddReg      = mspaint.addreg.1, mspaint.addreg.2, mspaint.install.reg, mfcdlls.register
+DelReg      = mspaint.delreg
+InstallType = 10              
+IconIndex       = 37                     
+Uninstall   = mspaint_remove
+PerUserInstall = mspaint.links.pui
+[mspaint_remove]
+DelFiles    = mspaint.files.win, mspaint.files.hlp, mspaint.pbrush
+UpdateInis  = mspaint.links.remove
+AddReg      = mspaint.remove.reg
+DelReg      = mspaint.addreg.1
+PerUserInstall = mspaint.links.remove.pui
+[bitmaps]
+OptionDesc  = %BITMAPS_DESC%
+Tip         = %BITMAPS_TIP%
+Parent      = AccessTop
+CopyFiles   = winbmps.files
+AddReg      = winbmps.addreg
+InstallType = 0               
+IconIndex       = 43               
+Uninstall   = bitmaps_remove
+[bitmaps_remove]
+DelFiles    = winbmps.files
+AddReg      = winbmps.Remove.reg, winbmps.delfiles.reg
+[SSOpenGL]
+OptionDesc  = %SSOpenGLOpt_DESC%
+Tip         = %SSOpenGL_TIP%
+Parent      = screensavers
+CopyFiles   = ss3dfo.copy, ssmaze.copy, sspipes.copy, sstext3d.copy, ssflwbox.copy
+DelFiles    = ss3dfo.del, ssmaze.del, sspipes.del, sstext3d.del, ssflwbox.del
+AddReg      = ss3dfo.install.reg, ssmaze.install.reg, sspipes.install.reg, sstext3d.install.reg, ssflwbox.install.reg
+InstallType = 10               
+IconIndex       = 38          
+Uninstall   = SSOpenGL_remove
+[SSOpenGL_remove]
+AddReg      = ss3dfo.remove.reg, ssmaze.remove.reg, sspipes.remove.reg, sstext3d.remove.reg, ssflwbox.remove.reg
+[scrnsave]
+OptionDesc  = %scrnsaveOpt_DESC%
+Tip         = %scrnsave_TIP%
+Parent      = screensavers
+CopyFiles   = scrnsave.copy, Sstars.copy, Ssmyst.copy, Bezier.copy, ssmarque.copy
+DelFiles    = scrnsave.del, Sstars.del, Ssmyst.del, Bezier.del, ssmarque.del
+AddReg      = scrnsave.install.reg, Sstars.install.reg, Ssmyst.install.reg, Bezier.install.reg, ssmarque.install.reg
+InstallType = 0               
+IconIndex       = 38          
+Uninstall   = scrnsave_remove
+[scrnsave_remove]
+AddReg      = scrnsave.remove.reg, Sstars.remove.reg, Ssmyst.remove.reg, Bezier.remove.reg, ssmarque.remove.reg
+[flywinss.copy]
+ssflywin.scr
+[flywinss.del]
+ssflywin.scr
+[flywinss.install.reg]
+HKLM,%KEY_OPTIONAL%\flywinss,Installed,,"1"
+HKLM,%KEY_RENAME%\Sys,,,%11%
+HKLM,%KEY_RENAME%\Sys,ssflywin.scr,,"%SSFLYWIN%.scr"
+HKLM,Software\Microsoft\Windows\CurrentVersion\DeleteFiles\Win,,,%25%
+HKLM,Software\Microsoft\Windows\CurrentVersion\DeleteFiles\Win,ssflywin.scr,,"%SSFLYWIN%.scr"
+[flywinss.remove.reg]
+HKLM,%KEY_OPTIONAL%\flywinss,Installed,,"0"
+HKLM,%KEY_DEL%\Sys,,,%11%
+HKLM,%KEY_DEL%\Sys,ssflywin.scr,,"%SSFLYWIN%.scr"
+[Calc.copy]
+calc.exe
+[Calc.hlp.copy]
+calc.cnt
+calc.hlp
+[Calc.del]
+calc.hlp
+[Calc.links.pui]
+GUID = "PerUser_Calc_Inis"
+DisplayName = %PUI_DESC_CALC%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Calc_Inis 64 %17%\applets.inf"
+DontAsk = 2
+[PerUser_Calc_Inis]
+UpdateInis  = Calc.links
+[Calc.links.remove.pui]
+GUID = "PerUser_Calc_Inis"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Calc_Inis_remove 64 %17%\applets.inf"
+[PerUser_Calc_Inis_remove]
+UpdateInis  = Calc.links.remove
+[Calc.links]
+setup.ini, progman.groups,, "group4=%APPS_DESC%"         
+setup.ini, group4,, """%Calc_Desc%"", """"""CALC.EXE"""""",,,,,,""%CALC_TOOLTIP%"""  
+[Calc.install.reg]
+HKLM,%KEY_OPTIONAL%\Calc,Installed,,"1"
+[Calc.links.remove]
+setup.ini, progman.groups,, "group4=%APPS_DESC%"  
+setup.ini, group4,, """%Calc_Desc%"""             
+setup.ini, group4,, """%Calc_ShortDesc%"""             
+[Calc.remove.reg]
+HKLM,%KEY_OPTIONAL%\Calc,Installed,,"0"
+[mspaint.files.win]
+mspaint.exe
+mspcx32.dll
+pcximp32.flt
+[mspaint.pbrush]
+pbrush.exe
+[mspaint.del.files]
+mspaint.exe             
+pbrush.hlp              
+pbrush.dll
+[mspaint.files.hlp]
+mspaint.cnt
+mspaint.hlp
+[mfcdlls.files]         
+mfc42.dll,,,32          
+mfc30.dll
+mfcans32.dll,,,32       
+mfco30.dll,,,32
+mfcd30.dll,,,32
+mfcn30.dll,,,32
+mfcuia32.dll
+[mfcdlls.register]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%11%\mfc30.dll,1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%11%\mfcans32.dll,1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%11%\mfco30.dll,1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%11%\mfcd30.dll,1,01,00,00,00
+[mspaint.links.pui]
+GUID = "PerUser_Paint_Inis"
+DisplayName = %PUI_DESC_PAINT%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Paint_Inis 64 %17%\applets.inf"
+DontAsk = 2
+[PerUser_Paint_Inis]
+UpdateInis  = mspaint.links
+[mspaint.links.remove.pui]
+GUID = "PerUser_Paint_Inis"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_Paint_Inis_remove 64 %17%\applets.inf"
+[PerUser_Paint_Inis_remove]
+UpdateInis  = mspaint.links.remove
+[mspaint.links]
+setup.ini, progman.groups,, "group4=%APPS_DESC%"         
+setup.ini, group4,, """%Paint_Desc%"", """"""%24%\%PROGRAMF%\%ACCESSOR%\MSPAINT.EXE"""""",,,,,,""%PAINT_TOOLTIP%"""      
+setup.ini, group4,, """%PAINTBRUSH_DESC%"""            
+win.ini,Extensions,"pcx=%24%\%PROGRAMF%\%ACCESSOR%\mspaint.exe ^.pcx", 
+[mspaint.links.remove]
+setup.ini, progman.groups,, "group4=%APPS_DESC%"    
+setup.ini, group4,, """%Paint_Desc%"""              
+[mspaint.addreg.1]
+HKCR,CLSID\{D3E34B21-9D75-101A-8C3D-00AA001A1652},,2,%DESC_BMP%
+HKCR,CLSID\{D3E34B21-9D75-101A-8C3D-00AA001A1652}\AuxUserType\2,,2,%DESC_BMP%
+HKCR,CLSID\{D3E34B21-9D75-101A-8C3D-00AA001A1652}\AuxUserType\3,,2,"Paint"
+HKCR,CLSID\{D3E34B21-9D75-101A-8C3D-00AA001A1652}\ProgID,,2,Paint.Picture
+HKCR,CLSID\{D3E34B21-9D75-101A-8C3D-00AA001A1652}\LocalServer32,,2,"%24%\%PROGRAMF%\%ACCESSOR%\MSPAINT.EXE"
+HKCR,CLSID\{D3E34B21-9D75-101A-8C3D-00AA001A1652}\DefaultIcon,,2,"%24%\%PROGRAMF%\%ACCESSOR%\MSPAINT.EXE,1"
+HKCR,CLSID\{D3E34B21-9D75-101A-8C3D-00AA001A1652}\InprocHandler32,,2,ole32.dll
+HKCR,CLSID\{D3E34B21-9D75-101A-8C3D-00AA001A1652}\Verb\0,,2,"%EDIT%,0,2"
+HKCR,CLSID\{D3E34B21-9D75-101A-8C3D-00AA001A1652}\Verb\1,,2,"%OPEN%,0,2"
+HKCR,CLSID\{D3E34B21-9D75-101A-8C3D-00AA001A1652}\Insertable
+HKCR,CLSID\{D3E34B21-9D75-101A-8C3D-00AA001A1652}\DataFormats\PriorityCacheFormats,"#8",2,""
+HKCR,CLSID\{D3E34B21-9D75-101A-8C3D-00AA001A1652}\MiscStatus,,2,"32"
+HKCR,CLSID\{0003000A-0000-0000-C000-000000000046},,2,%DESC_BMP%
+HKCR,CLSID\{0003000A-0000-0000-C000-000000000046}\TreatAs,,2,{D3E34B21-9D75-101A-8C3D-00AA001A1652}
+HKCR,CLSID\{0003000A-0000-0000-C000-000000000046}\Ole1Class,,2,PBrush
+HKCR,CLSID\{0003000A-0000-0000-C000-000000000046}\ProgID,,2,PBrush
+HKCR,PBrush,,2,%DESC_PBRUSH%
+HKCR,PBrush\protocol\StdFileEditing\server,,,"%24%\%PROGRAMF%\%ACCESSOR%\MSPAINT.EXE"
+HKCR,Paint.Picture,,2,%DESC_BMP%
+HKCR,Paint.Picture\shell\edit,,2,%EDIT%
+HKCR,Paint.Picture\shell\edit\command,,2,"%24%\%PROGRAMF%\%ACCESSOR%\MSPAINT.EXE ""%%1"""
+HKCR,Paint.Picture\shell\print\command,,2,"""%11%\printimg.exe"" ""%%1"""
+HKCR,Paint.Picture\shell\printto\command,,2,"""%11%\printimg.exe"" ""%%1"" ""%%2"""
+HKCR,Paint.Picture\DefaultIcon,,2,"%24%\%PROGRAMF%\%ACCESSOR%\MSPAINT.EXE,1"
+HKCR,Paint.Picture\Insertable
+HKCR,Paint.Picture\protocol\StdFileEditing\verb\0,,2,%EDIT%
+HKCR,Paint.Picture\protocol\StdFileEditing\server,,2,"%24%\%PROGRAMF%\%ACCESSOR%\MSPAINT.EXE"
+HKCR,Paint.Picture\CLSID,,2,{D3E34B21-9D75-101A-8C3D-00AA001A1652}
+HKCR,Applications\mspaint.exe
+HKCR,Applications\mspaint.exe\DefaultIcon,,2,"%24%\%PROGRAMF%\%ACCESSOR%\MSPAINT.EXE,1"
+HKCR,Applications\mspaint.exe\shell\edit,,2,%EDIT%
+HKCR,Applications\mspaint.exe\shell\edit\command,,2,"%24%\%PROGRAMF%\%ACCESSOR%\MSPAINT.EXE ""%%1"""
+HKCR,Applications\mspaint.exe\shell\print\command,,2,"""%11%\printimg.exe"" ""%%1"""
+HKCR,Applications\mspaint.exe\shell\printto\command,,2,"""%11%\printimg.exe"" ""%%1"" ""%%2"""
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\MSPAINT.EXE",,,"%24%\%PROGRAMF%\%ACCESSOR%\MSPAINT.EXE"
+HKLM,%KEY_RENAME%\Accessories,,2,"%24%\%PROGRAMF%\%ACCESSOR%"
+HKLM,%KEY_RENAME%\Accessories,mspcx32.dll,,"mspcx32.dll,2"
+HKLM,%KEY_RENAME%\Accessories,pcximp32.flt,,"pcximp32.flt,2"
+[mspaint.addreg.2]
+HKCR,.bmp,,2,Paint.Picture
+HKCR,.pcx,,2,Paint.Picture
+HKLM,"Software\Microsoft\Shared Tools\Graphics Filters\Import\PCX",Name,2,"%DESC_PCX2%"
+HKLM,"Software\Microsoft\Shared Tools\Graphics Filters\Import\PCX",Path,2,"%24%\%PROGRAMF%\%ACCESSOR%\pcximp32.flt"
+HKLM,"Software\Microsoft\Shared Tools\Graphics Filters\Import\PCX",Extensions,2,"pcx"
+[mspaint.delreg]
+HKCR,Paint.Picture
+HKCR,MSPaint
+HKCR,olcfile
+HKCR,CLSID\{D3E34B21-9D75-101A-8C3D-00AA001A1652}\LocalServer
+HKCR,CLSID\{D3E34B21-9D75-101A-8C3D-00AA001A1652}\InprocHandler
+[mspaint.install.reg]
+HKLM,%KEY_OPTIONAL%\mspaint,Installed,,"1"
+[mspaint.remove.reg]
+HKLM,%KEY_OPTIONAL%\mspaint,Installed,,"0"
+[plus.sys.copy]
+cool.dll
+plustab.dll
+[plus.addreg]
+HKLM, "Software\Microsoft\Plus!",,,
+HKLM, "Software\Microsoft\Plus!\Setup","cool.dll",,""
+HKCR, "CLSID\{41E300E0-78B6-11ce-849B-444553540000}",,,
+HKCR, "CLSID\{41E300E0-78B6-11ce-849B-444553540000}\InProcServer32",,,"%11%\plustab.dll"
+HKCR, "CLSID\{41E300E0-78B6-11ce-849B-444553540000}\InProcServer32","ThreadingModel",,"Apartment"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Controls Folder",,,
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Controls Folder\Display",,,
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Controls Folder\Display\shellex",,,
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Controls Folder\Display\shellex\PropertySheetHandlers",,,
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Controls Folder\Display\shellex\PropertySheetHandlers\PlusPack CPL Extension",,,"{41E300E0-78B6-11ce-849B-444553540000}"
+HKLM, "Software\Classes\Drive\DefaultIcon",,2,"%11%\cool.dll,0"  
+HKLM, "Software\Classes\CLSID\{208D2C60-3AEA-1069-A2D7-08002B30309D}\DefaultIcon",,2,"%11%\cool.dll,17"  
+HKLM, "Software\Classes\CLSID\{645FF040-5081-101B-9F08-00AA002F954E}\DefaultIcon",,2,"%11%\cool.dll,20"  
+HKLM, "Software\Classes\CLSID\{645FF040-5081-101B-9F08-00AA002F954E}\DefaultIcon","Empty",2,"%11%\cool.dll,20"  
+HKLM, "Software\Classes\CLSID\{645FF040-5081-101B-9F08-00AA002F954E}\DefaultIcon","Full",2,"%11%\cool.dll,21"  
+HKCR, "CLSID\{21EC2020-3AEA-1069-A2DD-08002B30309D}\DefaultIcon",,2,"%11%\cool.dll,12"  
+HKCR, "CLSID\{BD84B380-8CA2-1069-AB1D-08000948F534}\DefaultIcon",,2,"%11%\cool.dll,14"  
+HKCR, "CLSID\{20D04FE0-3AEA-1069-A2D8-08002B30309D}\DefaultIcon",,2,"%11%\cool.dll,16"  
+HKCR, "CLSID\{2227A280-3AEA-1069-A2DE-08002B30309D}\DefaultIcon",,2,"%11%\cool.dll,19"  
+HKCR, "CLSID\{992CFFA0-F557-101A-88EC-00DD010CCC48}\DefaultIcon",,2,"%11%\cool.dll,27"  
+HKCR, "CLSID\{00020D75-0000-0000-C000-000000000046}\DefaultIcon",,2,"%11%\cool.dll,30"  
+HKCR, "CLSID\{00020D76-0000-0000-C000-000000000046}\DefaultIcon",,2,"%11%\cool.dll,30"  
+HKCR, "CLSID\{00028B00-0000-0000-C000-000000000046}\DefaultIcon",,2,"%11%\cool.dll,31"  
+HKCR, "CLSID\{85BBD920-42A0-1069-A2E4-08002B30309D}\DefaultIcon",,2,"%11%\cool.dll,35"  
+HKCR, "CLSID\{00022601-0000-0000-C000-000000000046}\DefaultIcon",,2,"%11%\cool.dll,39"  
+HKCR, "CLSID\{00022603-0000-0000-C000-000000000046}\DefaultIcon",,2,"%11%\cool.dll,40"  
+HKCR, "CLSID\{D3E34B21-9D75-101A-8C3D-00AA001A1652}\DefaultIcon",,2,"%11%\cool.dll,41"  
+HKCR, "CLSID\{00022602-0000-0000-C000-000000000046}\DefaultIcon",,2,"%11%\cool.dll,44"  
+HKCR, "Folder\DefaultIcon",,2,"%11%\cool.dll,11"  
+HKCR, "hlpfile\DefaultIcon",,2,"%11%\cool.dll,25"  
+HKCR, "dllfile\DefaultIcon",,2,"%11%\cool.dll,36"  
+HKCR, "sysfile\DefaultIcon",,2,"%11%\cool.dll,36"  
+HKCR, "drvfile\DefaultIcon",,2,"%11%\cool.dll,36"  
+HKCR, "vxdfile\DefaultIcon",,2,"%11%\cool.dll,36"  
+HKCR, "inifile\DefaultIcon",,2,"%11%\cool.dll,38"  
+HKCR, "inffile\DefaultIcon",,2,"%11%\cool.dll,38"  
+HKCR, "midfile\DefaultIcon",,2,"%11%\cool.dll,40"  
+HKCR, "Paint.Picture\DefaultIcon",,2,"%11%\cool.dll,41"  
+HKCR, "SoundRec\DefaultIcon",,2,"%11%\cool.dll,42"  
+HKCR, "txtfile\DefaultIcon",,2,"%11%\cool.dll,43"  
+HKCR, "avifile\DefaultIcon",,2,"%11%\cool.dll,44"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","8",2,"%11%\cool.dll,0"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","9",2,"%11%\cool.dll,1"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","20",2,"%11%\cool.dll,2"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","22",2,"%11%\cool.dll,3"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","19",2,"%11%\cool.dll,4"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","24",2,"%11%\cool.dll,5"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","21",2,"%11%\cool.dll,6"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","27",2,"%11%\cool.dll,7"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","6",2,"%11%\cool.dll,8"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","5",2,"%11%\cool.dll,9"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","11",2,"%11%\cool.dll,10"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","3",2,"%11%\cool.dll,11"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","35",2,"%11%\cool.dll,12"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","13",2,"%11%\cool.dll,13"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","38",2,"%11%\cool.dll,14"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","23",2,"%11%\cool.dll,15"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","17",2,"%11%\cool.dll,17"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","4",2,"%11%\cool.dll,18"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","37",2,"%11%\cool.dll,19"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","31",2,"%11%\cool.dll,20"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","32",2,"%11%\cool.dll,21"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","16",2,"%11%\cool.dll,22"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","36",2,"%11%\cool.dll,24"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","40",2,"%11%\cool.dll,26"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","33",2,"%11%\cool.dll,27"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","15",2,"%11%\cool.dll,28"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","10",2,"%11%\cool.dll,29"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","26",2,"%11%\cool.dll,32"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","25",2,"%11%\cool.dll,33"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","28",2,"%11%\cool.dll,34"  
+HKLM, "Software\Microsoft\Windows\CurrentVersion\explorer\Shell Icons","0",2,"%11%\cool.dll,37"  
+[plus.hkcu.addreg]
+HKCU, "Control Panel\Desktop","DragFullWindows",2,"0"
+HKCU, "Control Panel\Desktop","FontSmoothing",2,"0"
+HKCU, "Control Panel\desktop\WindowMetrics","Shell Icon BPP",2,"16"  
+[AppletsPerUser]
+AddReg = plus.hkcu.addreg
+[applets.pui]
+GUID = "AppletsPerUser"
+DisplayName = %PUI_DESC_APPLETS%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection AppletsPerUser 64 %17%\applets.inf"
+[plus.inis]
+win.ini,TrueType,"FontSmoothing=*","~FontSmoothingTemp~=*",2
+win.ini,TrueType,,"FontSmoothing=0"
+win.ini,TrueType,"~FontSmoothingTemp~=*","FontSmoothing=*",2
+setup.ini, progman.groups,, "group1=""%StartUp_DESC%"""  
+setup.ini, group1,, """%ProgMan_DESC%"""                 
+setup.ini, progman.only,,"PMGroup3=%MAIN_DESC%"   
+setup.ini, PMGroup3,,"""%Printers_DESC%"""
+setup.ini, PMGroup3,,"""%CPanel_DESC%"""
+setup.ini, PMGroup3,,"""%WinExplorer_DESC%"""
+setup.ini, PMGroup3,,"""%MSDOSPrmpt_DESC%"""
+setup.ini, PMGroup3,,"""%Fileman_DESC%"""
+[sage.addreg]
+HKLM, "%SAGE_SCANDISK%","Settings",1,01
+HKLM, "%SAGE_SCANDISK%","Program",,"SCANDSKW.EXE"
+HKLM, "%SAGE_SCANDISK%","Friendly Name",,"ScanDisk for Windows"
+HKLM, "%SAGE_SCANDISK%\%SAGE_RC%","Success",,"1"
+HKLM, "%SAGE_SCANDISK%\%SAGE_RC%","0",,"No errors found"
+HKLM, "%SAGE_SCANDISK%\%SAGE_RC%","1",,"Errors found and all were fixed"
+HKLM, "%SAGE_SCANDISK%\%SAGE_RC%","249",,"One or more drives could not be checked"
+HKLM, "%SAGE_SCANDISK%\%SAGE_RC%","250",,"Drive could not be checked - could not load or find DSKMAINT.DLL"
+HKLM, "%SAGE_SCANDISK%\%SAGE_RC%","251",,"Drive could not be checked - insufficient memory"
+HKLM, "%SAGE_SCANDISK%\%SAGE_RC%","252",,"Errors were found and some were not fixed"
+HKLM, "%SAGE_SCANDISK%\%SAGE_RC%","254",,"Check was canceled"
+HKLM, "%SAGE_SCANDISK%\%SAGE_RC%","255",,"Check was stopped because of an error"
+HKLM, "%SAGE_SCANDISK%\Set0","Settings",1,b1,03,40,00
+HKLM, "%SAGE_SCANDISK%\Set0","DrivesToCheck",1,00,00,00,80
+HKLM, "%SAGE_SCANDISK%\Set1","Settings",1,a1,03,40,00
+HKLM, "%SAGE_SCANDISK%\Set1","DrivesToCheck",1,00,00,00,80
+HKLM, "%SAGE_DEFRAG%","Settings",1,01
+HKLM, "%SAGE_DEFRAG%","Program",,"DEFRAG.EXE"
+HKLM, "%SAGE_DEFRAG%","Friendly Name",,"Disk Defragmenter"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","Success",,"0"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","0",,"Completed successfully"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","2",,"Unsuccessful; not enough free space"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","3",,"The process was interrupted before completing"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","4",,"Unsuccessful; drive contains errors"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","5",,"Unsuccessful; error reading from drive"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","6",,"Unsuccessful; error writing to drive"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","9",,"Unsuccessful; not enough memory"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","10",,"Unsuccessful; the drive was invalid"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","15",,"Unsuccessful; disk was write-protected"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","26",,"Unsuccessful; could not access drive"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","105",,"Unsuccessful; drive was locked"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","106",,"Unsuccessful; could not access drive"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","108",,"Unsuccessful; could not access drive"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","109",,"Unsuccessful; 32-bit compression driver not installed"
+HKLM, "%SAGE_DEFRAG%\%SAGE_RC%","249",,"One or more drives could not be defragmented"
+HKLM, "%SAGE_DEFRAG%\Set0\method",,,"FULL"
+HKLM, "%SAGE_DEFRAG%\Set0\Drive",,,"All"
+HKLM, "%SAGE_DEFRAG%\Set0\minfrag",,,"0"
+HKLM, "%SAGE_COMPAGENT%","Settings",1,01
+HKLM, "%SAGE_COMPAGENT%","Program",,"CMPAGENT.EXE"
+HKLM, "%SAGE_COMPAGENT%","Friendly Name",,"Compression Agent"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","Success",,"1"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","0",,"Completed successfully"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","1",,"Some files could not be optimized, due to low disk space"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","2",,"Unsuccessful; not enough free space"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","3",,"The process was interrupted before completing"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","4",,"Unsuccessful; drive contains errors"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","5",,"Unsuccessful; error reading from drive"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","6",,"Unsuccessful; error writing to drive"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","9",,"Unsuccessful; not enough memory"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","10",,"Unsuccessful; drive was invalid"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","11",,"Unsuccessful; no DriveSpace 3 drives found"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","15",,"Unsuccessful; disk was write-protected"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","26",,"Unsuccessful; could not access drive"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","105",,"Unsuccessful; drive was locked"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","106",,"Unsuccessful; could not access drive"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","108",,"Unsuccessful; could not access drive"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","109",,"Unsuccessful; 32-bit compression driver not installed"
+HKLM, "%SAGE_COMPAGENT%\%SAGE_RC%","249",,"One or more drives could not be recompressed"
+HKLM, "%SAGE_COMPAGENT%\Set0\UltraPackPolicy",,,"30"
+HKLM, "%SAGE_COMPAGENT%\Set0\DefaultPolicy",,,"HiPack"
+HKLM, "%SAGE_COMPAGENT%\Set0\UltraToDefault",,,"Yes"
+HKLM, "%SAGE_COMPAGENT%\Set0\Drive",,,"All"
+HKLM, "%SAGE_COMPAGENT%\Set0\MinFreeSpace",,,"20"
+HKLM, "%SAGE_LDS%","Settings",1,01
+HKLM, "%SAGE_LDS%","Program",,"DISKALM.EXE"
+HKLM, "%SAGE_LDS%","Friendly Name",,"Low disk space notification"
+HKLM, "%SAGE_LDS%\%SAGE_RC%","Success",,"0"
+HKLM, "%SAGE_LDS%\%SAGE_RC%","0",,"Completed successfully"
+HKLM, "%SAGE_CLEANMGR%","Settings",1,01
+HKLM, "%SAGE_CLEANMGR%","Program",,"CLEANMGR.EXE"
+HKLM, "%SAGE_CLEANMGR%","Friendly Name",,"Disk Cleanup"
+HKLM, "%SAGE_CLEANMGR%\%SAGE_RC%","Success",,"1"
+HKLM, "%SAGE_CLEANMGR%\%SAGE_RC%","0",,"Completed successfully"
+HKLM, "%SAGE_CLEANMGR%\%SAGE_RC%","1",,"Some cleaners did not complete successfully"
+HKLM, "%SAGE_CLEANMGR%\%SAGE_RC%","2",,"User canceled disk space scanning operation"
+HKLM, "%SAGE_CLEANMGR%\%SAGE_RC%","3",,"User canceled disk space purging operation"
+[winbmps.files]
+3dblocks.bmp
+clouds.bmp
+forest.bmp
+gator.bmp
+mesh.bmp
+sand.bmp
+weave2.bmp
+[winbmps.addreg]
+HKLM,%KEY_OPTIONAL%\Bitmaps,Installed,,"1"
+HKLM,%KEY_RENAME%\Win,,,%25%
+HKLM,%KEY_RENAME%\Win,3dblocks.bmp,,"%REDBLOCKS_BMP%.bmp"
+HKLM,%KEY_RENAME%\Win,clouds.bmp,,"%CLOUDS_BMP%.bmp"
+HKLM,%KEY_RENAME%\Win,forest.bmp,,"%FOREST_BMP%.bmp"
+HKLM,%KEY_RENAME%\Win,gator.bmp,,"%GATOR_BMP%.bmp"
+HKLM,%KEY_RENAME%\Win,mesh.bmp,,"%MESH_BMP%.bmp"
+HKLM,%KEY_RENAME%\Win,sand.bmp,,"%SAND_BMP%.bmp"
+HKLM,%KEY_RENAME%\Win,weave2.bmp,,"%WEAVE2_BMP%.bmp"
+[winbmps.delfiles.reg]
+HKLM,%KEY_DEL%\Win,,,%25%
+HKLM,%KEY_DEL%\Win,3dblocks.bmp,,"%REDBLOCKS_BMP%.bmp"
+HKLM,%KEY_DEL%\Win,clouds.bmp,,"%CLOUDS_BMP%.bmp"
+HKLM,%KEY_DEL%\Win,forest.bmp,,"%FOREST_BMP%.bmp"
+HKLM,%KEY_DEL%\Win,gator.bmp,,"%GATOR_BMP%.bmp"
+HKLM,%KEY_DEL%\Win,mesh.bmp,,"%MESH_BMP%.bmp"
+HKLM,%KEY_DEL%\Win,sand.bmp,,"%SAND_BMP%.bmp"
+HKLM,%KEY_DEL%\Win,weave2.bmp,,"%WEAVE2_BMP%.bmp"
+[winbmps.Remove.reg]
+HKLM,%KEY_OPTIONAL%\Bitmaps,Installed,,"0"
+[Bezier.copy]
+bezier.scr
+[Bezier.del]
+bezier.scr
+[Bezier.install.reg]
+HKLM,%KEY_RENAME%\Sys,,,%11%
+HKLM,%KEY_RENAME%\Sys,bezier.scr,,"%BEZIER%.scr"
+HKLM,%KEY_DEL%\Win,,,%25%
+HKLM,%KEY_DEL%\Win,bezier.scr,,"%BEZIER%.scr"
+[Bezier.remove.reg]
+HKLM,%KEY_DEL%\Sys,,,%11%
+HKLM,%KEY_DEL%\Sys,bezier.scr,,"%BEZIER%.scr"
+[Ssmyst.copy]
+ssmyst.scr
+[Ssmyst.del]
+ssmyst.scr
+[Ssmyst.install.reg]
+HKLM,%KEY_RENAME%\Sys,,,%11%
+HKLM,%KEY_RENAME%\Sys,ssmyst.scr,,"%SSMYST%.scr"
+HKLM,%KEY_DEL%\Win,,,%25%
+HKLM,%KEY_DEL%\Win,ssmyst.scr,,"%SSMYST%.scr"
+[Ssmyst.remove.reg]
+HKLM,%KEY_DEL%\Sys,,,%11%
+HKLM,%KEY_DEL%\Sys,ssmyst.scr,,"%SSMYST%.scr"
+[Sstars.copy]
+ssstars.scr
+[Sstars.del]
+ssstars.scr
+[Sstars.install.reg]
+HKLM,%KEY_RENAME%\Sys,,,%11%
+HKLM,%KEY_RENAME%\Sys,ssstars.scr,,"%SSSTARS%.scr"
+HKLM,%KEY_DEL%\Win,,,%25%
+HKLM,%KEY_DEL%\Win,ssstars.scr,,"%SSSTARS%.scr"
+[Sstars.remove.reg]
+HKLM,%KEY_DEL%\Sys,,,%11%
+HKLM,%KEY_DEL%\Sys,ssstars.scr,,"%SSSTARS%.scr"
+[scrnsave.copy]
+scrnsave.scr
+[scrnsave.del]
+scrnsave.scr
+[scrnsave.install.reg]
+HKLM,%KEY_OPTIONAL%\scrnsave,Installed,,"1"
+HKLM,%KEY_RENAME%\Sys,,,%11%
+HKLM,%KEY_RENAME%\Sys,scrnsave.scr,,"%SCRNSAVE%.scr"
+HKLM,%KEY_DEL%\Win,,,%25%
+HKLM,%KEY_DEL%\Win,scrnsave.scr,,"%SCRNSAVE%.scr"
+[scrnsave.remove.reg]
+HKLM,%KEY_OPTIONAL%\scrnsave,Installed,,"0"
+HKLM,%KEY_DEL%\Sys,,,%11%
+HKLM,%KEY_DEL%\Sys,scrnsave.scr,,"%SCRNSAVE%.scr"
+[ssmarque.copy]
+ssmarque.scr
+[ssmarque.del]
+ssmarque.scr
+[ssmarque.install.reg]
+HKLM,%KEY_RENAME%\Sys,,,%11%
+HKLM,%KEY_RENAME%\Sys,ssmarque.scr,,"%SSMARQUE%.scr"
+HKLM,%KEY_DEL%\Win,,,%25%
+HKLM,%KEY_DEL%\Win,ssmarque.scr,,"%SSMARQUE%.scr"
+[ssmarque.remove.reg]
+HKLM,%KEY_DEL%\Sys,,,%11%
+HKLM,%KEY_DEL%\Sys,ssmarque.scr,,"%SSMARQUE%.scr"
+[ss3dfo.copy]
+ss3dfo.scr
+[ss3dfo.del]
+ss3dfo.scr
+[ss3dfo.install.reg]
+HKLM,%KEY_OPTIONAL%\SSOpenGL,Installed,,"1"
+HKLM,%KEY_RENAME%\Sys,,,%11%
+HKLM,%KEY_RENAME%\Sys,ss3dfo.scr,,"%SS3DFO%.scr"
+HKLM,%KEY_DEL%\Win,,,%25%
+HKLM,%KEY_DEL%\Win,ss3dfo.scr,,"%SS3DFO%.scr"
+[ss3dfo.remove.reg]
+HKLM,%KEY_OPTIONAL%\SSOpenGL,Installed,,"0"
+HKLM,%KEY_DEL%\Sys,,,%11%
+HKLM,%KEY_DEL%\Sys,ss3dfo.scr,,"%SS3DFO%.scr"
+[ssmaze.copy]
+ssmaze.scr
+[ssmaze.del]
+ssmaze.scr
+[ssmaze.install.reg]
+HKLM,%KEY_RENAME%\Sys,,,%11%
+HKLM,%KEY_RENAME%\Sys,ssmaze.scr,,"%SSMAZE%.scr"
+HKLM,%KEY_DEL%\Win,,,%25%
+HKLM,%KEY_DEL%\Win,ssmaze.scr,,"%SSMAZE%.scr"
+[ssmaze.remove.reg]
+HKLM,%KEY_DEL%\Sys,,,%11%
+HKLM,%KEY_DEL%\Sys,ssmaze.scr,,"%SSMAZE%.scr"
+[sspipes.copy]
+sspipes.scr
+[sspipes.del]
+sspipes.scr
+[sspipes.install.reg]
+HKLM,%KEY_RENAME%\Sys,,,%11%
+HKLM,%KEY_RENAME%\Sys,sspipes.scr,,"%SSPIPES%.scr"
+HKLM,%KEY_DEL%\Win,,,%25%
+HKLM,%KEY_DEL%\Win,sspipes.scr,,"%SSPIPES%.scr"
+[sspipes.remove.reg]
+HKLM,%KEY_DEL%\Sys,,,%11%
+HKLM,%KEY_DEL%\Sys,sspipes.scr,,"%SSPIPES%.scr"
+[sstext3d.copy]
+sstext3d.scr
+[sstext3d.del]
+sstext3d.scr
+[sstext3d.install.reg]
+HKLM,%KEY_RENAME%\Sys,,,%11%
+HKLM,%KEY_RENAME%\Sys,sstext3d.scr,,"%SSTEXT3D%.scr"
+HKLM,%KEY_DEL%\Win,,,%25%
+HKLM,%KEY_DEL%\Win,sstext3d.scr,,"%SSTEXT3D%.scr"
+[sstext3d.remove.reg]
+HKLM,%KEY_DEL%\Sys,,,%11%
+HKLM,%KEY_DEL%\Sys,sstext3d.scr,,"%SSTEXT3D%.scr"
+[ssflwbox.copy]
+ssflwbox.scr
+[ssflwbox.del]
+ssflwbox.scr
+[ssflwbox.install.reg]
+HKLM,%KEY_RENAME%\Sys,,,%11%
+HKLM,%KEY_RENAME%\Sys,ssflwbox.scr,,"%SSFLWBOX%.scr"
+HKLM,%KEY_DEL%\Win,,,%25%
+HKLM,%KEY_DEL%\Win,ssflwbox.scr,,"%SSFLWBOX%.scr"
+[ssflwbox.remove.reg]
+HKLM,%KEY_DEL%\Sys,,,%11%
+HKLM,%KEY_DEL%\Sys,ssflwbox.scr,,"%SSFLWBOX%.scr"
+[Strings]
+KEY_OPTIONAL   = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_RENAME     = "Software\Microsoft\Windows\CurrentVersion\RenameFiles"
+KEY_DEL        = "Software\Microsoft\Windows\CurrentVersion\DeleteFiles"
+Old_Program_Files = "Old Program Files" 
+PROGRAMF          = "Progra~1"          
+ACCESSOR          = "Access~1"          
+AccessTop_DESC  = "Accessories"
+AccessTop_TIP   = "Includes Windows accessories and enhancements for your computer."
+SCREENSAVER_DESC = "Screen Savers"
+SCREENSAVER_TIP  = "Displays moving images when your computer is idle to prevent damage to your screen."
+scrnsaveOpt_DESC = "Additional Screen Savers"
+scrnsave_TIP     = "Includes Flying Through Space, Mystify Your Mind, Curves and Colors, Scrolling Marquee, and Blank Screen screen savers."
+BEZIER           = "Curves and Colors"
+SSMYST           = "Mystify Your Mind"
+SSSTARS          = "Flying Through Space"
+SCRNSAVE         = "Blank Screen"
+SSMARQUE         = "Scrolling Marquee"
+flywinssOpt_DESC = "Flying Windows"
+flywinss_TIP     = "A screen saver that displays flying Windows logos."
+SSFLYWIN         = "Flying Windows"
+CalcOpt_DESC    = "Calculator"
+Calc_TIP        = "Performs mathematical calculations."
+Calc_Desc       = "Calculator"
+Calc_ShortDesc  = "Calc"
+MSPAINTOPT_DESC = "Paint"
+MSPAINTOPT_TIP  = "Draws, modifies, or displays pictures."
+Paint_Desc      = "Paint"
+PAINTBRUSH_DESC = "Paintbrush"
+DESC_BMP        = "Bitmap Image"
+DESC_PCX        = "PCX Image"
+DESC_PCX2       = "PCX Files"
+DESC_PBRUSH     = "Paintbrush Picture"
+BITMAPS_DESC    = "Desktop Wallpaper"
+BITMAPS_TIP     = "Provides background images and pictures for your Windows desktop."
+FOREST_BMP      = "Forest"
+GATOR_BMP       = "Gold Weave"
+MESH_BMP        = "Metal Links"
+SAND_BMP        = "Sandstone"
+WEAVE2_BMP      = "Stitches"
+REDBLOCKS_BMP   = "Red Blocks"
+CLOUDS_BMP      = "Clouds"
+SSOpenGLOpt_DESC = "OpenGL Screen Savers"
+SSOpenGL_TIP     = "3-dimensional screen savers."
+SS3DFO           = "3D Flying Objects"
+SSMAZE           = "3D Maze"
+SSPIPES          = "3D Pipes"
+SSTEXT3D         = "3D Text"
+SSFLWBOX         = "3D Flower Box"
+APPS_DESC       = "Accessories"
+StartUp_DESC    = "StartUp"
+GAMES_DESC      = "Accessories\Games"           
+SYSTOOLS_DESC   = "Accessories\System Tools"    
+EDIT            = "&Edit"
+OPEN            = "&Open"
+ProgMan_DESC  = "Program Manager"
+MAIN_DESC        = "Main"
+MSDOSPrmpt_DESC  = "MS-DOS Prompt"
+WinExplorer_DESC = "Windows Explorer"
+CPanel_DESC      = "Control Panel"
+Printers_DESC    = "Printers"
+Fileman_DESC     = "File Manager"
+PUI_VERSION                 = "4,90,1,1"
+PUI_DESC_APPLETS            = "Windows Setup - Applets"
+PUI_DESC_CALC               = "Windows Setup - Calculator"
+PUI_DESC_PAINT              = "Windows Setup - Paint"
+SAGE_ROOT      = "Software\Microsoft\Plus!\System Agent\SAGE"
+SAGE_LDS       = "Software\Microsoft\Plus!\System Agent\SAGE\Low disk space notification"
+SAGE_COMPAGENT = "Software\Microsoft\Plus!\System Agent\SAGE\Compression Agent"
+SAGE_RC        = "Result Codes"
+SAGE_DEFRAG    = "Software\Microsoft\Plus!\System Agent\SAGE\Disk Defragmenter"
+SAGE_SCANDISK  = "Software\Microsoft\Plus!\System Agent\SAGE\Scandisk for Windows"
+SAGE_CLEANMGR  = "Software\Microsoft\Plus!\System Agent\SAGE\Disk Cleanup"
+CALC_TOOLTIP   = "Performs basic or scientific arithmetic tasks."
+PAINT_TOOLTIP  = "Creates and edits drawings, and displays and edits scanned photos."

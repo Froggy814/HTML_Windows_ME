@@ -1,0 +1,65 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[DestinationDirs]
+EPG.Base = 17
+EPG.Del.Inf = 17
+EPG.Base.Sys = 11
+TVX.Infs = 17
+TVX.Temp = 25,temp
+[BaseWinOptions]
+EPG.Base.Install
+[EPG.Base.Install]
+AddReg=Base.AddReg
+CopyFiles=EPG.Base, EPG.Base.Sys
+DelFile=EPG.Del.Inf
+[EPG.Base]
+epg.inf,epg2.inf
+ccdecode.inf
+nabtsfec.inf
+nabtsip.inf
+[EPG.Del.Inf]
+gemstar.inf
+[EPG.Base.Sys]
+bpcpost.exe
+ddao35.dll,,,32  
+[Base.AddReg]
+HKLM,"%SMWCV%\Setup\OptionalComponents","TVX",,"TVX"
+HKLM,"%SMWCV%\Setup\OptionalComponents\TVX",INF,,"epg.inf"
+HKLM,"%SMWCV%\Setup\OptionalComponents\TVX",Section,,"TVX.Install"
+HKLM,"%SMWCV%\Setup\OptionalComponents\TVX",Installed,,"0"
+HKLM,%WinRun%, "bpcpost.exe",,"%11%\bpcpost.exe"
+[Optional Components]
+TVX.Install
+[TVX.Root.Install]
+OptionDesc=%TVXRootShortDescription%
+Tip=%TVXRootLongDescription%
+IconIndex   = 98
+InstallType    = 0  
+[TVX.Install]
+OptionDesc=%TVXShortDescription%
+Tip=%TVXLongDescription%
+IconIndex   = 98
+InstallType = 0  
+CopyFiles=TVX.Infs, TVX.Temp
+AddReg=TVX.AddReg
+[TVX.Infs]
+ccdecode.inf
+nabtsfec.inf
+nabtsip.inf
+[TVX.Temp]
+~tvx.siz,tvx.siz
+[TVX.AddReg]
+HKLM,%WinRunOnce%\Setup, "%TVXShortDescription%",,"%25%\RunDll %11%\setupx.dll,InstallHinfSection TVX.Install 0 %17%\epg.inf"
+HKLM,Enum\Root\CCDECODE\0000,HardwareID,,"CCDECODE"
+HKLM,Enum\Root\NABTSFEC\0000,HardwareID,,"NABTSFEC"
+HKLM,Enum\Root\NABTSIP\0000,HardwareID,,"NABTSIP"
+[strings]
+TVXRootShortDescription = "Web TV for Windows"
+TVXRootLongDescription = "Installs Web TV for Windows"
+TVXShortDescription = "Web TV for Windows"
+TVXLongDescription = "Installs Web TV for Windows."
+SMWCV = "Software\Microsoft\Windows\CurrentVersion"
+WinRun = "Software\Microsoft\Windows\CurrentVersion\Run"
+WinRunOnce = "Software\Microsoft\Windows\CurrentVersion\RunOnce"

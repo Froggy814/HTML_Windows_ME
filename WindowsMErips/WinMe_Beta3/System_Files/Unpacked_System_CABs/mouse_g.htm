@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+    <title>out of box experience</title>
+
+    <LINK REL="stylesheet" TYPE="text/css" HREF="../../setup/oobestyl.css">
+</head>
+
+<body  TABINDEX=-1 onload="window.parent.MouseTut_LoadMe_PageG();window.parent.Agent_Activate('MouseTutG');"
+       onunload="window.parent.Agent_Deactivate();"
+  style="background-image: url(../../images/watermrk.gif); background-color:white; background-position: bottom center;  background-repeat: no-repeat;">
+
+<table border=0 cellpadding=0 cellspacing=0 width=100% height=100%><tr><td ID=leftmargincell width=7%></td>
+<td ID=maincell valign=middle class="text-primary">
+<br><br>
+  <div ID=t1 class="title">Select an item from a list</div>
+
+<br>
+
+<div ID=mt1 class="text-primary">
+You can select an option from a list of choices using the mouse.
+<br>
+<br>
+Choose an option below by clicking on the up and down arrows next to the city names to move through the list of cities.  Click on a name to display a picture taken in that city.
+</div>
+<br>
+
+<table cellspacing=0 TABINDEX=-1>
+<tr>
+<td>
+<SELECT TABINDEX=1 ID=selCity class="text-secondary" size=4>
+   <OPTION ID=c0 name="" SELECTED>Choose a City
+   <option ID=c1 name=Venice>Venice
+   <option ID=c2 name=Paris>Paris
+   <option ID=c3 name=Bulzano>Bulzano
+   <option ID=c4 name=Pisa>Pisa
+   <option ID=c5 name=Prague>Prague
+   <option ID=c6 name=Verona>Verona
+   <option ID=c8 name=Heidelberg>Heidelberg
+</select>
+</td>
+<td width=30></td>
+<td>
+<table ID=imgTable TABINDEX=-1 border=0 cellpadding=0 cellspacing=0 style="border-color:indigo">
+<tr>
+    <td><TABLE TABINDEX=-1 bgcolor=#FFFFFF ID=noCity width=264 height=141 cellpadding=0>
+        <td ID=text22 style="text-align:center" class="text-secondary">Choose a city using<br>the menu on the left.</td>
+        </table>
+        <img ID=cityImg style="display:none">
+   </td>
+</tr>
+</table>
+</td>
+</table>
+
+
+<script>
+ document.write(window.parent.g_ClickNextStr);
+</script>
+
+<table border=0 class="buttonposition4">
+    <tr>
+  <td width=99%>
+  </td>
+  <td>
+   <BUTTON ID="btnSkip" class="buttons" TABINDEX=2 ACCESSKEY="S"> <u>S</u>kip </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnBack" class="buttons" TABINDEX=3 ACCESSKEY="B"> <u>B</u>ack </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnNext" class="buttons" TABINDEX=4 ACCESSKEY="N"> <u>N</u>ext </BUTTON>
+  </td>
+    </tr>
+</table>
+
+</td>
+<td ID=rightmargincell width=7%>
+</td></tr>
+</table>
+
+
+</body>
+</html>
+

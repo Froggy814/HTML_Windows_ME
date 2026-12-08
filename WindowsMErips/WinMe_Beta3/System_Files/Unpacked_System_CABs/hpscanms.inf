@@ -1,0 +1,487 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Signature="$CHICAGO$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider=%Msft%
+DriverVer=03/29/2000
+[ControlFlags]
+ExcludeFromSelect=*
+[DestinationDirs]
+DefaultDestDir=11                                
+Usb.Scanner.CopySys32Files=10,system32\drivers   
+Scsi.Scanner.CopySys32Files=10,system32\drivers  
+Scsi.Scanner.DelWinFiles=10                      
+Scsi.Scanner.DelIOSFiles=12
+Scsi.Scanner.DelStartFiles=10,"Start Menu\Programs\HP Scanning Software"
+DfltDS.CopyFiles=10,TWAIN_32
+Scanner.DelTWAINFiles=10,TWAIN_32
+[Manufacturer]
+%Mfg%=Models
+[Models]
+%SCSI\HP______C5110A__________3.DeviceDesc% = C5110A.Scanner,HP______C5110A__________3
+%SCSI\HP______C2520A__________3.DeviceDesc% = C2520A.Scanner,HP______C2520A__________3
+%SCSI\HP______C1130A__________3.DeviceDesc% = C1130A.Scanner,HP______C1130A__________3
+%SCSI\HP______C2570A__________3.DeviceDesc% = C2570A.Scanner,HP______C2570A__________3
+%SCSI\HP______C2500A__________3.DeviceDesc% = C2500A.Scanner,HP______C2500A__________3
+%SCSI\HP______C1790A__________3.DeviceDesc% = C1790A.Scanner,HP______C1790A__________3
+%SCSI\HP______C1750A__________3.DeviceDesc% = C1750A.Scanner,HP______C1750A__________3
+%SCSI\HP______C5190A__________3.DeviceDesc% = C5190A.Scanner,HP______C5190A__________3
+%SCSI\HP______C6270A__________3.DeviceDesc% = C6270A.Scanner,HP______C6270A__________3
+%SCSI\HP______C7670A__________3.DeviceDesc% = C7670A.Scanner,HP______C7670A__________3
+%USB\Vid_03f0&Pid_0101.DeviceDesc%          = 0101.Scanner,USB\Vid_03f0&Pid_0101
+%USB\Vid_03f0&Pid_0201.DeviceDesc%          = 0201.Scanner,USB\Vid_03f0&Pid_0201
+%USB\Vid_03f0&Pid_0401.DeviceDesc%          = 0401.Scanner,USB\Vid_03f0&Pid_0401
+%USB\Vid_03f0&Pid_0601.DeviceDesc%          = 0601.Scanner,USB\Vid_03f0&Pid_0601
+[C7670A.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+Capabilities=0x33
+Events=C7670A.Events
+DeviceData=C7670A.DeviceData
+AddReg=Scanner.AddReg,Scsi.Scanner.AddReg
+CopyFiles=Scanner.CopyFiles,Scsi.Scanner.CopySys32Files,DfltDS.CopyFiles
+UpdateInis=Scsi.Scanner.CleanIni
+DelFiles=Scsi.Scanner.DelSysFiles,Scsi.Scanner.DelIOSFiles,Scanner.DelTWAINFiles
+DelReg=Scsi.Scanner.DelReg
+PropertyPages="hpscnmgr.dll,EnumStiPropPages"
+DeviceSubType=0x0109
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[C7670A.DeviceData]
+TwainDS=%TwainDS_C7670A%
+Model=C6270A
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+MicroDriver="hpsjmcro.dll"
+[C7670A.Events]
+GreenButton=%GreenButton%,{A6C5A715-8C6E-11d2-977A-0000F87A926F},HP PrecisionScan Pro 2.0
+Button2=%Button2%,{B38E1061-65AB-11d1-A43B-080009EEBDF6},%LAUNCH_APPLICATION_6300_COPY%
+Button3=%Button3%,{8EFDF2C0-7260-11D2-A7C5-080009C09424},%LAUNCH_APPLICATION_6300_EMAIL%
+Button4=%Button4%,{8EFDF2C1-7260-11D2-A7C5-080009C09424},%LAUNCH_APPLICATION_6300_FAX%
+Button5=%Button5%,{8EFDF2C2-7260-11D2-A7C5-080009C09424},%LAUNCH_APPLICATION_6300_DOCMGMT%
+[C6270A.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+Capabilities=0x33
+Events=C6270A.Events
+DeviceData=C6270A.DeviceData
+AddReg=Scanner.AddReg,Scsi.Scanner.AddReg
+CopyFiles=Scanner.CopyFiles,Scsi.Scanner.CopySys32Files,DfltDS.CopyFiles
+UpdateInis=Scsi.Scanner.CleanIni
+DelFiles=Scsi.Scanner.DelSysFiles,Scsi.Scanner.DelIOSFiles,Scanner.DelTWAINFiles
+DelReg=Scsi.Scanner.DelReg
+PropertyPages="hpscnmgr.dll,EnumStiPropPages"
+DeviceSubType=0x0109
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[C6270A.DeviceData]
+TwainDS=%TwainDS_C6270A%
+Model=C6270A
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+MicroDriver="hpsjmcro.dll"
+[C6270A.Events]
+GreenButton=%GreenButton%,{A6C5A715-8C6E-11d2-977A-0000F87A926F},HP PrecisionScan
+[C5190A.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+Capabilities=0x33
+Events=C5190A.Events
+DeviceData=C5190A.DeviceData
+AddReg=Scanner.AddReg,Scsi.Scanner.AddReg
+CopyFiles=Scanner.CopyFiles,Scsi.Scanner.CopySys32Files,DfltDS.CopyFiles
+UpdateInis=Scsi.Scanner.CleanIni
+DelFiles=Scsi.Scanner.DelSysFiles,Scsi.Scanner.DelIOSFiles,Scanner.DelTWAINFiles
+DelReg=Scsi.Scanner.DelReg
+PropertyPages="hpscnmgr.dll,EnumStiPropPages"
+DeviceSubType=0x0101
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[C5190A.DeviceData]
+TwainDS=%TwainDS_C5190A%
+Model=C5110A
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+MicroDriver="hpsjmcro.dll"
+[C5190A.Events]
+GreenButton=%GreenButton%,{A6C5A715-8C6E-11d2-977A-0000F87A926F},HP PrecisionScan
+[C5110A.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+Capabilities=0x33
+Events=C5110A.Events
+DeviceData=C5110A.DeviceData
+AddReg=Scanner.AddReg,Scsi.Scanner.AddReg
+CopyFiles=Scanner.CopyFiles,Scsi.Scanner.CopySys32Files,DfltDS.CopyFiles
+UpdateInis=Scsi.Scanner.CleanIni
+DelFiles=Scsi.Scanner.DelSysFiles,Scsi.Scanner.DelIOSFiles,Scsi.Scanner.DelStartFiles,Scanner.DelTWAINFiles
+DelReg=Scsi.Scanner.DelReg
+PropertyPages="hpscnmgr.dll,EnumStiPropPages"
+DeviceSubType=0x0101
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[C5110A.DeviceData]
+TwainDS=%TwainDS_C5110A%
+Model=C5110A
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+MicroDriver="hpsjmcro.dll"
+[C5110A.Events]
+GreenButton=%GreenButton%,{A6C5A715-8C6E-11d2-977A-0000F87A926F},HP PictureScan 3.0
+[C2520A.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+Capabilities=0x30
+AddReg=Scanner.AddReg,Scsi.Scanner.AddReg
+CopyFiles=Scanner.CopyFiles,Scsi.Scanner.CopySys32Files,DfltDS.CopyFiles
+UpdateInis=Scsi.Scanner.CleanIni
+DelFiles=Scsi.Scanner.DelSysFiles,Scsi.Scanner.DelIOSFiles,Scanner.DelTWAINFiles
+DelReg=Scsi.Scanner.DelReg
+PropertyPages="hpscnmgr.dll,EnumStiPropPages"
+DeviceData=C2520A.DeviceData
+DeviceSubType=0x0103
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[C2520A.DeviceData]
+TwainDS=%TwainDS_C2520A%
+Model=C2520A
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+MicroDriver="hpsjmcro.dll"
+[C1130A.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+Capabilities=0x30
+AddReg=Scanner.AddReg,Scsi.Scanner.AddReg
+CopyFiles=Scanner.CopyFiles,Scsi.Scanner.CopySys32Files,DfltDS.CopyFiles
+UpdateInis=Scsi.Scanner.CleanIni
+DelFiles=Scsi.Scanner.DelSysFiles,Scsi.Scanner.DelIOSFiles,Scanner.DelTWAINFiles
+DelReg=Scsi.Scanner.DelReg
+PropertyPages="hpscnmgr.dll,EnumStiPropPages"
+DeviceData=C1130A.DeviceData
+DeviceSubType=0x0101
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[C1130A.DeviceData]
+TwainDS=%TwainDS_C1130A%
+Model=C1130A
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+MicroDriver="hpsjmcro.dll"
+[C2570A.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+Capabilities=0x30
+AddReg=Scanner.AddReg,Scsi.Scanner.AddReg
+CopyFiles=Scanner.CopyFiles,Scsi.Scanner.CopySys32Files,DfltDS.CopyFiles
+UpdateInis=Scsi.Scanner.CleanIni
+DelFiles=Scsi.Scanner.DelSysFiles,Scsi.Scanner.DelIOSFiles,Scanner.DelTWAINFiles
+DelReg=Scsi.Scanner.DelReg
+PropertyPages="hpscnmgr.dll,EnumStiPropPages"
+DeviceData=C2570A.DeviceData
+DeviceSubType=0x0101
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[C2570A.DeviceData]
+TwainDS=%TwainDS_C2570A%
+Model=C2570A
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+MicroDriver="hpsjmcro.dll"
+NoColor=1
+[C2500A.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+Capabilities=0x30
+AddReg=Scanner.AddReg,Scsi.Scanner.AddReg
+CopyFiles=Scanner.CopyFiles,Scsi.Scanner.CopySys32Files,DfltDS.CopyFiles
+UpdateInis=Scsi.Scanner.CleanIni
+DelFiles=Scsi.Scanner.DelSysFiles,Scsi.Scanner.DelIOSFiles,Scanner.DelTWAINFiles
+DelReg=Scsi.Scanner.DelReg
+PropertyPages="hpscnmgr.dll,EnumStiPropPages"
+DeviceData=C2500A.DeviceData
+DeviceSubType=0x0103
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[C2500A.DeviceData]
+TwainDS=%TwainDS_C2500A%
+Model=C2500A
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+MicroDriver="hpsjmcro.dll"
+[C1790A.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+Capabilities=0x30
+AddReg=Scanner.AddReg,Scsi.Scanner.AddReg
+CopyFiles=Scanner.CopyFiles,Scsi.Scanner.CopySys32Files,DfltDS.CopyFiles
+UpdateInis=Scsi.Scanner.CleanIni
+DelFiles=Scsi.Scanner.DelSysFiles,Scsi.Scanner.DelIOSFiles,Scanner.DelTWAINFiles
+DelReg=Scsi.Scanner.DelReg
+PropertyPages="hpscnmgr.dll,EnumStiPropPages"
+DeviceData=C1790A.DeviceData
+DeviceSubType=0x0101
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[C1790A.DeviceData]
+TwainDS=%TwainDS_C1790A%
+Model=C1790A
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+MicroDriver="hpsjmcro.dll"
+[C1750A.Scanner]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+Capabilities=0x30
+AddReg=Scanner.AddReg,Scsi.Scanner.AddReg
+CopyFiles=Scanner.CopyFiles,Scsi.Scanner.CopySys32Files,DfltDS.CopyFiles
+UpdateInis=Scsi.Scanner.CleanIni
+DelFiles=Scsi.Scanner.DelSysFiles,Scanner.DelTWAINFiles
+DelReg=Scsi.Scanner.DelReg
+PropertyPages="hpscnmgr.dll,EnumStiPropPages"
+DeviceData=C1750A.DeviceData
+DeviceSubType=0x0101
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[C1750A.DeviceData]
+TwainDS=%TwainDS_C1750A%
+Model=C1750A
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+MicroDriver="hpsjmcro.dll"
+[0101.Scanner]
+Include= sti.inf
+Needs= STI.USBSection
+SubClass=StillImage
+DeviceType=1
+Capabilities=0x31
+Events=0101.Events
+DeviceData=0101.DeviceData
+AddReg=Scanner.AddReg,Usb.Scanner.AddReg
+CopyFiles=Scanner.CopyFiles,DfltDS.CopyFiles,Usb.Scanner.CopySys32Files
+UpdateInis=Scanner.CleanIni
+DelReg=Scanner.DelReg
+DelFiles=Scanner.DelSysFiles,Usb.Scanner.DelSysFiles,Scanner.DelTWAINFiles
+PropertyPages="hpscnmgr.dll,EnumStiPropPages"
+DeviceSubType=0x0105
+OldVendorSetup="hpsjinst.dll,SetupHPDS"
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[0101.DeviceData]
+TwainDS=%TwainDS_4100C%
+Model=C6290A
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+MicroDriver="hpsjmcro.dll"
+[0101.Events]
+GreenButton=%GreenButton%,{A6C5A715-8C6E-11d2-977A-0000F87A926F},HP PictureScan 3.0
+CopyButton=%CopyButton%,{B38E1061-65AB-11d1-A43B-080009EEBDF6},*
+[0201.Scanner]
+Include=    sti.inf
+Needs= STI.USBSection
+SubClass=StillImage
+DeviceType=1
+Capabilities=0x31
+Events=0201.Events
+DeviceData=0201.DeviceData
+AddReg=Scanner.AddReg,Usb.Scanner.AddReg
+CopyFiles=Scanner.CopyFiles,DfltDS.CopyFiles,Usb.Scanner.CopySys32Files
+UpdateInis=Scanner.CleanIni
+DelReg=Scanner.DelReg
+DelFiles=Scanner.DelSysFiles,Usb.Scanner.DelSysFiles,Scanner.DelTWAINFiles
+PropertyPages="hpscnmgr.dll,EnumStiPropPages"
+DeviceSubType=0x0109
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[0201.DeviceData]
+TwainDS=%TwainDS_6200C%
+Model=C6270A
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+MicroDriver="hpsjmcro.dll"
+[0201.Events]
+GreenButton=%GreenButton%,{A6C5A715-8C6E-11d2-977A-0000F87A926F},HP PictureScan 3.0
+[0401.Scanner]
+Include=    sti.inf
+Needs= STI.USBSection
+SubClass=StillImage
+DeviceType=1
+Capabilities=0x31
+Events=0401.Events
+DeviceData=0401.DeviceData
+AddReg=Scanner.AddReg,Usb.Scanner.AddReg
+CopyFiles=Scanner.CopyFiles,DfltDS.CopyFiles,Usb.Scanner.CopySys32Files
+UpdateInis=Scanner.CleanIni
+DelReg=Scanner.DelReg
+DelFiles=Scanner.DelSysFiles,Usb.Scanner.DelSysFiles,Scanner.DelTWAINFiles
+PropertyPages="hpscnmgr.dll,EnumStiPropPages"
+DeviceSubType=0x0109
+OldVendorSetup="hpsjinst.dll,SetupHPDS"
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[0401.DeviceData]
+TwainDS=%TwainDS_5200C%
+Model=C7190A
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+MicroDriver="hpsjmcro.dll"
+[0401.Events]
+GreenButton=%GreenButton%,{A6C5A715-8C6E-11d2-977A-0000F87A926F},HP PictureScan 3.0
+[0601.Scanner]
+Include=    sti.inf
+Needs= STI.USBSection
+SubClass=StillImage
+DeviceType=1
+Capabilities=0x31
+Events=0601.Events
+DeviceData=0601.DeviceData
+AddReg=Scanner.AddReg,Usb.Scanner.AddReg
+CopyFiles=Scanner.CopyFiles,DfltDS.CopyFiles,Usb.Scanner.CopySys32Files
+UpdateInis=Scanner.CleanIni
+DelReg=Scanner.DelReg
+DelFiles=Scanner.DelSysFiles,Usb.Scanner.DelSysFiles,Scanner.DelTWAINFiles
+PropertyPages="hpscnmgr.dll,EnumStiPropPages"
+DeviceSubType=0x0109
+OldVendorSetup="hpsjinst.dll,SetupHPDS"
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[0601.DeviceData]
+TwainDS=%TwainDS_6300C%
+Model=C7670A
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+MicroDriver="hpsjmcro.dll"
+[0601.Events]
+GreenButton=%GreenButton%,{A6C5A715-8C6E-11d2-977A-0000F87A926F},HP PrecisionScan Pro 2.0
+Button2=%Button2%,{B38E1061-65AB-11d1-A43B-080009EEBDF6},%LAUNCH_APPLICATION_6300_COPY%
+Button3=%Button3%,{8EFDF2C0-7260-11D2-A7C5-080009C09424},%LAUNCH_APPLICATION_6300_EMAIL%
+Button4=%Button4%,{8EFDF2C1-7260-11D2-A7C5-080009C09424},%LAUNCH_APPLICATION_6300_FAX%
+Button5=%Button5%,{8EFDF2C2-7260-11D2-A7C5-080009C09424},%LAUNCH_APPLICATION_6300_DOCMGMT%
+[DfltDS.CopyFiles]
+[Scanner.AddReg]
+HKR,,HardwareConfig,1,2
+HKR,,DevLoader,,*NTKERN
+HKR,,USDClass,,"{BB6CF8E2-1511-40bd-91BA-80D43C53064E}"
+HKCR,CLSID\{BB6CF8E2-1511-40bd-91BA-80D43C53064E},,,"Hewlett Packard USD"
+HKCR,CLSID\{BB6CF8E2-1511-40bd-91BA-80D43C53064E}\InProcServer32,,,%11%\wiafbdrv.dll
+HKCR,CLSID\{BB6CF8E2-1511-40bd-91BA-80D43C53064E}\InProcServer32,ThreadingModel,,"Both"
+[Scsi.Scanner.AddReg]
+HKR,,NTMPDriver,,"scsimap.sys,scsiscan.sys"
+[Usb.Scanner.AddReg]
+HKR,,NTMPDriver,,"usbscan.sys"
+[Scanner.CopyFiles]
+HPSJInst.dll,,,32
+hpscnmgr.dll,,,32
+hpsj32.dll,,,32
+wiafbdrv.dll,,,32
+hpsjmcro.dll,,,32
+hpmcro32.dll,,,32
+[Usb.Scanner.CopySys32Files]
+[Scsi.Scanner.CopySys32Files]
+[Scsi.Scanner.CleanIni]
+control.ini,MMCPL,"ScanJet=hpscnmgr.dll",,0
+[Scanner.DelSysFiles]
+Hpsjvxd.vxd,,,1
+Hpsjvxd.exe,,,1
+[Usb.Scanner.DelSysFiles]
+hpsjusb.sys,,,1
+Hpsjvxd.vxd,,,1
+Hpsjvxd.exe,,,1
+[Scsi.Scanner.DelSysFiles]
+vhpscand.vxd,,,1
+hpsjclas.dll,,,1
+Hpsjvxd.vxd,,,1
+Hpsjvxd.exe,,,1
+scsiscan.sys,,,1
+scsimap.sys,,,1
+[Scsi.Scanner.DelIOSFiles]
+vhpscand.vxd,,,1
+[Scanner.DelTWAINFiles]
+HPSJSrc.ds
+[Scsi.Scanner.DelStartFiles]
+"HP ScanJet Button Manager",,,1
+[Scsi.Scanner.DelReg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Run,hpsjbmgr
+HKLM,System\CurrentControlSet\Services\VxD\Hpsjvxd,StaticVxD
+HKLM,System\CurrentControlSet\Services\VxD\Hpsjvxd,Start
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Run,HPSCANMonitor
+[Scanner.DelReg]
+HKLM,System\CurrentControlSet\Services\VxD\Hpsjvxd,StaticVxD
+HKLM,System\CurrentControlSet\Services\VxD\Hpsjvxd,Start
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Run,HPSCANMonitor
+[Strings]
+Msft="Microsoft"
+Mfg="Hewlett-Packard"
+SCSI\HP______C5110A__________3.DeviceDesc = "Hewlett-Packard ScanJet 5p"
+SCSI\HP______C2520A__________3.DeviceDesc = "Hewlett-Packard ScanJet 6100C or 4c/3c"
+SCSI\HP______C1130A__________3.DeviceDesc = "Hewlett-Packard ScanJet 4p"
+SCSI\HP______C2570A__________3.DeviceDesc = "Hewlett-Packard ScanJet 3p"
+SCSI\HP______C2500A__________3.DeviceDesc = "Hewlett-Packard ScanJet IIcx"
+SCSI\HP______C1790A__________3.DeviceDesc = "Hewlett-Packard ScanJet IIp"
+SCSI\HP______C1750A__________3.DeviceDesc = "Hewlett-Packard ScanJet IIc"
+SCSI\HP______C5190A__________3.DeviceDesc = "Hewlett-Packard ScanJet 5100C"
+SCSI\HP______C6270A__________3.DeviceDesc = "Hewlett-Packard ScanJet 6200C"
+SCSI\HP______C7670A__________3.DeviceDesc = "Hewlett-Packard ScanJet 6300C"
+USB\Vid_03f0&Pid_0101.DeviceDesc          = "Hewlett-Packard ScanJet 4100C"
+USB\Vid_03f0&Pid_0201.DeviceDesc          = "Hewlett-Packard ScanJet 6200C"
+USB\Vid_03f0&Pid_0401.DeviceDesc          = "Hewlett-Packard ScanJet 5200C"
+USB\Vid_03f0&Pid_0601.DeviceDesc          = "Hewlett-Packard ScanJet 6300C"
+TwainDS_C5110A = "WIA-Hewlett-Packard ScanJet 5p"
+TwainDS_C2520A = "WIA-Hewlett-Packard ScanJet 6100C or 4c/3c"
+TwainDS_C1130A = "WIA-Hewlett-Packard ScanJet 4p"
+TwainDS_C2570A = "WIA-Hewlett-Packard ScanJet 3p"
+TwainDS_C2500A = "WIA-Hewlett-Packard ScanJet IIcx"
+TwainDS_C1790A = "WIA-Hewlett-Packard ScanJet IIp"
+TwainDS_C1750A = "WIA-Hewlett-Packard ScanJet IIc"
+TwainDS_C5190A = "WIA-Hewlett-Packard ScanJet 5100C"
+TwainDS_C6270A = "WIA-Hewlett-Packard ScanJet 6200C"
+TwainDS_C7670A = "WIA-Hewlett-Packard ScanJet 6300C"
+TwainDS_4100C  = "WIA-Hewlett-Packard ScanJet 4100C"
+TwainDS_6200C  = "WIA-Hewlett-Packard ScanJet 6200C"
+TwainDS_5200C  = "WIA-Hewlett-Packard ScanJet 5200C"
+TwainDS_6300C  = "WIA-Hewlett-Packard ScanJet 6300C"
+GreenButton="Green Scan Button Press"
+Button2="Copy Button Press"
+Button3="E-Mail Button Press"
+Button4="Fax Button Press"
+Button5="Document Management Button Press"
+LAUNCH_APPLICATION_6300_SCAN="HP PrecisionScan Pro"
+LAUNCH_APPLICATION_6300_COPY="HP ScanJet Copy Utility"
+LAUNCH_APPLICATION_6300_EMAIL="E-Mail"
+LAUNCH_APPLICATION_6300_FAX="Fax"
+LAUNCH_APPLICATION_6300_DOCMGMT="Document Management"

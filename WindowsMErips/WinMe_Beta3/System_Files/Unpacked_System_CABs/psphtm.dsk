@@ -1,0 +1,41 @@
+<HTML>
+	<HEAD>
+		<TITLE>Microsoft EPG Program Summary</TITLE>
+	</HEAD>
+	<BODY
+		LEFTMARGIN=0
+		TOPMARGIN=0
+		BGCOLOR=BLACK
+	>
+		<OBJECT 
+			id=PSP
+			classid="clsid:A74E7EF8-C3D2-11CF-8578-00805FE4809B"
+			BORDER=0
+			VSPACE=0
+			HSPACE=0
+			ALIGN=TOP
+			WIDTH=100%
+			HEIGHT=100%
+		>
+		<PARAM NAME="TitleFontName" VALUE="Arial">
+		<PARAM NAME="TitleFontSize" VALUE=140>
+		<PARAM NAME="TitleFontColor" VALUE= 43633817>
+		<PARAM NAME="TitleFontBold" VALUE=TRUE>
+
+		<PARAM NAME="CategoryFontName" VALUE="Arial">
+		<PARAM NAME="CategoryFontSize" VALUE=110>
+		<PARAM NAME="CategoryFontColor" VALUE= 43633817>
+		<PARAM NAME="CategoryFontBold" VALUE=TRUE>
+
+		<PARAM NAME="ProgramFontName" VALUE="Arial">
+		<PARAM NAME="ProgramFontSize" VALUE=120>
+		<PARAM NAME="ProgramFontColor" VALUE= 43633817>
+		<PARAM NAME="ProgramFontItalic" VALUE=FALSE>
+		<PARAM NAME="ProgramFontBold" VALUE=TRUE>
+
+		<PARAM NAME="FieldColor" VALUE= 37765120>
+		<PARAM NAME="TopMargin" VALUE= 44>
+		<PARAM NAME="SideMargin" VALUE= 17>
+		</OBJECT>
+	</BODY>
+</HTML>

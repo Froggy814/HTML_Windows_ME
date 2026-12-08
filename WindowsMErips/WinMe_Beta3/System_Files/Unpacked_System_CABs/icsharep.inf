@@ -1,0 +1,57 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+Signature="$CHICAGO$"
+Class=NetTrans
+ClassGUID={4d36e975-e325-11ce-bfc1-08002be10318}
+Provider=%V_MS%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_MS%=Microsoft
+[Microsoft]
+%*ICSHAREP.DeviceDesc%=*ICSHAREP.ndi, ICSHAREP    
+[ControlFlags]
+ExcludeFromSelect=ICSHAREP
+[*ICSHAREP.ndi]
+AddReg=*ICSHAREP.ndi.reg
+DeviceID=ICSHAREP
+MaxInstance=8
+[*ICSHAREP.ndi.reg]
+HKR,Ndi,DeviceID,,ICSHAREP
+HKR,Ndi,MaxInstance,,8
+HKR,NDIS,LogDriverName,,"ICSHAREP"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"icsharep"
+HKR,Ndi\Interfaces,DefLower,,"ndis3,ndis4,ndis5,ndis1394"
+HKR,Ndi\Interfaces,UpperRange,,"icsharep"
+HKR,Ndi\Interfaces,LowerRange,,"ndis3,ndis4,ndis5,ndis1394"
+HKR,Ndi\Install,,,"ICSHAREP.Install"
+HKR,Ndi\Remove,,,"ICSHAREP.Remove"
+HKR,Ndi\Compatibility,RequireAll,,"ICSHARE"
+[ICSHAREP.Install]
+AddReg=ICSHAREP.AddReg.Install
+[ICSHAREP.AddReg.Install]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,ICSHAREP.vxd
+HKR,,DriverDesc,,%*ICSHAREP.DeviceDesc%
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\ICSHAREP",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\ICSHAREP",NetClean,1,1
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\ICSHAREP",StaticVxd,,"icsharep.vxd"
+[ICSHAREP.Remove]
+DelReg=ICSHAREP.DelReg.Remove
+[ICSHAREP.DelReg.Remove]
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\ICSHAREP",Start
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\ICSHAREP",NetClean
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\ICSHAREP",StaticVxd
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\ICSHAREP"
+[ICSHAREP.Sys.CopyFiles]
+[ICSHAREP.Ndi.CopyFiles]
+[DestinationDirs]
+DefaultDestDir              =11 
+ICSHAREP.Sys.CopyFiles       =11
+ICSHAREP.Ndi.CopyFiles       =11
+ICSHAREP.Inf.CopyFiles       =17
+[strings]
+V_MS="Microsoft"
+*ICSHAREP.DeviceDesc="Internet Connection Sharing (protocol)"
+ICSHAREP_HELP="Internet Connection Sharing allows multiple computers on a home network to share a single Internet connection simultaneously."

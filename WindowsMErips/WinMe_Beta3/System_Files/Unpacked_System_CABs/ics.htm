@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+
+    <title>out of box experience</title>
+    <LINK REL="stylesheet" TYPE="text/css" HREF="oobestyl.css">
+
+</head>
+
+<body onload="window.parent.IcsLoadMe();window.parent.Agent_Activate('ICS');"
+      onunload="window.parent.Agent_Deactivate();"
+      tabindex=-1
+      style="background-image: url('../images/watermrk.gif'); background-color:white; background-repeat: no-repeat; background-position: bottom center">
+
+
+    <table valign=middle border=0 cellpadding=0 cellspacing=0 width="100%" height="100%">
+
+    <tr>
+    <td ID=leftmargincell width=7%></td>
+    <td ID=maincell valign=top class="text-primary">
+
+<span class="title">
+    <br><br><ID id=title_ics>Internet Connection Sharing</ID>
+</span>
+<br><br>
+             <span class="text-primary" id="ICS_str1"><ID id="ICS_str1_ID">Your computer appears to be connected to a Home Network that has a <b>Shared Internet Connection</b>. You can use the shared connection instead of a modem to set up an Internet connection on this computer.</ID>&nbsp;</span>
+             <p>
+             <span class="text-primary"><ID id="ICS_str2_ID">Do you want to use the Shared Internet Connection?</ID></span>
+             <br><br><br>
+      </p>
+      <SPAN TABINDEX=-1 CLASS="contents">
+             <table border=0 cellpadding=4 cellspacing=0>
+             <tr>
+             <td><input TABINDEX=3 ID="radio_ChooseIcs" name="ICSChoice" type="radio" onClick="window.parent.IcsRadioClicked();  window.parent.OnClick();" onfocus="window.parent.OnFocus();" CHECKED>
+             </td>
+            <td>
+            <LABEL TABINDEX=-1 ACCESSKEY="H" id=ICS_UseIcs for=radio_ChooseIcs class="text-primary"><ID id="ICS_str3_ID">Use the shared Internet connection on my <u>H</u>ome Network.</ID></LABEL>
+            </td>
+            </tr>
+            <tr>
+            <td>
+            <input TABINDEX=4 ID="radio_ChooseModem" name="ICSChoice" type="radio" onClick="window.parent.IcsRadioClicked(); window.parent.OnClick();" onfocus="window.parent.OnFocus();">
+            </td>
+            <td><LABEL TABINDEX=-1 ACCESSKEY="M" id=ICS_UseModem for=radio_ChooseModem class="text-primary"><ID id="ICS_str4_ID">Use the <u>m</u>odem to connect over my phone line.</ID></LABEL>
+            </td>
+            </tr>
+          </table></span></td>
+        </table>
+
+<script>
+ document.write(window.parent.g_ClickNextStr);
+</script>
+
+<table border=0 class="buttonposition4">
+    <tr>
+  <td width="99%">
+  </td>
+  <td>
+   <BUTTON ID="btnSkip" class="buttons" TABINDEX=5 ACCESSKEY="S"> <u>S</u>kip </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnBack" class="buttons" TABINDEX=6 ACCESSKEY="B"> <u>B</u>ack </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnNext" class="buttons" TABINDEX=7 ACCESSKEY="N"> <u>N</u>ext </BUTTON>
+  </td>
+    </tr>
+</table>
+
+<td ID=rightmargincell width=7%>
+</td>
+
+</body>
+</html>
+

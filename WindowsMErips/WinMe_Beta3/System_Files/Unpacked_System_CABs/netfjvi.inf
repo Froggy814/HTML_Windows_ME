@@ -1,0 +1,95 @@
+[version]
+Layoutfile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=Net
+provider=%V_MS%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_FJ%=FJ
+[FJ]
+%*pnp828f.DeviceDesc%=*pnp828f.ndi, *pnp828f		
+%fuj01c1.DeviceDesc%=*fmv183.ndi, ISAPNP\FUJ01C1	
+%fuj01d1.DeviceDesc%=*fmv184.ndi, ISAPNP\FUJ01D1	
+[*pnp828f.ndi]
+LogConfig=*pnp828f.LogConfig
+AddReg=*fjisa.reg,*pnp828f_A.ndi.reg,*pnp828f_B.ndi.reg
+[*pnp828f_A.ndi.reg]
+HKR,Ndi,DeviceID,,"*pnp828f"
+[*fmv183.ndi]
+AddReg=*fjisa.reg,*fmv183_A.ndi.reg
+[*fmv183_A.ndi.reg]
+HKR,Ndi,DeviceID,,"ISAPNP\FUJ01C1"
+[*fmv184.ndi]
+AddReg=*fjisa.reg,*fmv184_A.ndi.reg,*fmv184_B.ndi.reg
+[*fmv184_A.ndi.reg]
+HKR,Ndi,DeviceID,,"ISAPNP\FUJ01D1"
+[*pnp828f.LogConfig]  
+ConfigPriority=POWEROFF
+IOConfig=220-23F(FFFF::),240-25F(FFFF::),260-27F(FFFF::),280-29F(FFFF::),2A0-2BF(FFFF::),2C0-2DF(FFFF::),300-31F(FFFF::),340-35F(FFFF::)
+IRQConfig=3,7,10,15
+[*fjisa.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,f3ab18xi.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"f3ab18xi"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"*pnp828f.ndis3"
+HKR,,IRQLevel,1,04,00,00,00
+HKR,,IOPortAddress,1,02,00,00,00
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Local Node Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,12
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+HKR,NDI\params\MaxTransmits,ParamDesc,,"Maximum Transmits"
+HKR,NDI\params\MaxTransmits,flag,1,10,00,00,00
+HKR,NDI\params\MaxTransmits,type,,int
+HKR,NDI\params\Maxtransmits,default,,6 
+HKR,NDI\params\MaxTransmits,min,,1
+HKR,NDI\params\MaxTransmits,max,,40
+HKR,NDI\params\MaxTransmits,step,,1
+[*pnp828f_B.ndi.reg]
+HKR,NDI\params\IRQLevel,resc,1,04,00,00,00
+HKR,NDI\params\IRQLevel,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\IRQLevel,flag,1,20,00,00,00
+HKR,NDI\params\IOPortAddress,resc,1,02,00,00,00
+HKR,NDI\params\IOPortAddress,ParamDesc,,"I/O Base Address"
+HKR,NDI\params\IOPortAddress,flag,1,20,00,00,00
+HKR,NDI\params\Interrupt,resc,1,04,00,00,00
+HKR,NDI\params\Interrupt,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\Interrupt,flag,1,10,00,00,00
+HKR,NDI\params\IOAddress,resc,1,02,00,00,00
+HKR,NDI\params\IOAddress,ParamDesc,,"I/O Base Address"
+HKR,NDI\params\IOAddress,flag,1,10,00,00,00
+[*fmv184_B.ndi.reg]
+HKR,NDI\params\InterfaceType,ParamDesc,,"Interface Type"
+HKR,NDI\params\InterfaceType,flag,1,30,00,00,00
+HKR,NDI\params\InterfaceType,type,,enum
+HKR,NDI\params\InterfaceType,default,,10BASE2
+HKR,NDI\params\InterfaceType\enum,2,,10BASE2
+HKR,NDI\params\InterfaceType\enum,5,,10BASE5
+[*pnp828f.ndis3]
+CopyFiles=*pnp828f.ndis3.CopyFiles
+[*pnp828f.ndis3.CopyFiles]
+f3ab18xi.sys
+[*fmv1834.ndis3]
+CopyFiles=*fmv1834.ndis3.CopyFiles
+[*fmv1834.ndis3.CopyFiles]
+f3ab18xi.sys
+[DestinationDirs]
+DefaultDestDir              =11 
+*pnp828f.ndis3.CopyFiles    =11 
+*fmv1834.ndis3.CopyFiles    =11 
+[strings]
+V_MS="Microsoft"
+V_FJ="FUJITSU"
+*pnp828f.DeviceDesc="Fujitsu FMV-181/182"
+fuj01c1.DeviceDesc="Fujitsu FMV-183/184"
+fuj01d1.DeviceDesc="Fujitsu FMV-183/184"

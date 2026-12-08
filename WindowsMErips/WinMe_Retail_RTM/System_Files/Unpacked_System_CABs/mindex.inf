@@ -1,0 +1,30 @@
+[Version] 
+Signature   = "$Chicago$" 
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+[BaseWinOptions]
+InstallMIndex
+[InstallMIndex] 
+CopyFiles  = CopyFiles, CopyINF
+DelReg=DelReg.Uninst
+AddReg=DelayReg.OCX
+[DelayReg.OCX]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPMIndex_Install_1",, "%11%\regsvr32 /s """%11%\msisam11.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPMIndex_Install_2",, "%11%\regsvr32 /s """%11%\mindex.dll""""
+[Uninstall]
+RequiredEngine=setupapi
+DelFiles=RemoveFiles
+UnRegisterOCXs=UnRegister
+[DestinationDirs] 
+CopyFiles        = 11  
+DefaultDestDir       = 11  
+CopyINF=17
+[DelReg.Uninst]
+HKCR, "Software\Microsoft\Multimedia\Components\Installed\database_mindex\Uninstall"
+[CopyINF]
+mindex.inf
+[CopyFiles] 
+mindex.dll,,,97
+msisam11.dll,,,97
+msuni11.dll,,,97
+[Strings] 

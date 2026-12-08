@@ -1,0 +1,35 @@
+<HTML>
+<HEAD>
+<LINK rel="stylesheet" type="text/css" href="../coua.css">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+<TITLE>Understanding DLL files</TITLE>
+</HEAD>
+<BODY LINK="#0000ff" VLINK="#800080">
+
+<h3>Understanding DLL Files </h3>
+
+<P>A dynamic-link library (DLL) file is an executable file that allows programs to share code and other resources necessary to perform particular tasks. Microsoft Windows provides DLL files that contain functions and resources that allow Windows-based programs to operate in the Windows environment.</P>
+
+<P>DLLs most often appear as files with a .DLL extension; however, they may also have an .exe or other extension. For example, the Shell.dll file provides the Object Linking and Embedding (OLE) drag-and-drop routines that Windows and other programs use. The Kernel.exe, User.exe, and Gdi.exe files are examples of DLLs with .exe extensions. They provide code, data, or routines to programs running in the Windows operating system. For example, one of these files provides the &quot;CreateWindow&quot; function that programs use when a new window is created on the screen. In Windows, an installable driver is also a DLL. A program can open, enable, query, disable, and close the driver based on instructions written in the DLL file.</p>
+
+<p>DLLs can be found in the Windows directory, the Windows\System directory, or a program's directory.</p>
+
+<p>If you start a program and one of its DLL files is missing or damaged, you may receive an error message such as &quot;Cannot find xyz.dll.&quot; If you start a program that has an outdated DLL file or mismatched DLL files, the error message &quot;Call to undefined dynalink&quot; might appear. If this happens, you must get a copy of the DLL file and put it in the proper directory before the program will run correctly.</P>
+
+<p class="proclabel"><a name="access_timeout"></a>To determine the origin of a DLL file</p>
+
+<OL>
+<LI>Click <B>Start</B>, point to <B>Find</B>, and then click <B>Files or Folders</B>.</LI>
+<LI>In the <B>Named</B> box, type the name of the file you want to find&#151;, for example &quot;shell32.dll&quot; (without the quotation marks)#151;click <B>Local Hard Drives</B> or the drive letter you want to search in the <B>Look In</B> box, and then click <B>Find Now</B>.</LI>
+<LI>In the list that appears, right-click the file, click <B>Properties</B>, and then click the <B>Version</B> tab.</LI>
+</OL>
+
+<P>If the file is a Microsoft file, extract a new copy of the file. For information about extracting Windows files, see see Knowledge Base article number <a HREF="http://www.microsoft.com/ContentRedirect.asp?prd=winme&id=129605&pver=4.9"> Q129605</a>, &quot;How to Extract Original Compressed Windows Files.&quot;</p>
+
+<p>If the Company Name referenced on the <b>Version</b> tab is different than Microsoft, contact the manufacturer for assistance.</P>
+
+<p>This information is also available in the Microsoft Knowledge Base. If you would like to view this information online, see Knowledge Base article number <a HREF="http://www.microsoft.com/ContentRedirect.asp?prd=winme&id=87934&pver=4.9"> Q87934</a>, &quot;Definition and Explanation of a .DLL
+File.&quot;</p>
+
+</BODY>
+</HTML>

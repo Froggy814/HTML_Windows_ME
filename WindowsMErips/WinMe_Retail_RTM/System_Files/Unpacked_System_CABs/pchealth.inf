@@ -1,0 +1,339 @@
+[version]
+Layoutfile=layout.inf, layout1.inf, layout2.inf
+Signature="$CHICAGO$"
+SetupClass=BASE
+[BaseWinOptions]
+PCHealth.install
+[PCHealth.install]
+CopyFiles=copy.inf, HC_BIN, HC_CFG, HC_CMP, HC_CSS, HC_DB, HC_HTML, HC_IMG, HC_SCR, ND_HTM, SFP_EBD, SFP_RST, SFP_SYS, SFP_VMM, SI_HTM, SUPPORT, SYSTEM, UL_BIN, UL_CFG, WMI
+DelReg=INSTALL.reg.del
+AddReg=INSTALL.reg.add, INSTALL.reg.rename, INSTALL.reg.delete
+UpdateInis=INSTALL.ini, Link.ini
+PerUserInstall=pchealth.pui
+[Uninstall]
+UpdateInis=UNINSTALL.ini
+DelReg=UNINSTALL.reg.del
+AddReg=UNINSTALL.reg.add
+[DestinationDirs]
+copy.inf = 17 
+HC_BIN = 10,PCHealth\HelpCtr\Binaries
+HC_CFG = 10,PCHealth\Support\Config
+HC_CMP = 10,PCHealth\Support\System\comps
+HC_CSS = 10,PCHealth\Support\System\css
+HC_DB = 10,PCHealth\Support\Database
+HC_HTML = 10,PCHealth\Support\System
+HC_IMG = 10,PCHealth\Support\System\images
+HC_SCR = 10,PCHealth\Support\System\scripts
+ND_HTM = 10,PCHealth\Support\System\NetDiag
+SFP_EBD = 2,EBD
+SFP_RST = 11,Restore
+SFP_SYS = 11
+SFP_VMM = 22
+SI_HTM = 10,PCHealth\Support\System\sysinfo
+SUPPORT = 10,PCHealth\Support
+SYSTEM = 11
+UL_BIN = 10,PCHealth\UploadLB\Binaries
+UL_CFG = 10,PCHealth\UploadLB\Config
+WMI = 11,WBEM
+[copy.inf]
+PCHealth.INF
+[HC_BIN]
+HCAppRes.dll
+HCupdate.exe
+HelpCtr.exe
+brpinfo.dll
+marscore.dll,marspch.dll
+msinfo32.dll
+[HC_CFG]
+dataspec.xml
+pchver.xml
+pss.cab
+[HC_CMP]
+Context.htc,HCcmp02.htm
+Index.htc,HCcmp03.htm
+Menu.htc,HCcmp04.htm
+HCcmp04b.htm
+HCcmp05.htm
+Search.htc,HCcmp06.htm
+HCcmp07.htm
+Taxonomy.htc,HCcmp08.htm
+HCcmp09.htm
+HCcmp10.htm
+HideShow.htc,HCcmp11.htm
+HCcmp12.htm
+HCcmp12c.htm
+HCcmp12h.htm
+Channels.htc,HCcmp13.htm
+[HC_CSS]
+navbar.css,HCcss02.css
+HCcss02C.css
+HCcss02H.css
+PCHealth.css,HCcss03.css
+HCcss03C.css
+HCcss03H.css
+PCHealth.htc,HCcss04.htc
+Viewer.css,HCcss05.css
+HCcss05C.css
+HCcss05H.css
+Navigate.htc,HCcss06.htc
+[HC_DB]
+HCdata.mdb
+[HC_HTML]
+HChtmC03.htm
+HChtmC15.htm
+HChtmH03.htm
+HChtmH15.htm
+Channels.htm,HChtml01.htm
+HelpCtr.mmf,HChtml02.mmf
+HomePage.htm,HChtml03.htm
+NavBar.htm,HChtml04.htm
+Startup.htm,HChtml05.htm
+Search.htm,HChtml06.htm
+Status.htm,HChtml11.htm
+HChtml12.htm
+Taxonomy.htm,HChtml13.htm
+HChtml14.htm
+Banner.htm,HChtml15.htm
+Handle.htm,HChtml16.htm
+HChtml20.htm
+Index.htm,HChtml21.htm
+HChtml22.htm
+HChtml23.htm
+Forums.htm,HChtml24.htm
+HChtml25.htm
+Error.htm,HChtml26.htm
+Dummy.htm,HChtml40.htm
+Dummy2.htm,HChtml41.htm
+Dummy3.htm,HChtml42.htm
+Dummy4.htm,HChtml43.htm
+Dummy5.htm,HChtml44.htm
+[HC_IMG]
+HCgif01.gif
+HCgif02.gif
+SBSI_sm.gif,HCgif03.gif
+btn-back.gif,HCgif11.gif
+HCgif12.gif
+HCgif13.gif
+HCgif21.gif
+HCgif22.gif
+HCgif23.gif
+HCgif31.gif
+HCgif32.gif
+HCgif33.gif
+HCgif41.gif
+HCgif42.gif
+HCgif43.gif
+HCgif44.gif
+HCgif45.gif
+startup.jpg,HCgif46.gif
+msn.gif,HCgif51.gif
+ask.gif,HCgif52.gif
+HCgif61.gif
+HCgif62.gif
+HCgif63.gif
+HCgif64.gif
+[HC_SCR]
+Common.js,HCscr03.js
+HCscr04.js
+Taxonomy.js,HCscr06.js
+HCscr08.js
+[ND_HTM]
+minus.gif,NDgif01.gif
+plus.gif,NDgif02.gif
+topright.jpg,NDgif03.jpg
+logs.htm,NDhtml01.htm
+[SFP_EBD]
+checksr.bat
+ebdundo.exe
+[SFP_RST]
+Filelist.xml
+RstrLFN.exe
+StMgr.exe
+StateMgr.exe
+cabbit.exe
+rstrui.exe
+srframe.mmf
+[SFP_SYS]
+RestorRc.dll
+SFC.dll
+SFPdll.dll
+SMgr.dll
+[SFP_VMM]
+VxDMon.vxd
+[SI_HTM]
+msinfo.htm,SIhtml01.htm
+[SUPPORT]
+PCHSchd.exe
+pchsetup.exe
+pchsign.cab
+[SYSTEM]
+atrace.dll
+[UL_BIN]
+UploadM.exe
+[UL_CFG]
+config.xml
+pchealth.mof
+[WMI]
+pchprov.dll
+[pchealth.pui]
+GUID        = "PerUser_PCHealth"
+DisplayName = "%Restore_DESC%"
+Version     = "%PUI_Version%"
+IsInstalled = 1
+StubPath    = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_PCHealth 64 %17%\pchealth.inf"
+[PerUser_PCHealth]
+UpdateInis  = Link.ini
+[Link.ini]
+setup.ini, progman.groups,, "PCHgroup0="          
+setup.ini, PCHgroup0,, """%HelpCtr_DESC%"""       
+setup.ini, PCHgroup0,, """%HelpCtrOld_DESC%"""    
+setup.ini, progman.groups,, "PCHgroup1=%SYSTOOLS_DESC%"            
+setup.ini, PCHgroup1,, """%Restore_DESC%"", """"""%10%\system\restore\rstrui.exe"""""",,,,,,""%RSTRUI_TOOLTIP%"""
+[INSTALL.ini]
+wininit.ini, CombineVxDs,,"%22%\vxdmon.vxd=%11%\vmm32.vxd"
+[INSTALL.reg.add]
+HKLM,%KEY_SERVICES%\VxD\VxDMon,StaticVxD,0,"*VxDMon"
+HKLM,%KEY_SERVICES%\VxD\VxDMon,LogDir,0,"C:\_RESTORE\LOGS"
+HKLM,%KEY_SERVICES%\VxD\VxDMon,TempDir,0,"C:\_RESTORE\TEMP"
+HKLM,%KEY_SERVICES%\VxD\VxDMon,VxdDat,0,"%11%\VxDMon.dat"
+HKLM,%KEY_SERVICES%\VxD\VxDMon,VxdCfg,0,"%11%\VxDMon.cfg"
+HKLM,%KEY_SERVICES%\VxD\VxDMon,SystemFileProtection,0,Y
+HKLM,%KEY_SERVICES%\VxD\VxDMon,SystemRestore,0,Y
+HKLM,%KEY_SERVICES%\VxD\VxDMon,FirstRun,0,Y
+HKLM,%KEY_SERVICES%\VxD\VxDMon,DelayFirstRstpt,65537,1
+HKLM,%KEY_VMM32FILES%,vxdmon.vxd,1,
+HKLM,%KEY_SMGR%\Cfg\RegSnapShotInterval,Next,65537,10
+HKLM,%KEY_SMGR%\Cfg\ReservedDiskSpace,Min,65537,200
+HKLM,%KEY_SMGR%\Cfg\ReservedDiskSpace,Max,65537,400
+HKLM,%KEY_SMGR%\Cfg\ReservedDiskSpace,Percent,65537,12
+HKLM,%KEY_SMGR%\Cfg\Cabbing,CheckInterval,65537,15
+HKLM,%KEY_SMGR%\Cfg\Cabbing,TotalFileSizePerCab,65537,10
+HKLM,%KEY_UNINSTALL%\PCHealth,"UninstallString",,"rundll.exe setupx.dll,InstallHinfSection Uninstall 132 %17%\PCHealth.inf"
+HKLM,%KEY_UNINSTALL%\PCHealth,"QuietUninstallString",,"rundll.exe setupx.dll,InstallHinfSection Uninstall 132 %17%\PCHealth.inf"
+HKLM,%KEY_RUNONCE%,RegPCH_00_SETUP,,"%10%\PCHealth\Support\PCHSetup.exe /install /silent"
+HKLM,%KEY_RUNONCE%,RegPCH_01_UL,0,"%10%\PCHealth\UploadLB\Binaries\UploadM.exe /regserver"
+HKLM,%KEY_RUNONCE%,RegPCH_01_WMIPCH,0,"%11%\regsvr32 /s %11%\WBEM\pchprov.dll"
+HKLM,%KEY_RUN%,"PCHealth",,"%10%\PCHealth\Support\PCHSchd.exe -s"
+HKLM,%KEY_RUNSRVCS%,*StateMgr,0,"%11%\Restore\StateMgr.exe"
+HKLM,%KEY_RUNONCE%,RegPCH_02_RSTRUI,0,"%11%\Restore\rstrui.exe /makefirstrestorepoint"
+HKLM,%KEY_RUNONCE%,RegPCH_02_UNDOERDETECT,0,"rundll32 sfc.dll,SRDetectUndoer"
+HKLM,"%KEY_APPPATHS%\HELPCTR.EXE",,0,"%10%\PCHealth\HelpCtr\Binaries\HelpCtr.exe"
+HKLM,"%KEY_APPPATHS%\HCUPDATE.EXE",,0,"%10%\PCHealth\HelpCtr\Binaries\hcupdate.exe"
+HKLM,%KEY_RUNONCE%,RegPCH_03_HELPCTR1,0,"%10%\PCHealth\HelpCtr\Binaries\hcupdate.exe /regserver"
+HKLM,%KEY_RUNONCE%,RegPCH_03_BUGREP1,0,"%11%\regsvr32 /s %10%\PCHealth\HelpCtr\Binaries\brpinfo.dll"
+HKLM,%KEY_RUNONCE%,RegPCH_03_HELPCTR2,0,"%10%\PCHealth\HelpCtr\Binaries\HelpCtr.exe /regserver"
+HKLM,%KEY_RUNONCE%,RegPCH_01_SYSINFO,0,"%11%\regsvr32 /s %10%\PCHealth\HelpCtr\Binaries\msinfo32.dll"
+[INSTALL.reg.rename]
+HKLM,%KEY_RENAME%\PCHealth_HC_CMP,,,"%10%\PCHealth\Support\System\comps"
+HKLM,%KEY_RENAME%\PCHealth_HC_CMP,"HCcmp04b.htm",,"MenuSeparator.htc"
+HKLM,%KEY_RENAME%\PCHealth_HC_CMP,"HCcmp05.htm",,"RecentHelpTopics.htc"
+HKLM,%KEY_RENAME%\PCHealth_HC_CMP,"HCcmp07.htm",,"SearchResults.htc"
+HKLM,%KEY_RENAME%\PCHealth_HC_CMP,"HCcmp09.htm",,"TaxonomyNodesOnly.htc"
+HKLM,%KEY_RENAME%\PCHealth_HC_CMP,"HCcmp10.htm",,"Tutorials.htc"
+HKLM,%KEY_RENAME%\PCHealth_HC_CMP,"HCcmp12.htm",,"Background.htc"
+HKLM,%KEY_RENAME%\PCHealth_HC_CMP,"HCcmp12c.htm",,"Background__16colors.htc"
+HKLM,%KEY_RENAME%\PCHealth_HC_CMP,"HCcmp12h.htm",,"Background__highcontrast.htc"
+HKLM,%KEY_RENAME%\PCHealth_HC_CSS,,,"%10%\PCHealth\Support\System\css"
+HKLM,%KEY_RENAME%\PCHealth_HC_CSS,"HCcss02C.css",,"navbar__16colors.css"
+HKLM,%KEY_RENAME%\PCHealth_HC_CSS,"HCcss02H.css",,"navbar__highcontrast.css"
+HKLM,%KEY_RENAME%\PCHealth_HC_CSS,"HCcss03C.css",,"PCHealth__16colors.css"
+HKLM,%KEY_RENAME%\PCHealth_HC_CSS,"HCcss03H.css",,"PCHealth__highcontrast.css"
+HKLM,%KEY_RENAME%\PCHealth_HC_CSS,"HCcss05C.css",,"Viewer__16colors.css"
+HKLM,%KEY_RENAME%\PCHealth_HC_CSS,"HCcss05H.css",,"Viewer__highcontrast.css"
+HKLM,%KEY_RENAME%\PCHealth_HC_HTML,,,"%10%\PCHealth\Support\System"
+HKLM,%KEY_RENAME%\PCHealth_HC_HTML,"HChtmC03.htm",,"HomePage__16colors.htm"
+HKLM,%KEY_RENAME%\PCHealth_HC_HTML,"HChtmC15.htm",,"Banner__16colors.htm"
+HKLM,%KEY_RENAME%\PCHealth_HC_HTML,"HChtmH03.htm",,"HomePage__highcontrast.htm"
+HKLM,%KEY_RENAME%\PCHealth_HC_HTML,"HChtmH15.htm",,"Banner__highcontrast.htm"
+HKLM,%KEY_RENAME%\PCHealth_HC_HTML,"HChtml12.htm",,"StatusClosed.htm"
+HKLM,%KEY_RENAME%\PCHealth_HC_HTML,"HChtml14.htm",,"Tutorials.htm"
+HKLM,%KEY_RENAME%\PCHealth_HC_HTML,"HChtml20.htm",,"ContentViewer.htm"
+HKLM,%KEY_RENAME%\PCHealth_HC_HTML,"HChtml22.htm",,"IndexViewer.htm"
+HKLM,%KEY_RENAME%\PCHealth_HC_HTML,"HChtml23.htm",,"SelectPage.htm"
+HKLM,%KEY_RENAME%\PCHealth_HC_HTML,"HChtml25.htm",,"MessageBoard.htm"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,,,"%10%\PCHealth\Support\System\images"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif01.gif",,"HTMLHelp_sm.gif"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif02.gif",,"WebHelp_sm.gif"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif12.gif",,"btn-back_inactive.gif"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif13.gif",,"btn-back_over.gif"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif21.gif",,"btn-forward.gif"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif22.gif",,"btn-forward_inactive.gif"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif23.gif",,"btn-forward_over.gif"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif31.gif",,"btn-print.gif"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif32.gif",,"btn-print_inactive.gif"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif33.gif",,"btn-print_over.gif"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif41.gif",,"content_grow.gif"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif42.gif",,"content_grow_over.gif"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif43.gif",,"content_shrink.gif"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif44.gif",,"content_shrink_over.gif"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif45.gif",,"content_logo.gif"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif61.gif",,"Home_lowerLeft.jpg"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif62.gif",,"Home_lowerRight.jpg"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif63.gif",,"Home_topLeft.jpg"
+HKLM,%KEY_RENAME%\PCHealth_HC_IMG,"HCgif64.gif",,"Home_topRight.jpg"
+HKLM,%KEY_RENAME%\PCHealth_HC_SCR,,,"%10%\PCHealth\Support\System\scripts"
+HKLM,%KEY_RENAME%\PCHealth_HC_SCR,"HCscr04.js",,"FrameCtrl.js"
+HKLM,%KEY_RENAME%\PCHealth_HC_SCR,"HCscr08.js",,"Separator.js"
+[INSTALL.reg.delete]
+HKLM,%KEY_DEL%\PCHealth_SFP_RST,,,"%11%\Restore"
+HKLM,%KEY_DEL%\PCHealth_SFP_RST,"SFPDIS~1.EXE",,"SFPdisable.exe"
+HKLM,%KEY_DEL%\PCHealth_SFP_RST,"DISABLE.EXE",,"disable.exe"
+HKLM,%KEY_DEL%\PCHealth_SFP_RST,"ENABLESR.EXE",,"enableSR.exe"
+HKLM,%KEY_DEL%\PCHealth_SFP_RST,"DISABL~1.EXE",,"disableSR.exe"
+[INSTALL.reg.del]
+HKCU,%KEY_RUNONCE%,RegPCH_StateMgr
+HKLM,%KEY_SERVICES%\VxD\_VxDMon
+HKLM,%KEY_RUNSRVCS%,RegPCH_StateMgr 
+HKCR,CLSID\{CADF41B6-F13D-11D2-83AF-0060B057CA9B}
+HKLM,%KEY_EXPLORER%\ShellExecuteHooks,"{CADF41B6-F13D-11D2-83AF-0060B057CA9B}"
+HKLM,%KEY_RUNSRVCS%,"StateMgr"
+HKLM,%KEY_SMGR%
+HKLM,%KEY_SERVICES%\VxD\VxDMon,"VxdCdPage"
+[UNINSTALL.ini]
+setup.ini, progman.groups,, "PCHgroup1=%SYSTOOLS_DESC%"            
+setup.ini, PCHgroup1,, """%Restore_DESC%""
+[UNINSTALL.reg.add]
+HKLM,%KEY_RUNONCE%,RegPCH_01_SYSINFO,0,"%11%\regsvr32 /s /u %10%\PCHealth\HelpCtr\Binaries\msinfo32.dll"
+HKLM,%KEY_RUNONCE%,RegPCH_01_HELPCTR1,0,"%10%\PCHealth\HelpCtr\Binaries\hcupdate.exe /unregserver"
+HKLM,%KEY_RUNONCE%,RegPCH_01_HELPCTR2,0,"%10%\PCHealth\HelpCtr\Binaries\HelpCtr.exe /unregserver"
+HKLM,%KEY_RUNONCE%,RegPCH_01_BUGREP1,0,"%11%\regsvr32 /s /u %10%\PCHealth\HelpCtr\Binaries\brpinfo.dll"
+HKLM,%KEY_RUNONCE%,RegPCH_02_RSTRUI,0,"%11%\Restore\rstrui.exe /unregserver"
+HKLM,%KEY_RUNONCE%,RegPCH_03_SCHED,0,"%10%\PCHealth\Support\PCHSchd.exe -r"
+HKLM,%KEY_RUNONCE%,RegPCH_03_UL,0,"%10%\PCHealth\UploadLB\Binaries\UploadM.exe /unregserver"
+HKLM,%KEY_RUNONCE%,RegPCH_03_WMIPCH,0,"%11%\regsvr32 /s /u %11%\WBEM\pchprov.dll"
+HKLM,%KEY_RUNONCE%,RegPCH_99_SETUP,0,"%10%\PCHealth\Support\PCHSetup.exe /uninstall /silent"
+[UNINSTALL.reg.del]
+HKCR,CLSID\{CADF41B6-F13D-11D2-83AF-0060B057CA9B}
+HKLM,%KEY_SERVICES%\VxD\VxDMon
+HKLM,%KEY_EXPLORER%\ShellExecuteHooks,"{CADF41B6-F13D-11D2-83AF-0060B057CA9B}"
+HKLM,%KEY_RUN%,"PCHealth"
+HKLM,%KEY_UNINSTALL%\PCHealth
+HKLM,%KEY_RUNSRVCS%,"*StateMgr"
+HKLM,%KEY_RUNSRVCS%,"StateMgr"
+HKLM,"%KEY_APPPATHS%\HELPCTR.EXE"
+HKLM,"%KEY_APPPATHS%\HCUPDATE.EXE"
+[Strings]
+KEY_CONTROL    = "System\CurrentControlSet\Control"
+KEY_SERVICES   = "System\CurrentControlSet\Services"
+KEY_EXPLORER   = "Software\Microsoft\Windows\CurrentVersion\explorer"
+KEY_RENAME     = "Software\Microsoft\Windows\CurrentVersion\RenameFiles"
+KEY_DEL        = "Software\Microsoft\Windows\CurrentVersion\DeleteFiles"
+KEY_RUN        = "Software\Microsoft\Windows\CurrentVersion\Run"
+KEY_RUNONCE    = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+KEY_RUNSRVCS   = "Software\Microsoft\Windows\CurrentVersion\RunServices"
+KEY_APPPATHS   = "Software\Microsoft\Windows\CurrentVersion\App Paths"
+KEY_UNINSTALL  = "Software\Microsoft\Windows\CurrentVersion\Uninstall"
+KEY_VMM32FILES = "System\CurrentControlSet\Control\VMM32Files"
+KEY_DEBUGGER   = "Software\Microsoft\Windows NT\CurrentVersion\AeDebug"
+KEY_SMGR	   = "Software\Microsoft\Windows\CurrentVersion\StateMgr"
+PUI_Version    = "4,90,1,1"
+ProductName        = "Microsoft PCHealth"
+SHARED_DESKTOP     = "..\..\Desktop"
+SHARED_DESKTOP98   = "..\..\All Users\Desktop"
+HelpCtr_ShortDESC  = "HelpCtr"
+HelpCtr_DESC       = "Help and Support"
+HelpCtrOld_DESC    = "Help Center"
+SysTools_DESC      = "Accessories\System Tools"
+Restore_DESC       = "System Restore"
+Restore_ShortDESC  = "Restore"
+RSTRUI_TOOLTIP     = "Restores your computer to an earlier configuration."

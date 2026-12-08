@@ -1,0 +1,100 @@
+<html>
+<head>
+<title>Welcome to Windows Millennium Edition</title>
+
+<HTA:APPLICATION ID="Pre_Video"
+    APPLICATIONNAME="Pre_WinMEVideo"
+    WINDOWSTATE="minimize"
+    Border=None
+    BORDERSTYLE=None
+    SCROLL=no
+    SINGLEINSTANCE=yes
+    SYSMENU=no
+    NAVIGABLE=yes
+    CAPTION=no
+    CONTEXTMENU=no
+    SHOWINTASKBAR=Yes
+    ICON="MeTour.ico">
+</HTA:APPLICATION>
+
+<SCRIPT>
+var DemoMode = 0
+
+function Convert(szStr)
+{
+	szOut = "";
+
+	for(i=0; i < szStr.length; i++)
+	{
+		szOut = szOut + szStr.charAt(i);
+		if ( szStr.charAt(i) == "/" )
+			szOut = ""
+	}
+	return szOut;
+}
+
+// if (Convert(Pre_Video.commandLine) == "demo"){
+//         DemoMode = 1
+// }
+
+if (DemoMode == 1){
+	alert("Welcome to Windows is running in Demonstration Mode.\n\nThe video will repeat after 4 minutes of inactivity in the window.");
+	}
+
+
+var objShell = new ActiveXObject( "WScript.Shell" );
+var FirstRun = 0
+
+DetectShockwave = objShell.RegRead( "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Setup\\OptionalComponents\\SwDir\\Installed" );
+
+// Checks RegKey for Retail Upgrade and OEM Upgrade Builds
+	try
+	{
+		DetectRegKey = objShell.RegRead( "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Windows Millennium Edition Intro Video" );
+	}
+	catch(e)
+	{
+		DetectRegKey = "";
+	}
+
+if (DetectRegKey != "")
+	{
+		RemoveRegKey = objShell.RegDelete( "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Windows Millennium Edition Intro Video" );
+		FirstRun = 1
+		if (screen.Height < 600)
+		{
+		window.close()
+		}
+		if (DetectShockwave == 0)
+		{
+		window.close()
+		}
+	}
+
+if (DetectShockwave == 0)
+	{
+	alert("To run Welcome to Windows Me, you must have Macromedia Shockwave installed.\n\nYou can install Macromedia Shockwave from the Add/Remove Programs Control Panel.");
+	window.close()
+	}
+
+if (screen.Height < 600)
+	{
+	alert("To run Welcome to Windows Me, your screen resolution must be set to 800x600 or higher.\n\nYou can adjust your screen resolution from the Display Control Panel.");
+	window.close()
+	}
+
+
+
+if (DemoMode == 1){
+	location.href("content3.hta");
+	}
+
+if (screen.Height >= 600 && DetectShockwave != 0 && DemoMode != 1)
+	{
+	location.href("content2.hta");
+	}
+
+</SCRIPT>
+
+</head>
+</html>

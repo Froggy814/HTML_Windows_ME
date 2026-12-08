@@ -1,0 +1,176 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider=%DIVD%
+DriverVer=06/08/2000
+[ControlFlags]
+ExcludeFromSelect=*
+[Manufacturer]
+%IntelMfg%=Intel
+[DestinationDirs]
+Intel.CopySystem=10,system32\drivers
+Intel.CopyDrivers=10,system32\drivers
+Intel.CopyExtensionDLL=11
+Intel.CopyTWAIN=10,twain_32\intel\usb
+Intel.CopyInf=17
+[Intel]
+%USB\VID_0733&PID_0430.DeviceDesc%=Intel.Device,USB\VID_0733&PID_0430
+[Intel.Device]
+Include=    ks.inf, kscaptur.inf
+Needs=      KS.Registration,KSCAPTUR.Registration
+DriverVer=06/08/2000
+AddReg=     Intel.AddReg
+CopyFiles=  Intel.CopySystem,Intel.CopyDrivers,Intel.CopyExtensionDLL,Intel.CopyTWAIN,Intel.CopyInf
+SubClass=StillImage
+DeviceType=3
+DeviceSubType=0x1
+Capabilities=0x00000001
+DeviceData=Intel.DeviceData
+ICMProfiles="sRGB Color Space Profile.icm"
+[Intel.Device.NT]
+Include=    ks.inf, kscaptur.inf
+Needs=      KS.Registration,KSCAPTUR.Registration.NT
+AddReg=     Intel.AddReg,Intel.NT.AddReg
+CopyFiles=  Intel.CopySystem,Intel.CopyDrivers,Intel.CopyExtensionDLL,Intel.CopyTWAIN,Intel.CopyInf
+SubClass=StillImage
+DeviceType=3
+DeviceSubType=0x1
+Capabilities=0x00000001
+DeviceData=Intel.DeviceData
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[DefaultUninstall]
+DelReg=     Intel.DelReg
+[Intel.DeviceData] 
+Server=local
+UI DLL=sti.dll
+UI Class ID={5d8ef5a3-ac13-11d2-a093-00c04f72dc3c}"
+[Intel.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,Icam4USB.sys
+HKR,,FriendlyName,,%USB\FriendlyNameFromIntelCamera%
+HKR,,PageOutWhenUnopened,3,01
+HKR,,DontSuspendIfStreamsAreRunning,3,01
+HKR,,OkToHibernate,3,01
+HKR,,HardwareConfig,1,1
+HKR,,USDClass,,"{0527d1d0-88c2-11d2-82c7-00c04f8ec183}"
+HKLM,Software\INTEL\Ucam,"TWAIN Use Button",0x10001,01,00,00,00
+HKLM,%UIF%,DisplayName,,"%USB\FriendlyNameFromIntelCamera%"
+HKLM,%UIF%,UninstallString,,"%10%\rundll.exe setupx.dll,InstallHinfSection DefaultUninstall 132 %17%\Icam4usb.inf"
+[Intel.DelReg]
+HKLM,SOFTWARE\Intel\Ucam
+HKLM,SOFTWARE\Intel\Ucam4
+HKLM,%UIF%
+[Intel.CopySystem]
+usbcamd2.sys
+stream.sys
+[Intel.CopyDrivers]
+Icam4USB.sys
+[Intel.CopyExtensionDLL]
+Icam4EXT.dll
+icam4com.dll
+[Intel.CopyTWAIN]
+[Intel.CopyInf]
+Icam4USB.inf
+[Intel.Device.Interfaces]
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,VideoCapture
+[Intel.Device.NT.Interfaces]
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,VideoCapture
+[VideoCapture]
+AddReg=VideoCapture.AddReg
+[VideoCapture.AddReg]
+HKR,,CLSID,,%ProxyVCap.CLSID%
+HKR,,FriendlyName,,%USB\VID_0733&PID_0430.DeviceDesc%
+HKR,,ExtensionDLL,,%Intel.ExtensionDLL%
+HKR,,Icam4USB,,%DIVD%
+HKLM,SOFTWARE\Intel\Ucam4\Settings, "Auto White Balance Enable", 65537, 01,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Settings, "Brightness", 65537, 78,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Settings, "Sharpness", 65537, 02,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Settings, "Contrast", 65537, 00,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Settings, "White Balance", 65537, 0a,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Settings, "Gamma", 65537, 00,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Settings, "Hue", 65537, b4,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Settings, "Saturation", 65537, 2c,01,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Settings, "MaxAECount", 65537, 09,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Settings, "MinCPUMode", 65537, 00,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "Auto White Balance Enable", 65537, 01,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "Brightness", 65537, 78,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "Sharpness", 65537, 02,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "Contrast", 65537, 00,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "White Balance", 65537, 0a,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "Gamma", 65537, 00,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "Hue", 65537, b4,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "Saturation", 65537, 2c,01,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "MaxAECount", 65537, 09,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "MinCPUMode", 65537, 00,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "MainPage", 65537, 00,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "ColorRed", 65537, 00,40,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "ColorGreen", 65537, 00,40,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "ColorBlue", 65537, 00,40,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "ManShutter", 65537, fd,03,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "ManGain", 65537, 00,02,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "ImageOptimization", 65537, 00,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "AEResponseDelay", 65537, a0,0f,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "AExpEnable", 65537, 01,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "AWBRedGain", 65537, 75,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "AWBBlueGain", 65537, 96,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "AWBSkew", 65537, 00,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "FlipHoriz", 65537, 00,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "FlipVert", 65537, 00,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "USBInterfaceLimit", 65537, 07,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "USBLimitEnable", 65537, 00,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "PanXY", 65537, 00,00,00,00
+HKLM,SOFTWARE\Intel\Ucam4\Defaults, "PanXYSize", 65537, e0,01,80,02
+HKLM,SOFTWARE\Intel\Ucam, "TWAIN Friendly Name",, %USB\VID_0733&PID_0430.DeviceDesc%
+HKLM,System\CurrentControlSet\Control\MediaInterfaces\{B1C0D141-F80E-11d2-8990-00AA00D38AFD},,,"PROPSETID_INTEL_ICAM4_PROP"
+HKLM,System\CurrentControlSet\Control\MediaSets\{B1C0D141-F80E-11d2-8990-00AA00D38AFD}\PropertyPages\{BA5DB7E2-18F3-11D3-8990-00AA00D38AFD},,,"SrcMain"
+HKLM,System\CurrentControlSet\Control\MediaSets\{B1C0D141-F80E-11d2-8990-00AA00D38AFD}\PropertyPages\{BA5DB7E3-18F3-11D3-8990-00AA00D38AFD},,,"SrcAdvColor"
+HKLM,System\CurrentControlSet\Control\MediaSets\{B1C0D141-F80E-11d2-8990-00AA00D38AFD}\PropertyPages\{BA5DB7E4-18F3-11D3-8990-00AA00D38AFD},,,"SrcTrouble"
+HKLM,System\CurrentControlSet\Control\MediaSets\{B1C0D141-F80E-11d2-8990-00AA00D38AFD}\PropertyPages\{BA5DB7E5-18F3-11D3-8990-00AA00D38AFD},,,"SrcExposure"
+HKLM,System\CurrentControlSet\Control\MediaSets\{B1C0D141-F80E-11d2-8990-00AA00D38AFD}\PropertyPages\{BA5DB7E6-18F3-11D3-8990-00AA00D38AFD},,,"SrcColor"
+HKLM,System\CurrentControlSet\Control\MediaSets\{B1C0D141-F80E-11d2-8990-00AA00D38AFD}\PropertyPages\{BA5DB7E7-18F3-11D3-8990-00AA00D38AFD},,,"SrcPanZoom"
+HKCR,CLSID\{BA5DB7E2-18F3-11D3-8990-00AA00D38AFD},,,"SrcMain"
+HKCR,CLSID\{BA5DB7E2-18F3-11D3-8990-00AA00D38AFD}\InprocServer32,,,icam4com.dll
+HKCR,CLSID\{BA5DB7E2-18F3-11D3-8990-00AA00D38AFD}\InprocServer32,ThreadingModel,,Both
+HKCR,CLSID\{BA5DB7E3-18F3-11D3-8990-00AA00D38AFD},,,"SrcAdvColor"
+HKCR,CLSID\{BA5DB7E3-18F3-11D3-8990-00AA00D38AFD}\InprocServer32,,,icam4com.dll
+HKCR,CLSID\{BA5DB7E3-18F3-11D3-8990-00AA00D38AFD}\InprocServer32,ThreadingModel,,Both
+HKCR,CLSID\{BA5DB7E4-18F3-11D3-8990-00AA00D38AFD},,,"SrcTrouble"
+HKCR,CLSID\{BA5DB7E4-18F3-11D3-8990-00AA00D38AFD}\InprocServer32,,,icam4com.dll
+HKCR,CLSID\{BA5DB7E4-18F3-11D3-8990-00AA00D38AFD}\InprocServer32,ThreadingModel,,Both
+HKCR,CLSID\{BA5DB7E5-18F3-11D3-8990-00AA00D38AFD},,,"SrcExposure"
+HKCR,CLSID\{BA5DB7E5-18F3-11D3-8990-00AA00D38AFD}\InprocServer32,,,icam4com.dll
+HKCR,CLSID\{BA5DB7E5-18F3-11D3-8990-00AA00D38AFD}\InprocServer32,ThreadingModel,,Both
+HKCR,CLSID\{BA5DB7E6-18F3-11D3-8990-00AA00D38AFD},,,"SrcColor"
+HKCR,CLSID\{BA5DB7E6-18F3-11D3-8990-00AA00D38AFD}\InprocServer32,,,icam4com.dll
+HKCR,CLSID\{BA5DB7E6-18F3-11D3-8990-00AA00D38AFD}\InprocServer32,ThreadingModel,,Both
+HKCR,CLSID\{BA5DB7E7-18F3-11D3-8990-00AA00D38AFD},,,"SrcPanZoom"
+HKCR,CLSID\{BA5DB7E7-18F3-11D3-8990-00AA00D38AFD}\InprocServer32,,,icam4com.dll
+HKCR,CLSID\{BA5DB7E7-18F3-11D3-8990-00AA00D38AFD}\InprocServer32,ThreadingModel,,Both
+[Intel.NT.AddReg]
+HKLM,SOFTWARE\Intel\Ucam, "TWAIN Capture Driver",, "Microsoft WDM Image Capture (Win32)"
+[Intel.Device.NT.Services]
+AddService = Icam4USB,0x00000002,Intel.Device.ServiceInstall
+[Intel.Device.ServiceInstall]
+DisplayName   = %USB\VID_0733&PID_0430.DeviceDesc%
+ServiceType   = %SERVICE_KERNEL_DRIVER%
+StartType     = %SERVICE_DEMAND_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %10%\System32\Drivers\Icam4USB.sys
+[Strings]
+SERVICE_KERNEL_DRIVER=1
+SERVICE_AUTO_START=2
+SERVICE_DEMAND_START=3
+SERVICE_ERROR_NORMAL=1
+ProxyVCap.CLSID="{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+KSCATEGORY_CAPTURE="{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_VIDEO="{6994ad05-93ef-11d0-a3cc-00a0c9223196}"
+Intel.ExtensionDLL = "Icam4EXT.dll"
+USB\VID_0733&PID_0430.DeviceDesc="Intel PC Camera Pro"
+IntelMfg="Intel"
+DIVD="Intel"
+Msft="Microsoft"
+UIF="Software\Microsoft\Windows\CurrentVersion\Uninstall\Intel PC Camera Pro"
+USB\FriendlyNameFromIntelCamera="Intel PC Camera Pro"

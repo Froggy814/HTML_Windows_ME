@@ -1,0 +1,1861 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+Provider=%Msft%
+DriverVer=06/08/2000
+[DestinationDirs]
+CP855                   =20
+CP866                   =20
+CP737                   =20
+CP869                   =20
+CP852                   =20
+CP857                   =20
+CP775                   =20
+CopyDat857              =11
+CopyDat852              =11
+CopyDat775              =11
+CopyDat855              =11
+CopyDat737              =11
+CopyDat869              =11
+CopyDat866              =11
+EBD_DOSIntlEGA2         =2,EBD
+EBD_CopyFilesEGA2       =2,EBD
+EBD_DOSIntlEGA3         =2,EBD
+EBD_CopyFilesEGA3       =2,EBD
+DelGrkFiles             =10
+GrkSubs                 =10
+CyrSubs                 =10
+CP850                   =20         
+CP437                   =25,Fonts   
+CP437_Del               =11         
+CP850_Del               =11         
+CopyDOSIntl             =13         
+CopyDisplayIntl         =10         
+NLS_COPY_FILES          =11         
+NLS_ADDREG              =11         
+CopyDat850              =11         
+EBD_DOSIntl             =2,EBD          
+EBD_CopyFiles           =2,EBD          
+EBD_DOSIntlEGA          =2,EBD
+EBD_CopyFilesEGA        =2,EBD
+[BaseWinOptions]
+NLSAPI
+NLS_UTILS
+[NLSAPI]
+CopyFiles = NLS_COPY_FILES, NLS_ADDREG
+[NLS_ADDREG]
+addreg.exe
+[NLSAddRegistry]
+HKCU,"Control Panel\desktop\ResourceLocale",,,%Resource_Locale%
+[CopyDOSIntl]
+ega2.cpi
+iso.cpi
+ega3.cpi
+country.sys
+ega.cpi
+[CopyDisplayIntl]
+display.sys,display.win,,2
+[NLS_COPY_FILES]
+cp_1250.nls
+cp_1251.nls
+cp_1252.nls
+cp_1253.nls
+cp_1254.nls
+cp_1255.nls
+cp_1256.nls
+cp_1257.nls
+cp_1258.nls
+cp_874.nls
+cp_932.nls
+cp_936.nls
+cp_949.nls
+cp_950.nls
+cp_437.nls
+cp_850.nls
+cp_775.nls         
+cp_852.nls         
+cp_855.nls         
+cp_866.nls         
+cp_869.nls         
+cp_737.nls         
+cp_857.nls         
+cp_28592.nls,,,1   
+cp_20866.nls,,,1   
+cp_28595.nls,,,1   
+cp_28597.nls,,,1   
+cp_20127.nls
+cp_28594.nls
+cp_28599.nls
+cp_21866.nls
+locale.nls
+geo.nls
+unicode.nls
+INTL.CPL
+[Modules]
+Locale=*
+[Locale]
+ClassDesc=%LOCALE%
+ListOptions=LocaleList
+DefaultOption=%Default_Locale%
+IconIndex=50
+DefaultDLL=SETUPX.DLL, P_SetDefaultOption
+[LocaleList]
+L042D,34,EUQ
+L0403,34,CAT
+L0406,45,DAN,dk
+L0413,31,NLD,nl
+L0409,1,ENU,us
+L040B,358,FIN,su
+L040C,33,FRA,fr
+L0407,49,DEU,gr
+L040F,354,ISL,is
+L0410,39,ITA,it
+L0414,47,NOR,no
+L0816,351,PTG,po
+L0C0A,34,ESN,sp
+L041D,46,SVE,sw
+L0436,27,AFK
+L0438,298,FOS,fo
+L0419,7,RUS,ru
+L0423,7,BLR,bl
+L0422,7,UKR,ur
+L0408,30,GRK,gk,437,737
+L040E,36,HUN,hu
+L0424,38,SLV,sv
+L041A,38,CRO,cr
+L0C1A,38,SRB
+L0418,40,ROM,ro
+L0405,42,CSY,cz
+L041B,42,SKY,sl
+L0415,48,PLK,pl
+L041F,90,TRK,tr
+L041C,355,SQI
+L0402,359,BGR
+L0427,370,LTH
+L0426,371,LVI
+L0425,372,EST
+L042F,389,MKD,mac
+L0421
+[AllLocales]
+L042D,34,EUQ
+L0403,34,CAT
+L0406,45,DAN,dk
+L0413,31,NLD,nl
+L0813,32,NLD,nl
+L0409,1,ENU,us
+L0809,44,ENG,uk
+L0C09,61,ENG
+L1009,2,ENG
+L1409,64,ENG
+L1809,353,ENG
+L040B,358,FIN,su
+L040C,33,FRA,fr
+L080C,32,FRA,be
+L0C0C,2,FRC,cf
+L100C,41,FRA,sf
+L0407,49,DEU,gr
+L0807,41,DEU,sg
+L0C07,43,DEU
+L040F,354,ISL,is
+L0410,39,ITA,it
+L0810,41,ITA,it
+L0414,47,NOR,no
+L0814,47,NON
+L0416,55,PTG,usx
+L0816,351,PTG,po
+L040A,34,ESP
+L080A,52,ESP,la
+L0C0A,34,ESN,sp
+L041D,46,SVE,sw
+L0436,27,AFK
+L1C09,27,ENS
+L140C,0,FRL
+L1007,0,DEL
+L1407,0,DEC
+L440A,503,ESE
+L480A,504,ESH
+L4C0A,505,ESI
+L500A,1,ESU
+L400A,591,ESB
+L0438,298,FOS,fo
+L0419,7,RUS,ru
+L0423,7,BLR,bl
+L0422,7,UKR,ur
+L0408,30,GRK,gk,437,737
+L0408C,30,GRK,gk,869,851
+L0408D,30,MUL,gk,869,851
+L040E,36,HUN,hu
+L0424,38,SLV,sv
+L0C1A,38,SRB
+L041A,38,CRO,cr
+L0418,40,ROM,ro
+L0405,42,CSY,cz
+L041B,42,SKY,sl
+L0415,48,PLK,pl
+L041F,90,TRK,tr
+L041C,355,SQI
+L0402,359,BGR
+L0427,370,LTH
+L0426,371,LVI
+L0425,372,EST
+L042F,389,MKD,mac
+L100A
+L140A
+L180A
+L1C0A
+L200A
+L240A
+L280A
+L300A
+L340A
+L3C0A
+L2C0A
+L380A
+L2009
+L2409
+L0421
+[L0414]
+OptionDesc=%00000414%
+DelFiles=CP850_Del
+CopyFiles=CP850, CopyDOSIntl, CopyDat850 ,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0414, RegCP850, EBD047, Auto850, Config047
+DelReg=DelEBD_Locale, DelRegCP850
+[L0814]
+OptionDesc=%00000814%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0814, RegCP850, EBD047, Auto850, Config047
+DelReg=DelEBD_Locale, DelRegCP850
+[L0416]
+OptionDesc=%00000416%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0416, RegCP850, EBD055, Auto850, Config055
+DelReg=DelEBD_Locale, DelRegCP850
+[L0816]
+OptionDesc=%00000816%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0816, RegCP850, EBD351, Auto850, Config351
+DelReg=DelEBD_Locale, DelRegCP850
+[L040A]
+OptionDesc=%0000040A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_040A, RegCP850, EBD034, Auto850, Config034
+DelReg=DelEBD_Locale, DelRegCP850
+[L080A]
+OptionDesc=%0000080A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_080A, RegCP850, EBD052, Auto850, Config052
+DelReg=DelEBD_Locale, DelRegCP850
+[L0C0A]
+OptionDesc=%00000C0A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0C0A, RegCP850, EBD034, Auto850, Config034
+DelReg=DelEBD_Locale, DelRegCP850
+[L041D]
+OptionDesc=%0000041D%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_041D, RegCP850, EBD046, Auto850, Config046
+DelReg=DelEBD_Locale, DelRegCP850
+[L042D]
+OptionDesc=%0000042D%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_042D, RegCP850, EBD034, Auto850, Config034
+DelReg=DelEBD_Locale, DelRegCP850
+[L0403]
+OptionDesc=%00000403%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0403, RegCP850, EBD034, Auto850, Config034
+DelReg=DelEBD_Locale, DelRegCP850
+[L0406]
+OptionDesc=%00000406%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0406, RegCP850, EBD045, Auto850, Config045
+DelReg=DelEBD_Locale, DelRegCP850
+[L0413]
+OptionDesc=%00000413%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0413, RegCP850, EBD031, Auto850, Config031
+DelReg=DelEBD_Locale, DelRegCP850
+[L0813]
+OptionDesc=%00000813%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0813, RegCP850, EBD032, Auto850, Config032
+DelReg=DelEBD_Locale, DelRegCP850
+[L0409]
+OptionDesc=%00000409%
+CopyFiles=CP437,CopyDisplayIntl
+DelFiles=CP437_Del
+UpdateInis=CP437_Ini
+AddReg=SysLocale_0409, RegCP437
+DelReg=DelEBD
+[L0809]
+OptionDesc=%00000809%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0809, RegCP850, EBD044, Auto850, Config044
+DelReg=DelEBD_Locale, DelRegCP850
+[L0C09]
+OptionDesc=%00000C09%
+CopyFiles=CP437,CopyDisplayIntl
+DelFiles=CP437_Del
+UpdateInis=CP437_Ini
+AddReg=SysLocale_0C09, RegCP437, Config061
+DelReg=DelEBD
+[L1009]
+OptionDesc=%00001009%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_1009, RegCP850, EBD004, Auto850, Config004
+DelReg=DelEBD_Locale, DelRegCP850
+[L1409]
+OptionDesc=%00001409%
+CopyFiles=CP437,CopyDisplayIntl
+DelFiles=CP437_Del
+UpdateInis=CP437_Ini
+AddReg=SysLocale_1409, RegCP437
+DelReg=DelEBD
+[L1809]
+OptionDesc=%00001809%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_1809, RegCP850, EBD353, Auto850, Config353
+DelReg=DelEBD_Locale, DelRegCP850
+[L040B]
+OptionDesc=%0000040B%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_040B, RegCP850, EBD358, Auto850, Config358
+DelReg=DelEBD_Locale, DelRegCP850
+[L040C]
+OptionDesc=%0000040C%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_040C, RegCP850, EBD033, Auto850, Config033
+DelReg=DelEBD_Locale, DelRegCP850
+[L080C]
+OptionDesc=%0000080C%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_080C, RegCP850, EBD032, Auto850, Config032
+DelReg=DelEBD_Locale, DelRegCP850
+[L0C0C]
+OptionDesc=%00000C0C%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0C0C, RegCP850, EBD002, Auto850, Config002
+DelReg=DelEBD_Locale, DelRegCP850
+[L100C]
+OptionDesc=%0000100C%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_100C, RegCP850, EBD041, Auto850, Config041
+DelReg=DelEBD_Locale, DelRegCP850
+[L040F]
+OptionDesc=%0000040F%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_040F, RegCP850, EBD354, Auto850, Config354
+DelReg=DelEBD_Locale, DelRegCP850
+[L0410]
+OptionDesc=%00000410%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0410, RegCP850, EBD039, Auto850, Config039
+DelReg=DelEBD_Locale, DelRegCP850
+[L0810]
+OptionDesc=%00000810%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0810, RegCP850, EBD041, Auto850, Config041
+DelReg=DelEBD_Locale, DelRegCP850
+[L0407]
+OptionDesc=%00000407%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0407, RegCP850, EBD049, Auto850, Config049
+DelReg=DelEBD_Locale, DelRegCP850
+[L0807]
+OptionDesc=%00000807%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0807, RegCP850, EBD041, Auto850, Config041
+DelReg=DelEBD_Locale, DelRegCP850
+[L0C07]
+OptionDesc=%00000C07%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0C07, RegCP850, EBD043, Auto850, Config043
+DelReg=DelEBD_Locale, DelRegCP850
+[L0436]
+OptionDesc=%00000436%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0436, RegCP850, EBD027, Auto850, Config027
+DelReg=DelEBD_Locale, DelRegCP850
+[L1C09]
+OptionDesc=%00001C09%
+CopyFiles=CP437,CopyDisplayIntl
+DelFiles=CP437_Del
+UpdateInis=CP437_Ini
+AddReg=SysLocale_1C09, RegCP437
+DelReg=DelEBD
+[L140C]
+OptionDesc=%0000140C%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_140C, RegCP850, EBD033, Auto850, Config033
+DelReg=DelEBD_Locale, DelRegCP850
+[L1007]
+OptionDesc=%00001007%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_1007, RegCP850, EBD049, Auto850, Config049
+DelReg=DelEBD_Locale, DelRegCP850
+[L1407]
+OptionDesc=%00001407%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_1407, RegCP850, EBD049, Auto850, Config049
+DelReg=DelEBD_Locale, DelRegCP850
+[L0421]
+OptionDesc=%00000421%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0421, RegCP850, EBD785, Auto850, Config785
+DelReg=DelEBD_Locale, DelRegCP850
+[L100A]
+OptionDesc=%0000100A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_100A, RegCP850, EBD003, Auto850, Config003
+DelReg=DelEBD_Locale, DelRegCP850
+[L140A]
+OptionDesc=%0000140A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_140A, RegCP850, EBD003, Auto850, Config003
+DelReg=DelEBD_Locale, DelRegCP850
+[L180A]
+OptionDesc=%0000180A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_180A, RegCP850, EBD003, Auto850, Config003
+DelReg=DelEBD_Locale, DelRegCP850
+[L1C0A]
+OptionDesc=%00001C0A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_1C0A, RegCP850, EBD003, Auto850, Config003
+DelReg=DelEBD_Locale, DelRegCP850
+[L200A]
+OptionDesc=%0000200A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_200A, RegCP850, EBD058, Auto850, Config058
+DelReg=DelEBD_Locale, DelRegCP850
+[L240A]
+OptionDesc=%0000240A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_240A, RegCP850, EBD057, Auto850, Config057
+DelReg=DelEBD_Locale, DelRegCP850
+[L280A]
+OptionDesc=%0000280A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_280A, RegCP850, EBD003, Auto850, Config003
+DelReg=DelEBD_Locale, DelRegCP850
+[L300A]
+OptionDesc=%0000300A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_300A, RegCP850, EBD593, Auto850, Config593
+DelReg=DelEBD_Locale, DelRegCP850
+[L340A]
+OptionDesc=%0000340A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_340A, RegCP850, EBD056, Auto850, Config056
+DelReg=DelEBD_Locale, DelRegCP850
+[L3C0A]
+OptionDesc=%00003C0A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_3C0A, RegCP850, EBD003, Auto850, Config003
+DelReg=DelEBD_Locale, DelRegCP850
+[L2C0A]
+OptionDesc=%00002C0A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_2C0A, RegCP850, EBD054, Auto850, Config054
+DelReg=DelEBD_Locale, DelRegCP850
+[L380A]
+OptionDesc=%0000380A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+UpdateInis=CP850_Ini
+AddReg=SysLocale_380A, RegCP850, EBD003, Auto850, Config003
+DelReg=DelEBD_Locale, DelRegCP850
+[L2009]
+OptionDesc=%00002009%
+CopyFiles=CP437,CopyDisplayIntl
+DelFiles=CP437_Del
+UpdateInis=CP437_Ini
+AddReg=SysLocale_2009, RegCP437
+DelReg=DelEBD
+[L2409]
+OptionDesc=%00002409%
+CopyFiles=CP437,CopyDisplayIntl
+DelFiles=CP437_Del
+UpdateInis=CP437_Ini
+AddReg=SysLocale_2409, RegCP437
+DelReg=DelEBD
+[L0438]
+OptionDesc=%00000438%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_0438, RegCP850, EBD298, Auto850, Config298
+DelReg=DelEBD_Locale, DelRegCP850
+[L440A]
+OptionDesc=%0000440A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_440A, RegCP850, EBD503, Auto850, Config503
+DelReg=DelEBD_Locale, DelRegCP850
+[L480A]
+OptionDesc=%0000480A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_480A, RegCP850, EBD504, Auto850, Config504
+DelReg=DelEBD_Locale, DelRegCP850
+[L4C0A]
+OptionDesc=%00004C0A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_4C0A, RegCP850, EBD505, Auto850, Config505
+DelReg=DelEBD_Locale, DelRegCP850
+[L500A]
+OptionDesc=%0000500A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_500A, RegCP850, EBD001, Auto850, Config001
+DelReg=DelEBD_Locale, DelRegCP850
+[L400A]
+OptionDesc=%0000400A%
+CopyFiles=CP850, CopyDOSIntl, CopyDat850,CopyDisplayIntl
+DelFiles=CP850_Del
+UpdateInis=CP850_Ini
+AddReg=SysLocale_400A, RegCP850, EBD591, Auto850, Config591
+DelReg=DelEBD_Locale, DelRegCP850
+[L042F]
+OptionDesc=%0000042F%
+CopyFiles=CopyDosIntl,CP866, CopyDat866,CopyDisplayIntl
+UpdateInis=XLAT866, CyrSubs
+AddReg=SysLocale_042F, RegCP866, EBD389, Auto866, Config389
+DelReg=DelEBD_Locale, DelRegCP
+[L0C1A]
+OptionDesc=%00000C1A%
+CopyFiles=CopyDosIntl,CP855, CopyDat855,CopyDisplayIntl
+UpdateInis=XLAT855, CyrSubs
+AddReg=SysLocale_0C1A, RegCP855, EBD381c, Auto855, Config381c
+DelReg=DelEBD_Locale, DelRegCP
+[L041C]
+OptionDesc=%0000041C%
+CopyFiles=CopyDosIntl,CP852, CopyDat852,CopyDisplayIntl
+UpdateInis=XLAT852
+AddReg=SysLocale_041C, RegCP852, EBD355, Auto852, Config355
+DelReg=DelEBD_Locale, DelRegCP
+[L0423]
+OptionDesc=%00000423%
+CopyFiles=CopyDosIntl,CP866, CopyDat866,CopyDisplayIntl
+UpdateInis=XLAT866, CyrSubs
+AddReg=SysLocale_0423, RegCP866, EBD375, Auto866, Config375
+DelReg=DelEBD_Locale, DelRegCP
+[L0402]
+OptionDesc=%00000402%
+CopyFiles=CopyDosIntl,CP855, CopyDat855,CopyDisplayIntl
+UpdateInis=XLAT855, CyrSubs
+AddReg=SysLocale_0402, RegCP855, EBD359, Auto855, Config359
+DelReg=DelEBD_Locale, DelRegCP
+[L041A]
+OptionDesc=%0000041A%
+CopyFiles=CopyDosIntl,CP852, CopyDat852,CopyDisplayIntl
+UpdateInis=XLAT852
+AddReg=SysLocale_041A, RegCP852, EBD385, Auto852, Config385
+DelReg=DelEBD_Locale, DelRegCP
+[L0405]
+OptionDesc=%00000405%
+CopyFiles=CopyDosIntl,CP852, CopyDat852,CopyDisplayIntl
+UpdateInis=XLAT852
+AddReg=SysLocale_0405, RegCP852, EBD042, Auto852, Config042
+DelReg=DelEBD_Locale, DelRegCP
+[L0425]
+OptionDesc=%00000425%
+CopyFiles=CopyDosIntl,CP775, CopyDat775,CopyDisplayIntl
+UpdateInis=XLAT775
+AddReg=SysLocale_0425, RegCP775, EBD372, Auto775, Config372
+DelReg=DelEBD_Locale, DelRegCP
+[L0408]
+OptionDesc=%00000408%
+CopyFiles=CopyDosIntl,CP737, CopyDat737, GrkApps,CopyDisplayIntl
+UpdateInis=XLAT737, GrkSubs
+AddReg=SysLocale_0408, RegCP737, EBD030A, Auto737, Config030A
+DelReg=DelEBD_Locale, DelRegCP
+[L0408C]
+OptionDesc=%00000408C%
+CopyFiles=CopyDosIntl,CP869, CopyDat869, GrkApps,CopyDisplayIntl
+UpdateInis=XLAT869, GrkSubs
+AddReg=SysLocale_0408, RegCP869, EBD030B, Auto869, Config030B
+DelReg=DelEBD_Locale, DelRegCP
+[L0408D]
+OptionDesc=%00000408D%
+CopyFiles=CopyDosIntl,CP869, CopyDat869, GrkApps,CopyDisplayIntl
+UpdateInis=XLAT869, GrkSubs
+AddReg=SysLocale_0408, RegCP869, EBD030B, Auto869, Config030B
+DelReg=DelEBD_Locale, DelRegCP
+[L040E]
+OptionDesc=%0000040E%
+CopyFiles=CopyDosIntl,CP852, CopyDat852,CopyDisplayIntl
+UpdateInis=XLAT852
+AddReg=SysLocale_040E, RegCP852, EBD036, Auto852, Config036
+DelReg=DelEBD_Locale, DelRegCP
+[L0426]
+OptionDesc=%00000426%
+CopyFiles=CopyDosIntl,CP775, CopyDat775,CopyDisplayIntl
+UpdateInis=XLAT775
+AddReg=SysLocale_0426, RegCP775, EBD371, Auto775, Config371
+DelReg=DelEBD_Locale, DelRegCP
+[L0427]
+OptionDesc=%00000427%
+CopyFiles=CopyDosIntl,CP775, CopyDat775,CopyDisplayIntl
+UpdateInis=XLAT775
+AddReg=SysLocale_0427, RegCP775, EBD370, Auto775, Config370
+DelReg=DelEBD_Locale, DelRegCP
+[L0415]
+OptionDesc=%00000415%
+CopyFiles=CopyDosIntl,CP852, CopyDat852,CopyDisplayIntl
+UpdateInis=XLAT852
+AddReg=SysLocale_0415, RegCP852, EBD048, Auto852, Config048
+DelReg=DelEBD_Locale, DelRegCP
+[L0418]
+OptionDesc=%00000418%
+CopyFiles=CopyDosIntl,CP852, CopyDat852,CopyDisplayIntl
+UpdateInis=XLAT852
+AddReg=SysLocale_0418, RegCP852, EBD040, Auto852, Config040
+DelReg=DelEBD_Locale, DelRegCP
+[L0419]
+OptionDesc=%00000419%
+CopyFiles=CopyDosIntl,CP866, CopyDat866,CopyDisplayIntl
+UpdateInis=XLAT866, CyrSubs
+AddReg=SysLocale_0419, RegCP866, EBD007, Auto866, Config007
+DelReg=DelEBD_Locale, DelRegCP
+[L041B]
+OptionDesc=%0000041B%
+CopyFiles=CopyDosIntl,CP852, CopyDat852,CopyDisplayIntl
+UpdateInis=XLAT852
+AddReg=SysLocale_041B, RegCP852, EBD421, Auto852, Config421
+DelReg=DelEBD_Locale, DelRegCP
+[L0424]
+OptionDesc=%00000424%
+CopyFiles=CopyDosIntl,CP852, CopyDat852,CopyDisplayIntl
+UpdateInis=XLAT852
+AddReg=SysLocale_0424, RegCP852, EBD386, Auto852, Config386
+DelReg=DelEBD_Locale, DelRegCP
+[L041F]
+OptionDesc=%0000041F%
+CopyFiles=CopyDosIntl,CP857, CopyDat857,CopyDisplayIntl
+UpdateInis=XLAT857
+AddReg=SysLocale_041F, RegCP857, EBD090, Auto857, Config090
+DelReg=DelEBD_Locale, DelRegCP
+[L0422]
+OptionDesc=%00000422%
+CopyFiles=CopyDosIntl, CP866, CopyDat866,CopyDisplayIntl
+UpdateInis=XLAT866, CyrSubs
+AddReg=SysLocale_0422, RegCP866, EBD380, Auto866, Config380
+DelReg=DelEBD_Locale, DelRegCP
+[XLAT857]
+system.ini,keyboard,,"oemansi.bin=xlat857.bin"
+win.ini,ModuleCompatibility,,"WINWORD=0x0002"
+win.ini,FontSubstitutes,"MS Shell Dlg=MS Sans Serif",,1
+win.ini,FontSubstitutes,,"System,0=System,162"
+win.ini,FontSubstitutes,,"Fixedsys,0=Fixedsys,162"
+win.ini,FontSubstitutes,,"Small Fonts,0=Small Fonts,162"
+win.ini,FontSubstitutes,,"MS Sans Serif,0=MS Sans Serif,162"
+win.ini,FontSubstitutes,,"MS Shell Dlg,162=MS Sans Serif,162"
+win.ini,FontSubstitutes,,"MS Serif,0=MS Serif,162"
+win.ini,FontSubstitutes,,"Arial Tur,162=Arial,162"
+win.ini,FontSubstitutes,,"Arial Tur,0=Arial,162"
+win.ini,FontSubstitutes,,"Courier New Tur,162=Courier New,162"
+win.ini,FontSubstitutes,,"Courier New Tur,0=Courier New,162"
+win.ini,FontSubstitutes,,"Courier,0=Courier New,162"
+win.ini,FontSubstitutes,,"Times New Roman Tur,162=Times New Roman,162"
+win.ini,FontSubstitutes,,"Times New Roman Tur,0=Times New Roman,162"
+win.ini,FontSubstitutes,,"Helvetica,162=Arial,162"
+win.ini,FontSubstitutes,,"Helvetica,0=Arial,162"
+win.ini,FontSubstitutes,,"Times,162=Times New Roman,162"
+win.ini,FontSubstitutes,,"Times,0=Times New Roman,162"
+[XLAT852]
+system.ini,keyboard,,"oemansi.bin=xlat852.bin"
+win.ini,FontSubstitutes,"MS Shell Dlg=MS Sans Serif",,1
+win.ini,FontSubstitutes,,"System,0=System,238"
+win.ini,FontSubstitutes,,"Fixedsys,0=Fixedsys,238"
+win.ini,FontSubstitutes,,"Small Fonts,0=Small Fonts,238"
+win.ini,FontSubstitutes,,"MS Sans Serif,0=MS Sans Serif,238"
+win.ini,FontSubstitutes,,"MS Shell Dlg,238=MS Sans Serif,238"
+win.ini,FontSubstitutes,,"MS Serif,0=MS Serif,238"
+win.ini,FontSubstitutes,,"Arial CE,238=Arial,238"
+win.ini,FontSubstitutes,,"Arial CE,0=Arial,238"
+win.ini,FontSubstitutes,,"Arial Cyr,204=Arial,204"
+win.ini,FontSubstitutes,,"Courier New CE,238=Courier New,238"
+win.ini,FontSubstitutes,,"Courier New CE,0=Courier New,238"
+win.ini,FontSubstitutes,,"Courier,0=Courier New,238"
+win.ini,FontSubstitutes,,"Courier New Cyr,204=Courier New,204"
+win.ini,FontSubstitutes,,"Times New Roman CE,238=Times New Roman,238"
+win.ini,FontSubstitutes,,"Times New Roman CE,0=Times New Roman,238"
+win.ini,FontSubstitutes,,"Times New Roman Cyr,204=Times New Roman,204"
+win.ini,FontSubstitutes,,"Helvetica,238=Arial,238"
+win.ini,FontSubstitutes,,"Helvetica,0=Arial,238"
+win.ini,FontSubstitutes,,"Times,238=Times New Roman,238"
+win.ini,FontSubstitutes,,"Times,0=Times New Roman,238"
+[XLAT775]
+system.ini,keyboard,,"oemansi.bin=xlat775.bin"
+win.ini,FontSubstitutes,"MS Shell Dlg=MS Sans Serif",,1
+win.ini,FontSubstitutes,,"System,0=System,186"
+win.ini,FontSubstitutes,,"Fixedsys,0=Fixedsys,186"
+win.ini,FontSubstitutes,,"Small Fonts,0=Small Fonts,186"
+win.ini,FontSubstitutes,,"MS Sans Serif,0=MS Sans Serif,186"
+win.ini,FontSubstitutes,,"MS Shell Dlg,186=MS Sans Serif,186"
+win.ini,FontSubstitutes,,"MS Serif,0=MS Serif,186"
+win.ini,FontSubstitutes,,"Arial Baltic,186=Arial,186"
+win.ini,FontSubstitutes,,"Arial Baltic,0=Arial,186"
+win.ini,FontSubstitutes,,"Courier New Baltic,186=Courier New,186"
+win.ini,FontSubstitutes,,"Courier New Baltic,0=Courier New,186"
+win.ini,FontSubstitutes,,"Courier,0=Courier New,186"
+win.ini,FontSubstitutes,,"Times New Roman Baltic,186=Times New Roman,186"
+win.ini,FontSubstitutes,,"Times New Roman Baltic,0=Times New Roman,186"
+win.ini,FontSubstitutes,,"Helvetica,186=Arial,186"
+win.ini,FontSubstitutes,,"Helvetica,0=Arial,186"
+win.ini,FontSubstitutes,,"Times,186=Times New Roman,186"
+win.ini,FontSubstitutes,,"Times,0=Times New Roman,186"
+[XLAT866]
+system.ini,keyboard,,"oemansi.bin=xlat866.bin"
+[XLAT855]
+system.ini,keyboard,,"oemansi.bin=xlat855.bin"
+[CyrSubs]
+win.ini,FontSubstitutes,"MS Shell Dlg=MS Sans Serif",,1
+win.ini,FontSubstitutes,,"System,0=System,204"
+win.ini,FontSubstitutes,,"Fixedsys,0=Fixedsys,204"
+win.ini,FontSubstitutes,,"Small Fonts,0=Small Fonts,204"
+win.ini,FontSubstitutes,,"MS Sans Serif,0=MS Sans Serif,204"
+win.ini,FontSubstitutes,,"MS Shell Dlg,204=MS Sans Serif,204"
+win.ini,FontSubstitutes,,"MS Serif,0=MS Serif,204"
+win.ini,FontSubstitutes,,"Arial Cyr,204=Arial,204"
+win.ini,FontSubstitutes,,"Arial Cyr,0=Arial,204"
+win.ini,FontSubstitutes,,"Arial CE,238=Arial,238"
+win.ini,FontSubstitutes,,"Courier New Cyr,204=Courier New,204"
+win.ini,FontSubstitutes,,"Courier New Cyr,0=Courier New,204"
+win.ini,FontSubstitutes,,"Courier,0=Courier New,204"
+win.ini,FontSubstitutes,,"Courier New CE,238=Courier New,238"
+win.ini,FontSubstitutes,,"Times New Roman Cyr,204=Times New Roman,204"
+win.ini,FontSubstitutes,,"Times New Roman Cyr,0=Times New Roman,204"
+win.ini,FontSubstitutes,,"Times New Roman CE,238=Times New Roman,238"
+win.ini,FontSubstitutes,,"Helvetica,204=Arial,204"
+win.ini,FontSubstitutes,,"Helvetica,0=Arial,204"
+win.ini,FontSubstitutes,,"Times,204=Times New Roman,204"
+win.ini,FontSubstitutes,,"Times,0=Times New Roman,204"
+[GrkApps]
+cardfile.exe
+[XLAT869]
+system.ini,keyboard,,"oemansi.bin=xlat869.bin"
+win.ini,ModuleCompatibility,,"MSOFFICE=0x0002"
+[XLAT737]
+system.ini,keyboard,,"oemansi.bin=xlat737.bin"
+win.ini,ModuleCompatibility,,"MSOFFICE=0x0002"
+[GrkSubs]
+win.ini,FontSubstitutes,"MS Shell Dlg=MS Sans Serif",,1
+win.ini,FontSubstitutes,,"System,0=System,161"
+win.ini,FontSubstitutes,,"Fixedsys,0=Fixedsys,161"
+win.ini,FontSubstitutes,,"Small Fonts,0=Small Fonts,161"
+win.ini,FontSubstitutes,,"MS Sans Serif Greek,0=MS Sans Serif,161"
+win.ini,FontSubstitutes,,"MS Shell Dlg,161=MS Sans Serif,161"
+win.ini,FontSubstitutes,,"System Greek,0=System,161"
+win.ini,FontSubstitutes,,"Fixedsys Greek,0=Fixedsys,161"
+win.ini,FontSubstitutes,,"Small Fonts Greek,0=Small Fonts,161"
+win.ini,FontSubstitutes,,"MS Serif Greek,0=MS Serif,161"
+win.ini,FontSubstitutes,,"MS Serif,0=MS Serif,161"
+win.ini,FontSubstitutes,,"MS Sans Serif,0=MS Sans Serif,161"
+win.ini,FontSubstitutes,,"Arial Greek,161=Arial,161"
+win.ini,FontSubstitutes,,"Arial Greek,0=Arial,161"
+win.ini,FontSubstitutes,,"Courier New Greek,161=Courier New,161"
+win.ini,FontSubstitutes,,"Courier New Greek,0=Courier New,161"
+win.ini,FontSubstitutes,,"Courier,0=Courier New,161"
+win.ini,FontSubstitutes,,"Times New Roman Greek,161=Times New Roman,161"
+win.ini,FontSubstitutes,,"Times New Roman Greek,0=Times New Roman,161"
+win.ini,FontSubstitutes,,"Helvetica,161=Arial,161"
+win.ini,FontSubstitutes,,"Helvetica,0=Arial,161"
+win.ini,FontSubstitutes,,"Times,161=Times New Roman,161"
+win.ini,FontSubstitutes,,"Times,0=Times New Roman,161"
+win.ini,windows,"run=langshow.exe,lbut.exe","run="
+win.ini,Extensions,,"crd=cardfile.exe ^.crd
+[CopyDat855]
+charset.dat, 855.dat,,4
+xlat855.bin
+[CopyDat857]
+charset.dat, 857.dat,,4
+xlat857.bin
+[CopyDat852]
+charset.dat, 852.dat,,4
+xlat852.bin
+[CopyDat775]
+charset.dat, 775.dat,,4
+xlat775.bin
+[CopyDat866]
+charset.dat, 866.dat,,4
+xlat866.bin
+[CopyDat869]
+charset.dat, 869.dat,,4
+xlat869.bin
+[CopyDat737]
+charset.dat, 737.dat,,4
+xlat737.bin
+[EBD_CopyFilesEGA2]
+CopyFiles=EBD_DOSIntlEGA2
+[EBD_CopyFilesEGA3]
+CopyFiles=EBD_DOSIntlEGA3
+[EBD_DOSIntlEGA2]
+display.sys,display.ebd,,2
+country.sys,,,2
+ega2.cpi,,,2
+mode.com,,,2
+[EBD_DOSIntlEGA3]
+display.sys,display.ebd,,2
+country.sys,,,2
+ega3.cpi,,,2
+mode.com,,,2
+[EBD_DOSIntlEGA]
+display.sys,display.ebd,,2
+country.sys,,,2
+ega.cpi,,,2
+mode.com,,,2
+[EBD_CopyFilesEGA]
+CopyFiles=EBD_DOSIntlEGA
+[CopyDat850]
+charset.dat, 850.dat,,4
+xlat850.bin
+[EBD_CopyFiles]
+CopyFiles=EBD_DOSIntl
+[EBD_DOSIntl]
+display.sys,display.ebd,,2
+country.sys,,,2
+ega.cpi,,,2
+mode.com,,,2
+[Auto850]
+HKLM, %KEY_Codepage%,%DOSVMCP%,,"850"
+HKLM, %KEY_Codepage%,%DOSCPFN%,,"ega.cpi"
+[Auto855]
+HKLM, %KEY_Codepage%,%DOSVMCP%,,"855"
+HKLM, %KEY_Codepage%,%DOSCPFN%,,"ega3.cpi"
+[Auto866]
+HKLM, %KEY_Codepage%,%DOSVMCP%,,"866"
+HKLM, %KEY_Codepage%,%DOSCPFN%,,"ega3.cpi"
+[Auto737]
+HKLM, %KEY_Codepage%,%DOSVMCP%,,"737"
+HKLM, %KEY_Codepage%,%DOSCPFN%,,"ega2.cpi"
+[Auto869]
+HKLM, %KEY_Codepage%,%DOSVMCP%,,"869"
+HKLM, %KEY_Codepage%,%DOSCPFN%,,"ega2.cpi"
+[Auto852]
+HKLM, %KEY_Codepage%,%DOSVMCP%,,"852"
+HKLM, %KEY_Codepage%,%DOSCPFN%,,"ega.cpi"
+[Auto775]
+HKLM, %KEY_Codepage%,%DOSVMCP%,,"775"
+HKLM, %KEY_Codepage%,%DOSCPFN%,,"ega3.cpi"
+[Auto857]
+HKLM, %KEY_Codepage%,%DOSVMCP%,,"857"
+HKLM, %KEY_Codepage%,%DOSCPFN%,,"ega2.cpi"
+[CP850]
+vga850.fon
+app850.fon
+vgaoem.fon
+vgasys.fon
+vgafix.fon
+sserife.fon
+serife.fon
+coure.fon
+symbole.fon
+smalle.fon
+8514sys.fon
+8514fix.fon
+8514oem.fon
+sseriff.fon
+seriff.fon
+courf.fon
+symbolf.fon
+smallf.fon
+[CP437]
+vgaoem.fon
+vgasys.fon
+vgafix.fon
+sserife.fon
+serife.fon
+coure.fon
+symbole.fon
+smalle.fon
+8514sys.fon
+8514fix.fon
+8514oem.fon
+sseriff.fon
+seriff.fon
+courf.fon
+symbolf.fon
+smallf.fon
+dosapp.fon
+[CP437_Del]
+dosapp.fon
+[CP850_Del]
+app850.fon
+vga850.fon
+[CP850_Ini]
+system.ini,386Enh,,"woafont=app850.fon"
+system.ini,boot,,"oemfonts.fon=vga850.fon"
+system.ini,keyboard,,"oemansi.bin=xlat850.bin"
+win.ini,FontSubstitutes,,"MS Shell Dlg=MS Sans Serif"
+[CP437_Ini]
+system.ini,386Enh,,"woafont=dosapp.fon"
+system.ini,boot,,"oemfonts.fon=vgaoem.fon"
+system.ini,keyboard,,"oemansi.bin="
+win.ini,FontSubstitutes,,"MS Shell Dlg=MS Sans Serif"
+[CP866]
+dosapp.fon, app866.fon,,4
+vgaoem.fon, vga866.fon,,4
+vgasys.fon, vgas1251.fon,,4
+vgafix.fon, vgaf1251.fon,,4
+sserife.fon, ssee1251.fon,,4
+serife.fon, sere1251.fon,,4
+coure.fon, coue1251.fon,,4
+symbole.fon,,,4
+smalle.fon, smae1251.fon,,4
+8514sys.fon, 85s1251.fon,,4
+8514fix.fon, 85f1251.fon,,4
+8514oem.fon, 85866.fon,,4
+sseriff.fon, ssef1251.fon,,4
+seriff.fon, serf1251.fon,,4
+courf.fon, couf1251.fon,,4
+symbolf.fon,,,4
+smallf.fon, smaf1251.fon,,4
+[CP737]
+dosapp.fon, app737.fon,,4
+vgaoem.fon, vga737.fon,,4
+vgasys.fon, vgas1253.fon,,4
+vgafix.fon, vgaf1253.fon,,4
+sserife.fon, ssee1253.fon,,4
+serife.fon, sere1253.fon,,4
+coure.fon, coue1253.fon,,4
+symbole.fon,,,4
+smalle.fon, smae1253.fon,,4
+8514sys.fon, 85s1253.fon,,4
+8514fix.fon, 85f1253.fon,,4
+8514oem.fon, 85737.fon,,4
+sseriff.fon, ssef1253.fon,,4
+seriff.fon, serf1253.fon,,4
+courf.fon, couf1253.fon,,4
+symbolf.fon,,,4
+smallf.fon, smaf1253.fon,,4
+[CP869]
+dosapp.fon, app869.fon,,4
+vgaoem.fon, vga869.fon,,4
+vgasys.fon, vgas1253.fon,,4
+vgafix.fon, vgaf1253.fon,,4
+sserife.fon, ssee1253.fon,,4
+serife.fon, sere1253.fon,,4
+coure.fon, coue1253.fon,,4
+symbole.fon,,,4
+smalle.fon, smae1253.fon,,4
+8514sys.fon, 85s1253.fon,,4
+8514fix.fon, 85f1253.fon,,4
+8514oem.fon, 85869.fon,,4
+sseriff.fon, ssef1253.fon,,4
+seriff.fon, serf1253.fon,,4
+courf.fon, couf1253.fon,,4
+symbolf.fon,,,4
+smallf.fon, smaf1253.fon,,4
+[CP852]
+dosapp.fon, app852.fon,,4
+vgaoem.fon, vga852.fon,,4
+vgasys.fon, vgas1250.fon,,4
+vgafix.fon, vgaf1250.fon,,4
+sserife.fon, ssee1250.fon,,4
+serife.fon, sere1250.fon,,4
+coure.fon, coue1250.fon,,4
+symbole.fon,,,4
+smalle.fon, smae1250.fon,,4
+8514sys.fon, 85s1250.fon,,4
+8514fix.fon, 85f1250.fon,,4
+8514oem.fon, 85852.fon,,4
+sseriff.fon, ssef1250.fon,,4
+seriff.fon, serf1250.fon,,4
+courf.fon, couf1250.fon,,4
+symbolf.fon,,,4
+smallf.fon, smaf1250.fon,,4
+[CP855]
+dosapp.fon, app855.fon,,4
+vgaoem.fon, vga855.fon,,4
+vgasys.fon, vgas1251.fon,,4
+vgafix.fon, vgaf1251.fon,,4
+sserife.fon, ssee1251.fon,,4
+serife.fon, sere1251.fon,,4
+coure.fon, coue1251.fon,,4
+symbole.fon,,,4
+smalle.fon, smae1251.fon,,4
+8514sys.fon, 85s1251.fon,,4
+8514fix.fon, 85f1251.fon,,4
+8514oem.fon, 85855.fon,,4
+sseriff.fon, ssef1251.fon,,4
+seriff.fon, serf1251.fon,,4
+courf.fon, couf1251.fon,,4
+symbolf.fon,,,4
+smallf.fon, smaf1251.fon,,4
+[CP857]
+dosapp.fon, app857.fon,,4
+vgaoem.fon, vga857.fon,,4
+vgasys.fon, vgas1254.fon,,4
+vgafix.fon, vgaf1254.fon,,4
+sserife.fon, ssee1254.fon,,4
+serife.fon, sere1254.fon,,4
+coure.fon, coue1254.fon,,4
+symbole.fon,,,4
+smalle.fon, smae1254.fon,,4
+8514sys.fon, 85s1254.fon,,4
+8514fix.fon, 85f1254.fon,,4
+8514oem.fon, 85857.fon,,4
+sseriff.fon, ssef1254.fon,,4
+seriff.fon, serf1254.fon,,4
+courf.fon, couf1254.fon,,4
+symbolf.fon,,,4
+smallf.fon, smaf1254.fon,,4
+[CP775]
+dosapp.fon, app775.fon,,4
+vgaoem.fon, vga775.fon,,4
+vgasys.fon, vgas1257.fon,,4
+vgafix.fon, vgaf1257.fon,,4
+sserife.fon, ssee1257.fon,,4
+serife.fon, sere1257.fon,,4
+symbole.fon,,,4
+smalle.fon, smae1257.fon,,4
+8514sys.fon, 85s1257.fon,,4
+8514fix.fon, 85f1257.fon,,4
+8514oem.fon, 85775.fon,,4
+sseriff.fon, ssef1257.fon,,4
+seriff.fon, serf1257.fon,,4
+symbolf.fon,,,4
+smallf.fon, smaf1257.fon,,4
+coure.fon, coue1257.fon,,4
+courf.fon, couf1257.fon,,4 
+[EBD593]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=593,850,country.sys"
+[Config593]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"593"
+[EBD057]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=057,850,country.sys"
+[Config057]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"057"
+[EBD054]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=054,850,country.sys"
+[Config054]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"054"
+[EBD056]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=056,850,country.sys"
+[Config056]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"056"
+[EBD058]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=058,850,country.sys"
+[Config058]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"058"
+[EBD043]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=043,850,country.sys"
+[Config043]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"043"
+[EBD044]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=044,850,country.sys"
+[Config044]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"044"
+[EBD353]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=353,850,country.sys"
+[Config353]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"353"
+[EBD033]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=033,850,country.sys"
+[Config033]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"033"
+[EBD049]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=049,850,country.sys"
+[Config049]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"049"
+[EBD034]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=034,850,country.sys"
+[Config034]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"034"
+[EBD039]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=039,850,country.sys"
+[Config039]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"039"
+[EBD046]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=046,850,country.sys"
+[Config046]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"046"
+[EBD061]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=061,850,country.sys"
+[Config061]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"061"
+[EBD064]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=064,850,country.sys"
+[Config064]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"064"
+[EBD045]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=045,850,country.sys"
+[Config045]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"045"
+[EBD041]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=041,850,country.sys"
+[Config041]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"041"
+[EBD047]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=047,850,country.sys"
+[Config047]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"047"
+[EBD031]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=031,850,country.sys"
+[Config031]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"031"
+[EBD032]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=032,850,country.sys"
+[Config032]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"032"
+[EBD785]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=785,850,country.sys"
+[Config785]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"785"
+[EBD027]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=027,850,country.sys"
+[Config027]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"027"
+[EBD358]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=358,850,country.sys"
+[Config358]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"358"
+[EBD002]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=002,850,country.sys"
+[Config002]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"002"
+[EBD004]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=004,850,country.sys"
+[Config004]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"004"
+[EBD351]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=351,850,country.sys"
+[Config351]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"351"
+[EBD003]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=003,850,country.sys"
+[Config003]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"003"
+[EBD052]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=052,850,country.sys"
+[Config052]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"052"
+[EBD055]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=055,850,country.sys"
+[Config055]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"055"
+[EBD354]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=354,850,country.sys"
+[Config354]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"354"
+[EBD298]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=298,850,country.sys"
+[Config298]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"298"
+[EBD389]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=389,866,country.sys"
+[Config389]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"389"
+[EBD038]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=038,852,country.sys"
+[Config038]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"038"
+[EBD042]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=042,852,country.sys"
+[Config042]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"042"
+[EBD042]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=042,852,country.sys"
+[Config036]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"036"
+[EBD042]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=042,852,country.sys"
+[Config048]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"048"
+[EBD355]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=355,852,country.sys"
+[Config355]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"355"
+[EBD359]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=359,855,country.sys"
+[Config359]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"359"
+[EBD384]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=384,852,country.sys"
+[Config384]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"384"
+[EBD007]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=007,866,country.sys"
+[Config007]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"007"
+[EBD042]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=042,852,country.sys"
+[Config042]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"042"
+[EBD030A]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=030,737,country.sys"
+[Config030A]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"030"
+[EBD030B]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=030,869,country.sys"
+[Config030B]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"030"
+[EBD036]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=036,852,country.sys"
+[Config036]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"036"
+[EBD048]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=048,852,country.sys"
+[Config048]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"048"
+[EBD040]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=040,852,country.sys"
+[Config040]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"040"
+[EBD421]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=421,852,country.sys"
+[Config421]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"421"
+[EBD386]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=386,852,country.sys"
+[Config386]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"386"
+[EBD090]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=090,857,country.sys"
+[Config090]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"090"
+[EBD381l]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=381,850,country.sys"
+[Config381l]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"381"
+[EBD381c]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=381,855,country.sys"
+[Config381c]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"381"
+[EBD375]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=375,866,country.sys"
+[Config375]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"375"
+[EBD380]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=380,866,country.sys"
+[Config380]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"380"
+[EBD372]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=372,775,country.sys"
+[Config372]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"372"
+[EBD371]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=371,775,country.sys"
+[Config371]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"371"
+[EBD370]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=370,775,country.sys"
+[Config370]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"370"
+[EBD385]
+HKLM, %KEY_EBD%\%EBDCS%,1,,"country=385,852,country.sys"
+[Config385]
+HKLM, %KEY_Codepage%,%DOSCFN%,,"country.sys"
+HKLM, %KEY_Codepage%,%DOSCC%,,"385"
+[RegCP850]
+HKLM, %KEY_Codepage%,ACP,,"1252"
+HKLM, %KEY_Codepage%,OEMCP,,"850"
+HKLM, Config\0001\Display\Settings,oemfonts.fon,,"vga850.fon"
+HKLM,%KEY_FontSize%\96\System,vga850.fon,,oemfonts.fon
+HKLM,%KEY_FontSize%\96\System,vgafix.fon,,fixedfon.fon
+HKLM,%KEY_FontSize%\96\System,vgasys.fon,,fonts.fon
+HKLM, %KEY_EBD%\%EBDCS%,2,,"device=display.sys con=(ega,,1)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,1,,"mode.com con cp prepare=((850) ega.cpi)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,2,,"mode.com con cp select=850"
+HKLM, %KEY_EBD%\EBDFilesLocale,locale.inf,,EBD_CopyFiles
+[RegCP855]
+HKLM, %KEY_NLS%\Codepage,ACP,,"1251"
+HKLM, %KEY_NLS%\Codepage,OEMCP,,"855"
+HKLM, %KEY_Codepage%,1251,,cp_1251.nls
+HKLM, %KEY_Codepage%,855,,cp_855.nls
+HKLM, %KEY_Codepage%,20866,,cp_20866.nls
+HKLM, %KEY_Codepage%,28595,,cp_28595.nls
+HKCU, %Key_QV%\1.00,CurrentFontCharSet,1,cc
+HKCU, %Key_QV%\1.00,CurrentFontName,,Fixedsys
+HKLM,%KEY_FontSize%\96\System,vgaoem.fon,,oemfonts.fon
+HKLM,%KEY_FontSize%\96\System,vgafix.fon,,fixedfon.fon
+HKLM,%KEY_FontSize%\96\System,vgasys.fon,,fonts.fon
+HKLM, %KEY_EBD%\%EBDCS%,2,,"device=display.sys con=(ega,,1)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,1,,"mode.com con cp prepare=((855) ega3.cpi)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,2,,"mode.com con cp select=855"
+HKLM, %KEY_EBD%\EBDFilesLocale,locale.inf,,EBD_CopyFilesEGA3
+HKLM,%KEY_Optional%\Cyrillic,Installed
+HKLM,%KEY_Optional%\Cyrillic,INF
+HKLM,%KEY_Optional%\Cyrillic,Section
+HKLM,%KEY_Optional%\Cyrillic
+[RegCP866]
+HKLM, %KEY_NLS%\Codepage,ACP,,"1251"
+HKLM, %KEY_NLS%\Codepage,OEMCP,,"866"
+HKLM, %KEY_Codepage%,1251,,cp_1251.nls
+HKLM, %KEY_Codepage%,866,,cp_866.nls
+HKLM, %KEY_Codepage%,20866,,cp_20866.nls
+HKLM, %KEY_Codepage%,28595,,cp_28595.nls
+HKCU, %Key_QV%\1.00,CurrentFontCharSet,1,cc
+HKCU, %Key_QV%\1.00,CurrentFontName,,Fixedsys
+HKLM,%KEY_FontSize%\96\System,vgaoem.fon,,oemfonts.fon
+HKLM,%KEY_FontSize%\96\System,vgafix.fon,,fixedfon.fon
+HKLM,%KEY_FontSize%\96\System,vgasys.fon,,fonts.fon
+HKLM, %KEY_EBD%\%EBDCS%,2,,"device=display.sys con=(ega,,1)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,1,,"mode.com con cp prepare=((866) ega3.cpi)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,2,,"mode.com con cp select=866"
+HKLM, %KEY_EBD%\EBDFilesLocale,locale.inf,,EBD_CopyFilesEGA3
+HKLM,%KEY_Optional%\Cyrillic,Installed
+HKLM,%KEY_Optional%\Cyrillic,INF
+HKLM,%KEY_Optional%\Cyrillic,Section
+HKLM,%KEY_Optional%\Cyrillic
+[RegCP737]
+HKLM, %KEY_NLS%\Codepage,ACP,,"1253"
+HKLM, %KEY_NLS%\Codepage,OEMCP,,"737"
+HKLM, %KEY_Codepage%,1253,,cp_1253.nls
+HKLM, %KEY_Codepage%,737,,cp_737.nls
+HKLM, %KEY_Codepage%,28597,,cp_28597.nls
+HKLM,"%KEY_AppPatches%\MSOFFICE\ff0601024cc5ef000407b0e70200\2",Change,1,01,07,4e,cc,01,ee,a1
+HKCU, %Key_QV%\1.00,CurrentFontCharSet,1,a1
+HKCU, %Key_QV%\1.00,CurrentFontName,,Fixedsys
+HKLM,%KEY_FontSize%\96\System,vgaoem.fon,,oemfonts.fon
+HKLM,%KEY_FontSize%\96\System,vgafix.fon,,fixedfon.fon
+HKLM,%KEY_FontSize%\96\System,vgasys.fon,,fonts.fon
+HKLM, %KEY_EBD%\%EBDCS%,2,,"device=display.sys con=(ega,,1)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,1,,"mode.com con cp prepare=((737) ega2.cpi)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,2,,"mode.com con cp select=737"
+HKLM, %KEY_EBD%\EBDFilesLocale,locale.inf,,EBD_CopyFilesEGA2
+HKLM,%KEY_Optional%\Greek,Installed
+HKLM,%KEY_Optional%\Greek,INF
+HKLM,%KEY_Optional%\Greek,Section
+HKLM,%KEY_Optional%\Greek
+[RegCP869]
+HKLM, %KEY_NLS%\Codepage,ACP,,"1253"
+HKLM, %KEY_NLS%\Codepage,OEMCP,,"869"
+HKLM, %KEY_Codepage%,1253,,cp_1253.nls
+HKLM, %KEY_Codepage%,869,,cp_869.nls
+HKLM, %KEY_Codepage%,28597,,cp_28597.nls
+HKLM,"%KEY_AppPatches%\MSOFFICE\ff0601024cc5ef000407b0e70200\2",Change,1,01,07,4e,cc,01,ee,a1
+HKCU, %Key_QV%\1.00,CurrentFontCharSet,1,a1
+HKCU, %Key_QV%\1.00,CurrentFontName,,Fixedsys
+HKLM,%KEY_FontSize%\96\System,vgaoem.fon,,oemfonts.fon
+HKLM,%KEY_FontSize%\96\System,vgafix.fon,,fixedfon.fon
+HKLM,%KEY_FontSize%\96\System,vgasys.fon,,fonts.fon
+HKLM, %KEY_EBD%\%EBDCS%,2,,"device=display.sys con=(ega,,1)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,1,,"mode.com con cp prepare=((869) ega2.cpi)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,2,,"mode.com con cp select=869"
+HKLM, %KEY_EBD%\EBDFilesLocale,locale.inf,,EBD_CopyFilesEGA2
+HKLM,%KEY_Optional%\Greek,Installed
+HKLM,%KEY_Optional%\Greek,INF
+HKLM,%KEY_Optional%\Greek,Section
+HKLM,%KEY_Optional%\Greek
+[RegCP852]
+HKLM, %KEY_NLS%\Codepage,ACP,,"1250"
+HKLM, %KEY_NLS%\Codepage,OEMCP,,"852"
+HKLM, %KEY_Codepage%,1250,,cp_1250.nls
+HKLM, %KEY_Codepage%,852,,cp_852.nls
+HKLM, %KEY_Codepage%,28592,,cp_28592.nls
+HKCU, %Key_QV%\1.00,CurrentFontCharSet,1,ee
+HKCU, %Key_QV%\1.00,CurrentFontName,,Fixedsys
+HKLM,%KEY_FontSize%\96\System,vgaoem.fon,,oemfonts.fon
+HKLM,%KEY_FontSize%\96\System,vgafix.fon,,fixedfon.fon
+HKLM,%KEY_FontSize%\96\System,vgasys.fon,,fonts.fon
+HKLM, %KEY_EBD%\%EBDCS%,2,,"device=display.sys con=(ega,,1)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,1,,"mode.com con cp prepare=((852) ega.cpi)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,2,,"mode.com con cp select=852"
+HKLM, %KEY_EBD%\EBDFilesLocale,locale.inf,,EBD_CopyFilesEGA
+HKLM,%KEY_Optional%\CE,Installed
+HKLM,%KEY_Optional%\CE,INF
+HKLM,%KEY_Optional%\CE,Section
+HKLM,%KEY_Optional%\CE
+[RegCP775]
+HKLM, %KEY_NLS%\Codepage,ACP,,"1257"
+HKLM, %KEY_NLS%\Codepage,OEMCP,,"775"
+HKLM, %KEY_Codepage%,1257,,cp_1257.nls
+HKLM, %KEY_Codepage%,775,,cp_775.nls
+HKCU, %Key_QV%\1.00,CurrentFontCharSet,1,ba
+HKCU, %Key_QV%\1.00,CurrentFontName,,Fixedsys
+HKLM,%KEY_FontSize%\96\System,vgaoem.fon,,oemfonts.fon
+HKLM,%KEY_FontSize%\96\System,vgafix.fon,,fixedfon.fon
+HKLM,%KEY_FontSize%\96\System,vgasys.fon,,fonts.fon
+HKLM, %KEY_EBD%\%EBDCS%,2,,"device=display.sys con=(ega,,1)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,1,,"mode.com con cp prepare=((775) ega3.cpi)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,2,,"mode.com con cp select=775"
+HKLM, %KEY_EBD%\EBDFilesLocale,locale.inf,,EBD_CopyFilesEGA3
+HKLM,%KEY_Optional%\Baltic,Installed
+HKLM,%KEY_Optional%\Baltic,INF
+HKLM,%KEY_Optional%\Baltic,Section
+HKLM,%KEY_Optional%\Baltic
+[RegCP857]
+HKLM, %KEY_NLS%\Codepage,ACP,,"1254"
+HKLM, %KEY_NLS%\Codepage,OEMCP,,"857"
+HKLM, %KEY_Codepage%,1254,,cp_1254.nls
+HKLM, %KEY_Codepage%,857,,cp_857.nls
+HKCU, %Key_QV%\1.00,CurrentFontCharSet,1,a2
+HKCU, %Key_QV%\1.00,CurrentFontName,,Fixedsys
+HKLM,%KEY_FontSize%\96\System,vgaoem.fon,,oemfonts.fon
+HKLM,%KEY_FontSize%\96\System,vgafix.fon,,fixedfon.fon
+HKLM,%KEY_FontSize%\96\System,vgasys.fon,,fonts.fon
+HKLM, %KEY_EBD%\%EBDCS%,2,,"device=display.sys con=(ega,,1)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,1,,"mode.com con cp prepare=((857) ega2.cpi)"
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale,2,,"mode.com con cp select=857"
+HKLM, %KEY_EBD%\EBDFilesLocale,locale.inf,,EBD_CopyFilesEGA2
+HKLM,"%KEY_AppPatches%\WINWORD\ff070202a8036b3800040700263500\3a",Change,1,01,09,22,42,02,74,68,90,90
+HKLM,%KEY_Optional%\Turkish,Installed
+HKLM,%KEY_Optional%\Turkish,INF
+HKLM,%KEY_Optional%\Turkish,Section
+HKLM,%KEY_Optional%\Turkish
+[DelRegCP850]
+HKLM,%KEY_FontSize%\96\System
+[RegCP437]
+HKLM, %KEY_Codepage%,ACP,,"1252"
+HKLM, %KEY_Codepage%,OEMCP,,"437"
+[DelEBD]
+HKLM, %KEY_EBD%
+[DelEBD_Locale]
+HKLM, %KEY_EBD%\EBDAutoexecBatLocale
+HKLM, %KEY_EBD%\%EBDCS%
+HKLM, %KEY_EBD%\EBDFilesBatLocale
+[SysLocale_042D]
+HKCU, "%KEY_Ctrl%",Locale,,0000042D
+HKLM, %KEY_Locale%,,,0000042D
+[SysLocale_0403]
+HKCU, "%KEY_Ctrl%",Locale,,00000403
+HKLM, %KEY_Locale%,,,00000403
+[SysLocale_0406]
+HKCU, "%KEY_Ctrl%",Locale,,00000406
+HKLM, %KEY_Locale%,,,00000406
+[SysLocale_0413]
+HKCU, "%KEY_Ctrl%",Locale,,00000413
+HKLM, %KEY_Locale%,,,00000413
+[SysLocale_0813]
+HKCU, "%KEY_Ctrl%",Locale,,00000813
+HKLM, %KEY_Locale%,,,00000813
+[SysLocale_0409]
+HKCU, "%KEY_Ctrl%",Locale,,00000409
+HKLM, %KEY_Locale%,,,00000409
+[SysLocale_0809]
+HKCU, "%KEY_Ctrl%",Locale,,00000809
+HKLM, %KEY_Locale%,,,00000809
+[SysLocale_0C09]
+HKCU, "%KEY_Ctrl%",Locale,,00000C09
+HKLM, %KEY_Locale%,,,00000C09
+[SysLocale_1009]
+HKCU, "%KEY_Ctrl%",Locale,,00001009
+HKLM, %KEY_Locale%,,,00001009
+[SysLocale_1409]
+HKCU, "%KEY_Ctrl%",Locale,,00001409
+HKLM, %KEY_Locale%,,,00001409
+[SysLocale_1809]
+HKCU, "%KEY_Ctrl%",Locale,,00001809
+HKLM, %KEY_Locale%,,,00001809
+[SysLocale_040B]
+HKCU, "%KEY_Ctrl%",Locale,,0000040B
+HKLM, %KEY_Locale%,,,0000040B
+[SysLocale_040C]
+HKCU, "%KEY_Ctrl%",Locale,,0000040C
+HKLM, %KEY_Locale%,,,0000040C
+[SysLocale_080C]
+HKCU, "%KEY_Ctrl%",Locale,,0000080C
+HKLM, %KEY_Locale%,,,0000080C
+[SysLocale_0C0C]
+HKCU, "%KEY_Ctrl%",Locale,,00000C0C
+HKLM, %KEY_Locale%,,,00000C0C
+[SysLocale_100C]
+HKCU, "%KEY_Ctrl%",Locale,,0000100C
+HKLM, %KEY_Locale%,,,0000100C
+[SysLocale_0407]
+HKCU, "%KEY_Ctrl%",Locale,,00000407
+HKLM, %KEY_Locale%,,,00000407
+[SysLocale_0807]
+HKCU, "%KEY_Ctrl%",Locale,,00000807
+HKLM, %KEY_Locale%,,,00000807
+[SysLocale_0C07]
+HKCU, "%KEY_Ctrl%",Locale,,00000C07
+HKLM, %KEY_Locale%,,,00000C07
+[SysLocale_040F]
+HKCU, "%KEY_Ctrl%",Locale,,0000040F
+HKLM, %KEY_Locale%,,,0000040F
+[SysLocale_0421]
+HKCU, "%KEY_Ctrl%",Locale,,00000421
+HKLM, %KEY_Locale%,,,00000421
+[SysLocale_0410]
+HKCU, "%KEY_Ctrl%",Locale,,00000410
+HKLM, %KEY_Locale%,,,00000410
+[SysLocale_0810]
+HKCU, "%KEY_Ctrl%",Locale,,00000810
+HKLM, %KEY_Locale%,,,00000810
+[SysLocale_0414]
+HKCU, "%KEY_Ctrl%",Locale,,00000414
+HKLM, %KEY_Locale%,,,00000414
+[SysLocale_0814]
+HKCU, "%KEY_Ctrl%",Locale,,00000814
+HKLM, %KEY_Locale%,,,00000814
+[SysLocale_0416]
+HKCU, "%KEY_Ctrl%",Locale,,00000416
+HKLM, %KEY_Locale%,,,00000416
+[SysLocale_0816]
+HKCU, "%KEY_Ctrl%",Locale,,00000816
+HKLM, %KEY_Locale%,,,00000816
+[SysLocale_040A]
+HKCU, "%KEY_Ctrl%",Locale,,0000040A
+HKLM, %KEY_Locale%,,,0000040A
+[SysLocale_080A]
+HKCU, "%KEY_Ctrl%",Locale,,0000080A
+HKLM, %KEY_Locale%,,,0000080A
+[SysLocale_0C0A]
+HKCU, "%KEY_Ctrl%",Locale,,00000C0A
+HKLM, %KEY_Locale%,,,00000C0A
+[SysLocale_041D]
+HKCU, "%KEY_Ctrl%",Locale,,0000041D
+HKLM, %KEY_Locale%,,,0000041D
+[SysLocale_0436]
+HKCU, "%KEY_Ctrl%",Locale,,00000436
+HKLM, %KEY_Locale%,,,00000436
+[SysLocale_1C09]
+HKCU, "%KEY_Ctrl%",Locale,,00001C09
+HKLM, %KEY_Locale%,,,00001C09
+[SysLocale_140C]
+HKCU, "%KEY_Ctrl%",Locale,,0000140C
+HKLM, %KEY_Locale%,,,0000140C
+[SysLocale_1007]
+HKCU, "%KEY_Ctrl%",Locale,,00001007
+HKLM, %KEY_Locale%,,,00001007
+[SysLocale_1407]
+HKCU, "%KEY_Ctrl%",Locale,,00001407
+HKLM, %KEY_Locale%,,,00001407
+[SysLocale_100A]
+HKCU, "%KEY_Ctrl%",Locale,,0000100A
+HKLM, %KEY_Locale%,,,0000100A
+[SysLocale_140A]
+HKCU, "%KEY_Ctrl%",Locale,,0000140A
+HKLM, %KEY_Locale%,,,0000140A
+[SysLocale_180A]
+HKCU, "%KEY_Ctrl%",Locale,,0000180A
+HKLM, %KEY_Locale%,,,0000180A
+[SysLocale_1C0A]
+HKCU, "%KEY_Ctrl%",Locale,,00001C0A
+HKLM, %KEY_Locale%,,,00001C0A
+[SysLocale_200A]
+HKCU, "%KEY_Ctrl%",Locale,,0000200A
+HKLM, %KEY_Locale%,,,0000200A
+[SysLocale_240A]
+HKCU, "%KEY_Ctrl%",Locale,,0000240A
+HKLM, %KEY_Locale%,,,0000240A
+[SysLocale_280A]
+HKCU, "%KEY_Ctrl%",Locale,,0000280A
+HKLM, %KEY_Locale%,,,0000280A
+[SysLocale_300A]
+HKCU, "%KEY_Ctrl%",Locale,,0000300A
+HKLM, %KEY_Locale%,,,0000300A
+[SysLocale_340A]
+HKCU, "%KEY_Ctrl%",Locale,,0000340A
+HKLM, %KEY_Locale%,,,0000340A
+[SysLocale_3C0A]
+HKCU, "%KEY_Ctrl%",Locale,,00003C0A
+HKLM, %KEY_Locale%,,,00003C0A
+[SysLocale_2C0A]
+HKCU, "%KEY_Ctrl%",Locale,,00002C0A
+HKLM, %KEY_Locale%,,,00002C0A
+[SysLocale_380A]
+HKCU, "%KEY_Ctrl%",Locale,,0000380A
+HKLM, %KEY_Locale%,,,0000380A
+[SysLocale_2009]
+HKCU, "%KEY_Ctrl%",Locale,,00002009
+HKLM, %KEY_Locale%,,,00002009
+[SysLocale_2409]
+HKCU, "%KEY_Ctrl%",Locale,,00002409
+HKLM, %KEY_Locale%,,,00002409
+[SysLocale_440A]
+HKCU, "%KEY_Ctrl%",Locale,,0000440A
+HKLM, %KEY_Locale%,,,0000440A
+[SysLocale_480A]
+HKCU, "%KEY_Ctrl%",Locale,,0000480A
+HKLM, %KEY_Locale%,,,0000480A
+[SysLocale_4C0A]
+HKCU, "%KEY_Ctrl%",Locale,,00004C0A
+HKLM, %KEY_Locale%,,,00004C0A
+[SysLocale_500A]
+HKCU, "%KEY_Ctrl%",Locale,,0000500A
+HKLM, %KEY_Locale%,,,0000500A
+[SysLocale_400A]
+HKCU, "%KEY_Ctrl%",Locale,,0000400A
+HKLM, %KEY_Locale%,,,00000400A
+[SysLocale_0438]
+HKCU, "%KEY_Ctrl%",Locale,,00000438
+HKLM, %KEY_Locale%,,,00000438
+[SysLocale_0C1A]
+HKCU, "%KEY_Ctrl%",Locale,,00000C1A
+HKLM, %KEY_Locale%,,,00000C1A
+[SysLocale_041C]
+HKCU, "%KEY_Ctrl%",Locale,,0000041C
+HKLM, %KEY_Locale%,,,0000041C
+[SysLocale_0423]
+HKCU, "%KEY_Ctrl%",Locale,,00000423
+HKLM, %KEY_Locale%,,,00000423
+[SysLocale_0402]
+HKCU, "%KEY_Ctrl%",Locale,,00000402
+HKLM, %KEY_Locale%,,,00000402
+[SysLocale_041A]
+HKCU, "%KEY_Ctrl%",Locale,,0000041A
+HKLM, %KEY_Locale%,,,0000041A
+[SysLocale_0405]
+HKCU, "%KEY_Ctrl%",Locale,,00000405
+HKLM, %KEY_Locale%,,,00000405
+[SysLocale_0425]
+HKCU, "%KEY_Ctrl%",Locale,,00000425
+HKLM, %KEY_Locale%,,,00000425
+[SysLocale_0408]
+HKCU, "%KEY_Ctrl%",Locale,,00000408
+HKLM, %KEY_Locale%,,,00000408
+[SysLocale_040E]
+HKCU, "%KEY_Ctrl%",Locale,,0000040E
+HKLM, %KEY_Locale%,,,0000040E
+[SysLocale_0426]
+HKCU, "%KEY_Ctrl%",Locale,,00000426
+HKLM, %KEY_Locale%,,,00000426
+[SysLocale_0427]
+HKCU, "%KEY_Ctrl%",Locale,,00000427
+HKLM, %KEY_Locale%,,,00000427
+[SysLocale_0415]
+HKCU, "%KEY_Ctrl%",Locale,,00000415
+HKLM, %KEY_Locale%,,,00000415
+[SysLocale_0418]
+HKCU, "%KEY_Ctrl%",Locale,,00000418
+HKLM, %KEY_Locale%,,,00000418
+[SysLocale_0419]
+HKCU, "%KEY_Ctrl%",Locale,,00000419
+HKLM, %KEY_Locale%,,,00000419
+[SysLocale_042F]
+HKCU, "%KEY_Ctrl%",Locale,,0000042F
+HKLM, %KEY_Locale%,,,0000042F
+[SysLocale_041B]
+HKCU, "%KEY_Ctrl%",Locale,,0000041B
+HKLM, %KEY_Locale%,,,0000041B
+[SysLocale_0424]
+HKCU, "%KEY_Ctrl%",Locale,,00000424
+HKLM, %KEY_Locale%,,,00000424
+[SysLocale_041F]
+HKCU, "%KEY_Ctrl%",Locale,,0000041F
+HKLM, %KEY_Locale%,,,0000041F
+[SysLocale_0422]
+HKCU, "%KEY_Ctrl%",Locale,,00000422
+HKLM, %KEY_Locale%,,,00000422
+[Strings]
+KEY_AppPatches  = "SYSTEM\CurrentControlSet\Control\SessionManager\AppPatches"
+KEY_Optional="SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_Ctrl="Control Panel\International"
+KEY_FontSize="software\Microsoft\windows\currentversion\fontsize"
+KEY_Locale="system\currentcontrolset\control\Nls\Locale"
+KEY_NLS="system\currentcontrolset\control\Nls"
+KEY_EBD="Software\Microsoft\Windows\CurrentVersion\setup\EBD"
+KEY_Codepage="system\currentcontrolset\control\Nls\Codepage"
+Key_QV="SOFTWARE\SCC\QuickViewer"
+EBDCS="EBDConfigSysLocale"
+DOSVMCP="DOSCP"
+DOSCC="OEMCC"
+DOSCFN="COUNTRYFNAME"
+DOSCPFN="CODEPAGEFNAME"
+Msft    = "Microsoft"
+LOCALE="Regional Settings"
+Default_Locale="L0409"
+Resource_Locale="00000409"
+00000436="Afrikaans"
+0000042D="Basque"
+00000403="Catalan"
+00000406="Danish"
+00000413="Dutch"
+00000813="Dutch (Belgian)"
+00000409="English"
+00000809="English (British)"
+00000C09="English (Australian)"
+00001009="English (Canadian)"
+00001409="English (New Zealand)"
+00001809="English (Ireland)"
+00001C09="English (South Africa)"
+0000040B="Finnish"
+0000040C="French"
+0000080C="French (Belgian)"
+00000C0C="French (Canadian)"
+0000100C="French (Swiss)"
+0000140C="French (Luxembourg)"
+00000407="German"
+00000807="German (Swiss)"
+00000C07="German (Austrian)"
+00001007="German (Luxembourg)"
+00001407="German (Liechtenstein)"
+0000040F="Icelandic"
+00000421="Indonesian"
+00000410="Italian"
+00000810="Italian (Swiss)"
+00000414="Norwegian"
+00000814="Norwegian (Nynorsk)"
+00000416="Portuguese (Brazilian)"
+00000816="Portuguese"
+0000040A="Spanish (Traditional Sort)"
+0000080A="Spanish (Mexico)"
+00000C0A="Spanish (Modern Sort)"
+0000041D="Swedish"
+00000438="Faeroese"
+0000100A="Spanish (Guatemala)"
+0000140A="Spanish (Costa Rica)"
+0000180A="Spanish (Panama)"
+00001C0A="Spanish (Dominican Republic)"
+0000200A="Spanish (Venezuela)"
+0000240A="Spanish (Colombia)"
+0000280A="Spanish (Peru)"
+0000300A="Spanish (Ecuador)"
+0000340A="Spanish (Chile)"
+00003C0A="Spanish (Paraguay)"
+00002C0A="Spanish (Argentina)"
+0000380A="Spanish (Uruguay)"
+00002009="English (Jamaica)"
+00002409="English (Caribbean)"
+0000440A="Spanish (El Salvador)"
+0000480A="Spanish (Honduras)"
+00004C0A="Spanish (Nicaragua)"
+0000500A="Spanish (Puerto Rico)"
+0000400A="Spanish (Bolivia)"
+0000041C="Albanian"
+00000423="Belarusian"
+00000402="Bulgarian"
+0000041A="Croatian"
+00000405="Czech"
+00000425="Estonian"
+00000408="Greek [MS-DOS CodePage 737]"
+00000408B="Greek [MS-DOS CodePage 737 (437-G)]"
+00000408C="Greek [MS-DOS CodePage 869]"
+00000408D="Greek [MS-DOS CodePage 869 (851)]"
+0000040E="Hungarian"
+00000426="Latvian"
+00000427="Lithuanian"
+0000042F="Macedonian (FYROM)"
+00000415="Polish"
+00000418="Romanian"
+00000419="Russian"
+0000041B="Slovak"
+00000424="Slovenian"
+0000041F="Turkish"
+00000422="Ukrainian"
+00000C1A="Serbian"

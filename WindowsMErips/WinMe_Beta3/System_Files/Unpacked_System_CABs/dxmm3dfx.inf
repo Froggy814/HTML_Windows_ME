@@ -1,0 +1,49 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Media
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider=%MS%
+DriverVer=03/29/2000
+[DestinationDirs]
+DefaultDestDir  =11		
+Driver.Copy     =11
+[Manufacturer]
+%3Dfx%   =Mfg.3Dfx
+%Canopus%=Mfg.Canopus
+%Diamond%=Mfg.Diamond
+%Orchid% =Mfg.Orchid
+[Mfg.3Dfx]
+%PCI\VEN_121A&DEV_0001.DeviceDesc%=3Dfx, PCI\VEN_121A&DEV_0001 
+[Mfg.Canopus]
+%Pure3D%=3Dfx,,PCI\VEN_121A&DEV_0001 
+[Mfg.Diamond]
+%DiamondMonster3D%=3Dfx,,PCI\VEN_121A&DEV_0001 
+[Mfg.Orchid]
+%Righteous3D%=3Dfx,,PCI\VEN_121A&DEV_0001 
+[3Dfx]
+CopyFiles=3Dfx.Copy,
+AddReg=3Dfx.AddReg
+DelReg=3Dfx.DelReg
+DriverVer=03/29/2000
+[3Dfx.Copy]
+mm3dfx.vxd,,,12
+mm3dfx.drv,,,12
+mm3dfx16.dll,,,12
+mm3dfx32.dll,,,12
+[3Dfx.AddReg]
+HKLM,"hardware\DirectDrawDrivers\3a0cfd01-9320-11cf-ac-a1-00-a0-24-13-c2-e2",
+HKLM,"hardware\DirectDrawDrivers\3a0cfd01-9320-11cf-ac-a1-00-a0-24-13-c2-e2","Description",,"3Dfx Interactive DirectX Driver"
+HKLM,"hardware\DirectDrawDrivers\3a0cfd01-9320-11cf-ac-a1-00-a0-24-13-c2-e2","DriverName",,"mm3dfx"
+[3Dfx.DelReg]
+HKLM,"hardware\DirectDrawDrivers\ABA52F41-F744-11cf-B4-52-00-00-1D-1B-41-26",
+[Strings]
+MS="Microsoft"
+3Dfx="3Dfx Interactive, Inc."
+Canopus="Canopus"
+Diamond="Diamond Multimedia"
+Orchid="Orchid"
+PCI\VEN_121A&DEV_0001.DeviceDesc="3Dfx Voodoo" 
+Pure3D="Canopus Pure 3D (3Dfx)"
+DiamondMonster3D="Diamond Monster 3D (3Dfx)"
+Righteous3D="Orchid Righteous 3D (3Dfx)"

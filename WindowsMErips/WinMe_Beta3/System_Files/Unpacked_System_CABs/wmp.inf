@@ -1,0 +1,177 @@
+[Version]
+Signature="$Chicago$"
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+[BaseWinOptions]
+InstallWMP7
+[InstallWMP7]
+CopyFiles   =V7Copy.INF, V7Copy.Help, V7Copy.System, V7Copy.WinDir, V7Copy.Core
+DelReg      =V7Reg.Reset
+AddReg      =V7Reg.Core, WMPUninstKey, V7Reg.Univ, WMPDelay.Actions, AddReg.Uninst
+[DefaultInstall]
+RequiredEngine=Setupapi
+SmartReboot =A
+CopyFiles   =V7Copy.INF, V7Copy.Help, V7Copy.System, V7Copy.WinDir, V7Copy.Core
+DelReg      =V7Reg.Reset
+AddReg      =V7Reg.Core, WMPUninstKey, V7Reg.Univ, WMPDelay.Actions, AddReg.Uninst
+[AddReg.Uninst]
+[WMP.Destination]
+61468=ProgramFilesDir,5
+[DestinationDirs]
+V7Copy.Core   = 30800
+V7Copy.Core.Rmv =30800
+V7Copy.System = 11
+V7Copy.System.Rmv = 11
+V7Copy.WinDir = 25
+V7Copy.INF  =17
+V7Copy.Help =18 
+[ProgramFilesDir]
+HKLM,"Software\Microsoft\Windows\CurrentVersion","ProgramFilesDir","","%24%\%PROGRAMFILES%"
+[WMPDirectory]
+HKLM,"%KEY_WMP%","Installation DirectoryLFN","","%49001%\%MP2_FOLDER%"
+[WMPDelay.Actions]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP7_Install_1",, "%11%\regsvr32 /s %11%\wmpcore.dll"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP7_Install_2",, "%11%\regsvr32 /s %11%\wmpui.dll"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP7_Install_3",, "%11%\regsvr32 /s %11%\wmp.ocx"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP7_Install_4",, "%11%\regsvr32 /s %11%\drmclien.dll"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP7_Install_5",, "%11%\regsvr32 /s %11%\drmstor.dll"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP7_Install_6",, "%11%\regsvr32 /s %11%\asfsipc.dll"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP7_Install_7",, "%11%\regsvr32 /s %11%\drmv2clt.dll"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP7_Install_8",, "%11%\regsvr32 /s %11%\blackbox.dll"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP7_Install_10",, """"%17%\unregmp2.exe""" /Shortcuts /RegExts"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP7_Install_11",, "%11%\regsvr32 /s %11%\wmpcd.dll"
+[WMPPrompt.UninstallComplete]
+Prompt="%PROMPT_UNINSTALL_COMPLETE%"
+[WMPPrompt.ConfirmUninstall]
+Title="%TITLE_UNINSTALL%"
+ButtonType=YESNO
+Prompt="%CONFIRM_UNINSTALL%"
+[HelperUtility.RunPreEverything]
+unregmp2.exe /PreInstall
+[HelperUtility.Install]
+"""%17%\unregmp2.exe""" /Shortcuts /RegExts
+[Run.FileTypeHelper]
+"""%17%\unregmp2.exe""" /Shortcuts /RegExts
+[V7Reg.Univ]
+HKLM,%KEY_DXMEDIA%,".Prog",,"""%30801%\wmplayer.exe"""
+HKLM,%KEY_DXMEDIA%,"OCX.ocx",,"""%30801%\wmplayer.exe"""
+HKLM,"%KEY_FILETYPEDB%","Player.Path",, "%30801%\wmplayer.exe"
+HKLM,"%KEY_FILETYPEDB%","Player.Name",, "wmplayer.exe"
+HKLM,"%KEY_FILETYPEDB%","CLSID",,"{CD3AFA70-B84F-48f0-9393-7EDC34128127}"
+HKLM,"Software\Microsoft\Multimedia\WMPlayer","Text.OpenVerb",,"%OPENTEXT%"
+HKLM,"Software\Microsoft\Multimedia\WMPlayer","Text.PlayVerb",,"%PLAYTEXT%"
+HKLM,"Software\Microsoft\Multimedia\WMPlayer","Player.Path",, "%30801%\wmplayer.exe"
+HKLM,"Software\Microsoft\Multimedia\WMPlayer","Player.Name",, "wmplayer.exe"
+HKLM,"Software\Microsoft\Multimedia\WMPlayer","Shell.Open",," /Open ""%L"""
+HKLM,"Software\Microsoft\Multimedia\WMPlayer","Shell.Play",," /Play ""%L"""
+HKLM,"Software\Microsoft\Multimedia\WMPlayer","StandardVerb",,"play"
+HKLM,"Software\Microsoft\Multimedia\WMPlayer","CLSID",,"{CD3AFA70-B84F-48f0-9393-7EDC34128127}"
+[V7Reg.Univ.Rmv]
+[V7Reg.Reset]
+HKLM,"%KEY_WMP%\Setup","IEGroupShortcut"
+HKLM,"%KEY_WMP%\Setup","DesktopShortcut"
+HKLM,"%KEY_WMP%\Setup","FavoritesURLs"
+HKLM,"%KEY_WMP%\Setup","RedistPackage"
+HKLM, "%KEY_WMP%\PlayerUpgrade","UpgradeURL"
+HKLM, "%KEY_WMP%\PlayerUpgrade","UpgradeTimeStamp"
+HKLM, "%KEY_WMP%\PlayerUpgrade","UpgradeVersion"
+HKLM,%KEY_OPTIONAL%\MPlay
+HKLM,"%KEY_WMP%\Control\Advanced Options\Streaming Media (NetShow)"
+HKLM,"%KEY_WMP%\Control\Advanced Options\Windows Media"
+[V7Reg.Core]
+HKLM,"%KEY_WMP%","IEInstall",,"no"
+HKLM, "%KEY_WMP%","SkinsDir",,"%30801%\Skins"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\wmplayer.exe",,,"%30801%\wmplayer.exe"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\wmplayer.exe","Path",0,"%30801%"
+HKLM, "%KEY_WMP%\PlayerUpgrade", "EnableAutoUpgrade",2, "no"
+HKLM,"%KEY_WMP%\Player\Extensions\Types","8",,"%TYPE_CDA%"
+HKLM,"%KEY_WMP%\Player\Extensions\Descriptions","8",,"%FILE_CDA% (%TYPE_CDA%)"
+HKLM, "%KEY_WMP%", "MediaTodayURL",, "http://wmcprioris/mediaguide?WMPFriendly=true"
+HKLM, "%KEY_WMP%", "RadioURL",, "http://wmcbuild1/radio/player/radio_player.asp?WMPFriendly=true"
+HKLM, "%KEY_WMP%", "GalleryURL",, "http://winmedia_srv/gallery/gallery.htm"
+[V7Reg.Rmv]
+HKLM, "Software\Microsoft\Windows\CurrentVersion\App Paths\wmplayer.exe"
+HKLM, "Software\Microsoft\Windows\CurrentVersion\Uninstall\WMP7"
+[WMPUninstKey] 
+[V7OCX.UnRegister]
+"%11%\wmp.ocx"
+"%11%\wmpui.dll"
+"%11%\wmpcore.dll"
+"%11%\wmpcd.dll"
+[V7OCX.Register]
+"%11%\wmpui.dll"
+"%11%\wmp.ocx"
+"%11%\wmpcore.dll"
+"%11%\wmpcd.dll"
+[V7Copy.Core]
+wmplayer.exe,,,97
+setup_wm.exe,,,97
+dlimport.exe,,,97
+[V7Copy.WinDir]
+wmsysprf.prx
+[V7Copy.System]
+wmpui.dll,,,97
+wmp.ocx,,,97
+wmploc.dll,,,97
+wmpcore.dll,,,97
+wmpcd.dll,,,97
+wmerrenu.dll
+[V7Copy.Help]
+wmplayer.chm
+plyr_err.chm
+[V7Copy.INF]
+wmp.inf,,,97
+unregmp2.exe,,,97
+[Strings]
+KEY_DXMEDIA="Software\Microsoft\Multimedia\DirectXMedia"
+KEY_NETSHOW =  "Software\Microsoft\NetShow\Player"
+KEY_FILETYPEDB = "Software\Microsoft\Multimedia\MPlayer2"
+KEY_WMP = "SOFTWARE\Microsoft\MediaPlayer"
+KEY_ACTIVESETUP = "SOFTWARE\Microsoft\Active Setup\Installed Components"
+DSHOW_GUID = "{22d6f312-b0f6-11d0-94ab-0080c74c7e95}"
+MPLAYER2_MIMETYPE = "video/x-ms-asf"
+THIS_INF_NAME = "wmp.inf"
+MPLAYER2_INSTALLNAME= "MPlayer2"
+NEW_INSTALLNAME= "Microsoft Windows Media Player"
+TYPE_AUDIO ="*.wav;*.snd;*.au;*.aif;*.aifc;*.aiff;*.wma;*.mp3"
+TYPE_MIDI ="*.mid;*.rmi;*.midi"
+TYPE_MPEG ="*.mpeg;*.mpg;*.m1v;*.mp2;*.mpa;*.mpe"
+TYPE_NETSHOW ="*.asf;*.wm;*.wma;*.wmv"
+TYPE_PLAYLIST = "*.asx;*.wax;*.m3u;*.wvx"
+TYPE_QT ="*.mov;*.qt"
+TYPE_VIDEO ="*.avi;*.wmv"
+TYPE_CDA = "*.cda"
+MP2_FOLDER = "Windows Media Player"
+LANGUAGE="EN"
+FILE_AUDIO ="Audio file"
+FILE_MIDI ="MIDI file"
+FILE_MPEG ="Movie File (MPEG)"
+FILE_MP3 ="MP3 file"
+FILE_M3U="M3U file"
+FILE_NETSHOW ="Windows Media file"
+FILE_QT ="QuickTime file"
+FILE_VIDEO ="Video file"
+FILE_PLAYLIST = "Media playlist"
+FILE_CDA = "CD Audio Track"
+DESCRIPTION_AIFF = "AIFF Format Sound"
+DESCRIPTION_AU = "AU Format Sound"
+DESCRIPTION_VIDEO = "Video Clip"
+DESCRIPTION_AUDIO = "Sound Clip"
+DESCRIPTION_MOVIE = "Movie Clip"
+DESCRIPTION_MIDI = "MIDI Sequence"
+DESCRIPTION_WAVE = "Wave Sound"
+DESCRIPTION_IVF = "Indeo Video File"
+ADVOPT_WM="Streaming Media (Windows Media)"
+MPLAYER2_HELPSHORTCUT_DISPLAYNAME = "NetShow Player Help"
+MPLAYER2_PLAYERSHORTCUT_DISPLAYNAME = "NetShow Player"
+NETSHOW2_PROGRAMFOLDER="Microsoft NetShow"
+NS_IE_PROGRAMFOLDER="Internet Explorer"
+PROGRAMFILES = "Program Files"
+PROMPT_UNINSTALL_COMPLETE = "Microsoft Windows Media Player uninstall is now complete."
+TITLE_UNINSTALL="Microsoft Windows Media Player Uninstall"
+OPENTEXT="&Open"
+PLAYTEXT="&Play"
+CONFIRM_UNINSTALL="Are you sure you wish to uninstall the Microsoft Windows Media Player?"
+DISKNAME="Microsoft Windows Media Player Install"
+CABNAME="mswmp.cab"
+LOCALIZATION_DLL_NAME="wmerrenu.dll"

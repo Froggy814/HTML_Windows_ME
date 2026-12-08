@@ -1,0 +1,177 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Signature="$CHICAGO$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider=%Msft%
+DriverVer=03/29/2000
+[ControlFlags]
+ExcludeFromSelect=*
+[DestinationDirs]
+DefaultDestDir=11                               
+SCSI.Scan.CopySys32Files=10,system32\drivers    
+USB.Scan.CopySys32Files=10,system32\drivers     
+EXP636.Color=23                                 
+GT9500.Color=23                                 
+GT8500.Color=23                                 
+GT5500.Color=23                                 
+GT5000.Color=23                                 
+Screen.Files=10,TWAIN\CALIBRAT                  
+[Manufacturer]
+%Mfg%=Models
+[Models]
+%EXP636.DeviceDesc%   = SCSI.EXP636,EPSON___Expression636___1
+%GT-9500.DeviceDesc%  = SCSI.GT9500,EPSON___SCANNER_GT-9500_1
+%GT-8500.DeviceDesc%  = SCSI.GT8500,EPSON___SCANNER_GT-8500_1
+%GT-5000.DeviceDesc%  = SCSI.GT5000,EPSON___SCANNER_GT-5000_1
+%GT-5500.DeviceDesc%  = SCSI.GT5500,EPSON___SCANNER_GT-5500_1
+[SCSI.EXP636]
+Include=sti.inf
+Needs=STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x0001
+Capabilities=0
+DeviceData=EXP636.DeviceData
+AddReg=NbScanner.AddReg,SCSI.Driver.AddReg,SCSI.IF.AddReg
+CopyFiles=ESCAN.Files,EXP636.Color,ESCAN.NbUSD.Files,SCSI.Scan.CopySys32Files
+ICMProfiles=GT9500R.ICM,GT9500T.ICM
+DriverVer=03/29/2000
+[EXP636.DeviceData]
+TwainDS=%TwainDS_EXP636%
+Model=%EXP800.DeviceDesc%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[SCSI.GT9500]
+Include=sti.inf
+Needs=STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x0001
+Capabilities=0
+DeviceData=GT9500.DeviceData
+AddReg=NbScanner.AddReg,SCSI.Driver.AddReg,SCSI.IF.AddReg
+CopyFiles=ESCAN.Files,GT9500.Color,ESCAN.NbUSD.Files,SCSI.Scan.CopySys32Files
+ICMProfiles=GT9500R.ICM,GT9500T.ICM
+DriverVer=03/29/2000
+[GT9500.DeviceData]
+TwainDS=%TwainDS_GT_9500%
+Model=%GT-9500.DeviceDesc%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[SCSI.GT8500]
+Include=sti.inf
+Needs=STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x0001
+Capabilities=0
+DeviceData=GT8500.DeviceData
+AddReg=NbScanner.AddReg,SCSI.Driver.AddReg,SCSI.IF.AddReg
+CopyFiles=ESCAN.Files,GT8500.Color,ESCAN.NbUSD.Files,SCSI.Scan.CopySys32Files
+ICMProfiles=GT8500R.ICM,GT8500T.ICM
+DriverVer=03/29/2000
+[GT8500.DeviceData]
+TwainDS=%TwainDS_GT_8500%
+Model=%GT-8500.DeviceDesc%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[SCSI.GT5500]
+Include=sti.inf
+Needs=STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x0001
+Capabilities=0
+DeviceData=GT5500.DeviceData
+AddReg=NbScanner.AddReg,SCSI.Driver.AddReg,SCSI.IF.AddReg
+CopyFiles=ESCAN.Files,GT5500.Color,ESCAN.NbUSD.Files,SCSI.Scan.CopySys32Files
+ICMProfiles=GT5500R.ICM
+DriverVer=03/29/2000
+[GT5500.DeviceData]
+TwainDS=%TwainDS_GT_5500%
+Model=%GT-5500.DeviceDesc%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[SCSI.GT5000]
+Include=sti.inf
+Needs=STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x0001
+Capabilities=0
+DeviceData=GT5000.DeviceData
+AddReg=NbScanner.AddReg,SCSI.Driver.AddReg,SCSI.IF.AddReg
+CopyFiles=ESCAN.Files,GT5000.Color,ESCAN.NbUSD.Files,SCSI.Scan.CopySys32Files
+ICMProfiles=GT5000R.ICM
+DriverVer=03/29/2000
+[GT5000.DeviceData]
+TwainDS=%TwainDS_GT_5000%
+Model=%GT-5000.DeviceDesc%
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[Scanner.AddReg]
+HKR,,DevLoader,,*NTKERN
+HKR,,USDClass,,"{4E470040-B4E9-11D0-8BC4-00AA0059897B}"
+HKCR,CLSID\{4E470040-B4E9-11D0-8BC4-00AA0059897B},,,"EPSON USD"
+HKCR,CLSID\{4E470040-B4E9-11D0-8BC4-00AA0059897B}\InProcServer32,,,%11%\essiscsi.dll
+HKCR,CLSID\{4E470040-B4E9-11D0-8BC4-00AA0059897B}\InProcServer32,ThreadingModel,,"Both"
+HKLM,System\CurrentControlSet\Services\Class\EpsonScanner,NoUseClass,,1
+[NbScanner.AddReg]
+HKR,,DevLoader,,*NTKERN
+HKR,,USDClass,,"{257D37E0-DAC9-11d1-9ED2-006008938C1E}"
+HKCR,CLSID\{257D37E0-DAC9-11d1-9ED2-006008938C1E},,,"EPSON NB USD"
+HKCR,CLSID\{257D37E0-DAC9-11d1-9ED2-006008938C1E}\InProcServer32,,,%11%\essiscnb.dll
+HKCR,CLSID\{257D37E0-DAC9-11d1-9ED2-006008938C1E}\InProcServer32,ThreadingModel,,"Both"
+HKLM,System\CurrentControlSet\Services\Class\EpsonScanner,NoUseClass,,1
+[SCSI.Driver.AddReg]
+HKR,,NTMPDriver,,"scsimap.sys,scsiscan.sys"
+[SCSI.IF.AddReg]
+HKR,,HardwareConfig,1,2
+[USB.Driver.AddReg]
+HKR,,NTMPDriver,,"usbscan.sys"
+[USB.IF.AddReg]
+HKR,,HardwareConfig,1,4
+[SCSI.Scan.CopySys32Files]
+[USB.Scan.CopySys32Files]
+[ESCAN.NbUSD.Files]
+essiscnb.dll,,,32
+[ESCAN.USD.Files]
+essiscsi.dll,,,32
+[ESCAN.Files]
+[EXP636.Color]
+gt9500r.icm
+gt9500t.icm
+[GT9500.Color]
+gt9500r.icm
+gt9500t.icm
+[GT8500.Color]
+gt8500r.icm
+gt8500t.icm
+[GT5500.Color]
+gt5500r.icm
+[GT5000.Color]
+gt5000r.icm
+[Screen.Files]
+[Strings]
+Msft="Microsoft"
+Mfg="EPSON"
+GT-7000.DeviceDesc  = "EPSON GT-7000"
+GT-9500.DeviceDesc  = "EPSON GT-9500"
+GT-8500.DeviceDesc  = "EPSON GT-8500"
+GT-5500.DeviceDesc  = "EPSON GT-5500"
+GT-5000.DeviceDesc  = "EPSON GT-5000"
+PER636.DeviceDesc   = "EPSON Perfection 636"
+EXP636.DeviceDesc   = "EPSON Expression 636"
+TwainDS_GT_7000  = "WIA-EPSON GT-7000"
+TwainDS_GT_9500  = "WIA-EPSON GT-9500"
+TwainDS_GT_8500  = "WIA-EPSON GT-8500"
+TwainDS_GT_5500  = "WIA-EPSON GT-5500"
+TwainDS_GT_5000  = "WIA-EPSON GT-5000"
+TwainDS_PER636   = "WIA-EPSON Perfection 636"
+TwainDS_EXP636   = "WIA-EPSON Expression 636"

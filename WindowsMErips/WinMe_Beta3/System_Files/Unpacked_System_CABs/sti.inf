@@ -1,0 +1,228 @@
+[Version]
+Signature="$CHICAGO$"
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+SetupClass=BASE
+Provider=%Msft%
+DriverVer=03/29/2000
+[BaseWinOptions]
+StillImageSetup
+[StillImageSetup]
+CopyFiles=StillImage.Sys.Files, StillImage.Inf.Files,StillImage.TWAIN,STI.Usb.CopySys32Files,STI.SCSI.CopySys32Files,TwainCopyFiles,STI.SBP2.CopySys32Files
+DelFiles=StillImage.Inf.DelFiles, StillImage.Sys.DelFiles,StillImage.TWAIN.DelFiles
+AddReg=StillImage.AddReg
+DelReg=StillImage.DelReg
+UpdateInis=StillImage.Ini.Change
+[DestinationDirs]
+StillImage.Sys.Files    =11     
+StillImage.Inf.Files    =17     
+StillImage.Sys.DelFiles =11     
+StillImage.Inf.DelFiles =17     
+STI.Scsi.CopySys32Files     =10,system32\drivers
+STI.Usb.CopySys32Files      =10,system32\drivers
+STI.Serial.CopySys32Files   =10,system32\drivers
+STI.SBP2.CopySys32Files     =10,system32\drivers
+STI.PTPUSB.CopyFiles            = 11
+StillImage.TWAIN            =10,TWAIN_32
+StillImage.TWAIN.DelFiles   =10,TWAIN_32
+PageScan_USB.TWAIN.DelFiles =10,TWAIN_32\LOGISCAN   
+TwainCopyFiles          = 25            
+Twain.Inf.Del           = 17            
+[StillImage.Sys.Files]
+sti_ci.dll
+sti_ci32.dll
+sti.dll
+stimon.exe
+wiadrvud.dll
+wiaservc.dll
+wiascr.dll
+wiascr.tlb
+wiashext.dll
+wiadefui.dll
+wiastatd.dll
+wiadss.dll
+camocx.dll
+wiaacmgr.exe
+ssmypics.scr
+wiavusd.dll
+wiasf.ax
+[StillImage.Inf.Files]
+kodak.inf
+hpscanms.inf
+sti.inf
+kdk2x0.inf
+stillcam.inf
+ircamera.inf
+wiafbdrv.inf
+fscam.inf
+msmwscan.inf
+umaxusd.inf
+umaxcam.inf
+eswia.inf
+[StillImage.TWAIN]
+wiatwain.ds
+[TwainCopyFiles]        
+twain.dll,,,32          
+twain_32.dll,,,32
+twunk_16.exe
+twunk_32.exe
+[StillImage.Inf.DelFiles]
+[StillImage.Sys.DelFiles]
+vhpscand.vxd,,,1
+sticpl.cpl,,,1
+[StillImage.TWAIN.DelFiles]
+[PageScan_USB.TWAIN.DelFiles]
+[StillImage.Ini.Change]
+[StillImage.AddReg]
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\HP______C5110A__________3,HardwareID,,"HP______C5110A__________3"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\HP______C2520A__________3,HardwareID,,"HP______C2520A__________3"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\HP______C1130A__________3,HardwareID,,"HP______C1130A__________3"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\HP______C2570A__________3,HardwareID,,"HP______C2570A__________3"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\HP______C2500A__________3,HardwareID,,"HP______C2500A__________3"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\HP______C1790A__________3,HardwareID,,"HP______C1790A__________3"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\HP______C1750A__________3,HardwareID,,"HP______C1750A__________3"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\HP______C5190A__________3,HardwareID,,"HP______C5190A__________3"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\HP______C6270A__________3,HardwareID,,"HP______C6270A__________3"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\HP______C7670A__________3,HardwareID,,"HP______C7670A__________3"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_Vid_03f0&Pid_0101,HardwareID,,"USB\Vid_03f0&Pid_0101"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_Vid_03f0&Pid_0201,HardwareID,,"USB\Vid_03f0&Pid_0201"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_Vid_03f0&Pid_0401,HardwareID,,"USB\Vid_03f0&Pid_0401"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_Vid_03f0&Pid_0601,HardwareID,,"USB\Vid_03f0&Pid_0601"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_040A&PID_0100,HardwareID,,"USB\VID_040A&PID_0100"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_040A&PID_0110,HardwareID,,"USB\VID_040A&PID_0110"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_040A&PID_0111,HardwareID,,"USB\VID_040A&PID_0111"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_040A&PID_0112,HardwareID,,"USB\VID_040A&PID_0112"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_040A&PID_0120,HardwareID,,"USB\VID_040A&PID_0120"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_040A&PID_0130,HardwareID,,"USB\VID_040A&PID_0130"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_040A&PID_0131,HardwareID,,"USB\VID_040A&PID_0131"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_040A&PID_0140,HardwareID,,"USB\VID_040A&PID_0140"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_040A&PID_0200,HardwareID,,"USB\VID_040A&PID_0200"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_040A&PID_0121,HardwareID,,"USB\VID_040A&PID_0121"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_0585&PID_0001,HardwareID,,"USB\VID_0585&PID_0001"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_0585&PID_0002,HardwareID,,"USB\VID_0585&PID_0002"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_0585&PID_0003,HardwareID,,"USB\VID_0585&PID_0003"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_0585&PID_0004,HardwareID,,"USB\VID_0585&PID_0004"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_0585&PID_0005,HardwareID,,"USB\VID_0585&PID_0005"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_0585&PID_0006,HardwareID,,"USB\VID_0585&PID_0006"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_0585&PID_0007,HardwareID,,"USB\VID_0585&PID_0007"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_0585&PID_0008,HardwareID,,"USB\VID_0585&PID_0008"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_0585&PID_0009,HardwareID,,"USB\VID_0585&PID_0009"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_0585&PID_000a,HardwareID,,"USB\VID_0585&PID_000a"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_0585&PID_000b,HardwareID,,"USB\VID_0585&PID_000b"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_0585&PID_000c,HardwareID,,"USB\VID_0585&PID_000c"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_0585&PID_000d,HardwareID,,"USB\VID_0585&PID_000d"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_0585&PID_000e,HardwareID,,"USB\VID_0585&PID_000e"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\USB_VID_0585&PID_000f,HardwareID,,"USB\VID_0585&PID_000f"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\UMAX____ASTRA_600S______V,HardwareID,,"UMAX____ASTRA_600S______V"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\UMAX____ASTRA_610S______V,HardwareID,,"UMAX____ASTRA_610S______V"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\UMAX____ASTRA_1200S_____V,HardwareID,,"UMAX____ASTRA_1200S_____V"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\UMAX____ASTRA_1220S_____V,HardwareID,,"UMAX____ASTRA_1220S_____V"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\UMAX____ASTRA_2400S_____V,HardwareID,,"UMAX____ASTRA_2400S_____V"
+HKLM,System\CurrentControlSet\Control\StillImage\ForceUpgrade\UMAX____ASTRA_2200______V,HardwareID,,"UMAX____ASTRA_2200______V"
+[StillImage.DelReg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\explorer\MyComputer\NameSpace\{a84c0510-b187-11d0-8ae7-00c04fd28d85}"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\explorer\MyComputer\NameSpace\{2bbbb600-3f0a-11d1-8aeb-00c04fd28d85}"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\explorer\MyComputer\NameSpace\{2bbbb605-3f0a-11d1-8aeb-00c04fd28d85}"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\explorer\MyComputer\NameSpace\{2bbbb650-3f0a-11d1-8aeb-00c04fd28d85}"
+[ClassInstall]
+Addreg=StillImageClassReg
+ClassOrder=CLASS_ORDER_HID
+[StillImageClassReg]
+HKR,,,,%ClassName%
+HKR,,Installer,,sti_ci.dll
+HKR,,Icon,,0
+HKLM,System\CurrentControlSet\Control\StillImage\Logging\STICLI,,,%STICLI%
+HKLM,System\CurrentControlSet\Control\StillImage\Logging\STICLI,Level,,4
+HKLM,System\CurrentControlSet\Control\StillImage\Logging\STIMON,,,%STISVC%
+HKLM,System\CurrentControlSet\Control\StillImage\Logging\STIMON,Level,,4
+HKCR,CLSID\{B323F8E0-2E68-11D0-90EA-00AA0060F86C},,,"StillImage"
+HKCR,CLSID\{B323F8E0-2E68-11D0-90EA-00AA0060F86C}\InProcServer32,,,%11%\sti.dll
+HKCR,CLSID\{B323F8E0-2E68-11D0-90EA-00AA0060F86C}\InProcServer32,ThreadingModel,,"Both"
+HKLM,"SYSTEM\CurrentControlSet\Control\StillImage\Events\Connected",GUID,,{A28BBADE-64B6-11D2-A231-00C04FA31809}
+HKLM,"SYSTEM\CurrentControlSet\Control\StillImage\Events\Connected",LaunchApplications,,*
+HKLM,"SYSTEM\CurrentControlSet\Control\StillImage\Events\Disconnected",GUID,,{143E4E83-6497-11D2-A231-00C04FA31809}
+HKLM,"SYSTEM\CurrentControlSet\Control\StillImage\Events\Disconnected",LaunchApplications,,*
+HKLM,"SYSTEM\CurrentControlSet\Control\StillImage\Events\ScanButton",GUID,,{A6C5A715-8C6E-11D2-977A-0000F87A926F}
+HKLM,"SYSTEM\CurrentControlSet\Control\StillImage\Events\ScanButton",LaunchApplications,,*
+HKLM,%KEY_RENAME%\Sys,,,%11%
+HKLM,%KEY_RENAME%\Sys,ssmypics.scr,,"%MY_PICS_SCRNSAVE%.scr"
+HKLM,%RunOnce%,"wiashext.dll",, "%11%\regsvr32.exe /s %11%\wiashext.dll"
+HKLM,%RunOnce%,"camocx.dll",,   "%11%\regsvr32.exe /s %11%\camocx.dll"
+HKLM,%RunOnce%,"wiascr.dll",,   "%11%\regsvr32.exe /s %11%\wiascr.dll"
+HKLM,%RunOnce%,"wiaservc.dll",, "%11%\regsvr32.exe /s %11%\wiaservc.dll"
+HKLM,%RunOnce%,"sti.dll",,      "%11%\regsvr32.exe /s %11%\sti.dll"
+HKLM,%RunOnce%,"wiadefui.dll",, "%11%\regsvr32.exe /s %11%\wiadefui.dll"
+HKLM,%RunOnce%,"wiavusd.dll",,  "%11%\regsvr32.exe /s %11%\wiavusd.dll"
+HKLM,%RunOnce%,"wiasf.ax",,     "%11%\regsvr32.exe /s %11%\wiasf.ax"
+HKLM,%RunOnce%,"wiaacmgr.exe",, "%11%\wiaacmgr.exe /RegServer"
+HKLM,%RunOnce%,"MigrateSti",,"rundll32.exe  %11%\sti.dll,MigrateRegisteredSTIAppsForWIAEvents %%l"
+[STI.SCSISection]
+Addreg=STI.Scsi.AddReg
+[STI.Scsi.CopySys32Files]
+scsiscan.sys
+scsimap.sys
+[STI.Scsi.AddReg]
+HKR,,DevLoader,,*NTKERN
+HKR,,NTMPDriver,,"scsimap.sys,scsiscan.sys"
+[STI.USBSection]
+Addreg=STI.Usb.AddReg
+[STI.Usb.CopySys32Files]
+usbscan.sys
+[STI.Usb.AddReg]
+HKR,,DevLoader,,*NTKERN
+HKR,,NTMPDriver,,"usbscan.sys"
+[STI.SerialSection]
+Addreg=STI.Serial.AddReg
+CopyFiles=STI.Serial.CopySys32Files
+[STI.Serial.CopySys32Files]
+[STI.Serial.AddReg]
+[STI.PTPUSBSection]
+Addreg=STI.PTPUSB.AddReg,STI.Usb.AddReg
+CopyFiles=STI.PTPUSB.CopyFiles,STI.Usb.CopySys32Files
+DeviceData=STI.PTPUSBDeviceData
+SubClass=StillImage
+DeviceType=2
+Capabilities=0x35
+UninstallSection=
+Events=STI.PTPUSBDeviceEvents
+[STI.PTPUSB.CopyFiles]
+ptpusd.dll
+ptpusb.dll
+[STI.PTPUSB.AddReg]
+HKR,,HardwareConfig,1,4
+HKR,,USDClass,,"{B5EE90B0-D5C5-11D2-82D5-00C04F8EC183}"
+HKCR,CLSID\{B5EE90B0-D5C5-11D2-82D5-00C04F8EC183},,,"PIMA15740 Cameras WIA USD"
+HKCR,CLSID\{B5EE90B0-D5C5-11D2-82D5-00C04F8EC183}\InProcServer32,,,%11%\ptpusd.dll
+HKCR,CLSID\{B5EE90B0-D5C5-11D2-82D5-00C04F8EC183}\InProcServer32,ThreadingModel,,"Both"
+HKCR,CLSID\{65aab96d-71b5-44d1-ab9e-488f730e7870},,,"PIMA15740 USB Transport"
+HKCR,CLSID\{65aab96d-71b5-44d1-ab9e-488f730e7870}\InProcServer32,,,%11%\ptpusb.dll
+HKCR,CLSID\{65aab96d-71b5-44d1-ab9e-488f730e7870}\InProcServer32,ThreadingModel,,"Both"
+[STI.PTPUSBDeviceData]
+Model=PIMA15740
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+TransportCLSID={65aab96d-71b5-44d1-ab9e-488f730e7870}
+[STI.PTPUSBDeviceEvents]
+Connected=%DCConnected%,{A28BBADE-64B6-11d2-A231-00C04FA31809},*
+Disconnected=%DCDisconnected%,{143E4E83-6497-11d2-A231-00C04FA31809},*
+[STI.SBP2Section]
+Addreg=STI.SBP2.AddReg
+[STI.SBP2.CopySys32Files]
+sbp2scan.sys
+[STI.SBP2.AddReg]
+HKR,,DevLoader,,*NTKERN
+HKR,,NTMPDriver,,"sbp2scan.sys"
+[Strings]
+Msft = "Microsoft"
+ClassName = "Imaging Device"
+STICLI="STI Client Application"
+STISVC="STI Monitoring Process"
+SMWCV       = "Software\Microsoft\Windows\CurrentVersion"
+KEY_RENAME  = "Software\Microsoft\Windows\CurrentVersion\RenameFiles"
+Run         = "Software\Microsoft\Windows\CurrentVersion\Run"
+RunOnce     = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+MY_PICS_SCRNSAVE = "My Pictures Screen Saver"
+DCConnected="Digital camera connected"
+DCDisconnected= "Digital camera  disconnected"

@@ -1,0 +1,71 @@
+[version]
+Signature   = "$Windows NT$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %Msft%
+LayoutFile  = layout.inf,layout1.inf,layout2.inf
+DriverVer=06/08/2000, 2.11.2000.5
+[Manufacturer]
+%Dlink%     = Dlink
+%Mxic%      = Mxic
+[ControlFlags]
+ExcludeFromSelect  = PCI\VEN_10d9&DEV_0531, \
+                     PCI\VEN_10d9&DEV_0531&SUBSYS_12001186
+[Dlink]
+%DL0531.DeviceDesc%  = MX0531.ndi, PCI\VEN_10d9&DEV_0531&SUBSYS_12001186 
+[Mxic]
+%MX0531.DeviceDesc%  = MX0531.ndi, PCI\VEN_10d9&DEV_0531 
+[MX0531.ndi]
+AddReg          = MX0531.id.reg, MXNIC.reg, params.reg
+BusType         = 5
+Characteristics = 0x84
+CopyFiles       = mxic.CopyFiles
+DriverVer=06/08/2000
+[MX0531.ndi.Services]
+AddService      = mxnic, 2, mx9871x.Service, common.EventLog
+[MX0531.id.reg]
+HKR, , AdapterCFID, 0, "053110d9"
+[params.reg]
+HKR, Ndi\params\ConnectionType,      ParamDesc,   0, %ConnectionType%
+HKR, Ndi\params\ConnectionType,      default,     0, "0"
+HKR, Ndi\params\ConnectionType,      type,        0, "enum"
+HKR, Ndi\params\ConnectionType\enum, 0,           0, %Automatic%
+HKR, Ndi\params\ConnectionType\enum, 1,           0, %100FD%
+HKR, Ndi\params\ConnectionType\enum, 2,           0, %100%
+HKR, Ndi\params\ConnectionType\enum, 3,           0, %10FD%
+HKR, Ndi\params\ConnectionType\enum, 4,           0, %10%
+[MXNIC.reg]
+HKR, Ndi,                            Service,     0, "MXNIC"
+HKR, Ndi\Interfaces,                 UpperRange,  0, "ndis5"
+HKR, Ndi\Interfaces,                 LowerRange,  0, "ethernet"
+HKR, ,                               AdapterType, 0, "5"
+HKR, ,                               BusType,     0, "5"
+[mx9871x.Service]
+DisplayName     = %mx9871x.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\mxnic.sys
+LoadOrderGroup  = NDIS
+[mxic.CopyFiles]
+mxnic.sys,,,2
+[common.EventLog]
+AddReg = common.AddEventLog.reg
+[common.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll"
+HKR, , TypesSupported,   0x00010001, 7
+[DestinationDirs]
+mxic.CopyFiles  = 12
+[Strings]
+Msft                     = "Microsoft"
+Dlink                    = "D-Link"
+Mxic                     = "Macronix"
+ConnectionType           = "Connection Type"
+Automatic                = "Auto Negotiate"
+10                       = "10 Mbps"
+100                      = "100 Mbps"
+10FD                     = "10 Mbps Full Duplex"
+100FD                    = "100 Mbps Full Duplex"
+DL0531.DeviceDesc        = "D-Link DFE-540TX ProFAST 10/100 Adapter"
+MX0531.DeviceDesc        = "Macronix MX98715 Family Fast Ethernet Adapter (ACPI)"
+mx9871x.Service.DispName = "Macronix MX987xx Family Fast Ethernet NT Driver"

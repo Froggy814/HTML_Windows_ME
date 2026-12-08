@@ -1,0 +1,198 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=MultiFunction
+ClassGUID={4d36e971-e325-11ce-bfc1-08002be10318}
+Provider=%Msft%
+DriverVer=03/29/2000
+[ClassInstall]
+Addreg=MFReg
+ClassOrder=CLASS_ORDER_MULTI
+[MFReg]
+HKR,,,,%MFClassName%
+[Manufacturer]
+%BLCName%=BLCDevices
+%CompaqName%=CompaqDevices
+%ESSName%=ESSDevices
+%HPName%=HPDevices
+%NMCName%=NMCDevices
+%ZenithName%=ZenithDevices
+[ESSDevices]
+%*ESS6880.DeviceDesc%=ESS6880_Device,*ESS6880
+[ESS6880_Device]
+AddReg=StandardMF.Reg
+[ESS6880_Device.HW]
+AddReg=ESS6880_Device.RegHW
+[ESS6880_Device.RegHW]
+HKR,Child0000,HardwareID,,*ESS6881
+HKR,Child0000,ResourceMap,1,00,01,02,03
+HKR,Child0001,HardwareID,,*PNPB02F
+HKR,Child0001,ResourceMap,1,04
+HKR,Child0001,MFFlags,1,02,00,00,00
+[ESS6880_Device.PosDup]
+*TOS7688,*PNPB02F,*ESS6881
+[BLCDevices]
+%*BUS4201.DeviceDesc%=BLCEISA,*BUS4201
+[BLCEISA]
+AddReg=StandardMF.Reg
+[BLCEISA.HW]
+AddReg=BLCEISA.RegHW
+[BLCEISA.RegHW]
+HKR,,EISAFunctions,1,03,00,03
+HKR,Child0000,HardwareID,,MF\EISA_BUS4201_DEV0
+HKR,Child0000,ResourceMap,1,00,01,02
+HKR,Child0001,HardwareID,,MF\EISA_BUS4201_DEV1
+HKR,Child0001,ResourceMap,1,03,04,05
+[BLCEISA.PosDup]
+*BUS0042,*PNP0700
+[CompaqDevices]
+[CPQNETFLEX2ETEREISA]
+AddReg=StandardMF.Reg
+[CPQNETFLEX2ETEREISA.HW]
+AddReg=CPQNETFLEX2ETEREISA.RegHW
+[CPQNETFLEX2ETEREISA.RegHW]
+HKR,,EISAFlags,1,02,00,00,00
+HKR,,EISARanges,1,00,00,ff,00,80,0c,8f,0c,90,0c,9f,0c
+HKR,Child0000,HardwareID,,MF\EISA_CPQ6200_TOPNET
+HKR,Child0000,ResourceMap,1,00,01,03
+HKR,Child0001,HardwareID,,MF\EISA_CPQ6200_BOTTOMNET
+HKR,Child0001,ResourceMap,1,00,02,03
+[CPQNETFLEX2TREISA]
+AddReg=StandardMF.Reg
+[CPQNETFLEX2TREISA.HW]
+AddReg=CPQNETFLEX2TREISA.RegHW
+[CPQNETFLEX2TREISA.RegHW]
+HKR,,EISAFlags,1,02,00,00,00
+HKR,,EISARanges,1,00,00,ff,00,80,0c,8f,0c,90,0c,9f,0c
+HKR,Child0000,HardwareID,,MF\EISA_CPQ6300_TOPNET
+HKR,Child0000,ResourceMap,1,00,01,03
+HKR,Child0001,HardwareID,,MF\EISA_CPQ6300_BOTTOMNET
+HKR,Child0001,ResourceMap,1,00,02,03
+[HPDevices]
+%*HWP1C10.DeviceDesc%=HPCOMLPT,*HWP1C10
+[HPCOMLPT]
+AddReg=StandardMF.Reg
+[HPCOMLPT.HW]
+AddReg=HPCOMLPT.RegHW
+[HPCOMLPT.RegHW]
+HKR,,EISAFunctions,1,02,02
+HKR,Child0000,HardwareID,,MF\EISA_HWP1C10_DEV0
+HKR,Child0000,ResourceMap,1,00,01
+HKR,Child0001,HardwareID,,MF\EISA_HWP1C10_DEV1
+HKR,Child0001,ResourceMap,1,02,03
+[HPCOMLPT.PosDup]
+*PNP0500,*PNP0400
+[NMCDevices]
+%NMCSS16.DeviceDesc%=NMCSS16_Device,PCMCIA\NEW_MEDIA_CORPORATION-MULTIMEDIA_SOUND/SCSI-D11C
+[NMCSS16_Device]
+AddReg=StandardMF.Reg,NMCSS16_Device.Reg
+[NMCSS16_Device.HW]
+AddReg=NMCSS16_Device.RegHW
+[NMCSS16_Device.RegHW]
+HKR,Child0000,HardwareID,,MF\SS16-D11C_BT
+HKR,Child0000,ResourceMap,1,01,02
+HKR,Child0001,HardwareID,,MF\SS16-D11C_WJ
+HKR,Child0001,ResourceMap,1,00,02
+[NMCSS16_Device.PosDup]
+*PNPB007,*ADP6360
+[NMCSS16_Device.Reg]
+HKR,Override,0000,1, \
+00,04,00,00, \
+00,30,00,00, \
+24,00,00,00, \ 
+02,00,00,00, \ 
+01,00, \       
+0C,00, \       
+00,00, \       
+00,00, \       
+00,00, \       
+00, \          
+00, \          
+F0,FF, \       
+10,00, \       
+80,03, \       
+8F,03, \       
+00,00, \       
+00, \          
+00, \          
+40,00,00,00, \ 
+24,00,00,00, \ 
+02,00,00,00, \ 
+01,00, \       
+0C,00, \       
+00,00, \       
+00,00, \       
+00,00, \       
+00, \          
+00, \          
+E0,FF, \       
+20,00, \       
+40,03, \       
+5F,03, \       
+00,00, \       
+00, \          
+00, \          
+40,00,00,00, \ 
+14,00,00,00, \ 
+04,00,00,00, \ 
+00,00, \       
+00,00, \       
+FF,FF, \       
+00,00, \       
+20,00,00,00, \ 
+19,00,00,00, \ 
+7C,89,00,00, \ 
+00,00, \       
+02,00, \       
+32, \          
+00, \          
+00, \          
+02, \          
+00,04,00,00, \ 
+00, \          
+00, \          
+00, \          
+21, \          
+01, \          
+00,00,00,00
+[ZenithDevices]
+%*ZDS2000.DeviceDesc%=ZDSEISA,*ZDS2000
+[ZDSEISA]
+AddReg=StandardMF.Reg
+[ZDSEISA.HW]
+AddReg=ZDSEISA.RegHW
+[ZDSEISA.RegHW]
+HKR,,EISAFlags,1,01,00,00,00
+HKR,,EISAFunctions,1,03,00,03,00,03
+HKR,Child0000,HardwareID,,MF\EISA_ZDS2000_DEV0
+HKR,Child0000,ResourceMap,1,00,01,02
+HKR,Child0001,HardwareID,,MF\EISA_ZDS2000_DEV1
+HKR,Child0001,ResourceMap,1,03,04,05
+HKR,Child0002,HardwareID,,MF\EISA_ZDS2000_DEV2
+HKR,Child0002,ResourceMap,1,06,07,08
+[ZDSEISA.PosDup]
+*PNP0700,*PNP0600
+[StandardMF.Reg]
+HKR,,DevLoader,,*CONFIGMG
+HKR,,Enumerator,,*CONFIGMG
+HKR,,CMDrivFlags,1,03,00,00,00
+[ControlFlags]
+CopyFilesOnly=*BUS4201,*CPQ6200,*CPQ6300,*ESS6880,*HWP1C10,*ZDS200
+[DestinationDirs]
+DefaultDestDir = 11             
+[Strings]
+Msft="Microsoft"
+MFClassName="Multi-function adapters"
+BLCName="BusLogic"
+*BUS4201.DeviceDesc="BusLogic 32-Bit Bus Master EISA-to-SCSI Host Adapter with Floppy Controller"
+CompaqName="Compaq"
+*CPQ6200.DeviceDesc="Compaq NetFlex-2 DualPort Ethernet"
+*CPQ6300.DeviceDesc="Compaq NetFlex-2 DualPort Token-Ring"
+ESSName="ESS Technology, Inc."
+*ESS6880.DeviceDesc="ESS ES688 AudioDrive and Game Controller"
+HPName="Hewlett-Packard"
+*HWP1C10.DeviceDesc="HP COM and LPT Ports Combo Card"
+NMCName="New Media Corporation"
+NMCSS16.DeviceDesc="New Media Sound/SCSI II Multimedia Combo"
+ZenithName="Zenith Data Systems"
+*ZDS2000.DeviceDesc="ZDS SCSI/IDE/Floppy EISA Controller Board"

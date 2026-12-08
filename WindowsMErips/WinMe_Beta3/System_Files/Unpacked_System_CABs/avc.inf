@@ -1,0 +1,57 @@
+[Version]
+signature="$CHICAGO$"
+Class=Avc
+ClassGuid={C06FF265-AE09-48f0-812C-16753D7CBA83}
+Provider=%Msft%
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+DriverVer=03/29/2000
+[DestinationDirs]
+defaultdestdir=10,system32\drivers
+AvcClass.CopyFiles=10,system32\drivers
+[ClassInstall32]
+Addreg=AvcClassReg
+[ClassInstall]
+Addreg=AvcClassReg
+[AVCClassReg]
+HKR,,,,%AvcClassName%
+HKR,,Icon,,-21
+HKR,,NoInstallClass,,1
+[Manufacturer]
+%MicrosoftMfg%=Microsoft
+[Microsoft]
+%Avc.DeviceDesc%=Avc,61883\85&0&10001
+%Avc.DeviceDesc%=Avc,61883\8045&0&10001
+%Avc.DeviceDesc%=Avc,61883\8088&0&10001
+%Avc.DeviceDesc%=Avc,61883\8001F&0&10001
+%Avc.DeviceDesc%=Avc,61883\80046&0&10000
+%Avc.DeviceDesc%=Avc,61883\80046&0&10001
+%Avc.DeviceDesc%=Avc,61883\80146&0&10001
+%Avc.DeviceDesc%=Avc,,61883\10000
+%Avc.DeviceDesc%=Avc,,61883\10001
+[Avc]
+AddReg=Avc.AddReg
+CopyFiles=Avc.CopyFiles
+DriverVer=03/29/2000
+[Avc.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,avc.sys
+[Avc.NT]
+AddReg=Avc.AddReg
+CopyFiles=Avc.CopyFiles
+DriverVer=03/29/2000
+[Avc.CopyFiles]
+avc.sys
+[Avc.NT.Services]
+AddService = Avc, 2, Avc.ServiceInstall
+[Avc.ServiceInstall]
+DisplayName = %Avc.ServiceDesc%
+ServiceType   = 1
+StartType     = 0
+ErrorControl  = 1
+ServiceBinary = %12%\avc.sys
+[Strings]
+Msft="Microsoft"
+AvcClassName="AVC Device Class"
+MicrosoftMfg="Microsoft"
+Avc.DeviceDesc="AVC Device"
+Avc.ServiceDesc="AVC Device"

@@ -1,0 +1,652 @@
+
+
+
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+platform = pc
+language = 0x0409
+
+;==========Master display driver list if we don't find in PnP specific section==========
+
+[update.list]
+
+;----------Win95 video drivers
+VGA.DRV.4.0.0 = safe, backup
+atim32.drv.4.0.0 = safe, backup
+atim64.drv.4.0.0 = safe, backup
+atim8.drv.4.0.0 = safe, backup
+chips.drv.4.0.0 = safe, backup
+cirrus.drv.4.0.0 = safe, backup
+cirrusmm.drv.4.0.0 = safe, backup
+compaq.drv.4.0.0 = safe, backup
+framebuf.drv.4.0.0 = safe, backup
+mga.drv.4.0.0 = safe, backup
+s3.drv.4.0.0 = safe, backup
+supervga.drv.4.0.0 = safe, backup
+tseng.drv.4.0.0 = safe, backup
+wd.drv.4.0.0 = safe, backup
+xga.drv.4.0.0 = safe, backup
+
+;----------OSR2 video drivers
+atim32.drv.4.3.0 = safe, backup
+atim64.drv.4.3.0 = safe, backup
+atim8.drv.4.3.0 = safe, backup
+chips.drv.4.3.0 = safe, backup
+cirrus.drv.4.3.0 = safe, backup
+cirruslg.drv.4.3.0 = safe, backup
+cirrusmm.drv.4.3.0 = safe, backup
+framebuf.drv.4.3.0 = safe, backup
+i128.drv.4.3.0 = safe, backup
+mga.drv.4.0.0 = safe, backup
+mgamil.drv.4.3.0 = safe, backup
+qv.drv.4.3.0 = safe, backup
+rend.drv.4.3.0 = safe, backup
+s3.drv.4.3.0 = safe, backup
+s3mm.drv.4.3.0 = safe, backup
+s3v.drv.4.3.0 = safe, backup
+supervga.drv.4.0.0 = safe, backup
+tseng.drv.4.3.0 = safe, backup
+wd.drv.4.3.0 = safe, backup
+xga.drv.4.3.0 = safe, backup
+
+
+;----------DirectX 3 Drivers
+atim32.drv.4.3.0 = safe, backup
+atim64.drv.4.3.0 = safe, backup
+atim8.drv.4.3.0 = safe, backup
+chips.drv.4.3.0 = safe, backup
+cirrus.drv.4.3.0 = safe, backup
+cirruslg.drv.4.3.0 = safe, backup
+cirrusmm.drv.4.3.0 = safe, backup
+framebuf.drv.4.3.0 = safe, backup
+i128.drv.4.3.0 = safe, backup
+mgamil.drv.4.3.0 = safe, backup
+rend.drv.4.3.0 = safe, backup
+s3.drv.4.3.0 = safe, backup
+s3mm.drv.4.3.0 = safe, backup
+s3v.drv.4.3.0 = safe, backup
+supervga.drv.4.0.0 = safe, backup
+tseng.drv.4.3.0 = safe, backup
+wd.drv.4.3.0 = safe, backup
+
+
+;----------DirectX 5 Drivers
+atir3.drv = force
+atim32.drv.4.10.0 = safe, backup
+atim64.drv.4.10.0 = safe, backup
+atim8.drv.4.10.0 = safe, backup
+ati_m64.drv.4.10.0 = safe, backup
+chipmm.drv.4.10.0 = safe, backup
+chips.drv.4.10.0 = safe, backup
+cirrus.drv.4.10.0 = safe, backup
+cirruslg.drv.4.10.0 = safe, backup
+cirrusmm.drv.4.10.0 = safe, backup
+et6000.drv.4.10.0 = safe, backup
+framebuf.drv.4.10.0 = safe, backup
+i128.drv.4.10.0 = safe, backup
+mgamil.drv.4.10.0 = safe, backup
+mm3dfx.drv.4.10.0 = safe, backup
+neom.drv.4.10.0 = safe, backup
+nv3disp.drv = safe, backup
+pa3dmxd.drv.4.0.0 = safe, backup
+pmedia.drv.4.10.0 = safe, backup
+rend.drv.4.10.0 = safe, backup
+s3.drv.4.10.0 = safe, backup
+s3m65.drv.4.10.0 = safe, backup
+s3mm.drv.4.10.0 = safe, backup
+s3v.drv.4.10.0 = safe, backup
+supervga.drv.4.0.0 = safe, backup
+trid_pci.drv.4.10.0 = safe, backup
+tseng.drv.4.10.0 = safe, backup
+vga.drv.4.10.0 = safe, backup
+wd.drv.4.10.0 = safe, backup
+
+
+;----------Millenium Drivers
+nvdisp.drv.4.12.0 = safe, backup
+nv3disp.drv.4.11.0 = safe, backup
+i81xdw9x.drv.4.12.1 = safe, backup
+ati_drae.drv.4.10.0 = safe, backup
+ati_draa.drv.4.11.6 = safe, backup
+
+
+
+; MPACT Drivers
+m1gfx.drv = keep
+m1audio.drv = keep
+m1exmidi.drv = keep
+mcimpact.drv = keep
+m1mpgcap.drv = keep
+m1mpgwav.drv = keep
+m1mpgenc.drv = keep
+m1mpgicm.drv = keep
+wcore32.drv = keep
+
+; All hid usb devices
+hidusb.sys.4.10.0 = safe
+
+;==========Individual diaplay driver lists by PnP id==========
+
+;-----------Compaq QVision
+[PCI\VEN_0E11&DEV_3032]         ; #57148: Compaq driver database updates
+compaq.drv.4.0.0.950 = force
+
+[PCI\VEN_0E11&DEV_3033]         ; #57148: Compaq driver database updates
+compaq.drv.4.0.0.950 = force
+
+
+;-----------Chips & Technologies
+[PCI\VEN_102C&DEV_00D8]
+chips95.drv = safe,backup
+
+[PCI\VEN_102C&DEV_00B8]
+chips95.drv = safe,backup
+
+[PCI\VEN_102C&DEV_00DC]
+chips95.drv = safe,backup
+
+[PCI\VEN_102C&DEV_00E0]
+chips95.drv = safe,backup
+
+[PCI\VEN_102C&DEV_00E4]
+chips95.drv = safe,backup
+
+[PCI\VEN_102C&DEV_00E5]
+chips95.drv = safe,backup
+
+[PCI\VEN_102C&DEV_00F0]
+chips95.drv = safe,backup
+
+[PCI\VEN_102C&DEV_00F4]
+chips95.drv = safe,backup
+
+[PCI\VEN_102C&DEV_00F5]
+chips95.drv = safe,backup
+
+
+;-----------Cirrus Logic
+[PCI\VEN_1013&DEV_00B8]
+cirmm.drv = safe, nobackup, LosePixelViewComboTV
+cpqdisp.4.3.0.1102 = force
+compaq.drv = force
+
+[PCI\VEN_1013&DEV_00D0]
+546x.drv.4.3.0.2147 = force     ; Memphis Display CPL compatibility: Cirrus Logic 546X.drv
+546x.drv = safe,nobackup
+cirmm.drv = safe,nobackup
+cirrus.drv.4.3.0.2030 = force
+
+[PCI\VEN_1013&DEV_00D4]
+546x.drv = safe,nobackup
+cirmm.drv = safe,nobackup
+ma33xw95.drv.4.0.300 = force
+cirrus.drv.4.3.0.2030 = force
+
+[PCI\VEN_1013&DEV_00D6]
+
+
+[PCI\VEN_1013&DEV_0038]
+cirlmm.drv.1 = force
+
+[PCI\VEN_1013&DEV_00AC]
+cpqdisp.drv.4.3.0.1102 = force
+compaq.drv.1.52.3 = force
+compaq.drv.4.0.0.950 = force      ;  Compaq driver database updates
+
+[PCI\VEN_1013&DEV_00A8]
+cpqdisp.drv.4.3.0.1102 = force
+compaq.drv.4.0.0.950 = force      ;  Compaq driver database updates
+
+
+;-----------Number Nine
+[PCI\VEN_105D&DEV_2309]
+i128.drv.1.1.8.0 = force
+
+[PCI\VEN_105D&DEV_2339]
+i128.drv.1.1.8.0 = force
+i2.drv.1.1 = force,nobackup, LoseOemCpl
+
+;-----------ATI
+[PCI\VEN_1002&DEV_5654]
+macxw4.drv = safe,backup
+
+[PCI\VEN_1002&DEV_5655]
+macxw4.drv.4.3.0.2139 = keep
+
+[PCI\VEN_1002&DEV_4354]
+macxw4.drv = safe,backup
+
+[PCI\VEN_1002&DEV_4658]
+macxw4.drv.4.3.0.2199 = force, backup
+
+[PCI\VEN_1002&DEV_4758]
+macxw4.drv.4.3.0.2139 = keep
+macxw4.drv = safe, backup
+
+[PCI\VEN_1002&DEV_4742]
+macxw4.drv.4.3.0.2218 = force
+
+[PCI\VEN_1002&DEV_4754]
+macxw4.drv.4.2.0.223 = force
+macxw4.drv.4.3.0.2119 = force
+macxw4.drv.4.3.0.2139 = keep
+macxw4.drv.4.10.0.1612 = force
+macxw4.drv.4.3.0.2162 = force   ;Display:  ATI 3D Rage II (Direct Draw) drivers need to be updated during setup or video corruption results.
+
+;-----------S3
+[*PNP0913]
+
+[PCI\VEN_5333&DEV_5631]
+dmsst3d.drv = safe,nobackup
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+s3_3.drv.4.3.0.2101 = force
+s3_3.drv.4.3.0.2102 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_8810]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+
+[PCI\VEN_5333&DEV_8811]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_8811&REV_40]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_8811&REV_42]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_8811&REV_43]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_8811&REV_44]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_8811&REV_52]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_8811&REV_53]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_8811&REV_54]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_8812]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_8814]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_8815]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_883D]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbnt3d.drv.4.3.0 = force, nobackup
+stbvisn.drv.4.3.0 = force, nobackup
+
+[PCI\VEN_5333&DEV_8880]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_8881]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_88B0]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_88C0]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_88C1]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_88D0]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_88D1]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_88F0]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_88F1]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+stbvisn.drv.4.3.0.2115 = force
+stbvisn.drv.4.3.0.2121 = force
+
+[PCI\VEN_5333&DEV_8A01]
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+s3_3.drv.4.3.0.2101 = safe, nobackup
+s3_3.drv.1.3.12 = force
+cpqdisp.drv.4.3.0.1101 = force
+cpqdisp.drv.4.3.0.1102 = force
+stbnt3d.drv.4.3.0 = force, nobackup
+stbvisn.drv.4.3.0 = force, nobackup
+
+[PCI\VEN_5333&DEV_8901]; S3 V2/GX
+dmsstl3d.drv.4.4.0.2104 = safe, LoseOemCpl
+dmsstl3d.drv.4.3.0.2105 = force
+s3_2.drv.4.3.0.2102 = force
+cpqdisp.drv.4.3.0.1102 = force
+cpqdisp.drv.4.3.0.1100 = force
+
+[PCI\VEN_5333&DEV_8C01&SUBSYS_00011179]
+s3_3.drv.4.3.0 = force, nobackup
+
+
+;-----------Tseng Labs
+[PCI\VEN_100C&DEV_3208]
+tsenget6.dll.4.3.0 = keep
+tsenget6.drv.4.3.0 = keep
+
+
+;-----------3Dfx
+[PCI\VEN_121A&DEV_0001]
+R3D.drv.4.3=force, nobackup
+dd3dfx.drv.4.3=force, backup
+
+
+;-----------Rendition
+[PCI\VEN_1163&DEV_0001]
+SCRM3D.DRV=force, nobackup
+VERITE.DRV.4.3.0=force
+TOTL3D.DRV.4.3.0=force
+
+
+;-----------Trident 9660/968X/938X
+[PCI\VEN_1023&DEV_9660]
+xgiw95a.drv.1.0 = force   
+xgiw95a.drv.4.0 = force   
+tgiul95.drv.1.0 = force
+tgiul95.drv.4.0 = force
+trident.drv.4.3.0.2112 = force
+
+
+;-----------NVidia
+[PCI\VEN_12D2&DEV_0018]
+stbv128.drv.4.10.1=safe
+nv3le.drv.4.10.1.4=force
+
+
+;==============Known audio device drivers=============
+
+[Aztech_Drivers]
+aztw2320.sys = safe, backup
+aztw2316.sys = safe, backup
+azt16.vxd = safe, backup
+AZTAUDV.VXD.4.3.0.8 = safe, backup, LoseIVP
+AZTAUDV.VXD.4.3.0 = safe, backup
+AZTMPUV.VXD.4.2.0 = safe, backup
+msmpu401.sys.4.10.0 = safe, backup
+[*AZT1605]
+drivers=Aztech_Drivers
+[*AZT2316]
+drivers=Aztech_Drivers
+
+
+;Creative
+
+[SB_Drivers]
+mssblst.vxd.4.0.0.950 = safe, backup
+mssblst.vxd.4.2.0.95 = safe, backup
+mssblst.vxd.4.3.0.2068 = safe, backup
+naapi.vxd.1.0.0.0 = safe, backup, LoseIVP
+
+[*PNPB000]   ;Sound Blaster or compatible sound device
+drivers=SB_Drivers
+[*PNPB001]   ;Sound Blaster or compatible sound device
+drivers=SB_Drivers
+[*PNPB002]   ;Sound Blaster Pro or compatible sound device
+drivers=SB_Drivers
+
+
+;ESS
+
+[ESS_Drivers]
+;ess.sys = safe, backup
+;es488.vxd.4.0.0.950 = safe, backup
+;es488.vxd.4.2.0.95 = safe, backup
+;es688.vxd = safe, backup
+;es1488.vxd.4.0.0.950 = safe, backup
+;es1488.vxd.4.2.0.95 = safe, backup
+;es1688.vxd = safe, backup
+;es1788.vxd = safe, backup
+;es1868.vxd = safe, backup
+;es1869.vxd = safe, backup
+;es1878.vxd = safe, backup
+;es1879.vxd = safe, backup
+;es1888.vxd = safe, backup
+
+;es1868.vxd.4.4.0.1040 = safe, backup, LoseIVP
+;es1868.vxd.4.4.0.1057 = safe, backup, LoseIVP
+;es1869.vxd.4.4.0.1152 = safe, backup, LoseIVP
+;es1878.vxd.4.4.0.1046 = safe, backup, LoseIVP
+;es1878.vxd.4.4.0.1056 = safe, backup, LoseIVP
+;es1878.vxd.4.4.0.1064 = safe, backup, LoseIVP
+;es1878.vxd.4.4.0.1090 = safe, backup, LoseIVP
+;es1878.vxd.4.4.0.1094 = safe, backup, LoseIVP
+;es1878.vxd.4.4.0.1097 = safe, backup, LoseIVP
+;es1878.vxd.4.4.0.1098 = safe, backup, LoseIVP
+;es1879.vxd.4.4.0.1172 = safe, backup, LoseIVP
+;es1888.vxd.4.4.0.1120 = safe, backup, LoseIVP
+
+es688win.386 =f
+es488win.386 =f
+es1488win.386=f
+es1688wn.386 =f
+es1788wn.386 =f
+es1868wn.386 =f
+es1878wn.386 =f
+es1869wn.386 =f
+es1879wn.386 =f
+es1888wn.386 =f
+es1887wn.386 =f
+esx88win.386 =f
+vsbpd.386    =f
+vadlibd.386  =f
+vadlib.386   =f
+vsbd.386     =f
+
+[*ESS0000]
+drivers=ESS_Drivers
+[*ESS0004]
+drivers=ESS_Drivers
+[*ESS0006]
+drivers=ESS_Drivers
+[*ESS0009]
+drivers=ESS_Drivers
+[*ESS0100]   ;ES688  Plug And Play AudioDrive
+drivers=ESS_Drivers
+[*ESS0101]
+drivers=ESS_Drivers
+[*ESS0102]   ;ES1688 Plug And Play AudioDrive
+drivers=ESS_Drivers
+[*ESS0104]   ;ES1788 Plug and Play AudioDrive
+drivers=ESS_Drivers
+[*ESS0106]
+drivers=ESS_Drivers
+[*ESS0107]
+drivers=ESS_Drivers
+[*ESS0112]
+drivers=ESS_Drivers
+[*ESS0114]
+drivers=ESS_Drivers
+[*ESS0116]
+drivers=ESS_Drivers
+[*ESS0968]  ;ES1688 Plug And Play AudioDrive
+drivers=ESS_Drivers
+[*ESS1481]   ;ES1488 AudioDrive
+drivers=ESS_Drivers
+[*ESS1681]   ;ES1688 AudioDrive
+drivers=ESS_Drivers
+[*ESS1781]   ;ES1788 AudioDrive
+drivers=ESS_Drivers
+[*ESS1868]
+drivers=ESS_Drivers
+[*ESS1869]
+drivers=ESS_Drivers
+[*ESS1878]
+drivers=ESS_Drivers
+[*ESS1879]
+drivers=ESS_Drivers
+[*ESS1881]
+drivers=ESS_Drivers
+[*ESS1882]
+drivers=ESS_Drivers
+[*ESS4881]   ;ES488  AudioDrive
+drivers=ESS_Drivers
+[*ESS6881]   ;ES688  AudioDrive
+drivers=ESS_Drivers
+
+[*CPQA0D5]
+drivers=ESS_Drivers
+[*CPQAE26]   ;ES1688 AudioDrive
+drivers=ESS_Drivers
+[*CPQAE27]   ;ES1788 AudioDrive
+drivers=ESS_Drivers
+[*CPQAE3E]
+drivers=ESS_Drivers
+[*CPQB017]
+drivers=ESS_Drivers
+[*CPQB040]
+drivers=ESS_Drivers
+[*CPQB0AB]   ;ES1869 AudioDrive
+drivers=ESS_Drivers
+[*CPQB023]   ;ES1869 AudioDrive
+drivers=ESS_Drivers
+
+;Microsoft
+[*PNPB007]   ;Windows Sound System Compatible
+mssndsys.vxd.4.0.0.950 = safe, backup
+mssndsys.vxd.4.2.0.95 = safe, backup
+mssndsys.vxd.4.5.0 = safe, backup
+
+[*PNPB008]   ;Compaq Business Audio
+mssndsys.vxd.4.0.0.950 = safe, backup
+mssndsys.vxd.4.2.0.95 = safe, backup
+mssndsys.vxd.4.5.0 = safe, backup
+
+;Diamond
+
+;[PCI\VEN_1092&DEV_9999] ;Monster Sound 3D
+;f3DSound.vxd.4.0.0 = safe, nobackup
+;f3DSound.vxd.4.5.0 = safe, backup
+
+;[*PNPB004]   ;Thunder Board
+;mssblst.vxd.4.0.0.950 = safe, backup
+;mssblst.vxd.4.2.0.95 = safe, backup
+;mssblst.vxd.4.3.0.2068 = safe, backup
+
+;[*PNPB00B]   ;Pro/Premium 3D
+;vmvid.vxd.4.0.0.950 = safe, nobackup
+;vmvid.vxd.4.2.0.95 = safe, nobackup
+;
+;[*PNPB00F]   ;Pro Audio Deluxe/ProSonic/Jazz-16
+;vmvid.vxd.4.0.0.950 = safe, nobackup
+;vmvid.vxd.4.2.0.95 = safe, nobackup
+;
+;[*PNPB00D]   ;Pro Audio Spectrum 16/Basic
+;mvpas.vxd.4.0.0.950 = safe, nobackup
+;mvpas.vxd.4.2.0.95 = safe, nobackup
+;vpasd.vxd.4.0.0.950 = safe, nobackup
+;vpasd.vxd.4.2.0.95 = safe, nobackup
+;
+;[*PNPB00E]   ;Pro Audio Spectrum 16/Studio with SCSI
+;mvpas.vxd.4.0.0.950 = safe, nobackup
+;mvpas.vxd.4.2.0.95 = safe, nobackup
+;vpasd.vxd.4.0.0.950 = safe, nobackup
+;vpasd.vxd.4.2.0.95 = safe, nobackup
+
+;[*PNPB019]   ;Pro Audio Spectrum Plus
+;mvpas.vxd.4.0.0.950 = safe, nobackup
+;mvpas.vxd.4.2.0.95 = safe, nobackup
+;vpasd.vxd.4.0.0.950 = safe, nobackup
+;vpasd.vxd.4.2.0.95 = safe, nobackup
+
+;[MF\PNPB00E_DEV1]
+;mvpas.vxd.4.0.0.950 = safe, nobackup
+;mvpas.vxd.4.2.0.95 = safe, nobackup
+;vpasd.vxd.4.0.0.950 = safe, nobackup
+;vpasd.vxd.4.2.0.95 = safe, nobackup
+;vmvid.vxd.4.0.0.950 = safe, nobackup
+;vmvid.vxd.4.2.0.95 = safe, nobackup
+
+;[PCI\VEN_104E&DEV_0611]
+;oti611.sys = safe, backup
+;av611.vxd = safe, backup
+
+;[PCI\VEN_5333&DEV_CA00]
+;s3wdmpci.sys = safe, backup
+;s3cvxd.vxd = safe, backup
+
+[*PNPB010]  ; Video capture
+avvxp500.vxd.4.10.0 = safe, backup
+
+[strings]
+LoseOemCpl = "The OEM Control Panel Applet will no longer be available"
+LoseIVP = "The Intel VideoPhone Application will no longer function correctly"
+LosePixelViewComboTV = "If you have a PixelView ComboTV Plus card installed, it may not function correctly."
+
+

@@ -1,0 +1,374 @@
+*PPD-Adobe: "4.2"
+*% HPLJP_V4.spd: Simplified form of HPLJP_V4.ppd
+*LanguageEncoding: ISOLatin1
+*PCFileName: "HPLJP_V4.PPD"
+*Product: "(HP LaserJet 5P)"
+*PSVersion: "(2014.103) 50"
+*ModelName: "HP LaserJet 5P/5MP"
+*NickName: "HP LaserJet 5P/5MP PostScript"
+*ShortNickName: "HP LaserJet 5P/5MP PostScript"
+*LanguageLevel: "2"
+*Protocols: PJL TBCP
+*FreeVM: "785792"
+*ColorDevice: False
+*TTRasterizer: Type42
+*?TTRasterizer: "
+	42 /FontType resourcestatus
+	{ pop pop (Type42)} {pop pop (None)} ifelse = flush
+	"
+*End
+*OpenGroup: InstallableOptions
+*OpenUI *InstalledMemory/Memory Configuration: PickOne
+*DefaultInstalledMemory: 3MB
+*InstalledMemory 3MB/3 MB Total RAM (Standard): ""
+*InstalledMemory 4MB/4 MB Total RAM: ""
+*InstalledMemory 5MB/5 MB or more Total RAM: ""
+*CloseUI: *InstalledMemory
+*CloseGroup: InstallableOptions
+*VMOption 3MB: "785792"
+*VMOption 4MB: "1523328"
+*VMOption 5MB: "2104848"
+*JCLBegin: "<1B>%-12345X@PJL JOB<0A>"
+*JCLToPSInterpreter: "@PJL ENTER LANGUAGE = POSTSCRIPT <0A>"
+*JCLEnd: "<1B>%-12345X@PJL EOJ<0A><1B>%-12345X"
+*JCLOpenUI *JCLResolution/Resolution: PickOne
+*DefaultJCLResolution: 600dpi
+*OrderDependency: 10 JCLSetup *JCLResolution
+*JCLResolution 600dpi/600 dpi: "@PJL SET RESOLUTION = 600<0A>"
+*JCLResolution 300dpi/300 dpi: "@PJL SET RESOLUTION = 300<0A>"
+*JCLCloseUI: *JCLResolution
+*?JCLResolution: "
+     currentpagedevice /HWResolution get
+    0 get
+    (          ) cvs print
+    (dpi)
+    = flush
+"
+*End
+*JCLOpenUI *JCLEconomode/EconoMode: PickOne
+*DefaultJCLEconomode: PrinterDefault
+*OrderDependency: 10 JCLSetup *JCLEconomode
+*JCLEconomode PrinterDefault/Printer's Current Setting: ""
+*JCLEconomode on/On: "@PJL SET ECONOMODE = ON<0A>"
+*JCLEconomode off/Off: "@PJL SET ECONOMODE = OFF<0A>"
+*JCLCloseUI: *JCLEconomode
+*UIConstraints: *PageSize A5 *InputSlot Lower
+*UIConstraints: *PageSize Comm10 *InputSlot Lower
+*UIConstraints: *PageSize Monarch *InputSlot Lower
+*UIConstraints: *PageSize DL *InputSlot Lower
+*UIConstraints: *PageSize C5 *InputSlot Lower
+*UIConstraints: *PageSize B5 *InputSlot Lower
+*UIConstraints: *PageRegion A5 *InputSlot Lower
+*UIConstraints: *PageRegion Comm10 *InputSlot Lower
+*UIConstraints: *PageRegion Monarch *InputSlot Lower
+*UIConstraints: *PageRegion DL *InputSlot Lower
+*UIConstraints: *PageRegion C5 *InputSlot Lower
+*UIConstraints: *PageRegion B5 *InputSlot Lower
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Lower
+*InputSlot Upper/Tray 1 (MultiPurpose Tray): "
+    <</DeferredMediaSelection true /MediaPosition 3>> setpagedevice"
+*End
+*InputSlot Lower/Tray 2 (Paper Cassette): "
+    <</DeferredMediaSelection true /MediaPosition 0>> setpagedevice"
+*End
+*?InputSlot: "
+	currentpagedevice /InputAttributes get /Priority get
+	aload pop pop
+	[(Tray 2 (Paper Cassette)) (Tray 1 (MultiPurpose Tray))] exch get = flush
+"
+*End
+*CloseUI: *InputSlot
+*DefaultOutputBin: OnlyOne
+*OpenUI *ManualFeed/Manual Feed: Boolean
+*OrderDependency: 20 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*ManualFeed True: "
+             <</ManualFeed true>> setpagedevice"
+*End
+*ManualFeed False: "
+             <</ManualFeed false>> setpagedevice"
+*End
+*?ManualFeed: "
+    currentpagedevice /ManualFeed get
+    {(True)}{(False)}ifelse = flush
+"
+*End
+*CloseUI: *ManualFeed
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter/Letter: "
+             <</DeferredMediaSelection true /PageSize [612 792] /ImagingBBox null>> setpagedevice"
+*End
+*PageSize Legal/Legal: "
+             <</DeferredMediaSelection true /PageSize [612 1008] /ImagingBBox null>> setpagedevice"
+*End
+*PageSize A4/A4: "
+             <</DeferredMediaSelection true /PageSize [595 842] /ImagingBBox null>> setpagedevice"
+*End
+*PageSize Executive/Executive: "
+             <</DeferredMediaSelection true /PageSize [522 756] /ImagingBBox null>> setpagedevice"
+*End
+*PageSize A5/A5: "
+             <</DeferredMediaSelection true /PageSize [420 595] /ImagingBBox null>> setpagedevice"
+*End
+*PageSize Comm10/Com-10 Env: "
+    <</DeferredMediaSelection true /PageSize [297 684] /ImagingBBox null>> setpagedevice"
+*End
+*PageSize Monarch/Monarch Env: "
+    <</DeferredMediaSelection true /PageSize [279 540] /ImagingBBox null>> setpagedevice"
+*End
+*PageSize DL/DL Env: "
+    <</DeferredMediaSelection true /PageSize [312 624] /ImagingBBox null>> setpagedevice"
+*End
+*PageSize C5/C5 Env: "
+    <</DeferredMediaSelection true /PageSize [459 649] /ImagingBBox null>> setpagedevice"
+*End
+*PageSize B5/B5 Env: "
+    <</DeferredMediaSelection true /PageSize [499 708] /ImagingBBox null>> setpagedevice"
+*End
+*?PageSize: "
+   currentpagedevice /PageSize get aload pop
+   2 copy gt {exch} if 
+   (Unknown) 
+   9 dict
+   dup [499 708] (B5) put
+   dup [312 624] (DL) put
+   dup [459 649] (C5) put
+   dup [279 540] (Monarch) put
+   dup [297 684] (Comm10) put
+   dup [522 756] (Executive) put
+   dup [595 842] (A4) put
+   dup [612 1008] (Legal) put
+   dup [612 792] (Letter) put
+ { exch aload pop 4 index sub abs 5 le exch 
+   5 index sub abs 5 le and 
+      {exch pop exit} {pop} ifelse
+   } bind forall
+   = flush pop pop
+"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter/Letter: "
+             <</DeferredMediaSelection true /PageSize [612 792] /ImagingBBox null>> setpagedevice"
+*End
+*PageRegion Legal/Legal: "
+             <</DeferredMediaSelection true /PageSize [612 1008] /ImagingBBox null>> setpagedevice"
+*End
+*PageRegion A4/A4: "
+             <</DeferredMediaSelection true /PageSize [595 842] /ImagingBBox null>> setpagedevice"
+*End
+*PageRegion Executive/Executive: "
+             <</DeferredMediaSelection true /PageSize [522 756] /ImagingBBox null>> setpagedevice"
+*End
+*PageRegion A5/A5: "
+             <</DeferredMediaSelection true /PageSize [420 595] /ImagingBBox null>> setpagedevice"
+*End
+*PageRegion Comm10/Com-10 Env: "
+    <</DeferredMediaSelection true /PageSize [297 684] /ImagingBBox null>> setpagedevice"
+*End
+*PageRegion Monarch/Monarch Env: "
+    <</DeferredMediaSelection true /PageSize [279 540] /ImagingBBox null>> setpagedevice"
+*End
+*PageRegion DL/DL Env: "
+    <</DeferredMediaSelection true /PageSize [312 624] /ImagingBBox null>> setpagedevice"
+*End
+*PageRegion C5/C5 Env: "
+    <</DeferredMediaSelection true /PageSize [459 649] /ImagingBBox null>> setpagedevice"
+*End
+*PageRegion B5/B5 Env: "
+    <</DeferredMediaSelection true /PageSize [499 708] /ImagingBBox null>> setpagedevice"
+*End
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Letter/Letter: "12.24 12.06 599.76 780.06"
+*ImageableArea Legal/Legal: "12.24 12.06 599.76 996.06"
+*ImageableArea A4/A4: "13.44 12.06 581.76 829.74"
+*ImageableArea Executive/Executive: "13.32 12.06 508.68 744.06"
+*ImageableArea A5/A5: "12.00 12.00 408.00 583.00"
+*ImageableArea Comm10/Com-10 Env: "12.12 12.06 284.76 672.06"
+*ImageableArea Monarch/Monarch Env: "12.72 12.06 266.16 528.06"
+*ImageableArea DL/DL Env: "13.8 12.06 297.96 611.58 "
+*ImageableArea C5/C5 Env: "12.6 12.06 446.52 637.02 "
+*ImageableArea B5/B5 Env: "13.2 12.06 485.52 696.54 "
+*?ImageableArea: "
+   /cvp { (                ) cvs print ( ) print } bind def
+   /upperright {10000 mul floor 10000 div} bind def
+   /lowerleft {10000 mul ceiling 10000 div} bind def
+   newpath clippath pathbbox
+   4 -2 roll exch 2 {lowerleft cvp} repeat
+   exch 2 {upperright cvp} repeat flush
+"
+*End
+*DefaultPaperDimension: Letter 
+*PaperDimension Letter/Letter: "612 792"
+*PaperDimension Legal/Legal: "612 1008"
+*PaperDimension A4/A4: "595 842"
+*PaperDimension Executive/Executive: "522 756"
+*PaperDimension A5/A5: "420 595"
+*PaperDimension Comm10/Com-10 Env: "297 684"
+*PaperDimension Monarch/Monarch Env: "279 540"
+*PaperDimension DL/DL Env: "312 624"
+*PaperDimension C5/C5 Env: "459 649"
+*PaperDimension B5/B5 Env: "499 708"
+*RequiresPageRegion All: True
+*LandscapeOrientation: Plus90
+*MaxMediaWidth: "612"
+*HWMargins: 16 16 16 16
+*CustomPageSize True: "
+      pop
+      pop
+      pop
+     3 dict begin
+     /DeferredMediaSelection true def
+     2 array astore /PageSize exch def
+     /ImagingBBox null def
+     currentdict end setpagedevice
+"
+*End
+*ParamCustomPageSize Width: 1 points 216 612
+*ParamCustomPageSize Height: 2 points 360 1008
+*ParamCustomPageSize WidthOffset: 3 points 0 0
+*ParamCustomPageSize HeightOffset: 4 points 0 0
+*ParamCustomPageSize Orientation: 5 int 0 0
+*ScreenFreq: "85.0"
+*ScreenAngle: "45.0"
+*ResScreenFreq 600dpi/600 dpi: "85.0"
+*ResScreenAngle 600dpi/600 dpi: "45.0"
+*ResScreenFreq 300dpi/300 dpi: "60.0"
+*ResScreenAngle 300dpi/300 dpi: "45.0"
+*OpenUI *Halftone/Levels of Gray: PickOne
+*OrderDependency: 10 DocumentSetup *Halftone
+*DefaultHalftone: PrintersDefault
+*Halftone PrintersDefault/Printer's Current Setting: ""
+*Halftone Enhanced/Enhanced: "
+   << /Install {
+     currentpagedevice /HWResolution get
+     dup 0 get 600 eq exch 1 get 600 eq and
+     { /EnhancedColorRendering600 } { /EnhancedColorRendering } ifelse
+     /ColorRendering findresource setcolorrendering
+     /EnhancedHalftone /Halftone findresource sethalftone
+     { } settransfer false setstrokeadjust
+   }
+   >> setpagedevice
+   currentpagedevice /HWResolution get dup 0 get 600 eq exch 1 get 600 eq and
+   {
+       << /PostRenderingEnhance true
+            /PostRenderingEnhanceDetails << /REValue 0 /Type 8 >>
+       >> setpagedevice
+   } if
+   /setscreen { pop pop pop } def
+   /setcolorscreen { pop pop pop pop pop pop pop pop pop pop pop pop } def
+   /sethalftone { pop } def 
+"
+*End
+*Halftone Standard/Standard: "
+   << /Install {
+     currentpagedevice /HWResolution get
+     dup 0 get 600 eq exch 1 get 600 eq and dup
+     currentpagedevice /PostRenderingEnhance get
+     currentpagedevice /PostRenderingEnhanceDetails get /REValue get 0 ne and
+    { {/DefaultColorRenderingRE600} {/DefaultColorRenderingRE} ifelse}
+     { {/DefaultColorRendering600} {/DefaultColorRendering} ifelse} ifelse
+     /ColorRendering findresource setcolorrendering
+     { /DefaultHalftone600 } {/DefaultHalftone} ifelse
+     /Halftone findresource sethalftone
+    {} settransfer false setstrokeadjust
+   }
+   >> setpagedevice
+   currentpagedevice /HWResolution get dup 0 get 600 eq exch 1 get 600 eq and
+   {
+       << /PostRenderingEnhance true
+            /PostRenderingEnhanceDetails << /REValue 0 /Type 8 >>
+       >> setpagedevice
+   } if
+"
+*End
+*?Halftone: "
+      currenthalftone /HalftoneType get 9 eq 
+     {(Enhanced)} {(Standard)} ifelse = flush
+"
+*End
+*CloseUI: *Halftone
+*OpenUI *RET/Resolution Enhancement: PickOne
+*DefaultRET: PrinterDefault
+*OrderDependency: 20 DocumentSetup *RET
+*RET PrinterDefault/Printer's Current Setting: ""
+*RET OFF/Off: "
+<< /PostRenderingEnhance true
+     /PostRenderingEnhanceDetails << /REValue 0 /Type 8 >>
+>> setpagedevice"
+*End
+*RET LIGHT/Light: "
+<< /PostRenderingEnhance true
+     /PostRenderingEnhanceDetails << /REValue 1 /Type 8 >>
+>> setpagedevice"
+*End
+*RET MEDIUM/Medium: "
+<< /PostRenderingEnhance true
+     /PostRenderingEnhanceDetails << /REValue 2 /Type 8 >>
+>> setpagedevice"
+*End
+*RET DARK/Dark: "
+<< /PostRenderingEnhance true
+     /PostRenderingEnhanceDetails << /REValue 3 /Type 8 >>
+>> setpagedevice"
+*End
+*?RET: "
+    currentpagedevice /PostRenderingEnhanceDetails get /REValue get
+    [(OFF) (LIGHT) (MEDIUM) (DARK)]  exch get print
+"
+*End
+*CloseUI: *RET
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.006S)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.006S)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.007S)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.007S)" Standard ROM
+*Font Bookman-Demi: Standard "(001.003S)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.003S)" Standard ROM
+*Font Bookman-Light: Standard "(001.003S)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.003S)" Standard ROM
+*Font Courier: Standard "(002.004S)" Standard ROM
+*Font Courier-Bold: Standard "(002.004S)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002.004S)" Standard ROM
+*Font Courier-Oblique: Standard "(002.004S)" Standard ROM
+*Font Helvetica: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.007S)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.007S)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.007S)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007S)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.006S)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.009S)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.007S)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.006S)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.007S)" Standard ROM
+*Font Palatino-Bold: Standard "(001.005S)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.005S)" Standard ROM
+*Font Palatino-Italic: Standard "(001.005S)" Standard ROM
+*Font Palatino-Roman: Standard "(001.005S)" Standard ROM
+*Font Symbol: Special "(001.007S)" Special ROM
+*Font Times-Bold: Standard "(001.007S)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.009S)" Standard ROM
+*Font Times-Italic: Standard "(001.007S)" Standard ROM
+*Font Times-Roman: Standard "(001.007S)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.007S)" Standard ROM
+*Font ZapfDingbats: Special "(001.004S)" Special ROM
+*Password: "()"
+*ExitServer: "
+ count 0 eq
+ { false } { true exch startjob } ifelse
+ not {
+     (WARNING: Cannot modify initial VM.) =
+     (Missing or invalid password.) =
+     (Please contact the author of this software.) = flush quit
+     } if
+"
+*End

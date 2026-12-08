@@ -1,0 +1,486 @@
+[version]
+Class=DISPLAY
+signature="$CHICAGO$"
+Provider=%MS%
+LayoutFile=layout.inf,layout1.inf,layout2.inf
+DriverVer=06/08/2000
+[Manufacturer]
+"%Mfg%"=Mfg
+[Mfg]
+"RAGE XL AGP 2X"=			MACXW4_AGP_ENU, PCI\VEN_1002&DEV_474D&SUBSYS_474D1002, PCI\VEN_1002&DEV_474D
+"RAGE XL AGP 2X"=			MACXW4_AGP_ENU, PCI\VEN_1002&DEV_474E&SUBSYS_474E1002, PCI\VEN_1002&DEV_474E
+"RAGE XL PCI"=				MACXW4_AGP_ENU, PCI\VEN_1002&DEV_474F&SUBSYS_474F1002, PCI\VEN_1002&DEV_474F
+"RAGE XL PCI"=				MACXW4_AGP_ENU, PCI\VEN_1002&DEV_4752&SUBSYS_47521002, PCI\VEN_1002&DEV_4752
+"RAGE LT PRO AGP 2X"=			MACXW4_AGP_2CRTC_ENU, PCI\VEN_1002&DEV_4C42&SUBSYS_10024C42, PCI\VEN_1002&DEV_4C42
+"RAGE LT PRO PCI"=			MACXW4_AGP_2CRTC_ENU, PCI\VEN_1002&DEV_4C50&SUBSYS_10024C50, PCI\VEN_1002&DEV_4C50
+"RAGE LT PRO PCI"=			MACXW4_AGP_2CRTC_ENU, PCI\VEN_1002&DEV_4C49&SUBSYS_10024C49, PCI\VEN_1002&DEV_4C49
+"RAGE MOBILITY AGP"=			MACXW4_AGP_2CRTC_ENU, PCI\VEN_1002&DEV_4C4D&SUBSYS_10024C4D, PCI\VEN_1002&DEV_4C4D
+"RAGE MOBILITY AGP"=			MACXW4_AGP_2CRTC_ENU, PCI\VEN_1002&DEV_4C4E&SUBSYS_10024C4E, PCI\VEN_1002&DEV_4C4E
+"RAGE MOBILITY PCI"=			MACXW4_AGP_2CRTC_ENU, PCI\VEN_1002&DEV_4C52&SUBSYS_10024C52, PCI\VEN_1002&DEV_4C52
+"RAGE MOBILITY PCI"=			MACXW4_AGP_2CRTC_ENU, PCI\VEN_1002&DEV_4C53&SUBSYS_10024C53, PCI\VEN_1002&DEV_4C53
+"RAGE PRO TURBO AGP 2X"=	MACXW4_AGP_ENU,     PCI\VEN_1002&DEV_4742
+"RAGE PRO TURBO AGP"=		MACXW4_PCI_ENU,     PCI\VEN_1002&DEV_4744
+"RAGE PRO TURBO PCI"=   	MACXW4_PCI_ENU,     PCI\VEN_1002&DEV_4749
+"RAGE PRO TURBO PCI"=		MACXW4_PCI_ENU,     PCI\VEN_1002&DEV_4750
+"All-In-Wonder PRO AGP NTSC"	=	MACXW4_AGP_ENU_AIW,, PCI\VEN_1002&DEV_4742
+"All-In-Wonder PRO AGP PAL/SECAM"=	MACXW4_AGP_ENU_AIW,, PCI\VEN_1002&DEV_4742
+"All-In-Wonder PRO PCI NTSC"	=	MACXW4_PCI_ENU_AIW,, PCI\VEN_1002&DEV_4749
+"All-In-Wonder PRO PCI PAL/SECAM"=	MACXW4_PCI_ENU_AIW,, PCI\VEN_1002&DEV_4749
+"All-In-Wonder PRO PCI PAL/SECAM"=	MACXW4_PCI_ENU_AIW,, PCI\VEN_1002&DEV_4744
+"All-In-Wonder PRO PCI NTSC"	=	MACXW4_PCI_ENU_AIW,, PCI\VEN_1002&DEV_4744
+"All-In-Wonder PRO PCI NTSC"	=	MACXW4_PCI_ENU_AIW,, PCI\VEN_1002&DEV_4750
+"All-In-Wonder PRO PCI PAL/SECAM"=	MACXW4_PCI_ENU_AIW,, PCI\VEN_1002&DEV_4750
+[MACXW4_PCI_ENU]
+CopyFiles=SysFiles1, MACXW4_CopyFiles, MACXW4_CopyFiles_ENU, MACXW4_CopyFiles_3DFiles, MACXW4_Desktop_Files, SysFiles2
+DelFiles=MACXW4_DelFiles
+DelReg=MACXW4_DelReg, MACXW4_DelReg_Pages
+AddReg=MACXW4_AddReg, MACXW4_Desktop_AddReg, MACXW4_AddReg_ENU, MACXW4_AddReg_1CRTC
+UpdateInis=VPM_UpdateInis
+UninstallFiles=MACXW4_UnInstall_Files, MACXW4_Desktop_Files
+CleanFiles=MACXW4_Copy_ENU, MACXW4_CopyFiles_3DFiles, SysFiles1, SysFiles2
+UninstallReg=MACXW4_Desktop_AddReg, MACXW4_AddReg_ENU, MACXW4_DelReg_Pages
+CleanReg=MACXW4_AddReg, MACXW4_CleanReg
+UninstallUpdateInis=VPM_UpdateInis
+DriverVer=06/08/2000
+[MACXW4_AGP_ENU]
+CopyFiles=SysFiles1, MACXW4_CopyFiles, MACXW4_CopyFiles_ENU, MACXW4_CopyFiles_AGP, MACXW4_CopyFiles_3DFiles, MACXW4_Desktop_Files, SysFiles2
+DelFiles=MACXW4_DelFiles
+DelReg=MACXW4_DelReg, MACXW4_DelReg_Pages
+AddReg=MACXW4_AddReg, MACXW4_Desktop_AddReg, MACXW4_AddReg_ENU, MACXW4_AddReg_AGP, MACXW4_AddReg_1CRTC
+UpdateInis=VPM_UpdateInis
+UninstallFiles=MACXW4_UnInstall_Files, MACXW4_Desktop_Files
+CleanFiles=MACXW4_Copy_ENU, MACXW4_CopyFiles_AGP, MACXW4_CopyFiles_3DFiles, SysFiles1, SysFiles2
+UninstallReg=MACXW4_Desktop_AddReg, MACXW4_AddReg_ENU, MACXW4_DelReg_Pages
+CleanReg=MACXW4_AddReg, MACXW4_CleanReg, MACXW4_AddReg_AGP
+UninstallUpdateInis=VPM_UpdateInis
+DriverVer=06/08/2000
+[MACXW4_PCI_ENU_AIW]
+CopyFiles=SysFiles1, MACXW4_CopyFiles, MACXW4_CopyFiles_ENU, MACXW4_CopyFiles_3DFiles, MACXW4_Desktop_Files, SysFiles2,  INFFiles, INFOtherFiles
+DelFiles=MACXW4_DelFiles
+DelReg=MACXW4_DelReg, MACXW4_DelReg_Pages
+AddReg=MACXW4_AddReg, MACXW4_Desktop_AddReg, MACXW4_AddReg_ENU, MACXW4_AddReg_1CRTC, MACXW4_AddReg_AIW
+UpdateInis=VPM_UpdateInis
+UninstallFiles=MACXW4_UnInstall_Files, MACXW4_Desktop_Files
+CleanFiles=MACXW4_Copy_ENU, MACXW4_CopyFiles_3DFiles, SysFiles1, SysFiles2, INFFiles, INFOtherFiles
+UninstallReg=MACXW4_Desktop_AddReg, MACXW4_AddReg_ENU, MACXW4_DelReg_Pages
+CleanReg=MACXW4_AddReg, MACXW4_CleanReg
+UninstallUpdateInis=VPM_UpdateInis
+DriverVer=06/08/2000
+[MACXW4_AGP_ENU_AIW]
+CopyFiles=SysFiles1, MACXW4_CopyFiles, MACXW4_CopyFiles_ENU, MACXW4_CopyFiles_AGP, MACXW4_CopyFiles_3DFiles, MACXW4_Desktop_Files, SysFiles2, INFFiles, INFOtherFiles
+DelFiles=MACXW4_DelFiles
+DelReg=MACXW4_DelReg, MACXW4_DelReg_Pages
+AddReg=MACXW4_AddReg, MACXW4_Desktop_AddReg, MACXW4_AddReg_ENU, MACXW4_AddReg_AGP, MACXW4_AddReg_1CRTC, MACXW4_AddReg_AIW
+UpdateInis=VPM_UpdateInis
+UninstallFiles=MACXW4_UnInstall_Files, MACXW4_Desktop_Files
+CleanFiles=MACXW4_Copy_ENU, MACXW4_CopyFiles_AGP, MACXW4_CopyFiles_3DFiles, SysFiles1, SysFiles2, INFFiles, INFOtherFiles
+UninstallReg=MACXW4_Desktop_AddReg, MACXW4_AddReg_ENU, MACXW4_DelReg_Pages
+CleanReg=MACXW4_AddReg, MACXW4_CleanReg, MACXW4_AddReg_AGP
+UninstallUpdateInis=VPM_UpdateInis
+DriverVer=06/08/2000
+[MACXW4_AGP_2CRTC_ENU]
+CopyFiles=SysFiles1, MACXW4_CopyFiles, MACXW4_CopyFiles_ENU, MACXW4_CopyFiles_AGP, MACXW4_CopyFiles_3DFiles, MACXW4_Desktop_Files, SysFiles2
+DelFiles=MACXW4_DelFiles
+DelReg=MACXW4_DelReg, MACXW4_DelReg_Pages
+AddReg=MACXW4_AddReg, MACXW4_Desktop_AddReg, MACXW4_AddReg_ENU, MACXW4_AddReg_AGP, MACXW4_AddReg_2CRTC
+UpdateInis=VPM_UpdateInis
+UninstallFiles=MACXW4_UnInstall_Files, MACXW4_Desktop_Files
+CleanFiles=MACXW4_Copy_ENU, MACXW4_CopyFiles_AGP, MACXW4_CopyFiles_3DFiles, SysFiles1, SysFiles2
+UninstallReg=MACXW4_Desktop_AddReg, MACXW4_AddReg_ENU, MACXW4_DelReg_Pages
+CleanReg=MACXW4_AddReg, MACXW4_CleanReg, MACXW4_AddReg_AGP
+UninstallUpdateInis=VPM_UpdateInis
+DriverVer=06/08/2000
+[MACXW4_DelReg]
+HKR,,DevLoader
+HKR,,Ver
+HKR,DEFAULT
+HKR,MODES
+HKR,CURRENT
+HKLM,"%SW_DSP_PSH%\DriverPages"
+HKLM,"%SS_DSP%\00\TVOut"
+HKLM,"%SS_DSP%\00\Modes\TVOut"
+HKLM,"%SW_DSK_PSH%\ATIPages"
+HKLM,%SW_MS_RUN%,Atitask
+HKLM,%SW_MS_RUN%,AtiPTA
+HKLM,%SW_MS_RUN%,AtiKey
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunServices",ATIPOLAB
+HKLM,"Software\Microsoft\Windows NT\CurrentVersion\OpenGLDrivers\ATI ICD Settings"
+HKLM,"%SW_DSP_PSH%\ATIPagesEx"
+HKLM,"%SW_DSK_PSH%\ATIPagesEx"
+HKR,"%SX_PSH%\ATIPagesEx"
+HKLM,"%SW_DSP_PSH%\ATIPages"
+HKLM,"%SW_DSP_PSH%\ATIPagesX"
+HKLM,"%SW_DSP_PSH%\ATIPagesX2"
+HKLM,"%SW_DSK_PSH%\ATIPages"
+HKLM,"%SW_DSK_PSH%\ATIPagesX"
+HKLM,"%SW_DSK_PSH%\ATIPagesX2"
+HKR,"%SX_PSH%\ATIPagesX"
+HKR,"%SX_PSH%\ATIPagesX2"
+HKLM,"Software\ATI Technologies\Desktop"
+HKLM,"Software\ATI Technologies\Desktop\Icon"
+HKLM,"Software\ATI Technologies\Driver\DVD"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\OpenGLDrivers",ATOGLRP9,,"atoglrp9"
+[MACXW4_DelReg_Pages]
+HKLM,"%SW_DSP_PSH%\DriverPages"
+HKLM,"%SW_DSP_PSH%\ATIPagesEx"
+HKLM,"%SW_DSK_PSH%\ATIPagesEx"
+HKR,"%SX_PSH%\ATIPagesEx"
+HKLM,"%SW_DSP_PSH%\ATIPages"
+HKLM,"%SW_DSP_PSH%\ATIPagesX"
+HKLM,"%SW_DSK_PSH%\ATIPages"
+HKLM,"%SW_DSK_PSH%\ATIPagesX"
+HKR,"%SX_PSH%\ATIPagesX"
+HKR,"%SX_PSH%\ATIPagesX2"
+[MACXW4_AddReg]
+HKR,,Ver,,"4.00"
+HKR,,DevLoader,,"*vdd"
+HKR,DEFAULT,Mode,,"8,640,480"
+HKR,DEFAULT,drv,,"ati_drae.drv"
+HKR,DEFAULT,drv2,,"ati_drae.drv"
+HKR,DEFAULT,vdd,,"*vdd,*vflatd"
+HKR,DEFAULT,minivdd,,"ati_vxae.vxd"
+HKR,DEFAULT,minivdd2,,"ati_vxae.vxd"
+HKR,DEFAULT,RefreshRate,,0
+HKR,DEFAULT,DDC,,"1"
+HKR,"MODES\8\640,480",,,"60,72,75,85,90,100,120,160"
+HKR,"MODES\8\720,480",,,"60,72,75,85"
+HKR,"MODES\8\800,600",,,"60,70,72,75,85,90,100,120,160"
+HKR,"MODES\8\848,480"
+HKR,"MODES\8\864,480"
+HKR,"MODES\8\1024,600"
+HKR,"MODES\8\1024,768",,,"60,70,72,75,85,90,100,120,140,150"
+HKR,"MODES\8\1152,864",,,"60,70,72,75,85,90,100"
+HKR,"MODES\8\1280,1024",,,"60,70,75,85,90"
+HKR,"MODES\8\1600,1200",,,"60,75"
+HKR,"MODES\16\640,480"
+HKR,"MODES\16\720,480"
+HKR,"MODES\16\800,600"
+HKR,"MODES\16\848,480"
+HKR,"MODES\16\864,480"
+HKR,"MODES\16\1024,600"
+HKR,"MODES\16\1024,768"
+HKR,"MODES\16\1152,864"
+HKR,"MODES\16\1280,1024"
+HKR,"MODES\16\1600,1200"
+HKR,"MODES\24\640,480"
+HKR,"MODES\24\720,480"
+HKR,"MODES\24\800,600"
+HKR,"MODES\24\848,480"
+HKR,"MODES\24\864,480"
+HKR,"MODES\24\1024,600"
+HKR,"MODES\24\1024,768"
+HKR,"MODES\24\1152,864"
+HKR,"MODES\24\1280,1024"
+HKR,"MODES\24\1600,1200"
+HKR,"MODES\32\640,480"
+HKR,"MODES\32\720,480"
+HKR,"MODES\32\800,600"
+HKR,"MODES\32\848,480"
+HKR,"MODES\32\864,480"
+HKR,"MODES\32\1024,600"
+HKR,"MODES\32\1024,768"
+HKR,"MODES\32\1152,864"
+HKR,"MODES\32\1280,1024"
+HKR,"MODES\32\1600,1200"
+HKR,"INFO\INFO",INIT,1,1
+HKR,"INFO\INFO\ROOT",Path,,"%a%s"
+HKR,"INFO\INFO\ROOT",ReleaseVersion,,"J5.10.0-T09"
+HKR,,ReleaseVersion,,"J5.10.0-T09"
+HKR,"INFO\INFO\3DHAL",eBMMode,1,1
+HKR,"INFO\INFO\3DHAL",PBFlag,1,3
+HKR,"INFO\INFO\DAL",Path,,"%a%sDAL"
+HKR,"INFO\INFO\DAL",DALRULE_NOTVANDLCDONCRTC,1,01,00,00,00
+HKR,"INFO\INFO\DAL",DALRULE_SELECTION_SCHEME,1,01,00,00,00
+HKR,"INFO\INFO\DAL",DALRULE_NOFORCEBOOT,1,01,00,00,00
+HKR,"INFO\INFO\DAL",DALNonStandardModes,1,80,02,E0,01,00,00,A0,00,20,03,58,02,00,00,78,00,20,03,58,02,00,00,A0,00,00,04,00,03,00,00,78,00,00,04,00,03,00,00,8C,00,00,04,00,03,00,00,96,00,40,06,B0,04,00,00,4B,00
+HKLM,"Software\ATI Technologies\Driver",BMDefault,,"0"
+HKLM,"Software\ATI Technologies\Driver",MPP,,"1"
+HKLM,"Software\ATI Technologies\Driver",Restore3,,"1"
+HKLM,"Software\ATI Technologies\Driver",StrictMode,,"1"
+HKLM,"Software\ATI Technologies\Driver\DVD","2",,"Atimiaae.dll"
+[MACXW4_AddReg_AIW]
+HKR,"ENUM\Device1",pnpid,,"atitunep"
+HKR,"ENUM\Device2",pnpid,,"bt829pro"
+HKR,"ENUM\Device3",pnpid,,"atixbar"
+HKR,"ENUM\Device4",pnpid,,"atitvaudio"
+[MACXW4_Desktop_AddReg]
+HKR,,EnumPropPages,,"ati9diae.dll,EnumPropPages"
+HKLM,"%SW_DSP_PSH%\ATIPagesEx",,,"{700B1221-CAFF-11d1-B9DE-000000001B1B}"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Controls Folder\Desktop\shellex\PropertySheetHandlers\ATIPagesEx",,,"{700B1221-CAFF-11d1-B9DE-000000001B1B}"
+HKR,"shellex\PropertySheetHandlers\ATIPagesEx",,,"{700B1221-CAFF-11d1-B9DE-000000001B1B}"
+HKCR,"CLSID\{700B1221-CAFF-11d1-B9DE-000000001B1B}\InProcServer32",,,"atippaxx.dll"
+HKCR,"CLSID\{700B1221-CAFF-11d1-B9DE-000000001B1B}\InProcServer32",ThreadingModel,,"Apartment"
+HKCR,"Display.DisplayServer",,,"DisplayServer Class"
+HKCR,"Display.DisplayServer\CLSID",,,"{E62DCD80-C262-11d1-A419-006097923041}"
+HKCR,"Display.DisplayServer.1",,,"DisplayServer Class"
+HKCR,"Display.DisplayServer.1\CLSID",,,"{E62DCD80-C262-11d1-A419-006097923041}"
+HKCR,"CLSID\{E62DCD80-C262-11d1-A419-006097923041}",,,"DisplayServer Class"
+HKCR,"CLSID\{E62DCD80-C262-11d1-A419-006097923041}\InProcServer32",,,"atipdsxx.dll"
+HKCR,"CLSID\{E62DCD80-C262-11d1-A419-006097923041}\ProgID",,,"Display.DisplayServer.1"
+HKCR,"CLSID\{E62DCD80-C262-11d1-A419-006097923041}\VersionIndependentProgID",,,"Display.DisplayServer"
+HKCR,"CLSID\{2EADFE65-C751-11D1-A636-0000E8DB1EA2}",,,"ATI Driver Access Object, DAO Server"
+HKCR,"CLSID\{2EADFE65-C751-11D1-A636-0000E8DB1EA2}\InProcServer32",,,"atipdaxx.dll"
+HKCR,"CLSID\{2EADFE65-C751-11D1-A636-0000E8DB1EA2}\ProgID",,,"DriverAccessObject.DAO.1"
+HKCR,"CLSID\{2EADFE65-C751-11D1-A636-0000E8DB1EA2}\TypeLib",,,"{2EADFE64-C751-11D1-A636-0000E8DB1EA2}"
+HKCR,"CLSID\{2EADFE65-C751-11D1-A636-0000E8DB1EA2}\VersionIndependentProgID",,,"DriverAccessObject.DAO"
+HKCR,"CLSID\{F2B8E361-D2E2-11D1-A41F-00609729B902}",,,"User Interface Object, AtiPropertySheet"
+HKCR,"CLSID\{F2B8E361-D2E2-11D1-A41F-00609729B902}\InProcServer32",,,"atipuixx.dll"
+HKCR,"CLSID\{F2B8E361-D2E2-11D1-A41F-00609729B902}\ProgID",,,"UserInterfaceObject.AtiPropertySheet.1"
+HKCR,"CLSID\{F2B8E361-D2E2-11D1-A41F-00609729B902}\VersionIndependentProgID",,,"UserInterfaceObject.AtiPropertySheet"
+HKLM,"SOFTWARE\ATI Technologies\Desktop\UIO","Resource Path",,"atrpuixx.enu"
+HKLM,"SOFTWARE\ATI Technologies\Desktop\UIO","WarnUser",,"1"
+HKLM,"SOFTWARE\ATI Technologies\Desktop\UIO","ViewCrt",,"0"
+HKLM,"SOFTWARE\ATI Technologies\Desktop\UIO","ViewTv",,"0"
+HKLM,"SOFTWARE\ATI Technologies\Desktop\UIO","ViewLcd",,"0"
+HKLM,"SOFTWARE\ATI Technologies\Desktop\UIO\Colour","TrackbarGammaPos",,"0"
+HKLM,"SOFTWARE\ATI Technologies\Desktop\UIO\Colour","NumSplinePtsReds",,"3"
+HKLM,"SOFTWARE\ATI Technologies\Desktop\UIO\Colour","NumSplinePtsGreen",,"3"
+HKLM,"SOFTWARE\ATI Technologies\Desktop\UIO\Colour","NumSplinePtsBlue",,"3"
+HKLM,"SOFTWARE\ATI Technologies\Desktop\UIO\HELPFILE","Enu",,"Ati95def.hlp"
+HKLM,"Software\ATI Technologies\Desktop",HelpFile,,"ati%s%s.hlp"
+HKLM,"Software\ATI Technologies\Desktop",HelpID,,"3"
+HKLM,"Software\ATI Technologies\Desktop",CenterPopups,,"0"
+HKLM,"Software\ATI Technologies\Desktop",EnableIcon,,"1"
+HKLM,"Software\ATI Technologies\Desktop",LoadPages,1,03,00,00,00
+HKLM,"Software\ATI Technologies\Desktop",D3D,1,00,00,00,00
+HKLM,"Software\ATI Technologies\Desktop",OpenGL,1,00,00,00,00
+HKLM,"Software\ATI Technologies\Desktop\IconTA","Side Image",,"1"
+HKLM,"Software\ATI Technologies\Desktop\IconTA","Show Icons",,"0"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Settings\ATI Icon Settings",Executable,,"atiptaxx -?"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Settings\ATI Icon Settings",Icon,,"atiptaxx.exe"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Settings\ATI Icon Settings",IconIndex,,"0"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Settings\Display Settings",Executable,,"rundll32 shell32.dll,Control_RunDLL desk.cpl"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Settings\Display Settings",Icon,,"deskcp16.dll"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Settings\Display Settings",IconIndex,,"0"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Settings\Device Settings",Executable,,"rundll32 shell32.dll,Control_RunDLL sysdm.cpl"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Settings\Device Settings",Icon,,"sysdm.cpl"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Settings\Device Settings",IconIndex,,"0"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Help\ATI Display Driver",Executable,,"m"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Help\ATI Display Driver",Icon,,"winhelp.exe"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Help\ATI Display Driver",IconIndex,,"0"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Help\ATI TV Out",Executable,,"t"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Help\ATI TV Out",Icon,,"winhelp.exe"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Help\ATI TV Out",IconIndex,,"0"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Help\ATI TV Out",Context,,"152"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Help\ATI TV Out",TVOut,,"1"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Help\ATI TV Out",ExecutableExtend,,">subcon"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Problem\ATI Display Driver",Executable,,"m"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Problem\ATI Display Driver",Icon,,"atiiprxx.exe"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Problem\ATI Display Driver",IconIndex,,"0"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Problem\ATI Display Driver",Context,,"90"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Problem\ATI Display Driver",ExecutableExtend,,">subcon"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Problem\ATI TV Out",Executable,,"t"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Problem\ATI TV Out",Icon,,"atiiprxx.exe"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Problem\ATI TV Out",IconIndex,,"0"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Problem\ATI TV Out",Context,,"200"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Problem\ATI TV Out",ExecutableExtend,,">subcon"
+HKLM,"Software\ATI Technologies\Desktop\IconTA\Problem\ATI TV Out",TVOut,,"1"
+HKLM,"Software\ATI Technologies\Desktop\Display Weights","Monitor",%REG_DWORD%,2
+HKLM,"Software\ATI Technologies\Desktop\Display Weights","Flat Panel",%REG_DWORD%,3
+HKLM,"Software\ATI Technologies\Desktop\Display Weights","Television",%REG_DWORD%,1
+HKCR,"CLSID\{EBB5845F-CA80-11CF-BD3C-008029E89281}\InProcServer32",,,"atitvo32.dll"
+HKCR,"CLSID\{EBB5845F-CA80-11CF-BD3C-008029E89281}\InProcServer32",ThreadingModel,,"Both"
+HKLM,"Software\ATI Technologies\Desktop",Retail,,"0"
+HKLM,"Software\ATI Technologies\Desktop",ShowAdjWarning,,"1"
+HKLM,"Software\ATI Technologies\Desktop",TVOverscan,,"0"
+HKLM,"Software\ATI Technologies\Desktop",No800TVSize,,"0"
+HKLM,"Software\ATI Technologies\Driver\OptimalMPEG",,,"1"
+HKLM,"Software\ATI Technologies\Driver\MpegInstall",,,"0"
+HKLM,"Software\CurrentControlSet\Services\Class\vpm",,,"ativd2xx.dll" 
+HKLM,"Software\ATI Technologies\Driver", PMBIOS, , "1"
+[MACXW4_AddReg_AGP]
+[MACXW4_AddReg_ENU]
+HKLM,%SW_MS_UINS_DRV%,DisplayName,,"ATI Display Driver"
+HKLM,%SW_ATI_SET%,,,"ATI Icon Settings"
+HKLM,%SW_DSP_SET%,,,"Display Settings"
+HKLM,%SW_DEV_SET%,,,"Device Settings"
+HKLM,%SW_HLP_DRV%,,,"ATI Desktop"
+HKLM,%SW_HLP_TVOUT%,,,"ATI Television Display"
+HKLM,%SW_PRO_DRV%,,,"ATI Desktop"
+HKLM,%SW_PRO_TVOUT%,,,"ATI Television Display"
+[MACXW4_AddReg_1CRTC]
+HKR,"INFO\INFO\3DHAL",Path,,"%a%s3DHAL"
+HKR,"INFO\INFO\DDHAL",Path,,"%a%sDDHAL"
+[MACXW4_AddReg_2CRTC]
+HKR,"INFO\INFO\ROOT",Path,,"%a%s"
+HKR,"INFO\INFO\ROOT",DDMemSplit,,"60"
+HKR,"INFO\INFO\3DHAL",Path,,"%a%s%d%s3DHAL"
+HKR,"INFO\INFO\DDHAL",Path,,"%a%s%d%sDDHAL"
+[DestinationDirs]
+DefaultDestDir=11               	
+INFFiles=17				
+SysFiles=11
+MACXW4_DelFiles=11
+[INFFiles]
+ATIVIDIN.INF
+Ativmdxx.inf
+[SysFiles1]
+[SysFiles2]
+[MACXW4_CopyFiles]
+ati_drae.drv
+ati_i9ae.dll
+[MACXW4_CopyFiles_ENU]
+[MACXW4_CopyFiles_3DFiles]
+ati_vxae.vxd
+ati_ddae.dll
+ati_3dae.dll
+ati_vpae.dll
+[MACXW4_CopyFiles_AGP]
+[MACXW4_Desktop_Files]
+[MACXW4_UnInstall_Files]
+atipdaxx.dll
+atipdsxx.dll
+atippaxx.dll
+atipuixx.dll
+atrpuixx.enu
+atfdftxx.hlp
+atmdftxx.hlp
+attdftxx.hlp
+atmdftxx.cnt
+ati2evae.exe
+ati2evae.dll
+atiptaxx.exe
+atrptaxx.enu
+atpdftxx.hlp
+atsdftxx.cnt
+atsdftxx.hlp
+atvdftxx.hlp
+atii16xx.dll
+atii32xx.dll
+atipuiab.deu
+atfdeuxx.hlp
+atmdeuxx.hlp
+attdeuxx.hlp
+atmdeuxx.cnt
+atpdeuxx.hlp
+atsdeuxx.cnt
+atsdeuxx.hlp
+atvdeuxx.hlp
+atrptaxx.deu
+atipuiab.fra
+atffraxx.hlp
+atmfraxx.hlp
+attfraxx.hlp
+atmfraxx.cnt
+atpfraxx.hlp
+atsfraxx.cnt
+atsfraxx.hlp
+atvfraxx.hlp
+atrptaxx.fra
+atipuiab.ita
+atfitaxx.hlp
+atmitaxx.hlp
+attitaxx.hlp
+atmitaxx.cnt
+atpitaxx.hlp
+atsitaxx.cnt
+atsitaxx.hlp
+atvitaxx.hlp
+atrptaxx.ita
+atipuiab.esp
+atfespxx.hlp
+atmespxx.hlp
+attespxx.hlp
+atmespxx.cnt
+atpespxx.hlp
+atsespxx.cnt
+atsespxx.hlp
+atvespxx.hlp
+atrptaxx.esp
+atipuiab.ptb
+atfptbxx.hlp
+atmptbxx.hlp
+attptbxx.hlp
+atmptbxx.cnt
+atpptbxx.hlp
+atsptbxx.cnt
+atsptbxx.hlp
+atvptbxx.hlp
+atrptaxx.ptb
+atipuiab.nld
+atfnldxx.hlp
+atmnldxx.hlp
+attnldxx.hlp
+atmnldxx.cnt
+atpnldxx.hlp
+atsnldxx.cnt
+atsnldxx.hlp
+atvnldxx.hlp
+atrptaxx.nld
+atipuiab.jpn
+atfjpnxx.hlp
+atmjpnxx.hlp
+attjpnxx.hlp
+atmjpnxx.cnt
+atpjpnxx.hlp
+atsjpnxx.cnt
+atsjpnxx.hlp
+atvjpnxx.hlp
+atrptaxx.jpn
+atipuiab.sve
+atfsvexx.hlp
+atmsvexx.hlp
+attsvexx.hlp
+atmsvexx.cnt
+atpsvexx.hlp
+atssvexx.cnt
+atssvexx.hlp
+atvsvexx.hlp
+atrptaxx.sve
+atipuiab.kor
+atfkorxx.hlp
+atmkorxx.hlp
+attkorxx.hlp
+atmkorxx.cnt
+atpkorxx.hlp
+atskorxx.cnt
+atskorxx.hlp
+atvkorxx.hlp
+atrptaxx.kor
+atipuiab.cht
+atfchtxx.hlp
+atmchtxx.hlp
+attchtxx.hlp
+atmchtxx.cnt
+atpchtxx.hlp
+atschtxx.cnt
+atschtxx.hlp
+atvchtxx.hlp
+atrptaxx.cht
+atipuiab.chs
+atfchsxx.hlp
+atmchsxx.hlp
+attchsxx.hlp
+atmchsxx.cnt
+atpchsxx.hlp
+atschsxx.cnt
+atschsxx.hlp
+atvchsxx.hlp
+atrptaxx.chs
+[MACXW4_DelFiles]
+ati64hlp.stb,,,1
+ati64hl2.stb,,,1
+atoglrp9.dll,,,1
+[VPM_UpdateInis]
+SYSTEM.INI,Drivers32,,"VIDC.YVU9=ATIYVU9.DLL"
+SYSTEM.INI,Drivers,,"VIDC.YVU9=IYVU9.DLL"
+SYSTEM.INI,Drivers,,"VPM=ATIVM6XX.DLL"
+[Strings]
+ClassName="Display"
+MS="Microsoft"
+Mfg="ATI Technologies Inc"
+SW_DSK="Software\ATI Technologies\Desktop"
+SW_MS_UINS_DRV="Software\Microsoft\Windows\CurrentVersion\Uninstall\ATI Display Driver"
+SW_DSP_PSH="Software\Microsoft\Windows\CurrentVersion\Controls Folder\Display\shellex\PropertySheetHandlers"
+SW_DSK_PSH="Software\Microsoft\Windows\CurrentVersion\Controls Folder\Desktop\shellex\PropertySheetHandlers"
+SX_PSH="shellex\PropertySheetHandlers"
+SS_DSP="System\CurrentControlSet\Services\Class\DISPLAY\ATI"
+SW_MS_RUN="Software\Microsoft\Windows\CurrentVersion\Run"
+SW_MS_RUO="Software\Microsoft\Windows\CurrentVersion\RunOnce"
+SW_ATI_SET="Software\ATI Technologies\Desktop\IconTA\Settings\ATI Icon Settings"
+SW_DSP_SET="Software\ATI Technologies\Desktop\IconTA\Settings\Display Settings"
+SW_DEV_SET="Software\ATI Technologies\Desktop\IconTA\Settings\Device Settings"
+SW_HLP_DRV="Software\ATI Technologies\Desktop\IconTA\Help\ATI Display Driver"
+SW_HLP_TVOUT="Software\ATI Technologies\Desktop\IconTA\Help\ATI TV Out"
+SW_PRO_DRV="Software\ATI Technologies\Desktop\IconTA\Problem\ATI Display Driver"
+SW_PRO_TVOUT="Software\ATI Technologies\Desktop\IconTA\Problem\ATI TV Out"

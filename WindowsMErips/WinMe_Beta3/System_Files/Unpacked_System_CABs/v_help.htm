@@ -1,0 +1,65 @@
+<!-- This document was created with HomeSite 2.5 -->
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+
+<HTML DIR="LTR">
+<HEAD>
+	<TITLE>BPC help</TITLE>
+<META HTTP-EQUIV="PICS-Label" CONTENT='(PICS-1.1 "<http://www.rsac.org/ratingsv01.html>" l comment "RSACi North America Server" by "inet@microsoft.com <mailto:inet@microsoft.com>" r (n 0 s 0 v 0 l 0))'>
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<META NAME="MS-IT-LOC" Content="component name">
+	<SCRIPT language="JavaScript">
+
+function showback () {
+	document.images[2].src='v_bak_de.JPG';
+	parent.frames(1).history.back();
+	
+	}
+	
+function showforward () {
+	document.images[3].src='v_for_de.JPG';
+	parent.frames(1).history.forward();
+	
+	}
+
+</SCRIPT>
+<OBJECT ID="TVViewer" WIDTH=1 HEIGHT=1
+     CLASSID="CLSID:1A47CF8E-A9F2-11D0-A8EC-00AA00B78C29">
+</OBJECT>
+<SCRIPT FOR=document EVENT=onclick LANGUAGE="JScript">
+Temp=window.event.srcElement.src;
+if (Temp.indexOf ("gud_high.JPG") >= 0) {
+	TVViewer.tvx.Tune (-1,99,-1, -1, 0 );
+	}
+else
+;
+</SCRIPT>
+</HEAD>
+<body BACKGROUND="vga/HTM/images/v_backgr.JPG">
+
+<IMG STYLE="position:absolute;top:8; left:13; z-index:-1" SRC="vga/HTM/images/v_help_s.JPG" alt=" ">
+<OBJECT STYLE="position:absolute;top:430; left:47"
+		id=RETURN_TO_TVX
+		classid="clsid:a74e7f08-c3d2-11cf-8578-00805fe4809b"
+		BORDER=0
+		VSPACE=0
+		HSPACE=0
+		ALIGN=TOP
+                HEIGHT=31
+                WIDTH=112
+	>
+    <PARAM NAME="BackgroundImage" VALUE="\help\tv viewer\vga\htm\images\v_clo_no.bmp">
+    <PARAM NAME="HotImage" VALUE="\help\tv viewer\vga\htm\images\v_clo_hi.bmp">
+	<PARAM NAME="ProgramFontName" VALUE="Lucida Sans">
+	<PARAM NAME="ProgramFontSize" VALUE=180>
+	<PARAM NAME="ProgramFontBold" VALUE=TRUE>
+	</OBJECT>
+
+<A href="JavaScript:guide ()" onmouseover="document.images[1].src='vga/HTM/images/v_gud_hi.JPG'; return true;" onmouseout="document.images[1].src='vga/HTM/images/v_gud_no.JPG'; return true;"><IMG STYLE="position:absolute;top:430; left:172; z-index:-1" SRC="vga/HTM/images/v_gud_no.JPG" alt=" "></a>
+<A href="JavaScript:showback ()"  onmouseover="document.images[2].src='vga/HTM/images/v_bak_hi.JPG'; return true;" onmouseout="document.images[2].src='vga/HTM/images/v_bak_no.JPG'; return true;"><IMG STYLE="position:absolute;top:430; left:352; z-index:-1" SRC="vga/HTM/images/v_bak_no.JPG" alt=" "></a>
+<A href="JavaScript:showforward ()" onmouseover="document.images[3].src='vga/HTM/images/v_for_hi.JPG'; return true;" onmouseout="document.images[3].src='vga/HTM/images/v_for_no.JPG'; return true;"><IMG STYLE="position:absolute;top:430; left:478; z-index:-1" SRC="vga/HTM/images/v_for_no.JPG" alt=" "></a>
+
+<iframe STYLE="position:absolute;top:78; left:30; z-index:-1" SRC="vga/misc/flyout.htm" FRAMEBORDER=0 WIDTH=286 HEIGHT=346>
+<iframe STYLE="position:absolute;top:25; left:321; z-index:-1" SRC="htm\tvstart.htm" FRAMEBORDER=0 WIDTH=286 HEIGHT=399>
+
+</BODY>
+</HTML>

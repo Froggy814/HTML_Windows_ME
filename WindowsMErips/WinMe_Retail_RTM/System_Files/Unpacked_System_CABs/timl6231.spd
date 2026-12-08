@@ -1,0 +1,281 @@
+*PPD-Adobe: "4.2"
+*% TIML6231.spd: Simplified form of TIML6231.ppd
+*LanguageEncoding: ISOLatin1
+*PCFileName: "TIML6231.PPD"
+*Product: "(microLaser 600)"
+*PSVersion: "(2014.107) 33"
+*ModelName: "TI microLaser 600 2014.107 PS23"
+*NickName: "TI microLaser 600 2014.107 PS23"
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *InstalledMemory/Memory Configuration: PickOne
+*DefaultInstalledMemory: 2Meg
+*InstalledMemory 2Meg: ""
+*InstalledMemory 3Meg: ""
+*InstalledMemory 4Meg: ""
+*InstalledMemory 6Meg: ""
+*InstalledMemory 10Meg: ""
+*CloseUI: *InstalledMemory
+*CloseGroup: InstallableOptions
+*UIConstraints: *InstalledMemory 2Meg *PageSize Legal
+*UIConstraints: *InstalledMemory 3Meg *PageSize Legal_2mb
+*UIConstraints: *InstalledMemory 4Meg *PageSize Legal_2mb
+*UIConstraints: *InstalledMemory 6Meg *PageSize Legal_2mb
+*UIConstraints: *InstalledMemory 10Meg *PageSize Legal_2mb
+*UIConstraints: *InputSlot Cassette *PageSize B5
+*UIConstraints: *InputSlot Cassette *PageSize Executive
+*UIConstraints: *InputSlot Cassette *PageSize Com10
+*UIConstraints: *InputSlot Cassette *PageSize Monarch
+*UIConstraints: *InputSlot Cassette *PageSize DL
+*UIConstraints: *InputSlot Cassette *PageSize C5
+*UIConstraints: *PageSize B5 *InputSlot Cassette
+*UIConstraints: *PageSize Executive *InputSlot Cassette
+*UIConstraints: *PageSize Com10 *InputSlot Cassette
+*UIConstraints: *PageSize Monarch *InputSlot Cassette
+*UIConstraints: *PageSize DL *InputSlot Cassette
+*UIConstraints: *PageSize C5 *InputSlot Cassette
+*LanguageLevel: "2"
+*Protocols: BCP
+*FreeVM: "351872"
+*VMOption 2Meg: "351872"
+*VMOption 3Meg: "1228416"
+*VMOption 4Meg: "2260608"
+*VMOption 6Meg: "4341376"
+*VMOption 10Meg: "8494720"
+*ColorDevice: False
+*TTRasterizer: None
+*Password: "()"
+*ExitServer: "
+ count 0 eq
+ { false } { true exch startjob } ifelse
+ not {
+     (WARNING: Cannot modify initial VM.) =
+     (Missing or invalid password.) =
+     (Please contact the author of this software.) = flush quit
+     } if
+"
+*End
+*OpenUI *Resolution/Dots Per Inch:  PickOne
+*DefaultResolution: 600dpi
+*Resolution 600dpi: "<</HWResolution [600 600]>> setpagedevice"
+*Resolution 300dpi: "<</HWResolution [300 300]>> setpagedevice"
+*?Resolution: "
+  save
+    currentpagedevice /HWResolution get
+    0 get
+    (          ) cvs print
+    (dpi)
+    = flush
+  restore
+"
+*End
+*CloseUI: *Resolution
+*ScreenFreq: "85.0"
+*ScreenAngle: "45.0"
+*ResScreenFreq 600dpi: "85.0"
+*ResScreenAngle 600dpi: "45.0"
+*ResScreenFreq 300dpi: "60.0"
+*ResScreenAngle 300dpi: "45.0"
+*LandscapeOrientation: Plus90
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter: "
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Legal: "
+    2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Legal_2mb/Legal: "
+    2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize A4: "
+    2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize B5: "
+    2 dict dup /PageSize [499 708] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Executive: "
+    2 dict dup /PageSize [522 756] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Com10/Envelope Com10: "
+    2 dict dup /PageSize [297 684] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Monarch/Envelope Monarch: "
+    2 dict dup /PageSize [279 540] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize DL/Envelope DL: "
+    2 dict dup /PageSize [312 624] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize C5/Envelope C5: "
+    2 dict dup /PageSize [459 649] put dup /ImagingBBox null put setpagedevice"
+*End
+*?PageSize: "
+ save
+   currentpagedevice /PageSize get aload pop
+   2 copy gt {exch} if
+   (Unknown)
+  9 dict
+   dup [522 756] (Executive) put
+   dup [499 708] (B5) put
+   dup [312 624] (DL) put
+   dup [459 649] (C5) put
+   dup [279 540] (Monarch) put
+   dup [612 792] (Letter) put
+   dup [612 1008] (Legal) put
+   dup [297 684] (Com10) put
+   dup [595 842] (A4) put
+ { exch aload pop 4 index sub abs 5 le exch
+   5 index sub abs 5 le and
+      {exch pop exit} {pop} ifelse
+   } bind forall
+   = flush pop pop
+restore
+"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion:  PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter: "
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Legal: "
+    2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Legal_2mb/Legal: "
+    2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A4: "
+    2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion B5: "
+    2 dict dup /PageSize [499 708] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Executive: "
+    2 dict dup /PageSize [522 756] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Com10/Envelope Com10: "
+    2 dict dup /PageSize [297 684] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Monarch/Envelope Monarch: "
+    2 dict dup /PageSize [279 540] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion DL/Envelope DL: "
+    2 dict dup /PageSize [312 624] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion C5/Envelope C5: "
+    2 dict dup /PageSize [459 649] put dup /ImagingBBox null put setpagedevice"
+*End
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Executive: "10.5601 11.34 505.92 737.82 "
+*ImageableArea B5: "12.4801 14.4601 484.8 702.78 "
+*ImageableArea DL: "12.6001 13.8601 296.76 608.82 "
+*ImageableArea C5: "12.0 15.4201 438.24 634.62 "
+*ImageableArea Monarch: "14.4001 16.8601 271.68 528.06 "
+*ImageableArea Letter: "12.96 14.46 596.64 776.94 "
+*ImageableArea Legal: "16.56 16.68 600.24 992.04 "
+*ImageableArea Legal_2mb/Legal: "35.28 38.46 542.16 941.82 "
+*ImageableArea Com10: "13.92 14.7001 282.72 669.9 "
+*ImageableArea A4: "12.0 12.9 580.32 826.5 "
+*?ImageableArea: "
+ save
+   /cvp { (                ) cvs print ( ) print } bind def
+   /up*perright {10000 mul floor 10000 div} bind def
+   /lowerleft {10000 mul ceiling 10000 div} bind def
+   newpath clippath pathbbox
+   4 -2 roll exch 2 {lowerleft cvp} repeat
+   exch 2 {upperright cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension Legal_2mb/Legal: "612 1008"
+*PaperDimension A4: "595 842"
+*PaperDimension B5: "499 708"
+*PaperDimension Executive: "522 756"
+*PaperDimension Com10/Envelope Com10: "297 684"
+*PaperDimension Monarch/Envelope Monarch: "279 540"
+*PaperDimension DL/Envelope DL: "312 624"
+*PaperDimension C5/Envelope C5: "459 649"
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Cassette
+*InputSlot Cassette: "
+  currentpagedevice /InputAttributes get 0 get
+  dup null eq
+  { pop }
+  { dup length 1 add dict copy
+    dup /InputAttributes
+    1 dict dup /Priority [0] put
+    put setpagedevice
+  } ifelse"
+*End
+*InputSlot Universal/Universal Media Feeder: "
+  currentpagedevice /InputAttributes get 1 get
+  dup null eq
+  { pop }
+  { dup length 1 add dict copy
+    dup /InputAttributes
+    1 dict dup /Priority [1] put
+    put setpagedevice
+  } ifelse"
+*End
+*?InputSlot: "
+  save
+  2 dict
+  dup /0 (Cassette) put
+  dup /1 (Universal) put
+  currentpagedevice /InputAttributes get
+  dup /Priority known
+  { /Priority get 0 get (      ) cvs cvn get }
+  {
+    dup length 1 eq
+    { {pop} forall (       ) cvs cvn get }
+    { pop pop (Unknown) } ifelse
+  } ifelse
+  = flush
+restore
+"
+*End
+*CloseUI: *InputSlot
+*DefaultOutputBin:  Cassette
+*OpenUI *ManualFeed:  Boolean
+*OrderDependency: 20 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*ManualFeed True: "1 dict dup /ManualFeed true put setpagedevice"
+*ManualFeed False: "1 dict dup /ManualFeed false put setpagedevice"
+*?ManualFeed: "
+  save
+    currentpagedevice /ManualFeed get
+    {(True)}{(False)}ifelse = flush
+  restore
+"
+*End
+*CloseUI: *ManualFeed
+*DefaultFont: Courier
+*Font AGaramond-Bold: Standard "(001.001)" Standard ROM
+*Font AGaramond-BoldItalic: Standard "(001.001)" Standard ROM
+*Font AGaramond-Italic: Standard "(001.001)" Standard ROM
+*Font AGaramond-Regular: Standard "(001.001)" Standard ROM
+*Font Courier: Standard "(002.004S)" Standard ROM
+*Font Courier-Bold: Standard "(002.004S)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002.004S)" Standard ROM
+*Font Courier-Oblique: Standard "(002.004S)" Standard ROM
+*Font Helvetica: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.007S)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.007S)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.007S)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007S)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.006S)" Standard ROM
+*Font Symbol: Special "(001.007S)" Special ROM
+*Font Tekton: Standard "(001.001)" Standard ROM
+*Font Tekton-Bold: Standard "(001.000)" Standard ROM
+*Font Times-Bold: Standard "(001.007S)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.009S)" Standard ROM
+*Font Times-Italic: Standard "(001.007S)" Standard ROM
+*Font Times-Roman: Standard "(001.007S)" Standard ROM

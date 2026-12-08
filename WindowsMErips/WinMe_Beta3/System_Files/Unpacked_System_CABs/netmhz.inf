@@ -1,0 +1,253 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature="$CHICAGO$"
+Provider=%MS%
+Class=Net
+DriverVer=03/29/2000
+[Manufacturer]
+%MHZ% = MHZ
+[MHZ]
+%MHZ2%=MHZ2.ndi,PCMCIA\MEGAHERTZ-CC10BT/2-BF05
+%MHZ3%=MHZ3.ndi,MF\MHZ_DEV0
+%MHZ4%=MHZ4.ndi,MF\MHZ_DEV2
+%MHZ5%=MHZ5.ndi,MF\MHZ_DEV4
+%MHZ6%=MHZ6.ndi,MF\MHZ_DEV6
+%MHZ7%=MHZ7.ndi,PCMCIA\MEGAHERTZ-ETHERNET_ADAPTOR-DFC9
+%MHZ8%=MHZ8.ndi,MF\MHZ_DEV8
+[MHZ2.ndi]
+AddReg=ADDREG.ndi.reg,2.ndi.reg,override2.ndi.reg
+CopyFiles=MHZ.CopyINF,MHZ.CopyVXD
+DriverVer=03/29/2000
+[MHZ3.ndi]
+AddReg=ADDREG_1.ndi.reg,MHZ3.ndi.reg,ADDREG_MHZ.ndi.reg
+[MHZ4.ndi]
+AddReg=ADDREG.ndi.reg,MHZ4.ndi.reg,ADDREG_MHZ.ndi.reg
+[MHZ5.ndi]
+AddReg=ADDREG.ndi.reg,MHZ5.ndi.reg,ADDREG_MHZ.ndi.reg
+[MHZ6.ndi]
+AddReg=ADDREG.ndi.reg,MHZ6.ndi.reg,ADDREG_MHZ.ndi.reg
+[MHZ7.ndi]
+AddReg=ADDREG.ndi.reg,3.ndi.reg,override3.ndi.reg
+CopyFiles=MHZ.CopyINF,MHZ.CopyVXD
+DriverVer=03/29/2000
+[MHZ8.ndi]
+AddReg=ADDREG.ndi.reg,MHZ8.ndi.reg,ADDREG_MHZ.ndi.reg
+[ADDREG.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,MHZC92.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"MHZC92"
+HKR,NDIS,MajorNdisVersion,HEX,03
+HKR,NDIS,MinorNdisVersion,HEX,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi,CardType,,"PCMCIA"
+HKR,,IOBase,1,02,00,00,00
+HKR,,Interrupt,1,04,00,00,00
+HKR,,MemoryBaseAddress,1,01,00,00,00
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+HKR,Ndi\params\SquelchBit,ParamDesc,,"Squelch Bit"
+HKR,Ndi\params\SquelchBit,default,,"1"
+HKR,Ndi\params\SquelchBit,type,,enum
+HKR,Ndi\params\SquelchBit\enum,"0",,"Squelch Bit OFF"
+HKR,Ndi\params\SquelchBit\enum,"1",,"Squelch Bit ON"
+HKR,Ndi\params\SquelchBit,flag,1,20,00,00,00
+HKR,Ndi\params\Transceiver,ParamDesc,,"Connector Type"
+HKR,Ndi\params\Transceiver,default,,"10BaseT"
+HKR,Ndi\params\Transceiver,type,,enum
+HKR,Ndi\params\Transceiver\enum,"10BaseT",,"Twisted Pair (10BASE-T)"
+HKR,Ndi\params\Transceiver\enum,"10Base2",,"Thin Coax (10BASE2)"
+HKR,Ndi\params\Transceiver,flag,1,20,00,00,00
+[ADDREG_1.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,MHZC92.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"MHZC92"
+HKR,NDIS,MajorNdisVersion,HEX,03
+HKR,NDIS,MinorNdisVersion,HEX,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi,CardType,,"PCMCIA"
+HKR,,IOBase,1,02,00,00,00
+HKR,,Interrupt,1,04,00,00,00
+HKR,,MemoryBaseAddress,1,01,00,00,00
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+[2.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\MEGAHERTZ-CC10BT/2-BF05"
+HKR,Ndi\Install,ndis3,,"mhzc92.ndis3"
+[3.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\MEGAHERTZ-ETHERNET_ADAPTOR-DFC9
+HKR,Ndi\Install,ndis3,,"mhzc92.ndis3"
+[MHZ3.ndi.reg]
+HKR,Ndi,DeviceID,,"MF\MHZ_DEV0"
+HKR,Ndi\Install,ndis3,,"mhzc92.ndis3"
+[MHZ4.ndi.reg]
+HKR,Ndi,DeviceID,,"MF\MHZ_DEV2"
+HKR,Ndi\Install,ndis3,,"mhzc92.ndis3"
+[MHZ5.ndi.reg]
+HKR,Ndi,DeviceID,,"MF\MHZ_DEV4"
+HKR,Ndi\Install,ndis3,,"mhzc92.ndis3"
+[MHZ6.ndi.reg]
+HKR,Ndi,DeviceID,,"MF\MHZ_DEV6"
+HKR,Ndi\Install,ndis3,,"mhzc92.ndis3"
+[MHZ8.ndi.reg]
+HKR,Ndi,DeviceID,,"MF\MHZ_DEV8"
+HKR,Ndi\Install,ndis3,,"mhzc92.ndis3"
+[ADDREG_MHZ.ndi.reg]
+HKR,,AdapterType,,3
+HKR,,MemoryBaseAddress,1,01,00,00,00
+[override2.ndi.reg]
+HKR,Override,0000,1,\
+00,04,00,00, \      		
+00,00,00,00, \      		
+24,00,00,00, \      		
+02,00,00,00, \      		
+01,00, \       			
+0C,00, \       			
+00,00, \       			
+00,00, \       			
+00,00, \       			
+00, \               		
+00, \               		
+E0,FF, \                        
+20,00, \       			
+00,01, \       			
+FF,03, \                        
+00,00, \       			
+00, \               		
+00, \               		
+64,00,00,00, \      		
+14,00,00,00, \      		
+04,00,00,00, \      		
+00,00, \       			
+00,00, \       			
+FF,FF, \       			
+00,00, \       			
+20,00,00,00, \      		
+34,00,00,00, \      		
+01,00,00,00, \      		
+01,00, \       			
+14,00, \       			
+00,00,00,00, \      		
+00,00,00,00, \      		
+00,00, \       			
+00,00, \       			
+00,F0,FF,FF, \      		
+00,10,00,00, \      		
+00,00,00,00, \      		
+FF,FF,FF,FF, \      		
+00,00, \       			
+00,00, \       			
+02,00,00,00, \      		
+00,00,00,00, \      		
+19,00,00,00, \      		
+7C,89,00,00, \      		
+00,00, \       			
+02,00, \       			
+32, \               		
+32, \               		
+32, \               		
+02, \               		
+00,03,00,00, \      		
+00, \               		
+00, \               		
+00, \               		
+01, \               		
+01, \               		
+00,00,00,00         		
+[override3.ndi.reg]
+HKR,Override,0000,1,\
+00,04,00,00, \      		
+00,00,00,00, \      		
+24,00,00,00, \      		
+02,00,00,00, \      		
+01,00, \       			
+0C,00, \       			
+00,00, \       			
+00,00, \       			
+00,00, \       			
+00, \               		
+00, \               		
+E0,FF, \       			
+10,00, \       			
+00,01, \       			
+7F,03, \       			
+00,00, \       			
+00, \               		
+00, \               		
+45,00,00,00, \      		
+14,00,00,00, \      		
+04,00,00,00, \      		
+00,00, \       			
+00,00, \       			
+FF,FF, \       			
+00,00, \       			
+70,00,00,00, \      		
+34,00,00,00, \      		
+01,00,00,00, \      		
+01,00, \       			
+14,00, \       			
+00,00,00,00, \      		
+00,00,00,00, \      		
+00,00, \       			
+00,00, \       			
+00,F0,FF,FF, \      		
+00,10,00,00, \      		
+00,00,00,00, \      		
+FF,FF,FF,FF, \      		
+00,00, \       			
+00,00, \       			
+02,00,00,00, \      		
+00,00,00,00, \      		
+19,00,00,00, \      		
+7C,89,00,00, \      		
+00,00, \       			
+02,00, \       			
+32, \               		
+32, \               		
+32, \               		
+02, \               		
+00,03,00,00, \      		
+00, \               		
+00, \               		
+00, \               		
+01, \               		
+01, \               		
+00,00,00,00         		
+[mhz.ndis3]
+CopyFiles=mhz.ndis3.CopyFiles
+[mhz.ndis3.CopyFiles]
+MHZC92.vxd
+[MHZ.CopyVXD]
+MHZC92.vxd
+[DestinationDirs]
+DefaultDestDir = 11
+mhz.ndis3.CopyFiles = 11
+MHZ.CopyVXD = 11
+[Strings]
+MS="Microsoft"
+MHZ="Megahertz"
+MHZ2="Megahertz CC10BT/2 Ethernet Driver"
+MHZ3 = "Megahertz EM1144T Multi-function (Network Interface)"
+MHZ4 = "Megahertz XJEM1144 Multi-function (Network Interface)"
+MHZ5 = "Noteworthy NWCOMB01 PCMCIA Ethernet Modem (Network Interface)"
+MHZ6 = "Megahertz CCXJEM3288 Multi-function (Network Interface)"
+MHZ7 = "Megahertz LAN-T Ethernet Adapter"
+MHZ8 = "Megahertz CCXJEM3336 Multi-function (Network Interface)"
+Disk_42_Desc="Megahertz Network Driver and Modem Setup Disk"

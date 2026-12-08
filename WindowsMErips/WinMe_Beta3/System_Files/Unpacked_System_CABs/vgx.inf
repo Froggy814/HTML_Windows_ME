@@ -1,0 +1,52 @@
+[Version]
+Signature=$CHICAGO$ 
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+
+[DestinationDirs]
+SampleCopy    = 28740,vgx
+SampleINFCopy = 17
+
+[BaseWinOptions]
+VGX
+
+[VGX]
+DelReg=DelKey
+CopyFiles=SampleCopy,SampleINFCopy
+AddReg=SampleRegUninstall, Reg.VGX.Delay.Actions
+
+[UnInstall]
+DelFiles=SampleCopy,SampleINFCopy
+DelReg=DelKey, Unreg.VGX.Delay.Actions
+
+[SampleCopy]
+vgx.dll,,,96
+
+[SampleINFCopy]
+vgx.inf,,,96
+
+[Reg.VGX.Delay.Actions]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","VGX Install",, "%11%\regsvr32 /s %28740%\vgx\vgx.dll"
+
+[Unreg.VGX.Delay.Actions]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","VGX Install",, "%11%\regsvr32 /u /s %28740%\vgx\vgx.dll"
+
+[SampleRegUninstall]
+;Add entry to the Add-Remove Programs control panel to uninstall the program:
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\VGX,""
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{10072CEC-8CC1-11D1-986E-00A0C955B42F}","",,%DisplayName%
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{10072CEC-8CC1-11D1-986E-00A0C955B42F}","ComponentID",,"MSVML"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{10072CEC-8CC1-11D1-986E-00A0C955B42F}","KeyFileName",,"%28740%\vgx\vgx.dll"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{10072CEC-8CC1-11D1-986E-00A0C955B42F}","Version",,"5,50,4029,2800"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{10072CEC-8CC1-11D1-986E-00A0C955B42F}","IsInstalled",1,01,00,00,00
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{10072CEC-8CC1-11D1-986E-00A0C955B42F}","Locale",,%LocaleID%
+
+[DelKey]
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{10072CEC-8CC1-11D1-986E-00A0C955B42F}"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\VGX"
+
+[Strings]
+LocaleID="EN"
+DiskName="VML Installation Disk"
+DisplayName="Vector Graphics Rendering (VML)"
+

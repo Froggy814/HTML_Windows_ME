@@ -1,0 +1,666 @@
+<HTML dir="LTR">
+<HEAD>
+
+<style TYPE="text/css">
+
+h1
+		{ font-size: 125%; 
+		margin-bottom:" .5em"; clear:both; }
+
+h2
+		{ font-size: 110%;  
+		margin-top: 1.5em;
+		margin-bottom:" .5em"; clear:both; }
+
+h3
+		{ font-size: 100%; 
+		margin-top: 1.2em;  
+		margin-bottom: ".5em"; clear:both; }
+
+h4
+		{ font-size: 100%; 
+		margin-top: "1.2em";  
+		margin-bottom: ".5em"; clear:both; }
+
+h5
+		{ font-size: 100%; 
+		margin-top: "1.2em";  
+		margin-bottom: ".5em"; clear:both; }
+
+h6		{ font-size: 70%; 
+		margin-top: ".2em";  
+		margin-bottom: ".5em"; clear:both; }
+
+
+p
+		{ margin-top:"1.5em"; 
+		margin-bottom: ".6em"; }
+			
+ol
+		{ margin-top: ".5em"; 
+		margin-bottom: 0; 
+		margin-left: "2.1em"; 
+		padding-left: "0em"; }
+	
+ul
+		{ margin-top: ".6em"; 	
+		margin-bottom: 0;
+		list-style-type: disc;
+		margin-left: "1.5em";
+		padding-left: "0em"; }
+		
+li
+		{ margin-bottom: ".7em"; clear:both; }
+
+dd
+		{ margin-bottom: 0; 
+		margin-left: "1.5em"; } 
+
+
+
+body    		{ color: #000000;
+		background: #FFFFFF;  	
+		font-size: 70%;    		
+		font-family: Verdana, Arial, Helvetica, Sans Serif }
+
+A:HOVER {color: #3399FF}
+a:link	{text-decoration	:	none};
+a:visited	{text-decoration	:	none};
+a:active	{text-decoration	:	none};
+</style>
+
+<TITLE>Microsoft Windows NetMeeting 3.1 Readme</TITLE>
+</HEAD>
+<body>
+	
+<hr width="80%">
+<h2><center>Microsoft Windows NetMeeting 3.1 Readme</center></h2>
+
+<p><hr width="80%">
+This document provides late-breaking information and known issues to supplement existing Microsoft Windows NetMeeting Help and other NetMeeting documentation.</p>
+
+<p>Information in this document, including URL and other Internet Web site references, is subject to change without notice and is provided for informational purposes only. The entire risk of the use or results of the use of this document remains with the user, and Microsoft Corporation makes no warranties, either express or implied. The example companies, organizations, products, people, and events depicted herein are fictitious. No association with any real company, organization, product, person, or event is intended or should be inferred. Complying with all applicable copyright laws is the responsibility of the user. Without limiting the rights under copyright, no part of this document may be reproduced, stored in or introduced into a retrieval system, or transmitted in any form or by any means (electronic, mechanical, photocopying, recording, or otherwise), or for any purpose, without the express written permission of Microsoft Corporation.</p>
+
+<p>Microsoft may have patents, patent applications, trademarks, copyrights, or other intellectual property rights covering subject matter in this document. Except as expressly provided in any written license agreement from Microsoft, the furnishing of this document does not give you any license to these patents, trademarks, copyrights, or other intellectual property.</p>
+
+<p>(c) 2000 Microsoft Corporation. All rights reserved.</p>
+
+<p>DirectSound, DirectX, FrontPage, IntelliMouse, Microsoft,&nbsp;MS-DOS,&nbsp;MSN, NetMeeting, PowerPoint, WebTV, Windows, and Windows&nbsp;NT are either registered trademarks or trademarks of Microsoft Corporation in the United States and/or other countries/regions.</p>
+
+<p>The names of actual companies and products mentioned herein may be the trademarks of their respective owners.</p>
+
+<h3><a name="Contents">CONTENTS</a></h3>
+
+<table WIDTH="100%">
+
+<tr>
+<td WIDTH="50%"><h6><a href="#systemrecs">System Requirements and Setup</a></h6></td>
+<td WIDTH="50%"><h6><a href="#Audio" target="_self">Audio</a></h6></td>
+</tr>
+
+<tr>
+<td width="50%"><h6><a href="#geninfo" target="_self">General Information</a></h6></td>
+<td WIDTH="50%"><h6><a href="#Video" target="_self">Video</a></h6></td>
+</tr>
+
+<tr>
+<td WIDTH="50%"><h6><a href="#GKI" target="_self">General Known Issues</a></h6></td>
+<td WIDTH="50%"><h6><a href="#Gate" target="_self">Gatekeepers and Gateways</a></h6></td>
+</tr>    
+
+<tr>
+<td WIDTH="50%"><h6><a href="#placecall" target="_self">Placing a Call</a></h6></td>
+
+<td WIDTH="50%"><h6><a href="#RDS" target="_self">Remote Desktop Sharing</a></h6></td>
+</tr>
+
+<tr>
+<td WIDTH="50%"><h6><a href="#RecCall" target="_self">Receiving a Call</a></h6></td>
+<td WIDTH="50%"><h6><a href="#Secure" target="_self">Security</a></h6></td>
+</tr>
+
+<tr>
+<td width="50%"><h6><a href="#MID">Microsoft Internet Directory</a></h6></td>
+<td WIDTH="50%"><h6><a href="#NTI" target="_self">Video Telephone Calls</a></h6></td>
+</tr>
+
+<tr>
+<td WIDTH="50%"><h6><a href="#ShareAp" target="_self">Program Sharing</a></h6></td>
+<td WIDTH="50%"><h6><a href="#uninstall" target="_self">Uninstalling NetMeeting</a></h6></td>
+</tr>
+
+<tr>
+<td WIDTH="50%"><h6><a href="#WhiteB" target="_self">Whiteboard</a></h6></td>
+<td WIDTH="50%"><h6><a href="#accessibility" target ="_self">Accessibility</a></h6></td>
+</tr>
+
+<tr>
+<td WIDTH="50%"><h6><a href="#Chat" target="_self">Chat</a></h6></td>
+
+</tr>
+</table>
+
+
+<h3><a name="SystemRecs">System Requirements and Setup</a></h3>
+
+<p>When you type the installation location for NetMeeting during Setup, if you use special characters, such as &quot;\\&quot;, extended ANSI, or double-byte character set (DBCS) characters, NetMeeting may not install properly.</p>
+
+<p>If you are dual booting between this operating system and Microsoft Windows&nbsp;NT&nbsp;4.0 or Microsoft Windows&nbsp;2000, you must install NetMeeting from within each operating system using separate folders. NetMeeting does not run properly from one default installation directory on both operating systems on a dual-boot computer.</p>
+
+<p>NetMeeting works best with a fast Internet connection, such as a connection over a 56&nbsp;kilobytes per second (Kbps) or faster modem, or over a local area network (LAN).</p>
+
+<p>For best viewing results, use 800x600 resolution or higher. You can also use NetMeeting compact mode.</p>
+
+<p>In NetMeeting packages created with the NetMeeting Resource Kit, the NetMeeting Help may reference user interface elements that don't exist in the customized versions of NetMeeting.</P>
+
+<p>To use NetMeeting, you must have a 32-bit Transmission Control Protocol/Internet Protocol (TCP/IP) stack and a Windows Sockets interface. NetMeeting has been tested with the 32-bit TCP/IP and Windows Sockets built into this operating system.</p>
+
+<p>NetMeeting does not function properly over Serial Line Internet Protocol (SLIP) connections or other simulated SLIP/Point-to-Point Protocol (PPP) connections.</p>
+
+<p>For information about product support, see the Support.txt file in your Windows folder or NetMeeting folder.</p>
+
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+<h3><a name="geninfo">General Information</a></h3>
+
+<p>NetMeeting enables real-time audio, video, and data communication over the Internet.</p>
+ 
+<p>NetMeeting includes support for the H.323 audio and video conferencing standard and the T.120 data conferencing standard. You can use NetMeeting to place and receive calls with products that are H.323 and T.120 compatible. With appropriate equipment and services from third parties, NetMeeting can place a call to a telephone using an H.323 gateway. NetMeeting can also place calls to H.323 multipoint conferencing units (MCUs) and participate in multipoint audio/video conferences.</p>
+
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+<h3><a name="GKI">General Known Issues</a></h3>
+
+<p>When NetMeeting is running, you cannot change the computer's display resolution or color depth. To change these settings, close NetMeeting first. Otherwise, you may receive an error message indicating that Windows cannot change or implement the display settings.</p>
+
+<p>If NetMeeting is running and you start a program that attempts to change the display resolution or color depth (such as DirectX games), the program may not start because NetMeeting locks the display resolution and color depth. To fix this problem, before starting other programs, close NetMeeting.</p>
+
+<p>If you are hosting a meeting and you set up your meeting preferences (for example, others cannot share programs, or start Chat, Whiteboard, or File Transfer) in NetMeeting&nbsp;3 or later, these preferences don't prevent computers that are running NetMeeting&nbsp;2.<i>x</i> from using these functions.</p>
+
+<p>If NetMeeting is installed on a computer, you cannot run ReachOut&nbsp;5.0.</p>
+
+<p>You can use Network in Control Panel to find the name that NetMeeting uses as your NetBIOS name. Other people can call you in NetMeeting by using your NetBIOS name.</p>
+
+<blockquote>
+<p><b>To find the name that NetMeeting uses as your NetBIOS name</b></p>
+<ol>
+<li>In Control Panel, double-click <b>Network</b>.</li>
+<li>On the <b>Identification</b> tab, note the <b>Computer name</b>, which is the name that NetMeeting uses as your NetBIOS name.</li>
+</ol>
+</blockquote>
+
+<p>If you use User Profiles for multiple users to maintain your Windows preferences on all the computers on a network, when you switch computers, you may need to run the Audio Tuning Wizard again. </p>
+
+<p>Both Microsoft FrontPage and NetMeeting currently use the same file type (.cnf). NetMeeting uses this file type for SpeedDials.</p>
+
+<p>Some Integrated Services Digital Network (ISDN) devices are configured to automatically connect to the network. This may cause the ISDN device to attempt to connect to the network while NetMeeting is running. To stop this from occurring, turn off Auto-Dial on the ISDN device.</p>
+
+<p>You can connect to only one other person with audio and/or video at a time.</p>
+
+<p>Some activities cause large amounts of data to be sent between the computers in your meeting (for example, simultaneously using audio, sharing several programs, and transferring a large file). In extreme cases, these activities may cause computers in the meeting to become very slow. To fix this, stop one or more of the meeting activities.</p>
+
+<p>NetMeeting does not support the sharing of Microsoft DirectX, OpenGL,&nbsp; MS-DOS,&nbsp; graphics-intensive games, and .avi files, and they may not function properly in NetMeeting.</p>
+
+<p>Data Sharing, Whiteboard, and Chat may not work properly between computers with different language settings and keyboard layouts.</p>
+
+<p>NetMeeting supports the use of system policies in this operating system to set default configurations in a corporate environment. The NetMeeting Resource Kit documents the NetMeeting system policies and includes a system policy (.adm) file.  For more information, see the Business Users section of the Windows NetMeeting Web site at:<br>
+<a href="http://www.microsoft.com/isapi/redir.dll?prd=netmtg" target="_new">http://www.microsoft.com/windows/netmeeting/
+</a></p>
+
+<p>After you've joined a hosted meeting, the Meeting Settings may prevent you from starting NetMeeting Chat, Whiteboard, and File Transfer. However, if you start these programs on your computer before you join the hosted meeting, the Meeting Settings don't prevent the programs from working.</p>
+
+<p>If MSN Internet Access customers aren't already connected to the MSN service while they are running NetMeeting, when they open the Find Someone dialog box, multiple instances of the MSN Logon window may appear.</p>
+
+<p>NetMeeting&nbsp;3 or later may not support certain TV tuner cards as input sources. Check with the manufacturer of your TV tuner for current drivers.</p>
+
+<p>If you have specified that you should receive only secure calls, be aware that Microsoft Office&nbsp;2000 programs do not support secure conferencing. If you close NetMeeting and then host a meeting using an Office&nbsp;2000 program (by clicking <b>Tools</b>, clicking <b>Online Collaboration</b>, and then clicking <b>Meet Now</b>), the meeting will not be secure.</p>
+
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+<h3><a name="PlaceCall">Placing a Call</a></h3>
+
+<p>You can place NetMeeting calls to multiple users.</p>
+
+<p>Microsoft maintains the Microsoft Internet Directory, which you can use to find other NetMeeting users.</p>
+
+<blockquote>
+<p><b>To view the Microsoft Internet Directory</b></p>
+<ul>
+<li>On the <b>Call</b> menu, click <b>Directory</b>.
+</ul>
+</blockquote>
+
+<p>If your Internet connection uses a proxy server that does not support NetMeeting, you cannot call people on the Internet that you have located on Web-based directory servers. </p>
+
+<P>Additionally, if you cannot connect to someone by using their computer name, try using their Internet Protocol (IP) address.</p>
+
+<p>If you have two active network connections that use two separate network cards, you may not be able to connect to a directory service.</p>
+
+<p>If you try to make a call through your local area network (LAN) or a proxy server, and MSN Internet Access or Dial-Up Networking displays a connection dialog box, you can disable this dialog box.</p>
+
+<blockquote>
+<p><b>To disable the connection dialog box</b></p>
+<ol>
+<li>In Control Panel, double-click <b>Internet Options</b>.
+<li>On the <b>Connections</b> tab, click <b>Never dial a connection</b>.
+</ol>
+</blockquote>
+
+<p>Because some MCUs are case-sensitive, be sure to capitalize the conference name correctly when you place a call.</p>
+
+<p>To call an MCU conference using an alias registered with a gatekeeper, you may need to log on to that gatekeeper. For more information, contact your system administrator.</p>
+
+<p>If you specify that you want a gatekeeper to place your calls, you can log on by using either your account name or phone number, or you can specify both options.</p>
+<p>Network bandwidth is the network connection speed you use with NetMeeting. You can change the network bandwidth of NetMeeting at any time. However, choosing a different setting may affect the audio or video performance because the codecs used depend on the bandwidth setting.</p>
+<blockquote>
+<p><b>To set the network bandwidth</b></p>
+<ol>
+<li>
+On the <b>Tools</b> menu, click <b>Options</b>.
+</li>
+<LI>
+On the <B>General</B> tab, click <b>Bandwidth Settings</b>.
+</LI>
+<li>Click one of the following:</LI>
+	<ul>
+	<li><b>14400 bps modem</b></li>
+	<li><b>28800 bps or faster modem</b></li>
+	<li><b>Cable, xDSL or ISDN</b></li>
+	<li><b>Local Area Network</b></li>
+	</ul>
+</OL>
+</blockquote>
+
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+<h3><a name="RecCall">Receiving a Call</a></h3>
+
+<p>If you are running NetMeeting and you have not selected <b>Do Not Disturb</b> on the <b>Call</b> menu, then you are ready to receive incoming calls.</p>
+
+<p>You are limited in the number of simultaneous connections you can make, depending on your TCP/IP registry configuration.</p>
+
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+<h3><a name="MID">Microsoft Internet Directory</a></h3>
+<p>The Microsoft Internet Directory is a NetMeeting feature that supports MSN Messenger Service, an instant messaging program that tells you when your friends and family are online.</p>
+<p>People you add to your MSN Messenger Service contact list appear as contacts in the Microsoft Internet Directory in NetMeeting.</p>
+
+<p> With the Microsoft Internet Directory, you can see if your contacts are online for instant communication using either MSN Messenger Service or NetMeeting. You can also place a NetMeeting call to your Hotmail contacts directly from MSN Messenger Service.</p>
+
+<p> To build your customized Microsoft Internet Directory, you’ll need to create a Hotmail e-mail account for yourself and install MSN Messenger Service. NetMeeting and MSN Messenger Service work with Hotmail to provide your list of contacts.</p>
+
+<p>To create a Hotmail account, follow the instructions at:<br>
+  <a href="http://www.microsoft.com/isapi/redir.dll?prd=msmsgs&Plcid=0x0409&Ar=hmhome" target="_new">http://www.hotmail.com/</a></p>
+  
+<p>To install MSN Messenger Service, follow the instructions at:<br>
+  <a href="http://www.microsoft.com/isapi/redir.dll?prd=msmsgs&Plcid=0x0409&Ar=msgshome" target="_new">http://messenger.msn.com/</a></p>
+
+<p>Once you have set up your Hotmail account and installed MSN Messenger Service, you can start adding people to your MSN Messenger Service contact list. You can add any person with a Hotmail account to your contact list. The contacts you have added to your MSN Messenger Service are visible from the Microsoft Internet Directory in NetMeeting.</p>
+
+<p>You can make NetMeeting calls to your Hotmail contacts directly from the Microsoft Internet Directory in NetMeeting and directly from MSN Messenger Service.</p>
+
+<p>Once you have created your personalized contact list, the names you added are visible in the Microsoft Internet Directory when you log on to MSN Messenger Service. If you are not logged on to MSN Messenger Service, you are prompted to log on.</p>
+
+<p>For more information about using MSN Messenger Service, visit the Web site at: <br>
+<a href="http://www.microsoft.com/isapi/redir.dll?prd=msmsgs&Plcid=0x0409&Ar=msgshome" target="_new">http://messenger.msn.com/</a></p>
+<blockquote>
+<P><b>To add Hotmail contacts to MSN Messenger Service</b></P>
+
+<ul>
+  <li>In MSN Messenger Service, on the <b>File</b> menu, click <b>Add
+  a Contact</b>, and then follow the instructions that appear.</li>
+</ul>
+  <p><b>Notes</b>
+  </p>
+  <ul>
+<li>You can make NetMeeting calls to your Hotmail contacts directly from the Microsoft Internet Directory in NetMeeting and directly from MSN Messenger Service.</li>
+<li>The people you add to your contact list must have a Hotmail e-mail account.</li></ul>
+</blockquote>
+
+<blockquote>
+<p><b>To call a Hotmail contact from NetMeeting</b></P>
+
+<ol>
+<li>In NetMeeting, click the <b>Find Someone in a Directory</b> button.</li>
+<li>In <b>Select a directory</b>, click <b>Microsoft Internet Directory</b>.</li>
+<li>Under <b>Contacts Currently Online</b>, click the Hotmail contact that you want to call.</li>
+</ol>
+</blockquote>
+
+<blockquote>
+<P><b>To place a NetMeeting call from MSN Messenger Service</b></P>
+
+<ul>
+<li>In MSN Messenger Service, on the <b>Tools</b> menu, point to <b>Send an Invitation</b>, click <b>To Start NetMeeting</b>, and then do one of the following:</li>
+<ul>
+<li>Click a Hotmail contact on the contact list.</li>
+<p>or</p>
+<li>Click <b>Other</b>, type the logon name of the person you want
+to call, and then click <b>OK</b>.</li>
+</ul>
+</ul>
+<p><b>Note</b></p>
+<ul>
+<li>If you are in a chat using MSN Messenger Service, and you want to start a NetMeeting call to a Hotmail contact, on the <b>File</b> menu, point to <b>Invite</b>, and then click <b>To Start NetMeeting</b>.</li>
+</ul>
+
+</blockquote>
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+<h3><a name="ShareAp">Program Sharing</a></h3>
+
+<p>Any person in a meeting can share a program with the other participants. When you use the Program Sharing feature, other people can see the program. When you allow control, other people can both see and use the program.</p>
+
+<p>Users running NetMeeting&nbsp;2.<i>x</i> cannot control programs shared by computers that are running NetMeeting 3 or later.</p>
+
+<p>This version of NetMeeting allows you to share programs with large numbers of users. However, if a computer that is running NetMeeting&nbsp;2.0 is in the conference and more than three users are sharing a program, the computer that is running NetMeeting&nbsp;2.0 cannot share the program. The total number of people who can successfully participate in your meeting depends on available network bandwidth and the speed of the participants' computers.</p>
+
+<p>If NetMeeting is installed in a directory where the path contains extended characters, Program Sharing may not work.</p>
+
+<p>If you share an&nbsp;MS-DOS&nbsp;session, you cannot pass control back and forth between computers with the keyboard. You must use the mouse to take control.</p>
+
+<p>If you allow control when you share a Windows Explorer window, and the person with whom you are sharing the window closes the window, all programs and windows that you open afterwards are shared. To remedy this situation, click the NetMeeting <b>Tools</b> menu, click <b>Sharing</b>, and then click <b>Unshare All</b>.</p>
+
+<p>When you share a program and you decide to allow someone to control it, remote users can use the <b>File Open </b>and <b>File Save</b> dialog boxes in your program to gain access to or delete files on your computer or network.</p>
+
+<p>If you are in control of a shared program and you use shortcut keys, the  shortcut commands are applied to the shared program, not the shared frame menu (the menu on the shared program window). Shortcut keys do not work for menus in the shared frame.</p>
+
+<p>When you are sharing a program and allowing control, it is recommended that you do not leave your computer unattended.</p>
+
+<p>When you start another program from within the program you are sharing (such as opening a Microsoft Excel spreadsheet from within Microsoft Word), the most recently started program may not be shared properly.</p>
+
+<p>You cannot drag an object onto a shared program, or drag an object from a shared program to the desktop.</p>
+
+<p>If you are using a Microsoft IntelliMouse and you are sharing a program, when you resize the sharing frame, the mouse wheel may not work properly.</p>
+  
+<p>When you share a program with an Input Method Editor (IME), you should show the IME status bar so that other people can use the mouse to activate the IME. If the IME does not support showing the status bar, or if other people have trouble activating the IME, you can activate and deactivate the IME for them. If the IME window fails to redraw during a meeting, you can force it to redraw by clicking anywhere on the desktop.</p>
+
+<p>You may not be able to share programs with NetMeeting on a computer that has another product installed that also has program sharing or remote control features.</p>
+
+<p>When someone else is in control of a shared program, the host's sharing interface (shared frames,  sharing dialog boxes, and any shared frames created from other computers) becomes &quot;hidden&quot; on the host's desktop.  When the host is in control again, the sharing interface (and any programs shared by others) reappears. </p>
+
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+<h3><a name="WhiteB">Whiteboard</a></h3>
+
+<p>NetMeeting users can draw simultaneously on the Whiteboard.  Everyone in the meeting can see what is drawn on the Whiteboard. When one person in a meeting runs Whiteboard, it appears on everyone's screen.</p>
+
+<p>If you are using a 1152x864 or larger desktop resolution, the Whiteboard does not maximize to its full size.</p>
+
+<p>In conferences between computers that are running this operating system and computers that are running Windows&nbsp;NT&nbsp;4.0 or Windows&nbsp;2000, DBCS characters may not be translated properly.
+
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+<h3><a name="Chat">Chat</a></h3>
+
+<p>Chat enables you to type messages for other users to see. When one person in a meeting runs Chat, a Chat window appears on the screens of all participants' computers that are running NetMeeting&nbsp;3 or later.</p>
+
+<p>If NetMeeting&nbsp;2.11 Chat participants are in a meeting with a NetMeeting&nbsp;3 or later Chat participant, the NetMeeting&nbsp;2.11 Chat participants may not be able to close the Chat window.</p>
+ 
+<p>Chat files can be saved with the .htm file name extension and then opened in an Internet browser.</p>
+
+<p>In some scenarios, NetMeeting&nbsp;2.<i>x</i> Chat does not interoperate with NetMeeting&nbsp;3 or later Chat. </p>
+ 
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+<h3><a name="Audio">Audio</a></h3> 
+
+<p>To use NetMeeting audio features, you need a sound card, speakers, and a microphone.</p>
+
+<p>Audio is only supported with one other person.</p>
+
+<p>Sound quality can vary significantly depending on your sound card, microphone, and connection.</p>
+
+<p>If you modify your sound card device driver in any way (such as upgrading to a full-duplex driver), in order for NetMeeting to work properly, you must run the Audio Tuning Wizard again.</p>
+
+<p>If you are in a call with a NetMeeting&nbsp;2.0 user and audio stops for some reason, the NetMeeting&nbsp;2.0 user may not be able to restart it. You must end the call and then place the call again.</p>
+
+<p>The Audio Tuning Wizard may display a message that your sound card is not supported. This occurs when the sound card does not support some of the features required for it to be used by NetMeeting. If you receive this message, the audio features in NetMeeting may still work, but you may experience poor audio quality.</p>
+
+<p>If your sound card is not supported, you may want to contact the manufacturer and find out whether newer sound card drivers are available.</p>
+
+<p>If you use the ATI All-In-Wonder hardware board for your capture device, when you start a call, this hardware board may disable the microphone and audio. As a workaround, you can re-enable the microphone and audio for NetMeeting.</p>
+
+<blockquote>
+<p><b>To re-enable the microphone and audio for NetMeeting</b></p>
+<ol>
+<li>In the status area on the Windows taskbar, double-click the Volume icon.
+<li>Click <b>Options</b>, and then click <b>Properties</b>.
+<li>Click <b>Recording</b>, click <b>OK</b>, and then reselect the microphone as the recording input source.
+</ol>
+</blockquote>
+
+<p>If you are using sound cards made by Turtle Beach, Yamaha, SoundBlaster (excluding the Ensoniq-based AudioPCI types), Diamond, or Crystal, or Microsoft universal serial bus (USB) speakers, you can benefit from low-latency audio by enabling DirectSound. This option is not enabled by default.</p>
+
+<p>You may experience improved audio quality by enabling DirectSound.</p>
+
+<blockquote>
+<p><b>To enable DirectSound</b></p>
+<ol>
+<li>On the <b>Tools</b> menu, click <b>Options</b>.</li>
+<li>On the <b>Audio</b> tab, select the <b>Enable DirectSound for improved audio performance</b> check box.</li>
+</ol>
+</blockquote>
+<p>If you are experiencing choppy full-duplex sound quality, switch to half-duplex sound quality in NetMeeting. </p>
+
+<blockquote>
+<p><b>To switch to half-duplex sound quality in NetMeeting</b></p>
+<ol>
+<li>Make sure that you are not in a NetMeeting call.
+<li>On the <b>Tools</b> menu, click <b>Options</b>.
+<li>On the <b>Audio </b>tab, clear the <b>Enable full-duplex audio so I can speak while receiving audio</b> check box.
+</ol>
+</blockquote>
+
+<p>When you are in a meeting with audio, it is recommended that you not switch back and forth between full-duplex and half-duplex audio.</p>
+
+<p>If you are having problems with your audio quality or sound card when you are using NetMeeting, the problems may be related to your hardware configuration or driver installation. To get help with these problems, see the latest NetMeeting support information.
+
+<blockquote>
+<p><b>To see the latest NetMeeting support information</b></p>
+<ul>
+<li>On the <b>Help</b> menu, click <b>Online Support</b>.
+</ul>
+</blockquote>
+
+<p>If your computer has more than one audio device, you should make sure that the audio devices selected in the Audio Tuning Wizard match the selections in the Multimedia properties in Control Panel.</p>
+
+<p>If you upgrade your computer's processor, you should run the Audio Tuning Wizard again.</p>
+
+<p>When you are participating in a NetMeeting audio conference, a program that has the ability to record sound, such as Microsoft PowerPoint, may appear to be recording sound. However, because NetMeeting is already using the sound card, the other program isn't actually recording sound.</p>
+
+<p>If you adjust the Windows Wave Output Balance control to the right, you may lose all NetMeeting speaker volume.</p> 
+
+<p>If your computer and the computer you are calling both have Windows Driver Model (WDM) audio drivers, when you first connect to the computer you are calling, you may hear static. If this occurs, disable DirectSound.
+
+<blockquote>
+<p><b>To disable DirectSound</b></p>
+<ol>
+<li>On the <b>Tools</b> menu, click <b>Options</b>.
+<li>On the <b>Audio</b> tab, clear the <b>Enable DirectSound for improved audio performance</b> check box.
+</ol>
+</blockquote>
+
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+<h3><a name="Video">Video</a></h3>
+
+<p>To send video with NetMeeting, you need either a video-capture card and camera, or a video camera that connects through your computer's parallel (printer) port or USB port.</p>
+
+<p>Cameras that have a video-capture card use less of your computer's processing resources than cameras that connect through your computer's parallel port.</p>
+
+<p>Video is only supported with one other person at a time.</p>
+
+<p>The default setting for video over a 28.8&nbsp;Kbps modem connection is <b>Better quality</b>. You can change this <b>Video quality</b> setting.</p>
+
+<blockquote>
+<p><b>To change the Video quality setting</b></p>
+<ol>
+<li>On the <b>Tools</b> menu, click <b>Options</b>.
+<li>On the <b>Video</b> tab, adjust the <b>Video quality</b> option.
+</ol>
+</blockquote>
+
+<p>The size of the video preview window may not reflect the size that is selected in the <b>Options</b> dialog box.</p>
+
+<p>Running video in a multi-user meeting can reduce the performance of all the computers in the meeting. For example, opening a video window while sharing a program can make it difficult for others to take control of the program.</p>
+
+<p>If you have more than one video device installed or if you have not properly uninstalled a video device that was previously installed, you may not be able to use video. If your video device is not properly uninstalled and you have enabled video in NetMeeting, the remaining camera software may warn you repeatedly that it cannot find the camera.</p>
+
+<p>If you disconnect your camera while you are using the video features in NetMeeting, your camera's software may display messages indicating that the camera isn't responding. You can disable these messages from the camera's software.
+
+<blockquote>
+<p><b>To disable these messages from the camera's software</b></p>
+<ol>
+<li>On the <b>Tools</b> menu, click <b>Options</b>.
+<li>On the <b>Video</b> tab, clear the <b>Automatically send video at the start of each call</b> check box.
+</ol>
+</blockquote>
+
+<p>If you are running another program that uses video capture, the video functions in NetMeeting may be disabled.</p>
+
+<p>If some areas of your video window contain the wrong colors, you may have your camera aimed at an area with insufficient light. Some video drivers provide a low-light filter option.</p>
+
+<p>If you are using NetMeeting video features in a dark area, some cameras cause your computer to become extremely slow and unresponsive.</p>
+
+<p>If your video capture device fails to preview video, you may not have the correct display codec (e.g., YUV or I420) installed. You can download the latest Intel Indeo Video version from the Intel Architecture Labs Web site at:<br><a href="http://developer.intel.com/ial/indeo/video"target="_new"> http://developer.intel.com/ial/indeo/video/</a></p>
+
+<p>Audio input for users of Winnov cameras is automatically switched whenever video is in use. If your video is connected using the MXC connection, the camera input is used for audio. If your video is connected using the Composite or S-Video connection, the line input is used for audio.</p>
+
+<p>With some cameras, you may be able to reduce central processing unit (CPU) usage by manually adjusting the settings in the <b>Source</b> and <b>Format</b> dialog boxes rather than letting the video driver software do it automatically.</p>
+
+<blockquote>
+<p><b>To manually adjust the video source and format</b><p>
+<ol>
+<li>On the <b>Tools</b> menu, click <b>Options</b>.
+<li>On the <b>Video</b> tab, click <b>Source</b> or click <b>Format</b>.
+</ol>
+</blockquote>
+
+<p>If you use WDM drivers for the ATI All-In-Wonder hardware board, you may not have video capability in NetMeeting.</p>
+
+
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+<h3><a name="Gate">Gatekeepers and Gateways</a></h3>
+
+<p>It is recommended that you do not change your gatekeeper and registration information during a call.</p>
+
+<p>Certain programs (such as Microsoft WebTV for Windows&nbsp;98), network interface cards, and PPP adapters assign IP addresses that may interfere with your gatekeeper registration.</p>
+
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+<h3><a name="RDS">Remote Desktop Sharing</a></h3>
+
+<p>Using Remote Desktop Sharing (RDS), NetMeeting&nbsp;3 or later can call an unattended computer (host) that is running the RDS service, and then access that computer's shared desktop. After you are connected to the unattended computer that is running the RDS service, you can work in the host's shared desktop and in any program to which the host computer has access.</p>
+
+<p>When you are in a RDS session, you should disable Windows Advanced Power Management (APM), or you may be disconnected from the session.</p>
+
+<p>Administrators can give users the ability to access a computer by using RDS without giving them accounts with administrator privilege. To do this, create a group named &quot;NetMeeting RDS Users&quot; and then add those users' accounts to that group.</p>
+
+<p>To connect to your computer by using the RDS service, you must know either the IP address of your computer or the computer name of the computer you are calling.
+
+<blockquote>
+<p><b>To find the IP address of your computer</b></p>
+<ul>
+<li>On the <b>Help</b> menu, click <b>About Windows NetMeeting</b>.
+</ul>
+<ul>The IP address of your computer is displayed at the bottom of the window.</ul>
+</blockquote>
+
+<p>When you visit a Web page that has NetMeeting embedded in the browser's window, RDS is automatically disabled. You must manually enable it.</p>
+
+<p>If an IP address is dynamically assigned, such as an IP address for dial-up networking, an RDS server cannot resume RDS sessions after the connection is lost with the network. As a workaround, complete the following steps.
+
+<blockquote>
+<p><b>To resume RDS sessions after the connection is lost with the network</b></p>
+<ol>
+<li>Deactivate RDS.
+<li>Use the Windows IP Configuration utility (winipcfg.exe) to <b>Release All</b> and then <b>Renew All</b>.
+<li>Reactivate RDS.
+</ol>
+<p>For more information about activating or deactivating RDS, see the NetMeeting Help.</p>
+</blockquote>
+
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+<h3><a name="Secure">Security</a></h3>
+
+<p>In a secure data-only call, the audio and video controls and menu items should be dimmed, but currently, they remain active throughout the secure call.</p>
+
+<p>Windows NetMeeting only works with certificates in the Windows system certificate store. You cannot use certificates obtained from browsers that use private certificate stores, such as Netscape Communicator&nbsp;4.5, with NetMeeting. If you want to use this type of certificate, use Netscape Communicator to export the certificate, and then use Internet Explorer to import the certificate.</p>
+
+<p>If you cancel the Windows logon dialog box, NetMeeting may not be able to place secure calls by using the NetMeeting Certificate in this operating system. As a workaround, when you start this operating system, do not cancel the logon prompt.</p>
+
+<p>If multiple users are logging on to the same computer, invalid certificates may be issued. As a workaround, create separate profiles for each user that is logging on to the computer. This ensures that the certificates are in separate profiles.</p>
+
+<p>When you are in a call, the security check boxes on the <b>Find Someone</b> and <b>Place A Call</b> dialog boxes are disabled. In addition, if a call starts while these dialog boxes are displayed, the check boxes are automatically disabled.</p>
+
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+<h3><a name="NTI">Video Telephone Calls</a></h3>
+
+<p>With some U.S. Robotics video conferencing modems, if a person placing a call switches the call to NetMeeting before the recipient's computer is ready, the call may not transfer successfully. Before switching a call to NetMeeting, make sure that the recipient's computer is ready to receive the call.</p>
+
+<p>To transfer calls from your telephone to NetMeeting, you must have a modem that is labeled as a V.80 modem, H.324 compatible, video ready, or video conferencing ready. If you think your modem is video conferencing ready and NetMeeting cannot detect the modem, contact your computer or modem manufacturer and request a modem driver that responds &quot;H.324 video-ready&quot; to the AT+GMM command.</p>
+
+<p>If you have a Vista Imaging ViCAM camera and have the NetMeeting video <b>Send image size</b> set to <b>Large</b> during a video telephone call, you may have system difficulties. For best results, it is recommended that you set the <b>Send image size</b> to <b>Small</b>.</p>
+
+<blockquote>
+<p><b>To set the Send image size to Small</b></p>
+<ol>
+<li>On the <b>Tools</b> menu, click <b>Options</b>.</li>
+<li>On the <b>Video</b> tab, under <b>Send image size</b>, click <b>Small</b>.
+</ol>
+</blockquote>
+
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+<h3><a name="Uninstall">Uninstalling NetMeeting</a></h3>
+
+<p>You can use Add/Remove Programs in Control Panel to uninstall NetMeeting.</p>
+
+<blockquote>
+<p><b>To uninstall NetMeeting</b></p>
+<ol>
+<li>In Control Panel, double-click <b>Add/Remove Programs</b>.</li>
+<li>On the <b>Windows Setup</b> tab, double-click <b>Communications</b>.</li>
+<li>Click <b>NetMeeting</b>, clear the check box, click <b>OK</b>, and then click <b>OK</b> again.</li>
+<li>If a dialog box prompts you to restart your computer, click <b>Yes</b>. </li>
+</ol>
+
+<p>Note that when NetMeeting is uninstalled in this operating system, the NetMeeting desktop shortcut and Quick Launch toolbar icons may not be removed.</p>
+</blockquote>
+
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+<h3><a name="accessibility">Accessibility</a></h3>
+
+<p>You can call a voice mail system by using NetMeeting and a gateway computer. The following table identifies the keyboard shortcuts that you can use to dial voice mail extensions.</p>
+
+<blockquote>
+<table width="100%">
+<tr>
+
+<td><h6>To</h6></td>
+<td><h6>Press</h6></td>
+</tr>
+<tr>
+<td><h6>Dial a number</h6></td>
+<td><h6>CTRL + [number] OR<br>CTRL + [keypad number]</h6></td></tr>
+<tr></tr>
+<tr>
+<td><h6>Press the star key</h6></td>
+<td><h6>CTRL + Shift + 8 OR<br>CTRL + [keypad *]</h6></td>
+</tr>
+<tr>
+<td><h6>Press the pound key</h6></td>
+<td><h6>CTRL + Shift + 3</h6></td></tr>
+</table>
+</blockquote>
+
+<p align="right"><a href="#contents" target="_self">Back to Contents</a>
+
+</body>
+
+
+</HTML>

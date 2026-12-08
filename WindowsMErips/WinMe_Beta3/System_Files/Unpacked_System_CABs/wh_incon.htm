@@ -1,0 +1,159 @@
+<HTML>
+<HEAD>
+<!--
+Copyright (c) 1999 Microsoft Corporation
+-->
+<TITLE>Windows Millennium Edition Tour</TITLE>
+<META NAME="KEYWORDS" CONTENT="tour; Tour; Windows Millennium Edition tour; tour of Windows Millennium Edition;">
+<META NAME="DESCRIPTION" CONTENT="Take a brief tour of Windows Millennium Edition">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+
+
+<LINK ID="STYLESHEET_REF1" HREF="css/tour.css" REL="stylesheet" TYPE="TEXT/CSS">
+<LINK ID="STYLESHEET_REF1" HREF="css/nav.css" REL="stylesheet" TYPE="TEXT/CSS">
+
+<SCRIPT ID=clientEventHandlersJS LANGUAGE=javascript>
+<!--
+
+function document_onkeypress() {
+top.HandleKeys(window.event.keyCode,window.event.shiftKey,window.event.altKey,window.event.ctrlKey)
+
+}
+
+//-->
+</SCRIPT>
+
+<SCRIPT LANGUAGE=javascript FOR=document EVENT=onkeypress>
+<!--
+ document_onkeypress()
+//-->
+</SCRIPT>
+
+<SCRIPT LANGUAGE="JavaScript" SRC="css/nav.js">
+</SCRIPT>
+
+<SCRIPT LANGUAGE = "javascript">
+function winclose()
+{
+	parent.parent.close();	
+}
+
+
+function whatnew()
+{  
+   var frm = parent.parent.frames;
+   frm.menu.location ="wh_menu.htm";   
+   frm.content.location="wh_infra.htm"      
+}   
+
+function getwork_done()
+{
+   var frm = parent.parent.frames;      
+   frm.menu.location ="ge_menu.htm";
+   frm.content.location="ge_infra.htm";    
+  
+}   
+
+
+
+function entermulti()
+{ 
+   var frm = parent.parent.frames;
+   frm.menu.location ="en_menu.htm";
+   frm.content.location="en_infra.htm"; 
+}   
+
+function internet_network()
+{
+   var frm = parent.parent.frames;
+   frm.menu.location ="in_menu.htm";
+   frm.content.location="in_infra.htm"; 
+   
+}   
+
+function wh_selnvinc()
+{
+  document.all.WHIN1.className="wh-nitem";
+}
+
+</SCRIPT>
+
+</HEAD>
+
+<BODY CLASS="navmargin" onLoad="wh_selnvinc()">
+
+<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" ALIGN="left" VALIGN="top" CLASS="navmargin" WIDTH="100%" HEIGHT="40">
+<TR>      	
+	<TD HEIGHT="100%" COLSPAN="0">
+	<IMG SRC="images/seperator.gif" ALT="" BORDER="0" HEIGHT="100%" WIDTH="1">	
+	</TD>
+	
+	<TD ID="WHIN1" CLASS="navitem" WIDTH="25%" VALIGN="middle" ALIGN="center" COLSPAN="1" onClick="whatnew();"  TABINDEX="1">
+			<U>W</U>hat's<BR>New				
+	</TD>
+	
+	<TD HEIGHT="100%" COLSPAN="0">
+	<IMG SRC="images/seperator.gif" ALT="" BORDER="0" HEIGHT="100%" WIDTH="1">	
+	</TD>
+	
+	
+	<TD ID="WHIN2" CLASS="navitem" WIDTH="25%" VALIGN="middle" ALIGN="center" COLSPAN="1" onClick="getwork_done();" >
+				<U>G</U>etting Your<BR>Work Done				
+	</TD>	
+	
+	<TD HEIGHT="100%" COLSPAN="0">
+	<IMG SRC="images/seperator.gif" ALT="" BORDER="0" HEIGHT="100%" WIDTH="1">	
+	</TD>
+		
+	<TD ID="WHIN3" CLASS="navitem" WIDTH="25%" VALIGN="middle" ALIGN="center" COLSPAN="1" onClick="entermulti();" >
+			<U>E</U>ntertainment<BR>and Multimedia				
+	</TD>
+	
+	<TD HEIGHT="100%" COLSPAN="0">
+	<IMG SRC="images/seperator.gif" ALT="" BORDER="0" HEIGHT="100%" WIDTH="1">	
+	</TD>
+	
+	
+	<TD ID="WHIN4" CLASS="navitem" WIDTH="25%" VALIGN="middle" ALIGN="center" COLSPAN="1" onClick="internet_network();">
+				<U>H</U>ome<BR>Networking				
+	</TD>		
+				
+</TR>
+
+</TABLE>	
+
+<BR CLEAR="all">
+
+<TABLE>
+<TR>
+	<TD WIDTH="50%" VALIGN="BOTTOM" HEIGHT="15px">         
+	</TD>  
+</TR>
+
+<TR>
+<TD WIDTH="100%" ALIGN="left" TABINDEX="2">
+<DIV CLASS="wh-maintitle">What's New<BR></DIV>
+<DIV CLASS="wh-subtitle">
+Sharing Internet accounts
+</DIV>
+</TD>
+</TR>
+</TABLE>
+
+<IFRAME SRC="wh_inter.htm" FRAMEBORDER="0" STYLE="width:100%;height:expression(offsetParent.offsetHeight - this.offsetTop - 2)" TABINDEX="3"> </IFRAME>
+
+</BODY>
+
+</HTML>
+
+ 
+
+
+
+
+
+
+ 
+
+

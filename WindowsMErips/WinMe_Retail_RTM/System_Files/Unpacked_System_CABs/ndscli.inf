@@ -1,0 +1,185 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=NetService
+ClassGUID={4d36e974-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=06/08/2000
+[Manufacturer]
+%V_MS%=MS
+[MS]
+%NWREDIR4.DeviceDesc%= NWREDIR4.ndi, NWREDIR4
+[ControlFlags]
+[NWREDIR4.Help]
+msnds.hlp
+msnds.cnt
+[NWREDIR4.ndi]
+AddReg=NWREDIR4.ndi.reg
+DeviceID=NWREDIR4
+DriverVer=06/08/2000
+[SYSFILES.reg]
+HKLM, System\CurrentControlSet\Control\FileSystem,NetwarePathSemantics,1,1
+[NWREDIR4.ndi.reg]
+HKR,Ndi,DeviceID,,NWREDIR4
+HKR,Ndi,NdiInstaller,,"nwnds.dll,NWNdsNdiProc"
+HKR,Ndi\Interfaces,DefUpper,,"winnet4"
+HKR,Ndi\Interfaces,UpperRange,,"winnet4"
+HKR,Ndi\Interfaces,DefLower,,"nwredir"
+HKR,Ndi\Interfaces,LowerRange,,"nwredir"
+HKR,Ndi\Interfaces,ExcludeAny,,"winnet31"
+HKR,Ndi\Compatibility,RequireAll,,"NWLINK,NWREDIR"
+HKR,Ndi\Compatibility,ExcludeAll,,"NETWARE,NETWARE3,NETWARE4"
+HKR,Ndi\Install,,,"NWREDIR4.Install"
+HKR,Ndi\Remove,,,"NWREDIR4.Remove"
+HKR,Ndi,NetworkProvider,,"NetWare"
+HKR,Ndi,HelpText,,%NWREDIR4_HELP%
+[NWREDIR4.ndi.reg.obsolete]
+HKR,Ndi\params\DefaultNameContext,location,,"System\CurrentControlSet\Services\Vxd\NWRedir"
+HKLM,System\CurrentControlSet\Services\VxD\NWREDIR\Ndi\params\DefaultNameContext,ParamDesc,,"Workstation default context"
+HKLM,System\CurrentControlSet\Services\VxD\NWREDIR\Ndi\params\DefaultNameContext,type,,edit
+HKR,Ndi\params\PreferredNDSTree,location,,"System\CurrentControlSet\Services\Vxd\NWRedir"
+HKLM,System\CurrentControlSet\Services\VxD\NWREDIR\Ndi\params\PreferredNDSTree,ParamDesc,,"PreferredNDSTree"
+HKLM,System\CurrentControlSet\Services\VxD\NWREDIR\Ndi\params\PreferredNDSTree,type,,edit
+HKR,Ndi\params\ProcessLoginScript,location,,"Network\Logon"
+HKLM,Network\Logon\Ndi\params\ProcessLoginScript,ParamDesc,,"Process Login Script"
+HKLM,Network\Logon\Ndi\params\ProcessLoginScript,type,,int
+HKLM,Network\Logon\Ndi\params\ProcessLoginScript,min,,0
+HKLM,Network\Logon\Ndi\params\ProcessLoginScript,max,,1
+[NWREDIR4.Install]
+AddReg=NWREDIR4.AddReg, NWNP32.AddReg, SCRSAVE.AddReg, SYSFILES.reg, RunOnce.rename
+DelReg=NWNP32.CleanReg
+UpdateInis=NWNP32.Inis, NWREDIR4.CleanInis
+UpdateIniFields=NWNP32.Rmv.Fields
+CopyFiles=NWREDIR4.Files,NWNP32.Files, NWREDIR4.Help
+[Runonce.Rename]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\RunServicesOnce,NDSRename,,"%25%\rundll.exe setupx.dll,InstallHinfSection rename.process 4 %17%\ndscli.inf"
+[rename.process]
+RenFiles=NWREDIR4.RenFiles
+[NWREDIR4.RenFiles]
+netware.drv,netware.nw4
+nwlsproc.exe,nwlsproc.nw4
+nwnp32.dll,nwnp32.nw4
+nwapi32.dll,nwapi32.nw4
+ndspp.dll,ndspp.nw4
+[NWREDIR4.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,NWREDIR.VXD
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWREDIR",StaticVxD,,nwredir.vxd
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWREDIR",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWREDIR",NetClean,1,1
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\NWREDIR",Netware4Enable,1,1
+[NWNP32.CleanReg]
+HKCR,Netware\shellex\ContextMenuHandlers\NWAdminMenus
+HKCR,CLSID\{9C358B60-02A2-101B-9A16-00AA0033819A}
+[NWNP32.AddReg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",NWNP32,,
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",Name,,"NetWare"
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",ProviderPath,,"NWNP32.dll"
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",Description,,"Microsoft Provider for Netware"
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",NetID,1,00,00,03,00
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",CallOrder,1,00,00,00,20
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",ValidPrinters,1,07,00,00,00
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",PreLoadNWRunTime,1,00,00,00,00
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider\PreloadDlls",NWNET.DLL,,""
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider\PreloadDlls",NWCALLS.DLL,,""
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider\PreloadDlls",NWNET.DLL,,""
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider\PreloadDlls",NWLOCALE.DLL,,""
+HKLM,"System\CurrentControlSet\Control\Print\Providers\Microsoft Print Provider for NetWare",Name,,"ndspp.dll"
+HKCR,Netware\shellex\PropertySheetHandlers\NWAdminMenus,,,"{E6EF27C0-7984-11CE-BA00-00AA001F3DC4}"
+HKCR,CLSID\{E6EF27C0-7984-11CE-BA00-00AA001F3DC4},,,"Netware objects"
+HKCR,CLSID\{E6EF27C0-7984-11CE-BA00-00AA001F3DC4}\InProcServer32,,,"ndspp.dll"
+HKCR,CLSID\{E6EF27C0-7984-11CE-BA00-00AA001F3DC4}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Netware\shellex\ContextMenuHandlers\NWAdminMenus,,,""
+HKCR,CLSID\{9C358B60-02A2-101B-9A16-00AA0033819A}\InProcServer32,,,""
+HKCR,Printers\shellex\PropertySheetHandlers\CaptureConfig,,,"{971A71A0-449B-101B-A9B9-4AF3EEDDA3E3}"
+HKCR,CLSID\{971A71A0-449B-101B-A9B9-4AF3EEDDA3E3},,,"Capture Settings"
+HKCR,CLSID\{971A71A0-449B-101B-A9B9-4AF3EEDDA3E3}\InProcServer32,,,"ndspp.dll"
+HKCR,CLSID\{971A71A0-449B-101B-A9B9-4AF3EEDDA3E3}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Netware\shellex\ContextMenuHandlers\NetWareMenus,,,"{4E046421-F7BC-101A-8A87-00AA000C4F5D}"
+HKCR,CLSID\{4E046421-F7BC-101A-8A87-00AA000C4F5D},,,"Netware Objects"
+HKCR,CLSID\{4E046421-F7BC-101A-8A87-00AA000C4F5D}\InProcServer32,,,"NWNP32.dll"
+HKCR,CLSID\{4E046421-F7BC-101A-8A87-00AA000C4F5D}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,CLSID\{208D2C60-3AEA-1069-A2D7-08002B30309D}\shellex\ContextMenuHandlers\NetWareMenus,,,"{D824F840-ABCB-101B-9B38-00AA000C4F5D}"
+HKCR,CLSID\{D824F840-ABCB-101B-9B38-00AA000C4F5D},,,"Netware hood verbs"
+HKCR,CLSID\{D824F840-ABCB-101B-9B38-00AA000C4F5D}\InProcServer32,,,"NWNP32.dll"
+HKCR,CLSID\{D824F840-ABCB-101B-9B38-00AA000C4F5D}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Folder\shellex\ContextMenuHandlers\NetwareUNCMenu,,,"{B91C21C0-0050-101B-8A87-00AA000C4F5D}"
+HKCR,CLSID\{B91C21C0-0050-101B-8A87-00AA000C4F5D},,,"Netware UNC Folder Menu"
+HKCR,CLSID\{B91C21C0-0050-101B-8A87-00AA000C4F5D}\InProcServer32,,,"mpr.dll"
+HKCR,CLSID\{B91C21C0-0050-101B-8A87-00AA000C4F5D}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Netware\shellex\PropertySheetHandlers\NetwarePage,,,"{AB2662E1-083B-101B-B4C7-00AA000C4F5D}"
+HKCR,CLSID\{AB2662E1-083B-101B-B4C7-00AA000C4F5D},,,"Netware Pages"
+HKCR,CLSID\{AB2662E1-083B-101B-B4C7-00AA000C4F5D}\InProcServer32,,,"NWNP32.dll"
+HKCR,CLSID\{AB2662E1-083B-101B-B4C7-00AA000C4F5D}\InProcServer32,ThreadingModel,,"Apartment"
+[SCRSAVE.AddReg]
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\NDS,ChangePassword,,"PPDSChangePassword"
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\NDS,Description,,%NW_Desc%
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\NDS,ProviderPath,,"nwnp32.dll"
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\NDS,GetPasswordStatus,,"PPDSGetPasswordStatus"
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\NDS,NetworkProvider,1,01,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\NWNP32,Description,,%BND_Desc%
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\NWNP32,ProviderPath,,"nwnp32.dll"
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\NWNP32,ChangePassword,,"PPChangePassword"
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\NWNP32,GetPasswordStatus,,"PPGetPasswordStatus"
+HKLM,SYSTEM\CurrentControlSet\Control\PwdProvider\NWNP32,NetworkProvider,1,01,00,00,00
+[NWNP32.Inis]
+system.ini,NWNP32,"NPProvider="
+system.ini,NWNP32,"NPName="
+system.ini,NWNP32,"NPDescription="
+[NWNP32.sbs]
+UpdateInis=NWNP32.sbs.inis
+[NWNP32.sbs.inis]
+%31%\msdos.sys,Options,,"LoadTop=0"
+[NWREDIR4.CleanInis]
+system.ini,boot,"network.drv="
+system.ini,boot.description,"network.drv="
+system.ini,386Enh,"network="
+system.ini,386Enh,"UniqueDosPSP="
+system.ini,386Enh,"PSPIncrement="
+system.ini,386Enh,"TimerCriticalSection="
+system.ini,386Enh,"ReflectDOSInt2A="
+[NWREDIR4.Files]
+netware.nw4
+[NWNP32.Files]
+nwlsproc.nw4
+nwnp32.nw4
+nwapi32.nw4
+ndspp.nw4
+[NWREDIR4.Remove]
+DelReg=NWREDIR4.Rmv.DelReg, NWNP32.CleanReg,SAPNSP.Rmv.DelReg
+UpdateInis=NWNP32.Inis, NWREDIR4.CleanInis
+UpdateIniFields=NWNP32.Rmv.Fields
+[NWREDIR4.Rmv.DelReg]
+HKLM,"System\CurrentControlSet\Services\VxD\NWREDIR",StaticVxD
+HKLM,"System\CurrentControlSet\Control\Print\Providers\Microsoft Print Provider for NetWare"
+HKCR,Netware\shellex
+HKCR,CLSID\{4E046421-F7BC-101A-8A87-00AA000C4F5D}
+HKCR,CLSID\{AB2662E1-083B-101B-B4C7-00AA000C4F5D}
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",NWNP32
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32"
+HKCR,Folder\shellex\ContextMenuHandlers\NetwareUNCMenu
+HKCR,CLSID\{B91C21C0-0050-101B-8A87-00AA000C4F5D}
+HKCR,CLSID\{208D2C60-3AEA-1069-A2D7-08002B30309D}\shellex\ContextMenuHandlers\NetWareMenus
+HKCR,CLSID\{D824F840-ABCB-101B-9B38-00AA000C4F5D}
+HKCR,Netware\shellex\PropertySheetHandlers\NWAdminMenus
+HKCR,CLSID\{E6EF27C0-7984-11CE-BA00-00AA001F3DC4}
+HKCR,Printers\shellex\PropertySheetHandlers\CaptureConfig
+HKCR,CLSID\{971A71A0-449B-101B-A9B9-4AF3EEDDA3E3}
+[NWNP32.Rmv.Fields]
+system.ini,Boot,Networks32,NWNP32
+[DestinationDirs]
+ClassInstall.sys         = 11
+NWREDIR4.Files           = 11    
+NWREDIR4.Ren.Files       = 11    
+NWREDIR4.Help            = 18    
+NWNP32.Files             = 11    
+SECURITY.Files           = 11    
+NET.Files                = 25    
+NWREDIR4.RenFiles	 = 11
+[strings]
+V_MS="Microsoft"
+V_CLASSNAME="Network Client"
+NW_Desc="NDS tree"
+BND_Desc="Attached NetWare bindery servers"
+NWREDIR4.DeviceDesc="Service for NetWare Directory Services"
+NWREDIR4_HELP="The Service for NetWare Directory Services enables you to connect to NDS file and print resources."

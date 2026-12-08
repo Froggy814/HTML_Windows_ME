@@ -1,0 +1,359 @@
+[FileIdentification]
+OriginalFilename=didiva.inf
+[Version]
+Signature="$CHICAGO$"
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Class=Net
+ClassGUID={4d36e972-e325-11ce-bfc1-08002be10318}
+Provider=%V_MANUFACTURER%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_MANUFACTURER%=DIVA_FOR_WIN95_SUPPORTED_CARDS
+[DIVA_FOR_WIN95_SUPPORTED_CARDS]
+%V_DIVA_ISA_ISA_DeviceDesc%=    DIVA_ISA.Ndi,         "DiDivaIsa"
+%V_DIVA_ISA_PCM_DeviceDesc%=    DIVA_PCMCIA.Ndi,      "PCMCIA\DIEHL_ISDN-ISDN-DIVA/PCM-348F"
+%V_DIVA_PRO_ISA_DeviceDesc%=    DIVA_PRO_ISA.Ndi,     "*GDI0031"
+%V_DIVA_PRO_PCM_DeviceDesc%=    DIVA_PRO_PCMCIA.Ndi,  "PCMCIA\EICON_DIEHL-DIVA_PRO-2610"
+%V_DIVA_PIC_ISA_DeviceDesc%=    DIVA_PIC_ISA.Ndi,     "*GDI0051"
+%V_DIVA_PRO20_PCI_DeviceDesc%=  DIVA_PRO20_PCI.Ndi,   "PCI\VEN_1133&DEV_E001"
+%V_DIVA_20_PCI_DeviceDesc%=     DIVA_20_PCI.Ndi,      "PCI\VEN_1133&DEV_E002"
+%V_DIVA_20_ISA_DeviceDesc%=     DIVA_20_ISA.Ndi,      "*GDI0071"
+%V_DIVA_20U_ISA_DeviceDesc%=    DIVA_20U_ISA.Ndi,     "*GDI0091"
+%V_DIVA_20U_PCI_DeviceDesc%=    DIVA_20U_PCI.Ndi,     "PCI\VEN_1133&DEV_E004"
+%V_DIVA_PRO20_ISA_DeviceDesc%=  DIVA_PRO20_ISA.Ndi,   "*GDI0061"
+%V_DIVA_PRO20U_ISA_DeviceDesc%= DIVA_PRO20U_ISA.Ndi,  "*GDI0081"
+%V_DIVA_PRO20U_PCI_DeviceDesc%= DIVA_PRO20U_PCI.Ndi,  "PCI\VEN_1133&DEV_E003"
+[DIVA_ISA.Ndi]
+AddReg=COMMON.AddReg,DIVA.AddReg,DIVA_ISA.AddReg
+LogConfig=DIVA.LogConfig
+[DIVA_ISA.AddReg]
+HKR,Ndi,HelpText,,%V_Help_DIVA%
+HKR,,InfSection,,"DIVA_ISA.Ndi"
+HKLM,%S_VxD_didiva%,CardType,,"1"
+HKLM,%S_VxD_didiva%,CardName,,"DIVA ISA"
+[DIVA.LogConfig]
+IOConfig=10@240-3EF%FFE0(3FF::),10@200-22F%FFE0(3FF::)
+IRQConfig=3,4,9,10,11,12
+[DIVA_PCMCIA.Ndi]
+AddReg=COMMON.AddReg,DIVA.AddReg,DIVA_PCMCIA.AddReg
+[DIVA_PCMCIA.AddReg]
+HKR,Ndi,HelpText,,%V_Help_DIVA%
+HKR,Ndi,CardType,,"PCMCIA"
+HKR,,InfSection,,"DIVA_PCMCIA.Ndi"
+HKLM,%S_VxD_didiva%,CardType,,"2"
+HKLM,%S_VxD_didiva%,CardName,,"DIVA/PCM"
+HKLM,%S_VxD_didiva%,CisMAN,,"DIEHL ISDN"
+HKLM,%S_VxD_didiva%,CisTAG,,"ISDN-DIVA/PCM"
+[DIVA_PRO_ISA.Ndi]
+AddReg=COMMON.AddReg,DIVA.AddReg,DIVA_PRO_ISA.AddReg
+[DIVA_PRO_ISA.AddReg]
+HKR,Ndi,HelpText,,%V_Help_DIVAPRO%
+HKR,Ndi,CardType,,"PNP"
+HKR,,InfSection,,"DIVA_PRO_ISA.Ndi"
+HKLM,%S_VxD_didiva%,CardType,,"3"
+HKLM,%S_VxD_didiva%,CardName,,"DIVA PRO ISA"
+[DIVA_PRO_PCMCIA.Ndi]
+AddReg=COMMON.AddReg,DIVA.AddReg,DIVA_PRO_PCMCIA.AddReg
+[DIVA_PRO_PCMCIA.AddReg]
+HKR,Ndi,HelpText,,%V_Help_DIVAPRO%
+HKR,Ndi,CardType,,"PCMCIA"
+HKR,,InfSection,,"DIVA_PRO_PCMCIA.Ndi"
+HKLM,%S_VxD_didiva%,CardType,,"4"
+HKLM,%S_VxD_didiva%,CardName,,"DIVA PRO PC-Card"
+HKLM,%S_VxD_didiva%,CisMAN,,"EICON DIEHL"
+HKLM,%S_VxD_didiva%,CisTAG,,"DIVA PRO"
+[DIVA_PIC_ISA.Ndi]
+AddReg=COMMON.AddReg,DIVA.AddReg,DIVA_PIC_ISA.AddReg
+[DIVA_PIC_ISA.AddReg]
+HKR,Ndi,HelpText,,%V_Help_DIVA20%
+HKR,Ndi,CardType,,"PNP"
+HKR,,InfSection,,"DIVA_PIC_ISA.Ndi"
+HKLM,%S_VxD_didiva%,CardType,,"5"
+HKLM,%S_VxD_didiva%,CardName,,"DIVA PICCOLA ISA"
+[DIVA_20_PCMCIA.Ndi]
+AddReg=COMMON.AddReg,DIVA.AddReg,DIVA_20_PCMCIA.AddReg
+[DIVA_20_PCMCIA.AddReg]
+HKR,Ndi,HelpText,,%V_Help_DIVA20%
+HKR,Ndi,CardType,,"PCMCIA"
+HKR,,InfSection,,"DIVA_20_PCMCIA.Ndi"
+HKLM,%S_VxD_didiva%,CardType,,"6"
+HKLM,%S_VxD_didiva%,CardName,,"DIVA PICCOLA PCM"
+HKLM,%S_VxD_didiva%,CisMAN,,"EICON DIEHL"
+HKLM,%S_VxD_didiva%,CisTAG,,"DIVA"
+[DIVA_PRO20_PCI.Ndi]
+AddReg=COMMON.AddReg,DIVA.AddReg,DIVA_PRO20_PCI.AddReg
+[DIVA_PRO20_PCI.AddReg]
+HKR,Ndi,HelpText,,%V_Help_DIVAPRO%
+HKR,Ndi,CardType,,"PNP"
+HKR,,InfSection,,"DIVA_PRO20_PCI.Ndi"
+HKLM,%S_VxD_didiva%,CardType,,"7"
+HKLM,%S_VxD_didiva%,CardName,,"DIVA PRO 2.0 S/T PCI"
+[DIVA_20_PCI.Ndi]
+AddReg=COMMON.AddReg,DIVA.AddReg,DIVA_20_PCI.AddReg
+[DIVA_20_PCI.AddReg]
+HKR,Ndi,HelpText,,%V_Help_DIVA20%
+HKR,Ndi,CardType,,"PNP"
+HKR,,InfSection,,"DIVA_20_PCI.Ndi"
+HKLM,%S_VxD_didiva%,CardType,,"8"
+HKLM,%S_VxD_didiva%,CardName,,"DIVA 2.0 S/T PCI"
+[DIVA_20_ISA.Ndi]
+AddReg=COMMON.AddReg,DIVA.AddReg,DIVA_20_ISA.AddReg
+[DIVA_20_ISA.AddReg]
+HKR,Ndi,HelpText,,%V_Help_DIVA20%
+HKR,Ndi,CardType,,"PNP"
+HKR,,InfSection,,"DIVA_20_ISA.Ndi"
+HKLM,%S_VxD_didiva%,CardType,,"26"
+HKLM,%S_VxD_didiva%,CardName,,"DIVA 2.0 S/T ISA"
+[DIVA_20U_ISA.Ndi]
+AddReg=COMMON.AddReg,DIVA.AddReg,DIVA_20U_ISA.AddReg
+[DIVA_20U_ISA.AddReg]
+HKR,Ndi,HelpText,,%V_Help_DIVA20%
+HKR,Ndi,CardType,,"PNP"
+HKR,,InfSection,,"DIVA_20U_ISA.Ndi"
+HKLM,%S_VxD_didiva%,CardType,,"27"
+HKLM,%S_VxD_didiva%,CardName,,"DIVA 2.0 U ISA"
+[DIVA_20U_PCI.Ndi]
+AddReg=COMMON.AddReg,DIVA.AddReg,DIVA_20U_PCI.AddReg
+[DIVA_20U_PCI.AddReg]
+HKR,Ndi,HelpText,,%V_Help_DIVA20%
+HKR,Ndi,CardType,,"PNP"
+HKR,,InfSection,,"DIVA_20U_PCI.Ndi"
+HKLM,%S_VxD_didiva%,CardType,,"28"
+HKLM,%S_VxD_didiva%,CardName,,"DIVA 2.0 U PCI"
+[DIVA_PRO20_ISA.Ndi]
+AddReg=COMMON.AddReg,DIVA.AddReg,DIVA_PRO20_ISA.AddReg
+[DIVA_PRO20_ISA.AddReg]
+HKR,Ndi,HelpText,,%V_Help_DIVAPRO%
+HKR,Ndi,CardType,,"PNP"
+HKR,,InfSection,,"DIVA_PRO20_ISA.Ndi"
+HKLM,%S_VxD_didiva%,CardType,,"29"
+HKLM,%S_VxD_didiva%,CardName,,"DIVA PRO 2.0 S/T ISA"
+[DIVA_PRO20U_ISA.Ndi]
+AddReg=COMMON.AddReg,DIVA.AddReg,DIVA_PRO20U_ISA.AddReg
+[DIVA_PRO20U_ISA.AddReg]
+HKR,Ndi,HelpText,,%V_Help_DIVAPRO%
+HKR,Ndi,CardType,,"PNP"
+HKR,,InfSection,,"DIVA_PRO20U_ISA.Ndi"
+HKLM,%S_VxD_didiva%,CardType,,"30"
+HKLM,%S_VxD_didiva%,CardName,,"DIVA PRO 2.0 U ISA"
+[DIVA_PRO20U_PCI.Ndi]
+AddReg=COMMON.AddReg,DIVA.AddReg,DIVA_PRO20U_PCI.AddReg
+[DIVA_PRO20U_PCI.AddReg]
+HKR,Ndi,HelpText,,%V_Help_DIVAPRO%
+HKR,Ndi,CardType,,"PNP"
+HKR,,InfSection,,"DIVA_PRO20U_PCI.Ndi"
+HKLM,%S_VxD_didiva%,CardType,,"31"
+HKLM,%S_VxD_didiva%,CardName,,"DIVA PRO 2.0 U PCI"
+[COMMON.AddReg]
+HKR,Ndi,DeviceID,,"DIISDN"
+HKR,,DevLoader,,*ndis
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,Ndi\Interfaces,DefUpper,,   "ndiswan"
+HKR,Ndi\Interfaces,UpperRange,, "ndiswan"
+HKR,Ndi\Interfaces,DefLower,,   "diisdn"
+HKR,Ndi\Interfaces,LowerRange,, "diisdn"
+HKR,Ndi\Compatibility,RequireAll,,"DIWAN"
+HKR,NDIS,LogDriverName,,"DiDiva"
+HKR,NDIS,MajorNdisVersion,HEX,03
+HKR,NDIS,MinorNdisVersion,HEX,0A
+[DIVA.AddReg]
+HKR,,DriverDesc,,%V_DIVA_DriverDesc%
+HKR,Ndi\Install,,,"DIVA.Install"
+HKR,Ndi\Remove,,,"DIVA.Remove"
+[DIVA.Install]
+AddReg=COMMON.Inst.AddReg,DIVA.Inst.AddReg
+CopyFiles=COMMON.Inst.Drv.Copy,COMMON.Inst.Exe.Copy,DIVA.Inst.Drv.Copy
+[DIVA.Remove]
+DelReg=COMMON.Rmov.DelReg
+DelFiles=COMMON.Rmov.Inf.Delete,COMMON.Rmov.Hlp.Delete,COMMON.Rmov.Exe.Delete,COMMON.Rmov.Drv.Delete
+[QUADRO.Remove]
+DelReg=COMMON.Rmov.DelReg
+DelFiles=COMMON.Rmov.Inf.Delete,COMMON.Rmov.Hlp.Delete,COMMON.Rmov.Exe.Delete,COMMON.Rmov.Drv.Delete
+[S.Remove]
+DelReg=COMMON.Rmov.DelReg
+DelFiles=COMMON.Rmov.Inf.Delete,COMMON.Rmov.Hlp.Delete,COMMON.Rmov.Exe.Delete,COMMON.Rmov.Drv.Delete
+[SX.Remove]
+DelReg=COMMON.Rmov.DelReg
+DelFiles=COMMON.Rmov.Inf.Delete,COMMON.Rmov.Hlp.Delete,COMMON.Rmov.Exe.Delete,COMMON.Rmov.Drv.Delete
+[SCOM.Remove]
+DelReg=COMMON.Rmov.DelReg
+DelFiles=COMMON.Rmov.Inf.Delete,COMMON.Rmov.Hlp.Delete,COMMON.Rmov.Exe.Delete,COMMON.Rmov.Drv.Delete
+[PRIMARY.Remove]
+DelReg=COMMON.Rmov.DelReg
+DelFiles=COMMON.Rmov.Inf.Delete,COMMON.Rmov.Hlp.Delete,COMMON.Rmov.Exe.Delete,COMMON.Rmov.Drv.Delete
+[COMMON.Inst.AddReg]
+HKLM,%S_Vxd_didd%,StaticVxD,,didd.386
+HKLM,%S_Vxd_didd%,Start,1,00
+HKLM,%S_Vxd_dimaint%,StaticVxD,,dimaint.386
+HKLM,%S_Vxd_dimaint%,DebugBufferSize,,"32768"
+HKLM,%S_Vxd_dimaint%,ScreenDebug,,"none"
+HKLM,%S_Vxd_dimaint%,ScreenDebugStyle,,"nice"
+HKLM,%S_Vxd_dimaint%,Start,1,00
+HKLM,%S_Vxd_dicapi%,StaticVxD,,vcapid.vxd
+HKLM,%S_Vxd_dicapi%,Start,1,00
+HKLM,%S_VxD_didiva%,Label,,"DIVA for Windows 95 (W98 builtin) - Version 1.63 98-6 "
+HKLM,%S_VxD_didiva%,WanMiniport,,"DeviceVxDs,diwan.sys" 
+HKLM,%S_VxD_didiva%,Installation,,"WMPOnly"             
+[DIVA.Inst.AddReg]
+HKLM,%S_VxD_didiva%,StaticVxD,,"didmulti.vxd"
+HKLM,%S_VxD_didiva%,Start,1,00
+[DISERV.Inst.AddReg]
+HKLM,%S_VxD_didiva%,StaticVxD,,"diisdn.vxd"
+HKLM,%S_VxD_didiva%,Start,1,00
+[COMMON.Rmov.DelReg]
+HKLM,%S_VxD_didd%                               
+HKLM,%S_VxD_dimaint%    						
+HKLM,%S_VxD_dicapi%,StaticVxD                   
+HKLM,%S_VxD_didiva%,StaticVxD                   
+HKLM,%S_VxD_didiva%,Label                       
+HKLM,%S_VxD_didiva%,Installation                
+HKLM,%S_VxD_didiva%,CardType                    
+HKLM,%S_VxD_didiva%,CardName                    
+HKLM,%S_VxD_didiva%,WanMiniport                 
+HKLM,%S_KnownVxds%,%S_IdiUiDevice% 				
+[COMMON.Inst.Drv.Copy]
+didd.386        
+dimaint.386     
+diwan.sys       
+vcapid.vxd      
+capi20.dll      
+capi2032.dll    
+[COMMON.Inst.Exe.Copy]
+ditrace.exe 
+[COMMON.Rmov.Inf.Delete]
+DiLink.Inf
+[COMMON.Rmov.Hlp.Delete]
+DiDiva95.hlp
+DiDiva95.cnt
+DiAppl95.hlp
+DiAppl95.cnt
+DiDiva95.cnt
+DiDiva95.gid
+DiDiva95.fts
+DiAppl95.cnt
+DiAppl95.gid
+DiAppl95.fts
+[COMMON.Rmov.Exe.Delete]
+xlog.exe
+diwizard.exe
+acopy2.exe
+divadel.bat
+dilog.txt
+[COMMON.Rmov.Drv.Delete]
+vcapid.vxx
+capi20.dlx
+capi2032.dlx
+DiNdi.Dll
+DiWizard.Dll
+DiIoctl.vxd
+DiPort.vxd
+DiPots.vxd
+DiDnLoad.Bin
+DiPrLoad.Bin
+DiD1tr6.vxd
+DiDetsi.vxd
+DiDni.vxd
+DiD5ess.vxd
+DiDbelg.vxd
+DiDatel.vxd
+DiDfranc.vxd
+DiDjapan.vxd
+DiDswed.vxd
+DI_ETSI.SQ
+DI_1TR6.SQ
+DI_Belg.SQ
+DI_Franc.SQ
+DI_ATel.SQ
+DI_NI.SQ
+DI_5ESS.SQ
+DI_Japan.SQ
+DI_Swed.SQ
+DI_ETSI.BIN
+DI_1TR6.BIN
+DI_Belg.BIN
+DI_Franc.BIN
+DI_ATel.BIN
+DI_NI.BIN
+DI_5ESS.BIN
+DI_Japan.BIN
+DI_Swed.BIN
+DI_ETSI.SX
+DI_1TR6.SX
+DI_Belg.SX
+DI_Franc.SX
+DI_ATel.SX
+DI_NI.SX
+DI_5ESS.SX
+DI_Japan.SX
+DI_Swed.SX
+DI_ETSI.SY
+DI_1TR6.SY
+DI_Belg.SY
+DI_Franc.SY
+DI_ATel.SY
+DI_NI.SY
+DI_5ESS.SY
+DI_Japan.SY
+DI_Swed.SY
+DI_ETSI.P
+DI_1TR6.P
+DI_Belg.P
+DI_Franc.P
+DI_ATel.P
+DI_NI.P
+DI_5ESS.P
+DI_Japan.P
+DI_Swed.P
+[DIVA.Inst.Drv.Copy]
+didmulti.vxd
+didiva.bin
+didivapp.bin
+dihscx.bin
+div110.bin
+dimodem.bin
+difax.bin
+divoice.bin
+[DestinationDirs]
+DefaultDestDir  = 11 
+DIVA.DelWinSys  = 11 
+COMMON.DelDrv   = 11 
+DIVA.DelExe     = 10 
+COMMON.Drv.Copy = 11 
+COMMON.Exe.Copy = 10 
+COMMON.Hlp.Copy = 18 
+COMMON.Inf.Copy = 17 
+COMMON.Inst.Drv.Copy	= 11 
+COMMON.Inst.Exe.Copy	= 10 
+DIVA.Inst.Drv.Copy          = 11 
+DISERV_B2.Inst.Drv.Copy     = 11 
+DISERV_B2.Inst.Exe.Copy     = 10 
+COMMON.Rmov.Exe.Delete      = 10 
+COMMON.Rmov.Inf.Delete      = 17 
+COMMON.Rmov.Hlp.Delete	= 18 
+COMMON.Rmov.Drv.Delete      = 11 
+[strings]
+S_VxD_didd=         "System\CurrentControlSet\Services\VxD\didd"
+S_VxD_didiva=       "System\CurrentControlSet\Services\VxD\didiva"
+S_VxD_dimaint=      "System\CurrentControlSet\Services\VxD\dimaint"
+S_VxD_dicapi=       "System\CurrentControlSet\Services\VxD\dicapi"
+S_KnownVxDs=        "System\CurrentControlSet\control\SessionManager\KnownVxDs"
+S_IdiUiDevice=      "Eicon_IdiIoctl"
+V_MANUFACTURER=                 "EICON Technology"
+V_DIVA_DriverDesc=              "EICON DIVA Client adapter"
+V_DIVA_ISA_ISA_DeviceDesc=      "EICON DIVA (ISA)"
+V_DIVA_ISA_PCM_DeviceDesc=      "EICON DIVA/PCM (PCMCIA)"
+V_DIVA_PRO_ISA_DeviceDesc=      "EICON DIVA Pro (ISA-PnP)"
+V_DIVA_PRO_PCM_DeviceDesc=      "EICON DIVA Pro PC-Card (PCMCIA)"
+V_DIVA_PIC_ISA_DeviceDesc=      "EICON DIVA Piccola (ISA-PnP)"
+V_DIVA_PIC_PCM_DeviceDesc=      "EICON DIVA 2.0 (PCMCIA)"
+V_DIVA_PRO20_PCI_DeviceDesc=    "EICON DIVA Pro 2.0 S/T (PCI)"
+V_DIVA_20_PCI_DeviceDesc=       "EICON DIVA 2.0 S/T (PCI)"
+V_DIVA_20_ISA_DeviceDesc=       "EICON DIVA 2.0 S/T (ISA-PnP)"
+V_DIVA_20U_ISA_DeviceDesc=      "EICON DIVA 2.0 U (ISA-PnP)"
+V_DIVA_20U_PCI_DeviceDesc=      "EICON DIVA 2.0 U (PCI)"
+V_DIVA_PRO20_ISA_DeviceDesc=    "EICON DIVA Pro 2.0 S/T (ISA-PnP)"
+V_DIVA_PRO20U_ISA_DeviceDesc=   "EICON DIVA Pro 2.0 U (ISA-PnP)"
+V_DIVA_PRO20U_PCI_DeviceDesc=   "EICON DIVA Pro 2.0 U (PCI)"
+V_Help_DIVA20=      "Passive ISDN adapter for one S0 interface"
+V_Help_DIVA=        "Intelligent ISDN adapter based on digital signaling processor (DSP), for one S0 interface, with fax support"
+V_Help_DIVAPRO=     "Intelligent ISDN adapter based on digital signaling processor (DSP), for one S0 interface, with fax and modem support"

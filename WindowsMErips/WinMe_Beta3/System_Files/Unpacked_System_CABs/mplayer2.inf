@@ -1,0 +1,390 @@
+[Version]
+Signature="$Chicago$"
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+[BaseWinOptions]
+InstallWMP64
+[InstallWMP64] 
+RequiredEngine=setupapi
+DelFiles    =WMPDelete.URLs
+CustomDestination=WMP.Destination
+CopyFiles   =WMPCopy.Core, WMPCopy.INF, WMPCopy.Help, WMPCopy.System
+RegisterOCXs=WMPOCX.Register
+AddReg      =WMPReg.Univ, WMPReg.Core, NS20.Stub.AddReg, DShow.Stub.AddReg, WMP.Stub.AddReg, WMPReg.Core.PerUser, AddReg.Uninst, WMPDelay.Actions
+DelReg      =WMPReg.Reset
+RunPostSetupCommands=RunPost
+[DefaultInstall.NT]
+CustomDestination=WMP.Destination
+DelFiles    =WMPDelete.URLs
+CopyFiles   =WMPCopy.Core, WMPCopy.INF, WMPCopy.Help, WMPCopy.System
+RegisterOCXs=WMPOCX.Register
+AddReg      =WMPReg.Univ, WMPReg.Core, NS20.Stub.AddReg, DShow.Stub.AddReg, WMP.Stub.AddReg.NT, WMPReg.Core.PerUser, AddReg.Uninst
+DelReg      =WMPReg.Reset
+RunPostSetupCommands=RunPost
+[DefaultInstall.NT5]
+[PreUninstall]
+CustomDestination=WMP.Destination
+RunPostSetupCommands=HelperUtility.PreUninstall
+[Uninstall]
+CustomDestination=WMP.Destination
+RunPreSetupCommands=HelperUtility.Uninstall
+BeginPrompt   =WMPPrompt.ConfirmUninstall
+AddReg        =WMPReg.Univ.Rmv, WMP.Stub.Rmv.Reg, NS20.Stub.Rmv.Reg
+DelReg        =WMPReg.Core, WMPReg.Rmv, WMPReg.Core.PerUser.Rmv
+UpdateInis    =WMPInis.Rmv
+UnRegisterOCXs=WMPOCX.UnRegister
+DelFiles      =WMPCopy.Core.Rmv, WMPCopy.Help.Rmv, WMPCopy.System.Rmv
+DelDirs       =WMPDirs.Delete
+RunPostSetupCommands=Run.FileTypeHelper
+[Uninstall.NT]
+CheckAdminRights=1
+RunPreSetupCommands=HelperUtility.Uninstall
+CustomDestination=WMP.Destination
+BeginPrompt   =WMPPrompt.ConfirmUninstall
+AddReg        =WMPReg.Univ.Rmv, WMP.Stub.Rmv.Reg, NS20.Stub.Rmv.Reg
+DelReg        =WMPReg.Core, WMPReg.Rmv, WMPReg.Core.PerUser.Rmv
+UpdateInis    =WMPInis.Rmv
+UnRegisterOCXs=WMPOCX.UnRegister
+DelFiles      =WMPCopy.Core.Rmv, WMPCopy.Help.Rmv, WMPCopy.System.Rmv
+DelDirs       =WMPDirs.Delete
+RunPostSetupCommands=Run.FileTypeHelper
+[Uninstall.NT5]
+[PerUserStub]
+CustomDestination=WMP.Destination
+AddReg = WMPReg.Core.PerUser
+RunPostSetupCommands=Netscape.Register
+[PerUserStub.NT]
+CustomDestination=WMP.Destination
+AddReg = WMPReg.Core.PerUser
+RunPostSetupCommands=Netscape.Register
+[PerUserRemove]
+CustomDestination=WMP.Destination
+UpdateInis    =WMPInis.Rmv
+DelReg= WMPReg.Core.PerUser.Rmv
+RunPreSetupCommands=Netscape.UnRegister
+[WMPPrompt.UninstallComplete]
+Prompt="%PROMPT_UNINSTALL_COMPLETE%"
+[WMPPrompt.ConfirmUninstall]
+Title="%TITLE_UNINSTALL%"
+ButtonType=YESNO
+Prompt="%CONFIRM_UNINSTALL%"
+[AddReg.Uninst]
+[WMP.Stub.AddReg]
+HKLM,"%KEY_ACTIVESETUP%\%DSHOW_GUID%","ComponentID",,"%NEW_INSTALLNAME%"
+HKLM,"%KEY_ACTIVESETUP%\%DSHOW_GUID%","DontAsk",0x00010001,2
+HKLM,"%KEY_ACTIVESETUP%\%DSHOW_GUID%","Locale",,"%LANGUAGE%"
+HKLM,"%KEY_ACTIVESETUP%\%DSHOW_GUID%","StubPath",,"rundll32.exe advpack.dll,LaunchINFSection %17%\%THIS_INF_NAME%,PerUserStub"
+[WMP.Stub.AddReg.NT]
+HKLM,"%KEY_ACTIVESETUP%\%DSHOW_GUID%","ComponentID",,"%NEW_INSTALLNAME%"
+HKLM,"%KEY_ACTIVESETUP%\%DSHOW_GUID%","DontAsk",0x00010001,2
+HKLM,"%KEY_ACTIVESETUP%\%DSHOW_GUID%","Locale",,"%LANGUAGE%"
+HKLM,"%KEY_ACTIVESETUP%\%DSHOW_GUID%","StubPath",,"rundll32.exe advpack.dll,LaunchINFSection %17%\%THIS_INF_NAME%,PerUserStub.NT"
+[WMP.Stub.Rmv.Reg]
+HKLM,"%KEY_ACTIVESETUP%\%DSHOW_GUID%","ComponentID",,"%NEW_INSTALLNAME%"
+HKLM,"%KEY_ACTIVESETUP%\%DSHOW_GUID%","IsInstalled",0x00010001,0
+HKLM,"%KEY_ACTIVESETUP%\%DSHOW_GUID%","Locale",,"%LANGUAGE%"
+HKLM,"%KEY_ACTIVESETUP%\%DSHOW_GUID%","StubPath",,"rundll32.exe advpack.dll,LaunchINFSection %17%\%THIS_INF_NAME%,PerUserRemove"
+[NS20.Stub.AddReg]
+HKLM,"%KEY_ACTIVESETUP%\{2179C5D3-EBFF-11CF-B6FD-00AA00B4E220}",,,""
+HKLM,"%KEY_ACTIVESETUP%\{2179C5D3-EBFF-11CF-B6FD-00AA00B4E220}","ComponentID",,"NetShow"
+HKLM,"%KEY_ACTIVESETUP%\{2179C5D3-EBFF-11CF-B6FD-00AA00B4E220}","IsInstalled",0x00010001,1
+HKLM,"%KEY_ACTIVESETUP%\{2179C5D3-EBFF-11CF-B6FD-00AA00B4E220}","DontAsk",0x00010001,2
+HKLM,"%KEY_ACTIVESETUP%\{2179C5D3-EBFF-11CF-B6FD-00AA00B4E220}","Locale",,"%LANGUAGE%"
+HKLM,"%KEY_ACTIVESETUP%\{2179C5D3-EBFF-11CF-B6FD-00AA00B4E220}","StubPath",,""
+[NS20.Stub.Rmv.Reg]
+HKLM,"%KEY_ACTIVESETUP%\{2179C5D3-EBFF-11CF-B6FD-00AA00B4E220}",,,""
+HKLM,"%KEY_ACTIVESETUP%\{2179C5D3-EBFF-11CF-B6FD-00AA00B4E220}","ComponentID",,"NetShow"
+HKLM,"%KEY_ACTIVESETUP%\{2179C5D3-EBFF-11CF-B6FD-00AA00B4E220}","IsInstalled",0x00010001,0
+HKLM,"%KEY_ACTIVESETUP%\{2179C5D3-EBFF-11CF-B6FD-00AA00B4E220}","Locale",,"%LANGUAGE%"
+HKLM,"%KEY_ACTIVESETUP%\{2179C5D3-EBFF-11CF-B6FD-00AA00B4E220}","StubPath",,""
+[DShow.Stub.AddReg]
+HKLM,"%KEY_ACTIVESETUP%\{44BBA848-CC51-11CF-AAFA-00AA00B6015C}",,,"DirectShow"
+HKLM,"%KEY_ACTIVESETUP%\{44BBA848-CC51-11CF-AAFA-00AA00B6015C}","ComponentID",,"activemovie"
+HKLM,"%KEY_ACTIVESETUP%\{44BBA848-CC51-11CF-AAFA-00AA00B6015C}","IsInstalled",0x00010001,1
+HKLM,"%KEY_ACTIVESETUP%\{44BBA848-CC51-11CF-AAFA-00AA00B6015C}","DontAsk",0x00010001,2
+HKLM,"%KEY_ACTIVESETUP%\{44BBA848-CC51-11CF-AAFA-00AA00B6015C}","Locale",,"%LANGUAGE%"
+[WMP.Destination]
+49000,49001,49002=ProgramFilesDir,5
+49300,49301,49302=WMPDirectory,5
+[ProgramFilesDir]
+HKLM,"Software\Microsoft\Windows\CurrentVersion","ProgramFilesDir","","%24%\%PROGRAMFILES%"
+[WMPDirectory]
+HKLM,"%KEY_WMP%","Installation DirectoryLFN","","%49001%\%MP2_FOLDER%"
+[WMPDirs.Delete]
+"%30800%"
+"%30800%\.."
+[WMPInis.Rmv] 
+setup.ini, progman.groups,, "IEFolder=%NS_IE_PROGRAMFOLDER%"
+setup.ini, IEFolder,, """%MPLAYER2_HELPSHORTCUT_DISPLAYNAME%"""
+setup.ini, IEFolder,, """%MPLAYER2_PLAYERSHORTCUT_DISPLAYNAME%"""
+[DestinationDirs]
+WMPCopy.Core = 30800
+WMPCopy.Core.Rmv = 30800
+WMPDelete.URLs = 30800
+WMPCopy.System =11
+WMPCopy.System.Rmv =11
+WMPCopy.INF  =17
+WMPCopy.Help =18
+WMPCopy.Help.Rmv=18
+[RunPost]
+[HelperUtility.PreUninstall]
+"""%30800%\logagent""" /UnregServer
+"""%17%\unregmp2.exe""" /RemoveFilters
+[UndoIn.Uninstall]
+"""%17%\unregmp2.exe""" /RemoveFilters
+"""%17%\unregmp2.exe""" /UnRegister
+[HelperUtility.Uninstall]
+rundll32 advpack.dll,LaunchINFSection %17%\%THIS_INF_NAME%,PreUninstall,1,N
+[Netscape.Register]
+"""%17%\unregmp2.exe""" /Shortcuts /RegBrowsers
+[Netscape.UnRegister]
+"""%17%\unregmp2.exe""" /UnRegNetscape
+[Run.FileTypeHelper]
+"""%17%\unregmp2.exe""" /UnRegister
+"""%11%\unam4ie.exe""" -,LaunchINFSectionEx,quartz.dll,DifferentSection,68,%DSHOW_GUID%
+[WMPReg.Reset]
+HKLM,"%KEY_WMP%\Setup","IEGroupShortcut"
+HKLM,"%KEY_WMP%\Setup","DesktopShortcut"
+HKLM,"%KEY_WMP%\Setup","FavoritesURLs"
+HKLM,"%KEY_WMP%\Setup","RedistPackage"
+HKLM, "%KEY_WMP%\PlayerUpgrade","UpgradeURL"
+HKLM, "%KEY_WMP%\PlayerUpgrade","UpgradeTimeStamp"
+HKLM, "%KEY_WMP%\PlayerUpgrade","UpgradeVersion"
+HKLM, "Software\Microsoft\Windows\CurrentVersion\SharedDlls\DirectShow"
+HKCR, "Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{AE31F380-665B-11CF-9699-444553540000}"
+HKCR, "CLSID\{AE31F380-665B-11CF-9699-444553540000}"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\MPlayer2"
+HKLM,"%KEY_WMP%\Control\Advanced Options\Streaming Media (NetShow)"
+HKLM,"%KEY_WMP%\Control\Advanced Options\Windows Media"
+[WMPReg.Univ]
+HKCR, "Applications\msdxm.ocx","NoOpenWith"
+HKLM,%KEY_DXMEDIA%,".Prog",,"""%30801%\mplayer2.exe"""
+HKLM,%KEY_DXMEDIA%,"OCX.ocx",,"""%30801%\mplayer2.exe"""
+HKLM,%KEY_DXMEDIA%,"RunDll.NT",,""
+HKLM,%KEY_DXMEDIA%,"RunDll.Win9x",,""
+HKLM,%KEY_DXMEDIA%,"Shell.Open",," /open ""%L"""
+HKLM,%KEY_DXMEDIA%,"Shell.Play",," ""%L"""
+HKLM,%KEY_DXMEDIA%,"OCX.clsid",,"%DSHOW_GUID%"
+HKLM,"%KEY_FILETYPEDB%","Text.OpenVerb",,"%OPENTEXT%"
+HKLM,"%KEY_FILETYPEDB%","Text.PlayVerb",,"%PLAYTEXT%"
+HKLM,"%KEY_FILETYPEDB%","Player.Path",, "%30800%\mplayer2.exe"
+HKLM,"%KEY_FILETYPEDB%","Player.Name",, "mplayer2.exe"
+HKLM,"%KEY_FILETYPEDB%","Shell.Open",," /Open ""%L"""
+HKLM,"%KEY_FILETYPEDB%","Shell.Play",," /Play ""%L"""
+HKLM,"%KEY_FILETYPEDB%","StandardVerb",,"play"
+HKLM,"%KEY_FILETYPEDB%","CLSID",,"{05589fa1-c356-11ce-bf01-00aa0055595a}"
+[WMPReg.Univ.Rmv]
+HKLM,%KEY_DXMEDIA%,"RunDll.NT",,"%11%\rundll32.exe "
+HKLM,%KEY_DXMEDIA%,"RunDll.Win9x",,"%25%\rundll32.exe "
+HKLM,%KEY_DXMEDIA%,"Shell.Open",,",RunDll /open %1"
+HKLM,%KEY_DXMEDIA%,"Shell.Play",,",RunDll /play /close %1"
+HKLM,%KEY_DXMEDIA%,"OCX.clsid",,"{05589fa1-c356-11ce-bf01-00aa0055595a}"
+HKLM,%KEY_DXMEDIA%,"OCX.ocx",,"%11%\amovie.ocx"
+HKLM,%KEY_DXMEDIA%,".Prog",,"%11%\actmovie.exe"
+HKLM,%KEY_DXMEDIA%,"Shortcut.Parameters",,"amovie.ocx,RunDll"
+[WMPReg.Core]
+HKLM,"%KEY_WMP%","IEInstall",,"no"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","MPlayer2_FixUp",, "%17%\unregmp2.exe /FixUps"
+HKCR,".nsc\DefaultIcon",,0,"dxmasf.dll,-502"
+HKCR,"MediaPlayer.MediaPlayer","EditFlags",1,00,00,01,00
+HKCR,"MediaPlayer.MediaPlayer.1","EditFlags",1,00,00,01,00
+HKLM, "SOFTWARE\Microsoft\Internet Explorer\Toolbar", "{8E718888-423F-11D2-876E-00A0C9082467}",,""
+HKCR, "PROTOCOLS\Handler\vnd.ms.radio",,,"vnd.ms.radio: Asynchronous Pluggable Protocol Handler"
+HKCR, "PROTOCOLS\Handler\vnd.ms.radio", "CLSID",, "{3DA2AA3B-3D96-11D2-9BD2-204C4F4F5020}"
+HKCR,"MMS","Source Filter",,"{6B6D0800-9ADA-11d0-A520-00A0D10129C0}"
+HKCR,"MMS","Animation",2,"dxmasf.dll,150"
+HKCR,"MMST","Source Filter",,"{6B6D0800-9ADA-11d0-A520-00A0D10129C0}"
+HKCR,"MMST","Animation",2,"dxmasf.dll,150"
+HKCR,"MMSU","Source Filter",,"{6B6D0800-9ADA-11d0-A520-00A0D10129C0}"
+HKCR,"MMSU","Animation",2,"dxmasf.dll,150"
+HKCR,"MSBD","Source Filter",,"{6B6D0800-9ADA-11d0-A520-00A0D10129C0}"
+HKCR,"MSBD","Animation",2,"dxmasf.dll,150"
+HKCR,"NSM","Animation",2,"dxmasf.dll,150"
+HKLM,"%KEY_WMP%","Installation Directory",0,"%30801%"
+HKLM,"%KEY_WMP%","Installation DirectoryLFN",0,"%30801%"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\mplayer2.exe",,,"%30801%\mplayer2.exe"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\mplayer2.exe","Path",0,"%30801%"
+HKLM,"%KEY_WMP%\Control\Advanced Options\Streaming Media (Windows Media)",,,"%ADVOPT_WM%"
+HKLM,"%KEY_WMP%\Control\Advanced Options\Streaming Media (Windows Media)","Page1",,"{91643D00-4AFA-11d1-A520-000000000000}"
+HKCR,"Media Type\{e436eb83-524f-11ce-9f53-0020af0ba770}\{6B6D0801-9ADA-11d0-A520-00A0D10129C0}",0,,"0,4,,3026B275"
+HKCR,"Media Type\{e436eb83-524f-11ce-9f53-0020af0ba770}\{6B6D0801-9ADA-11d0-A520-00A0D10129C0}","Source Filter",,"{6B6D0800-9ADA-11d0-A520-00A0D10129C0}"
+HKCR,"HTTP\Extensions",".ASF",,"{6B6D0800-9ADA-11d0-A520-00A0D10129C0}"
+HKCR,"HTTP\Extensions",".ASX",,"{4B428940-263C-11d1-A520-000000000000}"
+HKCR,"HTTP\Extensions",".ASP",,"{4B428940-263C-11d1-A520-000000000000}"
+HKCR,"HTTP\Extensions",".WAX",2,"{4B428940-263C-11d1-A520-000000000000}"
+HKCR,"HTTP\Extensions",".WM",,"{6B6D0800-9ADA-11d0-A520-00A0D10129C0}"
+HKCR,"HTTP\Extensions",".WMA",2,"{6B6D0800-9ADA-11d0-A520-00A0D10129C0}"
+HKCR,"HTTP\Extensions",".NSC",,"{4B428940-263C-11d1-A520-000000000000}"
+HKCR,"HTTP\Extensions",".BECK",,"{6B6D0800-9ADA-11d0-A520-00A0D10129C0}"
+HKCR,"HTTP\Extensions",".WVX",2,"{4B428940-263C-11d1-A520-000000000000}"
+HKCR,"HTTP\Extensions",".WMV",2,"{6B6D0800-9ADA-11d0-A520-00A0D10129C0}"
+HKCR,"Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{640999A0-A946-11d0-A520-000000000000}","0",,"0,4,dfdfdfff,41534620"
+HKCR,"Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{640999A0-A946-11d0-A520-000000000000}","1",,"0,4,dfdfdfdf,48545450"
+HKCR,"Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{640999A0-A946-11d0-A520-000000000000}","2",,"0,4,dfdfdfff,4d4d533a"
+HKCR,"Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{640999A0-A946-11d0-A520-000000000000}","3",,"0,4,dfdfdfde,4d4d5354"
+HKCR,"Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{640999A0-A946-11d0-A520-000000000000}","4",,"0,4,dfdfdfdf,4d534244"
+HKCR,"Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{640999A0-A946-11d0-A520-000000000000}","Source Filter",,"{e436ebb5-524f-11ce-9f53-0020af0ba770}"
+HKCR,"Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{640999A0-A946-11d0-A520-000000000000}","5",,"0,4,dfdfdfff,4e534d3a"
+HKCR,"Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{640999A1-A946-11d0-A520-000000000000}","0",,"0,4,ffdfdfdf,5b416e6e"
+HKCR,"Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{640999A1-A946-11d0-A520-000000000000}","1",,"0,4,ffdfdfdf,5b526566"
+HKCR,"Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{640999A1-A946-11d0-A520-000000000000}","Source Filter",,"{e436ebb5-524f-11ce-9f53-0020af0ba770}"
+HKCR,"Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{D51BD5AE-7548-11cf-A520-0080C77EF58A}","0",,"0,4,ffdfdfdf,3c415358"
+HKCR,"Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{D51BD5AE-7548-11cf-A520-0080C77EF58A}","1",,"0,4,ffffdfdf,3c3f584d"
+HKCR,"Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{D51BD5AE-7548-11cf-A520-0080C77EF58A}","Source Filter",, "{e436ebb5-524f-11ce-9f53-0020af0ba770}"
+HKCR,"Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{640999A2-A946-11d0-A520-000000000000}","0",,"0,4,,5b416464"
+HKCR,"Media Type\{E436EB83-524F-11CE-9F53-0020AF0BA770}\{640999A2-A946-11d0-A520-000000000000}","Source Filter",,"{e436ebb5-524f-11ce-9f53-0020af0ba770}"
+HKCR,"Media Type\{e436eb83-524f-11ce-9f53-0020af0ba770}\{6B6D0801-9ADA-11d0-A520-00A0D10129C0}","1",,"0,4,,d129e2d6"
+HKLM, "%KEY_WMP%\PlayerUpgrade","UpgradeServer",,"http://codecs.microsoft.com/isapi/mpupgrade.dll"
+HKLM,"%KEY_WMP%\Player\Extensions\Types","1",,"%TYPE_AUDIO%"
+HKLM,"%KEY_WMP%\Player\Extensions\Types","2",,"%TYPE_MIDI%"
+HKLM,"%KEY_WMP%\Player\Extensions\Types","3",,"%TYPE_MPEG%"
+HKLM,"%KEY_WMP%\Player\Extensions\Types","4",,"%TYPE_PLAYLIST%"
+HKLM,"%KEY_WMP%\Player\Extensions\Types","5",,"%TYPE_NETSHOW%"
+HKLM,"%KEY_WMP%\Player\Extensions\Types","6",,"%TYPE_QT%"
+HKLM,"%KEY_WMP%\Player\Extensions\Types","7",,"%TYPE_VIDEO%"
+HKLM,"%KEY_WMP%\Player\Extensions\Descriptions","1",,"%FILE_AUDIO% (%TYPE_AUDIO%)"
+HKLM,"%KEY_WMP%\Player\Extensions\Descriptions","2",,"%FILE_MIDI% (%TYPE_MIDI%)"
+HKLM,"%KEY_WMP%\Player\Extensions\Descriptions","3",,"%FILE_MPEG% (%TYPE_MPEG%)"
+HKLM,"%KEY_WMP%\Player\Extensions\Descriptions","4",,"%FILE_PLAYLIST% (%TYPE_PLAYLIST%)"
+HKLM,"%KEY_WMP%\Player\Extensions\Descriptions","5",,"%FILE_NETSHOW% (%TYPE_NETSHOW%)"
+HKLM,"%KEY_WMP%\Player\Extensions\Descriptions","6",,"%FILE_QT% (%TYPE_QT%)"
+HKLM,"%KEY_WMP%\Player\Extensions\Descriptions","7",,"%FILE_VIDEO% (%TYPE_VIDEO%)"
+[WMPReg.Rmv]
+HKCU, "%KEY_NETSHOW%"
+HKCU, "%KEY_WMP%\Control\Displaypanel"
+HKCU, "%KEY_WMP%\Control\Playbar"
+HKCU, "%KEY_WMP%\Control\Statusbar"
+HKCU, "%KEY_WMP%\Player\RecentURLList"
+HKCU, "%KEY_WMP%\Player\Settings"
+HKCU, "%KEY_WMP%\Player\Views"
+HKCR,"msbd"
+HKCR,"mmsu"
+HKCR,"mmst"
+HKCR,"mms"
+HKCR, "Protocols\Handler\vnd.ms.radio"
+HKLM,"%KEY_NETSHOW%\General"
+HKLM,"%KEY_NETSHOW%\Local"
+HKLM,"%KEY_NETSHOW%\Remote"
+HKLM,"%KEY_NETSHOW%\PlayerUpgrade"
+HKLM, Software\Microsoft\Windows\CurrentVersion\DeleteFiles\OldNetShow
+HKLM, Software\Microsoft\Windows\CurrentVersion\DeleteFiles\OldNetShowLinks
+HKLM, Software\Microsoft\Windows\CurrentVersion\DeleteFiles\OldNetShowGroup
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\%MPLAYER2_INSTALLNAME%"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\mplayer2.exe"
+HKLM,"SOFTWARE\Microsoft\IE4\DependentComponents", "%MPLAYER2_INSTALLNAME%"
+[WMPReg.Core.PerUser]
+HKCU,"%KEY_ACTIVESETUP%\{44BBA848-CC51-11CF-AAFA-00AA00B6015C}","Locale",,"%LANGUAGE%"
+[WMPReg.Core.PerUser.Rmv]
+HKCU,"%KEY_NETSHOW%"
+HKCU,"SOFTWARE\Microsoft\DirectShow"
+HKCU,"%KEY_ACTIVESETUP%\%DSHOW_GUID%"
+HKCU,"%KEY_ACTIVESETUP%\{2179C5D3-EBFF-11CF-B6FD-00AA00B4E220}"
+HKCU,"%KEY_ACTIVESETUP%\{44BBA848-CC51-11CF-AAFA-00AA00B6015C}"
+HKCU, "%KEY_WMP%\Radio"
+[WMPDelay.Actions]
+HKLM,"Software\Microsoft\MediaPlayer","BlockUninstall",,"yes"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP6_Install_1",, "%17%\unregmp2.exe /PreInstall"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP6_Install_2",, "%11%\regsvr32 /s %11%\msdxm.ocx"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP6_Install_3",, "%11%\regsvr32 /s %11%\dxmasf.dll"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP6_Install_4",, "%11%\regsvr32 /s """%30800%\laprxy.dll""""
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP6_Install_5",, " """%30800%\logagent.exe""" /RegServer"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","OE_WMPWMP7_Install_10",, """"%17%\unregmp2.exe""" /Shortcuts /IE5 /RegExts"
+[WMPOCX.Register]
+[WMPOCX.UnRegister]
+[WMPCopy.Core] 
+npdsplay.dll,,,97
+npds.zip
+logagent.exe,,,97
+laprxy.dll,,,97
+mplayer2.exe,,,97
+[WMPCopy.Core.Rmv] 
+npdsplay.dll,,,1
+npds.zip,,,1
+logagent.exe,,,1
+laprxy.dll,,,1
+mplayer2.exe,,,1
+[WMPCopy.System] 
+msdxm.ocx,,,97
+dxmasf.dll,,,97
+msdxmlc.dll,,,97
+strmdll.dll,,,97
+[WMPCopy.System.Rmv]
+msdxm.ocx,,,1
+msdxmlc.dll,,,1
+dxmasf.dll,,,1
+[WMPCopy.INF]
+mplayer2.inf
+unregmp2.exe,,,97
+[WMPCopy.Help]
+mplayer2.cnt,,,1
+mplayer2.hlp,,,1
+[WMPCopy.Help.Rmv]
+mplayer2.cnt,,,1
+mplayer2.hlp,,,1
+mplayer2.gid
+mpsupp.hlp,,,1
+mpsupp.gid
+[WMPDelete.URLs]
+nsevents.url,,,1
+netshow.url,,,1
+bloom.url,,,1
+wbhc.url,,,1
+msnbc.url,,,1
+cnnvs.url,,,1
+foxnews.url,,,1
+cnbc.url,,,1
+[Strings]
+KEY_DXMEDIA="Software\Microsoft\Multimedia\DirectXMedia"
+KEY_NETSHOW =  "Software\Microsoft\NetShow\Player"
+KEY_FILETYPEDB = "Software\Microsoft\Multimedia\MPlayer2"
+KEY_WMP = "SOFTWARE\Microsoft\MediaPlayer"
+KEY_ACTIVESETUP = "SOFTWARE\Microsoft\Active Setup\Installed Components"
+DSHOW_GUID = "{22d6f312-b0f6-11d0-94ab-0080c74c7e95}"
+MPLAYER2_MIMETYPE = "video/x-ms-asf"
+THIS_INF_NAME = "mplayer2.inf"
+MPLAYER2_INSTALLNAME= "MPlayer2"
+NEW_INSTALLNAME= "Microsoft Windows Media Player"
+TYPE_AUDIO ="*.wav;*.snd;*.au;*.aif;*.aifc;*.aiff;*.wma;*.mp3"
+TYPE_MIDI ="*.mid;*.rmi;*.midi"
+TYPE_MPEG ="*.mpeg;*.mpg;*.m1v;*.mp2;*.mpa;*.mpe"
+TYPE_NETSHOW ="*.asf;*.wm;*.wma;*.wmv"
+TYPE_PLAYLIST = "*.asx;*.wax;*.m3u;*.wvx"
+TYPE_QT ="*.mov;*.qt"
+TYPE_VIDEO ="*.avi;*.wmv"
+TYPE_CDA = "*.cda"
+LANGUAGE="EN"
+FILE_AUDIO ="Audio file"
+FILE_MIDI ="MIDI file"
+FILE_MPEG ="Movie File (MPEG)"
+FILE_MP3 ="MP3 file"
+FILE_M3U="M3U file"
+FILE_NETSHOW ="Windows Media file"
+FILE_QT ="QuickTime file"
+FILE_VIDEO ="Video file"
+FILE_PLAYLIST = "Media playlist"
+FILE_CDA = "CD Audio Track"
+DESCRIPTION_AIFF = "AIFF Format Sound"
+DESCRIPTION_AU = "AU Format Sound"
+DESCRIPTION_VIDEO = "Video Clip"
+DESCRIPTION_AUDIO = "Sound Clip"
+DESCRIPTION_MOVIE = "Movie Clip"
+DESCRIPTION_MIDI = "MIDI Sequence"
+DESCRIPTION_WAVE = "Wave Sound"
+DESCRIPTION_IVF = "Indeo Video File"
+ADVOPT_WM="Streaming Media (Windows Media)"
+MPLAYER2_HELPSHORTCUT_DISPLAYNAME = "NetShow Player Help"
+MPLAYER2_PLAYERSHORTCUT_DISPLAYNAME = "NetShow Player"
+NETSHOW2_PROGRAMFOLDER="Microsoft NetShow"
+NS_IE_PROGRAMFOLDER="Internet Explorer"
+MP2_FOLDER = "Windows Media Player"
+PROGRAMFILES = "Program Files"
+PROMPT_UNINSTALL_COMPLETE = "Microsoft Windows Media Player uninstall is now complete."
+TITLE_UNINSTALL="Microsoft Windows Media Player Uninstall"
+OPENTEXT="&Open"
+PLAYTEXT="&Play"
+CONFIRM_UNINSTALL="Are you sure you wish to uninstall the Microsoft Windows Media Player?"
+DISKNAME="Microsoft Windows Media Player Install"
+CABNAME="mswmp.cab"
+Msft               = "Microsoft"
+ExceptionClassDesc = "Windows Component Publisher" 
+componentVersion=7.0.0.0

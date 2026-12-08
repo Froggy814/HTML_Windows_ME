@@ -1,0 +1,83 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=Net
+provider=%V_MS%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_Intel%=Intel
+[Intel]
+%*INT10C0.DeviceDesc%=*INT10C0.ndi, *INT10C0 
+%*INT10C1.DeviceDesc%=*INT10C1.ndi, *INT10C1 
+[*INT10C0.ndi]
+AddReg=*INT10C0.ndi.reg, E100IS.ndi.reg
+[*INT10C0.ndi.reg]
+HKR,Ndi,DeviceID,,"*INT10C0"
+[*INT10C1.ndi]
+AddReg=*INT10C1.ndi.reg, E100IS.ndi.reg
+[*INT10C1.ndi.reg]
+HKR,Ndi,DeviceID,,"*INT10C1"
+[E100IS.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,E100ISA.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"E100IS"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"E100IS$"
+HKR,NDIS\NDIS2,FileName,,"E100ISA.dos"
+HKR,NDIS\ODI,DriverName,,"E100ISA"
+HKR,NDIS\ODI,FileName,,"E100ISA.com"
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"E100IS.ndis3"
+HKR,Ndi\params\NetworkAddress,ParamDesc,,"NetworkAddresss"
+HKR,Ndi\params\NetworkAddress,type,,edit
+HKR,Ndi\params\NetworkAddress,optional,,1
+HKR,Ndi\params\NetworkAddress,LimitText,,12
+HKR,Ndi\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\Serial,ParamDesc,,"SerialNumber"
+HKR,Ndi\params\Serial,optional,,1
+HKR,Ndi\params\Serial,default,,"#0"
+HKR,Ndi\params\Serial,type,,edit
+HKR,Ndi\params\Serial,LimitText,,7
+HKR,Ndi\params\Serial,UpperCase,,1
+HKR,Ndi\params\Serial,flag,1,30,00,00,00
+HKR,Ndi\params\MediaType,ParamDesc,,"MediaType"
+HKR,Ndi\params\MediaType,default,,"AUTO"
+HKR,Ndi\params\MediaType,type,,enum
+HKR,Ndi\params\MediaType\enum,"AUTO",,"AUTO"
+HKR,Ndi\params\MediaType\enum,"HALF10",,"HALF10"
+HKR,Ndi\params\MediaType\enum,"FULL10",,"FULL10"
+HKR,Ndi\params\MediaType\enum,"HALF100",,"HALF100"
+HKR,Ndi\params\MediaType\enum,"FULL100",,"FULL100"
+HKR,Ndi\params\MediaType,flag,1,30,00,00,00
+HKR,Ndi\params\RxEarly,ParamDesc,,"RxEarly"
+HKR,Ndi\params\RxEarly,type,,enum
+HKR,Ndi\params\RxEarly,default,,"OFF"
+HKR,Ndi\params\RxEarly\enum,"OFF",,"OFF"
+HKR,Ndi\params\RxEarly\enum,"ON",,"ON"
+HKR,Ndi\params\RxEarly,flag,1,30,00,00,00
+HKR,Ndi\params\Use32BitIO,ParamDesc,,"Use32BitIO"
+HKR,Ndi\params\Use32BitIO,type,,enum
+HKR,Ndi\params\Use32BitIO,default,,"NO"
+HKR,Ndi\params\Use32BitIO\enum,"NO",,"NO"
+HKR,Ndi\params\Use32BitIO\enum,"YES",,"YES"
+HKR,Ndi\params\Use32BitIO,flag,1,30,00,00,00
+HKR,NDI,CardType,,"ISAPNP"
+HKR,,HaltOnShutdown,,1
+[E100IS.ndis3]
+CopyFiles=E100IS.ndis3.CopyFiles
+[E100IS.ndis3.CopyFiles]
+E100ISA.vxd, E100ISA.vxd
+[DestinationDirs]
+DefaultDestDir              =11 
+E100IS.ndis3.CopyFiles      =11 
+[strings]
+V_MS="Microsoft"
+V_Intel="Intel"
+*INT10C0.DeviceDesc="Intel EtherExpress(TM) PRO/100 ISA Adapter"
+*INT10C1.DeviceDesc="Intel EtherExpress(TM) PRO/100 ISA Adapter"

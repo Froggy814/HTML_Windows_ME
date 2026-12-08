@@ -1,0 +1,190 @@
+[Version]
+Signature   = "$Windows NT$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %MSFT%
+LayoutFile  = layout.inf, layout1.inf, layout2.inf
+DriverVer=03/29/2000, 5.29.4.67
+[Manufacturer]
+%COMPAQ%    = Compaq
+[ControlFlags]
+ExcludeFromSelect = PCI\VEN_8086&DEV_1229&SUBSYS_B01E0E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_B02F0E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_B04A0E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_B0D70E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_B0C60E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_B0C70E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_B01F0E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_B0DD0E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_B0DE0E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_B0E10E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_B1340E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_B13C0E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_B1440E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_B1630E11, \
+                    PCI\VEN_8086&DEV_1229&SUBSYS_B1640E11
+[Compaq]
+%N1001.DeviceDesc%  = N100.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B01E0E11  
+%N1002.DeviceDesc%  = N1002.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B02F0E11 
+%N1003.DeviceDesc%  = N100.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B04A0E11  
+%N1004.DeviceDesc%  = N100.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B0C60E11  
+%N1005.DeviceDesc%  = N100.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B0C70E11  
+%N1006.DeviceDesc%  = N100.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B0D70E11  
+%N1007.DeviceDesc%  = N100.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B01F0E11  
+%N1008.DeviceDesc%  = N100.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B0DD0E11  
+%N1008.DeviceDesc%  = multiport.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B0DD0E11  
+%N1009.DeviceDesc%  = N100.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B0DE0E11  
+%N100A.DeviceDesc%  = N103.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B0E10E11  
+%N100B.DeviceDesc%  = N100.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B1340E11  
+%N100C.DeviceDesc%  = N100.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B13C0E11  
+%N100D.DeviceDesc%  = N100.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B1440E11  
+%N100E.DeviceDesc%  = N100.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B1630E11  
+%N100F.DeviceDesc%  = N100.ndi,PCI\VEN_8086&DEV_1229&SUBSYS_B1640E11  
+[N100.ndi.NT]
+Characteristics = 0x84 
+BusType         = 5    
+AddReg          = Speed100.reg, 82557.reg, n100.ndi.NT.reg
+CopyFiles       = n100_NT.CopyFiles
+DriverVer=03/29/2000
+[N100.ndi.NT.Services]
+AddService      = N100, 2, n100.Service, common.EventLog
+[multiport.ndi.NT]
+Characteristics   = 0x84 
+BusType           = 5    
+AddReg            = Speed100.reg, 82557.reg, n100.ndi.NT.reg
+CopyFiles         = n100_NT.CopyFiles
+Port1DeviceNumber = 4
+DriverVer=03/29/2000
+[N100.ndi.NT.Services]
+AddService      = N100, 2, n100.Service, common.EventLog
+[N1002.ndi.NT]
+Characteristics = 0x84 
+BusType         = 5    
+AddReg          = Speed10.reg, 82557.reg, n100.ndi.NT.reg
+CopyFiles       = n100_NT.CopyFiles
+DriverVer=03/29/2000
+[N1002.ndi.NT.Services]
+AddService      = N100, 2, n100.Service, common.EventLog
+[N103.ndi.NT]
+Characteristics = 0x84 
+BusType         = 5    
+AddReg          = Speed103.reg, 82557.reg, n100.ndi.NT.reg
+CopyFiles       = n100_NT.CopyFiles
+DriverVer=03/29/2000
+[N103.ndi.NT.Services]
+AddService = N100, 2, n100.Service, common.EventLog
+[82557.reg]
+HKR, Ndi\params\NumRfd,                ParamDesc,  0, %NumRfd% 
+HKR, Ndi\params\NumRfd,                default,    0, "48"
+HKR, Ndi\params\NumRfd,                min,        0, "1"
+HKR, Ndi\params\NumRfd,                max,        0, "1024"
+HKR, Ndi\params\NumRfd,                step,       0, "1"
+HKR, Ndi\params\NumRfd,                Base,       0, "10"
+HKR, Ndi\params\NumRfd,                type,       0, "int"
+HKR, Ndi\params\NumTcb,                ParamDesc,  0, %NumTcb% 
+HKR, Ndi\params\NumTcb,                default,    0, "32"
+HKR, Ndi\params\NumTcb,                min,        0, "1"
+HKR, Ndi\params\NumTcb,                max,        0, "64"
+HKR, Ndi\params\NumTcb,                step,       0, "1"
+HKR, Ndi\params\NumTcb,                Base,       0, "10"
+HKR, Ndi\params\NumTcb,                type,       0, "int"
+HKR, Ndi\params\NumCoalesce,           ParamDesc,  0, %NumCoalesce% 
+HKR, Ndi\params\NumCoalesce,           default,    0, "8"
+HKR, Ndi\params\NumCoalesce,           min,        0, "1"
+HKR, Ndi\params\NumCoalesce,           max,        0, "32"
+HKR, Ndi\params\NumCoalesce,           step,       0, "1"
+HKR, Ndi\params\NumCoalesce,           Base,       0, "10"
+HKR, Ndi\params\NumCoalesce,           type,       0, "int"
+HKR, Ndi\Params\PacketTagging,         ParamDesc,  0, %PacketTagging%
+HKR, Ndi\Params\PacketTagging,         default,    0, "0"
+HKR, Ndi\Params\PacketTagging\Enum,    "1",        0, %Enabled%
+HKR, Ndi\Params\PacketTagging\Enum,    "0",        0, %Disabled%
+HKR, Ndi\Params\PacketTagging,         type,       0, "enum"
+HKR, Ndi\params\CPUSaver,           ParamDesc,  0, %CPUSAVER% 
+HKR, Ndi\params\CPUSaver,           default,    0, "1536"
+HKR, Ndi\params\CPUSaver,           min,        0, "0"
+HKR, Ndi\params\CPUSaver,           max,        0, "65535"
+HKR, Ndi\params\CPUSaver,           step,       0, "32"
+HKR, Ndi\params\CPUSaver,           Base,       0, "10"
+HKR, Ndi\params\CPUSaver,           type,       0, "int"
+HKR,,                                  PcNic,      0, "0"
+HKR,,                                  Adaptive_IFS,0, "1"
+HKR,,                                  UcodeSW,    0, "1"
+HKR,,                                  Coalesce,   0, "0"
+HKR,,                                  MWIEnable,  0, "1"
+[Speed103.reg]
+HKR, Ndi\params\SpeedDuplex,       ParamDesc,  0, %SpeedDuplex%
+HKR, Ndi\params\SpeedDuplex,       default,    0, "4"
+HKR, Ndi\params\SpeedDuplex,       type,       0, "enum"
+HKR, Ndi\params\SpeedDuplex\enum,  "3",        0, %100Mb-Half-Duplex%
+HKR, Ndi\params\SpeedDuplex\enum,  "4",        0, %100Mb-Full-Duplex%
+[Speed100.reg]
+HKR, Ndi\params\SpeedDuplex,       ParamDesc,  0, %SpeedDuplex%
+HKR, Ndi\params\SpeedDuplex,       default,    0, "0"
+HKR, Ndi\params\SpeedDuplex,       type,       0, "enum"
+HKR, Ndi\params\SpeedDuplex\enum,  "0",        0, %AutoDetect%
+HKR, Ndi\params\SpeedDuplex\enum,  "1",        0, %10Mb-Half-Duplex%
+HKR, Ndi\params\SpeedDuplex\enum,  "2",        0, %10Mb-Full-Duplex%
+HKR, Ndi\params\SpeedDuplex\enum,  "3",        0, %100Mb-Half-Duplex%
+HKR, Ndi\params\SpeedDuplex\enum,  "4",        0, %100Mb-Full-Duplex%
+[Speed10.reg]
+HKR, Ndi\params\SpeedDuplex,       ParamDesc,  0, %SpeedDuplex%
+HKR, Ndi\params\SpeedDuplex,       default,    0, "1"
+HKR, Ndi\params\SpeedDuplex,       type,       0, "enum"
+HKR, Ndi\params\SpeedDuplex\enum,  "1",        0, %10Mb-Half-Duplex%
+HKR, Ndi\params\SpeedDuplex\enum,  "2",        0, %10Mb-Full-Duplex%
+[N100.ndi.NT.reg]
+HKR,Ndi\Interfaces,             UpperRange, 0, "ndis5"
+HKR,Ndi\Interfaces,             LowerRange, 0, "ethernet"
+HKR,Ndi,                        Service,    0, "N100"
+[n100.Service]
+DisplayName     = %n100nt.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\n100nt5.sys
+LoadOrderGroup  = NDIS
+AddReg          = TextModeFlags.reg
+[common.EventLog]
+AddReg = common.AddEventLog.reg
+[common.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll;%%SystemRoot%%\System32\drivers\n100nt5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[TextModeFlags.reg]
+HKR, , TextModeFlags,    0x00010001, 0x0001
+[DestinationDirs]
+n100_NT.CopyFiles       = 12
+[N100_NT.CopyFiles]
+n100nt5.sys,n100nt5.sys,,2
+[Strings]
+MSFT                     = "Microsoft"
+COMPAQ                   = "Compaq"
+AutoDetect               = "Auto Detect"
+SpeedDuplex              = "Link Speed & Duplex"
+10Mb-Half-Duplex         = "10Mbps/Half Duplex"
+10Mb-Full-Duplex         = "10Mbps/Full Duplex"
+100Mb-Half-Duplex        = "100Mbps/Half Duplex"
+100Mb-Full-Duplex        = "100Mbps/Full Duplex"
+NumRfd                   = "Receive Buffers"
+NumTcb                   = "Transmit Control Blocks"
+NumCoalesce              = "Coalesce Buffers"
+CPUSAVER                 = "CPU Saver"
+PacketTagging            = "802.1p/802.1q Tagging"
+Enabled                  = "Enabled"
+Disabled                 = "Disabled"
+N1001.DeviceDesc         = "Compaq NC3120 Fast Ethernet NIC"
+N1002.DeviceDesc         = "Compaq NC1120 Ethernet NIC"
+N1003.DeviceDesc         = "Compaq 10/100 TX PCI Intel WOL UTP Controller"
+N1004.DeviceDesc         = "Compaq NC3161 Fast Ethernet NIC"
+N1005.DeviceDesc         = "Compaq NC3160 Fast Ethernet NIC"
+N1006.DeviceDesc         = "Compaq NC3121 Fast Ethernet NIC"
+N1007.DeviceDesc         = "Compaq NC3122 Fast Ethernet NIC"
+N1008.DeviceDesc         = "Compaq NC3131 Fast Ethernet NIC"
+N1009.DeviceDesc         = "Compaq NC3132 Fast Ethernet NIC"
+N100A.DeviceDesc         = "Compaq NC3133 Fast Ethernet Module"
+N100B.DeviceDesc         = "Compaq NC3163 Fast Ethernet NIC"
+N100C.DeviceDesc         = "Compaq NC3162 Fast Ethernet NIC"
+N100D.DeviceDesc         = "Compaq NC3123 Fast Ethernet NIC"
+N100E.DeviceDesc         = "Compaq NC3134 Fast Ethernet NIC"
+N100F.DeviceDesc         = "Compaq NC3135 Fast Ethernet Upgrade Module"
+n100nt.Service.DispName  = "Compaq Ethernet or Fast Ethernet NIC NT Driver"

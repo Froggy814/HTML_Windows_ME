@@ -1,0 +1,68 @@
+[version]
+Class=DISPLAY
+signature="$CHICAGO$"
+Provider=%MS%
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+DriverVer=06/08/2000
+[DestinationDirs]
+DefaultDestDir  = 11   
+Driver.Copy = 11
+[Manufacturer]
+%Mfg%=Mfg
+[Mfg]
+%NMX.DeviceDescNM4%=Driver.Install_NM4,PCI\VEN_10C8&DEV_0004
+[Driver.Install_NM4]
+CopyFiles=Driver.Copy, VPM.Copy
+DelReg=Prev.DelReg
+AddReg=Driver.AddReg_NM4
+UpdateInis=VPM.Ini
+DriverVer=06/08/2000
+[Driver.Copy]
+Nmgc.drv
+NmgcVdd.vxd
+NmgcVdd2.vxd
+NmgcDD.dll
+[VPM.Copy]
+Vpmdd32.dll
+Vpmdd16.dll
+NmgcVpm.drv
+NmgcVp32.dll
+[VPM.Ini]
+system.ini,drivers,,"VPM=NMGCVPM.DRV"
+system.ini,drivers32,,"VPM=NMGCVP32.DLL"
+[Prev.DelReg]
+HKR,,Ver
+HKR,,DevLoader
+HKR,DEFAULT
+HKR,MODES
+HKR,CURRENT
+[Driver.AddReg_NM4]
+HKR,,Ver,,5,01,00,7000-ME.00.02
+HKR,,DevLoader,,*vdd
+HKR,DEFAULT,Mode,,"8,800,600"
+HKR,DEFAULT,drv,,Nmgc.drv
+HKR,DEFAULT,drv2,,Nmgc.drv
+HKR,DEFAULT,vdd,,*vdd
+HKR,DEFAULT,minivdd,,NmgcVdd.vxd
+HKR,DEFAULT,minivdd2,,NmgcVdd2.vxd
+HKR,DEFAULT,RefreshRate,,0
+HKR,DEFAULT,DDC,,1
+HKR,"MODES\4\640,480",drv,,vga.drv
+HKR,"MODES\4\640,480",vdd,,*vdd
+HKR,"MODES\8\640,480",,,"60,75,85"
+HKR,"MODES\8\640,400",,,"70"
+HKR,"MODES\8\800,600",,,"60,75,85"
+HKR,"MODES\8\1024,768",,,"60,70,75"
+HKR,"MODES\16\640,480"
+HKR,"MODES\16\640,400"
+HKR,"MODES\16\800,600"
+HKR,"MODES\16\1024,768"
+HKR,"MODES\24\640,480"
+HKR,"MODES\24\640,400"
+HKR,"MODES\24\800,600"
+HKCR,"CLSID\{6643A3A0-7C15-11cf-913C-0020AFE4E9D7}\InProcServer32",ThreadingModel,,"Apartment"
+HKLM,"Software\NeoMagic\PropertySheet",PackageVersion,,"4.11.01.0022-T6.28.00"
+[Strings]
+Mfg="NeoMagic Corporation"
+MS="Microsoft"
+NMX.DeviceDescNM4="NeoMagic MagicGraph128XD"

@@ -1,0 +1,313 @@
+[Version]
+Signature	= "$Windows NT$"
+Class		= Net
+ClassGUID       = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider	= %MSFT%
+LayoutFile      = layout.inf, layout1.inf, layout2.inf
+DriverVer=03/29/2000
+[Manufacturer]
+%IBM%     = IBM
+%Toshiba% = Toshiba
+%PAO%     = PAO
+%Intel%   = Intel
+[ControlFlags]
+ExcludeFromSelect = PCI\VEN_1011&DEV_0019&SUBSYS_00011014
+ExcludeFromSelect = PCI\VEN_115D&DEV_0003&SUBSYS_81811014
+ExcludeFromSelect = PCI\VEN_115D&DEV_0003&SUBSYS_91811014
+ExcludeFromSelect = PCI\VEN_115D&DEV_0003&SUBSYS_01811179
+ExcludeFromSelect = PCI\VEN_1011&DEV_0019&SUBSYS_0002115D
+ExcludeFromSelect = PCI\VEN_115D&DEV_0003&SUBSYS_8181115D
+ExcludeFromSelect = PCI\VEN_115D&DEV_0003&SUBSYS_9181115D
+ExcludeFromSelect = PCI\VEN_1011&DEV_0019&SUBSYS_00018086
+ExcludeFromSelect = PCI\VEN_115D&DEV_0003&SUBSYS_81818086
+ExcludeFromSelect = PCI\VEN_115D&DEV_0003&SUBSYS_91818086
+[IBM]
+%NIC1%          = Install.IBM1,PCI\VEN_1011&DEV_0019&SUBSYS_00011014    
+%NIC1%		= Install.IBM2,PCI\VEN_115D&DEV_0003&SUBSYS_81811014    
+%NIC2%		= Install.IBM2,PCI\VEN_115D&DEV_0003&SUBSYS_91811014    
+[Toshiba]
+%NIC3%          = Install.C20,PCI\VEN_115D&DEV_0003&SUBSYS_01811179     
+[PAO]
+%NIC4%          = Install.PAO1,PCI\VEN_1011&DEV_0019&SUBSYS_0002115D    
+%NIC4%          = Install.PAO2,PCI\VEN_115D&DEV_0003&SUBSYS_8181115D    
+%NIC5%          = Install.PAO2,PCI\VEN_115D&DEV_0003&SUBSYS_9181115D    
+[Intel]
+%NIC6%		= Install.M32A1,PCI\VEN_1011&DEV_0019&SUBSYS_00018086    
+%NIC6%		= Install.M32A2,PCI\VEN_115D&DEV_0003&SUBSYS_81818086    
+%NIC7%		= Install.M32A2,PCI\VEN_115D&DEV_0003&SUBSYS_91818086    
+[Install.IBM1.NT]
+DriverVer=03/29/2000, 2.60.34.0
+AddReg          = AddReg.NIC.Params, IBM.reg, AddReg.NIC 
+DelReg          = Delreg.NICNT.Params
+Characteristics = 0x84   
+BusType         = 5      
+CopyFiles       = IBM.CopyFiles
+[Install.PAO1.NT]
+DriverVer=03/29/2000, 2.60.34.0
+AddReg          = AddReg.NIC.Params, PAO.reg, AddReg.NIC
+DelReg          = Delreg.NICNT.Params
+Characteristics = 0x84
+BusType         = 5
+CopyFiles       = PAO.CopyFiles
+[Install.M32A1.NT]
+DriverVer=03/29/2000, 2.60.34.0
+AddReg          = AddReg.NIC.Params, M32A.reg, AddReg.NIC
+DelReg          = Delreg.NICNT.Params
+Characteristics = 0x84
+BusType         = 5
+CopyFiles       = M32A.CopyFiles
+[Install.IBM1.NT.Services]
+AddService = IBMCN5, 2, IBM.Service, IBM.EventLog
+[Install.PAO1.NT.Services]
+AddService = NMFN5, 2, PAO.Service, PAO.EventLog
+[Install.M32A1.NT.Services]
+AddService = M32A5, 2, M32A.Service, M32A.EventLog
+[Install.IBM2.NT]
+DriverVer=03/29/2000, 2.60.34.0
+AddReg          = AddReg.NIC.Params, IBM.reg, AddReg.NIC
+DelReg          = Delreg.NICNT.Params
+Characteristics = 0x84   
+BusType         = 5      
+CopyFiles       = IBM.CopyFiles
+[Install.C20.NT]
+DriverVer=03/29/2000, 2.60.30.0
+AddReg          = AddReg.NIC.Params, C20.reg, AddReg.NIC
+DelREg          = Delreg.NICNT.Params
+Characteristics = 0x84
+BusType         = 5
+CopyFiles       = C20.CopyFiles
+[Install.PAO2.NT]
+DriverVer=03/29/2000, 2.60.34.0
+AddReg          = AddReg.NIC.Params, PAO.reg, AddReg.NIC
+DelReg          = Delreg.NICNT.Params
+Characteristics = 0x84
+BusType         = 5
+CopyFiles       = PAO.CopyFiles
+[Install.M32A2.NT]
+DriverVer=03/29/2000, 2.60.34.0
+AddReg          = AddReg.NIC.Params, M32A.reg, AddReg.NIC
+DelReg          = Delreg.NICNT.Params
+Characteristics = 0x84
+BusType         = 5
+CopyFiles       = M32A.CopyFiles
+[Install.IBM2.NT.Services]
+AddService = IBMCN5, 2, IBM.Service, IBM.EventLog
+[Install.C20.NT.Services]
+AddService = C20N5, 2, C20.Service, C20.EventLog
+[Install.PAO2.NT.Services]
+AddService = NMFN5, 2, PAO.Service, PAO.EventLog
+[Install.M32A2.NT.Services]
+AddService = M32A5, 2, M32A.Service, M32A.EventLog
+[AddReg.NIC]
+HKR,,InterruptNumber,1,04,00,00,00
+HKR,,IoBaseAddress,1,02,00,00,00
+HKR,,MemoryBaseAddress,1,01,00,00,00
+[IBM.reg]
+HKR, Ndi\Interfaces,     UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces,     LowerRange, 0, "ethernet"
+HKR, Ndi,                Service,    0, "IBMCN5"
+[C20.reg]
+HKR, Ndi\Interfaces,     UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces,     LowerRange, 0, "ethernet"
+HKR, Ndi,                Service,    0, "C20N5"
+[PAO.reg]
+HKR, Ndi\Interfaces,     UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces,     LowerRange, 0, "ethernet"
+HKR, Ndi,                Service,    0, "NMFN5"
+[M32A.reg]
+HKR, Ndi\Interfaces,     UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces,     LowerRange, 0, "ethernet"
+HKR, Ndi,                Service,    0, "M32A5"
+[IBM.Service]
+DisplayName     = %IBM.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\ibmcn5.sys
+LoadOrderGroup  = NDIS
+[C20.Service]
+DisplayName     = %C20.Service.DispName%
+ServiceType     = 1
+StartType       = 3
+ErrorControl    = 1
+ServiceBinary   = %12%\c20n5.sys
+LoadOrderGroup  = NDIS
+[PAO.Service]
+DisplayName     = %PAO.Service.DispName%
+ServiceType     = 1
+StartType       = 3
+ErrorControl    = 1
+ServiceBinary   = %12%\nmfn5.sys
+LoadOrderGroup  = NDIS
+[M32A.Service]
+DisplayName     = %M32A.Service.DispName%
+ServiceType     = 1
+StartType       = 3
+ErrorControl    = 1
+ServiceBinary   = %12%\m32a5.sys
+LoadOrderGroup  = NDIS
+[IBM.EventLog]
+AddReg = IBM.AddEventLog.reg
+[C20.EventLog]
+AddReg = C20.AddEventLog.reg
+[PAO.EventLog]
+AddReg = PAO.AddEventLog.reg
+[M32A.EventLog]
+AddReg = M32A.AddEventLog.reg
+[IBM.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\ibmcn5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[C20.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\c20n5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[PAO.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\nmfn5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[M32A.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\m32a5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[IBM.CopyFiles]
+ibmcn5.sys,,,2
+[C20.CopyFiles]
+c20n5.sys,,,2
+[PAO.CopyFiles]
+nmfn5.sys,,,2
+[M32A.CopyFiles]
+m32a5.sys,,,2
+[DestinationDirs]
+IBM.CopyFiles           = 12
+C20.CopyFiles           = 12
+PAO.CopyFiles           = 12
+M32A.CopyFiles          = 12
+[Strings]
+MSFT            = "Microsoft"
+IBM     	= "IBM"
+Toshiba         = "Toshiba"
+PAO             = "PAO"
+Intel           = "Intel"
+NIC1		= "IBM 10/100 EtherJet CardBus Adapter"
+NIC2		= "IBM 10/100 EtherJet CardBus Adapter with 56k Modem (Ethernet Interface)"
+NIC3            = "Toshiba 10+100 CardBus Ethernet PC Card"
+NIC4            = "PAO Netmobile Fast Cardbus"
+NIC5            = "PAO Netmobile Fast Cardbus (Ethernet Interface)"
+NIC6            = "Intel EtherExpress PRO/100 Mobile CardBus 32"
+NIC7            = "Intel EtherExpress PRO/100 Mobile CardBus 32 (Ethernet Interface)"
+IBM_HELP	= "IBM's CardBus Adapter works in a PCMCIA slot that supports CardBus for full 32-bit support that provides PCI speed in a mobile adapter."
+IBM_DRIVERNAME	= "ibmcn5.sys"
+C20_HELP        = "Toshiba's CardBus Adapter works in a PCMCIA slot that supports CardBus for full 32-bit support that provides PCI speed in a mobile adapter."
+C20_DRIVERNAME  = "c20n5.sys"
+PAO_HELP        = "PAO's CardBus Adapter works in a PCMCIA slot that supports CardBus for full 32-bit support that provides PCI speed in a mobile adapter."
+PAO_DRIVERNAME  = "nmfn5.sys"
+M32A_HELP       = "Intel's CardBus Adapter works in a PCMCIA slot that supports CardBus for full 32-bit support that provides PCI speed in a mobile adapter."
+M32A_DRIVERNAME = "m32a5.sys"
+IBM_LOGDRIVERNAME = "IBMCN5"
+C20_LOGDRIVERNAME = "C20N5"
+PAO_LOGDRIVERNAME = "NMFN5"
+M32A_LOGDRIVERNAME = "M32A5"
+IBM.Service.DispName = "IBM 10/100 EtherJet CardBus Adapter family"
+C20.Service.DispName = "Toshiba 10+100 CardBus Ethernet PC Card Adapter family"
+PAO.Service.DispName = "PAO Netmobile Fast Cardbus family"
+M32A.Service.DispName = "Intel EtherExpress(TM) PRO/100 Mobile CardBus 32 Adapter family"
+NetworkAddress          = "Network Address"
+LineMode                = "Line Mode"
+AutoD                   = "Auto Detect"
+HD                      = "Half Duplex"
+FD                      = "Full Duplex"
+LineSpeed               = "Line Speed"
+10                      = "10 Mbps"
+100                     = "100 Mbps"
+EarlyTransmit           = "Early Transmit"
+ON                      = "On"
+OFF                     = "Off"
+EarlyReceive            = "Early Receive"
+InitDelay               = "Initialization Delay"
+LinkIntegrity           = "Link Integrity"
+TxBufferSize            = "Transmit Buffer Size"
+RxBufferSize            = "Receive Buffer Size"
+Mode                    = "Address Mode"
+MemoryMode              = "Memory"
+IoMode                  = "IO"
+CableDetect             = "Cable Detect"
+AutoPolarity            = "Auto Polarity"
+DynamicLinkDetect       = "Dynamic Link Detect"
+[AddReg.NIC.Params]
+HKR, Ndi\Params\AutoPolarity,          ParamDesc,  0, %AutoPolarity%
+HKR, Ndi\Params\AutoPolarity,          type,       0, "enum"
+HKR, Ndi\Params\AutoPolarity,          default,    0, "1"
+HKR, Ndi\Params\AutoPolarity\enum,     "1",        0, %ON%
+HKR, Ndi\Params\AutoPolarity\enum,     "0",        0, %OFF%
+HKR, Ndi\Params\CableDetect,           ParamDesc,  0, %CableDetect%
+HKR, Ndi\Params\CableDetect,           type,       0, "enum"
+HKR, Ndi\Params\CableDetect,           default,    0, "1"
+HKR, Ndi\Params\CableDetect\enum,      "1",        0, %ON%
+HKR, Ndi\Params\CableDetect\enum,      "0",        0, %OFF%
+HKR, Ndi\Params\DynamicLinkDetect,     ParamDesc,  0, %DynamicLinkDetect%
+HKR, Ndi\Params\DynamicLinkDetect,     type,       0, "enum"
+HKR, Ndi\Params\DynamicLinkDetect,     default,    0, "1"
+HKR, Ndi\Params\DynamicLinkDetect\enum,"1",        0, %ON%
+HKR, Ndi\Params\DynamicLinkDetect\enum,"0",        0, %OFF%
+HKR, Ndi\Params\EarlyReceive,          ParamDesc,  0, %EarlyReceive%
+HKR, Ndi\Params\EarlyReceive,          type,       0, "enum"
+HKR, Ndi\Params\EarlyReceive,          default,    0, "0"
+HKR, Ndi\Params\EarlyReceive\enum,     "1",        0, %ON%
+HKR, Ndi\Params\EarlyReceive\enum,     "0",        0, %OFF%
+HKR, Ndi\Params\EarlyTransmit,         ParamDesc,  0, %EarlyTransmit%
+HKR, Ndi\Params\EarlyTransmit,         type,       0, "enum"
+HKR, Ndi\Params\EarlyTransmit,         default,    0, "1"
+HKR, Ndi\Params\EarlyTransmit\enum,    "1",        0, %ON%
+HKR, Ndi\Params\EarlyTransmit\enum,    "0",        0, %OFF%
+HKR, Ndi\Params\InitDelay,             ParamDesc,  0, %InitDelay%
+HKR, Ndi\Params\InitDelay,             type,       0, "INT"
+HKR, Ndi\Params\InitDelay,             default,    0, "0"
+HKR, Ndi\Params\InitDelay,             optional,   0, "1"
+HKR, Ndi\Params\InitDelay,             min,        0, "0"
+HKR, Ndi\Params\InitDelay,             max,        0, "60"
+HKR, Ndi\Params\InitDelay,             step,       0, "1"
+HKR, Ndi\Params\LineMode,              ParamDesc,  0, %LineMode%
+HKR, Ndi\Params\LineMode,              type,       0, "enum"
+HKR, Ndi\Params\LineMode,              default,    0, "0"
+HKR, Ndi\Params\LineMode\enum,         "0",        0, %AutoD%
+HKR, Ndi\Params\LineMode\enum,         "1",        0, %HD%
+HKR, Ndi\Params\LineMode\enum,         "2",        0, %FD%
+HKR, Ndi\Params\LineSpeed,             ParamDesc,  0, %LineSpeed%
+HKR, Ndi\Params\LineSpeed,             type,       0, "enum"
+HKR, Ndi\Params\LineSpeed,             default,    0, "0"
+HKR, Ndi\Params\LineSpeed\enum,        "0",        0, %AutoD%
+HKR, Ndi\Params\LineSpeed\enum,        "1",        0, %10%
+HKR, Ndi\Params\LineSpeed\enum,        "2",        0, %100%
+HKR, Ndi\Params\LineSpeed,             flag,       1, 20,00,00,00
+HKR, Ndi\Params\LinkIntegrity,         ParamDesc,  0, %LinkIntegrity%
+HKR, Ndi\Params\LinkIntegrity,         type,       0, "enum"
+HKR, Ndi\Params\LinkIntegrity,         default,    0, "1"
+HKR, Ndi\Params\LinkIntegrity\enum,    "1",        0, %ON%
+HKR, Ndi\Params\LinkIntegrity\enum,    "0",        0, %OFF%
+HKR, Ndi\Params\Mode,                  ParamDesc,  0, %Mode%
+HKR, Ndi\Params\Mode,                  type,       0, "enum"
+HKR, Ndi\Params\Mode,                  default,    0, "IO"
+HKR, Ndi\Params\Mode\enum,             "MEMORY",   0, %MemoryMode%
+HKR, Ndi\Params\Mode\enum,             "IO",       0, %IoMode%
+HKR, Ndi\Params\NetworkAddress,        ParamDesc,  0, %NetworkAddress%
+HKR, Ndi\Params\NetworkAddress,        type,       0, "edit"
+HKR, Ndi\Params\NetworkAddress,        default,    0, ""
+HKR, Ndi\Params\NetworkAddress,        LimitText,  0, "12"
+HKR, Ndi\Params\NetworkAddress,        UpperCase,  0, "1"
+HKR, Ndi\Params\NetworkAddress,        optional,   0, "1"
+HKR, Ndi\Params\NetworkAddress,        flag,       1, 20,00,00,00
+HKR, Ndi\Params\RXBUFFERSIZE,          ParamDesc,  0, %RxBufferSize%
+HKR, Ndi\Params\RXBUFFERSIZE,          type,       0, "INT"
+HKR, Ndi\Params\RXBUFFERSIZE,          default,    0, "30"
+HKR, Ndi\Params\RXBUFFERSIZE,          optional,   0, "1"
+HKR, Ndi\Params\RXBUFFERSIZE,          min,        0, "1"
+HKR, Ndi\Params\RXBUFFERSIZE,          max,        0, "100"
+HKR, Ndi\Params\RXBUFFERSIZE,          step,       0, "1"
+HKR, Ndi\Params\TXBUFFERSIZE,          ParamDesc,  0, %TxBufferSize%
+HKR, Ndi\Params\TXBUFFERSIZE,          type,       0, "INT"
+HKR, Ndi\Params\TXBUFFERSIZE,          default,    0, "10"
+HKR, Ndi\Params\TXBUFFERSIZE,          optional,   0, "1"
+HKR, Ndi\Params\TXBUFFERSIZE,          min,        0, "1"
+HKR, Ndi\Params\TXBUFFERSIZE,          max,        0, "100"
+HKR, Ndi\Params\TXBUFFERSIZE,          step,       0, "1"
+[Delreg.NICNT.Params]
+HKR, Ndi\Params\EarlyReceive
+HKR, Ndi\Params\LEDEnabled
+HKR, Ndi\Params\MODE

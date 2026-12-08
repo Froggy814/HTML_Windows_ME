@@ -1,0 +1,513 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=PLUSPACK
+Provider=%Msft%
+DriverVer=03/29/2000
+[DestinationDirs]
+LargeTTFonts            = 20           
+BalticNLSFiles          = 11
+CENLSFiles              = 11
+CyrillicNLSFiles        = 11
+GreekNLSFiles           = 11
+TurkishNLSFiles         = 11
+BalticNLSFiles.Del      = 11
+CENLSFiles.Del          = 11
+CyrillicNLSFiles.Del    = 11
+GreekNLSFiles.Del       = 11
+TurkishNLSFiles.Del     = 11
+BalticKbds              = 11
+CEKbds                  = 11
+CyrillicKbds            = 11
+GreekKbds               = 11
+TurkishKbds             = 11
+BalticKbds.Del          = 11
+CEKbds.Del              = 11
+CyrillicKbds.Del        = 11
+GreekKbds.Del           = 11
+TurkishKbds.Del         = 11
+[Optional Components]
+MultiLanguageTop
+BALTIC
+CE
+CYRILLIC
+GREEK
+TURKISH
+[MultiLanguageTop]
+OptionDesc  = %MLTopDesc%
+Tip         = %MLTop_TIP%
+IconIndex       = 50
+[BALTIC]
+OptionDesc=%BalticDes%
+Tip = %Baltic_Tip%
+IconIndex=50
+Parent=MultiLanguageTop
+UpdateInis=BalticSubs, TTFCache_delete
+CopyFiles=LargeTTFonts, BalticNLSFiles, BalticKbds
+AddReg=BalticInstalled
+InstallType=0
+Uninstall=Baltic_Remove
+Reboot=1
+[CE]
+OptionDesc=%CEDes%
+Tip = %CE_Tip%
+IconIndex=50
+Parent=MultiLanguageTop
+CopyFiles=LargeTTFonts, CENLSFiles, CEKbds
+UpdateInis=CESubs, TTFCache_delete
+AddReg=CEInstalled
+InstallType=0
+Uninstall=CE_Remove
+Reboot=1
+[CYRILLIC]
+OptionDesc=%CyrillicDes%
+Tip = %Cyrillic_Tip%
+IconIndex=50
+Parent=MultiLanguageTop
+CopyFiles=LargeTTFonts, CyrillicNLSFiles, CyrillicKbds
+UpdateInis=CyrillicSubs, TTFCache_delete
+AddReg=CyrillicInstalled
+InstallType=0
+Uninstall=Cyrillic_Remove
+Reboot=1
+[GREEK]
+OptionDesc=%GreekDes%
+Tip = %Greek_Tip%
+IconIndex=50
+Parent=MultiLanguageTop
+CopyFiles=LargeTTFonts, GreekNLSFiles, GreekKbds
+UpdateInis=GreekSubs, TTFCache_delete
+AddReg=GreekInstalled
+InstallType=0
+Uninstall=Greek_Remove
+Reboot=1
+[TURKISH]
+OptionDesc=%TurkishDes%
+Tip = %Turkish_Tip%
+IconIndex=50
+Parent=MultiLanguageTop
+UpdateInis=TurkishSubs, TTFCache_delete
+CopyFiles=LargeTTFonts, TurkishNLSFiles, TurkishKbds
+AddReg=TurkishInstalled
+InstallType=0
+Uninstall=Turkish_Remove
+Reboot=1
+[TTFCache_delete]
+wininit.ini,Rename,,"NUL=%25%\ttfcache."
+[LargeTTFonts]
+arial.ttf,,,8
+arialbd.ttf,,,8
+arialbi.ttf,,,8
+ariali.ttf,,,8
+cour.ttf,,,8
+courbd.ttf,,,8
+courbi.ttf,,,8
+couri.ttf,,,8
+times.ttf,,,8
+timesbd.ttf,,,8
+timesbi.ttf,,,8
+timesi.ttf,,,8
+tahoma.ttf,,,8
+tahomabd.ttf,,,8
+lucon.ttf,,,8
+marlett.ttf,,,8
+symbol.ttf,,,8
+wingding.ttf,,,8
+modern.fon,,,8
+desktop.ini
+[BalticNLSFiles]
+cp_1257.nls,,,8
+[BalticKbds]
+kbdes.kbd          
+kbdlt.kbd          
+kbdlt1.kbd         
+kbdlv.kbd          
+kbdlv1.kbd         
+[CENLSFiles]
+cp_1250.nls,,,8
+[CEKbds]
+kbdal.kbd          
+kbdcr.kbd          
+kbdcz.kbd          
+kbdcz1.kbd         
+kbdcz2.kbd         
+kbdhu.kbd          
+kbdhu1.kbd         
+kbdpl.kbd          
+kbdpl1.kbd         
+kbdro.kbd          
+kbdsl.kbd          
+kbdsl1.kbd         
+kbdsv.kbd          
+[CyrillicNLSFiles]
+cp_1251.nls,,,8
+[CyrillicKbds]
+kbdblr.kbd         
+kbdbul.kbd         
+kbdbll.kbd         
+kbdmac.kbd         
+kbdru.kbd          
+kbdru1.kbd         
+kbdur.kbd          
+kbdycc.kbd         
+kbdycl.kbd         
+[GreekNLSFiles]
+cp_1253.nls,,,8
+[GreekKbds]
+kbdgk.kbd          
+kbdgkl.kbd         
+kbdgk220.kbd       
+kbdgk319.kbd       
+kbdgl220.kbd       
+kbdgl319.kbd       
+[TurkishNLSFiles]
+cp_1254.nls,,,8
+[TurkishKbds]
+kbdtuf.kbd         
+kbdtuq.kbd         
+[GreekSubs]
+win.ini,FontSubstitutes,,"Arial Greek,161=Arial,161",
+win.ini,FontSubstitutes,,"Courier New Greek,161=Courier New,161",
+win.ini,FontSubstitutes,,"Times New Roman Greek,161=Times New Roman,161",
+[CyrillicSubs]
+win.ini,FontSubstitutes,,"Arial Cyr,204=Arial,204"
+win.ini,FontSubstitutes,,"Courier New Cyr,204=Courier New,204"
+win.ini,FontSubstitutes,,"Times New Roman Cyr,204=Times New Roman,204"
+[CESubs]
+win.ini,FontSubstitutes,,"Arial CE,238=Arial,238"
+win.ini,FontSubstitutes,,"Courier New CE,238=Courier New,238"
+win.ini,FontSubstitutes,,"Times New Roman CE,238=Times New Roman,238"
+[TurkishSubs]
+win.ini,FontSubstitutes,,"Arial Tur,162=Arial,162"
+win.ini,FontSubstitutes,,"Courier New Tur,162=Courier New,162"
+win.ini,FontSubstitutes,,"Times New Roman Tur,162=Times New Roman,162"
+[BalticSubs]
+win.ini,FontSubstitutes,,"Arial Baltic,186=Arial,186"
+win.ini,FontSubstitutes,,"Courier New Baltic,186=Courier New,186"
+win.ini,FontSubstitutes,,"Times New Roman Baltic,186=Times New Roman,186"
+[BalticInstalled]
+HKLM,%KEY_Optional%,"Baltic",,"Baltic"
+HKLM,%KEY_Optional%\Baltic,INF,,"mullang.inf"
+HKLM,%KEY_Optional%\Baltic,Section,,"Baltic"
+HKLM,%KEY_Optional%\Baltic,Installed,,"1"
+HKLM, %KEY_Nls%\Locale,00000425,,%00000425%                
+HKLM,"%KEY_KLayout%\00000425","layout file",,kbdes.kbd
+HKLM,"%KEY_KLayout%\00000425","layout text",,%KBD_ES%
+HKLM, %KEY_Nls%\Locale,00000426,,%00000426%                
+HKLM,"%KEY_KLayout%\00000426","layout file",,kbdlv.kbd
+HKLM,"%KEY_KLayout%\00000426","layout text",,%KBD_LV%
+HKLM,"%KEY_KLayout%\00010426","layout file",,kbdlv1.kbd
+HKLM,"%KEY_KLayout%\00010426","layout text",,%KBD_LV1%
+HKLM,"%KEY_KLayout%\00010426","layout id",,0015
+HKLM, %KEY_Nls%\Locale,00000427,,%00000427%                
+HKLM,"%KEY_KLayout%\00000427","layout file",,kbdlt.kbd
+HKLM,"%KEY_KLayout%\00000427","layout text",,%KBD_LT%
+HKLM,"%KEY_KLayout%\00010427","layout file",,kbdlt1.kbd
+HKLM,"%KEY_KLayout%\00010427","layout text",,%KBD_LT1%
+HKLM,"%KEY_KLayout%\00010427","layout id",,0027
+HKLM, %KEY_Nls%\Codepage,1257,,cp_1257.nls
+[CEInstalled]
+HKLM,%KEY_Optional%,"CE",,"CE"
+HKLM,%KEY_Optional%\CE,INF,,"mullang.inf"
+HKLM,%KEY_Optional%\CE,Section,,"CE"
+HKLM,%KEY_Optional%\CE,Installed,,"1"
+HKLM, %KEY_Nls%\Locale,0000041C,,%0000041C%                
+HKLM,"%KEY_KLayout%\0000041C","layout file",,kbdal.kbd
+HKLM,"%KEY_KLayout%\0000041C","layout text",,%KBD_AL%
+HKLM, %KEY_Nls%\Locale,0000041A,,%0000041A%                
+HKLM,"%KEY_KLayout%\0000041A","layout file",,kbdcr.kbd
+HKLM,"%KEY_KLayout%\0000041A","layout text",,%KBD_CR%
+HKLM, %KEY_Nls%\Locale,00000405,,%00000405%                
+HKLM,"%KEY_KLayout%\00000405","layout file",,kbdcz.kbd
+HKLM,"%KEY_KLayout%\00000405","layout text",,%KBD_CZ%
+HKLM,"%KEY_KLayout%\00010405","layout file",,kbdcz1.kbd
+HKLM,"%KEY_KLayout%\00010405","layout text",,%KBD_CZ1%
+HKLM,"%KEY_KLayout%\00010405","layout id",,0005
+HKLM,"%KEY_KLayout%\00020405","layout file",,kbdcz2.kbd
+HKLM,"%KEY_KLayout%\00020405","layout text",,%KBD_CZ2%
+HKLM,"%KEY_KLayout%\00020405","layout id",,000A
+HKLM, %KEY_Nls%\Locale,0000040E,,%0000040E%                
+HKLM,"%KEY_KLayout%\0000040E","layout file",,kbdhu.kbd
+HKLM,"%KEY_KLayout%\0000040E","layout text",,%KBD_HU%
+HKLM,"%KEY_KLayout%\0001040E","layout file",,kbdhu1.kbd
+HKLM,"%KEY_KLayout%\0001040E","layout text",,%KBD_HU1%
+HKLM,"%KEY_KLayout%\0001040E","layout id",,0006
+HKLM, %KEY_Nls%\Locale,00000415,,%00000415%                
+HKLM,"%KEY_KLayout%\00000415","layout file",,kbdpl.kbd
+HKLM,"%KEY_KLayout%\00000415","layout text",,%KBD_PL%
+HKLM,"%KEY_KLayout%\00010415","layout file",,kbdpl1.kbd
+HKLM,"%KEY_KLayout%\00010415","layout text",,%KBD_PL1%
+HKLM,"%KEY_KLayout%\00010415","layout id",,0007
+HKLM, %KEY_Nls%\Locale,00000418,,%00000418%                
+HKLM,"%KEY_KLayout%\00000418","layout file",,kbdro.kbd
+HKLM,"%KEY_KLayout%\00000418","layout text",,%KBD_RO%
+HKLM, %KEY_Nls%\Locale,0000041B,,%0000041B%                
+HKLM,"%KEY_KLayout%\0000041B","layout file",,kbdsl.kbd
+HKLM,"%KEY_KLayout%\0000041B","layout text",,%KBD_SL%
+HKLM, %KEY_Nls%\Locale,00000424,,%00000424%                
+HKLM,"%KEY_KLayout%\00000424","layout file",,kbdsv.kbd
+HKLM,"%KEY_KLayout%\00000424","layout text",,%KBD_SV%
+HKLM, %KEY_Nls%\Codepage,1250,,cp_1250.nls
+[CyrillicInstalled]
+HKLM,%KEY_Optional%,"Cyrillic",,"Cyrillic"
+HKLM,%KEY_Optional%\Cyrillic,INF,,"mullang.inf"
+HKLM,%KEY_Optional%\Cyrillic,Section,,"Cyrillic"
+HKLM,%KEY_Optional%\Cyrillic,Installed,,"1"
+HKLM, %KEY_Nls%\Locale,00000423,,%00000423%     
+HKLM,"%KEY_KLayout%\00000423","layout file",,kbdblr.kbd
+HKLM,"%KEY_KLayout%\00000423","layout text",,%KBD_BLR%
+HKLM, %KEY_Nls%\Locale,00000402,,%00000402%     
+HKLM,"%KEY_KLayout%\00000402","layout file",,kbdbul.kbd
+HKLM,"%KEY_KLayout%\00000402","layout text",,%KBD_BUL%
+HKLM,"%KEY_KLayout%\00010402","layout file",,kbdbll.kbd
+HKLM,"%KEY_KLayout%\00010402","layout text",,%KBD_BLL%
+HKLM,"%KEY_KLayout%\00010402","layout id",,0004
+HKLM, %KEY_Nls%\Locale,0000042F,,%0000042F%     
+HKLM,"%KEY_KLayout%\0000042F","layout file",,kbdmac.kbd
+HKLM,"%KEY_KLayout%\0000042F","layout text",,%KBD_MKD%
+HKLM, %KEY_Nls%\Locale,00000419,,%00000419%     
+HKLM,"%KEY_KLayout%\00000419","layout file",,kbdru.kbd
+HKLM,"%KEY_KLayout%\00000419","layout text",,%KBD_RU%
+HKLM,"%KEY_KLayout%\00010419","layout file",,kbdru1.kbd
+HKLM,"%KEY_KLayout%\00010419","layout text",,%KBD_RU1%
+HKLM,"%KEY_KLayout%\00010419","layout id",,0008
+HKLM, %KEY_Nls%\Locale,00000C1A,,%00000C1A%     
+HKLM,"%KEY_KLayout%\00000C1A","layout file",,kbdycc.kbd
+HKLM,"%KEY_KLayout%\00000C1A","layout text",,%KBD_YCC%
+HKLM,"%KEY_KLayout%\00010C1A","layout file",,kbdycl.kbd
+HKLM,"%KEY_KLayout%\00010C1A","layout text",,%KBD_YCL%
+HKLM,"%KEY_KLayout%\00010C1A","layout id",,0009
+HKLM, %KEY_Nls%\Locale,00000422,,%00000422%     
+HKLM,"%KEY_KLayout%\00000422","layout file",,kbdur.kbd
+HKLM,"%KEY_KLayout%\00000422","layout text",,%KBD_UR%
+HKLM, %KEY_Nls%\Codepage,1251,,cp_1251.nls
+[GreekInstalled]
+HKLM,%KEY_Optional%,"Greek",,"Greek"
+HKLM,%KEY_Optional%\Greek,INF,,"mullang.inf"
+HKLM,%KEY_Optional%\Greek,Section,,"Greek"
+HKLM,%KEY_Optional%\Greek,Installed,,"1"
+HKLM, %KEY_Nls%\Locale,00000408,,%00000408%     
+HKLM,"%KEY_KLayout%\00000408","layout file",,kbdgk.kbd
+HKLM,"%KEY_KLayout%\00000408","layout text",,%KBD_GK%
+HKLM,"%KEY_KLayout%\00010408","layout file",,kbdgk220.kbd
+HKLM,"%KEY_KLayout%\00010408","layout text",,%KBD_GK220%
+HKLM,"%KEY_KLayout%\00010408","layout id",,0016
+HKLM,"%KEY_KLayout%\00020408","layout file",,kbdgl220.kbd
+HKLM,"%KEY_KLayout%\00020408","layout text",,%KBD_GL220%
+HKLM,"%KEY_KLayout%\00020408","layout id",,0017
+HKLM,"%KEY_KLayout%\00030408","layout file",,kbdgk319.kbd
+HKLM,"%KEY_KLayout%\00030408","layout text",,%KBD_GK319%
+HKLM,"%KEY_KLayout%\00030408","layout id",,0018
+HKLM,"%KEY_KLayout%\00040408","layout file",,kbdgl319.kbd
+HKLM,"%KEY_KLayout%\00040408","layout text",,%KBD_GL319%
+HKLM,"%KEY_KLayout%\00040408","layout id",,0011
+HKLM,"%KEY_KLayout%\00050408","layout file",,kbdgkl.kbd
+HKLM,"%KEY_KLayout%\00050408","layout text",,%KBD_GKL%
+HKLM,"%KEY_KLayout%\00050408","layout id",,0019
+HKLM, %KEY_Nls%\Codepage,1253,,cp_1253.nls
+[TurkishInstalled]
+HKLM,%KEY_Optional%,"Turkish",,"Turkish"
+HKLM,%KEY_Optional%\Turkish,INF,,"mullang.inf"
+HKLM,%KEY_Optional%\Turkish,Section,,"Turkish"
+HKLM,%KEY_Optional%\Turkish,Installed,,"1"
+HKLM, %KEY_Nls%\Locale,0000041F,,%0000041F%     
+HKLM,"%KEY_KLayout%\0000041F","layout file",,kbdtuq.kbd
+HKLM,"%KEY_KLayout%\0000041F","layout text",,%KBD_TUQ%
+HKLM,"%KEY_KLayout%\0001041F","layout file",,kbdtuf.kbd
+HKLM,"%KEY_KLayout%\0001041F","layout text",,%KBD_TUF%
+HKLM,"%KEY_KLayout%\0001041F","layout id",,0014
+HKLM, %KEY_Nls%\Codepage,1254,,cp_1254.nls
+[Baltic_Remove]
+AddReg=BalticOff
+Reboot=1
+[CE_Remove]
+AddReg=CEOff
+Reboot=1
+[Cyrillic_Remove]
+AddReg=CyrillicOff
+Reboot=1
+[Greek_Remove]
+AddReg=GreekOff
+Reboot=1
+[Turkish_Remove]
+AddReg=TurkishOff
+Reboot=1
+[BalticKbds.Del]
+kbdes.kbd,,,8      
+kbdlt.kbd,,,8      
+kbdlt1.kbd,,,8     
+kbdlv.kbd,,,8      
+kbdlv1.kbd,,,8     
+[CEKbds.Del]
+kbdal.kbd,,,8      
+kbdcr.kbd,,,8      
+kbdcz.kbd,,,8      
+kbdcz1.kbd,,,8     
+kbdcz2.kbd,,,8     
+kbdhu.kbd,,,8      
+kbdhu1.kbd,,,8     
+kbdpl.kbd,,,8      
+kbdpl1.kbd,,,8     
+kbdro.kbd,,,8      
+kbdsl.kbd,,,8      
+kbdsl1.kbd,,,8     
+kbdsv.kbd,,,8      
+[CyrillicKbds.Del]
+kbdblr.kbd,,,8     
+kbdbul.kbd,,,8     
+kbdbll.kbd,,,8     
+kbdmac.kbd,,,8     
+kbdru.kbd,,,8      
+kbdru1.kbd,,,8     
+kbdur.kbd,,,8      
+kbdycc.kbd,,,8     
+kbdycl.kbd,,,8     
+[GreekKbds.Del]
+kbdgk.kbd,,,8      
+kbdgkl.kbd,,,8     
+kbdgk220.kbd,,,8   
+kbdgk319.kbd,,,8   
+kbdgl220.kbd,,,8   
+kbdgl319.kbd,,,8   
+[TurkishKbds.Del]
+kbdtuf.kbd,,,8     
+kbdtuq.kbd,,,8     
+[GreekSubsRemove]
+win.ini,FontSubstitutes,"Arial Greek,161=Arial,161",
+win.ini,FontSubstitutes,"Courier New Greek,161=Courier New,161",
+win.ini,FontSubstitutes,"Times New Roman Greek,161=Times New Roman,161",
+[CyrillicSubsRemove]
+win.ini,FontSubstitutes,"Arial Cyr,204=Arial,204",
+win.ini,FontSubstitutes,"Courier New Cyr,204=Courier New,204",
+win.ini,FontSubstitutes,"Times New Roman Cyr,204=Times New Roman,204",
+[CESubsRemove]
+win.ini,FontSubstitutes,"Arial CE,238=Arial,238",
+win.ini,FontSubstitutes,"Courier New CE,238=Courier New,238",
+win.ini,FontSubstitutes,"Times New Roman CE,238=Times New Roman,238",
+[TurkishSubsRemove]
+win.ini,FontSubstitutes,"Arial Tur,162=Arial,162",
+win.ini,FontSubstitutes,"Courier New Tur,162=Courier New,162",
+win.ini,FontSubstitutes,"Times New Roman Tur,162=Times New Roman,162",
+[BalticSubRemove]
+win.ini,FontSubstitutes,"Arial Baltic,186=Arial,186",
+win.ini,FontSubstitutes,"Courier New Baltic,186=Courier New,186",
+win.ini,FontSubstitutes,"Times New Roman Baltic,186=Times New Roman,186",
+[BalticOff]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\Baltic,Installed,,"0"
+[BalticDelete]
+HKLM,"%KEY_KLayout%\00000425"
+HKLM,"%KEY_KLayout%\00000426"
+HKLM,"%KEY_KLayout%\00010426"
+HKLM,"%KEY_KLayout%\00000427"
+[CEOff]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\CE,Installed,,"0"
+[CEDelete]
+HKLM,"%KEY_KLayout%\0000041C"
+HKLM,"%KEY_KLayout%\0000041A"
+HKLM,"%KEY_KLayout%\00000405"
+HKLM,"%KEY_KLayout%\00010405"
+HKLM,"%KEY_KLayout%\00020405"
+HKLM,"%KEY_KLayout%\0000040E"
+HKLM,"%KEY_KLayout%\0001040E"
+HKLM,"%KEY_KLayout%\00000415"
+HKLM,"%KEY_KLayout%\00010415"
+HKLM,"%KEY_KLayout%\00000418"
+HKLM,"%KEY_KLayout%\0000041B"
+HKLM,"%KEY_KLayout%\00000424"
+[CyrillicOff]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\Cyrillic,Installed,,"0"
+[CyrillicDelete]
+HKLM,"%KEY_KLayout%\00000423"
+HKLM,"%KEY_KLayout%\00000402"
+HKLM,"%KEY_KLayout%\00010402"
+HKLM,"%KEY_KLayout%\0000042F"
+HKLM,"%KEY_KLayout%\00000419"
+HKLM,"%KEY_KLayout%\00010419"
+HKLM,"%KEY_KLayout%\00000C1A"
+HKLM,"%KEY_KLayout%\00010C1A"
+HKLM,"%KEY_KLayout%\00000422"
+[GreekOff]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\Greek,Installed,,"0"
+[GreekDelete]
+HKLM,"%KEY_KLayout%\00000408"
+HKLM,"%KEY_KLayout%\00010408"
+HKLM,"%KEY_KLayout%\00020408"
+HKLM,"%KEY_KLayout%\00030408"
+HKLM,"%KEY_KLayout%\00040408"
+HKLM,"%KEY_KLayout%\00050408"
+[TurkishOff]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\Turkish,Installed,,"0"
+[TurkishDelete]
+HKLM,"%KEY_KLayout%\0000041F"
+HKLM,"%KEY_KLayout%\0001041F"
+[Strings]
+KEY_Optional="SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_KLayout="system\currentcontrolset\control\keyboard layouts"
+KEY_Nls="system\currentcontrolset\control\Nls"
+Msft         = "Microsoft"
+MLTopDesc    = "Multilanguage Support"
+MLTop_TIP    = "Adds Albanian, Bulgarian, Belarusian, Croatian, Czech, Estonian, Greek, Hungarian, Latvian, Lithuanian, Macedonian, Polish, Romanian, Russian, Serbian, Slovak, Slovenian, Ukrainian, and Turkish."
+GreekDes     = "Greek"
+CyrillicDes  = "Cyrillic"
+CEDes        = "Central European"
+TurkishDes   = "Turkish"
+BalticDes    = "Baltic"
+Greek_Tip    = "Adds Greek language support."
+Cyrillic_Tip = "Adds Bulgarian, Belarusian, Macedonian, Russian, Serbian, and Ukrainian language support."
+CE_Tip       = "Adds Albanian, Czech, Croatian, Hungarian, Polish, Romanian, Slovak, and Slovenian language support."
+Turkish_Tip  = "Adds Turkish language support."
+Baltic_Tip   = "Adds Estonian, Latvian, and Lithuanian language support."
+0000041C="Albanian"
+00000423="Belarusian"
+00000402="Bulgarian"
+0000041A="Croatian"
+00000405="Czech"
+00000425="Estonian"
+00000408="Greek"
+0000040E="Hungarian"
+00000426="Latvian"
+00000427="Lithuanian"
+0000042F="Macedonian (FYROM)"
+00000415="Polish"
+00000418="Romanian"
+00000419="Russian"
+00000C1A="Serbian"
+0000041B="Slovak"
+00000424="Slovenian"
+0000041F="Turkish"
+00000422="Ukrainian"
+KBD_RU="Russian"
+KBD_BUL="Bulgarian"
+KBD_BLL="Bulgarian (Latin)"
+KBD_BLR="Belarusian"
+KBD_CR="Croatian"
+KBD_CZ="Czech"
+KBD_CZ1="Czech (Qwerty)"
+KBD_CZ2="Czech (Programmers)"
+KBD_GK="Greek"
+KBD_GKL="Greek Latin"
+KBD_GK220="Greek IBM 220"
+KBD_GK319="Greek IBM 319"
+KBD_GL220="Greek Latin IBM 220"
+KBD_GL319="Greek Latin IBM 319"
+KBD_HU="Hungarian"
+KBD_HU1="Hungarian (101 keys)"
+KBD_PL="Polish"
+KBD_PL1="Polish (Programmers)"
+KBD_MKD="Macedonian (FYROM)"
+KBD_RO="Romanian"
+KBD_RU1="Russian (Typewriter)"
+KBD_SL="Slovak"
+KBD_SL1="Slovak (Qwerty)"
+KBD_SV="Slovenian"
+KBD_TUF="Turkish (F type)"
+KBD_TUQ="Turkish (Q type)"
+KBD_UR="Ukrainian"
+KBD_YCC="Serbian"
+KBD_YCL="Serbian (Latin)"
+KBD_AL="Albanian"
+KBD_ES="Estonian"
+KBD_LV="Latvian"
+KBD_LV1="Latvian (Latin)"
+KBD_LT="Lithuanian (IBM)"
+KBD_LT1="Lithuanian"

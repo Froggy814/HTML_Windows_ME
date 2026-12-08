@@ -1,0 +1,357 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Display
+ClassGUID={4d36e968-e325-11ce-bfc1-08002be10318}
+Provider=%MS%
+DriverVer=06/08/2000
+[DriverSelect]
+|PCI\VEN_5333&DEV_8811|
+"S3 Trio64V+"=isS3_765.dll
+[DestinationDirs]
+DefaultDestDir  =11             
+Orchid.RenFiles =11             
+Chips.RenFiles  =11             
+Compaq.RenFiles =11             
+Driver.Copy     =11
+S3MM.Ini        =10
+S3V.Ini         =10
+CpqIni.Copy     =10
+[Manufacturer]
+%Diamond% =Mfg.Diamond
+%Genoa%   =Mfg.Genoa
+%Herc%    =Mfg.Herc
+%Miro%    =Mfg.Miro
+%Number9% =Mfg.Number9
+%Orchid%  =Mfg.Orchid
+%S3%      =Mfg.S3
+%STB%     =Mfg.STB
+%Toshiba% =Mfg.Toshiba
+[Mfg.Diamond]
+%DiamondStealth3D2000%=S3V,,PCI\VEN_5333&DEV_5631	        
+%DiamondStealth3D3000%=S3V,,PCI\VEN_5333&DEV_883D	        
+%DiamondStealth3D2000Pro%=S3V,,PCI\VEN_5333&DEV_8A01	        
+[Mfg.Genoa]
+%Phantom64%=S3MM,,PCI\VEN_5333&DEV_8811 
+[Mfg.Herc]
+%Term64%=S3MM,,PCI\VEN_5333&DEV_8811    
+[Mfg.Miro]
+%Miro&DEV_5631.DeviceDesc%=S3V,,PCI\VEN_5333&DEV_5631 
+[Mfg.Number9]
+%Motion331%=S3MM,,PCI\VEN_5333&DEV_8811 
+%Vision330%=S3MM,,PCI\VEN_5333&DEV_8811 
+%Reality332%=S3V,,PCI\VEN_5333&DEV_5631	
+%Reality772%=S3V,,PCI\VEN_5333&DEV_883D	
+[Mfg.Orchid]
+%FVideo3D%=S3V,,PCI\VEN_5333&DEV_5631	
+[Mfg.S3]
+%PCI\VEN_5333&DEV_8811.DeviceDesc%=S3,   PCI\VEN_5333&DEV_8811    
+%S3765.DeviceDesc%=S3MM,PCI\VEN_5333&DEV_8811&REV_40              
+%S3765.DeviceDesc%=S3MM,PCI\VEN_5333&DEV_8811&REV_42              
+%S3765.DeviceDesc%=S3MM,PCI\VEN_5333&DEV_8811&REV_43              
+%S3765.DeviceDesc%=S3MM,PCI\VEN_5333&DEV_8811&REV_44              
+%S3765.DeviceDesc%=S3MM,PCI\VEN_5333&DEV_8811&REV_52              
+%S3765.DeviceDesc%=S3MM,PCI\VEN_5333&DEV_8811&REV_53              
+%S3765.DeviceDesc%=S3MM,PCI\VEN_5333&DEV_8811&REV_54              
+%PCI\VEN_5333&DEV_8814.DeviceDesc%=S3MM,PCI\VEN_5333&DEV_8814     
+%PCI\VEN_5333&DEV_8901.DeviceDesc%=S3MM,PCI\VEN_5333&DEV_8901     
+%PCI\VEN_5333&DEV_5631.DeviceDesc%=S3V,PCI\VEN_5333&DEV_5631      
+%PCI\VEN_5333&DEV_883D.DeviceDesc%=S3V,PCI\VEN_5333&DEV_883D      
+%PCI\VEN_5333&DEV_8A01.DeviceDesc%=S3V,PCI\VEN_5333&DEV_8A01      
+%PCI\VEN_5333&DEV_8812.DeviceDesc%=S3MM,PCI\VEN_5333&DEV_8812     
+[Mfg.STB]
+%STBPowerGraph64%=S3MM,,PCI\VEN_5333&DEV_8811	                                  
+%STBPowerGraph3D%=S3V,,PCI\VEN_5333&DEV_5631  	                                  
+%STBVelocity3D%=S3V,,PCI\VEN_5333&DEV_883D	                                  
+%PCI\VEN_5333&DEV_8A01&SUBSYS_171710B4%=S3V,PCI\VEN_5333&DEV_8A01&SUBSYS_171710B4 
+[Mfg.Toshiba]
+%PCI\VEN_5333&DEV_8C01&SUBSYS_00011179%=S3VM5,PCI\VEN_5333&DEV_8C01&SUBSYS_00011179 
+[Diamond.IniFields]
+win.ini, windows, load, *dcshkey.exe,,1
+[Orchid.RenFiles]
+orchid.cp0,  orchid.cpl
+orchidf.cp0, orchidf.cpl
+[STB.IniFields]
+win.ini, windows, load, *stbvisn.exe,,1
+[DCIRemove.Ini]
+system.ini,Display,DCI=*,,0
+system.ini,Display,DCI-Support=*,,0
+[Prev.DelReg]
+HKR,,Ver
+HKR,,DevLoader
+HKR,,EnumPropPages
+HKR,INFO
+HKR,DEFAULT
+HKR,MODES
+HKR,CURRENT
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Controls Folder\Display\shellex\PropertySheetHandlers\DriverPages"
+HKR,"shellex\PropertySheetHandlers\DriverPages"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Controls Folder\Display\shellex\PropertySheetHandlers\S3_Ref"
+HKR,"shellex\PropertySheetHandlers\S3_Ref"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Controls Folder\Display\shellex\PropertySheetHandlers\STB Vision CPL Shell Extension"
+HKR,"shellex\PropertySheetHandlers\STB Vision CPL Shell Extension"
+HKLM,"Software\STBSystems"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","STBVision"
+[VGA.LogConfig]
+ConfigPriority=HARDWIRED
+IOConfig=3B0-3BB
+IOConfig=3C0-3DF
+MemConfig=A0000-AFFFF
+MemConfig=B8000-BFFFF
+MemConfig=C0000-C7FFF,D0000-D7FFF,E0000-E5FFF,E0000-E7FFF
+[S3911]
+CopyFiles=S3.Copy
+DelReg=Prev.DelReg
+AddReg=S3911.AddReg
+UpdateIniFields=Diamond.IniFields
+LogConfig=VGA.LogConfig
+[S3.Copy]
+s3.drv,,,12
+s3.dll,,,12
+s3.vxd,,,12
+supervga.drv,,,12
+[S3911.AddReg]
+HKR,,Ver,,4.0
+HKR,,DevLoader,,*vdd
+HKR,DEFAULT,Mode,,"4,640,480"
+HKR,DEFAULT,drv,,s3.drv
+HKR,DEFAULT,vdd,,"*vdd,*vflatd"
+HKR,DEFAULT,minivdd,,s3.vxd
+HKR,"MODES\4\640,480",drv,,vga.drv
+HKR,"MODES\4\640,480",vdd,,*vdd
+HKR,"MODES\8\640,480"
+HKR,"MODES\8\800,600"
+HKR,"MODES\8\1024,768"
+HKR,"MODES\16\640,480"
+HKR,"MODES\16\800,600"
+[S3]
+CopyFiles=S3.Copy
+DelReg=Prev.DelReg
+AddReg=S3.AddReg
+LogConfig=VGA.LogConfig
+UpdateIniFields=Diamond.IniFields, STB.IniFields
+RenFiles=Orchid.RenFiles
+DriverVer=06/08/2000
+[S3.AddReg]
+HKR,,Ver,,4.0
+HKR,,DevLoader,,*vdd
+HKR,DEFAULT,Mode,,"8,640,480"
+HKR,DEFAULT,drv,,s3.drv
+HKR,DEFAULT,vdd,,"*vdd,*vflatd"
+HKR,DEFAULT,minivdd,,s3.vxd
+HKR,DEFAULT,RefreshRate,,0
+HKR,DEFAULT,DDC,,1
+HKR,"MODES\4\640,480",drv,,vga.drv
+HKR,"MODES\4\640,480",vdd,,*vdd
+HKR,"MODES\8\640,480",,,"60,72,75"
+HKR,"MODES\8\800,600",,,"56,60,72,75"
+HKR,"MODES\8\1024,768",,,"43,56,60,70,72,75"
+HKR,"MODES\8\1152,864",,,"43,60,70,75,85"
+HKR,"MODES\8\1280,1024",,,"45,60,72,75"
+HKR,"MODES\8\1600,1200"
+HKR,"MODES\16\640,480"
+HKR,"MODES\16\800,600"
+HKR,"MODES\16\1024,768"
+HKR,"MODES\16\1152,864"
+HKR,"MODES\16\1280,1024"
+HKR,"MODES\16\1600,1200"
+HKR,"MODES\24\640,480"
+HKR,"MODES\24\800,600"
+HKR,"MODES\24\1024,768"
+HKR,"MODES\24\1280,1024"
+HKR,"MODES\32\640,480"
+HKR,"MODES\32\800,600"
+HKR,"MODES\32\1024,768"
+HKR,"MODES\32\1152,864"
+HKR,"MODES\32\1280,1024"
+[S3MM]
+CopyFiles=S3MM.Copy,S3MM.Ini
+AddReg=S3MM_AddReg
+DelReg=Prev.DelReg
+UpdateIniFields=Diamond.IniFields, STB.IniFields
+RenFiles=Orchid.RenFiles
+DriverVer=06/08/2000
+[S3MM.Copy]
+s3mm.drv,,,12
+s3mm.dll,,,12
+s3.vxd,,,12
+[S3MM.Ini]
+8811_hwc.ini,,,12
+8811_swc.ini,,,12
+8811_dig.ini,,,12
+8814_hwc.ini,,,12
+8814_swc.ini,,,12
+8814_dig.ini,,,12
+[S3MM_AddReg]
+HKR,,Ver,,4.0
+HKR,,DevLoader,,*vdd
+HKR,DEFAULT,Mode,,"8,640,480"
+HKR,DEFAULT,drv,,s3mm.drv
+HKR,DEFAULT,drv2,,s3mm.drv
+HKR,DEFAULT,vdd,,"*vdd,*vflatd"
+HKR,DEFAULT,minivdd,,s3.vxd
+HKR,DEFAULT,RefreshRate,,0
+HKR,DEFAULT,PCIRebalance,,1
+HKR,"MODES\4\640,480",drv,,vga.drv
+HKR,"MODES\4\640,480",vdd,,*vdd
+HKR,"MODES\8\640,480",,,"60,72,75,85"
+HKR,"MODES\8\800,600",,,"56,60,72,75,85"
+HKR,"MODES\8\1024,768",,,"43,60,70,75,85"
+HKR,"MODES\8\1152,864",,,"43,60,70,75,85"
+HKR,"MODES\8\1280,1024",,,"45,60,72,75"
+HKR,"MODES\8\1600,1200"
+HKR,"MODES\16\640,480"
+HKR,"MODES\16\800,600"
+HKR,"MODES\16\1024,768"
+HKR,"MODES\16\1152,864"
+HKR,"MODES\16\1280,1024"
+HKR,"MODES\16\1600,1200"
+HKR,"MODES\24\640,480"
+HKR,"MODES\24\800,600"
+HKR,"MODES\24\1024,768"
+HKR,"MODES\24\1280,1024"
+HKR,"MODES\24\1600,1200"
+HKR,"MODES\32\640,480"
+HKR,"MODES\32\800,600"
+HKR,"MODES\32\1024,768"
+HKR,"MODES\32\1152,864"
+HKR,"MODES\32\1600,1200"
+[S3MMD]
+CopyFiles=S3MM.Copy,S3MM.Ini
+DelReg=Prev.DelReg
+AddReg=S3MM_AddReg, S3MMD_AddReg
+UpdateIniFields=Diamond.IniFields, STB.IniFields
+UpdateInis=DCIRemove.Ini
+RenFiles=Orchid.RenFiles
+[S3MMD_AddReg]
+HKR,DEFAULT,RefreshRate,,0
+HKR,"MODES\8\640,480",,,"60,72,75,90,100,120"
+HKR,"MODES\8\800,600",,,"56,60,72,75,90,100,120"
+HKR,"MODES\8\1024,768",,,"43,60,70,72,75,80,100"
+HKR,"MODES\8\1152,864",,,"60,70,75,90"
+HKR,"MODES\8\1280,1024",,,"43,60,72,74,75,90"
+HKR,"MODES\8\1600,1200",,,"60,66,72,75,76"
+[S3D]
+CopyFiles=S3.Copy
+DelReg=Prev.DelReg
+AddReg=S3.AddReg, S3MMD_AddReg
+UpdateIniFields=Diamond.IniFields, STB.IniFields
+UpdateInis=DCIRemove.Ini
+RenFiles=Orchid.RenFiles
+[S3V]
+CopyFiles=S3V.Copy, S3V.Ini
+DelReg=Prev.DelReg
+AddReg=S3MM_AddReg, S3V_AddReg
+UpdateIniFields=Diamond.IniFields, STB.IniFields
+DriverVer=06/08/2000
+[S3V.Copy]
+s3v.drv,,,12
+s3v.dll,,,12
+s3.vxd,,,12
+[S3V.Ini]
+5631_hwc.ini,,,12
+5631_swc.ini,,,12
+5631_dig.ini,,,12
+[S3V_AddReg]
+HKR,DEFAULT,drv,,s3v.drv
+HKR,DEFAULT,drv2,,s3v.drv
+HKR,DEFAULT,minivdd,,s3.vxd
+HKR,DEFAULT,PCIRebalance,,1
+HKR,DEFAULT,Mode,,"16,640,480"
+HKLM,"SOFTWARE\S3V\Display",CommandDMA,,"OFF"
+[S3VM5]
+DelReg=Prev.DelReg, S3VM5.DelReg
+CopyFiles=S3VM5.CopyFiles
+AddReg=S3VM5.AddReg
+DriverVer=06/08/2000
+[S3VM5.CopyFiles]
+s3_32v.dll
+s3vdd2.vxd
+s3_3.drv
+s3dtkw.dll
+s3kernel.vxd
+S3SWITCH.dll
+S3SWITCH.vxd
+[S3VM5.AddReg]
+HKR,,Ver,,4.0
+HKR,,DevLoader,,*vdd
+HKR,DEFAULT,Mode,,"16,640,480"
+HKR,DEFAULT,drv,,s3_3.drv
+HKR,DEFAULT,vdd,,"*vdd,*vflatd"
+HKR,DEFAULT,minivdd,,s3vdd2.vxd
+HKR,DEFAULT,RefreshRate,,"-1"
+HKR,DEFAULT,PCIRebalance,,1
+HKR,DEFAULT,DDC,,"1"
+HKR,"MODES\4\640,480",drv,,vga.drv
+HKR,"MODES\4\640,480",vdd,,*vdd
+HKR,"MODES\8\640,480",,,"60,75,85"
+HKR,"MODES\8\720,480",,,"60"
+HKR,"MODES\8\720,576",,,"60"
+HKR,"MODES\8\800,600",,,"60,75,85"
+HKR,"MODES\8\1024,768",,,"43,60,75,85"
+HKR,"MODES\8\1280,1024",,,"43,60,75"
+HKR,"MODES\8\1600,1200",,,"48"
+HKR,"MODES\16\640,480",,,"60,75,85"
+HKR,"MODES\16\720,480",,,"60"
+HKR,"MODES\16\720,576",,,"60"
+HKR,"MODES\16\800,600",,,"60,75,85"
+HKR,"MODES\16\1024,768" ,,,"43,60,75,85"
+HKR,"MODES\16\1280,1024",,,"43,60,75"
+HKR,"MODES\16\1600,1200",,,"48"
+HKR,"MODES\24\640,480",,,"60,75"
+HKR,"MODES\24\720,480",,,"60"
+HKR,"MODES\24\720,576",,,"60"
+HKR,"MODES\24\800,600",,,"60,75"
+HKR,"MODES\24\1024,768",,,"43,60,75"
+HKLM,Config\0001\Display\Settings,DuoView_In_8Bpp,,"OFF"
+HKLM,Config\0001\Display\Settings,DuoView_Flip,,"YES"
+HKLM,Config\0001\Display\Settings,Mode720Flg,,"NO"
+HKLM,Config\0001\Display\Settings,CommandDMA,,"OFF"
+HKCR,CLSID\{d5ddefa2-d866-11d0-9a83-00aa00bbc085},,,"Property Sheet Extension for S3 Display Configuration Utility"
+HKCR,CLSID\{d5ddefa2-d866-11d0-9a83-00aa00bbc085}\InProcServer32,,,"S3SWITCH.dll
+HKCR,CLSID\{d5ddefa2-d866-11d0-9a83-00aa00bbc085}\InProcServer32,ThreadingModel,,"Apartment"
+HKR,shellex\PropertySheetHandlers\S3SWITCH,,,"{d5ddefa2-d866-11d0-9a83-00aa00bbc085}"
+HKLM,SOFTWARE\S3\Switch,M5,,"1"
+HKLM,SOFTWARE\S3\Switch,DuoViewIn8Bpp,,"OFF"
+[S3VM5.DelReg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Run,S3TRAY
+[Strings]
+MS="Microsoft"
+Diamond="Diamond Multimedia Systems"
+Genoa="Genoa Systems"
+Herc="Hercules Computer Technology"
+Miro="miro Computer Products"
+Number9="Number Nine Visual Technology"
+Orchid="Orchid Technology"
+S3="S3"
+STB="STB Systems"
+Toshiba="Toshiba"
+S3765.DeviceDesc="S3 Trio64V+ PCI (765)"
+PCI\VEN_5333&DEV_8811.DeviceDesc="S3 Trio32/64 PCI (732/764)"
+PCI\VEN_5333&DEV_5631.DeviceDesc="S3 ViRGE PCI (325)"
+PCI\VEN_5333&DEV_883D.DeviceDesc="S3 ViRGE-VX PCI (988)"
+PCI\VEN_5333&DEV_8C01.DeviceDesc="S3 ViRGE-M5 PCI"
+PCI\VEN_5333&DEV_8A10.DeviceDesc="S3 ViRGE-GX2 PCI (357)"
+PCI\VEN_5333&DEV_8A01.DeviceDesc="S3 ViRGE-DX/GX PCI (375/385)"
+PCI\VEN_5333&DEV_8812.DeviceDesc="S3 Aurora64V+"
+PCI\VEN_5333&DEV_8814.DeviceDesc="S3 Trio64UV+ (767)"
+PCI\VEN_5333&DEV_8815.DeviceDesc="S3 Aurora128"
+PCI\VEN_5333&DEV_8901.DeviceDesc="S3 Trio64V2-DX/GX (775/785)"
+Diamond&DEV_88B1.DeviceDesc="Diamond Stealth 64 Video VRAM PCI (S3 928)"
+DiamondStealth3D2000="Diamond Stealth 3D 2000 (S3 ViRGE 325)"
+DiamondStealth3D3000="Diamond Stealth 3D 3000 (S3 ViRGE-VX 988)"
+DiamondStealth3D2000Pro="Diamond Stealth 3D 2000 Pro (S3 ViRGE-DX 375)"
+WG6000="DFI WG-6000VL (WD)"
+Phantom64="Genoa Phantom 64 (S3 765)"
+Term64="Hercules Terminator 64 (S3 765)"
+Vision330="Number Nine 9FX Vision 330 (S3 765)"
+Motion331="Number Nine 9FX Motion 331 (S3 765)" 
+Reality332="Number Nine 9FX Reality 332 (S3 ViRGE 325)"
+Reality772="Number Nine 9FX Reality 772 (S3 ViRGE-VX 988)"
+FVideo3D="Orchid Farenheit Video 3D (S3)"
+STBPowerGraph64="STB Powergraph 64 (S3 765)"
+STBPowerGraph3D="STB Powergraph 3D (S3 ViRGE 325)"
+STBVelocity3D="STB Velocity 3D (S3 ViRGE-VX 988)"
+PCI\VEN_5333&DEV_8A01&SUBSYS_171710B4="STB Nitro 3D (S3 ViRGE-DX/GX 375/385)"
+PCI\VEN_5333&DEV_8C01&SUBSYS_00011179="S3 ViRGE-MX (260)"
+Miro&DEV_5631.DeviceDesc="miroMedia 3D (S3 ViRGE 325)"

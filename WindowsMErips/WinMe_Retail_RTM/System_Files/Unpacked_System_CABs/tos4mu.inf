@@ -1,0 +1,84 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature=$CHICAGO$
+Class=Net
+Provider="Microsoft"
+DriverVer=06/08/2000
+[DestinationDirs]
+DefaultDestDir=11
+TOS7009_CopyFiles=11
+[Manufacturer]
+"Toshiba"=TOS_Devices
+[TOS_Devices]
+[TOS7009_Install]
+DeviceID=*TOS7009
+CopyFiles=TOS7009_CopyFiles
+AddReg=TOS7009_AddReg
+MaxInstance=1
+[TOS7009_CopyFiles]
+tos4mu.sys
+[TOS7009_AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DriverDesc,0,%TOS7009_DESC%
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,MajorNdisVersion,1,04
+HKR,NDIS,MinorNdisVersion,1,00
+HKR,Ndi\Interfaces,DefUpper,0,"ndisirda"
+HKR,Ndi\Interfaces,UpperRange,0,"ndisirda"
+HKR,Ndi,DeviceID,,"*TOS7009"
+HKR,Ndi,CardType,0,FORCEENUM
+HKR,Ndi,NetType,,1
+HKR,Ndi,AdapterType,,"IrDA Infrared Miniport"
+HKR,Ndi\params\IR_CHANNEL,ParamDesc,,"IR Channel"
+HKR,Ndi\params\IR_CHANNEL,flag,1,20,00,00,00
+HKR,Ndi\params\IR_CHANNEL,default,,1
+HKR,Ndi\params\IR_CHANNEL,type,,enum
+HKR,Ndi\params\IR_CHANNEL\enum,1,,"A Channel"
+HKR,Ndi\params\IR_CHANNEL\enum,2,,"B Channel"
+HKR,NDI\params\Tx_WINDOW_SIZE,ParamDesc,,"Tx Window Size"
+HKR,NDI\params\Tx_WINDOW_SIZE,flag,1,20,00,00,00
+HKR,NDI\params\Tx_WINDOW_SIZE,default,,5
+HKR,NDI\params\Tx_WINDOW_SIZE,type,,enum
+HKR,Ndi\params\Tx_WINDOW_SIZE\enum,1,,"1"
+HKR,Ndi\params\Tx_WINDOW_SIZE\enum,2,,"2"
+HKR,Ndi\params\Tx_WINDOW_SIZE\enum,3,,"3"
+HKR,Ndi\params\Tx_WINDOW_SIZE\enum,4,,"4"
+HKR,Ndi\params\Tx_WINDOW_SIZE\enum,5,,"5"
+HKR,Ndi\params\Tx_WINDOW_SIZE\enum,6,,"6"
+HKR,Ndi\params\Tx_WINDOW_SIZE\enum,7,,"7"
+HKR,NDI\params\Rx_WINDOW_SIZE,ParamDesc,,"Rx Window Size"
+HKR,NDI\params\Rx_WINDOW_SIZE,flag,1,20,00,00,00
+HKR,NDI\params\Rx_WINDOW_SIZE,default,,7
+HKR,NDI\params\Rx_WINDOW_SIZE,type,,enum
+HKR,Ndi\params\Rx_WINDOW_SIZE\enum,1,,"1"
+HKR,Ndi\params\Rx_WINDOW_SIZE\enum,2,,"2"
+HKR,Ndi\params\Rx_WINDOW_SIZE\enum,3,,"3"
+HKR,Ndi\params\Rx_WINDOW_SIZE\enum,4,,"4"
+HKR,Ndi\params\Rx_WINDOW_SIZE\enum,5,,"5"
+HKR,Ndi\params\Rx_WINDOW_SIZE\enum,6,,"6"
+HKR,Ndi\params\Rx_WINDOW_SIZE\enum,7,,"7"
+HKR,NDI\params\TURNAROUNDTIME,ParamDesc,,"TurnAroundTime(usec)"
+HKR,NDI\params\TURNAROUNDTIME,flag,1,20,00,00,00
+HKR,NDI\params\TURNAROUNDTIME,default,,1000
+HKR,NDI\params\TURNAROUNDTIME,type,,enum
+HKR,Ndi\params\TURNAROUNDTIME\enum,    0,,"    0"
+HKR,Ndi\params\TURNAROUNDTIME\enum,   10,,"   10"
+HKR,Ndi\params\TURNAROUNDTIME\enum,   50,,"   50"
+HKR,Ndi\params\TURNAROUNDTIME\enum,  100,,"  100"
+HKR,Ndi\params\TURNAROUNDTIME\enum,  500,,"  500"
+HKR,Ndi\params\TURNAROUNDTIME\enum, 1000,," 1000"
+HKR,Ndi\params\TURNAROUNDTIME\enum, 5000,," 5000"
+HKR,Ndi\params\TURNAROUNDTIME\enum,10000,,"10000"
+HKR,Ndi,NdiInstaller,,"ir_ndi.dll,IRWDM_NdiProc"
+HKR,Ndi\Compatibility,RequireAll,,"IRDA"
+HKR,Ndi\Install,,0,TOS7009_Install		
+HKR,Ndi,HelpText,0,%TOS7009_HELP%
+HKR,,DeviceVxDs,0,tos4mu.sys
+HKR,Ndi,DeviceID,,*TOS7009
+HKR,,AdapterName,0,*TOS7009
+HKR,NDIS,LogDriverName,0,*TOS7009
+[Strings]
+TOS7009_DESC="Toshiba FIR Port Type-U"
+TOS7009_HELP="This NDIS miniport driver installs as a network adapter and binds to the Fast IR protocol."
+UpperInterface="ndis3,ndis4"
+V_CLASSNAME="Network adapters"

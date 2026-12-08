@@ -1,0 +1,81 @@
+[Version]
+Signature="$CHICAGO$"
+Class=Net
+ClassGUID={4d36e972-e325-11ce-bfc1-08002be10318}
+Provider=%V_MS%
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+DriverVer=06/08/2000
+[Manufacturer]
+%V_FORE%=FORE
+%V_IDT%=IDT
+[FORE]
+%PCI\VEN_1127&DEV_0300.DeviceDesc% = PCA200E.ndi, PCI\VEN_1127&DEV_0300 
+[IDT]
+%PCI\VEN_111D&DEV_0001.DeviceDesc% = IDT77211.ndi,PCI\VEN_111D&DEV_0001 
+[ControlFlags]
+ExcludeFromSelect=PCI\VEN_1127&DEV_0300,PCI\VEN_111D&DEV_0001
+[PCA200E.ndi]
+AddReg=PCA200E.ndi.reg
+DriverVer=06/08/2000
+[IDT77211.ndi]
+ AddReg = IDT77211.reg
+DriverVer=06/08/2000
+[PCA200E.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_1127&DEV_0300"
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,PCA200E.SYS
+HKR,Ndi,HelpText,,%PCA200E.HelpText%
+HKR,Ndi\Install,ndis3,,"PCA200E.Install"
+HKR,NDIS,LogDriverName,,"FORE"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Interfaces,DefUpper,,"ndisatm"
+HKR,Ndi\Interfaces,UpperRange,,"ndisatm"
+HKR,Ndi\Compatibility,RequireAll,,"ATMUNI"
+HKR,Ndi\params\Sonet,ParamDesc,,"OC3 Framing"
+HKR,Ndi\params\Sonet,default,,1
+HKR,Ndi\params\Sonet,type,,enum
+HKR,Ndi\params\Sonet\enum,"0",,"SDH"
+HKR,Ndi\params\Sonet\enum,"1",,"SONET"
+HKR,Ndi\params\Unassigned,ParamDesc,,"Empty Cell Insertion"
+HKR,Ndi\params\Unassigned,default,,1
+HKR,Ndi\params\Unassigned,type,,enum
+HKR,Ndi\params\Unassigned\enum,"0",,"Idle"
+HKR,Ndi\params\Unassigned\enum,"1",,"Unassigned"
+[IDT77211.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_111D&DEV_0001"
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,ForeLE.SYS
+HKR,Ndi,HelpText,,%IDT77211.HelpText%
+HKR,Ndi\Install,ndis3,,"IDT77211.Install"
+HKR,NDIS,LogDriverName,,"IDT77211"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Interfaces,DefUpper,,"ndisatm"
+HKR,Ndi\Interfaces,UpperRange,,"ndisatm"
+HKR,Ndi\Compatibility,RequireAll,,"ATMUNI"
+[PCA200E.Install]
+CopyFiles=PCA200E.CopyFiles
+[IDT77211.Install]
+CopyFiles=IDT77211.CopyFiles
+[PCA200E.CopyFiles]
+PCA200E.SYS
+PCA200E.BIN
+[IDT77211.CopyFiles]
+ForeLE.SYS
+[DestinationDirs]
+DefaultDestDir       =11 
+PCA200E.CopyFiles    =11
+IDT77211.CopyFiles   =11
+[Strings]
+V_MS="Microsoft"
+V_FORE="FORE Systems, Inc."
+V_IDT="IDT"
+PCI\VEN_1127&DEV_0300.DeviceDesc="ForeRunner PCA-200EPC ATM Adapter"
+PCI\VEN_111D&DEV_0001.DeviceDesc="IDT77211 Based PCI ATM Adapter"
+PCA200E.HelpText="ForeRunner PCA-200EPC ATM Adapter driver."
+IDT77211.HelpText="IDT77211 Based PCI ATM Adapter driver."

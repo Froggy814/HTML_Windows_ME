@@ -1,0 +1,381 @@
+[version]
+layoutfile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=Net
+provider=%V_IBM%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_IBM%=IBM
+%V_TOSHIBA%=TOSHIBA
+%V_AST%=AST
+%V_PUREDATA%=PUREDATA
+%V_TC%=TC
+%V_3COM%=3COM
+%V_KINGSTON%=KINGSTON
+%V_DEC%=DEC
+[IBM]
+%*pnp80cc.DeviceDesc%=*pnp80cc.ndi, *pnp80cc    
+%*IBM0001.DeviceDesc%=*IBM0001.ndi, *IBM0001 
+%*IBM1070.DeviceDesc%=*IBM1070.ndi, *IBM1070 
+%*IBM1080.DeviceDesc%=*IBM1080.ndi, *IBM1080 
+%pcmcia.DeviceDesc%=pcmcia.ndi,   PCMCIA\IBM-TOKEN_RING-EFA1  
+%pcmcia2.DeviceDesc%=pcmciatc.ndi,PCMCIA\IBM-TOKEN_RING-013F  
+%pcmcia3.DeviceDesc%=pcmciara.ndi,PCMCIA\IBM-TOKEN_RING-F8CF  
+[TOSHIBA]
+%pcmcia.toshiba%=pcmcia.ndi, PCMCIA\IBM-TOKEN_RING-EFA1         
+[AST]
+%pcmcia.ast%=pcmcia.ndi, PCMCIA\IBM-TOKEN_RING-EFA1             
+[PUREDATA]
+%pcmcia.puredata%=pcmcia.ndi, PCMCIA\IBM-TOKEN_RING-EFA1        
+[TC]
+%pcmcia.tc%=pcmciatc.ndi, PCMCIA\IBM-TOKEN_RING-013F            
+[3COM]
+%pcmcia.3com%=pcmciatc.ndi, PCMCIA\IBM-TOKEN_RING-013F          
+[KINGSTON]
+%pcmcia.Kingston%=pcmciatc.ndi, PCMCIA\IBM-TOKEN_RING-013F          
+[DEC]
+%pcmcia.dec%=pcmciatc.ndi, PCMCIA\IBM-TOKEN_RING-013F          
+[*PNP80CC.ndi]
+AddReg=*PNP80CC.ndi.deviceid,ndi.common,ndi.interfaces.fullsize,ndi.install.fullsize,ndi.parms.common,ndi.parms.ndis2.only,ndi.parms.fastpath,ndi.parms.iobaseaddress,ndi.parms.ram
+[*PNP80CC.ndi.deviceid]
+HKR,Ndi,DeviceID,,"*PNP80CC"
+HKR,,CardId,,"00000256"             
+HKR,,AdapterBusType,,"1"            
+[*IBM0001.ndi]
+AddReg=*IBM0001.ndi.deviceid,ndi.common,ndi.interfaces.fullsize,ndi.install.fullsize,ndi.parms.common,ndi.parms.ndis2.only,ndi.parms.fastpath,ndi.parms.iobaseaddress
+[*IBM0001.ndi.deviceid]
+HKR,NDI,DeviceID,,"*IBM0001"
+HKR,,CardId,,"609026049"             
+HKR,,AdapterBusType,,"1"            
+[*IBM1070.ndi]
+AddReg=*IBM1070.ndi.deviceid,ndi.common,ndi.interfaces.fullsize,ndi.install.fullsize,ndi.parms.common,ndi.parms.ndis2.only,ndi.parms.shallow,ndi.parms.fastpath,ndi.parms.fullduplex
+[*IBM1070.ndi.deviceid]
+HKR,NDI,DeviceID,,"*IBM1070"
+HKR,,CardId,,"609030256"            
+HKR,,AdapterBusType,,"1"            
+[*IBM1080.ndi]
+AddReg=*IBM1080.ndi.deviceid,ndi.common,ndi.interfaces.fullsize,ndi.install.fullsize,ndi.parms.common,ndi.parms.ndis2.only,ndi.parms.shallow,ndi.parms.fastpath,ndi.parms.fullduplex
+[*IBM1080.ndi.deviceid]
+HKR,NDI,DeviceID,,"*IBM1080"
+HKR,,CardId,,"609030272"             
+HKR,,AdapterBusType,,"1"            
+[pcmcia.ndi]
+AddReg=pcmcia.ndi.deviceid,ndi.common,ndi.interfaces.cc,ndi.install.cc,ndi.parms.common,ndi.parms.cc.BaseAndAuto,ndi.parms.datarate16_4,ndi.parms.fastpath
+[pcmcia.ndi.deviceid]
+HKR,Ndi,DeviceID,,"IBM-TOKEN_RING-EFA1"
+HKR,,CardId,,"00000256"             
+HKR,,AdapterBusType,,"8"            
+HKR,NDI,CardType,,"PCMCIA"
+[pcmciatc.ndi]
+AddReg=pcmciatc.ndi.deviceid,ndi.common,ndi.interfaces.cc,ndi.install.cc,ndi.parms.common,ndi.parms.cc.BaseAndAuto,ndi.parms.datarate,ndi.parms.fastpath
+[pcmciatc.ndi.deviceid]
+HKR,Ndi,DeviceID,,"IBM-TOKEN_RING-013F"
+HKR,,CardId,,"00000259"             
+HKR,,AdapterBusType,,"8"            
+HKR,NDI,CardType,,"PCMCIA"
+[pcmciara.ndi]
+AddReg=pcmciara.ndi.deviceid,ndi.common,ndi.interfaces.cc,ndi.install.cc,ndi.parms.common,ndi.parms.cc.turbo,ndi.parms.shallow,ndi.parms.fastpath,ndi.parms.datarate,ndi.parms.fullduplex
+[pcmciara.ndi.deviceid]
+HKR,Ndi,DeviceID,,"IBM-TOKEN_RING-F8CF"
+HKR,,CardId,,"00000260"             
+HKR,,AdapterBusType,,"8"            
+HKR,NDI,CardType,,"PCMCIA"
+[ndi.common]
+HKR,,DevLoader,,*ndis               
+HKR,,DeviceVxDs,,IBMTOK.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"   
+HKR,NDIS,LogDriverName,,"IBMTOK"    
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,,PlatformType,,"200"            
+HKR,,MediaType,,"2"                 
+[ndi.interfaces.fullsize]
+HKR,NDI\Interfaces,DefUpper,,"ndis2,ndis3"
+HKR,NDI\Interfaces,UpperRange,,"ndis2,ndis3"
+HKR,NDI\Interfaces,DefLower,,"tokenring"
+HKR,NDI\Interfaces,LowerRange,,"tokenring"
+HKR,NDIS\NDIS2,DriverName,,"IBMTOK$"  
+HKR,NDIS\NDIS2,FileName,,"IBMTOK.DOS" 
+[ndi.interfaces.cc]
+HKR,NDI\Interfaces,DefUpper,,"ndis3"
+HKR,NDI\Interfaces,DefLower,,"TOKENRING"
+HKR,NDI\Interfaces,UpperRange,,"ndis3"
+HKR,NDI\Interfaces,LowerRange,,"TOKENRING"
+HKR,NDI,CardType,,"PCMCIA"
+[ndi.install.fullsize]
+HKR,NDI\Install,ndis3,,"NDIS4.Copyfiles"
+HKR,NDI\Install,ndis2,,"NDIS2.Copyfiles"
+[ndi.install.cc]
+HKR,NDI\Install,ndis3,,"NDIS4.Copyfiles"
+[ndi.parms.common]
+HKR,NDI\params\NetAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetAddress,type,,edit
+HKR,NDI\params\NetAddress,LimitText,,13
+HKR,NDI\params\NetAddress,UpperCase,,1
+HKR,NDI\params\NetAddress,default,,""
+HKR,NDI\params\NetAddress,optional,,1
+HKR,NDI\params\NetAddress,flag,1,30,00,00,00          
+HKR,NDI\params\MaxTransmits,ParamDesc,,"Maximum Transmits"
+HKR,NDI\params\MaxTransmits,type,,int
+HKR,NDI\params\MaxTransmits,min,,1
+HKR,NDI\params\MaxTransmits,max,,512
+HKR,NDI\params\MaxTransmits,step,,1
+HKR,NDI\params\MaxTransmits,default,,31
+HKR,NDI\params\MaxTransmits,flag,1,20,00,00,00        
+HKR,NDI\params\MaxTxFrameSize,ParamDesc,,"Max Transmit Frame Size"
+HKR,NDI\params\MaxTxFrameSize,type,,int
+HKR,NDI\params\MaxTxFrameSize,min,,256
+HKR,NDI\params\MaxTxFrameSize,max,,17944
+HKR,NDI\params\MaxTxFrameSize,step,,8
+HKR,NDI\params\MaxTxFrameSize,default,,4096
+HKR,NDI\params\MaxTxFrameSize,flag,1,20,00,00,00      
+HKR,NDI\params\MinRcvBuffs,ParamDesc,,"Min Adapt Receive Buffers"
+HKR,NDI\params\MinRcvBuffs,type,,int
+HKR,NDI\params\MinRcvBuffs,min,,20
+HKR,NDI\params\MinRcvBuffs,max,,512
+HKR,NDI\params\MinRcvBuffs,step,,1
+HKR,NDI\params\MinRcvBuffs,default,,80
+HKR,NDI\params\MinRcvBuffs,flag,1,20,00,00,00         
+HKR,NDI\params\RcvBuffSize,ParamDesc,,"Receive Buffer Size"
+HKR,NDI\params\RcvBuffSize,type,,int
+HKR,NDI\params\RcvBuffSize,min,,270
+HKR,NDI\params\RcvBuffSize,max,,18000
+HKR,NDI\params\RcvBuffSize,step,,1
+HKR,NDI\params\RcvBuffSize,default,,2048
+HKR,NDI\params\RcvBuffSize,flag,1,20,00,00,00         
+[ndi.parms.ndis2.only]
+[ndi.parms.ram]
+HKR,NDI\params\Ram,ParamDesc,,"Shared RAM Base Address"
+HKR,NDI\params\Ram,type,,edit
+HKR,Ndi\params\Ram,default,,"D800"
+HKR,NDI\params\Ram,LimitText,,4
+HKR,NDI\params\Ram,UpperCase,,1
+HKR,NDI\params\Ram,flag,1,30,00,00,00                 
+HKR,Ndi\params\Ram,optional,,1
+[ndi.parms.iobaseaddress]
+HKR,Ndi\params\IoBaseAddress,ParamDesc,,"Base I/O Port"
+HKR,Ndi\params\IoBaseAddress,default,,2592
+HKR,NDI\params\IoBaseAddress,optional,,1
+HKR,Ndi\params\IoBaseAddress,type,,enum
+HKR,Ndi\params\IoBaseAddress\enum,2592,,"Primary (A20-A23)"
+HKR,Ndi\params\IoBaseAddress\enum,2596,,"Alternate (A24-A27)"
+HKR,NDI\params\IoBaseAddress,flag,1,20,00,00,00       
+[ndi.parms.fastpath]
+HKR,NDI\params\FastPath,ParamDesc,,"FastPath Transmit Only"
+HKR,NDI\params\FastPath,type,,enum
+HKR,NDI\params\FastPath\enum,"NO",,"NO"
+HKR,NDI\params\FastPath\enum,"YES",,"YES"
+HKR,NDI\params\FastPath,default,,"YES"
+HKR,NDI\params\FastPath,flag,1,20,00,00,00            
+[ndi.parms.shallow]
+HKR,NDI\params\ShallowMode,ParamDesc,,"FastPath Receive/Transmit"
+HKR,NDI\params\ShallowMode,type,,enum
+HKR,NDI\params\ShallowMode\enum,"NO",,"NO"
+HKR,NDI\params\ShallowMode\enum,"YES",,"YES"
+HKR,NDI\params\ShallowMode,default,,"YES"
+HKR,NDI\params\ShallowMode,flag,1,30,00,00,00         
+[ndi.parms.fullduplex]
+HKR,NDI\params\FullDuplex,ParamDesc,,"Full Duplex Enabled"
+HKR,NDI\params\FullDuplex,type,,enum
+HKR,NDI\params\FullDuplex\enum,"YES",,"YES"
+HKR,NDI\params\FullDuplex\enum,"NO",,"NO"
+HKR,NDI\params\FullDuplex,default,,"YES"
+HKR,NDI\params\FullDuplex,flag,1,30,00,00,00          
+[ndi.parms.datarate]
+HKR,NDI\params\DataRate,ParamDesc,,"Network Data Rate"
+HKR,NDI\params\DataRate,type,,enum
+HKR,NDI\params\DataRate\enum,"AUTO",,"AUTO"
+HKR,NDI\params\DataRate\enum,"M16",,"M16"
+HKR,NDI\params\DataRate\enum,"M4",,"M4"
+HKR,NDI\params\DataRate,default,,"AUTO"
+HKR,NDI\params\DataRate,optional,,1
+HKR,NDI\params\DataRate,flag,1,20,00,00,00            
+[ndi.parms.datarate16_4]
+HKR,NDI\params\DataRate,ParamDesc,,"Network Data Rate"
+HKR,NDI\params\DataRate,type,,enum
+HKR,NDI\params\DataRate\enum,"M16",,"M16"
+HKR,NDI\params\DataRate\enum,"M4",,"M4"
+HKR,NDI\params\DataRate,default,,"M16"
+HKR,NDI\params\DataRate,flag,1,20,00,00,00            
+[ndi.parms.cc.BaseAndAuto]
+HKR,,IoBaseAddress,1,02,00,00,00
+HKR,,Mmio,1,01,00,00,00
+HKR,,Ram,1,01,00,00,00
+HKR,,AdapterType,,1
+HKR,,EnhancedMode,,"No"
+HKR,,InterruptNumber,1,04,00,00,00
+HKR,Override,0000,1,\
+00,04,00,00, \      
+00,00,00,00, \      
+24,00,00,00, \      
+02,00,00,00, \      
+01,00, \            
+0C,00, \            
+00,00, \            
+00,00, \            
+00,00, \            
+00, \               
+00, \               
+FC,FF, \            
+04,00, \            
+20,0A, \            
+27,0A, \            
+00,00, \            
+00, \               
+00, \               
+00,00,00,00, \      
+14,00,00,00, \      
+04,00,00,00, \      
+00,00, \            
+00,00, \            
+FF,FF, \            
+00,00, \            
+20,00,00,00, \      
+34,00,00,00, \      
+01,00,00,00, \      
+01,00, \            
+14,00, \            
+00,00,00,00, \      
+00,00,00,00, \      
+00,00, \            
+00,00, \            
+00,E0,FF,FF, \      
+00,20,00,00, \      
+00,00,00,00, \      
+FF,FF,FF,FF, \      
+00,00, \            
+00,00, \            
+08,00,00,00, \      
+00,20,0C,00, \      
+34,00,00,00, \      
+01,00,00,00, \      
+01,00, \            
+14,00, \            
+00,00,00,00, \      
+00,00,00,00, \      
+00,00, \            
+00,00, \            
+00,C0,FF,FF, \      
+00,40,00,00, \      
+00,00,00,00, \      
+FF,FF,FF,FF, \      
+00,00, \            
+00,00, \            
+08,00,00,00, \      
+00,00,0D,00, \      
+19,00,00,00, \      
+7C,89,00,00, \      
+00,00, \            
+02,00, \            
+32, \               
+32, \               
+32, \               
+02, \               
+00,08,00,00, \      
+00, \               
+00, \               
+00, \               
+21, \               
+0B, \               
+00,00,00,00         
+[ndi.parms.cc.turbo]
+HKR,,IoBaseAddress,1,02,00,00,00
+HKR,,Mmio,1,01,00,00,00
+HKR,,AdapterType,,1
+HKR,,EnhancedMode,,"Yes"
+HKR,,InterruptNumber,1,04,00,00,00
+HKR,Override,0000,1,\
+00,04,00,00, \      
+00,00,00,00, \      
+24,00,00,00, \      
+02,00,00,00, \      
+01,00, \            
+0C,00, \            
+00,00, \            
+00,00, \            
+00,00, \            
+00, \               
+00, \               
+FC,FF, \            
+04,00, \            
+00,03, \            
+FF,FF, \            
+00,00, \            
+00, \               
+00, \               
+00,00,00,00, \      
+14,00,00,00, \      
+04,00,00,00, \      
+00,00, \            
+00,00, \            
+FF,FF, \            
+00,00, \            
+20,00,00,00, \      
+34,00,00,00, \      
+01,00,00,00, \      
+01,00, \            
+14,00, \            
+00,00,00,00, \      
+00,00,00,00, \      
+00,00, \            
+00,00, \            
+00,E0,FF,FF, \      
+00,20,00,00, \      
+00,00,00,00, \      
+FF,FF,FF,FF, \      
+00,00, \            
+00,00, \            
+08,00,00,00, \      
+00,00,0D,00, \      
+19,00,00,00, \      
+7C,89,00,00, \      
+00,00, \            
+02,00, \            
+32, \               
+32, \               
+32, \               
+02, \               
+00,08,00,00, \      
+00, \               
+00, \               
+00, \               
+21, \               
+0B, \               
+00,00,00,00         
+[NDIS4.Copyfiles]
+CopyFiles=NDIS4.Driver.File
+[NDIS4.Driver.File]
+ibmtok.sys                       
+[NDIS2.Copyfiles]
+CopyFiles=NDIS2.Files
+[NDIS2.Files]
+ibmtok.dos                       
+LT2.msg                          
+[DestinationDirs]
+DefaultDestDir              =11  
+NDIS4.Driver.File           =11  
+NDIS2.Files                 =26  
+[strings]
+V_MS="Microsoft"
+V_IBM="IBM"
+V_TOSHIBA="Toshiba"
+V_AST="AST"
+V_PUREDATA="Pure Data"
+V_TC="Thomas-Conrad"
+V_3COM="3Com"
+V_KINGSTON="Kingston"
+V_DEC="Digital Equipment"
+*pnp80cc.DeviceDesc="IBM 16/4 Token Ring ISA Adapter"
+*IBM0001.DeviceDesc="IBM Auto 16/4 Token Ring ISA Adapter"
+*IBM1070.DeviceDesc="IBM Auto Wake Token Ring ISA Adapter"
+*IBM1080.DeviceDesc="IBM Turbo 16/4 Token Ring ISA Adapter"
+pcmcia.DeviceDesc="IBM 16/4 Token Ring PC Card"
+pcmcia2.DeviceDesc="IBM Auto 16/4 Token Ring PC Card"
+pcmcia3.DeviceDesc="IBM Turbo Token Ring PC Card"
+pcmcia.toshiba="Toshiba Noteworthy PCMCIA Token Ring Card"
+pcmcia.ast="AST Token Ring Credit Card Adapter"
+pcmcia.puredata="Pure Data Token Ring Credit Card Adapter"
+pcmcia.tc="Thomas-Conrad TC-Card PCMCIA Adapter"
+pcmcia.3com="3Com TokenLink III 16/4 (3C689) PCMCIA Adapter"
+pcmcia.Kingston="Kingston Token Ring 16/4 PCMCIA Adapter (KTR-PCM16/4)"
+pcmcia.dec="DEC Token Ring Auto 16/4 PCMCIA Adapter II"

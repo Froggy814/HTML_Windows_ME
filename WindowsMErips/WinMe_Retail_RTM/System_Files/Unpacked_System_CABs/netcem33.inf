@@ -1,0 +1,69 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature="$CHICAGO$"
+Class=Net
+Provider=%PMfg%
+DriverVer=06/08/2000
+[Manufacturer]
+%Mfg%=Models
+[Strings]
+PMfg	= "Xircom"
+Mfg	= "Xircom"
+Model1	= "Network of Xircom CreditCard Ethernet+Modem 33.6"
+[Models]
+%Model1%=Mfg33.ndi,MF\XIRCOMCEM33_DEV1
+[Mfg33.ndi]
+AddReg=ADDREG_Net33.ndi.reg,Net33.ndi.reg,ADDREG_Mfg33.ndi.reg
+DriverVer=06/08/2000
+[ADDREG_Net33.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,CEM33XPS.SYS
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,CEM33XPS
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi,CardType,,"PCMCIA"
+HKR,Ndi\Params\CableType,ParamDesc,,"CableType"
+HKR,Ndi\Params\CableType,default,,0
+HKR,Ndi\Params\CableType,type,,enum
+HKR,Ndi\Params\CableType\enum,0,,"AutoDetect"
+HKR,Ndi\Params\CableType\enum,1,,"Twisted Pair"
+HKR,Ndi\Params\CableType\enum,2,,"BNC/Coaxial"
+HKR,NDI\Params\CableType,flag,1,20,00,00,00
+HKR,Ndi\Params\EarlyTransmit,ParamDesc,,"Early Transmit"
+HKR,Ndi\Params\EarlyTransmit,default,,0
+HKR,Ndi\Params\EarlyTransmit,type,,enum
+HKR,Ndi\Params\EarlyTransmit\enum,0,,"Disable"
+HKR,Ndi\Params\EarlyTransmit\enum,1,,"Enable"
+HKR,NDI\Params\EarlyTransmit,flag,1,20,00,00,00
+HKR,Ndi\Params\FullDuplex,ParamDesc,,"Full Duplex"
+HKR,Ndi\Params\FullDuplex,default,,0
+HKR,Ndi\Params\FullDuplex,type,,enum
+HKR,Ndi\Params\FullDuplex\enum,0,,"Disable"
+HKR,Ndi\Params\FullDuplex\enum,1,,"Enable"
+HKR,NDI\Params\FullDuplex,flag,1,20,00,00,00
+HKR,Ndi\Params\LinkIntegrity,ParamDesc,,"LinkIntegrity"
+HKR,Ndi\Params\LinkIntegrity,default,,1
+HKR,Ndi\Params\LinkIntegrity,type,,enum
+HKR,Ndi\Params\LinkIntegrity\enum,0,,"Disable"
+HKR,Ndi\Params\LinkIntegrity\enum,1,,"Enable"
+HKR,NDI\Params\LinkIntegrity,flag,1,20,00,00,00
+HKR,Ndi\Params\Mode,ParamDesc,,"Mode"
+HKR,Ndi\Params\Mode,default,,0
+HKR,Ndi\Params\Mode,type,,enum
+HKR,Ndi\Params\Mode\enum,0,,"I/O"
+HKR,Ndi\Params\Mode\enum,1,,"Memory Mapped"
+HKR,NDI\Params\Mode,flag,1,20,00,00,00
+HKR,,PlatformType,,1
+[Net33.ndi.reg]
+HKR,Ndi,DeviceID,,"MF\XIRCOMCEM33_DEV1"
+[ADDREG_Mfg33.ndi.reg]
+HKR,,InterruptNumber,1,04,00,00,00
+HKR,,IoBaseAddress,1,02,00,00,00
+HKR,,MemoryBaseAddress,1,01,00,00,00
+[DestinationDirs]
+DefaultDestDir              =11 

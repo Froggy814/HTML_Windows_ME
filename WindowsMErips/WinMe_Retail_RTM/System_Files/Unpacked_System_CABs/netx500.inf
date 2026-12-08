@@ -1,0 +1,358 @@
+[version]
+signature  = "$Windows NT$"
+Class		= Net
+ClassGUID	= {4d36e972-e325-11ce-bfc1-08002be10318}
+provider	= %MSFT%
+LayoutFile	= layout.inf, layout1.inf, layout2.inf
+DriverVer=06/08/2000, 6.15
+[Manufacturer]
+%V_AIRONET%  = AIRONET
+[ControlFlags]
+ExcludeFromSelect =	PCMCIA\AIRONET-PC2500-5313,	\
+					PCMCIA\AIRONET-PC3100-25CA, \	
+					PCMCIA\AIRONET-PC3500-D29B,	\
+					PCMCIA\AIRONET-PC3500-1492, \
+					PCMCIA\AIRONET-PC4500-13ED,	\
+					PCMCIA\AIRONET-PC4500-D4C4,	\
+					PCMCIA\AIRONET-PC4800-D913, \
+                    ISAPNP\AWL2500,				\
+                    ISAPNP\AWL3100,				\
+                    ISAPNP\AWL3101,				\
+                    ISAPNP\AWL3500,				\
+		    ISAPNP\AWL4500,				\
+                    ISAPNP\AWL4800
+		    PCMCIA\CISCO_SYSTEMS-340_SERIES_WIRELESS_LAN_ADAPTER-5FE9 						
+[AIRONET]
+%PC2500.DevDesc%		= PC2500.ndi,		PCMCIA\AIRONET-PC2500-5313
+%ISA2500.DevDesc%		= ISA2500.ndi,		*AWL2500
+%ISA2500pnp.DevDesc%	= ISA2500pnp.ndi,	ISAPNP\AWL2500
+%PC3100.DevDesc%		= PC3100.ndi,		PCMCIA\AIRONET-PC3100-25CA
+%ISA3100.DevDesc%		= ISA3100.ndi,		*AWL3100
+%ISA3100pnp.DevDesc%	= ISA3100pnp.ndi,	ISAPNP\AWL3100
+%ISA3100.DevDesc%		= ISA3100.ndi,		*AWL3101
+%ISA3100pnp.DevDesc%	= ISA3100pnp.ndi,	ISAPNP\AWL3101 
+%PC3500.DevDesc%		= PC3500.ndi,		PCMCIA\AIRONET-PC3500-D29B
+%PC3500.DevDesc%		= PC3500.ndi,		PCMCIA\AIRONET-PC3500-1492
+%ISA3500.DevDesc%		= ISA3500.ndi,		*AWL3500	
+%ISA3500pnp.DevDesc%	= ISA3500pnp.ndi,	ISAPNP\AWL3500
+%PC4500.DevDesc%		= PC4500.ndi,		PCMCIA\AIRONET-PC4500-13ED
+%PC4500.DevDesc%		= PC4500.ndi,		PCMCIA\AIRONET-PC4500-D4C4
+%ISA4500.DevDesc%		= ISA4500.ndi,		*AWL4500
+%ISA4500pnp.DevDesc%	= ISA4500pnp.ndi,	ISAPNP\AWL4500
+%PC4800.DevDesc%		= PC4800.ndi,		PCMCIA\AIRONET-PC4800-D913
+%ISA4800.DevDesc%		= ISA4800.ndi,		*AWL4800
+%ISA4800pnp.DevDesc%	= ISA4800pnp.ndi,	ISAPNP\AWL4800
+%PC340.DevDesc%			= PC4800.ndi,		PCMCIA\CISCO_SYSTEMS-340_SERIES_WIRELESS_LAN_ADAPTER-5FE9 						
+[PC2500.ndi.NT]
+AddReg          =	NDI5, COMMON,TMA, PC2500, BUS8
+Characteristics =	0x84
+BusType         =	8
+CopyFiles       =	CopyFiles_NT, CopyFiles_Millennium
+DriverVer=06/08/2000
+[PC2500.ndi.NT.Services]
+AddService		=	PCX500, 2, PCX500.Service, common.AddEventLog
+[PCI2500.ndi.NT]
+AddReg          =	NDI5, COMMON, TMA, PC2500, BUS5
+Characteristics =	0x84
+BusType         =	5
+CopyFiles       =	CopyFiles_NT, CopyFiles_Millennium
+[PCI2500.ndi.NT.Services]
+AddService		=	PCX500, 2, PCX500.Service, common.AddEventLog
+[ISA2500.ndi.NT]
+AddReg          =	NDI5, COMMON, TMA, PC2500, BUS1
+Characteristics =	0x84
+BusType         =	1
+CopyFiles       =	CopyFiles_NT, CopyFiles_Millennium
+LogConfig		=	ISA.LogConfig
+DriverVer=06/08/2000
+[ISA2500.ndi.NT.Services]
+AddService		=	PCX500, 2, PCX500.Service, common.AddEventLog
+[ISA2500pnp.ndi.NT]
+AddReg          = NDI5, COMMON, TMA, PC2500, BUS15
+Characteristics = 0x84
+BusType         = 15
+CopyFiles       = CopyFiles
+DriverVer=06/08/2000
+[ISA2500pnp.ndi.NT.Services]
+AddService      = PCX500, 2, PCX500.Service, common.AddEventLog
+[PC3100.ndi.NT]
+AddReg          =	NDI5, COMMON, SSIDS, Mb1, SSID, PC3100, BUS8
+Characteristics =	0x84
+BusType         =	8
+CopyFiles       =	CopyFiles_NT, CopyFiles_Millennium
+DriverVer=06/08/2000
+[PC3100.ndi.NT.Services]
+AddService		=	PCX500, 2, PCX500.Service, common.AddEventLog
+[PCI3100.ndi.NT]
+AddReg          =	NDI5, COMMON, SSIDS, Mb1, SSID, PC3100, BUS5
+Characteristics =	0x84
+BusType         =	5
+CopyFiles       =	CopyFiles_NT, CopyFiles_Millennium
+[PCI3100.ndi.NT.Services]
+AddService		=	PCX500, 2, PCX500.Service, common.AddEventLog
+[ISA3100.ndi.NT]
+AddReg          =	NDI5, COMMON, SSIDS, Mb1, SSID, PC3100, BUS1
+Characteristics =	0x84
+BusType         =	1
+CopyFiles       =	CopyFiles_NT, CopyFiles_Millennium
+LogConfig		=	ISA.LogConfig
+DriverVer=06/08/2000
+[ISA3100.ndi.NT.Services]
+AddService		=	PCX500, 2, PCX500.Service, common.AddEventLog
+[ISA3100pnp.ndi.NT]
+AddReg          = NDI5, COMMON, SSIDS, Mb1, PC3100, BUS15
+Characteristics = 0x84
+BusType         = 15
+CopyFiles       = CopyFiles
+DriverVer=06/08/2000
+[ISA3100pnp.ndi.NT.Services]
+AddService      = PCX500, 2, PCX500.Service, common.AddEventLog
+[PC3500.ndi.NT]
+AddReg          =	NDI5, COMMON, SSIDS, Mb2, SSID, PC3500, BUS8
+Characteristics =	0x84
+BusType         =	8
+CopyFiles       =	CopyFiles_NT, CopyFiles_Millennium
+DriverVer=06/08/2000
+[PC3500.ndi.NT.Services]
+AddService		=	PCX500, 2, PCX500.Service, common.AddEventLog
+[PCI3500.ndi.NT]
+AddReg          =	NDI5, COMMON, SSIDS, Mb2, SSID, PC3500, BUS5
+Characteristics =	0x84
+BusType         =	5
+CopyFiles       =	CopyFiles_NT, CopyFiles_Millennium
+[PCI3500.ndi.NT.Services]
+AddService		=	PCX500, 2, PCX500.Service, common.AddEventLog
+[ISA3500.ndi.NT]
+AddReg          =	NDI5, COMMON, SSIDS, Mb2, SSID, PC3500, BUS1
+Characteristics =	0x84
+BusType         =	1
+CopyFiles       =	CopyFiles_NT, CopyFiles_Millennium
+LogConfig		=	ISA.LogConfig
+DriverVer=06/08/2000
+[ISA3500.ndi.NT.Services]
+AddService		=	PCX500, 2, PCX500.Service, common.AddEventLog
+[ISA3500pnp.ndi.NT]
+AddReg          = NDI5, COMMON, SSIDS, Mb2, PC3500, BUS15
+Characteristics = 0x84
+BusType         = 15
+CopyFiles       = CopyFiles
+DriverVer=06/08/2000
+[ISA3500pnp.ndi.NT.Services]
+AddService      = PCX500, 2, PCX500.Service, common.AddEventLog
+[PC4500.ndi.NT]
+AddReg          =	NDI5, COMMON, SSIDS, Mb2, SSID, PC4500, BUS8
+Characteristics =	0x84
+BusType         =	8
+CopyFiles       =	CopyFiles_NT, CopyFiles_Millennium
+DriverVer=06/08/2000
+[PC4500.ndi.NT.Services]
+AddService		=	PCX500, 2, PCX500.Service, common.AddEventLog
+[PCI4500.ndi.NT]
+AddReg          =	NDI5, COMMON, SSIDS, Mb2, SSID, PC4500, BUS5
+Characteristics =	0x84
+BusType         =	5
+CopyFiles       =	CopyFiles_NT, CopyFiles_Millennium
+[PCI4500.ndi.NT.Services]
+AddService		=	PCX500, 2, PCX500.Service, common.AddEventLog
+[ISA4500.ndi.NT]
+AddReg          =	NDI5, COMMON, SSIDS, Mb2, SSID, PC4500, BUS1
+Characteristics =	0x84
+BusType         =	1
+CopyFiles       =	CopyFiles_NT, CopyFiles_Millennium
+LogConfig		=	ISA.LogConfig
+DriverVer=06/08/2000
+[ISA4500.ndi.NT.Services]
+AddService		=	PCX500, 2, PCX500.Service, common.AddEventLog
+[ISA4500pnp.ndi.NT]
+AddReg          = NDI5, COMMON, SSIDS, Mb2, PC4500, BUS15
+Characteristics = 0x84
+BusType         = 15
+CopyFiles       = CopyFiles
+DriverVer=06/08/2000
+[ISA4500pnp.ndi.NT.Services]
+AddService      = PCX500, 2, PCX500.Service, common.AddEventLog
+[PC4800.ndi.NT]
+AddReg          =	NDI5, COMMON, SSIDS, Mb11, SSID, PC4800, BUS8
+Characteristics =	0x84
+BusType         =	8
+CopyFiles       =	CopyFiles_NT, CopyFiles_Millennium
+DriverVer=06/08/2000
+[PC4800.ndi.NT.Services]
+AddService		=	PCX500, 2, PCX500.Service, common.AddEventLog
+[PCI4800.ndi.NT]
+AddReg          =	NDI5, COMMON, SSIDS, Mb11, SSID, PC4800, BUS5
+Characteristics =	0x84
+BusType         =	5
+CopyFiles       =	CopyFiles_NT, CopyFiles_Millennium
+[PCI4800.ndi.NT.Services]
+AddService		=	PCX500, 2, PCX500.Service, common.AddEventLog
+[ISA4800.ndi.NT]
+AddReg          =	NDI5, COMMON, SSIDS, Mb11, SSID, PC4800, BUS1
+Characteristics =	0x84
+BusType         =	1
+CopyFiles       =	CopyFiles_NT, CopyFiles_Millennium
+LogConfig		=	ISA.LogConfig
+DriverVer=06/08/2000
+[ISA4800.ndi.NT.Services]
+AddService		=	PCX500, 2, PCX500.Service, common.AddEventLog
+[ISA4800pnp.ndi.NT]
+AddReg          = NDI5, COMMON, SSIDS, Mb11, PC4800, BUS15
+Characteristics = 0x84
+BusType         = 1
+CopyFiles       = CopyFiles
+DriverVer=06/08/2000
+[ISA4800pnp.ndi.NT.Services]
+AddService      = PCX500, 2, PCX500.Service, common.AddEventLog
+[ISA.LogConfig]
+IRQConfig=3,4,5,6,7,8,9,10,11,12,13,14,15
+IOConfig=40@100-3FF%FFFF(3FF::)
+ConfigPriority=HARDRECONFIG
+[BUS8]
+HKR,	,								FormFactor,	,	"PCMCIA"
+[BUS5]
+HKR,	,								FormFactor,	,	"PCI"
+[BUS1]
+HKR,	,								FormFactor,	,	"ISA"
+[PC2500] 
+HKR,	,								RadioName,	,	"PC2500"
+[PC3100] 
+HKR,	,								RadioName,	,	"PC3100"
+[PC3500] 
+HKR,	,								RadioName,	,	"PC3500"
+[PC4500] 
+HKR,	,								RadioName,	,	"PC4500"
+[PC4800] 
+HKR,	,								RadioName,	,	"PC4800"
+[COMMON]
+HKR,,MediaDisconnectDamper,,10
+HKR,,NodeName,0,""
+HKR,NDI\params\NodeName,				ParamDesc,	0,	%ClientName%
+HKR,NDI\params\NodeName,				type,		0,	edit
+HKR,NDI\params\NodeName,				LimitText,	0,	16
+HKR,NDI\params\NodeName,				default,	0,	""
+HKR,,InfrastructureMode,,1
+HKR,NDI\params\InfrastructureMode,		ParamDesc,	0,	%InfraMode%
+HKR,NDI\params\InfrastructureMode,		type,		0,	enum
+HKR,NDI\params\InfrastructureMode,		default,	0,	1 
+HKR,NDI\params\InfrastructureMode\enum, 0,			0,	%No%
+HKR,NDI\params\InfrastructureMode\enum, 1,			0,	%Yes%
+HKR,,PowerSaveMode,,0
+HKR,NDI\params\PowerSaveMode,			ParamDesc,	0,	%PSP%
+HKR,NDI\params\PowerSaveMode,			type,		0,	enum
+HKR,NDI\params\PowerSaveMode,			default,	0,	0 
+HKR,NDI\params\PowerSaveMode\enum,		0,			0,	%CAM%
+HKR,NDI\params\PowerSaveMode\enum,		2,			0,	%PSP-CAM%
+HKR,NDI\params\PowerSaveMode\enum,		3,			0,	%MAXPSP%
+[SSIDS]
+HKR,,SSID1,,""
+HKR,NDI\params\SSID1,					ParamDesc,	0,	"SSID"
+HKR,NDI\params\SSID1,					type,		0,	edit
+HKR,NDI\params\SSID1,					default,	0,	""
+[Mb11]
+HKR,,SupportedRates,,0
+HKR,NDI\params\SupportedRates,			ParamDesc,	0,	%DataRates%	
+HKR,NDI\params\SupportedRates,			type,		0,	enum
+HKR,NDI\params\SupportedRates,			default,	0,	0 
+HKR,NDI\params\SupportedRates\enum,		0,			0,	%Auto%			
+HKR,NDI\params\SupportedRates\enum,		2,			0,	%1Mb%					
+HKR,NDI\params\SupportedRates\enum,		4,			0,	%2Mb%			
+HKR,NDI\params\SupportedRates\enum,		B,			0,	%5Mb%			
+HKR,NDI\params\SupportedRates\enum,		16,			0,	%11Mb%		
+HKR,NDI\params\SupportedRates,			base,		0,	16	  
+[Mb2]
+HKR,,SupportedRates,,0
+HKR,NDI\params\SupportedRates,			ParamDesc,	0,	%DataRates%	
+HKR,NDI\params\SupportedRates,			type,		0,	enum
+HKR,NDI\params\SupportedRates,			default,	0,	0 
+HKR,NDI\params\SupportedRates\enum,		0,			0,	%Auto%			
+HKR,NDI\params\SupportedRates\enum,		2,			0,	%1Mb%					
+HKR,NDI\params\SupportedRates\enum,		4,			0,	%2Mb%			
+[Mb1]
+HKR,,SupportedRates,,0
+HKR,NDI\params\SupportedRates,			ParamDesc,	0,	%DataRates%	
+HKR,NDI\params\SupportedRates,			type,		0,	enum
+HKR,NDI\params\SupportedRates,			default,	0,	2 
+HKR,NDI\params\SupportedRates\enum,		1,			0,	%500K%
+HKR,NDI\params\SupportedRates\enum,		2,			0,	%1Mb%					
+[TMA]
+HKR,,SSID1,,2	
+HKR,NDI\params\SSID1,					ParamDesc,	0,	%systemID%	
+HKR,NDI\params\SSID1,					type,		0,	dword
+HKR,NDI\params\SSID1,					min,		0,	2
+HKR,NDI\params\SSID1,					max,		0,	ffffffff
+HKR,NDI\params\SSID1,					step,		0,	2
+HKR,NDI\params\SSID1,					default,	0,	2
+HKR,NDI\params\SSID1,					base,		0,	16
+[NDI5]
+HKR, Ndi,               Service,    0, "PCX500"
+HKR, Ndi\Interfaces,    DefUpper,   0, "ndis5"
+HKR, Ndi\Interfaces,    DefLower,   0, "ethernet"
+HKR, Ndi\Interfaces,    UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces,    LowerRange, 0, "ethernet"
+HKR,,AdapterType,,1
+HKR,,PCCARDAttributeMemoryAddress,1,01,00,00,00
+HKR,,IOBaseAddress,1,02,00,00,00
+HKR,,InterruptNumber,1,04,00,00,00
+HKR,Ndi,Installer,,"CINST16.DLL, MyNdiProc"
+[PCX500.Service]
+DisplayName     = %PCX500.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\pcx500.sys
+LoadOrderGroup  = NDIS
+[common.AddEventLog]
+AddReg = common.AddEventLog.reg
+[common.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll"
+HKR, , TypesSupported,   0x00010001, 7
+[CopyFiles_NT]
+pcx500.sys,,,2
+[CopyFiles_Millennium]
+vxdx500.vxd
+CINST16.dll
+ACrd10SM.DLL
+[DestinationDirs]
+CopyFiles_NT			= 12
+CoInstaller_NT_CopyFiles = 11 
+CopyFiles_Millennium	= 11
+[PC4800.ndi.NT.CoInstallers]
+AddReg=CoInstaller_NT_AddReg
+CopyFiles=CoInstaller_NT_CopyFiles
+[CoInstaller_NT_CopyFiles]
+CInsX500.dll
+ACrd10SM.DLL
+[CoInstaller_NT_AddReg]
+HKR,,CoInstallers32,0x00010000,"CInsX500.dll,MyCoInstaller"
+[strings]
+V_AIRONET				= "Aironet"
+MSFT					= "Microsoft, Inc."
+ClientName				= "Client Name"
+InfraMode				= "Infrastructure Mode"
+No						= "No"
+Yes						= "Yes"
+PSP						= "Power Saving Mode(PSP)"
+CAM						= "CAM"
+PSP-CAM					= "PSP-CAM (FASTPSP)"
+MAXPSP					= "Max Power Save/PSP"
+DataRates				= "Data Rates"
+Auto					= "Auto"
+1Mb						= "1 Mb"			
+2Mb						= "2 Mb"
+5Mb						= "5.5 Mb"
+11Mb					= "11 Mb"
+500K					= "500 Kb"
+systemID				= "System ID(hexadecimal)"
+Disk_1_Desc			= "Aironet Wireless LAN Adapter Installation Disk"
+PCX500.Service.DispName	= "Aironet Wireless LAN Adapters Driver"
+PC2500.DevDesc			= "PC2500 DS Wireless PCMCIA LAN Adapter"
+ISA2500.DevDesc			= "PC2500 DS Wireless PNP ISA LAN Adapter"
+PC3100.DevDesc			= "PC3100 FH PCMCIA LAN Adapter"
+ISA3100.DevDesc			= "PC3100 FH Wireless PNP ISA LAN Adapter"
+PC3500.DevDesc			= "PC3500 FH PCMCIA LAN Adapter"
+ISA3500.DevDesc			= "PC3500 FH Wireless PNP ISA LAN Adapter"
+PC4500.DevDesc			= "PC4500 DS Wireless PCMCIA LAN Adapter"
+ISA4500.DevDesc			= "PC4500 DS Wireless PNP ISA LAN Adapter"
+PC4800.DevDesc			= "PC4800 DS Wireless PCMCIA LAN Adapter"
+ISA4800.DevDesc			= "PC4800 DS Wireless PNP ISA LAN Adapter"
+PC340.DevDesc			= "Cisco Systems 340 Series Wireless LAN Adapter"						

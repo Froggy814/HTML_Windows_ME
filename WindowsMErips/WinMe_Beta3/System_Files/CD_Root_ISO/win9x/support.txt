@@ -1,0 +1,52 @@
+     ----------------------------------------
+       Microsoft Windows Millennium Edition
+               README for Support
+                   March 2000           
+     ----------------------------------------
+
+     (c)Copyright Microsoft Corporation, 2000
+
+
+
+===============
+BETA NEWSGROUPS
+===============
+
+The following newsgroups offer peer-to-peer support for this 
+release:
+
+microsoft.beta.millennium.announcements
+microsoft.beta.millennium.app_compat
+microsoft.beta.millennium.app_compat.games
+microsoft.beta.millennium.autoupdate
+microsoft.beta.millennium.beta_administration
+microsoft.beta.millennium.chat.unmonitored
+microsoft.beta.millennium.desktop
+microsoft.beta.millennium.drivers
+microsoft.beta.millennium.dun
+microsoft.beta.millennium.general
+microsoft.beta.millennium.hardware
+microsoft.beta.millennium.homenet
+microsoft.beta.millennium.ics
+microsoft.beta.millennium.ie
+microsoft.beta.millennium.mediaplayer
+microsoft.beta.millennium.movie_maker
+microsoft.beta.millennium.ms_agent
+microsoft.beta.millennium.multimedia
+microsoft.beta.millennium.online_services
+microsoft.beta.millennium.os_games
+microsoft.beta.millennium.outlook_express
+microsoft.beta.millennium.pchealth.help_support_tool
+microsoft.beta.millennium.pchealth.sys_fileprotect
+microsoft.beta.millennium.pchealth.sys_restore
+microsoft.beta.millennium.performance
+microsoft.beta.millennium.pnp
+microsoft.beta.millennium.powermanagement
+microsoft.beta.millennium.printing
+microsoft.beta.millennium.realmode_removal
+microsoft.beta.millennium.scanners_cameras
+microsoft.beta.millennium.setup
+microsoft.beta.millennium.shutdown
+microsoft.beta.millennium.usb
+microsoft.beta.millennium.user_interface
+microsoft.beta.millennium.webtvforwin

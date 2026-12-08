@@ -1,0 +1,105 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=NetTrans
+ClassGUID={4d36e975-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=06/08/2000
+[Manufacturer]
+%V_MS%=MS
+[MS]
+%ATMLANE.DeviceDesc%=   ATMLANE.ndi, ATMLANE
+%ATMELAN.DeviceDesc%=   ATMELAN.ndi, ATMELAN
+[ControlFlags]
+ExcludeFromSelect=ATMELAN
+[ATMLANE.ndi]
+AddReg=ATMLANE.ndi.reg
+DeviceID=ATMLANE
+MaxInstance=4
+DriverVer=06/08/2000
+[ATMLANE.ndi.reg]
+HKR,Ndi,DeviceID,,ATMLANE
+HKR,Ndi,MaxInstance,,8
+HKR,Ndi,NetType,,1 
+HKR,NDIS,LogDriverName,,ATMLANE
+HKR,NDIS,MiniportLogDriverName,,ATMELAN
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"atmlane"
+HKR,Ndi\Interfaces,DefLower,,"ndisatm"
+HKR,Ndi\Interfaces,UpperRange,,"atmlane"
+HKR,Ndi\Interfaces,LowerRange,,"ndisatm"
+HKR,Ndi\Install,,,"ATMLANE.Install"
+HKR,Ndi\Remove,,,"ATMLANE.Remove"
+HKR,Ndi,HelpText,,%ATMLANE_HELP%
+HKR,Ndi\Compatibility,RequireAll,,"ATMELAN"
+[ATMLANE.Install]
+AddReg=ATMLANE.AddReg, ATMLANE.IMDevNode.AddReg
+CopyFiles=ATMLANE.CopyFiles
+[ATMLANE.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,atmlane.sys
+HKR,,IntermediateProtocol,,1
+HKR,Ndi\params\ElanName,ParamDesc,,"ELAN Name"
+HKR,Ndi\params\ElanName,type,,edit
+HKR,Ndi\params\ElanName,default,,""
+HKR,Ndi\params\ElanName,LimitText,,32
+HKR,Ndi\params\ElanName,optional,,1
+[ATMLANE.IMDevNode.AddReg]
+HKLM,System\CurrentControlSet\Services\Class\Ndis
+HKLM,System\CurrentControlSet\Services\Class\Ndis,,,"Network intermediate drivers"
+HKLM,System\CurrentControlSet\Services\Class\Ndis,Icon,,"-6"
+HKLM,System\CurrentControlSet\Services\Class\Ndis,NoUseClass,,"1"
+HKLM,System\CurrentControlSet\Services\Class\Ndis,DevLoader,,"*ndis"
+HKLM,Enum\Root\NDIS\ATMLANE
+HKLM,Enum\Root\NDIS\ATMLANE,DeviceDesc,,"ATM LAN Emulation driver"
+HKLM,Enum\Root\NDIS\ATMLANE,Class,,"Ndis"
+HKLM,Enum\Root\NDIS\ATMLANE,ConfigFlags,1,10,00,00,00
+HKLM,Enum\Root\NDIS\ATMLANE,Driver,,"Ndis"
+[ATMLANE.IMDevNode.DelReg]
+HKLM,Enum\Root\NDIS\ATMLANE
+[ATMLANE.CopyFiles]
+atmlane.sys
+[ATMLANE.Remove]
+DelReg=ATMLANE.IMDevNode.DelReg
+[ATMELAN.ndi]
+AddReg=ATMELAN.ndi.reg
+DeviceID=ATMELAN
+MaxInstance=8
+DriverVer=06/08/2000
+[ATMELAN.ndi.reg]
+HKR,Ndi,DeviceID,,ATMELAN
+HKR,Ndi,MaxInstance,,8
+HKR,NDIS,LogDriverName,,ATMELAN
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndis3,ndis4,ndis5"
+HKR,Ndi\Interfaces,DefLower,,"atmlane"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3,ndis4,ndis5"
+HKR,Ndi\Interfaces,LowerRange,,"atmlane"
+HKR,Ndi\Install,,,"ATMELAN.Install"
+HKR,Ndi\Remove,,,"ATMELAN.Remove"
+HKR,Ndi,HelpText,,%ATMELAN_HELP%
+HKR,Ndi\Compatibility,RequireAll,,"ATMLANE"
+[ATMELAN.Install]
+AddReg=ATMELAN.AddReg
+CopyFiles=ATMELAN.CopyFiles
+[ATMELAN.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,atmlane.sys
+HKR,,RealClass,,Net
+[ATMELAN.CopyFiles]
+[ATMELAN.Remove]
+AddReg=ATMELAN.Rmv.AddReg
+[ATMELAN.Rmv.AddReg]
+[DestinationDirs]
+DefaultDestDir     = 11
+ATMLANE.CopyFiles  = 11
+ATMELAN.CopyFiles  = 11
+[strings]
+V_MS="Microsoft"
+V_CLASSNAME="Network Protocol"
+ATMLANE.DeviceDesc="ATM LAN Emulation Client"
+ATMLANE_HELP="This implements the protocol to emulate a LAN device over an ATM connection."
+ATMELAN.DeviceDesc="ATM Emulated LAN"
+ATMELAN_HELP="This creates an ATM LAN device that transport protocols like TCP/IP can operate on."

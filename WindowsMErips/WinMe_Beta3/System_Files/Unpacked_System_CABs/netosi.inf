@@ -1,0 +1,70 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, Layout2.inf
+Signature=$CHICAGO$"
+Provider=%V_MS%
+Class=Net
+ClassGUID={4d36e972-e325-11ce-bfc1-08002be10318}
+DriverVer=03/29/2000
+[Manufacturer]
+%V_OSITECH%  = OSITECH
+[OSITECH]
+%*Otceth.DeviceDesc%  = *OtcethJOD.ndi, MF\OSITECHJOD_DEV1
+[*OtcethJOD.ndi]
+    AddReg    = *OtcethJOD.DevID,Otceth.Gen.Resources,Otceth.ndi.reg
+[*OtcethJOD.DevID]
+    HKR,Ndi,DeviceID,,"MF\OSITECHJOD_DEV1"
+[Otceth.ndi.reg]
+    HKR,,DevLoader,,*ndis
+    HKR,,DeviceVxDs,,otceth.vxd
+    HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+    HKR,NDIS,LogDriverName,,"OTCETH"
+    HKR,NDIS,MajorNdisVersion,HEX,03
+    HKR,NDIS,MinorNdisVersion,HEX,0A
+    HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+    HKR,Ndi\Interfaces,DefLower,,"ethernet"
+    HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+    HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+    HKR,Ndi\Install,ndis3,,"OTCETH.ndis3"
+[OTCETH.ndis3]
+    CopyFiles = OTCETH.ndis3.CopyFiles
+[OTCETH.ndis3.CopyFiles]
+    otceth.vxd
+[DestinationDirs]
+DefaultDestDir         = 11 
+OTCETH.ndis3.CopyFiles = 11
+[Otceth.Gen.Resources]
+    HKR,NDI,CardType,,"PCMCIA"
+    HKR,,IOBase,1,02,00,00,00
+    HKR,Ndi\params\IOBase,resc,1,02,00,00,00
+    HKR,Ndi\params\IOBase,ParamDesc,,"I/O Base Address"
+    HKR,Ndi\params\IOBase,flag,1,20,00,00,00
+    HKR,,Interrupt,1,04,00,00,00
+    HKR,Ndi\params\Interrupt,resc,1,04,00,00,00
+    HKR,Ndi\params\Interrupt,ParamDesc,,"Interrupt Level"
+    HKR,Ndi\params\Interrupt,flag,1,20,00,00,00
+    HKR,Ndi\params\MaxTransmits,ParamDesc,,"Maximum Transmits"
+    HKR,Ndi\params\MaxTransmits,type,,int
+    HKR,Ndi\params\MaxTransmits,default,,1
+    HKR,Ndi\params\MaxTransmits,min,,1
+    HKR,Ndi\params\MaxTransmits,max,,9
+    HKR,Ndi\params\MaxTransmits,step,,1
+    HKR,Ndi\params\MaxTransmits,flag,1,20,00,00,00
+    HKR,,AdapterType,,1
+    HKR,Ndi\params\transceiver,ParamDesc,,"Connector Type"
+    HKR,Ndi\params\transceiver,default,,"Auto"
+    HKR,Ndi\params\transceiver,type,,enum
+    HKR,Ndi\params\transceiver\enum,"10BaseT",,"Twisted Pair (10BASE-T)"
+    HKR,Ndi\params\transceiver\enum,"10Base2",,"Thin Coax (10BASE2)"
+    HKR,Ndi\params\transceiver\enum,"Auto",,"Auto Sense"
+    HKR,Ndi\params\transceiver,flag,1,20,00,00,00
+    HKR,Ndi\params\NetworkAddress,ParamDesc,,"Network Address"
+    HKR,Ndi\params\NetworkAddress,type,,edit
+    HKR,Ndi\params\NetworkAddress,LimitText,,18
+    HKR,Ndi\params\NetworkAddress,UpperCase,,1
+    HKR,Ndi\params\NetworkAddress,default,,""
+    HKR,Ndi\params\NetworkAddress,flag,1,20,00,00,00
+    HKR,Ndi\params\NetworkAddress,optional,,1
+[Strings]
+V_MS                = "Microsoft"
+V_OSITECH           = "Ositech"
+*Otceth.DeviceDesc  = "Ositech Trumpcard 10Mbps Ethernet Adapter"

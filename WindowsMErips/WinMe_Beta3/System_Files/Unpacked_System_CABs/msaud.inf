@@ -1,0 +1,55 @@
+[Version] 
+Signature   = "$Chicago$" 
+LayoutFile=layout.inf, layout1.inf, layout2.inf 
+SetupClass=BASE  
+[BaseWinOptions]  
+Installmsaud  
+[Installmsaud] 
+CopyFiles  = CopyFiles.DLL, CopyINF 
+DelFiles=Files.Clean 
+UpdateInis = UpdateInis.95, UpdateDMO.Ini 
+AddReg     = AddReg,AddReg.95,AddReg.NT, AddUninst, OCX.Register 
+DelReg     = Reg.Del 
+[DefaultInstall.NT] 
+CopyFiles  = CopyFiles.DLL, CopyINF 
+DelFiles=Files.Clean 
+RegisterOCXs     = OCX.Register 
+AddReg     = AddReg,AddReg.NT, AddUninst 
+DelReg     = Reg.Del 
+UpdateInis = UpdateDMO.Ini 
+[Uninstall] 
+DelFiles  = CopyFiles.DLL 
+UnRegisterOCXs     = OCX.Register 
+DelReg     = DelReg 
+UpdateInis = DelInis.95 
+[DestinationDirs] 
+CopyFiles.DLL        = 11  
+DefaultDestDir       = 11  
+Files.Clean    = 11 
+CopyINF    = 17 
+[UpdateInis.95]  
+system.ini, drivers32,, "msacm.msaudio1=msaud32.acm" 
+[UpdateDMO.Ini]  
+[DelInis.95]  
+system.ini, drivers32,, "msacm.msaudio1" 
+WMCodec.ini, ACMCodecDrivers,, "msacm.msaudio1" 
+[AddUninst] 
+HKCR, "Software\Microsoft\Multimedia\Components\Installed\codec_msaud\Uninstall", "InstallFile",2, "%17%\msaud.inf" 
+HKCR, "Software\Microsoft\Multimedia\Components\Installed\codec_msaud\Uninstall", "InstallType",, "advinf" 
+[AddReg] 
+[AddReg.NT] 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32", "msacm.msaudio1",, "msaud32.acm" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\drivers.desc", "msaud32.acm",, "Windows Media Audio Codec" 
+[AddReg.95] 
+[DelReg] 
+HKLM, "SYSTEM\CurrentControlSet\Control\MediaResources\icm\msacm.msaudio1" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32", "msacm.msaudio1" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\drivers.desc", "msaud32.acm" 
+[Reg.Del] 
+[OCX.Register] 
+[CopyFiles.DLL] 
+msaud32.acm,,,97 
+[CopyINF] 
+msaud.inf 
+[Files.Clean] 
+[Strings] 

@@ -1,0 +1,123 @@
+[version]
+LayoutFile=Layout.inf, layout1.inf, layout2.inf
+signature="$Chicago$"
+Class=Net
+provider=%V_IBM%
+DriverVer=03/29/2000
+[Manufacturer]
+%V_IBM%=IBM
+%V_CRYSTAL%=CRYSTAL
+[CRYSTAL]
+%pnpCS8920.DeviceDesc%=pnpCS8920.ndi, ISAPNP\CSC6040    
+%*CS8920.DeviceDesc%=*CS8920.ndi, *CSC6040              
+%*CS8900.DeviceDesc%=*CS8900.ndi, *CSC0040              
+[IBM]
+%pnpIBM1010.DeviceDesc%=pnpIBM1010.ndi, ISAPNP\IBM1010  
+%*IBM1010.DeviceDesc%=*IBM1010.ndi, *IBM1010            
+[pnpCS8920.ndi]
+AddReg=pnpCS8920.ndi.reg,cs89xx.ndi.reg,cs89xx.params,cs89xx.extra.params
+[pnpCS8920.ndi.reg]
+HKR,Ndi,DeviceID,,"ISAPNP\CSC6040"
+HKR,NDI,CardType,,"ISAPNP"
+[*CS8920.ndi]
+AddReg=*CS8920.ndi.reg,cs89xx.ndi.reg,cs89xx.params,cs89xx.extra.params
+LogConfig=*CS8920.LogConfig
+[*CS8920.ndi.reg]
+HKR,Ndi,DeviceID,,"*CSC6040"
+[*CS8920.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=10@200-3FF%FFF0(FFFF::)
+IRQConfig=3,4,5,6,7,8,9,10,11,12,14,15
+MemConfig=1000@B0000-EFFFF%FFFFE000
+[pnpIBM1010.ndi]
+AddReg=pnpIBM1010.ndi.reg,cs89xx.ndi.reg,cs89xx.params,cs89xx.extra.params,cs8920.extra.params
+[pnpIBM1010.ndi.reg]
+HKR,Ndi,DeviceID,,"ISAPNP\IBM1010"
+HKR,NDI,CardType,,"ISAPNP"
+[*IBM1010.ndi]
+AddReg=*IBM1010.ndi.reg,cs89xx.ndi.reg,cs89xx.params,cs89xx.extra.params,cs8920.extra.params
+LogConfig=*CS8920.LogConfig
+[*IBM1010.ndi.reg]
+HKR,Ndi,DeviceID,,"*IBM1010"
+[*CS8900.ndi]
+AddReg=*CS8900.ndi.reg,cs89xx.ndi.reg,cs89xx.params,cs89xx.extra.params
+LogConfig=*CS8900.LogConfig
+[*CS8900.ndi.reg]
+HKR,Ndi,DeviceID,,"*CSC0040"
+[*CS8900.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=10@200-3FF%FFF0(FFFF::)
+IRQConfig=5,10,11,12
+MemConfig=1000@B0000-EFFFF%FFFFE000
+[cs89xx.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,ibmeimp.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"IBMEIMP"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"IBMEIN$"
+HKR,NDIS\NDIS2,FileName,,"ibmeindi.dos"
+HKR,NDIS\ODI,DriverName,,"IBMEINWC"
+HKR,NDIS\ODI,FileName,,"ibmeinwc.com"
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3,odi"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"cs89xx.ndis3"
+[cs89xx.params]
+HKR,Ndi\params\NetworkAddress,ParamDesc,,"NetworkAddress"
+HKR,Ndi\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,type,,edit
+HKR,Ndi\params\NetworkAddress,LimitText,,12
+HKR,Ndi\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,Ndi\params\NetworkAddress,optional,,1
+HKR,Ndi\params\Serial,ParamDesc,,"SerialNumber"
+HKR,Ndi\params\Serial,type,,edit
+HKR,Ndi\params\Serial,LimitText,,8
+HKR,Ndi\params\Serial,UpperCase,,1
+HKR,Ndi\params\Serial,default,,""
+HKR,Ndi\params\Serial,optional,,1
+HKR,Ndi\params\Serial,flag,0,30,00,00,00
+[cs8920.extra.params]
+HKR,Ndi\params\DuplexMode,ParamDesc,,"DuplexMode"
+HKR,Ndi\params\DuplexMode,flag,1,20,00,00,00
+HKR,Ndi\params\DuplexMode,type,,enum
+HKR,Ndi\params\DuplexMode,default,,0
+HKR,Ndi\params\DuplexMode\enum,0,,"Auto Negotiate"
+HKR,Ndi\params\DuplexMode\enum,1,,"Half Duplex"
+HKR,Ndi\params\DuplexMode\enum,2,,"Full Duplex"
+[cs89xx.extra.params]
+HKR,Ndi\params\CableType,ParamDesc,,"CableType"
+HKR,Ndi\params\CableType,flag,1,20,00,00,00
+HKR,Ndi\params\CableType,type,,enum
+HKR,Ndi\params\CableType,default,,0
+HKR,Ndi\params\CableType\enum,0,,"Auto Detect"
+HKR,Ndi\params\CableType\enum,1,,"10Base-T (UTP)"
+HKR,Ndi\params\CableType\enum,2,,"AUI"
+HKR,Ndi\params\CableType\enum,3,,"10Base-2 (BNC)"
+[cs89xx.ndis3]
+CopyFiles=cs89xx.ndis3.CopyFiles
+[cs89xx.ndis3.CopyFiles]
+ibmeimp.sys
+[cs89xx.ndis2]
+CopyFiles=cs89xx.ndis2.CopyFiles
+[cs89xx.ndis2.CopyFiles]
+ends2isa.dos
+[cs89xx.odi]
+CopyFiles=cs89xx.odi.CopyFiles
+[cs89xx.odi.CopyFiles]
+eodiisa.com
+[DestinationDirs]
+DefaultDestDir              =11 
+cs89xx.ndis3.CopyFiles      =11 
+cs89xx.ndis2.CopyFiles      =26 
+[strings]
+V_IBM="IBM"
+V_CRYSTAL="Crystal Semiconductor"
+*CS8900.DeviceDesc=   "Crystal LAN(tm) CS8900 Ethernet Adapter"
+*CS8920.DeviceDesc=   "Crystal LAN(tm) CS8920 Ethernet Adapter"
+pnpCS8920.DeviceDesc= "Crystal LAN(tm) CS8920 Ethernet Adapter (PnP mode)"
+pnpIBM1010.DeviceDesc="IBM EtherJet Adapter (PnP Mode)"
+*IBM1010.DeviceDesc=  "IBM EtherJet Adapter"

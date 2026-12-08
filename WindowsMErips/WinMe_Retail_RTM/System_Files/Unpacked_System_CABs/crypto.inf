@@ -1,0 +1,68 @@
+[Version]
+signature="$CHICAGO$"
+SetupClass=Base
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+[BaseWinOptions]
+MSCrypto_Inst
+[DestinationDirs]
+SystemFiles   = 11
+Del.SysFiles  = 11
+HelpFiles     = 18
+MSINF         = 17
+[MSCrypto_Inst]
+CopyFiles = SystemFiles, HelpFiles, MSINF
+AddReg    = RegisterDLLs, KnownDlls
+DelFiles  = Del.SysFiles
+DelReg    = KnownDlls.Delreg
+[SystemFiles]
+CRYPT32.DLL
+CRYPTEXT.DLL
+CRYPTNET.DLL
+CRYPTUI.DLL
+DSSBASE.DLL
+DSSENH.DLL
+INITPKI.DLL
+KEYLIMIT.DLL
+MSASN1.DLL
+MSCAT32.DLL
+MSSIGN32.DLL
+MSSIP32.DLL
+PSBASE.DLL
+PSTOREC.DLL
+PSTORERC.DLL
+PSTORES.EXE
+RSABASE.DLL
+RSAENH.DLL
+SCHANNEL.DLL
+SOFTPUB.DLL
+WINTRUST.DLL
+XENROLL.DLL
+[Del.SysFiles]
+DSSSIG.EXE
+RSASIG.DLL
+ENHSIG.DLL
+DENHSIG.DLL
+[HelpFiles]
+SECAUTH.HLP
+[MSINF]
+CRYPTO.INF
+[RegisterDLLs]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\090","010",,"%11%\regsvr32.exe /u /s %11%\msctl.dll"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\090","013",,"%11%\regsvr32.exe /u /s %11%\vsrevoke.dll"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\090","050",,"rundll32.exe advpack.dll,DelNodeRunDLL32 %11%\dacui.dll"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\090","052",,"rundll32.exe advpack.dll,DelNodeRunDLL32 %11%\msctl.dll"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\090","053",,"rundll32.exe advpack.dll,DelNodeRunDLL32 %11%\vsrevoke.dll"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\090","054",,"rundll32.exe advpack.dll,DelNodeRunDLL32 %25%\Catroot\icatalog.mdb"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\103","001",,"%11%\dssbase.dll|DllRegisterServer"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\103","002",,"%11%\rsabase.dll|DllRegisterServer"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\103","003",,"%11%\dssenh.dll|DllRegisterServer"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\103","004",,"%11%\rsaenh.dll|DllRegisterServer"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\103","005",,"%11%\initpki.dll|DllInstall|i,A"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\103","006",,"%11%\pstores.exe -install"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\103","007",,"%11%\initpki.dll|DllInstall|i,S 2 true 3 false 4 false 5 true 6 false 7 true 8 false 9 false 10 false"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\103","008",,"%11%\schannel.dll|DllRegisterServer"
+[KnownDlls]
+HKLM,"System\CurrentControlSet\Control\SessionManager\KnownDLLs","RSABASE",2,"RSABASE.DLL"
+HKLM,"System\CurrentControlSet\Control\SessionManager\KnownDLLs","WINTRUST",2,"WINTRUST.DLL"
+[KnownDlls.Delreg]
+HKLM,"System\CurrentControlSet\Control\SessionManager\KnownDLLs","VSREVOKE"

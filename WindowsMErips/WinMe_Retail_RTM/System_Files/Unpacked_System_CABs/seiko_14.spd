@@ -1,0 +1,127 @@
+*Product: "(ColorPoint PS)"
+*% SEIKO_14.spd: Simplified form of SEIKO_14.ppd
+*PSVersion: "(230 C.8A) 0"
+*NickName: "Seiko ColorPoint PS Model 14"
+*ShortNickName: "Seiko ColorPoint PS Model 14"
+*ColorDevice: True
+*DefaultResolution: 300dpi
+*?Resolution: "
+save
+  initgraphics
+  0 0 matrix defaultmatrix transform
+  0 72 matrix defaultmatrix transform
+  3 -1 roll sub dup mul
+  3 1 roll exch sub dup mul
+  add sqrt round cvi
+  (          ) cvs print (dpi) print flush
+restore
+"
+*End
+*FreeVM: "1230048"
+*Password: "0"
+*ExitServer: "
+count 0 eq
+{			% password not on the stack
+	true
+}
+{			% check password for validity
+	dup
+	statusdict begin
+	checkpassword
+	end %statusdict
+	not
+}
+ifelse
+{			% password invalid or missing
+	(WARNING! Cannot perform exitserver.) print
+	(Invalid password.) print
+	(Please contact system support.) print flush
+	quit
+}
+if
+serverdict begin exitserver
+"
+*End
+*ScreenFreq: "60.0"
+*ScreenAngle: "0.0"
+*DefaultPageSize: Letter
+*PageSize Letter: "statusdict begin 1 setpagesize end"
+*PageSize A4: "statusdict begin 4 setpagesize end"
+*PageSize Tabloid: "statusdict begin 5 setpagesize end"
+*PageSize BSuper: "statusdict begin 6 setpagesize end"
+*PageSize B4: "statusdict begin 7 setpagesize end"
+*PageSize A3: "statusdict begin 8 setpagesize end"
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion A4: "a4"
+*PageRegion Tabloid: "11x17"
+*PageRegion BSuper: "bsuper"
+*PageRegion B4: "b4"
+*PageRegion A3: "a3"
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "12 10 601 783 "
+*ImageableArea A4: "12 11 584 832 "
+*ImageableArea Tabloid: "10 15 782 1209 "
+*ImageableArea BSuper: "11 12 852 1244 "
+*ImageableArea B4: "11 12 718 1020 "
+*ImageableArea A3: "11 15 831 1176 "
+*?ImageableArea: "
+ save 
+ 	/cvp { cvi (            ) cvs print ( ) print } bind def
+  	newpath clippath pathbbox
+  	4 -2 roll exch 2 {ceiling cvp} repeat
+ 	 exch 2 {floor cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension A4: "595 842"
+*PaperDimension Tabloid: "792 1224"
+*PaperDimension BSuper: "864 1373"
+*PaperDimension B4: "729 1032"
+*PaperDimension A3: "842 1190"
+*DefaultOutputBin: OnlyOne
+*DefaultInputSlot: None
+*DefaultManualFeed: None
+*DefaultDuplex: None
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.001)"
+*Font AvantGarde-BookOblique: Standard "(001.001)"
+*Font AvantGarde-Demi: Standard "(001.001)"
+*Font AvantGarde-DemiOblique: Standard "(001.001)"
+*Font Bookman-Demi: Standard "(001.001)"
+*Font Bookman-DemiItalic: Standard "(001.001)"
+*Font Bookman-Light: Standard "(001.001)"
+*Font Bookman-LightItalic: Standard "(001.001)"
+*Font Courier: Standard "(001.004)"
+*Font Courier-Bold: Standard "(001.004)"
+*Font Courier-BoldOblique: Standard "(001.004)"
+*Font Courier-Oblique: Standard "(001.004)"
+*Font Helvetica: Standard "(001.001)"
+*Font Helvetica-Bold: Standard "(001.001)"
+*Font Helvetica-BoldOblique: Standard "(001.001)"
+*Font Helvetica-Condensed: Standard "(001.000)"
+*Font Helvetica-Condensed-Bold: Standard "(001.000)"
+*Font Helvetica-Condensed-BoldObl: Standard "(001.000)"
+*Font Helvetica-Condensed-Oblique: Standard "(001.000)"
+*Font Helvetica-Narrow: Standard "(001.000)"
+*Font Helvetica-Narrow-Bold: Standard "(001.000)"
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.000)"
+*Font Helvetica-Narrow-Oblique: Standard "(001.000)"
+*Font Helvetica-Oblique: Standard "(001.001)"
+*Font NewCenturySchlbk-Bold: Standard "(001.002)"
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.001)"
+*Font NewCenturySchlbk-Italic: Standard "(001.001)"
+*Font NewCenturySchlbk-Roman: Standard "(001.002)"
+*Font Palatino-Bold: Standard "(001.000)"
+*Font Palatino-BoldItalic: Standard "(001.000)"
+*Font Palatino-Italic: Standard "(001.000)"
+*Font Palatino-Roman: Standard "(001.000)"
+*Font Symbol: Special "(001.001)"
+*Font Times-Bold: Standard "(001.001)"
+*Font Times-BoldItalic: Standard "(001.001)"
+*Font Times-Italic: Standard "(001.001)"
+*Font Times-Roman: Standard "(001.001)"
+*Font ZapfChancery-MediumItalic: Standard "(001.002)"
+*Font ZapfDingbats: Special "(001.000)"

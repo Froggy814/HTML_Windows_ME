@@ -1,0 +1,86 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[BaseWinOptions]
+Register_Clip
+[DestinationDirs]
+ClipBrd.win             = 25
+ClipBrd.del.win         = 25
+ClipBrd.hlp             = 18
+Register_Clip.CopyInf   = 17
+[Register_Clip]
+AddReg    = Register_Clip.AddReg
+CopyFiles = Register_Clip.CopyInf
+[Register_Clip.CopyInf]
+clip.inf
+[Register_Clip.AddReg]
+HKLM,%KEY_OPTIONAL%,"ClipBrd",,"ClipBrd"
+HKLM,%KEY_OPTIONAL%\ClipBrd,INF,,"clip.inf"
+HKLM,%KEY_OPTIONAL%\ClipBrd,Section,,"ClipBrd"
+HKLM,%KEY_OPTIONAL%\ClipBrd,Installed,,"0"
+[Optional Components]
+ClipBrd
+[ClipBrd]
+OptionDesc  = %ClipBrdOpt_DESC%
+Tip         = %ClipBrd_TIP%
+Parent      = DiskToolTop
+CopyFiles   = ClipBrd.win, ClipBrd.hlp
+DelFiles    = ClipBrd.del.win
+UpdateInis  = ClipBrd.links
+AddReg      = ClipBrd.install.reg
+InstallType = 0       
+IconIndex   = 40       
+Uninstall   = ClipBrd_remove
+PerUserInstall = ClipBrd.links.pui
+[ClipBrd_remove]
+DelFiles    = ClipBrd.win, ClipBrd.hlp
+AddReg      = ClipBrd.remove.reg
+UpdateInis  = ClipBrd.links.remove
+PerUserInstall = ClipBrd.links.remove.pui
+[ClipBrd.win]
+clipbrd.exe
+[ClipBrd.hlp]
+clipbrd.cnt
+[ClipBrd.del.win]
+clipbrd.hlp
+[ClipBrd.links.pui]
+GUID = "PerUser_ClipBrd_Inis"
+DisplayName = %PUI_DESC_CLIPBOARD%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_ClipBrd_Inis 64 %17%\clip.inf"
+DontAsk = 2
+[PerUser_ClipBrd_Inis]
+UpdateInis  = ClipBrd.links
+[ClipBrd.links.remove.pui]
+GUID = "PerUser_ClipBrd_Inis"
+IsInstalled = 0
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_ClipBrd_Inis_remove 64 %17%\clip.inf"
+[PerUser_ClipBrd_Inis_remove]
+UpdateInis  = ClipBrd.links.remove
+[ClipBrd.links]
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%" 
+setup.ini, progman.groups,, "group4=%APPS_DESC%"      
+setup.ini, group11,, """%Clipbd_DESC%"", CLIPBRD.EXE,,,,,%Clipbd_ShortDESC%"    
+setup.ini, group4,, """%Clipbd_DESC%"""               
+setup.ini, group4,, """%ClipBook_DESC%"""
+[ClipBrd.links.remove]
+setup.ini, progman.groups,, "group11=%SYSTOOLS_DESC%" 
+setup.ini, group11,, """%Clipbd_DESC%"""              
+setup.ini, group11,, """%Clipbd_ShortDESC%"""         
+[ClipBrd.install.reg]
+HKLM,%KEY_OPTIONAL%\ClipBrd,Installed,,"1"
+[ClipBrd.remove.reg]
+HKLM,%KEY_OPTIONAL%\ClipBrd,Installed,,"0"
+[Strings]
+KEY_OPTIONAL   = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+APPS_DESC       = "Accessories"
+SYSTOOLS_DESC   = "Accessories\System Tools"
+ClipBrdOpt_DESC = "Clipboard Viewer"
+ClipBrd_TIP     = "Displays the contents of the Windows clipboard."
+Clipbd_DESC     = "Clipboard Viewer"
+ClipBook_DESC   = "ClipBook Viewer"
+Clipbd_ShortDESC = "Clipbrd"
+PUI_VERSION         = "4,90,1,1"
+PUI_DESC_CLIPBOARD  = "Windows Setup - Clipboard Viewer"

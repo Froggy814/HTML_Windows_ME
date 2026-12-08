@@ -1,0 +1,111 @@
+;---------------------------------------------------------------------------
+; didivamw.inf
+; ------------
+; DIVA for Windows 95 & 98 - DIVA Mobile serial wave device installation
+;
+; Copyright 1998-99, Eicon Technology
+; Copyright 1998-99, TDK Systems, Inc.
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Windows 95 file version
+;---------------------------------------------------------------------------
+
+[Version]
+DriverVer=<<DRIVER_VER>>
+Signature="$CHICAGO$"
+Class=Media
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider=%V_MANUFACTURER%
+CatalogFile = didivamw.cat
+
+[FileIdentification]
+OriginalFilename=didivamw.inf
+
+[ClassInstall]
+Addreg=Class.AddReg
+
+[Class.AddReg]
+HKR,,,,%MediaClassName%
+HKR,,Icon,,"-1"
+HKR,,Installer,,mmci.dll
+
+[Manufacturer]
+%V_MANUFACTURER%=MOBILE_MANUFACTURER
+
+[MOBILE_MANUFACTURER]
+%V_MobileV34WaveDeviceDesc%=MOBILEV34WAVE,"MODEMWAVE\EICON_DIVA_Mobile_V.34_modem"
+
+%V_MobileV90WaveDeviceDesc%=MOBILEV90WAVE,"MODEMWAVE\EICON_DIVA_Mobile_V.90_modem"
+
+[PreCopySection]
+HKR,,NoSetupUI,,1
+
+[MOBILEV34WAVE]
+AddReg=MSSERWAVE.AddReg, MOBILEWAVE.AddReg, MOBILEV34WAVE.AddReg
+
+[MOBILEV90WAVE]
+AddReg=MSSERWAVE.AddReg, MOBILEWAVE.AddReg, MOBILEV90WAVE.AddReg
+
+[MSSERWAVE.AddReg]
+HKR,,DevLoader,,mmdevldr.vxd
+HKR,,Driver,,serwave.vxd
+HKR,Drivers,MIGRATED,,0
+HKR,Drivers,SubClasses,,"wave"
+HKR,Drivers\wave,,,
+HKR,Drivers\wave\serwvdrv.drv,Driver,,serwvdrv.drv
+
+[MOBILEWAVE.AddReg]
+HKR,Config,XformModule,  , "umdmxfrm.dll"
+HKR,Config,XformID,     1, 01, 00, 00, 00
+HKR,Config,WaveDevices, 1, 01, 00
+
+[MOBILEV34WAVE.AddReg]
+HKR,Drivers\wave\serwvdrv.drv,Description,,%V_MobileV34WaveDeviceID%
+
+[MOBILEV90WAVE.AddReg]
+HKR,Drivers\wave\serwvdrv.drv,Description,,%V_MobileV90WaveDeviceID%
+
+;---------------------------------------------------------------------------
+; File copy sections
+;---------------------------------------------------------------------------
+
+[MSSERWAVE.CopyList]
+
+serwave.vxd,,
+serwvdrv.drv,,
+vmodctl.dll,,
+
+[DestinationDirs]
+DefaultDestDir  = 11 ;  
+MSSERWAVE.CopyList = 11	; LDID_SYS
+
+[SourceDisksNames]
+1=%V_Disk_Label1%,,
+
+[SourceDisksFiles]
+DiDivaMM.Inf = 1
+
+;----------------------------------------------------------------------------
+; Localizable Strings
+;----------------------------------------------------------------------------
+
+[Strings]
+
+; Localizable strings
+V_MANUFACTURER=            "Eicon Technology"
+
+; Manufacturer specific strings
+
+V_MobileV34WaveDeviceID= "EICON_DIVA_Mobile_V.34_modem"
+
+V_MobileV90WaveDeviceID= "EICON_DIVA_Mobile_V.90_modem"
+
+V_MobileV34WaveDeviceDesc= "Eicon DIVA Mobile V.34 Modem - Serial Wave Device"
+
+V_MobileV90WaveDeviceDesc= "Eicon DIVA Mobile V.90 Modem - Serial Wave Device"
+
+
+; Installation disk names
+V_Disk_Label1="DIVA for Windows 95 & 98 - Setup"
+

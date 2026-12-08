@@ -1,0 +1,256 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Display
+ClassGUID={4d36e968-e325-11ce-bfc1-08002be10318}
+Provider=%MS%
+DriverVer=06/08/2000
+[DestinationDirs]
+DefaultDestDir  =11             
+Orchid.RenFiles =11             
+Chips.RenFiles  =11             
+Compaq.RenFiles =11             
+Driver.Copy     =11
+S3MM.Ini        =10
+S3V.Ini         =10
+CpqIni.Copy     =10
+[Manufacturer]
+%Cirrus%  =Mfg.Cirrus
+[Mfg.Cirrus]
+%PCI\VEN_1013&DEV_00B8.DeviceDesc%=CirrusMemMap2, PCI\VEN_1013&DEV_00B8  
+[Diamond.Ini]
+control.ini, MMCPL,"TurboWin=*TURBOWIN.DLL",,1
+[Diamond.IniFields]
+win.ini, windows, load, *dcshkey.exe,,1
+[STB.IniFields]
+win.ini, windows, load, *stbvisn.exe,,1
+[Prev.DelReg]
+HKR,,Ver
+HKR,,DevLoader
+HKR,,EnumPropPages
+HKR,INFO
+HKR,DEFAULT
+HKR,MODES
+HKR,CURRENT
+[VGA.LogConfig]
+ConfigPriority=HARDWIRED
+IOConfig=3B0-3BB
+IOConfig=3C0-3DF
+MemConfig=A0000-AFFFF
+MemConfig=B8000-BFFFF
+MemConfig=C0000-C7FFF,D0000-D7FFF,E0000-E5FFF,E0000-E7FFF
+[Cirrus]
+CopyFiles=Cirrus.Copy
+DelReg=Prev.DelReg
+AddReg=Cirrus.AddReg
+UpdateInis=Diamond.Ini
+UpdateIniFields=Diamond.IniFields, STB.IniFields
+LogConfig=VGA.LogConfig
+[Cirrus.Copy]
+cirrus.drv,,,12
+cirrus.vxd,,,12
+supervga.drv,,,12
+cirrus.dll,,,12
+[Cirrus.AddReg]
+HKR,,Ver,,4.0
+HKR,,DevLoader,,*vdd
+HKR,DEFAULT,Mode,,"8,640,480"
+HKR,DEFAULT,drv,,cirrus.drv
+HKR,DEFAULT,vdd,,"*vdd,*vflatd"
+HKR,DEFAULT,minivdd,,cirrus.vxd
+HKR,"MODES\4\640,480",drv,,vga.drv
+HKR,"MODES\4\640,480",vdd,,*vdd
+HKR,"MODES\8\640,480",,,"60,75"
+HKR,"MODES\8\800,600",,,"56,60,72,75"
+HKR,"MODES\8\1024,768",,,"43,60,70,75"
+HKR,"MODES\8\1280,1024",,,"43,60,70,75"
+HKR,"MODES\16\640,480"
+HKR,"MODES\16\800,600"
+HKR,"MODES\16\1024,768"
+HKR,"MODES\24\640,480"
+HKR,"MODES\24\800,600"
+[CirrusMemMap]
+CopyFiles=CirrusMemMap.Copy
+DelReg=Prev.DelReg
+AddReg=CirrusMemMap.AddReg
+UpdateInis=Diamond.Ini
+UpdateIniFields=Diamond.IniFields, STB.IniFields
+LogConfig=VGA.LogConfig
+[CirrusMemMap.Copy]
+cirrusmm.drv,,,12
+cirrus.vxd,,,12
+supervga.drv,,,12
+cirrusmm.dll,,,12
+[CirrusMemMap.AddReg]
+HKR,,Ver,,4.0
+HKR,,DevLoader,,*vdd
+HKR,DEFAULT,Mode,,"8,640,480"
+HKR,DEFAULT,drv,,cirrusmm.drv
+HKR,DEFAULT,vdd,,"*vdd,*vflatd"
+HKR,DEFAULT,minivdd,,cirrus.vxd
+HKR,DEFAULT,RefreshRate,,0
+HKR,DEFAULT,PCIRebalance,,1
+HKR,"MODES\4\640,480",drv,,vga.drv
+HKR,"MODES\4\640,480",vdd,,*vdd
+HKR,"MODES\8\640,480",,,"60,75"
+HKR,"MODES\8\800,600",,,"56,60,72,75"
+HKR,"MODES\8\1024,768",,,"43,60,70,75"
+HKR,"MODES\8\1280,1024",,,"43,60,70,75"
+HKR,"MODES\8\1600,1200",,,"43,60,70,75"
+HKR,"MODES\16\640,480"
+HKR,"MODES\16\800,600"
+HKR,"MODES\16\1024,768"
+HKR,"MODES\16\1280,1024"
+HKR,"MODES\16\1600,1200"
+HKR,"MODES\24\640,480"
+HKR,"MODES\24\800,600"
+HKR,"MODES\24\1024,768"
+HKR,"MODES\24\1280,1024"
+HKR,"MODES\32\640,480"
+HKR,"MODES\32\800,600"
+HKR,"MODES\32\1024,768"
+HKR,"MODES\32\1280,1024"
+[CirrusLaguna]
+CopyFiles=CirrusLaguna.Copy
+DelReg=Prev.DelReg,CirrusLaguna.DelReg
+AddReg=CirrusLaguna.AddReg
+LogConfig=VGA.LogConfig
+[CirrusLaguna.Copy]
+cirruslg.vxd,,,12
+cirruslg.drv,,,12
+cirruslg.dll,,,12
+cld3d.dll,,,12
+clmodesw.dll,,,12
+clmode62.bin,,,12
+clmode64.bin,,,12
+clmode65.bin,,,12
+[CirrusLaguna.DelReg]
+HKLM,"Software\CirrusLogic\Laguna\Performance"
+HKLM,"Software\CirrusLogic\ModeData"
+[CirrusLaguna.AddReg]
+HKR,,Ver,,4.0
+HKR,,DevLoader,,*vdd
+HKR,DEFAULT,TVLOAD,1,00,00          
+HKR,DEFAULT,Mode,,"8,640,480"
+HKR,DEFAULT,drv,,cirruslg.drv
+HKR,DEFAULT,vdd,,"*vdd"
+HKR,DEFAULT,minivdd,,cirruslg.vxd
+HKR,DEFAULT,DDC,,"1"
+HKR,DEFAULT,REFRESHRATE,,"-1"
+HKR,"MODES\4\640,480",drv,,vga.drv
+HKR,"MODES\4\640,480",vdd,,*vdd
+HKR,"MODES\8\640,480",,,"43,60,70,72,75,85,100"
+HKR,"MODES\8\800,600",,,"43,56,60,72,75,85,100"
+HKR,"MODES\8\1024,768",,,"43,60,70,75,85,100"
+HKR,"MODES\8\1152,864",,,"43,60,70,75,85,100"
+HKR,"MODES\8\1280,960",,,"43,60,70,75,85,100"
+HKR,"MODES\8\1280,1024",,,"43,60,70,75,85,100"
+HKR,"MODES\8\1600,1200",,,"48,60,70,75,80,85"
+HKR,"MODES\16\640,480"
+HKR,"MODES\16\800,600"
+HKR,"MODES\16\1024,768"
+HKR,"MODES\16\1152,864"
+HKR,"MODES\16\1280,960"
+HKR,"MODES\16\1280,1024"
+HKR,"MODES\16\1600,1200"
+HKR,"MODES\24\640,480"
+HKR,"MODES\24\800,600"
+HKR,"MODES\24\1024,768"
+HKR,"MODES\24\1152,864"
+HKR,"MODES\24\1280,960"
+HKR,"MODES\24\1280,1024"
+HKR,"MODES\32\640,480"
+HKR,"MODES\32\800,600"
+HKR,"MODES\32\1024,768"
+HKR,"DDMODES\8\320,200"
+HKR,"DDMODES\8\320,240"
+HKR,"DDMODES\8\320,400"
+HKR,"DDMODES\8\320,480"
+HKR,"DDMODES\8\360,400"
+HKR,"DDMODES\8\400,300"
+HKR,"DDMODES\8\512,384"
+HKR,"DDMODES\8\512,480"
+HKR,"DDMODES\8\640,350"
+HKR,"DDMODES\8\640,400"
+HKR,"DDMODES\16\320,200"
+HKR,"DDMODES\16\320,240"
+HKR,"DDMODES\16\320,400"
+HKR,"DDMODES\16\320,480"
+HKR,"DDMODES\16\360,400"
+HKR,"DDMODES\16\400,300"
+HKR,"DDMODES\16\512,384"
+HKR,"DDMODES\16\512,480"
+HKR,"DDMODES\16\640,350"
+HKR,"DDMODES\16\640,400"
+HKR,"DDMODES\24\640,400"
+HKR,"DDMODES\32\320,200"
+HKR,"DDMODES\32\320,240"
+HKR,"DDMODES\32\320,400"
+HKR,"DDMODES\32\320,480"
+HKR,"DDMODES\32\360,400"
+HKR,"DDMODES\32\400,300"
+HKR,"DDMODES\32\512,384"
+HKR,"DDMODES\32\512,480"
+HKR,"DDMODES\32\640,350"
+HKR,"DDMODES\32\640,400"
+HKLM,"SOFTWARE\CirrusLogic\Laguna\Performance","PageControl",REG_SZ,"1"
+HKLM,"SOFTWARE\CirrusLogic\Laguna\Performance","User",,"11"
+HKLM,"SOFTWARE\CirrusLogic\Laguna\Performance","WC",,"1"
+HKLM,"Software\CirrusLogic\ModeData\VEN_1013&DEV_00D0\DEFAULT","ModeFile",,"clmode62.bin"
+HKLM,"Software\CirrusLogic\ModeData\VEN_1013&DEV_00D0\SUBSYS_BEEFDEAD","ModeFile",,"clmode62.bin"
+HKLM,"Software\CirrusLogic\ModeData\VEN_1013&DEV_00D4\DEFAULT","ModeFile",,"clmode64.bin"
+HKLM,"Software\CirrusLogic\ModeData\VEN_1013&DEV_00D4\SUBSYS_BEEFDEAD","ModeFile",,"clmode64.bin"
+HKLM,"Software\CirrusLogic\ModeData\VEN_1013&DEV_00D6\DEFAULT","ModeFile",,"clmode65.bin"
+HKLM,"Software\CirrusLogic\ModeData\VEN_1013&DEV_00D6\SUBSYS_00000000","ModeFile",,"clmode65.bin"
+HKLM,"Software\CirrusLogic\ModeData\VEN_1013&DEV_00D6\SUBSYS_BEEFDEAD","ModeFile",,"clmode65.bin"
+HKLM,"Software\CirrusLogic\ModeData\VEN_1013&DEV_00D6\SUBSYS_3EEFDEAD","ModeFile",,"clmode65.bin"
+HKLM,"Software\CirrusLogic\ModeData\VEN_1013&DEV_00D6\SUBSYS_80001013","ModeFile",,"clmode65.bin"
+HKLM,"Software\CirrusLogic\ModeData\VEN_1013&DEV_00D6\SUBSYS_00001013","ModeFile",,"clmode65.bin"
+HKLM,"SOFTWARE\CirrusLogic\Laguna\Performance","Enable TextureJet",0,0
+HKLM,"SOFTWARE\CirrusLogic\Laguna\Performance","Previous TextureJet",1,4
+HKLM,"SOFTWARE\CirrusLogic\Laguna\Performance","TextureJet Control",1,4
+HKLM,"SOFTWARE\CirrusLogic\Laguna\Performance","Default TextureJet",1,4
+HKLM,"SOFTWARE\CirrusLogic\Laguna\Performance","Previous Speed",1,4
+HKLM,"SOFTWARE\CirrusLogic\Laguna\Performance","Speed Control",1,4
+HKLM,"SOFTWARE\CirrusLogic\Laguna\Performance","Default Speed",1,4
+[CirrusMemMap2]
+CopyFiles=CirrusMemMap.Copy
+DelReg=Prev.DelReg
+AddReg=CirrusMemMap.AddReg,CirrusMemMap2.AddReg
+UpdateInis=Diamond.Ini
+UpdateIniFields=Diamond.IniFields, STB.IniFields
+LogConfig=VGA.LogConfig
+DriverVer=06/08/2000
+[CirrusMemMap2.AddReg]
+HKR,,Ver,,4.0
+HKR,,DevLoader,,*vdd
+HKR,DEFAULT,Mode,,"8,640,480"
+HKR,DEFAULT,drv,,cirrusmm.drv
+HKR,DEFAULT,vdd,,"*vdd,*vflatd"
+HKR,DEFAULT,minivdd,,cirrus.vxd
+HKR,DEFAULT,RefreshRate,,0
+HKR,"MODES\4\640,480",drv,,vga.drv
+HKR,"MODES\4\640,480",vdd,,*vdd
+HKR,"MODES\8\640,480",,,"60,72,75,85"
+HKR,"MODES\8\800,600",,,"56,60,72,75,85"
+HKR,"MODES\8\1024,768",,,"43,60,70,72,75,85"
+HKR,"MODES\8\1280,1024",,,"43,60,70,75,85"
+HKR,"MODES\8\1600,1200",,,"43,60,70,75,85"
+HKR,"MODES\16\640,480"
+HKR,"MODES\16\800,600"
+HKR,"MODES\16\1024,768"
+HKR,"MODES\16\1280,1024"
+HKR,"MODES\16\1600,1200"
+HKR,"MODES\24\640,480"
+HKR,"MODES\24\800,600"
+HKR,"MODES\24\1024,768"
+HKR,"MODES\24\1280,1024"
+HKR,"MODES\32\640,480"
+HKR,"MODES\32\800,600"
+HKR,"MODES\32\1024,768"
+HKR,"MODES\32\1280,1024"
+HKR,DEFAULT,drv2,,cirrusmm.drv
+[Strings]
+MS="Microsoft"
+Cirrus="Cirrus Logic"
+PCI\VEN_1013&DEV_00B8.DeviceDesc="Cirrus Logic 5446 PCI"

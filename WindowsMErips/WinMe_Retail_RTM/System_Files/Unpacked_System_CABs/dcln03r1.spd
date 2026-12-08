@@ -1,0 +1,113 @@
+*PPD-Adobe: "4.0"
+*% DCLN03R1.spd: Simplified form of DCLN03R1.ppd
+*PCFileName: "DCLN03R1.PPD"
+*Product: "(ScriptPrinter)"
+*PSVersion: "(47.2) 1"
+*ModelName: "Digital LN03R ScriptPrinter"
+*NickName: "Digital LN03R ScriptPrinter v47.2"
+*LanguageLevel: "1"
+*FreeVM: "408148"
+*ColorDevice: False
+*Password: "(LN03R)"
+*ExitServer: "
+  count 0 eq {  % is the password on the stack?
+    true 
+  }{
+    dup	% potential password
+    statusdict /checkpassword get exec not 
+  } ifelse 
+  {  %  if no password or not valid 
+    (WARNING : Cannot perform the exitserver command.) = 
+    (Password supplied is not valid.) = 
+    (Please contact the author of this software.) = flush
+    quit 
+  } if 
+  serverdict /exitserver get exec
+"
+*End
+*DefaultResolution: 300dpi
+*?Resolution: "
+save
+  initgraphics
+  matrix defaultmatrix dup 
+  0 get dup mul exch 1 get dup mul add sqrt
+  72 mul round cvi
+  (          ) cvs print (dpi) = flush
+restore
+"
+*End
+*ScreenFreq: "60.0"
+*ScreenAngle: "45.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter: "letter"
+*PageSize A4: "a4"
+*?PageSize: "
+ save
+    2 dict
+      dup /lettertray (Letter) put
+      dup /a4tray (A4) put
+   statusdict /papersize get exec
+   3 1 roll  {get} stopped {(Unknown)}if
+   exch  not { print (.Transverse) }if
+   = flush
+restore 
+"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion A4: "a4"
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "18.0 7.44 593.76 775.2 "
+*ImageableArea A4: "17.28 9.84 577.68 825.6 "
+*?ImageableArea: "
+ save
+   /cvp { (                ) cvs print ( ) print } bind def
+   /upperright {10000 mul floor 10000 div} bind def
+   /lowerleft {10000 mul ceiling 10000 div} bind def
+   newpath clippath pathbbox
+   4 -2 roll exch 2 {lowerleft cvp} repeat
+   exch 2 {upperright cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension A4: "595 842"
+*DefaultInputSlot: OnlyOne
+*DefaultOutputBin:  OnlyOne
+*DefaultFont: Error
+*Font AvantGarde-Book: Standard "(001.001)" Standard
+*Font AvantGarde-BookOblique: Standard "(001.001)" Standard
+*Font AvantGarde-Demi: Standard "(001.001)" Standard
+*Font AvantGarde-DemiOblique: Standard "(001.001)" Standard
+*Font Courier: Standard "(001.004)" Standard
+*Font Courier-Bold: Standard "(001.004)" Standard
+*Font Courier-BoldOblique: Standard "(001.004)" Standard
+*Font Courier-Oblique: Standard "(001.004)" Standard
+*Font Helvetica: Standard "(001.001)" Standard
+*Font Helvetica-Bold: Standard "(001.001)" Standard
+*Font Helvetica-BoldOblique: Standard "(001.001)" Standard
+*Font Helvetica-Oblique: Standard "(001.001)" Standard
+*Font LubalinGraph-Book: Standard "(001.001)" Standard
+*Font LubalinGraph-BookOblique: Standard "(001.001)" Standard
+*Font LubalinGraph-Demi: Standard "(001.001)" Standard
+*Font LubalinGraph-DemiOblique: Standard "(001.001)" Standard
+*Font NewCenturySchlbk-Bold: Standard "(001.002)" Standard
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.001)" Standard
+*Font NewCenturySchlbk-Italic: Standard "(001.001)" Standard
+*Font NewCenturySchlbk-Roman: Standard "(001.002)" Standard
+*Font Souvenir-Demi: Standard "(001.001)" Standard
+*Font Souvenir-DemiItalic: Standard "(001.001)" Standard
+*Font Souvenir-Light: Standard "(001.001)" Standard
+*Font Souvenir-LightItalic: Standard "(001.001)" Standard
+*Font Symbol: Special "(001.001)" Special
+*Font Times-Bold: Standard "(001.001)" Standard
+*Font Times-BoldItalic: Standard "(001.001)" Standard
+*Font Times-Italic: Standard "(001.001)" Standard
+*Font Times-Roman: Standard "(001.001)" Standard

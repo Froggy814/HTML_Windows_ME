@@ -1,0 +1,151 @@
+*PPD-Adobe: "4.0"
+*% GCCTONE2.spd: Simplified form of GCCTONE2.ppd
+*PCFileName: "4GCCTON2.PPD"
+*Product: "(GCC ColorTone)"
+*PSVersion: "(2010.113) 1"
+*ModelName: "GCC ColorTone"
+*NickName: "GCC ColorTone v2.1"
+*ShortNickName: "GCC ColorTone v2.1"
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *Option1/Memory Configuration: PickOne
+*DefaultOption1: None
+*Option1 None/Standard 16 MB: ""
+*Option1 40Meg/Upgrade to 40 MB: ""
+*Option1 64Meg/Upgrade to 64 MB: ""
+*CloseUI: *Option1
+*CloseGroup: InstallableOptions
+*LanguageLevel: "2"
+*Protocols: BCP
+*FreeVM: "2137356"
+*VMOption None/Standard 16 MB: "2137356"
+*VMOption 40Meg/Upgrade to 40 MB: "3720264"
+*VMOption 64Meg/Upgrade to 64 MB: "7381975"
+*ColorDevice: True
+*Password: "()"
+*ExitServer: "
+   count 0 eq
+   { false } { true exch startjob } ifelse
+   not { (WARNING: Cannot perform exitserver command.) =
+         (Missing or invalid password.) =
+         (Please contact the author of this software.) = flush quit
+       } if"
+*End
+*DefaultResolution: 300dpi
+*?Resolution: "
+  save
+   currentpagedevice /HWResolution get
+   0 get
+   (          ) cvs print (dpi) = flush
+  restore"
+*End
+*ScreenFreq: "300.0"
+*ScreenAngle: "0.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter: "letter"
+*PageSize Legal: "legal"
+*PageSize A4: "a4"
+*PageSize A4Special: "a4special"
+*?PageSize: "
+  save
+   currentpagedevice /PageSize get aload pop
+   2 copy gt {exch} if (Unknown)
+   4 dict
+   dup [612 792] (Letter) put
+   dup [612 1008] (Legal) put
+   dup [595 842] (A4) put
+   dup [595 1008] (A4Special) put
+   { exch aload pop 4 index sub abs 5 le exch 5 index sub abs 5 le and
+     {exch pop exit} {pop} ifelse
+   } bind forall = flush pop pop
+  restore"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion Legal: "legal"
+*PageRegion A4: "a4"
+*PageRegion A4Special: "a4special"
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "14.16 84.48 597.60 707.76"
+*ImageableArea Legal: "14.16 108.24 597.60 900.00"
+*ImageableArea A4: "14.40 83.28 580.56 758.64"
+*ImageableArea A4Special: "14.40 86.16 580.56 922.08"
+*?ImageableArea: "
+  save
+   /cvp { (                ) cvs print ( ) print } bind def
+   /upperright {10000 mul floor 10000 div} bind def
+   /lowerleft {10000 mul ceiling 10000 div} bind def
+   newpath clippath pathbbox
+   4 -2 roll exch 2 {lowerleft cvp} repeat
+   exch 2 {upperright cvp} repeat flush
+  restore"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension A4: "595 842"
+*PaperDimension A4Special: "595 1008"
+*RequiresPageRegion All: True
+*OpenUI *InputSlot/Paper Source: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Cassette
+*InputSlot Cassette: ""
+*CloseUI: *InputSlot
+*DefaultOutputBin: OnlyOne
+*OpenUI *ManualFeed/Manual Feed: Boolean
+*OrderDependency: 20 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*ManualFeed True: "statusdict /manualfeed true put"
+*ManualFeed False: "statusdict /manualfeed false put"
+*?ManualFeed: "
+  save
+   statusdict /manualfeed get
+   {(True)} {(False)} ifelse = flush
+  restore"
+*End
+*CloseUI: *ManualFeed
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(002)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(002)" Standard ROM
+*Font AvantGarde-Demi: Standard "(002)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(002)" Standard ROM
+*Font Bookman-Demi: Standard "(002)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(002)" Standard ROM
+*Font Bookman-Light: Standard "(002)" Standard ROM
+*Font Bookman-LightItalic: Standard "(002)" Standard ROM
+*Font Courier: Standard "(002)" Standard ROM
+*Font Courier-Bold: Standard "(002)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002)" Standard ROM
+*Font Courier-Oblique: Standard "(002)" Standard ROM
+*Font Helvetica: Standard "(002)" Standard ROM
+*Font Helvetica-Bold: Standard "(002)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(002)" Standard ROM
+*Font Helvetica-Condensed: Standard "(002)" Standard ROM
+*Font Helvetica-Condensed-Bold: Standard "(002)" Standard ROM
+*Font Helvetica-Condensed-BoldObl: Standard "(002)" Standard ROM
+*Font Helvetica-Condensed-Oblique: Standard "(002)" Standard ROM
+*Font Helvetica-Narrow: Standard "(002)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(002)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(002)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(002)" Standard ROM
+*Font Helvetica-Oblique: Standard "(002)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(002)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(002)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(002)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(002)" Standard ROM
+*Font Palatino-Bold: Standard "(002)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(002)" Standard ROM
+*Font Palatino-Italic: Standard "(002)" Standard ROM
+*Font Palatino-Roman: Standard "(002)" Standard ROM
+*Font Symbol: Special "(002)" Special ROM
+*Font Times-Bold: Standard "(002)" Standard ROM
+*Font Times-BoldItalic: Standard "(002)" Standard ROM
+*Font Times-Italic: Standard "(002)" Standard ROM
+*Font Times-Roman: Standard "(002)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(002)" Standard ROM
+*Font ZapfDingbats: Special "(002)" Special ROM

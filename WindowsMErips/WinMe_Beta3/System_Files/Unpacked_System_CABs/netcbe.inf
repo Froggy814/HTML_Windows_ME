@@ -1,0 +1,175 @@
+[Version]
+Signature	= "$Windows NT$"
+LayoutFile      = layout.inf, layout1.inf, layout2.inf
+Class		= Net
+ClassGUID       = {4d36e972-e325-11ce-bfc1-08002be10318}
+DriverVer=03/29/2000, 2.60.40.0
+Provider	= %COMPANY_NAME%
+DriverVer       = 09/30/1999,2.60.40.0
+[Manufacturer]
+%COMPANY_NAME% = Device
+[ControlFlags]
+ExcludeFromSelect = PCI\VEN_1011&DEV_0019&SUBSYS_0002115D, \
+                    PCI\VEN_115D&DEV_0003&SUBSYS_0181115D, \
+                    PCI\VEN_115D&DEV_0003&SUBSYS_1181115D, \
+                    PCI\VEN_115D&DEV_0003&SUBSYS_0182115D
+[Device]
+%NIC1%          = Install.NIC1,PCI\VEN_1011&DEV_0019&SUBSYS_0002115D    
+%NIC2%		= Install.NIC2,PCI\VEN_115D&DEV_0003&SUBSYS_0181115D    
+%NIC3%		= Install.NIC2,PCI\VEN_115D&DEV_0003&SUBSYS_1181115D    
+%NIC4%		= Install.NIC2,PCI\VEN_115D&DEV_0003&SUBSYS_0182115D    
+[Install.NIC1.NT]
+AddReg          = AddReg.NIC.Params, nt.reg, AddReg.NIC 
+DelReg          = Delreg.NICNT.Params
+Characteristics = 0x84   
+BusType         = 5      
+CopyFiles       = NIC.CopyFiles
+DriverVer=03/29/2000
+[Install.NIC1.NT.Services]
+AddService = CBEN5, 2, NIC.Service, common.EventLog
+[Install.NIC2.NT]
+AddReg          = AddReg.NIC.Params, nt.reg, AddReg.NIC
+DelReg          = Delreg.NICNT.Params
+Characteristics = 0x84   
+BusType         = 5      
+CopyFiles       = NIC.CopyFiles
+DriverVer=03/29/2000
+[Install.NIC2.NT.Services]
+AddService = CBEN5, 2, NIC.Service, common.EventLog
+[AddReg.NIC]
+HKR,,InterruptNumber,1,04,00,00,00
+HKR,,IoBaseAddress,1,02,00,00,00
+HKR,,MemoryBaseAddress,1,01,00,00,00
+[nt.reg]
+HKR, Ndi\Interfaces,     UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces,     LowerRange, 0, "ethernet"
+HKR, Ndi,                Service,    0, "CBEN5"
+[NIC.Service]
+DisplayName     = %NIC.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\cben5.sys
+LoadOrderGroup  = NDIS
+[common.EventLog]
+AddReg = common.AddEventLog.reg
+[common.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\cben5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[NIC.CopyFiles]
+cben5.sys,,,2
+[DestinationDirs]
+NIC.CopyFiles           = 12 
+[Strings]
+COMPANY_NAME	= "Xircom"
+NIC1		= "Xircom CardBus Ethernet 10/100"
+NIC2		= "Xircom CardBus Ethernet II 10/100"
+NIC3		= "Xircom CardBus Ethernet 100 + Modem 56 (Ethernet Interface)"
+NIC4		= "Xircom RealPort2 CardBus Ethernet 10/100"
+NIC_HELP	= "Xircom's CardBus Adapter works in a PCMCIA slot that supports CardBus for full 32-bit support that provides PCI speed in a mobile adapter."
+NIC_DRIVERNAME	= "cben5.sys"
+NIC_LOGDRIVERNAME = "CBEN5"
+NIC.Service.DispName = "Xircom CardBus Ethernet 10/100 Adapter family"
+NetworkAddress          = "Network Address"
+LineMode                = "Line Mode"
+AutoD                   = "Auto Detect"
+HD                      = "Half Duplex"
+FD                      = "Full Duplex"
+LineSpeed               = "Line Speed"
+10                      = "10 Mbps"
+100                     = "100 Mbps"
+EarlyTransmit           = "Early Transmit"
+ON                      = "On"
+OFF                     = "Off"
+EarlyReceive            = "Early Receive"
+InitDelay               = "Initialization Delay"
+LinkIntegrity           = "Link Integrity"
+TxBufferSize            = "Transmit Buffer Size"
+RxBufferSize            = "Receive Buffer Size"
+Mode                    = "Address Mode"
+MemoryMode              = "Memory"
+IoMode                  = "IO"
+CableDetect             = "Cable Detect"
+AutoPolarity            = "Auto Polarity"
+DynamicLinkDetect       = "Dynamic Link Detect"
+[AddReg.NIC.Params]
+HKR, Ndi\Params\AutoPolarity,          ParamDesc,  0, %AutoPolarity%
+HKR, Ndi\Params\AutoPolarity,          type,       0, "enum"
+HKR, Ndi\Params\AutoPolarity,          default,    0, "1"
+HKR, Ndi\Params\AutoPolarity\enum,     "1",        0, %ON%
+HKR, Ndi\Params\AutoPolarity\enum,     "0",        0, %OFF%
+HKR, Ndi\Params\CableDetect,           ParamDesc,  0, %CableDetect%
+HKR, Ndi\Params\CableDetect,           type,       0, "enum"
+HKR, Ndi\Params\CableDetect,           default,    0, "1"
+HKR, Ndi\Params\CableDetect\enum,      "1",        0, %ON%
+HKR, Ndi\Params\CableDetect\enum,      "0",        0, %OFF%
+HKR, Ndi\Params\DynamicLinkDetect,     ParamDesc,  0, %DynamicLinkDetect%
+HKR, Ndi\Params\DynamicLinkDetect,     type,       0, "enum"
+HKR, Ndi\Params\DynamicLinkDetect,     default,    0, "1"
+HKR, Ndi\Params\DynamicLinkDetect\enum,"1",        0, %ON%
+HKR, Ndi\Params\DynamicLinkDetect\enum,"0",        0, %OFF%
+HKR, Ndi\Params\EarlyReceive,          ParamDesc,  0, %EarlyReceive%
+HKR, Ndi\Params\EarlyReceive,          type,       0, "enum"
+HKR, Ndi\Params\EarlyReceive,          default,    0, "0"
+HKR, Ndi\Params\EarlyReceive\enum,     "1",        0, %ON%
+HKR, Ndi\Params\EarlyReceive\enum,     "0",        0, %OFF%
+HKR, Ndi\Params\EarlyTransmit,         ParamDesc,  0, %EarlyTransmit%
+HKR, Ndi\Params\EarlyTransmit,         type,       0, "enum"
+HKR, Ndi\Params\EarlyTransmit,         default,    0, "1"
+HKR, Ndi\Params\EarlyTransmit\enum,    "1",        0, %ON%
+HKR, Ndi\Params\EarlyTransmit\enum,    "0",        0, %OFF%
+HKR, Ndi\Params\InitDelay,             ParamDesc,  0, %InitDelay%
+HKR, Ndi\Params\InitDelay,             type,       0, "INT"
+HKR, Ndi\Params\InitDelay,             default,    0, "0"
+HKR, Ndi\Params\InitDelay,             optional,   0, "1"
+HKR, Ndi\Params\InitDelay,             min,        0, "0"
+HKR, Ndi\Params\InitDelay,             max,        0, "60"
+HKR, Ndi\Params\InitDelay,             step,       0, "1"
+HKR, Ndi\Params\LineMode,              ParamDesc,  0, %LineMode%
+HKR, Ndi\Params\LineMode,              type,       0, "enum"
+HKR, Ndi\Params\LineMode,              default,    0, "0"
+HKR, Ndi\Params\LineMode\enum,         "0",        0, %AutoD%
+HKR, Ndi\Params\LineMode\enum,         "1",        0, %HD%
+HKR, Ndi\Params\LineMode\enum,         "2",        0, %FD%
+HKR, Ndi\Params\LineSpeed,             ParamDesc,  0, %LineSpeed%
+HKR, Ndi\Params\LineSpeed,             type,       0, "enum"
+HKR, Ndi\Params\LineSpeed,             default,    0, "0"
+HKR, Ndi\Params\LineSpeed\enum,        "0",        0, %AutoD%
+HKR, Ndi\Params\LineSpeed\enum,        "1",        0, %10%
+HKR, Ndi\Params\LineSpeed\enum,        "2",        0, %100%
+HKR, Ndi\Params\LineSpeed,             flag,       1, 20,00,00,00
+HKR, Ndi\Params\LinkIntegrity,         ParamDesc,  0, %LinkIntegrity%
+HKR, Ndi\Params\LinkIntegrity,         type,       0, "enum"
+HKR, Ndi\Params\LinkIntegrity,         default,    0, "1"
+HKR, Ndi\Params\LinkIntegrity\enum,    "1",        0, %ON%
+HKR, Ndi\Params\LinkIntegrity\enum,    "0",        0, %OFF%
+HKR, Ndi\Params\Mode,                  ParamDesc,  0, %Mode%
+HKR, Ndi\Params\Mode,                  type,       0, "enum"
+HKR, Ndi\Params\Mode,                  default,    0, "IO"
+HKR, Ndi\Params\Mode\enum,             "MEMORY",   0, %MemoryMode%
+HKR, Ndi\Params\Mode\enum,             "IO",       0, %IoMode%
+HKR, Ndi\Params\NetworkAddress,        ParamDesc,  0, %NetworkAddress%
+HKR, Ndi\Params\NetworkAddress,        type,       0, "edit"
+HKR, Ndi\Params\NetworkAddress,        default,    0, ""
+HKR, Ndi\Params\NetworkAddress,        LimitText,  0, "12"
+HKR, Ndi\Params\NetworkAddress,        UpperCase,  0, "1"
+HKR, Ndi\Params\NetworkAddress,        optional,   0, "1"
+HKR, Ndi\Params\NetworkAddress,        flag,       1, 20,00,00,00
+HKR, Ndi\Params\RXBUFFERSIZE,          ParamDesc,  0, %RxBufferSize%
+HKR, Ndi\Params\RXBUFFERSIZE,          type,       0, "INT"
+HKR, Ndi\Params\RXBUFFERSIZE,          default,    0, "30"
+HKR, Ndi\Params\RXBUFFERSIZE,          optional,   0, "1"
+HKR, Ndi\Params\RXBUFFERSIZE,          min,        0, "1"
+HKR, Ndi\Params\RXBUFFERSIZE,          max,        0, "100"
+HKR, Ndi\Params\RXBUFFERSIZE,          step,       0, "1"
+HKR, Ndi\Params\TXBUFFERSIZE,          ParamDesc,  0, %TxBufferSize%
+HKR, Ndi\Params\TXBUFFERSIZE,          type,       0, "INT"
+HKR, Ndi\Params\TXBUFFERSIZE,          default,    0, "10"
+HKR, Ndi\Params\TXBUFFERSIZE,          optional,   0, "1"
+HKR, Ndi\Params\TXBUFFERSIZE,          min,        0, "1"
+HKR, Ndi\Params\TXBUFFERSIZE,          max,        0, "100"
+HKR, Ndi\Params\TXBUFFERSIZE,          step,       0, "1"
+[Delreg.NICNT.Params]
+HKR, Ndi\Params\EarlyReceive
+HKR, Ndi\Params\LEDEnabled
+HKR, Ndi\Params\MODE

@@ -1,0 +1,61 @@
+// **************************************************************************
+// Copyright (c) 1997-2000 Microsoft Corporation
+//
+// File:  mdmprov.mof
+//
+// Description:
+//
+// History:
+//
+// **************************************************************************
+
+#pragma namespace("\\\\.\\ROOT\\WMI")
+
+/////////////////////////////////////////////////////////////////////
+// Declare an instance of the __Win32Provider so as to "register" the
+// modem provider
+
+
+instance of __Win32Provider as $P
+{
+    Name    = "MdmProv" ;
+    ClsId   = "{29E08F28-D8BC-4997-9D19-377F79DDF871}" ;
+} ;    
+
+instance of __InstanceProviderRegistration
+{
+    Provider = $P;
+    SupportsPut = FALSE;
+    SupportsGet = TRUE;
+    SupportsDelete = FALSE;
+    SupportsEnumeration = TRUE;
+};
+
+
+/////////////////////////////////////////////////////////////////////
+//
+// Declare a class whose dynamic instances are provided by the 
+// modem provider.
+
+[dynamic, provider("MdmProv"),
+Description("WMI Modem Instance Provider")]
+class MdmProv
+{
+    [key] string FriendlyName;
+    [read] string PortName;
+    [read] string PortDriver;
+    [read] string HardwareId;
+    [read] string DriverDate;
+    [read] string DriverDesc;
+    [read] string DriverVersion;
+    [read] string InfPath;
+    [read] string InfSection;
+    [read] string LoggingPath;
+    [read] uint32 CallSetupFailTimer;
+    [read] uint32 InactivityTimeout;
+    [read] uint32 SpeakerVolume;
+    [read] uint32 SpeakerMode;
+    [read] uint32 PreferredModemOptions; 
+};
+
+

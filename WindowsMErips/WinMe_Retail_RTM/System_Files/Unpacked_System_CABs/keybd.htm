@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+    <title>out of box experience</title>
+    <LINK REL="stylesheet" TYPE="text/css" HREF="oobestyl.css">
+</head>
+
+<body
+onload="window.parent.RegKBLoadMe(); window.parent.Agent_Activate('Keybd');"
+onunload="maincell.visibility='hidden';
+          window.parent.ProcessQueuedEvents();
+          window.parent.Agent_Deactivate();"
+TABINDEX=-1
+style="background-image: url(../images/watermrk.gif); background-position: bottom center;  background-repeat: no-repeat; background-color:white; ">
+
+<table border=0 cellpadding=0 cellspacing=0 width=100% height=100%><tr><td ID=leftmargincell width=7%></td>
+<td ID=maincell valign=middle class="text-primary">
+
+<SPAN ID=LargeResSpc1>
+<br>
+<br>
+</SPAN>
+
+<!--
+<TABLE class="title" TABINDEX=-1>
+<TD id=KeyBdTitle align=center>
+Select your Country/Region, Language, and Keyboard type
+</TD></TABLE>
+-->
+
+<SPAN  class="title" ID=KeyBdTitle><ID id=xxtit1>Select your Country/Region, Language, and Keyboard type</ID></SPAN>
+
+
+<br>
+<br>
+
+<SPAN ID=RegionStr>
+</SPAN>
+
+<SPAN ID=LargeResSpc3>
+<br>
+</SPAN>
+
+<br>
+
+<!-- Note:  script will make these elements visible later when the select menu contents
+            have been loaded.  This prevents momentarily visibly empty menus -->
+
+<table ID=RegionTable>
+<tr>
+ <td>
+<INPUT type="text" ID=RegionName READONLY value="" style="visibility:hidden;width:100%" TABINDEX=-1>
+ </td></tr>
+<tr>
+<td>
+
+<select id="selRegion" size=3  TABINDEX=2 style="visibility:hidden" onfocus="window.parent.OnFocus();" onclick="window.parent.OnClick();" onkeyup="window.parent.OnClick();">
+</select>
+</td>
+</tr>
+</table>
+<br>
+
+<SPAN ID=LangStr>
+</SPAN>
+
+<SPAN ID=LargeResSpc4>
+<br>
+</SPAN>
+<br>
+
+<table ID=LanguageTable>
+<tr>
+ <td>
+<INPUT type="text" ID=LangName READONLY value="" style="visibility:hidden;width:100%" TABINDEX=-1>
+</td></tr>
+<tr>
+ <td>
+<select id="selLang" size=3  TABINDEX=2 style="visibility:hidden" onfocus="window.parent.OnFocus();" onclick="window.parent.OnClick();" onkeyup="window.parent.OnClick();">
+</select>
+</td></tr>
+</table>
+<br>
+
+<SPAN ID=KeybdStr>
+</SPAN>
+
+<SPAN ID=LargeResSpc5>
+<br>
+</SPAN>
+<br>
+
+<table ID=KeybdTable>
+<tr>
+ <td>
+<INPUT type="text" ID=KeyboardName READONLY value="" style="visibility:hidden;width:100%" TABINDEX=-1>
+</td></tr>
+<tr>
+ <td>
+<select id="selKeyboard" size=3  TABINDEX=2 style="visibility:hidden" onfocus="window.parent.OnFocus();" onclick="window.parent.OnClick();" onkeyup="window.parent.OnClick();">
+</select>
+</td></tr>
+
+
+<script>
+ document.write(window.parent.g_ClickNextStr);
+</script>
+
+<table border=0 class="buttonposition4">
+    <tr>
+  <td width=99%>
+  </td>
+  <td>
+   <BUTTON ID=placeholder1 class="buttons" TABINDEX=-1 style="visibility:hidden"> S<u>k</u>ip </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnBack" class="buttons" TABINDEX=3 ACCESSKEY="B"> <u>B</u>ack </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnNext" class="buttons" TABINDEX=4 ACCESSKEY="N"> <u>N</u>ext </BUTTON>
+  </td>
+    </tr>
+</table>
+
+</td>
+<td ID=rightmargincell width=7%>
+</td></tr>
+</table>
+
+</body>
+</html>

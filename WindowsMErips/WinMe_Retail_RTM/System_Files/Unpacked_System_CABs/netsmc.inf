@@ -1,0 +1,289 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=Net
+provider=%V_MS%
+DriverVer=06/08/2000
+[Manufacturer]
+%V_SMC%=SMC
+[SMC]
+%*SMC8416.DeviceDesc%=*SMC8416.ndi, *SMC8416 
+%*pnp81ca.DeviceDesc%=*pnp81ca.ndi, *pnp81ca 
+%*pnp81c8.DeviceDesc%=*pnp81c8.ndi, *pnp81c8 
+%*pnp81c9.DeviceDesc%=*pnp81c9.ndi, *pnp81c9 
+%pcmcia.DeviceDesc%=pcmcia.ndi, PCMCIA\SMC-PCM_ETHERNET_ADAPTER-67E0    
+[pcmcia.ndi]
+AddReg=pcmcia.ndi.reg,SMC1.ndi.reg
+DriverVer=06/08/2000
+[pcmcia.ndi.reg]
+HKR,Ndi,DeviceID,,"SMC-PCM_ETHERNET_ADAPTER-67E0"
+[*PNP81c8.ndi]
+AddReg=ELITE.ndi.reg,SMC.Gen.Resources,SMC.ndi.reg,*PNP81c8.DevID
+LogConfig=ELITE.LogConfig
+DriverVer=06/08/2000
+[*PNP81c8.DevID]
+HKR,Ndi,DeviceID,,"*pnp81c8"
+[*PNP81c8.ndi.PosDup]
+*pnp81c9
+[*PNP81c9.ndi]
+AddReg=ELITE.ndi.reg,SMC.Gen.Resources,SMC.ndi.reg,*PNP81c9.DevID
+LogConfig=ELITE.LogConfig
+DriverVer=06/08/2000
+[*PNP81c9.DevID]
+HKR,Ndi,DeviceID,,"*pnp81c9"
+[*PNP81c9.ndi.PosDup]
+*pnp81c8
+[*SMC8416.ndi]
+AddReg=ELITE.ndi.reg,SMC.Gen.Resources,SMC.ndi.reg,*SMC8416.DevID
+LogConfig=ELITE.LogConfig
+DriverVer=06/08/2000
+[*SMC8416.DevID]
+HKR,Ndi,DeviceID,,"*SMC8416"
+[*SMC8416.ndi.PosDup]
+*pnp81ca
+[*pnp81ca.ndi]
+AddReg=ELITE.ndi.reg,SMC.Gen.Resources,SMC.ndi.reg,*pnp81ca.DevID
+LogConfig=ELITE.LogConfig
+DriverVer=06/08/2000
+[*pnp81ca.DevID]
+HKR,Ndi,DeviceID,,"*pnp81ca"
+[*pnp81ca.ndi.PosDup]
+*SMC8416
+[ELITE.ndi.reg]
+HKR,NDI\params\Irq,flag,1,60,00,00,00
+HKR,NDI\params\IOBase,flag,1,20,00,00,00
+HKR,NDI\params\RamAddress,flag,1,20,00,00,00
+[ELITE.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=20@200-3EF%FFE0(3FF::)
+IRQConfig=3,4,5,6,7,8,9,10,11,12,13,14,15
+MemConfig=4000@C0000-ECFFF%FFFFC000
+[STAR.ndi.reg]
+HKR,NDI\params\Irq,flag,1,70,00,00,00
+HKR,NDI\params\IOBase,flag,1,30,00,00,00
+HKR,NDI\params\RamAddress,flag,1,30,00,00,00
+[STAR.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=20@200-3EF%FFE0(3FF::)
+IRQConfig=3,4,5,6,7,9
+MemConfig=4000@C0000-ECFFF%FFFFC000
+[PC130.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=260-26F(3FF::),290-29F(3FF::),2E0-2EF(3FF::),2F0-2FF(3FF::),300-30F(3FF::),350-35F(3FF::),380-38F(3FF::),3E0-3EF(3FF::)
+IRQConfig=3,4,5,6,7,9
+MEMCONFIG=800@C0000-C1FFF%FFFFF800,800@C4000-C5FFF%FFFFF800,800@CC000-CDFFF%FFFFF800,800@D0000-D1FFF%FFFFF800,800@D4000-D5FFF%FFFFF800,800@D8000-D9FFF%FFFFF800,800@DC000-DDFFF%FFFFF800,800@E0000-E1FFF%FFFFF800
+[PS110.LogConfig]
+ConfigPriority=HARDRECONFIG
+IRQConfig=3,4,5,6,7,9,10
+MemConfig=4000@C0000-DEFFF%FFFFE000
+IOConfig=2E0-2EF(3FF::),300-30F(3FF::),350-35F(3FF::), 1988-1997(3FF::),2010-201F(3FF::),5678-5687(3FF::),5900-590F(3FF::)
+IOConfig=8088-8097(3FF::),8910-891F(3FF::),9C80-9C8F(3FF::), ADB8-ADC7(3FF::),B4E8-B4F7(3FF::),BAD8-BAE7(3FF::),D0D0-D0DF(3FF::),E8D0-E8DF(3FF::),F8E8-F8F7(3FF::)
+[PC220.LogConfig]
+ConfigPriority=HARDRECONFIG
+IRQConfig=3,4,5,7,9
+MemConfig=4000@C0000-ECFFF%FFFFC000
+IOConfig=10@200-3FF%FFF0(3FF::)
+[PC600.LogConfig]
+ConfigPriority=HARDRECONFIG
+IRQConfig=3,4,5,7,9,10
+IOConfig=260-26F(3FF::),290-29F(3FF::),2E0-2EF(3FF::),2F0-2FF(3FF::),300-30F(3FF::),350-35F(3FF::),380-38F(3FF::),3E0-3EF(3FF::)
+MEMConfig=C0000-C3fff,C4000-C7fff,CC000-Cffff,D0000-D3fff,D4000-D7fff,D8000-DBfff,DC000-Dffff,E0000-E3fff
+[ARC.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=10@200-3FF%FFF0(3FF::)
+IRQConfig=3,4,5,6,7,9
+MemConfig=10000@C0000-EFFFF%FFFF0000
+[EBT.ndi.reg]
+HKR,NDI\params\Irq,flag,1,50,00,00,00
+HKR,NDI\params\IOBase,flag,1,10,00,00,00
+HKR,NDI\params\RamAddress,flag,1,10,00,00,00
+[EBT.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=200-21F,220-23F,240-25F,260-27F,280-29F,2A0-2BF,2C0-2DF,300-31F,340-35F,380-39F
+IRQConfig=3,4,5,7,9,10,11,15
+MemConfig=4000@C0000-EEFFF%FFFFE000
+[SMC.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,smc8000n.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"SMC8000"
+HKR,NDIS,MajorNdisVersion,HEX,03
+HKR,NDIS,MinorNdisVersion,HEX,0A
+HKR,NDIS\ODI,DriverName,,"smc8000"
+HKR,NDIS\ODI,FileName,,"smc8000.com"
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"SMCMAC.ndis3"
+[SMCARC.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"SMC_ARC"
+HKR,NDIS,MajorNdisVersion,HEX,03
+HKR,NDIS,MinorNdisVersion,HEX,0A
+HKR,NDIS\ODI,DriverName,,"smcarcws"
+HKR,NDIS\ODI,FileName,,"smcarcws.com"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+[SMC.Gen.Resources]
+HKR,,Irq,1,04,00,00,00
+HKR,,IOBase,1,02,00,00,00
+HKR,,RamAddress,1,01,00,00,00
+HKR,NDI\params\Irq,resc,1,04,00,00,00
+HKR,NDI\params\Irq,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\IOBase,resc,1,02,00,00,00
+HKR,NDI\params\IOBase,ParamDesc,,"I/O Base Address"
+HKR,NDI\params\RamAddress,resc,1,01,00,00,00
+HKR,NDI\params\RamAddress,ParamDesc,,"Memory Base Address"
+HKR,NDI\params\RamAddress,paragraph,,1
+[ARC.Gen.Resources]
+HKR,,interrupt,1,04,00,00,00
+HKR,,IOBase,1,02,00,00,00
+HKR,,memorybase,1,01,00,00,00
+HKR,NDI\params\interrupt,resc,1,04,00,00,00
+HKR,NDI\params\interrupt,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\interrupt,flag,1,50,00,00,00
+HKR,NDI\params\IOBase,resc,1,02,00,00,00
+HKR,NDI\params\IOBase,ParamDesc,,"I/O Base Address"
+HKR,NDI\params\IOBase,flag,1,10,00,00,00
+HKR,NDI\params\memorybase,resc,1,01,00,00,00
+HKR,NDI\params\memorybase,ParamDesc,,"Memory Base Address"
+HKR,NDI\params\memorybase,paragraph,,1
+HKR,NDI\params\memorybase,flag,1,10,00,00,00
+[SMC.Gen.Params]
+[SMC.Mulitcast.Param]
+HKR,NDI\params\maxmulticast,ParamDesc,,"Maximum Multicast Addresses"
+HKR,NDI\params\maxmulticast,type,,int
+HKR,Ndi\params\maxmulticast,default,,16
+HKR,NDI\params\maxmulticast,min,,1
+HKR,NDI\params\maxmulticast,max,,32
+HKR,NDI\params\maxmulticast,step,,1
+HKR,NDI\params\maxmulticast,flag,1,20,00,00,00
+[Slot]
+HKR,Ndi\params\slotnumber,ParamDesc,,"Adapter Slot Number"
+HKR,Ndi\params\slotnumber,type,,int
+HKR,Ndi\params\slotnumber,default,,1
+HKR,Ndi\params\slotnumber,min,,1
+HKR,Ndi\params\slotnumber,max,,8
+HKR,Ndi\params\slotnumber,step,,1
+HKR,Ndi\params\slotnumber,optional,,1
+HKR,NDI\params\slotnumber,flag,1,30,00,00,00
+HKR,,BusType,,"3"
+[MC_Channel]
+HKR,Ndi\params\micro_channel,ParamDesc,,"Bus Type (0=ISA, 1=MCA)"
+HKR,Ndi\params\micro_channel,type,,int
+HKR,Ndi\params\micro_channel,default,,0
+HKR,Ndi\params\micro_channel,min,,0
+HKR,Ndi\params\micro_channel,max,,1
+HKR,Ndi\params\micro_channel,step,,1
+HKR,NDI\params\micro_channel,flag,1,10,00,00,00
+[MCPS_Channel]
+HKR,Ndi\params\micro_channel,ParamDesc,,"Bus Type (0=ISA, 1=MCA)"
+HKR,Ndi\params\micro_channel,type,,int
+HKR,Ndi\params\micro_channel,default,,1
+HKR,Ndi\params\micro_channel,min,,0
+HKR,Ndi\params\micro_channel,max,,1
+HKR,Ndi\params\micro_channel,step,,1
+HKR,NDI\params\micro_channel,flag,1,10,00,00,00
+[SMCMAC.ndis3]
+CopyFiles=SMCMAC.ndis3.CopyFiles
+[SMCMAC.ndis3.CopyFiles]
+smc8000n.sys
+[SMC1.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,smc80pc.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"SMC80PC"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"SMC.ndis3"
+HKR,,AttributeBase,1,01,00,00,00
+HKR,,MemoryBase,1,01,00,00,00
+HKR,,Irq,1,04,00,00,00
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,"001122334455"
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+HKR,Override,0000,1,\
+00,04,00,00, \      
+00,00,00,00, \      
+14,00,00,00, \      
+04,00,00,00, \      
+00,00, \       
+00,00, \       
+FF,FF, \       
+00,00, \       
+20,00,00,00, \      
+34,00,00,00, \      
+01,00,00,00, \      
+01,00, \       
+14,00, \       
+00,00,00,00, \      
+00,00,00,00, \      
+00,00, \       
+00,00, \       
+00,C0,FF,FF, \      
+00,40,00,00, \      
+00,00,00,00, \      
+FF,FF,FF,FF, \      
+00,00, \       
+00,00, \       
+08,00,00,00, \      
+00,00,02,00, \      
+34,00,00,00, \      
+01,00,00,00, \      
+01,00, \       
+14,00, \       
+00,00,00,00, \      
+00,00,00,00, \      
+00,00, \       
+00,00, \       
+00,F0,FF,FF, \      
+00,10,00,00, \      
+00,00,00,00, \      
+FF,FF,FF,FF, \      
+00,00, \       
+00,00, \       
+02,00,00,00, \      
+00,00,00,00, \      
+19,00,00,00, \      
+7C,89,00,00, \      
+00,00, \       
+02,00, \       
+32, \               
+32, \               
+32, \               
+02, \               
+00,00,01,00, \      
+00, \               
+00, \               
+00, \               
+01, \               
+03, \               
+00,00,00,00         
+[SMC.ndis3]
+CopyFiles=SMC.ndis3.CopyFiles
+[SMC.ndis3.CopyFiles]
+smc80pc.vxd
+[DestinationDirs]
+DefaultDestDir             =11 
+SMCMAC.ndis3.CopyFiles     =11 
+SMC.ndis3.CopyFiles        =11
+smcarcws.odi.CopyFiles     =26 
+smc8000.odi.CopyFiles      =26 
+[strings]
+V_MS="Microsoft"
+V_SMC="SMC"
+pcmcia.DeviceDesc="SMC EliteCard PCMCIA (SMC 8016)"
+*pnp81c8.DeviceDesc="SMC EtherCard Elite16 Ultra (8216, 8216C, 8216T)"
+*pnp81c9.DeviceDesc="SMC TigerCard (8216L, 8216LC, 8216LT)"
+*SMC8416.DeviceDesc="SMC EtherEZ (8416)"
+*pnp81ca.DeviceDesc="SMC EtherEZ (8416)"

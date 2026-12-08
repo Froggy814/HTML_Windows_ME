@@ -1,0 +1,37 @@
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+
+<public:component lightweight >
+
+<public:property name="contextName"/>
+
+<public:attach event="onload"   for="window" onevent="try { onLoad();   } catch(e) {}" />
+<public:attach event="onunload" for="window" onevent="try { onUnload(); } catch(e) {}" />
+
+</public:component lightweight >
+
+
+<script>
+
+function onLoad()
+{
+	cookie = pchealth.RegisterEvents( "onTravelDone", 0, onTravelDone );
+}
+
+function onUnload()
+{
+	pchealth.UnregisterEvents( cookie );
+}
+
+/////////////////////////////////////////////////////////////////////////////
+
+function onTravelDone( event )
+{
+	if(element.contextName)
+	{
+		event.CurrentContext.ContextName = element.contextName;
+	}
+}
+
+</script>

@@ -1,0 +1,197 @@
+[Version]
+Signature="$CHICAGO$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Provider=%Msft%
+DriverVer=03/29/2000
+[ControlFlags]
+ExcludeFromSelect=*
+[DestinationDirs]
+DefaultDestDir=11                                
+[Manufacturer]
+%Mfg_Visioneer%=Visioneer_Scanner_Device_Models
+%Mfg_HP%=HP_Scanner_Device_Models
+[Visioneer_Scanner_Device_Models]
+%G2E.CCD.300.E3.Visi%  = VISIONEER, USB\VID_04A7&PID_0221
+%G2E.CCD.600.E3.Visi%  = VISIONEER, USB\VID_04A7&PID_0211
+%G2E.CCD.600.E3.6100%  = VISIONEER, USB\VID_04A7&PID_0231
+%G2E.CCD.600.E1.PI%    = VISIONEER, USB\VID_0461&PID_0360
+%G2E.CCD.600.E4.8600%  = VISIONEER, USB\VID_04A7&PID_0331
+%G2E.CCD.600.E4.6400%  = VISIONEER, USB\VID_0461&PID_0366
+%G4.CCD.600.E5.8100%   = VISIONEER, USB\VID_04A7&PID_0321
+[HP_Scanner_Device_Models]
+[VISIONEER]
+Include= sti.inf
+Needs= STI.USBSection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=VISIONEER.DeviceData
+Events=VISIONEER.Events
+AddReg=VISIONEER.AddReg
+CopyFiles=VISIONEER.CopyFiles,WIAFB.CopyFiles
+DelFiles=VISIONEER.DelFiles
+UninstallSection=VISIONEER.Uninstall
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=03/29/2000
+[VISIONEER.Services]
+Include= sti.inf
+Needs= STI.USBSection.Services
+[VISIONEER.AddReg]
+HKR,,HardwareConfig,1,2
+HKR,,DevLoader,,*NTKERN
+HKR,,NTMPDriver,,"usbscan.sys"
+HKR,,USDClass,,"{BB6CF8E2-1511-40bd-91BA-80D43C53064E}"
+HKCR,CLSID\{BB6CF8E2-1511-40bd-91BA-80D43C53064E},,,"Primax Micro driver version"
+HKCR,CLSID\{BB6CF8E2-1511-40bd-91BA-80D43C53064E}\InProcServer32,,,%11%\wiafbdrv.dll
+HKCR,CLSID\{BB6CF8E2-1511-40bd-91BA-80D43C53064E}\InProcServer32,ThreadingModel,,"Both"
+[VISIONEER.DeviceData]
+MicroDriver="pmxmcro.dll"
+SpecialInfo="Visioneer Scanner for SCSI Interface"
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+PollTimeout=700,1
+[VISIONEER.CopyFiles]
+pmxviceo.dll
+e1.ini
+pmxgl.dll
+wiafbdrv.dll
+pmxmcro.dll
+lut.plg
+[VISIONEER.DelFiles]
+[VISIONEER.Events]
+ButtonPress=%ButtonPress%,{EF2F45C1-E038-11D1-A415-0080C85429A2},Sti Event
+ButtonDown0=%String5%,{396d32e3-3b95-11d3-9fce-0080c86e6f11},*
+ButtonDown1=%String4%,{F55B91C1-9471-11D2-953E-0040052FC4F9},*
+ButtonDown2=%String3%,{F55B91C2-9471-11D2-953E-0040052FC4F9},*
+ButtonDown3=%String2%,{F55B91C3-9471-11D2-953E-0040052FC4F9},*
+ButtonDown4=%String1%,{F55B91C4-9471-11D2-953E-0040052FC4F9},*
+[VISIONEER.Uninstall]
+[HP_USB]
+Include= sti.inf
+Needs= STI.USBSection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=HP_USB.DeviceData
+Events=HP_USB.Events
+AddReg=HP_USB.AddReg
+CopyFiles=HP_USB.CopyFiles,WIAFB.CopyFiles
+DelFiles=HP_USB.DelFiles
+UninstallSection=HP_USB.Uninstall
+ICMProfiles="sRGB Color Space Profile.icm"
+[HP_USB.Services]
+Include= sti.inf
+Needs= STI.USBSection.Services
+[HP_USB.AddReg]
+HKR,,HardwareConfig,1,2
+HKR,,DevLoader,,*NTKERN
+HKR,,NTMPDriver,,"usbscan.sys"
+HKR,,USDClass,,"{BB6CF8E2-1511-40bd-91BA-80D43C53064E}"
+HKCR,CLSID\{BB6CF8E2-1511-40bd-91BA-80D43C53064E},,,"Hewlett-Packard Micro driver version"
+HKCR,CLSID\{BB6CF8E2-1511-40bd-91BA-80D43C53064E}\InProcServer32,,,%11%\wiafbdrv.dll
+HKCR,CLSID\{BB6CF8E2-1511-40bd-91BA-80D43C53064E}\InProcServer32,ThreadingModel,,"Both"
+[HP_USB.DeviceData]
+MicroDriver="hpsjmcro.dll"
+SpecialInfo="Hewlett-Packard Scanners"
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[HP_USB.CopyFiles]
+hpmcro32.dll
+hpsjmcro.dll
+wiafbdrv.dll
+[HP_USB.DelFiles]
+hpmcro32.dll
+hpsjmcro.dll
+[HP_USB.Events]
+[HP_USB.Uninstall]
+[HP_SCSI]
+Include= sti.inf
+Needs= STI.SCSISection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x00000033
+DeviceData=HP_SCSI.DeviceData
+Events=HP_SCSI.Events
+AddReg=HP_SCSI.AddReg
+CopyFiles=HP_SCSI.CopyFiles,WIAFB.CopyFiles
+DelFiles=HP_SCSI.DelFiles
+UninstallSection=HP_SCSI.Uninstall
+ICMProfiles="sRGB Color Space Profile.icm"
+[HP_SCSI.Services]
+Include= sti.inf
+Needs= STI.SCSISection.Services
+[HP_SCSI.AddReg]
+HKR,,HardwareConfig,1,2
+HKR,,DevLoader,,*NTKERN
+HKR,,NTMPDriver,,"scsimap.sys,scsiscan.sys"
+HKR,,USDClass,,"{BB6CF8E2-1511-40bd-91BA-80D43C53064E}"
+HKCR,CLSID\{BB6CF8E2-1511-40bd-91BA-80D43C53064E},,,"Hewlett-Packard Micro driver version"
+HKCR,CLSID\{BB6CF8E2-1511-40bd-91BA-80D43C53064E}\InProcServer32,,,%11%\wiafbdrv.dll
+HKCR,CLSID\{BB6CF8E2-1511-40bd-91BA-80D43C53064E}\InProcServer32,ThreadingModel,,"Both"
+[HP_SCSI.DeviceData]
+MicroDriver="hpsjmcro.dll"
+SpecialInfo="Hewlett-Packard Scanners"
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[HP_SCSI.CopyFiles]
+hpmcro32.dll
+hpsjmcro.dll
+wiafbdrv.dll
+[HP_SCSI.DelFiles]
+hpmcro32.dll
+hpsjmcro.dll
+[HP_SCSI.Events]
+[HP_SCSI.Uninstall]
+[WIAFB.CopyFiles]
+WIAFBDRV.DLL
+[Strings]
+Msft="Microsoft"
+Mfg_UMAX="UMAX"
+Mfg_Visioneer="Visioneer"
+Mfg_HP="Hewlett-Packard"
+ButtonPress="Scan Button"
+String5="Copy/Print Button"
+String4="Fax Button"
+String3="Ocr Button"
+String2="E-mail Button"
+String1="Custom Button"
+pmxscan.SvcDesc= "USB Scanner Driver"
+G2E.CCD.600.E1.PI   = "Colorado USB 19200"
+G2E.CCD.600.E4.6400  = "Visioneer 6400 USB"
+G2E.CCD.600.E4.8600  = "Visioneer OneTouch 8600 USB"
+G4.CCD.600.E5.8100   = "Visioneer OneTouch 8100 USB"
+G2E.CCD.600.E3.Visi = "Visioneer 7600 USB"
+G2E.CCD.600.E3.6100  = "Visioneer 6100 USB"
+G2E.CCD.300.E3.Visi = "Visioneer 5300 USB"
+USB\Vid_03f0&Pid_0101.DeviceDesc = "Hewlett-Packard ScanJet 4100C"
+USB\Vid_03f0&Pid_0201.DeviceDesc = "Hewlett-Packard ScanJet 6200C"
+USB\Vid_03f0&Pid_0401.DeviceDesc = "Hewlett-Packard ScanJet 5200C"
+USB\Vid_03f0&Pid_0601.DeviceDesc = "Hewlett-Packard ScanJet 6300C"
+SCSI\HP______C5110A__________3.DeviceDesc = "Hewlett-Packard ScanJet 5p"
+SCSI\HP______C2520A__________3.DeviceDesc = "Hewlett-Packard ScanJet 6100C or 4c/3c"
+SCSI\HP______C1130A__________3.DeviceDesc = "Hewlett-Packard ScanJet 4p"
+SCSI\HP______C2570A__________3.DeviceDesc = "Hewlett-Packard ScanJet 3p"
+SCSI\HP______C2500A__________3.DeviceDesc = "Hewlett-Packard ScanJet IIcx"
+SCSI\HP______C1790A__________3.DeviceDesc = "Hewlett-Packard ScanJet IIp"
+SCSI\HP______C1750A__________3.DeviceDesc = "Hewlett-Packard ScanJet IIc"
+SCSI\HP______C5190A__________3.DeviceDesc = "Hewlett-Packard ScanJet 5100C"
+SCSI\HP______C6270A__________3.DeviceDesc = "Hewlett-Packard ScanJet 6200C"
+GreenButton="Green Scan Button Press"
+Button2="Copy Button Press"
+Button3="E-Mail Button Press"
+Button4="Fax Button Press"
+Button5="Document Management Button Press"
+LAUNCH_APPLICATION_6300_SCAN="HP PrecisionScan Pro"
+LAUNCH_APPLICATION_6300_COPY="HP ScanJet Copy Utility"
+LAUNCH_APPLICATION_6300_EMAIL="E-Mail"
+LAUNCH_APPLICATION_6300_FAX="Fax"
+LAUNCH_APPLICATION_6300_DOCMGMT="Document Management"
+HPSInfo = "Hewlett-Packard Scanners"

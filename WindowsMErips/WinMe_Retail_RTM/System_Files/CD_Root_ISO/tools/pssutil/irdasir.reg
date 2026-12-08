@@ -1,0 +1,27 @@
+REGEDIT4
+
+[HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\Class\Infrared]
+"ClassProcessingOrder"=hex:00,00,00,40
+@="Infrared devices"
+"Installer"="infrared.dll"
+"Icon"="0"
+"SilentInstall"="1"
+"DevLoader"="*configmg"
+"Enumerator"="irenum.vxd"
+"PortDriver"="ircomm.vxd"
+"PortSubClass"=hex:00
+"Link"="{6bdd1fc5-810f-11d0-bec7-08002be2092f}"
+
+[HKEY_LOCAL_MACHINE\Enum\infrared\KnownDevices]
+"IRMINI"="IRMINI"
+"SIRESI9680"="SIRESI9680"
+"SIRAct200"="SIRAct200"
+"SIRAct220"="SIRAct220"
+"SIRAct220Plus"="SIRAct220Plus"
+"SIRAmp"="SIRAmp"
+"SIRAdaptec"="SIRAdaptec"
+"SIRParallax"="SIRParallax"
+"SIRTekram"="SIRTekram"
+"SIRPuma"="SIRPuma"
+"SIRTemic"="SIRTemic"
+"SIRGirbil"="SIRGirbil"

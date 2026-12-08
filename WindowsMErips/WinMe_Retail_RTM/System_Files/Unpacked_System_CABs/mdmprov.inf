@@ -1,0 +1,18 @@
+[Version]
+LayoutFile=layout.inf,layout1.inf, layout2.inf
+Signature="$CHICAGO$"
+SetupClass=BASE
+[BaseWinOptions]
+MdmProv.Inst
+[MdmProv.Inst]
+CopyFiles=MdmProv.CopyFiles
+AddReg=MdmProv.Register
+[MdmProv.Register]
+HKLM,%KEY_RUNONCE%,RegMDMPROV,0,"%11%\regsvr32.exe /s %11%\WBEM\mdmprov.dll"
+[DestinationDirs]
+MdmProv.CopyFiles =11,wbem
+[MdmProv.CopyFiles]
+mdmprov.dll
+mdmprov.mof
+[Strings]
+KEY_RUNONCE   = "SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce"

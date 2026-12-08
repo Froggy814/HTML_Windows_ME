@@ -1,0 +1,48 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=Net
+provider=%V_MS%
+DriverVer=06/08/2000
+[DestinationDirs]
+DefaultDestDir = 11
+NabtsIp.CopyFiles = 11
+[Manufacturer]
+%V_MS%=MS
+[MS]
+%NabtsIp.DeviceDesc%=   NabtsIp.ndi, NabtsIp
+[ControlFlags]
+[NabtsIp.ndi]
+AddReg=NabtsIp.ndi.reg
+DeviceID=NabtsIp
+MaxInstance=1
+DriverVer=06/08/2000
+[NabtsIp.ndi.reg]
+HKR,Ndi,DeviceID,,NabtsIp
+HKR,Ndi,MaxInstance,,1
+HKR,NDIS,LogDriverName,,NabtsIp
+HKR,NDIS,MiniportLogDriverName,,NabtsIp
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,UpperRange,,"broadcastip"
+HKR,Ndi\Interfaces,LowerRange,,"nabtsip"
+HKR,Ndi\Install,,,"NabtsIp.Install"
+HKR,Ndi\Remove,,,"NabtsIp.Remove"
+HKR,Ndi,HelpText,,%NabtsIp_HELP%
+[NabtsIp.Install]
+AddReg=NabtsIp.AddReg
+CopyFiles=NabtsIp.CopyFiles
+[NabtsIp.AddReg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,NabtsIp.sys
+HKR,,SLOWNET,1,01
+[NabtsIp.CopyFiles]
+NabtsIP.sys
+[NabtsIp.Remove]
+AddReg=NabtsIp.Rmv.AddReg
+[NabtsIp.Rmv.AddReg]
+[strings]
+V_MS="Microsoft"
+V_CLASSNAME="Net
+NabtsIp.DeviceDesc="TV Data Adapter"
+NabtsIp_HELP="The TV Data Adapter enables your computer to receive multicast Internet Protocol data from the currently tuned television signal."

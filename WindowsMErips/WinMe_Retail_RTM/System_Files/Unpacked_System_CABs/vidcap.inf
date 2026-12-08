@@ -1,0 +1,66 @@
+[Version]
+Signature="$CHICAGO$"
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Class=MEDIA
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+provider=%MSFT%
+DriverVer=06/08/2000
+[ClassInstall]
+AddReg=Class.AddReg
+ClassOrder=CLASS_ORDER_MEDIA
+[Class.AddReg]
+HKR,,,,%MediaClassName%
+HKR,,Icon,,"-1"
+HKR,,Installer,,mmci.dll
+[Manufacturer]
+%MfgName%=Generic
+[Generic]
+%*PNPB010.DeviceDesc%=PNPB010.Device, *PNPB010
+[PreCopySection]
+HKR,,NoSetupUI,,1
+[PNPB010.Device]
+LogConfig=*PNPB010.LogConfig
+DelFiles=VxP500.DelList
+CopyFiles=VxP500.CopyList, Ini.CopyList
+DelReg=VIDCAP.DelReg
+AddReg=VIDCAP.AddReg, PNPB010.AddReg, VxP500.AddReg
+UpdateInis=VxP500.UpdateInis
+DriverVer=06/08/2000
+[VxP500.UpdateInis]
+system.ini,drivers,"msvideo*=avcapt.drv",,1
+[VxP500.DelList]
+avcapt.drv
+[*PNPB010.LogConfig]
+ConfigPriority=NORMAL
+IOConfig=500-501(FFF::), 600-601(FFF::), 700-701(FFF::)
+MemConfig=8000@D0000-EFFFF%FFFF8000,8000@C00000-F07FFF%FFF00000
+IRQConfig=5, 7, 8, 10, 11, 12, 14, 15
+[*PNPB010.Det]
+AddReg=PreCopySection
+[VxP500.CopyList]
+avvxp500.vxd,,
+avcapt.drv,,
+avwin.dll,,
+[Ini.CopyList]
+avwin.ini,,
+[PNPB010.AddReg]
+HKR,Drivers\msvideo\avcapt.drv,Description,,%*PNPB010.DeviceDesc%
+HKR,Drivers\msvideo\avcapt.drv,Driver,,avcapt.drv
+HKR,Drivers,SubClasses,,"msvideo"
+[VxP500.AddReg]
+HKR,,Driver,,avvxp500.vxd
+[VIDCAP.AddReg]
+HKR,,DevLoader,,mmdevldr.vxd
+HKR,Drivers,MIGRATED,,0
+HKR,Drivers\msvideo,,,
+[VIDCAP.DelReg]
+HKR,Drivers\msvideo
+[DestinationDirs]
+Ini.CopyList = 25           
+DefaultDestDir = 11     
+[Strings]
+MSFT="Microsoft"
+MfgName="Microsoft Video Capture"
+*PNPB010.DeviceDesc="Orchid Vidiola Video Capture"
+MediaClassName="Sound, video and game controllers"
+V_CLSVIDCAP="Video Capture"

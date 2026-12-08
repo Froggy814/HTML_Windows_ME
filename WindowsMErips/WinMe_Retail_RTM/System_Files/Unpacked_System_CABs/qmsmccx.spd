@@ -1,0 +1,309 @@
+*PPD-Adobe: "4.3"
+*% QMSMCCX.spd: Simplified form of QMSMCCX.ppd
+*PSVersion: "(2011.23) 2"
+*Product: "(QMS magicolor CX)"
+*ModelName: "QMS magicolor CX"
+*ShortNickName: "QMS magicolor CX"
+*NickName: "QMS magicolor CX"
+*PCFileName: "QMSMCCX.PPD"
+*LanguageLevel: "2"
+*AcceptsTrueType: True
+*Protocols: PJL BCP
+*FreeVM: "1419085"
+*ColorDevice: True
+*OpenGroup: InstallableOptions
+*OpenUI *LowerTray/Optional Lower Tray: Boolean
+*DefaultLowerTray: False
+*LowerTray True/Installed: ""
+*LowerTray False/Not Installed: ""
+*?LowerTray: "
+  save
+    currentpagedevice /InputAttributes get
+      1 get
+      null ne {(True)}}{(False)}ifelse = flush
+  restore
+"
+*CloseUI: *LowerTray
+*OpenUI *InstalledMemory/Memory Installed: PickOne
+*DefaultInstalledMemory: 8MB
+*InstalledMemory 8MB/Standard 8MB: ""
+*InstalledMemory 20MB/Upgrade to 20MB: ""
+*InstalledMemory 40MB/Upgrade to 40MB: ""
+*CloseUI: *InstalledMemory
+*CloseGroup: InstallableOptions
+*VMOption 8MB: "1419085"
+*VMOption 20MB: "1419085"
+*VMOption 40MB: "1419085"
+*UIConstraints: *LowerTray False *InputSlot Lower
+*UIConstraints: *LowerTray False *TraySwitch True
+*UIConstraints: *InstalledMemory 8MB *Resolution 600dpi
+*UIConstraints: *InstalledMemory 8MB *Resolution 1200dpi
+*UIConstraints: *InstalledMemory 20MB *Resolution 1200dpi
+*UIConstraints: *Resolution 1200dpi *HalftoneType 1/ColorSmooth
+*JCLBegin:"%!<0A>"
+*JCLToPSInterpreter:"%%IncludeFeature: emulation (postscript)<0A>"
+*JCLEnd:""
+*JCLOpenUI *JCLColormodel/Color Model: PickOne
+*OrderDependency: 10 JCLSetup *JCLColormodel
+*DefaultJCLColormodel: 1
+*JCLColormodel 1/Print full-color pages:"%%IncludeFeature: colormodel (cmyk)<0A>"
+*JCLColormodel 2/Print grayscale pages:"%%IncludeFeature: colormodel (graymodel)<0A>"
+*JCLCloseUI: *JCLColormodel
+*JCLOpenUI *JCLHeaderpage/Job Separator Page: PickOne
+*OrderDependency: 20 JCLSetup *JCLHeaderpage
+*DefaultJCLHeaderpage: 1
+*JCLHeaderpage 1/Don't print a job separator page:"%%IncludeFeature: header (off)<0A>"
+*JCLHeaderpage 2/Print a job separator page:"%%IncludeFeature: header (on)<0A>"
+*JCLCloseUI: *JCLHeaderpage
+*JCLOpenUI *JCLSeparations/Color Separation: PickOne
+*OrderDependency: 30 JCLSetup *JCLSeparations
+*DefaultJCLSeparations: 1
+*JCLSeparations 1/Don't print color separation pages: "%%IncludeFeature: colorseparation(off)<0A>"
+*JCLSeparations 2/Print color separation pages: "%%IncludeFeature: colorseparation(on)<0A>"
+*JCLCloseUI: *JCLSeparations
+*JCLOpenUI *JCLCollate/Collation: PickOne
+*OrderDependency: 40 JCLSetup *JCLCollate
+*DefaultJCLCollate: On
+*JCLCollate On:"%%IncludeFeature: collate (on)<0A>"
+*JCLCollate Off:"%%IncludeFeature: collate (off)<0A>"
+*JCLCloseUI: *JCLCollate
+*End
+*Password: "0"
+*ExitServer: "
+ count 0 eq
+ { false } { true exch startjob } ifelse
+ not { 
+     (WARNING : Cannot perform the exitserver command.) = 
+     (Password supplied is not valid.) = 
+     (Please contact the author of this software.) = flush quit
+     } if
+"
+*End
+*OpenUI *Resolution/Choose Resolution: PickOne
+*OrderDependency: 10 AnySetup *Resolution
+*DefaultResolution: 600dpi
+*Resolution 300dpi: "<< /HWResolution [300 300] >> setpagedevice"
+*Resolution 600dpi: "<< /HWResolution [600 600] >> setpagedevice"
+*Resolution 1200dpi: "<< /HWResolution [1200 600] >> setpagedevice"
+*?Resolution: "
+  save
+    currentpagedevice /HWResolution get
+    0 get
+    (          ) cvs print
+    (dpi)
+    = flush
+  restore
+"
+*End
+*CloseUI: *Resolution
+*OpenUI *ColorRenderDict/Color Rendering Dictionary: PickOne
+*OrderDependency: 50 AnySetup *ColorRenderDict
+*DefaultColorRenderDict: 4
+*ColorRenderDict 1/Colorimetric: "<< /CRDFamily /Colorimetric >> //statusdict /QMSsetscreencrd get exec"    
+*ColorRenderDict 2/Business: "<< /CRDFamily /Business >> //statusdict /QMSsetscreencrd get exec"    
+*ColorRenderDict 3/Photographic: "<< /CRDFamily /Photographic >> //statusdict /QMSsetscreencrd get exec"     
+*ColorRenderDict 4/Use printer's current setting: ""
+*CloseUI: *ColorRenderDict
+*OpenUI *HalftoneType/Halftone: PickOne
+*OrderDependency: 50 AnySetup *HalftoneType
+*DefaultHalftoneType: 3
+*HalftoneType 1/ColorSmooth: "<< /ScreenFamily /Scatter >> //statusdict /QMSsetscreencrd get exec"
+*HalftoneType 2/Enhanced: "<< /ScreenFamily /Cluster >> //statusdict /QMSsetscreencrd get exec"
+*HalftoneType 3/Use printer's current setting: ""
+*CloseUI: *HalftoneType
+*ResScreenFreq 300dpi: "53.0"
+*ResScreenAngle 300dpi: "45.0"
+*ResScreenFreq 600dpi: "71.0"
+*ResScreenAngle 600dpi:	"45.0"
+*ResScreenFreq 1200dpi: "141.0"
+*ResScreenAngle 1200dpi: "45.0"
+*ScreenFreq: "106.0"
+*ScreenAngle: "45.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter: "<< /PageSize [612 792] >> setpagedevice"
+*PageSize Legal: "<< /PageSize [612 1008] >> setpagedevice"
+*PageSize A4: "<< /PageSize [595 842] >> setpagedevice"
+*PageSize Executive: "<< /PageSize [522 757] >> setpagedevice"
+*PageSize Envelope.297.684/Com10: "<< /PageSize [297 684] >> setpagedevice"
+*PageSize Envelope.312.624/DL: "<< /PageSize [312 624] >> setpagedevice"
+*?PageSize: "
+ save
+   currentpagedevice /PageSize get aload pop
+   2 copy gt {exch} if 
+   (Unknown) 
+   6 dict
+   dup [612 792] (Letter) put
+   dup [612 1008] (Legal) put
+   dup [595 842] (A4) put
+   dup [522 757] (Executive) put
+   dup [297 684] (Com10) put
+   dup [312 624] (DL) put
+ { exch aload  pop 4 index sub abs 5 le exch 
+   5 index sub abs 5 le and 
+      {exch pop exit} {pop} ifelse
+   } bind forall
+   = flush pop pop
+restore 
+"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 30 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter: "<< /PageSize [612 792] >> setpagedevice"
+*PageRegion Legal: "<< /PageSize [612 1008] >> setpagedevice"
+*PageRegion A4: "<< /PageSize [595 842] >> setpagedevice"
+*PageRegion Executive: "<< /PageSize [522 757] >> setpagedevice"
+*PageRegion Envelope.297.684/Com10: "<< /PageSize [297 684] >> setpagedevice"
+*PageRegion Envelope.312.624/DL: "<< /PageSize [312 624] >> setpagedevice"
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "15 15 598 777"
+*ImageableArea Legal: "15 15 598 993"
+*ImageableArea A4: "15 15 580 827"
+*ImageableArea Executive: "15 15 507 741"
+*ImageableArea Envelope.297.684/Com10: "12 12 286 672 "
+*ImageableArea Envelope.312.624/DL: "12 12 300 612 "
+*?ImageableArea: "
+ save /cvp { cvi (            ) cvs print ( ) print } bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {ceiling cvp} repeat
+  exch 2 {floor cvp} repeat flush
+ restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension A4: "595 842"
+*PaperDimension Executive: "522 757"
+*PaperDimension Envelope.297.684/Com10: "297 684"
+*PaperDimension Envelope.312.624/DL: "312 624"
+*OpenUI *ManualFeed: Boolean
+*OrderDependency: 20 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*ManualFeed True: "<< /ManualFeed true >> setpagedevice"
+*ManualFeed False: "<< /ManualFeed false >> setpagedevice"
+*?ManualFeed: "
+  save
+    currentpagedevice /ManualFeed get
+    {(True)}{(False)}ifelse = flush
+  restore"
+*End
+*CloseUI: *ManualFeed
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Upper
+*InputSlot Upper: "
+   currentpagedevice /InputAttributes get 1 get 
+   dup null eq 
+   { pop } 
+   { dup length 1 add dict copy 
+     dup /InputAttributes
+     1 dict dup /Priority [1] put
+     put setpagedevice 
+   } ifelse"
+*End
+*InputSlot Lower: "
+   currentpagedevice /InputAttributes get 2 get 
+   dup null eq 
+   { pop } 
+   { dup length 1 add dict copy 
+     dup /InputAttributes
+     1 dict dup /Priority [2] put
+     put setpagedevice 
+   } ifelse"
+*End
+*?InputSlot: "
+save
+  3 dict
+  dup /1 (Upper) put
+  dup /2 (Lower) put
+  currentpagedevice /InputAttributes get
+  dup /Priority known
+  { /Priority get 0 get (      ) cvs cvn get }
+  {
+    dup length 1 eq
+    { {pop} forall (       ) cvs cvn get }
+    { pop pop (Unknown) } ifelse
+  } ifelse
+  = flush
+restore
+
+   [(Unknown) (Upper) (Lower)]
+   currentpagedevice /InputAttributes get
+   /Priority get aload pop dup 2 gt {pop 3} if
+   get = flush restore"
+*End
+*CloseUI: *InputSlot
+*OpenUI *MediaType/Media Type:  PickOne
+*OrderDependency: 40 AnySetup *MediaType
+*DefaultMediaType: PlainPaper
+*MediaType PlainPaper/Plain Paper: "<< /MediaType (Plain Paper) >> setpagedevice"
+*MediaType Transparency: "<< /MediaType (Transparency) >> setpagedevice"
+*?MediaType: "
+  save
+    currentpagedevice /MediaType
+     {get} stopped
+       {pop pop (Plain)} {dup null eq {pop (Plain)} if} ifelse
+    = flush
+  restore"
+*End
+*CloseUI: *MediaType
+*DefaultOutputBin: Upper
+*DefaultDuplex: None
+*OpenUI *TraySwitch/Auto Tray Switching: Boolean
+*OrderDependency: 50 AnySetup *TraySwitch
+*DefaultTraySwitch: False
+*TraySwitch True: "<< /TraySwitch true >> setpagedevice"
+*TraySwitch False: "<< /TraySwitch false >> setpagedevice"
+*?TraySwitch: "
+save
+  currentpagedevice /TraySwitch get
+  {(True)}{(False)}ifelse = flush
+restore
+"
+*End
+*CloseUI: *TraySwitch
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.006)"
+*Font AvantGarde-BookOblique: Standard "(001.006)"
+*Font AvantGarde-Demi: Standard "(001.007)"
+*Font AvantGarde-DemiOblique: Standard "(001.007)"
+*Font Bookman-Demi: Standard "(001.003)"
+*Font Bookman-DemiItalic: Standard "(001.003)"
+*Font Bookman-Light: Standard "(001.003)"
+*Font Bookman-LightItalic: Standard "(001.003)"
+*Font Courier: Standard "(002.004)"
+*Font Courier-Bold: Standard "(002.004)"
+*Font Courier-BoldOblique: Standard "(002.004)"
+*Font Courier-Oblique: Standard "(002.004)"
+*Font Helvetica: Standard "(001.006)"
+*Font Helvetica-Bold: Standard "(001.007)"
+*Font Helvetica-BoldOblique: Standard "(001.007)"
+*Font Helvetica-Oblique: Standard "(001.006)"
+*Font Helvetica-Narrow: Standard "(001.006)"
+*Font Helvetica-Narrow-Bold: Standard "(001.007)"
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007)"
+*Font Helvetica-Narrow-Oblique: Standard "(001.006)"
+*Font Helvetica-Condensed: Standard "(001.001)"
+*Font Helvetica-Condensed-Bold: Standard "(001.002)"
+*Font Helvetica-Condensed-BoldObl: Standard "(001.002)"
+*Font Helvetica-Condensed-Oblique: Standard "(001.001)"
+*Font NewCenturySchlbk-Bold: Standard "(001.009)"
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.007)"
+*Font NewCenturySchlbk-Italic: Standard "(001.006)"
+*Font NewCenturySchlbk-Roman: Standard "(001.007)"
+*Font Palatino-Bold: Standard "(001.005)"
+*Font Palatino-BoldItalic: Standard "(001.005)"
+*Font Palatino-Italic: Standard "(001.005)"
+*Font Palatino-Roman: Standard "(001.005)"
+*Font Symbol: Special "(001.007)"
+*Font Times-Bold: Standard "(001.007)"
+*Font Times-BoldItalic: Standard "(001.009)"
+*Font Times-Italic: Standard "(001.007)"
+*Font Times-Roman: Standard "(001.007)"
+*Font ZapfChancery-MediumItalic: Standard "(001.007)"
+*Font ZapfDingbats: Special "(001.004)"

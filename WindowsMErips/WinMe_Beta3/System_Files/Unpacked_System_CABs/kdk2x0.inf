@@ -1,0 +1,291 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Signature = "$CHICAGO$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider=%Msft%
+DriverVer=03/29/2000
+[ControlFlags]
+ExcludeFromSelect=*
+[DestinationDirs]
+DefaultDestDir=11
+DC260.DelFiles.Twain32=10,twain_32\dc220
+Kodak.Color = 23                                 
+[Manufacturer]
+%MfgKodak%=ModelsKodak
+%MfgFlashPoint%=ModelsFlashPoint
+[ModelsKodak]
+%USB\VID_040A&PID_0100.Device%=DC220, USB\VID_040A&PID_0100
+%USB\VID_040A&PID_0110.Device%=DC260, USB\VID_040A&PID_0110
+%USB\VID_040A&PID_0111.Device%=DC260, USB\VID_040A&PID_0111
+%USB\VID_040A&PID_0112.Device%=DC290, USB\VID_040A&PID_0112
+%USB\VID_040A&PID_0120.Device%=DC240, USB\VID_040A&PID_0120
+%USB\VID_040A&PID_0130.Device%=DC280, USB\VID_040A&PID_0130
+%USB\VID_040A&PID_0131.Device%=DC5000,USB\VID_040A&PID_0131
+%USB\VID_040A&PID_0140.Device%=DC15740,USB\VID_040A&PID_0140
+%USB\VID_040A&PID_0200.Device%=DC15740, USB\VID_040A&PID_0200
+%USB\VID_040A&PID_0121.Device%=DC15740, USB\VID_040A&PID_0121
+[ModelsFlashPoint]
+%DigitaCamera%=DigitaDevice,USB\VID_0585&PID_0001
+%DigitaCamera%=DigitaDevice,USB\VID_0585&PID_0002
+%DigitaCamera%=DigitaDevice,USB\VID_0585&PID_0003
+%DigitaCamera%=DigitaDevice,USB\VID_0585&PID_0004
+%DigitaCamera%=DigitaDevice,USB\VID_0585&PID_0005
+%DigitaCamera%=DigitaDevice,USB\VID_0585&PID_0006
+%DigitaCamera%=DigitaDevice,USB\VID_0585&PID_0007
+%DigitaCamera%=DigitaDevice,USB\VID_0585&PID_0008
+%DigitaCamera%=DigitaDevice,USB\VID_0585&PID_0009
+%DigitaCamera%=DigitaDevice,USB\VID_0585&PID_000a
+%DigitaCamera%=DigitaDevice,USB\VID_0585&PID_000b
+%DigitaCamera%=DigitaDevice,USB\VID_0585&PID_000c
+%DigitaCamera%=DigitaDevice,USB\VID_0585&PID_000d
+%DigitaCamera%=DigitaDevice,USB\VID_0585&PID_000e
+%DigitaCamera%=DigitaDevice,USB\VID_0585&PID_000f
+[DC220]
+Include=sti.inf
+Needs=STI.USBSection
+CopyFiles=DC2x0.Files,Kodak.Color
+AddReg=DC2x0.AddReg
+DeviceData=DC220.DeviceData
+SubClass=StillImage
+DeviceType=2
+Capabilities=0x35
+UninstallSection=
+Events=DC220.Events
+ICMProfiles=Kod_srgb.icm
+DriverVer=03/29/2000
+[DC220.DeviceData]
+Model=DC220
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[DC220.Events]
+Connected=%DC220Connected%,{A28BBADE-64B6-11d2-A231-00C04FA31809},*
+Disconnected=%DC220Disconnected%,{143E4E83-6497-11d2-A231-00C04FA31809},*
+[DC260]
+Include=    sti.inf
+Needs= STI.USBSection
+CopyFiles=DC2x0.Files,Kodak.Color
+DelFiles=DC260.DelFiles.Twain32
+AddReg=DC2x0.AddReg
+DeviceData=DC260.DeviceData
+SubClass=StillImage
+DeviceType=2
+Capabilities=0x35
+UninstallSection=
+Events=DC260.Events
+ICMProfiles=Kod_srgb.icm
+DriverVer=03/29/2000
+[DC260.DeviceData]
+Model=DC260
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[DC260.Events]
+Connected=%DC260Connected%,{A28BBADE-64B6-11d2-A231-00C04FA31809},*
+Disconnected=%DC260Disconnected%,{143E4E83-6497-11d2-A231-00C04FA31809},*
+[DC290]
+Include=sti.inf
+Needs=STI.USBSection
+CopyFiles=DC2x0.Files,Kodak.Color
+AddReg=DC2x0.AddReg
+DeviceData=DC290.DeviceData
+SubClass=StillImage
+DeviceType=2
+Capabilities=0x35
+UninstallSection=
+Events=DC290.Events
+ICMProfiles=Kod_srgb.icm
+DriverVer=03/29/2000
+[DC290.Services]
+Include=sti.inf
+Needs=STI.USBSection.Services
+[DC290.DeviceData]
+Model=DC290
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[DC290.Events]
+Connected=%DC290Connected%,{A28BBADE-64B6-11d2-A231-00C04FA31809},*
+Disconnected=%DC290Disconnected%,{143E4E83-6497-11d2-A231-00C04FA31809},*
+[DigitaDevice]
+Include=    sti.inf
+Needs= STI.USBSection
+CopyFiles=DC2x0.Files,Kodak.Color
+AddReg=DC2x0.AddReg
+DeviceData=DigitaDevice.DeviceData
+SubClass=StillImage
+DeviceType=2
+Capabilities=0x35
+UninstallSection=
+Events=DigitaDevice.Events
+ICMProfiles=Kod_srgb.icm
+DriverVer=03/29/2000
+[DigitaDevice.DeviceData]
+ModelID=260,1
+DeviceID=0x000F0001,1
+Model=DC220/DC260
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[DigitaDevice.Events]
+Connected=%DCConnected%,{A28BBADE-64B6-11d2-A231-00C04FA31809},*
+Disconnected=%DCDisconnected%,{143E4E83-6497-11d2-A231-00C04FA31809},*
+[DC2x0.Files]
+dc260usd.dll
+[DC260.DelFiles.Twain32]
+twdcds.ds,,,1
+twdcsc.ds,,,1
+[DC2x0.AddReg]
+HKR,,HardwareConfig,1,4
+HKR,,USDClass,,"{DA87EB0E-6D29-11d2-A23F-00C04FA31809}"
+HKCR,CLSID\{DA87EB0E-6D29-11d2-A23F-00C04FA31809},,,"DC220/DC260 USB Camera USD"
+HKCR,CLSID\{DA87EB0E-6D29-11d2-A23F-00C04FA31809}\InProcServer32,,,%11%\dc260usd.dll
+HKCR,CLSID\{DA87EB0E-6D29-11d2-A23F-00C04FA31809}\InProcServer32,ThreadingModel,,"Both"
+[DC240]
+Include=sti.inf
+Needs=STI.USBSection
+CopyFiles=DC240.Files,Kodak.Color
+AddReg=DC240.AddReg
+DeviceData=DC240.DeviceData
+SubClass=StillImage
+DeviceType=2
+Capabilities=0x35
+UninstallSection=
+Events=DC240.Events
+ICMProfiles=Kod_srgb.icm
+DriverVer=03/29/2000
+[DC240.Services]
+Include=sti.inf
+Needs=STI.USBSection.Services
+[DC240.DeviceData]
+Model=DC240
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[DC240.Events]
+Connected=%DC240Connected%,{A28BBADE-64B6-11d2-A231-00C04FA31809},*
+Disconnected=%DC240Disconnected%,{143E4E83-6497-11d2-A231-00C04FA31809},*
+[DC280]
+Include=sti.inf
+Needs=STI.USBSection
+CopyFiles=DC240.Files,Kodak.Color
+AddReg=DC240.AddReg
+DeviceData=DC280.DeviceData
+SubClass=StillImage
+DeviceType=2
+Capabilities=0x35
+UninstallSection=
+Events=DC280.Events
+ICMProfiles=Kod_srgb.icm
+DriverVer=03/29/2000
+[DC280.Services]
+Include=sti.inf
+Needs=STI.USBSection.Services
+[DC280.DeviceData]
+Model=DC280
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[DC280.Events]
+Connected=%DCConnected%,{A28BBADE-64B6-11d2-A231-00C04FA31809},*
+Disconnected=%DCDisconnected%,{143E4E83-6497-11d2-A231-00C04FA31809},*
+[DC5000]
+Include=sti.inf
+Needs=STI.USBSection
+CopyFiles=DC240.Files,Kodak.Color
+AddReg=DC240.AddReg
+DeviceData=DC5000.DeviceData
+SubClass=StillImage
+DeviceType=2
+Capabilities=0x35
+UninstallSection=
+Events=DC5000.Events
+ICMProfiles=Kod_srgb.icm
+DriverVer=03/29/2000
+[DC5000.Services]
+Include=sti.inf
+Needs=STI.USBSection.Services
+[DC5000.DeviceData]
+Model=DC5000
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+[DC5000.Events]
+Connected=%DCConnected%,{A28BBADE-64B6-11d2-A231-00C04FA31809},*
+Disconnected=%DCDisconnected%,{143E4E83-6497-11d2-A231-00C04FA31809},*
+[DC240.Files]
+dc240usd.dll
+[DC240.AddReg]
+HKR,,HardwareConfig,1,4
+HKR,,USDClass,,"{B64CC5E9-83DA-43A8-B0C8-50769E0F7A6F}"
+HKCR,CLSID\{B64CC5E9-83DA-43A8-B0C8-50769E0F7A6F},,,"DC240/280 USB Camera USD"
+HKCR,CLSID\{B64CC5E9-83DA-43A8-B0C8-50769E0F7A6F}\InProcServer32,,,%11%\dc240usd.dll
+HKCR,CLSID\{B64CC5E9-83DA-43A8-B0C8-50769E0F7A6F}\InProcServer32,ThreadingModel,,"Both"
+[DC15740]
+Include=sti.inf
+Needs=STI.PTPUSBSection
+CopyFiles=Kodak.Color
+AddReg=DC15740.AddReg
+DeviceData=DC15740.DeviceData
+SubClass=StillImage
+DeviceType=2
+Capabilities=0x35
+UninstallSection=
+Events=DC15740.Events
+ICMProfiles=Kod_srgb.icm
+[DC15740.Services]
+Include=sti.inf
+Needs=STI.USBSection.Services
+[DC15740.DeviceData]
+Model=DCPTP
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+TransportCLSID={65aab96d-71b5-44d1-ab9e-488f730e7870}
+[DC15740.Events]
+Connected=%DCConnected%,{A28BBADE-64B6-11d2-A231-00C04FA31809},*
+Disconnected=%DCDisconnected%,{143E4E83-6497-11d2-A231-00C04FA31809},*
+[DC15740.AddReg]
+[Kodak.Color]
+Kod_srgb.icm
+[Strings]
+Msft="Microsoft"
+Mfg="Microsoft"
+MfgKodak="Eastman Kodak Company"
+MfgFlashPoint="Eastman Kodak Company"
+DigitaCamera="USB Digital Camera"
+USB\VID_040A&PID_0100.Device="Kodak DC220 Digital Camera"
+USB\VID_040A&PID_0110.Device="Kodak DC260 Digital Camera"
+USB\VID_040A&PID_0111.Device="Kodak DC265 Digital Camera"
+USB\VID_040A&PID_0112.Device="Kodak DC290 Digital Camera"
+USB\VID_040A&PID_0120.Device="Kodak DC240 Digital Camera"
+USB\VID_040A&PID_0130.Device="Kodak DC280 Digital Camera"
+USB\VID_040A&PID_0131.Device="Kodak DC5000 Digital Camera"
+USB\VID_040A&PID_0121.Device="Kodak PTP Prototype Digital Camera"
+USB\VID_040A&PID_0140.Device="Kodak DC4800 Zoom Digital Camera"
+USB\VID_040A&PID_0200.Device="Kodak Digital Camera"
+TwainDS_220 ="WIA-Kodak DC220 Digital Camera"
+TwainDS_260 ="WIA-Kodak DC260 Digital Camera"
+TwainDS_265 ="WIA-Kodak DC265 Digital Camera"
+TwainDS_290 ="WIA-Kodak DC290 Digital Camera"
+TwainDS_240 ="WIA-Kodak DC240 Digital Camera"
+TwainDS_280 ="WIA-Kodak DC280 Digital Camera"
+TwainDS_5000="WIA-Kodak DC5000 Digital Camera"
+TwainDS_PTPP="WIA-Kodak PTP Prototype Digital Camera"
+TwainDS_4800="WIA-Kodak DC4800 Zoom Digital Camera"
+TwainDS_DC  ="WIA-Kodak Digital Camera"
+DC220Connected="DC220 connected"
+DC260Connected="DC260 connected"
+DC290Connected="DC290 connected"
+DC240Connected="DC240 connected"
+DC280Connected="DC280 connected"
+DC220Disconnected="DC220 disconnected"
+DC260Disconnected="DC260 disconnected"
+DC290Disconnected="DC290 disconnected"
+DC240Disconnected="DC240 disconnected"
+DC280Disconnected="DC280 disconnected"
+DC15740Disconnected="Kodak PTP camera disconnected"
+DC15740Connected="Kodak PTP camera connected"
+DCConnected="Digital camera connected"
+DCDisconnected= "Digital camera  disconnected"

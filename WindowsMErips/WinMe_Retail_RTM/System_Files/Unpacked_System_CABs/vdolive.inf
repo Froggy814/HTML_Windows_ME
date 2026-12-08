@@ -1,0 +1,101 @@
+[Version]
+signature="$CHICAGO$"
+AdvancedINF=2.5
+[DestinationDirs]
+PLAYER.Files.Inf=17   
+PLAYER.Files.Sys=11   
+[DefaultInstall]
+CopyFiles=PLAYER.Files.Sys,PLAYER.Files.Inf
+AddReg=PLAYER.Add.Reg,UninstallKey.Reg,PLAYER.Add.Reg.User
+Updateinis=PLAYER.Update.Ini,PLAYER.Update.Ini.User
+PerUserInstall=Player.Stub.Add
+RunPostSetupCommands=Copy.Plugins
+[PerUserStub]
+AddReg=PLAYER.Add.Reg.User,UninstallKey.Reg
+Updateinis=PLAYER.Update.Ini.User
+[DefaultInstall.NT]
+CopyFiles=PLAYER.Files.Sys,PLAYER.Files.Inf
+AddReg=PLAYER.Add.Reg,UninstallKey.Reg
+Updateinis=PLAYER.Update.Ini
+PerUserInstall=Player.Stub.Add
+[SourceDisksNames]
+1 = "%PackageName%",vdolive.cab,0
+[SourceDisksFiles]
+VDOLIVE.INF=1
+VDOLIV32.EXE=1
+FDECTSP.DLL=1
+VDOPLSTR.DLL=1
+NPSMLVDO.DLL=1
+[PLAYER.Files.Sys]
+VDOLIV32.EXE
+FDECTSP.DLL
+VDOPLSTR.DLL
+NPSMLVDO.DLL
+[PLAYER.Files.Inf]
+VDOLIVE.INF
+[PLAYER.Add.Reg]
+HKLM,Software\Microsoft\Windows\CurrentVersion\Extensions,"vdo",,"VDOLIV32.EXE %1"
+HKCR,VDO,,,"URL: VDOLive Streaming Protocol"
+HKCR,VDO,"URL Protocol",,""
+HKCR,VDO\DefaultIcon,,,"VDOLIV32.EXE,0"
+HKCR,VDO\Shell,,,"play"
+HKCR,VDO\Shell\play\command,,,"VDOLIV32.EXE %1"
+HKCR,VDO\Shell\open\command,,,"VDOLIV32.EXE %1"
+HKCR,.vdo,,,"VDOFile"
+HKCR,.vdo,"Content Type",,"video/vdo"
+HKCR,"MIME\Database\Content Type\video/vdo","Extension",,".vdo"
+HKCR,VDOFile,,,"VDOLive Script (VDO)"
+HKCR,VDOFile\DefaultIcon,,,"VDOLIV32.EXE,0"
+HKCR,VDOFile\Shell,,,"play"
+HKCR,VDOFile\Shell\play\command,,,"VDOLIV32.EXE %1"
+HKCR,VDOFile\Shell\open\command,,,"VDOLIV32.EXE %1"
+[PLAYER.Add.Reg.User]
+HKCU,Software\VDO\Multimedia\VDOLive.ax,"Directory",,"%11%"
+[UninstallKey.Reg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PLAYER,"DisplayName",,"%PackageDesc%" 
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PLAYER,"UninstallString",,"RunDll32 advpack.dll,LaunchINFSection %17%\VDOLive.INF, Uninstall" 
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PLAYER,"QuietUninstallString",,"RunDll32 advpack.dll,LaunchINFSection %17%\VDOLive.INF, Uninstall,5" 
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PLAYER,"RequiresIESysFile",,"4.70.0.1155"
+[Uninstall]
+Delfiles=PLAYER.Files.Sys
+DelReg=UninstallKey.Reg,DelUninstallKey,PLAYER.Add.Reg,PLAYER.Add.Reg.User
+UpdateInis=PLAYER.Update.Ini,Update.Ini.User.Remove,PLAYER.Update.Ini.User,Update.Ini.User.Remove
+PerUserInstall=Player.Stub.Remove
+[PerUserRemove]
+DelReg=PLAYER.Add.Reg.User
+UpdateInis=Update.Ini.User.Remove,PLAYER.Update.Ini.User
+[BeginPromptSection]
+Prompt="%BeginPrompt%"
+ButtonType=YESNO
+Title=%PackageName%
+[EndPromptSection]
+Prompt="%EndPrompt%"
+[DelUninstallKey]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PLAYER
+[PLAYER.Update.Ini]
+win.ini,Extensions,,"vdo=VDOLIV32.EXE ^.vdo"
+[PLAYER.Update.Ini.User]
+[Update.Ini.User.Remove]
+[Strings]
+PackageName="VDOLive Player"
+PackageDesc="VDOLive Player"
+BeginPrompt="Are you sure that you want to remove the VDOLive Player?"
+EndPrompt="The VDOLive Player was successfully removed."
+[Player.Stub.Add]
+DisplayName=%PackageName%
+ComponentID=VDOPlayer
+GUID={58A00AC3-777B-11CF-827D-0020AFF5FF72}
+IsInstalled=1
+Version=2,0,2,0
+Locale=EN
+StubPath=rundll32.exe advpack.dll,LaunchINFSection %17%\vdolive.inf,PerUserstub
+[Player.Stub.Remove]
+DisplayName=%PackageName%
+ComponentID=VDOPlayer
+GUID={58A00AC3-777B-11CF-827D-0020AFF5FF72}
+IsInstalled=0
+Version=2,0,2,0
+Locale=EN
+StubPath=rundll32.exe advpack.dll,LaunchINFSection %17%\vdolive.inf,PerUserRemove
+[Copy.Plugins]
+vdoliv32.exe /COPYPUGINS

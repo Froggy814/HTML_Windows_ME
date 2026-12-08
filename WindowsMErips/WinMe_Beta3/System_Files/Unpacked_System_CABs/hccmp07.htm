@@ -1,0 +1,171 @@
+<HTML XMLNS:helpcenter>
+
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+
+<public:component>
+
+<public:attach event="ondocumentready"              onevent="try { onDocumentReady(); } catch(e) {}" />
+<public:attach event="onload"          for="window" onevent="try { onLoad();          } catch(e) {}" />
+<public:attach event="onunload"        for="window" onevent="try { onUnload();        } catch(e) {}" />
+
+</public:component>
+
+<BODY>
+    <DIV ID=idContainer>
+        <DIV ID=tblTopTable>
+            <TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0 class=IndentSmall>
+            <TR>
+                <TD ID=idIndicator class=Taxonomy-Title height=20px>
+                    <A href="ms-its:%WINDIR%\help\hs.chm::/hs_search.htm" target="HelpCtrContents">Click here for more information on how to search</A>
+                </TD>
+            </TR>
+            <TR>
+                <TD ID=idHeading class=TopHeading valign=bottom height=40px>&nbsp;</TD>
+            </TR>
+            </TABLE>
+        </DIV>
+
+        <TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0 CLASS=Content-TopContainer>
+        <TR HEIGHT="100%">
+           <TD ID=colLeft VALIGN=top WIDTH="320px">
+              <DIV class=Content-ExpandWithVerticalScroll>
+                 <DIV class=IndentSmall>
+                 <TABLE id=tblTaxonomy BORDER=0 CELLSPACING=1 CELLPADDING=1>
+                   <!-- this section will be built in on body load -->
+                 </TABLE>
+                 <DIV id=idNoResult class=Taxonomy-Title>Searching the database...</DIV>
+                 </DIV>
+              </DIV>
+           </TD>
+           <TD ID=colMiddle align=middle WIDTH=8px>
+              <DIV ID=colMiddleHandle class=Content-MiddleHandle>&nbsp;</DIV>
+           </TD>
+           <TD ID=colRight HEIGHT="100%" align=right valign=top>
+			   <helpcenter:hideshow ID=idResize WIDTH=100%></helpcenter:hideshow>
+               <IFRAME ID=idRightPane NAME="HelpCtrContents" SRC="hcp://system/ContentViewer.htm" CLASS=Content-BottomContainer></IFRAME>
+           </TD>
+           <TD ID=colFarRight WIDTH=16px>
+              &nbsp
+           </TD>
+        </TR>
+        </TABLE>
+    </DIV>
+</BODY>
+
+<SCRIPT ID=Script1_Noloc SRC="hcp://system/scripts/Taxonomy.js"></SCRIPT>
+<SCRIPT ID=Script2_Noloc SRC="hcp://system/scripts/FrameCtrl.js"></SCRIPT>
+<SCRIPT ID=Script3_Noloc SRC="hcp://system/scripts/Separator.js"></SCRIPT>
+
+<script>
+
+// localizable variables/filenames
+var L_SearchResultsHeading_StaticText      = "You searched for ";
+var L_NoResultsFromSearchError1_StaticText = "No topics were found for the words you typed.";
+var L_NoResultsFromSearchError2_StaticText = "Please try again using a different word or phrase.";
+
+
+var oIndicator = idIndicator; // The clickable taxonomy indicator.
+var oHeading   = idHeading;   // The heading for current taxonomy node.
+var oResize    = idResize;    // The print/resize buttons group.
+var oTblTaxo   = tblTaxonomy; // The taxonomy table.
+var oNoResult  = idNoResult;  // A DIV to output strings...
+
+//
+// Variable to store the results of the Database queries.
+//
+var qrc_Search_Query     = "";
+var qrc_Search_QueryDone = false;
+var qrc_Search           = null;
+
+/////////////////////////////////////////////////////////////////////////////
+
+element.appendChild(idContainer);
+
+Drag_Init( colMiddleHandle, colLeft );
+
+/////////////////////////////////////////////////////////////////////////////
+
+function onDocumentReady()
+{
+	oResize.Init( element, [ "tblTopTable", "colLeft", "colMiddle", "colFarRight" ], [], "colRight" );
+}
+
+function onLoad()
+{
+    cookie = pchealth.RegisterEvents( "onTravelDone" , 0, onTravelDone  );
+
+    FrameCtrl_Initialize();
+}
+
+function onUnload()
+{
+    pchealth.UnregisterEvents( cookie );
+
+    FrameCtrl_Passivate();
+}
+
+function onTravelDone( event )
+{
+    if(qrc_Search_QueryDone) return;
+    qrc_Search_QueryDone = true;
+
+    COMP_search_BuildPage_DoQuery( window.location.href );
+
+    COMP_search_BuildPage_Contents();
+}
+
+function COMP_search_BuildPage_DoQuery( url )
+{
+	var	obj = Common_DecodeQueryString( url );
+
+
+    qrc_Search_Query = obj.query["query"];
+
+
+    try
+    {
+        qrc_Search = pchealth.KeywordSearch( qrc_Search_Query );
+        if(qrc_Search != null && qrc_Search.Count == 0)
+        {
+            qrc_Search = null;
+        }
+    }
+    catch(e)
+    {
+        qrc_Search = null;
+    }
+}
+
+function COMP_search_BuildPage_Contents()
+{
+    var strInnerHTML;
+
+    strInnerHTML  = "<DIV class=HelpTopics>";
+    strInnerHTML += L_SearchResultsHeading_StaticText + "<I>" + Common_EscapeHTMLTag( qrc_Search_Query ) + "</I>";
+    strInnerHTML += "</DIV>";
+    oHeading.innerHTML = strInnerHTML;
+
+    if(qrc_Search == null || qrc_Search.Count == 0)
+    {
+        strInnerHTML  = "<DIV class=Taxonomy-Title>";
+        strInnerHTML += L_NoResultsFromSearchError1_StaticText + "<BR><BR>";
+        strInnerHTML += L_NoResultsFromSearchError2_StaticText + "<BR>";
+        strInnerHTML += "</DIV>";
+
+	    oNoResult.innerHTML     = strInnerHTML;
+		oNoResult.style.display = "";
+
+        pchealth.HelpSession.IgnoreNavigation();
+        pchealth.Contents.content.Navigate( "ms-its:%WINDIR%\\help\\hs.chm::/hs_no_result.htm", null, "HelpCtrContents", null, null );
+    }
+	else
+	{
+		oNoResult.style.display = "none";
+	}
+
+    Taxonomy_Display( qrc_Search, qrc_Search_Query, null, null, oTblTaxo, oTblTaxo, null );
+}
+
+</script>

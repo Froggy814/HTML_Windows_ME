@@ -1,0 +1,138 @@
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+
+<public:component>
+
+<public:attach event="onclick"          onevent="onClick()"                             />
+<public:attach event="onkeypress"       onevent="onKeyPress()"                          />
+<public:attach event="onpropertychange" onevent="onPropertyChange()"                    />
+
+<public:attach event="oncontentready"   onevent="try { onContentReady(); } catch(e) {}" />
+
+<public:method name="ExecuteQuery" />
+<public:method name="focus"        />
+
+</public:component>
+
+<BODY>
+    <TABLE ID=idTable border=0 cellPadding=0 cellSpacing=1>
+    <TR>
+        <TD>
+            <DIV COLSNAP=2 NOWRAP ID=Search_HC_Text class=ItemHeadingSmall3>Search</DIV>
+        </TD>
+    </TR>
+    <TR>
+        <TD ID=InputField align=right valign=center>
+            <INPUT SIZE=30 ID=idSearchQuery title="Search Help and Support">
+        </TD>
+        <TD valign=center>
+            <BUTTON ID=idSearch class="GoButton" title="Go" style="height: 21px">Go</BUTTON>
+        </TD>
+    </TR>
+    </TABLE>
+</BODY>
+
+<script>
+
+//
+// localizable variables/filenames
+//
+var L_QueryTooLong_Message  = "Your search text is too long. Type a shorter phrase, or just a few keywords.";
+var L_MissingSearch_Message = "You should enter at least one keyword";
+
+
+var oSearchQuery = null;
+var oSearch      = null;
+var fResetTab    = false;
+
+
+function ExecuteQuery()
+{
+    var query = oSearchQuery.value;
+
+    if(query.length > 256)
+    {
+        pchealth.MessageBox( L_QueryTooLong_Message, "OK" );
+        oSearchQuery.focus();
+    }
+    else if(query == "")
+    {
+        pchealth.MessageBox( L_MissingSearch_Message, "OK" );
+        oSearchQuery.focus();
+    }
+    else
+    {
+        var url = "hcp://system/search.htm?query=" + escape(query);
+
+        pchealth.NavBar.content.parentWindow.NavigateContentPanel( url, null );
+    }
+}
+
+function focus()
+{
+    oSearchQuery.focus();
+}
+
+function onClick()
+{
+    if(event.srcElement == oSearch)
+    {
+        ExecuteQuery();
+
+        event.cancelBubble = true;
+        event.returnValue  = false;
+        return false;
+    }
+}
+
+function onKeyPress()
+{
+    if(event.srcElement == oSearchQuery)
+    {
+        if(event.keyCode == 13) // Enter
+        {
+            ExecuteQuery();
+
+            event.cancelBubble = true;
+            event.returnValue  = false;
+            return false;
+        }
+    }
+
+    return true;
+}
+
+function onContentReady()
+{
+    element.appendChild( idTable.cloneNode( true ) );
+
+    oSearchQuery = element.all.item("idSearchQuery");
+    oSearch      = element.all.item("idSearch"     );
+}
+
+function onPropertyChange()
+{
+    switch( event.propertyName )
+    {
+    case "tabIndex":
+        if(fResetTab)
+        {
+            fResetTab = false;
+        }
+        else
+        {
+            oSearchQuery.tabIndex = element.tabIndex;
+            oSearch.tabIndex      = element.tabIndex;
+
+            //
+            // We need to reset the outside property, but this fires a new 'onPropertyChange' event, that should be killed.
+            //
+            fResetTab = true;
+            element.removeAttribute( "tabIndex" );
+        }
+        break;
+    }
+}
+
+</script>

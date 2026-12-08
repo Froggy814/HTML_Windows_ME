@@ -1,0 +1,258 @@
+<html>
+
+<head>
+<link rel="stylesheet" type="text/css" href="../coua.css">
+<meta HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+<title>Troubleshooting modem problems</title>
+</head>
+
+<body>
+
+<h3>Troubleshooting modem problems</h3>
+
+<p>If your modem passes a diagnostics test, the problem is usually with the specific program or component you are trying to use, not with your modem or the modem driver.</p>
+
+<p>To verify whether the modem passes a diagnostics test, carry out the following steps: 
+
+<ol>
+
+  <li>Open <b>Modems properties</b> in Control Panel. If you do not see the <b>Modems</b> icon, click <b>view all Control Panel options</b>.</li>
+
+  <li>On the <b>General</b> tab, verify that your modem is listed.<br>
+
+<br>If your modem is not listed, the driver is not installed properly (or is not installed at all) and your modem cannot be tested. If this is the case, install the modem driver using the steps in the &quot;Verify Modem Type and Model&quot; section of this article.</li>
+
+  <li>Click the <b>Diagnostics</b> tab, click the COM port to which your modem is attached, and then click <b>More Info</b>.<br>
+<br>
+If the <b>More Info</b> dialog box appears without an error message and displays a series of <b>AT</b> commands and responses, the modem has passed a diagnostics test.</li>
+</ol>
+
+<h4>Supported hardware</h4>
+
+<p>The Windows Hardware Compatibility List (HCL) lists the devices Windows supports. To find out whether your modem is listed, check the HCL at the following Microsoft Web site:<br>
+<br>
+<a class="LINK" href="http://www.microsoft.com/hcl">http://www.microsoft.com/hcl</a></p>
+
+<p>If your modem is listed, you may have an old or out-of-date modem driver. (Refer to the &quot;Current Modem Drivers&quot; section of this article.) If you do not have access to your modem, check the Hcl.txt file on the Windows Millennium Edition (Windows ME) CD-ROM.</p>
+
+<h4>Current modem drivers</h4>
+
+<p>Many modem issues are related to old or out-of-date modem drivers. You should verify that you are using the most current driver for your modem. To do so, contact the manufacturer of your modem to inquire about the availability of a new or updated modem driver. For additional information about how to locate contact information for your modem manufacturer, click the article numbers below to view the articles in the Microsoft Knowledge Base: </p>
+
+<p><a class="LINK" href="http://www.microsoft.com/ContentRedirect.asp?prd=winme&id=65416&pver=4.9">Q65416</a>
+  &quot;Hardware and Software Third-Party Vendor Contact List, A-K&quot;</p>
+
+<p><a class="LINK" href="http://www.microsoft.com/ContentRedirect.asp?prd=winme&id=60781&pver=4.9">Q60781</a>
+  &quot;Hardware and Software Third-Party Vendor Contact List, L-P&quot;</p>
+
+<p><a class="LINK" href="http://www.microsoft.com/ContentRedirect.asp?prd=winme&id=60782&pver=4.9">Q60782</a>
+  &quot;Hardware and Software Third-Party Vendor Contact List, Q-Z&quot;</p>
+
+<h4>Verify modem type and model</h4>
+
+<p>If Windows ME detects your modem but the modem still does not work, carry out the following steps to verify that your modem type and model is listed correctly: 
+
+<ol>
+
+ <li>Open <b>Modems properties</b> in Control Panel. If you do not see the <b>Modems</b> icon, click <b>view all Control Panel options</b>.</li>
+ 
+  <li>On the <b>General</b> tab, verify that the modem listed is the correct modem.</li>
+</ol>
+</p>
+
+
+<p>If an incorrect modem is listed or if there is no modem listed even though Windows ME detected one, update the modem driver by carrying out the following steps: 
+
+<ol>
+   <li>Open <b>System properties</b> in Control Panel. If you do not see the <b>System</b> icon, click <b>view all Control Panel options</b>.</li>
+  
+  <li>Click the <b>Device Manager</b> tab, and then double-click the plus sign next to <b>Modem</b>.<br>
+<br>
+If the <b>Modem</b> branch does not exist, double-click the plus sign next to <b>Other Devices</b>.</li>
+
+<li>Double-click your modem.</li>
+
+<li>Click the <b>Driver</b> tab, and then click <b>Update Driver</b>.</li>
+
+</ol>
+</p>
+
+<p>You can use the Windows ME Update Device Driver wizard to search for the best driver or display a list from which you can select the appropriate driver. If you use the Update Device Driver wizard to search for a driver, you can also specify a location for the driver. Drivers for some additional modems are included in the Drivers\Modem folder on the Windows ME CD-ROM. If the correct driver appears in Device Manager but your modem still does not work properly, troubleshoot the problem using the appropriate methods below for your modem type. <br>
+<br>
+There are three basic types of modems: 
+
+<ul>
+  <li>Standard</li>
+  <li>Controllerless</li>
+  <li>Software</li>
+
+</ul>
+</p>
+
+<h4>Standard modem</h4>
+
+<p>A standard modem has the following five components: 
+
+<ol>
+  <li>Hardware telephone line interface with connectors, high-voltage transient protection, ring detectors, relays, transformers, codecs, and so on.</li>
+
+  <li>Digital signal processing (for example, V.34 signaling).</li>
+
+  <li>Modem-to-modem protocols (for example, V.42 error control and V.42bis data compression).</li>
+
+  <li>Modem control command interpreter (for example, V.25ter and proprietary command sets).</li>
+
+  <li>Serial PC-modem interface, either a COM port (V.24) or a serial port device exposed on another bus (ISA, PC Card, PCI).</li>
+
+</ol>
+</p>
+
+<h4>Controllerless modem</h4>
+
+<p>A controllerless modem implements the items 3 through 5 in a Windows
+driver. (In contrast, a software modem implements items 2 through 5 in
+a Windows driver.) The lower end of either driver connects to proprietary hardware through a bus-specific driver. More broadly defined, a Windows modem includes any modem that depends on a Windows driver. In particular, this group includes modems installed on Universal Serial Bus (USB). USB modems can be complete items 1 through 4, controllerless (items 1 and 2), or software (item 1).</p>
+
+<p>It can be difficult to differentiate between a standard modem and a controllerless modem or software modem. The best way to identify your type of modem is to check the documentation included with your modem or computer (if the modem was preinstalled). </p>
+
+<h4>Controllerless and software modem troubleshooting</h4>
+
+<p>Windows ME should typically detect the presence of a controllerless or software modem and add it in Device Manager. However, A controllerless or software modem can be undetected because of any of the following reasons: 
+
+<ul>
+  <li>The modem was previously detected (whether drivers were installed for it or not). In this case, the modem should be listed in Device Manager, and you can update the driver using the procedure described in the &quot;Verify modem type and model&quot; section of this article.</li>
+
+  <li>The modem drivers were installed and then removed, but some registry entries still exist. You need to remove the registry entries before the modem can be detected again. To clear some controllerless and software modem-related registry entries, carry out the following steps:
+
+    <ol>
+      <li>Insert the Windows ME CD-ROM and locate the Wmremove.inf file in the Tools\Mtsutil folder.</li>
+
+      <li>Right-click the file, and then click <b>Install</b>.</li>
+
+      <li>Restart your computer.</li>
+
+<p>If Windows ME still does not detect your modem, the Wmremove.inf tool may not have removed all the necessary registry entries. To resolve this issue, contact your hardware manufacturer.</p></li>
+</ol>
+
+  <li>Something may physically be wrong with the modem. Contact your modem manufacturer for the correct procedure to test your Windows-only modem.</li>
+
+</ul>
+</p>
+
+<p>If your modem still does not work after you install the drivers, there may be a resource conflict or an issue specific to your controllerless or software modem. To determine if this is the case, refer to the &quot;Additional troubleshooting&quot; section of this article. </p>
+
+<h4>Standard modem troubleshooting</h4>
+
+<p>Check that the modem is working correctly by testing direct communication to the COM port: 
+
+<ol>
+  <li>Use your Emergency Boot Disk to restart your computer.</li>
+
+  <li>At a command prompt, type the following command and then press ENTER:
+<br>
+<br>
+<b>echo atm1l3x0dt12345 &gt; com<i>x</i></b> (where <i>x</i> is the serial port number to which the modem is connected)</P>
+
+<P>The command <b>atm1l3x0dt12345</b> is a signal to the modem to dial the numbers &quot;12345.&quot;</p>
+
+<ul>
+<li><b>at</b> (Attention) signals to the modem that it is about to receive information.</li>
+
+<li><b>m1</b> is a universal command to turn the modem's speaker on if it is off by default.</li>
+
+<li><b>l3</b> is a universal command to raise the modem's speaker volume to
+the maximum level if it is at the lowest by default.</li>
+
+<li><b>x0</b> is a universal command that signals the modem to run the command without waiting for a dial tone (this is useful if modem and voice calls use the same phone line).</li>
+
+<li><b>dt12345</b> instructs the modem to dial the digits 12345.</li>
+</ul>      
+
+<li>The modem should dial the touch-tone digits &quot;12345.&quot; Hang up the modem by typing the following command:
+
+	<p><b>echo ath0 &gt; com<i>x</i></b></p></li>
+
+<li>Remove your Emergency Boot Disk, and then restart your computer.</li>
+</ol>
+
+<p>If the modem does not respond with a dial tone or communication signal, check your modem for damage. </p>
+
+<h4>Additional troubleshooting</h4>
+
+<b>Resource conflicts</b>
+<p>If your modem is set to use the same resources as another device in your computer, there is a resource conflict and either or both of the devices may not work. A standard modem uses input/output (I/O) address and interrupt request (IRQ) resource settings. In addition to these settings, controllerless and software modems also frequently use a direct memory access (DMA) setting.</p>
+
+<p>Use Device Manager to determine whether there is a resource conflict:</p>
+
+<ol>
+
+<li>Open <b>System properties</b> in Control Panel. If you do not see the <b>System</b> icon, click <b>view all Control Panel options</b>.</li>
+  
+  <li>Click the <b>Device Manager</b> tab.</li>
+</ol>
+
+<p>Typically, if there is a resource conflict that prevents one device from working, an exclamation point in a yellow circle is displayed next to the device. In some cases, however, a controllerless or software modem that conflicts with another device may not have an exclamation point in a yellow circle displayed next to it. In this case, you must determine whether there is a conflict yourself by checking the resource settings: 
+
+<ol>
+
+<li>On the <b>Device Manager</b> tab, click the plus sign next next to the <b>Modem</b> branch to expand it.</li>
+
+<li>Double-click your modem, and then click the <b>Resources</b> tab.<br>
+<br>
+If the <b>Resources</b> tab does not exist, your modem's resources cannot be
+configured by Windows ME. To determine the resources your modem is using, consult the documentation included with your modem.</li>
+
+<li>Note the resource settings used by your modem, and then click <b>OK</b>.
+</li>
+
+<li>Double-click <b>Computer</b> to view all the resource settings in use on your computer, listed by resource. Click each resource setting to determine whether there is another device using any of the same settings your modem is using.<br>
+<br>
+You can disregard hardware using the <b>IRQ Holder For PCI Steering</b>
+    setting. This does not cause a resource conflict. </li>
+</ol>
+
+<p>If another device is using any of the same settings as your modem, you either need to change the setting for that device or for your modem. If the device is a Plug and Play device, you may be able to do this on the <b>Resources</b> tab in Device Manager, although some devices may require you to change jumper pins or dip switches on the device itself. To determine the best way to change resource settings for the device, consult the documentation included with the device or your computer.</p>
+
+<p>Because controllerless and software modems are Plug and Play, you should be able to change the settings for the modem using Device Manager. To do so, carry out the following steps: 
+
+<ol>
+<li>Double-click the <b>Modem</b> branch to expand it, and then double-click your controllerless or software modem.</li>
+
+<li>On the <b>Resources</b> tab, clear the <b>Use Automatic Settings</b> check box.</li>
+
+<li>In the <b>Setting Based On</b> box, click a basic configuration with settings that do not conflict with any other device.<br>
+<br>
+If none of the available basic configurations have settings that do not conflict with any other device, you may need to change some resource settings manually. To do so, click the last available basic configuration, double-click the resource setting you need to change, click <b>OK</b>, and then click <b>OK</b>.</li>
+
+</ol>
+
+<b>COM port detection</b>
+
+<p>If you suspect the issue is with your COM port, check for conflicts in Device Manager: 
+
+<ol>
+   <li>Open <b>System properties</b> in Control Panel. If you do not see the <b>System</b> icon, click <b>view all Control Panel options</b>.</li>
+
+  <li>Click the <b>Device Manager</b> tab, and then double-click the <b>Ports (COM &amp; LPT) Modem</b> branch to expand it.<br>
+<br>
+If a communications port is not listed, your COM port has not be detected. To install a COM port:<br>
+<br>
+    <ol type="a">
+     <li>Open the <b>Add new Hardware</b> wizard in Control Panel. If you do not see the <b>Add New Hardware</b> icon, click <b>view all Control Panel options</b>.</li>
+ 
+      <li>Follow the instructions on your screen to detect the COM port.</li>
+
+    </ol>
+
+  <li>On the <b>Resources</b> tab, clear the <b>Use Automatic Settings</b> check box.</li>
+
+  <li>In the <b>Setting Based On</b> box, click a basic configuration with settings that do not conflict with any other device.<br>
+<br>
+If none of the available basic configurations have settings that do not conflict with any other device, you may need to change some resource settings manually. To do so, click the last available basic configuration, double-click the resource setting you need to change, click <b>OK</b>, and then click <b>OK</b> again.</li>
+
+</ol>
+
+<p>This information is also available in the Microsoft Knowledge Base. If you would like to view this information online, see Knowledge Base article number <A HREF="http://www.microsoft.com/ContentRedirect.asp?prd=winme&id=253633&pver=4.9"> Q253633</a>, &quot;How to Troubleshoot Modems in Windows ME.&quot;</p>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+[Version]
+LayoutFile = layout.inf, layout1.inf, layout2.inf
+signature="$Chicago$"
+Class=Net
+ClassGUID = {4d36e972-e325-11ce-bfc1-08002be10318}
+provider=%V_PROVIDER%
+DriverVer=06/08/2000
+[Manufacturer]
+%V_IBM%=IBM
+[ControlFlags]
+ExcludeFromSelect=PCI\VEN_1014&DEV_0053
+[IBM]
+%IBMTB25.DeviceDesc%=IBMTB25.ndi, PCI\VEN_1014&DEV_0053  
+[IBMTB25.ndi]
+AddReg    = IBMTB25.id.reg, IBMTB25.parms, IBMTB25Flags.reg, IBMTB.win.reg, IBMTB25.win.reg
+DeviceID  = "PCI\VEN_1014&DEV_0053"
+LogConfig = DefaultConfig
+DriverVer=06/08/2000
+[IBMTB25.id.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_1014&DEV_0053"
+[IBMTB25Flags.reg]
+HKR,NDI\params\NetAddress     , flag , 1 , 30 , 00 , 00 , 00
+HKR,NDI\params\MaxTransmits   , flag , 1 , 30 , 00 , 00 , 00
+HKR,NDI\params\MaxTxFrameSize , flag , 1 , 30 , 00 , 00 , 00
+HKR,NDI\params\MinRcvBuffs    , flag , 1 , 30 , 00 , 00 , 00
+HKR,NDI\params\RcvBuffSize    , flag , 1 , 30 , 00 , 00 , 00
+HKR,NDI\params\MaxSubchn      , flag , 1 , 30 , 00 , 00 , 00
+[IBMTB.win.reg]
+HKR,               ,    PlatformType,    ,   "200"
+HKR,               ,    AdapterBusType,  ,   "5"
+HKR,               ,    CardId,          ,   "269746259"
+HKR, NDI\Interfaces,    DefUpper,        ,  "ndisatm"
+HKR, NDI\Interfaces,    UpperRange,      ,  "ndisatm"
+HKR, NDI\Interfaces,    DefLower,        ,   "ethernet"
+HKR, NDI\Interfaces,    LowerRange,      ,   "ethernet"
+HKR,Ndi\Compatibility,RequireAll,,"ATMUNI"
+[IBMTB25.parms]
+HKR,NDI\params\NetAddress, ParamDesc,,  "Network address"
+HKR,NDI\params\NetAddress, type     ,,  edit
+HKR,NDI\params\NetAddress, LimitText,,  13
+HKR,NDI\params\NetAddress, UpperCase,,  1
+HKR,NDI\params\NetAddress, default  ,,  ""
+HKR,NDI\params\NetAddress, optional ,,  1
+HKR,NDI\params\MaxTransmits, ParamDesc ,, "Maximum transmits"
+HKR,NDI\params\MaxTransmits, type      ,, int
+HKR,NDI\params\MaxTransmits, min       ,, 16
+HKR,NDI\params\MaxTransmits, max       ,, 1024
+HKR,NDI\params\MaxTransmits, step      ,, 1
+HKR,NDI\params\MaxTransmits, default   ,, 1024
+HKR,NDI\params\MaxTxFrameSize, ParamDesc ,, "Max xmit frame size"
+HKR,NDI\params\MaxTxFrameSize, type      ,, int
+HKR,NDI\params\MaxTxFrameSize, min       ,, 1
+HKR,NDI\params\MaxTxFrameSize, max       ,, 32767
+HKR,NDI\params\MaxTxFrameSize, step      ,, 1
+HKR,NDI\params\MaxTxFrameSize, default   ,, 10240
+HKR,NDI\params\MinRcvBuffs, ParamDesc ,, "Min adapt receive buffers"
+HKR,NDI\params\MinRcvBuffs, type      ,, int
+HKR,NDI\params\MinRcvBuffs, min       ,, 16
+HKR,NDI\params\MinRcvBuffs, max       ,, 512
+HKR,NDI\params\MinRcvBuffs, step      ,, 1
+HKR,NDI\params\MinRcvBuffs, default   ,, 128
+HKR,NDI\params\RcvBuffSize, ParamDesc ,, "Receive buffer size"
+HKR,NDI\params\RcvBuffSize, type      ,, int
+HKR,NDI\params\RcvBuffSize, min       ,, 48
+HKR,NDI\params\RcvBuffSize, max       ,, 32000
+HKR,NDI\params\RcvBuffSize, step      ,, 1
+HKR,NDI\params\RcvBuffSize, default   ,, 2048
+HKR,NDI\params\MaxSubchn, ParamDesc ,, "Maximum ATM Connections"
+HKR,NDI\params\MaxSubchn, type      ,, int
+HKR,NDI\params\MaxSubchn, min       ,, 32
+HKR,NDI\params\MaxSubchn, max       ,, 128
+HKR,NDI\params\MaxSubchn, step      ,, 1
+HKR,NDI\params\MaxSubchn, default   ,, 128
+[IBMTB25.win.reg]
+HKR,        ,        DevLoader,          , *ndis
+HKR,        ,        DeviceVxDs,         , IBMTB25.sys
+HKR,        ,        EnumPropPages,      , "netdi.dll,EnumPropPages"
+HKR,    NDIS,        LogDriverName,      , "IBMTB25"
+HKR,    NDIS,        MajorNdisVersion,  1, 04
+HKR,    NDIS,        MinorNdisVersion,  1, 0A
+HKR,    NDI\Install, ndis3,              , "IBMTB25.ndis3"
+[IBMTB25.ndis3]
+CopyFiles = IBMTB25.ndis3.CopyFiles
+[IBMTB25.ndis3.CopyFiles]
+IBMTB25.sys,,,2
+[DestinationDirs]
+DefaultDestDir                 =11
+IBMTB25.ndis3.CopyFiles        =11
+[strings]
+V_PROVIDER          =    "IBM"
+V_IBM               =    "IBM"
+IBMTB25.DeviceDesc  =    "IBM Turboways 25 ATM PCI Adapter"
+IBMTB25.DriverDesc  =    "IBM Turboways 25 ATM PCI Adapter Driver"

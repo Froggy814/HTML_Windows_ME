@@ -1,0 +1,1017 @@
+[Version]
+signature="$CHICAGO$"
+Class=Monitor
+ClassGuid={4D36E96E-E325-11CE-BFC1-08002BE10318}
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+Provider=%MS%
+DriverVer=06/08/2000
+[Manufacturer]
+%Acer%=Acer
+%BRIDGE%=BRIDGE
+%COMPAQ%=COMPAQ
+%Daewoo%=Daewoo
+%Digital%=Digital
+%DELL%=DELL
+%Delta%=Delta
+%ELSA%=ELSA
+%GWY%=GWY
+%Hitachi%=Hitachi
+%HP%=HP
+%HYUNDAI%=HYUNDAI
+%IBM%=IBM
+%ICL%=ICL
+%Iiyama%=Iiyama
+%PLB%=PLB
+%KDS%=Korea_Data_Systems
+%Fujitsu%=Fujitsu 
+[Acer]
+%api1455%=api1455.install,Monitor\API5514
+%api1555%=api1555.install,Monitor\API5515
+%api55s%=api55s.install,Monitor\API9802
+%ACER77S%=ACER77S.install,Monitor\API0398
+[BRIDGE]
+%BM-17C%=BM-17C.Install, Monitor\BRG00AB
+[COMPAQ]
+%MV500% =MV500.Install, Monitor\CPQ3012
+%MV400% =MV400.Install, Monitor\CPQ3014 
+%MV700% =MV700.Install, Monitor\CPQ3013
+%S700%=S700.Install, Monitor\CPQ1349
+%S900%=S900.Install, Monitor\CPQ1350
+%TFT8000%=TFT8000.Install, Monitor\CPQ1329
+%V900%=V900.Install, Monitor\CPQ1325
+[Daewoo]
+%519B%=519B.Install, Monitor\DWE5193
+%710BDae%=710BDae.Install, Monitor\DWE7103
+%710C%=710C.Install, Monitor\DWE7104
+%901D%=901D.Install, Monitor\DWE9015
+[Digital]
+%FR-PCXAV-YY%=FR-PCXAV-YY.Install, Monitor\DEC0739
+%FR-PCXAV-WY%=FR-PCXAV-WY.Install, Monitor\DEC06F9
+%FR-PCXAV-TZ%=FR-PCXAV-TZ.Install,Monitor\DEC9A06
+%DEC_1082%=DEC_1082.Install, Monitor\DEC043A
+%FR-PCXAV-VY%=FR-PCXAV-VY.Install, Monitor\DEC06D9
+%FR-PCXAV-VZ%=FR-PCXAV-VZ.Install, Monitor\DEC06DA
+[DELL]
+%D1569%=D1569.install, Monitor\DEL1569
+%800M%=800M.Install, Monitor\DEL5697
+%828fi%=828fi.Install, Monitor\DEL3319
+%D1226H%=D1226H.Install, Monitor\DEL7077
+%D825TM%=D825TM.Install, Monitor\DEL512C
+%D1028L%=D1028L.Install, Monitor\DEL730B
+%D1025HE%=D1025HE.Install, Monitor\DEL6124
+%P990%=P990.Install, Monitor\DEL50DD
+%1500FP%=1500FP.Install, Monitor\DEL715D
+%M1110%=M1110.Install, Monitor\DEL93D5
+%M770%=M770.Install, Monitor\DEL71A5
+[Delta]
+%DA995%=DA995.Install, Monitor\DPC0995
+%DC770%=DC770.Install, Monitor\DPC1770
+%DE570%=DE570.Install, Monitor\DPC4570
+[ELSA] 
+%ECOMO17%=ECOMO17.Install, Monitor\ELS4160 
+[GWY]
+%VX-1100%=VX-1100.Install, Monitor\GWY0454
+%VX900%=VX900.Install,  Monitor\GWY9095
+%EV700-H%=EV700-H.Install,  Monitor\GWY7659
+%EV500%=EV500.install,Monitor\GWY138A
+%EV700_1%=EV700_1.Install,Monitor\GWY1B5C
+%VX-700%=VX-700.Install, Monitor\GWY044D
+%DL27%=DL27.Install, Monitor\GWY0A8D
+%DL36%=DL36.Install, Monitor\GWY0E11
+%VX900T%=VX900T.Install, Monitor\GWY00C0
+[Hitachi]
+%CM753%=CM753.Install, Monitor\HTCAC22
+%CM803%=CM803.Install, Monitor\HTCABEA
+%CM811%=CM811.Install, Monitor\HTCAC46
+%CM812%=CM812.Install, Monitor\HTCAC47
+%CM500E%=CM500E.Install, Monitor\HTCAFCE
+%CM752%=CM752.Install, Monitor\HTCAC15
+%CM813%=CM813.Install, Monitor\HTCAC48
+%CM814%=CM814.Install, Monitor\HTCAC49
+%CM640ET%=CM640ET.Install, Monitor\HTCAFFA
+[HP]
+%D2826%=D2826.Install, Monitor\HWP0B0A
+%D2838%=D2838.Install, Monitor\HWP0B16
+%HPD2832A%=HPD2832A.install,Monitor\HWP0B10
+[HYUNDAI]
+%HL-2885B%=HL-2885B.Install, Monitor\HEI288B
+%HT-7695B%=HT-7695B.Install, Monitor\HEI769B
+%HL-7770A%=HL-7770A.Install, Monitor\HEI777A
+%HL-7770RD%=HL-7770RD.Install, Monitor\HEI777D
+%7687%=7687.Install, Monitor\HEI768B
+[IBM]
+%IBM_MM75%=IBM_MM75.Install, Monitor\IBM0850
+%IBM_MM55%=IBM_MM55.Install, Monitor\IBM0844
+%IBM7234%=IBM7234.Install, Monitor\IBM7234
+%IBM7254%=IBM7254.Install, Monitor\IBM7254
+%IBM_9514%=IBM_9514.Install, Monitor\IBM252A
+%IBM_2235%=IBM_2235.Install, Monitor\IBM08BB
+%IBM_2237%=IBM_2237.Install, Monitor\IBM08BD
+%IBM_9513%=IBM_9513.Install, Monitor\IBM2529
+%IBM2236%=IBM2236.install,Monitor\IBM2236
+[ICL]
+%ICL-e176%=ICL-e176, Monitor\ICL2A00
+%ICL-x154%=ICL-x154, Monitor\ICL2900
+%ICL-x191%=ICL-x191.Install, Monitor\ICL2800
+%FUJITSU1568%=FUJITSU1568.Install, Monitor\FPA2D30
+%FUJITSU1769%=FUJITSU1769.Install, Monitor\FPA2DF9
+%FMVDP98X1%=FMVDP98X1.Install, Monitor\FUJ5110
+%FMVDP84X2%=FMVDP84X2.Install, Monitor\FUJ7110
+%FUJ-e155%=FUJ-e155.Install, Monitor\FUJ3118
+%FUJ-x150f%=FUJ-x150f.Install, Monitor\FUJ0119
+%FUJ-x176%=FUJ-x176.Install, Monitor\FUJ2118
+%FMVDP97X4%=FMVDP97X4.Install, Monitor\FUJ6110
+%VL14TX1%=VL14TX1.Install, Monitor\FUJ9111
+%FUJ-x177%=FUJ-x177.Install, Monitor\FUJ2218
+%FMVDP97X3%=FMVDP97X3.Install, Monitor\FUJAA01
+%FMVDP97X5%=FMVDP97X5.Install, Monitor\FUJ6210
+%FMVDP84X3%=FMVDP84X3.Install, Monitor\FUJ7210
+%VL15TX1%=VL15TX1.Install, Monitor\FUJ8111
+%FUJ-x177a%=FUJ-x177a.Install, Monitor\FUJ2318
+[Iiyama]
+%TXA3601GT%=TXA3601GT.Install, Monitor\IVM3601
+%TXA3811HT%=TXA3811HT.Install, Monitor\IVM3801
+%A901H%=A901H.Install, Monitor\IVM1901
+%S901G%=S901G.Install, Monitor\IVM1900
+%S102g%=S102g.Install, Monitor\IVM2120
+%A102G%=A102G.Install, Monitor\IVM2128
+[PLB]
+%1510%=1510.Install, Monitor\PLB1510
+%1410%=1410.Install, Monitor\PLB1410
+%PLB1910%=PLB1910.Install, Monitor\PLB1910
+%PLB1710%=PLB1710.Install, Monitor\PLB1710
+[Korea_Data_Systems]
+%VS-4D%=VS-4D.install,Monitor\KDS05AF  
+%VS-5%=VS-5.install,Monitor\KDS05E6
+%VS-55%=VS-55.install,Monitor\KDS05F5 
+%VS-7%=VS-7.install,Monitor\KDS06C2
+%VS-9%=VS-9.install,Monitor\KDS06D6
+%VS-19%=VS-19.install,Monitor\KDS07D0
+%VS-21%=VS-21.install,Monitor\KDS0834
+%AV-5T%=AV-5T.install,Monitor\KDS1540
+%VS-4%=VS-4.install,Monitor\KDS05AC
+%AV-7T%=AV-7T.install,Monitor\KDS1740
+%VS-195%=VS-195.install,Monitor\KDS1980
+%VS-19SN%=VS-19SN.install,Monitor\KDS1981
+[Fujitsu]
+%FMVDP84X1%=FMVDP84X1.Install, Monitor\FUJB801
+%FMVDP97X2%=FMVDP97X2.Install, Monitor\FUJA901
+%FMVDP97X3%=FMVDP97X3.Install, Monitor\FUJAA01
+%FUJITSU_1554%=FUJITSU_1554.Install, Monitor\FPA0612
+[api1455.install]
+DelReg=DEL_CURRENT_REG
+AddReg=api1455.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[api1555.install]
+DelReg=DEL_CURRENT_REG
+AddReg=api1555.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[api55s.install]
+DelReg=DEL_CURRENT_REG
+AddReg=api55s.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[ACER77S.install]
+DelReg=DEL_CURRENT_REG
+AddReg=ACER77S.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[BM-17C.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=BM-17C.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[MV500.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=MV500.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[MV400.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=MV400.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[MV700.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=MV700.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[S700.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=S700.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[S900.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=S900.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[TFT8000.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=TFT8000.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[V900.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=V900.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[V1000.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=V1000.AddReg, 1800, DPMS
+[519B.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=519B.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[710BDae.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=710BDae.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[710C.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=710C.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[901D.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=901D.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[FR-PCXAV-YY.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FR-PCXAV-YY.AddReg,1280,DPMS
+DriverVer=06/08/2000
+[FR-PCXAV-WY.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FR-PCXAV-WY.AddReg,1600,DPMS
+DriverVer=06/08/2000
+[FR-PCXAV-TZ.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FR-PCXAV-TZ.AddReg,1600,DPMS
+DriverVer=06/08/2000
+[DEC_1082.Install]
+DelReg=DEL_CURRENT_REG 
+AddReg=DEC_1082.AddReg, 1920, DPMS
+DriverVer=06/08/2000
+[FR-PCXAV-VY.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FR-PCXAV-VY.AddReg,1600,DPMS
+DriverVer=06/08/2000
+[FR-PCXAV-VZ.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FR-PCXAV-VZ.AddReg,1600,DPMS
+DriverVer=06/08/2000
+[D1569.install]
+DelReg=DEL_CURRENT_REG
+AddReg=D1569.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[800M.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=800M.AddReg, 1280 ,DPMS
+DriverVer=06/08/2000
+[828fi.Install]
+DelReg=DEL_CURRENT_REG    
+AddReg=828fi.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[D1226H.Install]
+DelReg=DEL_CURRENT_REG    
+AddReg=D1226H.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[D825TM.Install]
+DelReg=DEL_CURRENT_REG    
+AddReg=D825TM.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[D1028L.Install]
+DelReg=DEL_CURRENT_REG    
+AddReg=D1028L.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[D1025HE.Install]
+DelReg=DEL_CURRENT_REG    
+AddReg=D1025HE.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[P990.Install]
+DelReg=DEL_CURRENT_REG    
+AddReg=P990.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[1500FP.Install]
+DelReg=DEL_CURRENT_REG    
+AddReg=1500FP.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[M1110.Install]
+DelReg=DEL_CURRENT_REG    
+AddReg=M1110.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[M770.Install]
+DelReg=DEL_CURRENT_REG    
+AddReg=M770.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[DA995.Install]
+DelReg=DEL_CURRENT_REG   		
+AddReg=DA995.AddReg, 1600, DPMS    
+DriverVer=06/08/2000
+[DC770.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=DC770.AddReg, 1280, DPMS	     
+DriverVer=06/08/2000
+[DE570.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=DE570.AddReg, 1280, DPMS	   
+DriverVer=06/08/2000
+[ECOMO17.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=ECOMO17.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[VX-1100.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=VX-1100.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[VX900.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=VX900.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[EV700-H.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=EV700-H.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[EV500.Install]
+AddReg=EV500.AddReg,1280,DPMS
+DelReg=DEL_CURRENT_REG
+DriverVer=06/08/2000
+[EV700_1.Install]
+AddReg=EV700_1.AddReg,1280,DPMS
+DelReg=DEL_CURRENT_REG
+DriverVer=06/08/2000
+[VX-700.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=VX-700.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[DL27.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=DL27.AddReg, 800, DPMS
+DriverVer=06/08/2000
+[DL36.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=DL36.AddReg, 800, DPMS
+DriverVer=06/08/2000
+[VX900T.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=VX900T.AddReg, 1600, DPMS,
+DriverVer=06/08/2000
+[CM753.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=CM753.AddReg, 1600B, DPMS
+DriverVer=06/08/2000
+[CM803.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=CM803.AddReg, 1600B, DPMS
+DriverVer=06/08/2000
+[CM811.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=CM811.AddReg, 1600B, DPMS
+DriverVer=06/08/2000
+[CM812.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=CM812.AddReg, 1600B, DPMS
+DriverVer=06/08/2000
+[CM500E.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=CM500E.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[CM752.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=CM752.AddReg, 1600B, DPMS
+DriverVer=06/08/2000
+[CM813.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=CM813.AddReg, 1856, DPMS
+DriverVer=06/08/2000
+[CM814.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=CM814.AddReg, 1856, DPMS
+DriverVer=06/08/2000
+[CM640ET.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=CM640ET.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[D2826.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=D2826.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[D2838.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=D2838.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[HPD2832A.install]
+DelReg=DEL_CURRENT_REG
+AddReg=HPD2832A.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[HL-2885B.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=HL-2885B.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[HT-7695B.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=HT-7695B.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[HL-7770A.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=HL-7770A.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[HL-7770RD.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=HL-7770RD.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[7687.Install]
+AddReg=7687.AddReg,1600,DPMS
+DelReg=DEL_CURRENT_REG
+DriverVer=06/08/2000
+[IBM_MM75.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=IBM_MM75.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[IBM_MM55.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=IBM_MM55.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[IBM7234.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=IBM7234.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[IBM7254.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=IBM7254.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[IBM_9514.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=IBM_9514.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[IBM_2235.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=IBM_2235.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[IBM_2237.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=IBM_2237.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[IBM_9513.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=IBM_9513.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[IBM2236.install]
+DelReg=DEL_CURRENT_REG
+AddReg=IBM2236.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[ICL-e176]
+DelReg=DEL_CURRENT_REG
+AddReg=ICL-e176.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[ICL-x154]
+DelReg=DEL_CURRENT_REG
+AddReg=ICL-x154.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[ICL-x191.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=ICL-x191.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[FUJITSU1568.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FUJITSU1568.AddReg, 1280, DPMS 
+DriverVer=06/08/2000
+[FUJITSU1769.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FUJITSU1769.AddReg, 1280, DPMS 
+DriverVer=06/08/2000
+[FMVDP98X1.Install]
+DelReg=DEL_CURRENT_REG   		  
+AddReg=FMVDP98X1.AddReg, 1600, DPMS 
+DriverVer=06/08/2000
+[FMVDP84X2.Install]
+DelReg=DEL_CURRENT_REG   		  
+AddReg=FMVDP84X2.AddReg, 1024, DPMS 
+DriverVer=06/08/2000
+[FUJ-e155.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FUJ-e155.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[FUJ-x150f.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FUJ-x150f.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[FUJ-x176.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FUJ-x176.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[FMVDP97X4.Install]
+DelReg=DEL_CURRENT_REG   		  
+AddReg=FMVDP97X4.AddReg, 1280, DPMS 
+DriverVer=06/08/2000
+[VL14TX1.Install]
+DelReg=DEL_CURRENT_REG   		  
+AddReg=VL14TX1.AddReg, 1024, DPMS 
+DriverVer=06/08/2000
+[FUJ-x177.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FUJ-x177.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[FMVDP97X3.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FMVDP97X3.AddReg, 1280, DPMS 
+DriverVer=06/08/2000
+[FMVDP97X5.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FMVDP97X5.AddReg, 1280, DPMS 
+DriverVer=06/08/2000
+[FMVDP84X3.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FMVDP84X3.AddReg, 1024, DPMS 
+DriverVer=06/08/2000
+[VL15TX1.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=VL15TX1.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[FUJ-x177a.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FUJ-x177a.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[TXA3601GT.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=TXA3601GT.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[TXA3811HT.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=TXA3811HT.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[A901H.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=A901H.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[S901G.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=S901G.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[S102g.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=S102g.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[A102G.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=A102G.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[1510.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=1510.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[1410.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=1410.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[PLB1910.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=PLB1910.AddReg, 1600, DPMS
+DriverVer=06/08/2000
+[PLB1710.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=PLB1710.AddReg, 1280, DPMS   
+DriverVer=06/08/2000
+[VS-4D.install]
+DelReg=DEL_CURRENT_REG
+AddReg=VS-4D.AddReg,1024,DPMS
+DriverVer=06/08/2000
+[VS-5.install]
+DelReg=DEL_CURRENT_REG
+AddReg=VS-5.AddReg,1280,DPMS
+DriverVer=06/08/2000
+[VS-55.install]
+DelReg=DEL_CURRENT_REG
+AddReg=VS-55.AddReg,1024,DPMS
+DriverVer=06/08/2000
+[VS-7.install]
+DelReg=DEL_CURRENT_REG
+AddReg=VS-7.AddReg,1280,DPMS
+DriverVer=06/08/2000
+[VS-9.install]
+DelReg=DEL_CURRENT_REG
+AddReg=VS-9.AddReg,1600,DPMS
+DriverVer=06/08/2000
+[VS-19.install]
+DelReg=DEL_CURRENT_REG
+AddReg=VS-19.AddReg,1600,DPMS
+DriverVer=06/08/2000
+[VS-21.install]
+DelReg=DEL_CURRENT_REG
+AddReg=VS-21.AddReg,1600,DPMS
+DriverVer=06/08/2000
+[AV-5T.install]
+DelReg=DEL_CURRENT_REG
+AddReg=AV-5T.AddReg,1280,DPMS
+DriverVer=06/08/2000
+[VS-4.install]
+DelReg=DEL_CURRENT_REG
+AddReg=VS-4.AddReg,1024,DPMS
+DriverVer=06/08/2000
+[AV-7T.install]
+DelReg=DEL_CURRENT_REG
+AddReg=AV-7T.AddReg,1280,DPMS
+DriverVer=06/08/2000
+[VS-195.install]
+DelReg=DEL_CURRENT_REG
+AddReg=VS-195.AddReg,1600,DPMS
+DriverVer=06/08/2000
+[VS-19SN.install]
+DelReg=DEL_CURRENT_REG
+AddReg=VS-19SN.AddReg,1600,DPMS
+DriverVer=06/08/2000
+[FMVDP84X1.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FMVDP84X1.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[FMVDP97X2.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FMVDP97X2.AddReg, 1280, DPMS
+DriverVer=06/08/2000
+[FUJITSU_1554.Install]
+DelReg=DEL_CURRENT_REG
+AddReg=FUJITSU_1554.AddReg, 1024, DPMS
+DriverVer=06/08/2000
+[api1455.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-54.0,50.0-110.0,+,+"
+[api1555.AddReg]
+HKR,"MODES\1024,768",Mode1,,"31.0-54.0,50.0-110.0,+,+"
+[api55s.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-54.0,50.0-120.0,+,+"
+[ACER77S.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-72.0,50.0-120.0,+,+"
+[BM-17C.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-160.0,+,+"
+[MV500.AddReg]
+HKR,"MODES\1024,768",Mode1,,"31-54,50-90,+,+"
+[MV400.AddReg]
+HKR,"MODES\1024,768",Mode1,,"31-50,50-90,+,+"
+[MV700.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30-70,50-100,+,+"
+[S700.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-160.0,+,+"
+[S900.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-95.0,50.0-160.0,+,+"
+[TFT8000.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"31.0-80.0,58.0-85.0,+,+"
+[V900.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-96.0,48.0-160.0,+,+"
+[V1000.AddReg]
+HKR,"MODES\1800,1440",Mode1,,"30.0-107.0,50.0-160.0,+,+"
+[519B.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-69.0,50.0-120.0,+,+"
+[710BDae.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-69.0,50.0-160.0,+,+"
+[710C.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-86.0,50.0-160.0,+,+"
+[901D.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-95.0,50.0-160.0,+,+"
+[FR-PCXAV-YY.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-85.0,48.0-150.0,+,+"
+[FR-PCXAV-WY.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-95.0,50.0-152.0,+,+"
+[FR-PCXAV-TZ.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-96.0,50.0-160.0,+,+"
+[DEC_1082.AddReg]
+HKR,"MODES\1920,1200",Mode1,,"30.0-96.0,50.0-160.0,+,+"
+[FR-PCXAV-VY.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-86.0,50.0-130.0,+,+"
+[FR-PCXAV-VZ.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-86.0,50.0-130.0,+,+"
+[D1569.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-69.0,50.0-110.0,+,+"
+[800M.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-120.0,+,+"
+[828fi.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"31.0-70.0,50.0-120.0,+,+"
+[D1226H.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-95.0,50.0-160.0,+,+"
+[D825TM.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-120.0,+,+"
+[D1028L.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-69.0,48.0-120.0,+,+"
+[D1025HE.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-92.0,50.0-150.0,+,+"
+[P990.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-96.0,48.0-120.0,+,+"
+[1500FP.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-61.0,56.0-75.0,+,+"
+[M1110.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-107.0,50.0-160.0,+,+"
+[M770.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-69.0,48.0-160.0,+,+"
+[DA995.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-95.0,50.0-180.0,+,+"
+[DC770.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-120.0,+,+"
+[DE570.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-120.0,+,+"
+[ECOMO17.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-86.0,50.0-130.0,+,+"
+[VX-1100.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-108.0,50.0-152.0,+,+"
+[VX900.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-95.0,50.0-160.0,+,+"
+[EV700-H.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-120.0,+,+"
+[EV500.AddReg]
+HKR,"MODES\1280,1024",MODE1,,"30.0-70.0,50.0-110.0,+,+"
+[EV700_1.AddReg]
+HKR,"MODES\1280,1024",MODE1,,"30.0-70.0,50.0-120.0,+,+"
+[VX-700.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-86.0,50.0-130.0,+,+"
+[DL27.AddReg]
+HKR,"MODES\800,600",Mode1,,"24.0-40.0,50.0-90.0,+,+"
+[DL36.AddReg]
+HKR,"MODES\800,600",Mode1,,"24.0-40.0,50.0-90.0,+,+"
+[VX900T.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-96.0,48.0-120.0+,+"
+[CM753.AddReg]
+HKR,"MODES\1600,1280",Mode1,,"31.0-107.0,50.0-160.0,+,+"
+[CM803.AddReg]
+HKR,"MODES\1600,1280",Mode1,,"31.0-115.0,50.0-160.0,+,+"
+[CM811.AddReg]
+HKR,"MODES\1600,1280",Mode1,,"31.0-96.0,50.0-160.0,+,+"
+[CM812.AddReg]
+HKR,"MODES\1600,1280",Mode1,,"31.0-107.0,50.0-160.0,+,+"
+[CM500E.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-69.0,50.0-100.0,+,+"
+[CM752.AddReg]
+HKR,"MODES\1600,1280",Mode1,,"31.0-101.0,50.0-160.0,+,+"
+[CM813.AddReg]
+HKR,"MODES\1856,1392",Mode1,,"31.0-115.0,50.0-160.0,+,+"
+[CM814.AddReg]
+HKR,"MODES\1856,1392",Mode1,,"31.0-125.0,50.0-160.0,+,+"
+[CM640ET.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"31.0-69.0,50.0-130.0,+,+"
+[D2826.AddReg]
+HKR,"MODES\1024,768",Mode1,,"31.0-54.0,50.0-120.0,+,+"
+[D2838.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-86.0,50.0-160.0,+,+"
+[HPD2832A.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-120.0,+,+"
+[HL-2885B.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-95.0,50.0-150.0,+,+"
+[HT-7695B.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-95.0,50.0-150.0,+,+"
+[HL-7770A.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-70.0,50.0-150.0,+,+"
+[HL-7770RD.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-70.0,50.0-150.0,+,+"
+[7687.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-87.0,50.0-150.0,+,+"
+[IBM_MM75.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-69.0,50.0-120.0,+,+"
+[IBM_MM55.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-69.0,50.0-120.0,+,+"
+[IBM7234.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-54.0,50.0-110.0,+,+"
+[IBM7254.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-54.0,50.0-110.0,+,+"
+[IBM_9514.AddReg]
+HKR,"MODES\1024,768",Mode1,,"31.0-65.0,55.0-75.0,+,+"
+[IBM_2235.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-54.0,50.0-120.0,+,+"
+[IBM_2237.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-69.0,50.0-120.0,+,+"
+[IBM_9513.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-61.0,56.0-75.0,+,+"
+[IBM2236.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-120.0,+,+"
+[ICL-e176.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-120.0,+,+"
+[ICL-x154.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-120.0,+,+"
+[ICL-x191.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-96.0,50.0-160.0,+,+"
+[FUJITSU1568.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30-69,50-120,+,+"
+[FUJITSU1769.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30-69,50-120,+,+"
+[FMVDP98X1.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-95.0,50.0-180.0,+,+"
+[FMVDP84X2.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-70.0,50.0-100.0,+,+"
+[FUJ-e155.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-54.0,50.0-100.0,+,+"
+[FUJ-x150f.AddReg]
+HKR,"MODES\1024,768",Mode1,,"31.0-60.0,56.0-75.0,+,+"
+[FUJ-x176.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-100.0,50.0-200.0,+,+"
+[FMVDP97X4.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-92.0,50.0-120.0,+,+"
+[VL14TX1.AddReg]
+HKR,"MODES\1024,768",Mode1,,"31.5-48.4,56.0-75.0,+,+"
+[FUJ-x177.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-92.0,50.0-150.0,+,+"
+[FMVDP97X3.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-150.0,+,+"
+[FMVDP97X5.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-92.0,50.0-150.0,+,+"
+[FMVDP84X3.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-70.0,50.0-120.0,+,+"
+[VL15TX1.AddReg]
+HKR,"MODES\1024,768",Mode1,,"31.5-48.4,56.0-75.0,+,+"
+[FUJ-x177a.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-92.0,50.0-150.0,+,+"
+[TXA3601GT.AddReg]
+HKR,"MODES\1024,768",Mode1,,"31.5-60.0,56.0-75.0,+,+"
+[TXA3811HT.AddReg]
+HKR,"MODES\1024,768",Mode1,,"31.5-60.0,56.0-85.0,+,+"
+[A901H.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"27.0-115.0,50.0-160.0,+,+"
+[S901G.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"27.0-102.0,50.0-160.0,+,+"
+[S102g.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"27.0-110.0,50.0-160.0,+,+"
+[A102G.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"27.0-110.0,50.0-160.0,+,+"
+[1510.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-69.0,50.0-120.0,+,+"
+[1410.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-54.0,50.0-120.0,-,-"
+[PLB1910.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-95.0,50.0-150.0,+,+"
+[PLB1710.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-120.0,+,+"
+[VS-4D.AddReg] 						
+HKR,"MODES\1024,768",Mode1,,"28.0-55.0,40.0-120.0,+,+"
+[VS-5.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-120.0,+,+"
+[VS-55.AddReg]              				
+HKR,"MODES\1024,768",Mode1,,"28.0-55.0,40.0-120.0,+,+"
+[VS-7.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-120.0,+,+"
+[VS-9.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"31.0-95.0,50.0-120.0,+,+"
+[VS-19.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"31.0-95.0,50.0-120.0,+,+"
+[VS-21.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-117.0,50.0-160.0,+,+"
+[AV-5T.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-120.0,+,+"
+[VS-4.AddReg]
+HKR,"MODES\1024,768",Mode1,,"28.0-50.0,40.0-120.0,+,+" 
+[AV-7T.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-70.0,50.0-120.0,+,+"
+[VS-195.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-95.0,50.0-120.0,+,+"
+[VS-19SN.AddReg]
+HKR,"MODES\1600,1200",Mode1,,"30.0-95.0,50.0-120.0,+,+"
+[FMVDP84X1.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30.0-70.0,50.0-100.0,+,+"
+[FMVDP97X2.AddReg]
+HKR,"MODES\1280,1024",Mode1,,"30.0-92.0,50.0-120.0,+,+"
+[FUJITSU_1554.AddReg]
+HKR,"MODES\1024,768",Mode1,,"30-54,50-120,+,+"
+[DEL_CURRENT_REG]
+HKR,MODES
+HKR,,MaxResolution
+HKR,,DPMS
+[640]
+HKR,,MaxResolution,,"640,480"
+[800]
+HKR,,MaxResolution,,"800,600"
+[1024]
+HKR,,MaxResolution,,"1024,768"
+[1280]
+HKR,,MaxResolution,,"1280,1024"
+[1376]
+HKR,,MaxResolution,,"1376,768"
+[1600]
+HKR,,MaxResolution,,"1600,1200"
+[1800]
+HKR,,MaxResolution,,"1800,1440"
+[1856]
+HKR,,MaxResolution,,"1856,1392"
+[1920]
+HKR,,MaxResolution,,"1920,1200"
+[2048]
+HKR,,MaxResolution,,"2048,1536"
+[DPMS]
+HKR,,DPMS,,1
+[Strings]
+MS="Microsoft"
+Acer="Acer"
+Api1455="Acer 1455"
+Api1555="Acer 1555"
+Api55s= "Aspire 55s"
+Acer77S= "Aspire 77s"
+BRIDGE="Bridge Information Co.,Ltd"
+BM-17C="Bridge BM17C"
+COMPAQ="COMPAQ"
+MV500="COMPAQ Presario MV500 Color Monitor"
+MV400="COMPAQ Presario MV400 Color Monitor"
+MV700="COMPAQ Presario MV700 Color Monitor"
+S700="COMPAQ S700 Color Monitor"
+S900="COMPAQ S900 Color Monitor"
+TFT8000="COMPAQ TFT8000 Flat Panel Monitor"
+V900="COMPAQ V900 Color Monitor"
+V1000="COMPAQ V1000 Color Monitor"
+Daewoo="Daewoo"
+519B="Daewoo 519B"
+710BDae="Daewoo 710B"
+710C="Daewoo 710C"
+901D="Daewoo 901D"
+Digital="Digital Equipment Corp."
+FR-PCXAV-YY="FR-PCXAV-YY"
+FR-PCXAV-WY="FR-PCXAV-WY"
+FR-PCXAV-TZ="Digital 19 in. Color (FR-PCXAV-TZ)"
+DEC_1082="Digital 24 in. Color (FR-PCXAV-AZ)"
+FR-PCXAV-VY="FR-PCXAV-VY"
+FR-PCXAV-VZ="FR-PCXAV-VZ"
+Dell="Dell Computer Corp."	
+D1569="Dell 1569"
+800M ="Dell 800M"             
+828fi="Dell 828fi"
+D1226H="Dell D1226H"
+D825TM="Dell D825TM"
+D1028L="Dell D1028L"
+D1025HE="Dell D1025HE"
+P990="Dell P990"
+1500FP="Dell 1500FP"
+M1110="Dell M1110"
+M770="Dell M770"
+Delta="Delta Electronics, Inc."
+DA995="Delta DA-995"
+DC770="Delta DC-770"	
+DE570="Delta DE-570"	
+ELSA="Elsa AG"	
+ECOMO17="Elsa Ecomo Office"
+GWY="Gateway"
+VX-1100="Gateway VX1100"
+VX900="GWY VX900"
+EV700-H="GWY EV700-H"
+EV500="Gateway EV500"
+EV700_1="Gateway EV700"
+VX-700="Gateway VX700"
+DL27="Gateway Destination DL27"
+DL36="Gateway Destination DL36"
+VX900T="Gateway VX900T"
+Hitachi="Hitachi, Ltd."
+CM753="Hitachi CM753"
+CM803="Hitachi CM803"
+CM811="Hitachi CM811"
+CM812="Hitachi CM812"
+CM500E="Hitachi CM500E"
+CM752="Hitachi CM752"
+CM813="Hitachi CM813"
+CM814="Hitachi CM814"
+CM640ET="CM640ET/CM640U"
+HP="Hewlett-Packard"
+D2826="HP D2826 15-inch Display"
+D2838="HP D2838 M700 17-inch Display"
+HPD2832A="HP D2832A"
+Hyundai="Hyundai Electronics Industries Co., Ltd."
+HL-2885B="HL-2885B"
+HT-7695B="HT-7695B"
+HL-7770A="HL-7770A"
+HL-7770RD="HL-7770RD"
+7687="DeluxScan 7687"
+IBM="IBM"
+IBM_MM75="IBM MM75"
+IBM_MM55="IBM MM55"
+IBM7234="IBM 2122-xxL"
+IBM7254="IBM 2124-xxL"
+IBM_9514="IBM 9514-B TFT Panel "
+IBM_2235="IBM 2235 C50 "
+IBM_2237="IBM 2237 C71 "
+IBM_9513="IBM 9513 T55A TFT Monitor "
+IBM2236= "IBM 2236"
+ICL="Fujitsu"
+ICL-e176="Fujitsu e176"
+ICL-x154="Fujitsu x154"
+ICL-x191="Fujitsu x191"
+FUJITSU1568="Fujitsu 1568G1"
+FUJITSU1769="Fujitsu 1769G"
+FMVDP98X1="Fujitsu FMV-DP98X1"
+FMVDP84X2="Fujitsu FMV-DP84X2"
+FUJ-e155="Fujitsu e155"
+FUJ-x150f="Fujitsu x150f"
+FUJ-x176="Fujitsu x176"
+FMVDP97X4="Fujitsu FMV-DP97X4"
+VL14TX1="Fujitsu VL-14TX1"
+FUJ-x177="Fujitsu x177"
+FMVDP97X3="Fujitsu FMV-DP97X3"
+FMVDP97X5="Fujitsu FMVDP97X5(G)/FMVDP97X6"
+FMVDP84X3="Fujitsu FMV-DP84X3(G)"
+VL15TX1="Fujitsu VL-15TX1(G)"
+FUJ-x177a="Fujitsu x177a"
+Iiyama="Iiyama"
+TXA3601GT="Iiyama TXA3601GT"   
+TXA3811HT="Iiyama TXA3811HT"     
+A901H="Iiyama A901HT"      
+S901G="Iiyama S901GT"       
+S102g="Iiyama S102GT"	
+A102G="Iiyama A102GT"	
+PLB="PLB Monitor,Inc"
+1510="PLB 1510 Model"
+1410="PLB 1410 Model"
+PLB1910="PLB 1910"
+PLB1710="PLB 1710"
+KDS="Korea Data Systems"
+VS-4D="Korea Data Systems Visual Sensation VS-4D"
+VS-5="Korea Data Systems Visual Sensation VS-5/VS-51/VSx-5"
+VS-55="Korea Data Systems Visual Sensation VS-55"
+VS-7="Korea Data Systems Visual Sensation VS-7/VSx-7"
+VS-9="Korea Data Systems Visual Sensation VS-9"
+VS-19="Korea Data Systems Visual Sensation VS-19"
+VS-21="Korea Data Systems Visual Sensation VS-21"
+AV-5T="Korea Data Systems Avitron AV-5T"
+VS-4="Korea Data Systems Visual Sensation VS-4(KD-1452)"
+AV-7T="Korea Data Systems Avitron AV-7T"
+VS-195="Korea Data Systems Visual Sensation VS-195"
+VS-19SN="Korea Data Systems Visual Sensation VS-19SN"
+Fujitsu="Fujitsu"
+FMVDP84X1="Fujitsu FMV-DP84X1"
+FMVDP97X2="Fujitsu FMV-DP97X2"
+FUJITSU_1554="Fujitsu 1554G+"

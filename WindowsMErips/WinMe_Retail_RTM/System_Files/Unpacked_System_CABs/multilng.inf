@@ -1,0 +1,1663 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+Provider=%Msft%
+DriverVer=06/08/2000
+[DestinationDirs]
+Keyboard_Copy_Files= 11         
+DefaultDestDir=11               
+MLFilesCleanUp = 11             
+EBD_CopyThem = 2,EBD            
+EBD_CopyThem2 = 2,EBD           
+CopyDOSKeyboard  = 13           
+CopyKeyDrv = 10                 
+EBD_CopyThem3 = 2,EBD           
+EBD_CopyThem4 = 2,EBD           
+[BaseWinOptions]
+KEYBOARD_STUFF
+[KEYBOARD_STUFF]
+CopyFiles = CopyDOSKeyboard, KeyboardCopyFiles, CopyKeyDrv  
+DelFiles = MLFilesCleanUp                       
+DelReg = RegCleanUp
+AddReg = KeyboardReg                            
+[CopyDOSKeyboard]
+keyboard.sys
+keybrd2.sys
+keybrd3.sys
+keybrd4.sys
+[CopyKeyDrv]
+keyb.sys
+[RegCleanUp]
+HKLM,"%KEY_KLayout%"
+HKCU,"%KEY_KLayout%"
+HKLM,"system\currentcontrolset\control\keyboard layout"
+HKCU,"keyboard layouts"
+[EBD_Keyboard2]
+CopyFiles = EBD_CopyThem2
+[EBD_CopyThem2]
+keybrd2.sys,,,2
+keyb.com,keyb.ebd,,2
+[EBD_Keyboard]
+CopyFiles = EBD_CopyThem
+[EBD_CopyThem]
+keyboard.sys,,,2
+keyb.com,keyb.ebd,,2
+[EBD_Keyboard3]
+CopyFiles = EBD_CopyThem3
+[EBD_Keyboard4]
+CopyFiles = EBD_CopyThem4
+[EBD_CopyThem3]
+keybrd3.sys,,,2
+keyb.com,keyb.ebd,,3
+[EBD_CopyThem4]
+keybrd4.sys,,,2
+keyb.com,keyb.ebd,,3
+[MLFilesCleanUp]
+kbdgk220.kbd
+kbdgl220.kbd
+kbdgk319.kbd
+kbdgl319.kbd
+kbdes.kbd
+kbdlv.kbd
+kbdlv1.kbd
+kbdlt.kbd
+kbdlt1.kbd
+kbda1.kbd
+kbda2.kbd
+kbda3.kbd
+kbdbll.kbd
+kbdblr.kbd
+kbdbul.kbd
+kbdcr.kbd
+kbdcz.kbd
+kbdcz1.kbd
+kbdf1.kbd
+kbdf2.kbd
+kbdf3.kbd
+kbdf4.kbd
+kbdgk.kbd
+kbdgkl.kbd
+kbdhe.kbd
+kbdhu.kbd
+kbdhu1.kbd
+kbdpl.kbd
+kbdpl1.kbd
+kbdro.kbd
+kbdru.kbd
+kbdru1.kbd
+kbdse.kbd
+kbdsl.kbd
+kbdsl1.kbd
+kbdsv.kbd
+kbdtuf.kbd
+kbdtuq.kbd
+kbdur.kbd
+kbdycc.kbd
+kbdycl.kbd
+kbdir.kbd
+kbdit1.kbd
+kbdcz2.kbd
+kbdmac.kbd
+kbdfo.kbd
+KBDBE.kbd
+KBDBENE.kbd
+KBDCAN.kbd
+KBDUK.kbd
+KBDDA.kbd
+KBDFI.kbd
+KBDFR.kbd
+KBDFC.kbd
+KBDGR.kbd
+KBDIC.kbd
+KBDIT.kbd
+KBDLA.kbd
+KBDNE.kbd
+KBDNO.kbd
+KBDPO.kbd
+KBDSP.kbd
+KBDSW.kbd
+KBDSF.kbd
+KBDSG.kbd
+KBDUS.kbd
+KBDDV.kbd
+KBDDVL.kbd
+KBDDVR.kbd
+KBDUSX.kbd
+KBDCA.kbd
+KBDBR.kbd
+KBDRU.kbd
+kbdgr1.kbd
+kbdal.kbd
+kbdth0.kbd
+kbdth1.kbd
+kbdth2.kbd
+kbdth3.kbd
+kbdth4.kbd
+[Modules]
+SelectedKeyboard=*
+[SelectedKeyboard]
+ClassDesc=%KeyboardLayout%
+ListOptions=KeyboardList
+DefaultOption=%Default_Keyboard%
+IconIndex=6
+DefaultDLL=SETUPX.DLL, P_SetDefaultOption
+[KeyboardList]
+KEYBOARD_00001809,ir
+KEYBOARD_0000080C,be
+KEYBOARD_0001080C,bene
+KEYBOARD_00000809,uk
+KEYBOARD_00000406,dk,da
+KEYBOARD_0000040B,fi,su
+KEYBOARD_0000040C,fr
+KEYBOARD_00001009,cf,fc
+KEYBOARD_00011009,can
+KEYBOARD_0000040A,sp
+KEYBOARD_00000C0A,sp
+KEYBOARD_0000080A,la
+KEYBOARD_00000407,gr
+KEYBOARD_00010407,gr1
+KEYBOARD_0000040F,ic,is
+KEYBOARD_00000410,it
+KEYBOARD_00010410,it1
+KEYBOARD_00000413,ne,nl
+KEYBOARD_00000414,no
+KEYBOARD_00000416,usx,br
+KEYBOARD_00010416,br1
+KEYBOARD_0000041D,sw
+KEYBOARD_0000100C,sf
+KEYBOARD_00000807,sg
+KEYBOARD_00000409,us
+KEYBOARD_00020409,dv
+KEYBOARD_00010409,usx
+KEYBOARD_00000C0C,ca
+KEYBOARD_00000814,no
+KEYBOARD_00000816,po
+KEYBOARD_00030409,dv
+KEYBOARD_00040409,dv
+KEYBOARD_0000440A,la
+KEYBOARD_0000480A,la
+KEYBOARD_00004C0A,la
+KEYBOARD_0000500A,la
+KEYBOARD_0000400A,la
+KEYBOARD_00000419,ru
+KEYBOARD_00000402,bul, bg, bll
+KEYBOARD_00000423,BLR, bl
+KEYBOARD_00000405,CZ
+KEYBOARD_00010405,CZ1
+KEYBOARD_00020405,CZ2
+KEYBOARD_0000040E,HU,hu
+KEYBOARD_0001040E,HU1
+KEYBOARD_00000415,PL
+KEYBOARD_00010415,PL1
+KEYBOARD_00000418,RO
+KEYBOARD_00010419,RU1
+KEYBOARD_00000C1A,YCC,yc,ycl
+KEYBOARD_0000041B,SL
+KEYBOARD_0001041B,SL1
+KEYBOARD_00000424,SLV, yu, sv
+KEYBOARD_0000041A,CR
+KEYBOARD_0000041F,TUQ, tr
+KEYBOARD_0001041F,TUF, tr
+KEYBOARD_00000422,UR, ur
+KEYBOARD_00000425,ES
+KEYBOARD_0000042F,MKD, mac
+KEYBOARD_00000426,LV,it1
+KEYBOARD_00000427,LT
+KEYBOARD_00010427,LT1
+KEYBOARD_0000041C,al
+KEYBOARD_00000408,gk
+KEYBOARD_00010408,us220,gk220, gl220
+KEYBOARD_00030408,us319,gk319
+KEYBOARD_00040408,gl319
+KEYBOARD_00050408,gkl
+[KEYBOARD_00010408]
+OptionDesc=%KBD_GK220%
+AddReg = KeyReg_GK220, Keyb_GK220
+CopyFiles = @kbdgk220.kbd, @kbdgl220.kbd
+UpdateInis=KBD_GK220Ini
+[KEYBOARD_00020408]
+OptionDesc=%KBD_GL220%
+AddReg = KeyReg_GL220, Keyb_GK220
+CopyFiles = @kbdgl220.kbd, @kbdgk220.kbd
+UpdateInis=KBD_GL220Ini
+[KEYBOARD_00030408]
+OptionDesc=%KBD_GK319%
+AddReg = KeyReg_GK319, Keyb_GK319
+CopyFiles = @kbdgk319.kbd, @kbdgl319.kbd
+UpdateInis=KBD_GK319Ini
+[KEYBOARD_00040408]
+OptionDesc=%KBD_GL319%
+AddReg = KeyReg_GL319, Keyb_GK319
+CopyFiles = @kbdgl319.kbd, @kbdgk319.kbd
+UpdateInis=KBD_GL319Ini
+[KEYBOARD_00050408]
+OptionDesc=%KBD_GKL%
+AddReg = KeyReg_GKL, Keyb_GK
+CopyFiles = @kbdgk.kbd, @kbdgkl.kbd
+UpdateInis=KBD_GKLIni
+[KEYBOARD_00000425]
+OptionDesc=%KBD_ES%
+AddReg = KeyReg_ES, Keyb_ES
+CopyFiles = @kbdes.kbd
+UpdateInis=KBD_ESIni
+[KEYBOARD_00000426]
+OptionDesc=%KBD_LV%
+AddReg = KeyReg_LV
+CopyFiles = @kbdlv.kbd, @kbdlv1.kbd
+UpdateInis=KBD_LVIni
+[KEYBOARD_00010426]
+OptionDesc=%KBD_LV1%
+AddReg = KeyReg_LV1
+CopyFiles = @kbdlv1.kbd, @kbdlv.kbd
+UpdateInis=KBD_LV1Ini
+[KEYBOARD_00000427]
+OptionDesc=%KBD_LT%
+AddReg = KeyReg_LT
+CopyFiles = @kbdlt.kbd
+UpdateInis=KBD_LTIni
+[KEYBOARD_00010427]
+OptionDesc=%KBD_LT1%
+AddReg = KeyReg_LT1
+CopyFiles = @kbdlt1.kbd, @kbdlt.kbd
+UpdateInis=KBD_LT1Ini
+[KEYBOARD_00000C1A]
+OptionDesc=%KBD_YCC%
+AddReg = KeyReg_YCC, Keyb_YC
+CopyFiles= @kbdycc.kbd, @kbdycl.kbd
+UpdateInis=KBD_YCCIni
+[KEYBOARD_00010C1A]
+OptionDesc=%KBD_YCL%
+AddReg = KeyReg_YCL, Keyb_YU
+CopyFiles= @kbdycl.kbd, @kbdycc.kbd
+UpdateInis=KBD_YCLIni
+[KEYBOARD_00000419]
+OptionDesc=%KBD_RU%
+AddReg = KeyReg_RU, Keyb_RU
+CopyFiles = @kbdru.kbd
+UpdateInis=KBD_RUIni
+[KEYBOARD_0000042F]
+OptionDesc=%KBD_MKD%
+AddReg = KeyReg_MKD
+CopyFiles = @kbdmac.kbd
+UpdateInis=KBD_MKDIni
+[KEYBOARD_0000041C]
+OptionDesc=%KBD_AL%
+AddReg = KeyReg_AL
+CopyFiles = @kbdal.kbd
+UpdateInis=KBD_ALIni
+[KEYBOARD_00000402]
+OptionDesc=%KBD_BUL%
+AddReg = KeyReg_BUL, Keyb_BUL
+CopyFiles = @kbdbul.kbd, @kbdus.kbd, @kbdbll.kbd
+UpdateInis=KBD_BULIni
+[KEYBOARD_00010402]
+OptionDesc=%KBD_BLL%
+AddReg = KeyReg_BLL, Keyb_BLL
+CopyFiles = @kbdus.kbd, @kbdbul.kbd, @kbdbll.kbd
+UpdateInis=KBD_BLLIni
+[KEYBOARD_00000423]
+OptionDesc=%KBD_BLR%
+AddReg = KeyReg_BLR, Keyb_BL
+CopyFiles = @kbdblr.kbd
+UpdateInis=KBD_BLRIni
+[KEYBOARD_0000041A]
+OptionDesc=%KBD_CR%
+AddReg = KeyReg_CR, Keyb_CR
+CopyFiles = @kbdcr.kbd
+UpdateInis=KBD_CRIni
+[KEYBOARD_00000405]
+OptionDesc=%KBD_CZ%
+AddReg = KeyReg_CZ, Keyb_CZ
+CopyFiles = @kbdcz.kbd
+UpdateInis=KBD_CZIni
+[KEYBOARD_00010405]
+OptionDesc=%KBD_CZ1%
+AddReg = KeyReg_CZ1, Keyb_CZ
+CopyFiles = @kbdcz1.kbd
+UpdateInis=KBD_CZ1Ini
+[KEYBOARD_00020405]
+OptionDesc=%KBD_CZ2%
+AddReg = KeyReg_CZ2, Keyb_CZ
+CopyFiles = @kbdcz2.kbd
+UpdateInis=KBD_CZ2Ini
+[KEYBOARD_00000408]
+OptionDesc=%KBD_GK%
+AddReg = KeyReg_GK, Keyb_GK
+CopyFiles = @kbdgk.kbd, @kbdgkl.kbd
+UpdateInis=KBD_GKIni
+[KEYBOARD_0000040E]
+OptionDesc=%KBD_HU%
+AddReg = KeyReg_HU, Keyb_HU
+CopyFiles = @kbdhu.kbd
+UpdateInis=KBD_HUIni
+[KEYBOARD_0001040E]
+OptionDesc=%KBD_HU1%
+AddReg = KeyReg_HU1, Keyb_HU
+CopyFiles = @kbdhu1.kbd
+UpdateInis=KBD_HU1Ini
+[KEYBOARD_00000415]
+OptionDesc=%KBD_PL%
+AddReg = KeyReg_PL, Keyb_PL
+CopyFiles = @kbdpl.kbd
+UpdateInis=KBD_PLIni
+[KEYBOARD_00010415]
+OptionDesc=%KBD_PL1%
+AddReg = KeyReg_PL1, Keyb_PL1
+CopyFiles = @kbdpl1.kbd
+UpdateInis=KBD_PL1Ini
+[KEYBOARD_00000418]
+OptionDesc=%KBD_RO%
+AddReg = KeyReg_RO, Keyb_RO
+CopyFiles = @kbdro.kbd
+UpdateInis=KBD_ROIni
+[KEYBOARD_00010419]
+OptionDesc=%KBD_RU1%
+AddReg = KeyReg_RU1, Keyb_RU
+CopyFiles = @kbdru1.kbd
+UpdateInis=KBD_RU1Ini
+[KEYBOARD_0000041B]
+OptionDesc=%KBD_SL%
+AddReg = KeyReg_SL, Keyb_SL
+CopyFiles = @kbdsl.kbd, @kbdsl1.kbd
+UpdateInis=KBD_SLIni
+[KEYBOARD_0001041B]
+OptionDesc=%KBD_SL1%
+AddReg = KeyReg_SL1, Keyb_SL
+CopyFiles = @kbdsl1.kbd
+UpdateInis=KBD_SL1Ini
+[KEYBOARD_00000424]
+OptionDesc=%KBD_SLV%
+AddReg = KeyReg_SLV, Keyb_YU
+CopyFiles = @kbdsv.kbd
+UpdateInis=KBD_SLVIni
+[KEYBOARD_0001041F]
+OptionDesc=%KBD_TUF%
+AddReg = KeyReg_TUF, Keyb_TUF
+CopyFiles = @kbdtuf.kbd
+UpdateInis=KBD_TUFIni
+[KEYBOARD_0000041F]
+OptionDesc=%KBD_TUQ%
+AddReg = KeyReg_TUQ, Keyb_TUQ
+CopyFiles = @kbdtuq.kbd
+UpdateInis=KBD_TUQIni
+[KEYBOARD_00000422]
+OptionDesc=%KBD_UR%
+AddReg = KeyReg_UR, Keyb_UR
+CopyFiles = @kbdur.kbd
+UpdateInis=KBD_URIni
+[KEYBOARD_00001809]
+OptionDesc=%KBD_IR%
+AddReg = KeyReg_IR, Keyb_UK
+CopyFiles = @kbdir.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_IRIni
+[KEYBOARD_0000040A]
+OptionDesc=%KBD_SP%
+AddReg = KeyReg_SP, Keyb_SP
+CopyFiles = @kbdsp.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_SPIni
+[KEYBOARD_0000440A]
+OptionDesc=%KBD_LA1%
+AddReg = KeyReg_LA, Keyb_la
+CopyFiles = @kbdla.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_LAIni
+[KEYBOARD_0000480A]
+OptionDesc=%KBD_LA2%
+AddReg = KeyReg_LA, Keyb_la
+CopyFiles = @kbdla.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_LAIni
+[KEYBOARD_00004C0A]
+OptionDesc=%KBD_LA3%
+AddReg = KeyReg_LA, Keyb_la
+CopyFiles = @kbdla.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_LAIni
+[KEYBOARD_0000500A]
+OptionDesc=%KBD_LA4%
+AddReg = KeyReg_LA, Keyb_la
+CopyFiles = @kbdla.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_LAIni
+[KEYBOARD_0000400A]
+OptionDesc=%KBD_LA5%
+AddReg = KeyReg_LA, Keyb_la
+CopyFiles = @kbdla.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_LAIni
+[KEYBOARD_0000080A]
+OptionDesc=%KBD_LA%
+AddReg = KeyReg_LA, Keyb_LA
+CopyFiles = @kbdla.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_LAIni
+[KEYBOARD_00000C0A]
+OptionDesc=%KBD_SP2%
+AddReg = KeyReg_SP2, Keyb_SP
+CopyFiles = @kbdla.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_LAIni
+[KEYBOARD_0000080C]
+OptionDesc=%KBD_BE%
+AddReg = KeyReg_BE, Keyb_BE
+CopyFiles = @kbdbe.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_BEIni
+[KEYBOARD_0001080C]
+OptionDesc=%KBD_BENE%
+AddReg = KeyReg_BENE, Keyb_BE
+CopyFiles = @kbdbene.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_BENEIni
+[KEYBOARD_00000809]
+OptionDesc=%KBD_UK%
+AddReg = KeyReg_UK, Keyb_UK
+CopyFiles = @kbduk.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_UKIni
+[KEYBOARD_00000406]
+OptionDesc=%KBD_DA%
+AddReg = KeyReg_DA, Keyb_DK
+CopyFiles = @kbdda.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_DAIni
+[KEYBOARD_0000040B]
+OptionDesc=%KBD_FI%
+AddReg = KeyReg_FI, Keyb_SU
+CopyFiles = @kbdfi.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_FIIni
+[KEYBOARD_0000040C]
+OptionDesc=%KBD_FR%
+AddReg = KeyReg_FR, Keyb_FR
+CopyFiles = @kbdfr.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_FRIni
+[KEYBOARD_00001009]
+OptionDesc=%KBD_FC%
+AddReg = KeyReg_FC, Keyb_CF
+CopyFiles = @kbdfc.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_FCIni
+[KEYBOARD_00011009]
+OptionDesc=%KBD_CAN%
+AddReg = KeyReg_CAN, Keyb_CF
+CopyFiles = @kbdcan.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_CANIni
+[KEYBOARD_00000407]
+OptionDesc=%KBD_GR%
+AddReg = KeyReg_GR, Keyb_GR
+CopyFiles = @kbdgr.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_GRIni
+[KEYBOARD_00010407]
+OptionDesc=%KBD_GR1%
+AddReg = KeyReg_GR1, Keyb_GR
+CopyFiles = @kbdgr1.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_GR1Ini
+[KEYBOARD_0000040F]
+OptionDesc=%KBD_IC%
+AddReg = KeyReg_IC, Keyb_IC
+CopyFiles = @kbdic.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_ICIni
+[KEYBOARD_00000410]
+OptionDesc=%KBD_IT%
+AddReg = KeyReg_IT, Keyb_IT
+CopyFiles = @kbdit.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_ITIni
+[KEYBOARD_00010410]
+OptionDesc=%KBD_IT1%
+AddReg = KeyReg_IT1, Keyb_IT1
+CopyFiles = @kbdit1.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_IT1Ini
+[KEYBOARD_00000413]
+OptionDesc=%KBD_NE%
+AddReg = KeyReg_NE, Keyb_NL
+CopyFiles = @kbdne.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_NEIni
+[KEYBOARD_00000414]
+OptionDesc=%KBD_NO%
+AddReg = KeyReg_NO, Keyb_NO
+CopyFiles = @kbdno.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_NOIni
+[KEYBOARD_00000814]
+OptionDesc=%KBD_NO1%
+AddReg = KeyReg_NO, Keyb_NO
+CopyFiles = @kbdno.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_NOIni
+[KEYBOARD_00000416]
+OptionDesc=%KBD_BRUSX%
+AddReg = KeyReg_BRUSX, Keyb_BR
+CopyFiles = @kbdusx.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_BRUSXIni
+[KEYBOARD_00010416]
+OptionDesc=%KBD_BR%
+AddReg = KeyReg_BR, Keyb_BR
+CopyFiles = @kbdbr.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_BRIni
+[KEYBOARD_00000816]
+OptionDesc=%KBD_PO%
+AddReg = KeyReg_PO, Keyb_PO
+CopyFiles = @kbdpo.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_POIni
+[KEYBOARD_0000041D]
+OptionDesc=%KBD_SW%
+AddReg = KeyReg_SW, Keyb_SV
+CopyFiles = @kbdsw.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_SWIni
+[KEYBOARD_0000100C]
+OptionDesc=%KBD_SF%
+AddReg = KeyReg_SF, Keyb_SF
+CopyFiles = @kbdsf.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_SFIni
+[KEYBOARD_00000807]
+OptionDesc=%KBD_SG%
+AddReg = KeyReg_SG, Keyb_SG
+CopyFiles = @kbdsg.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_SGIni
+[KEYBOARD_00000409]
+OptionDesc=%KBD_US%
+AddReg = KeyReg_US
+CopyFiles = @kbdus.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_USIni
+[KEYBOARD_00020409]
+OptionDesc=%KBD_DV%
+AddReg = KeyReg_DV
+CopyFiles = @kbddv.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_DVIni
+[KEYBOARD_00030409]
+OptionDesc=%KBD_DVL%
+AddReg = KeyReg_DVL
+CopyFiles = @kbddvl.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_DVLIni
+[KEYBOARD_00040409]
+OptionDesc=%KBD_DVR%
+AddReg = KeyReg_DVR
+CopyFiles = @kbddvr.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_DVRIni
+[KEYBOARD_00010409]
+OptionDesc=%KBD_USX%
+AddReg = KeyReg_USX
+CopyFiles = @kbdusx.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_USXIni
+[KEYBOARD_00000C0C]
+OptionDesc=%KBD_CA%
+AddReg = KeyReg_CA, Keyb_CF
+CopyFiles = @kbdca.kbd
+DelReg=DelEBD_Keyboard
+UpdateInis=KBD_CAIni
+[KEYBOARD_00000438]
+CopyFiles = @kbdfo.kbd
+[KEYBOARD_0000440A]
+CopyFiles = @kbdla.kbd
+[KEYBOARD_0000480A]
+CopyFiles = @kbdla.kbd
+[KEYBOARD_00004C0A]
+CopyFiles = @kbdla.kbd
+[KEYBOARD_0000500A]
+CopyFiles = @kbdla.kbd
+[KEYBOARD_0000400A]
+CopyFiles = @kbdla.kbd
+[KEYBOARD_0000042D]
+CopyFiles = @kbdsp.kbd
+[KEYBOARD_00000403]
+CopyFiles = @kbdsp.kbd
+[KEYBOARD_00000813]
+CopyFiles = @kbdne.kbd
+[KEYBOARD_0000100A]
+CopyFiles=@kbdla.kbd
+[KEYBOARD_0000140A]
+CopyFiles=@kbdla.kbd
+[KEYBOARD_0000180A]
+CopyFiles=@kbdla.kbd
+[KEYBOARD_00001C0A]
+CopyFiles=@kbdla.kbd
+[KEYBOARD_0000200A]
+CopyFiles=@kbdla.kbd
+[KEYBOARD_0000240A]
+CopyFiles=@kbdla.kbd
+[KEYBOARD_0000280A]
+CopyFiles=@kbdla.kbd
+[KEYBOARD_0000300A]
+CopyFiles=@kbdla.kbd
+[KEYBOARD_0000340A]
+CopyFiles=@kbdla.kbd
+[KEYBOARD_00003C0A]
+CopyFiles=@kbdla.kbd
+[KEYBOARD_00002C0A]
+CopyFiles=@kbdla.kbd
+[KEYBOARD_0000380A]
+CopyFiles=@kbdla.kbd
+[KEYBOARD_00002009]
+CopyFiles=@kbdus.kbd
+[KEYBOARD_00002409]
+CopyFiles=@kbdus.kbd
+[KEYBOARD_0000041C]
+CopyFiles=@kbdal.kbd
+[KEYBOARD_00001007]
+CopyFiles=@kbdgr.kbd
+[KEYBOARD_00001407]
+CopyFiles=@kbdgr.kbd
+[KEYBOARD_0000140C]
+CopyFiles=@kbdfr.kbd
+[KEYBOARD_00001409]
+CopyFiles=@kbdus.kbd
+[Keyb_BUL]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd2.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "bg"
+[Keyb_CA]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "ca"
+[Keyb_RU]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd3.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "ru"
+[Keyb_BL]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd3.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "bl"
+[Keyb_UR]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd3.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "ur"
+[Keyb_BLL]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd2.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "bg"
+[Keyb_CR]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd2.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "yu"
+[Keyb_CZ]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd2.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "cz"
+[Keyb_ES]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd4.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "et"
+[Keyb_GK]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd4.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "gk"
+[Keyb_GKL]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd4.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "gk"
+[Keyb_GK220]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd4.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "gk"
+HKLM, %KEY_Codepage%, %DOSKL%,, "220"
+[Keyb_GK319]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd4.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "gk"
+HKLM, %KEY_Codepage%, %DOSKL%,, "319"
+[Keyb_HU]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd2.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "hu"
+[Keyb_PL]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd2.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "pl"
+[Keyb_PL1]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd4.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "pl"
+[Keyb_RO]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd2.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "ro"
+[Keyb_YU]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd2.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "yu"
+[Keyb_YC]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd2.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "yc"
+[Keyb_SL]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd2.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "sl"
+[Keyb_TUF]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd2.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "tr"
+HKLM, %KEY_Codepage%, %DOSKL%,, "440"
+[Keyb_TUQ]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keybrd2.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "tr"
+HKLM, %KEY_Codepage%, %DOSKL%,, "179"
+[Keyb_Del]
+CmdDelete=keyb
+[Keyb_BE]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "be"
+[Keyb_UK]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "uk"
+[Keyb_DK]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "dk"
+[Keyb_SU]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "su"
+[Keyb_FR]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "fr"
+[Keyb_CF]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "cf"
+[Keyb_GR]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "gr"
+[Keyb_IC]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "is"
+[Keyb_IT]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "it"
+[Keyb_IT1]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "it"
+HKLM, %KEY_Codepage%, %DOSKL%,, "142"
+[Keyb_LA]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "la"
+[Keyb_NL]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "nl"
+[Keyb_NO]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "no"
+[Keyb_BR]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "br"
+[Keyb_PO]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "po"
+[Keyb_SP]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "sp"
+[Keyb_SV]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "sv"
+[Keyb_SF]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "sf"
+[Keyb_SG]
+HKLM, %KEY_Codepage%, %DOSKFN%,,"keyboard.sys"
+HKLM, %KEY_Codepage%, %DOSLID%,, "sg"
+[KeyReg_ES]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000425
+HKEY_USERS,".Default\%KBD_1%",,,00000425
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard4
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com et,,keybrd4.sys"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_MKD]
+HKEY_CURRENT_USER,"%KBD_1%",,,0000042F
+HKEY_USERS,".Default\%KBD_1%",,,0000042F
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_LV]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000426
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKEY_CURRENT_USER,"%KBD_SUB%\00000409",,,00010426
+HKEY_USERS,".Default\%KBD_1%",,,00000426
+HKEY_USERS,".Default\%KBD_2%",,,00000409
+HKEY_USERS,".Default\%KBD_SUB%\00000409",,,00010426
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_LV1]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000409
+HKEY_CURRENT_USER,"%KBD_2%",,,00000426
+HKEY_CURRENT_USER,"%KBD_SUB%\00000409",,,00010426
+HKEY_USERS,".Default\%KBD_1%",,,00000409
+HKEY_USERS,".Default\%KBD_2%",,,00000426
+HKEY_USERS,".Default\%KBD_SUB%\00000409",,,00010426
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_LT]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000427
+HKEY_USERS,".Default\%KBD_1%",,,00000427
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_LT1]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000409
+HKEY_CURRENT_USER,"%KBD_SUB%\00000409",,,00010427
+HKEY_CURRENT_USER,"%KBD_2%",,,00000427
+HKEY_USERS,".Default\%KBD_1%",,,00000409
+HKEY_USERS,".Default\%KBD_SUB%\00000409",,,00010427
+HKEY_USERS,".Default\%KBD_2%",,,00000427
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_BLR]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000423
+HKEY_USERS,".Default\%KBD_1%",,,00000423
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard3
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com bl,,keybrd3.sys"
+[KeyReg_BUL]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000409
+HKEY_CURRENT_USER,"%KBD_2%",,,00000402
+HKEY_CURRENT_USER,"%KBD_SUB%\00000409",,,00010402
+HKEY_USERS,".Default\%KBD_1%",,,00000409
+HKEY_USERS,".Default\%KBD_2%",,,00000402
+HKEY_USERS,".Default\%KBD_SUB%\00000409",,,00010402
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com bg,,keybrd2.sys"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_BLL]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000409
+HKEY_CURRENT_USER,"%KBD_2%",,,00000402
+HKEY_CURRENT_USER,"%KBD_SUB%\00000409",,,00010402
+HKEY_USERS,".Default\%KBD_1%",,,00000409
+HKEY_USERS,".Default\%KBD_2%",,,00000402
+HKEY_USERS,".Default\%KBD_SUB%\00000409",,,00010402
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com bg,,keybrd2.sys"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_CR]
+HKEY_CURRENT_USER,"%KBD_1%",,,0000041A
+HKEY_USERS,".Default\%KBD_1%",,,0000041A
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com yu,,keybrd2.sys"
+[KeyReg_CZ]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000405
+HKEY_USERS,".Default\%KBD_1%",,,00000405
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com cz,,keybrd2.sys"
+[KeyReg_CZ1]
+HKEY_CURRENT_USER,"%KBD_1%",,,00010405
+HKEY_USERS,".Default\%KBD_1%",,,00010405
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com cz,,keybrd2.sys"
+[KeyReg_CZ2]
+HKEY_CURRENT_USER,"%KBD_1%",,,00020405
+HKEY_USERS,".Default\%KBD_1%",,,00020405
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com cz,,keybrd2.sys"
+[KeyReg_GK]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000409
+HKEY_CURRENT_USER,"%KBD_2%",,,00000408
+HKEY_CURRENT_USER,"%KBD_SUB%\00000409",,,00050408
+HKEY_USERS,".Default\%KBD_1%",,,00000409
+HKEY_USERS,".Default\%KBD_2%",,,00000408
+HKEY_USERS,".Default\%KBD_SUB%\00000409",,,00050408
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard4
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com gk,,keybrd4.sys"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_GKL]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000409
+HKEY_CURRENT_USER,"%KBD_2%",,,00000408
+HKEY_CURRENT_USER,"%KBD_SUB%\00000409",,,00050408
+HKEY_USERS,".Default\%KBD_1%",,,00000409
+HKEY_USERS,".Default\%KBD_2%",,,00000408
+HKEY_USERS,".Default\%KBD_SUB%\00000409",,,00050408
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard4
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com gk,,keybrd4.sys"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_GK220]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000409
+HKEY_CURRENT_USER,"%KBD_2%",,,00000408
+HKEY_CURRENT_USER,"%KBD_SUB%\00000409",,,00020408
+HKEY_CURRENT_USER,"%KBD_SUB%\00000408",,,00010408
+HKEY_USERS,".Default\%KBD_1%",,,00000409
+HKEY_USERS,".Default\%KBD_2%",,,00000408
+HKEY_USERS,".Default\%KBD_SUB%\00000409",,,00020408
+HKEY_USERS,".Default\%KBD_SUB%\00000408",,,00010408
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard4
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com gk,,keybrd4.sys /ID:220"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_GL220]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000409
+HKEY_CURRENT_USER,"%KBD_2%",,,00000408
+HKEY_CURRENT_USER,"%KBD_SUB%\00000409",,,00020408
+HKEY_CURRENT_USER,"%KBD_SUB%\00000408",,,00010408
+HKEY_USERS,".Default\%KBD_1%",,,00000409
+HKEY_USERS,".Default\%KBD_2%",,,00000408
+HKEY_USERS,".Default\%KBD_SUB%\00000409",,,00020408
+HKEY_USERS,".Default\%KBD_SUB%\00000408",,,00010408
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard4
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com gk,,keybrd4.sys /ID:220"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_GK319]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000409
+HKEY_CURRENT_USER,"%KBD_2%",,,00000408
+HKEY_CURRENT_USER,"%KBD_SUB%\00000409",,,00040408
+HKEY_CURRENT_USER,"%KBD_SUB%\00000408",,,00030408
+HKEY_USERS,".Default\%KBD_1%",,,00000409
+HKEY_USERS,".Default\%KBD_2%",,,00000408
+HKEY_CURRENT_USER,"%KBD_SUB%\00000409",,,00040408
+HKEY_CURRENT_USER,"%KBD_SUB%\00000408",,,00030408
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard4
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com gk,,keybrd4.sys /ID:319"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_GL319]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000409
+HKEY_CURRENT_USER,"%KBD_2%",,,00000408
+HKEY_CURRENT_USER,"%KBD_SUB%\00000409",,,00040408
+HKEY_CURRENT_USER,"%KBD_SUB%\00000408",,,00030408
+HKEY_USERS,".Default\%KBD_1%",,,00000409
+HKEY_USERS,".Default\%KBD_2%",,,00000408
+HKEY_USERS,".Default\%KBD_SUB%\00000409",,,00040408
+HKEY_USERS,".Default\%KBD_SUB%\00000408",,,00030408
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard4
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com gk,,keybrd4.sys /ID:319"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_HU]
+HKEY_CURRENT_USER,"%KBD_1%",,,0000040E
+HKEY_USERS,".Default\%KBD_1%",,,0000040E
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com hu,,keybrd2.sys"
+[KeyReg_HU1]
+HKEY_CURRENT_USER,"%KBD_1%",,,0001040E
+HKEY_USERS,".Default\%KBD_1%",,,0001040E
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com hu,,keybrd2.sys"
+[KeyReg_PL]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000415
+HKEY_USERS,".Default\%KBD_1%",,,00000415
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com pl,,keybrd2.sys"
+[KeyReg_PL1]
+HKEY_CURRENT_USER,"%KBD_1%",,,00010415
+HKEY_USERS,".Default\%KBD_1%",,,00010415
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard4
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com pl,,keybrd4.sys"
+[KeyReg_RO]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000418
+HKEY_USERS,".Default\%KBD_1%",,,00000418
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com ro,,keybrd2.sys"
+[KeyReg_RU1]
+HKEY_CURRENT_USER,"%KBD_1%",,,00010419
+HKEY_USERS,".Default\%KBD_1%",,,00010419
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard3
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com ru,,keybrd3.sys"
+[KeyReg_RU]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000419
+HKEY_USERS,".Default\%KBD_1%",,,00000419
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard3
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com ru,,keybrd3.sys"
+[KeyReg_SL]
+HKEY_CURRENT_USER,"%KBD_1%",,,0000041B
+HKEY_USERS,".Default\%KBD_1%",,,0000041B
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com sl,,keybrd2.sys"
+[KeyReg_SL1]
+HKEY_CURRENT_USER,"%KBD_1%",,,0001041B
+HKEY_USERS,".Default\%KBD_1%",,,0001041B
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com sl,,keybrd2.sys"
+[KeyReg_SLV]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000424
+HKEY_USERS,".Default\%KBD_1%",,,00000424
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com yu,,keybrd2.sys"
+[KeyReg_TUQ]
+HKEY_CURRENT_USER,"%KBD_1%",,,0000041F
+HKEY_USERS,".Default\%KBD_1%",,,0000041F
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com tr,,keybrd2.sys /id:179"
+[KeyReg_TUF]
+HKEY_CURRENT_USER,"%KBD_1%",,,0001041F
+HKEY_USERS,".Default\%KBD_1%",,,0001041F
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com tr,,keybrd2.sys /id:440"
+[KeyReg_UR]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000422
+HKEY_USERS,".Default\%KBD_1%",,,00000422
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard3
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com ur,,keybrd3.sys"
+[KeyReg_YCC]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000C1A
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKEY_CURRENT_USER,"%KBD_SUB%\00000409",,,00010C1A
+HKEY_USERS,".Default\%KBD_1%",,,00000C1A
+HKEY_USERS,".Default\%KBD_2%",,,00000409
+HKEY_USERS,".Default\%KBD_SUB%\00000409",,,00010C1A
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com yc,,keybrd2.sys"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_YCL]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000409
+HKEY_CURRENT_USER,"%KBD_2%",,,00000C1A
+HKEY_CURRENT_USER,"%KBD_SUB%\00000409",,,00010C1A
+HKEY_USERS,".Default\%KBD_1%",,,00000409
+HKEY_USERS,".Default\%KBD_2%",,,00000C1A
+HKEY_USERS,".Default\%KBD_SUB%\00000409",,,00010C1A
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,Software\Microsoft\Windows\CurrentVersion\setup\EBD\EBDAutoexecBatKeyboard,10,,"keyb.com yc,,keybrd2.sys"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_AL]
+HKEY_CURRENT_USER,"%KBD_1%",,,0000041C
+HKEY_USERS,".Default\%KBD_1%",,,0000041C
+HKEY_CURRENT_USER,"%KBD_2%",,,00000409
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Run","internat.exe",,"internat.exe"
+[KeyReg_BE]
+HKEY_CURRENT_USER,"%KBD_1%",,,0000080C
+HKEY_USERS,".Default\%KBD_1%",,,0000080C
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com be,,keyboard.sys"
+[KeyReg_BENE]
+HKEY_CURRENT_USER,"%KBD_1%",,,0001080C
+HKEY_USERS,".Default\%KBD_1%",,,0001080C
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com be,,keyboard.sys"
+[KeyReg_UK]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000809
+HKEY_USERS,".Default\%KBD_1%",,,00000809
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com uk,,keyboard.sys"
+[KeyReg_DA]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000406
+HKEY_USERS,".Default\%KBD_1%",,,00000406
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com dk,,keyboard.sys"
+[KeyReg_FI]
+HKEY_CURRENT_USER,"%KBD_1%",,,0000040B
+HKEY_USERS,".Default\%KBD_1%",,,0000040B
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com su,,keyboard.sys"
+[KeyReg_FR]
+HKEY_CURRENT_USER,"%KBD_1%",,,0000040C
+HKEY_USERS,".Default\%KBD_1%",,,0000040C
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com fr,,keyboard.sys"
+[KeyReg_FC]
+HKEY_CURRENT_USER,"%KBD_1%",,,00001009
+HKEY_USERS,".Default\%KBD_1%",,,00001009
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com cf,,keybrd2.sys"
+[KeyReg_CAN]
+HKEY_CURRENT_USER,"%KBD_1%",,,00011009
+HKEY_USERS,".Default\%KBD_1%",,,00011009
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com cf,,keybrd2.sys"
+[KeyReg_GR]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000407
+HKEY_USERS,".Default\%KBD_1%",,,00000407
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com gr,,keyboard.sys"
+[KeyReg_GR1]
+HKEY_CURRENT_USER,"%KBD_1%",,,00010407
+HKEY_USERS,".Default\%KBD_1%",,,00010407
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com gr,,keyboard.sys"
+[KeyReg_IC]
+HKEY_CURRENT_USER,"%KBD_1%",,,0000040F
+HKEY_USERS,".Default\%KBD_1%",,,0000040F
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com is,,keybrd2.sys"
+[KeyReg_IT]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000410
+HKEY_USERS,".Default\%KBD_1%",,,00000410
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com it,,keyboard.sys"
+[KeyReg_IT1]
+HKEY_CURRENT_USER,"%KBD_1%",,,00010410
+HKEY_USERS,".Default\%KBD_1%",,,00010410
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com it,,keyboard.sys /id:142"
+[KeyReg_NE]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000413
+HKEY_USERS,".Default\%KBD_1%",,,00000413
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com nl,,keyboard.sys"
+[KeyReg_NO]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000414
+HKEY_USERS,".Default\%KBD_1%",,,00000414
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com no,,keyboard.sys"
+[KeyReg_BR]
+HKEY_CURRENT_USER,"%KBD_1%",,,00010416
+HKEY_USERS,".Default\%KBD_1%",,,00010416
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com br,,keyboard.sys"
+[KeyReg_BRUSX]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000416
+HKEY_USERS,".Default\%KBD_1%",,,00000416
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com br,,keyboard.sys"
+[KeyReg_PO]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000816
+HKEY_USERS,".Default\%KBD_1%",,,00000816
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com po,,keyboard.sys"
+[KeyReg_LA]
+HKEY_CURRENT_USER,"%KBD_1%",,,0000080A
+HKEY_USERS,".Default\%KBD_1%",,,0000080A
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com la,,keyboard.sys"
+[KeyReg_SP]
+HKEY_CURRENT_USER,"%KBD_1%",,,0000040A
+HKEY_USERS,".Default\%KBD_1%",,,0000040A
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com sp,,keyboard.sys"
+[KeyReg_SP2]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000C0A
+HKEY_USERS,".Default\%KBD_1%",,,00000C0A
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com sp,,keyboard.sys"
+[KeyReg_SW]
+HKEY_CURRENT_USER,"%KBD_1%",,,0000041D
+HKEY_USERS,".Default\%KBD_1%",,,0000041D
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com sv,,keyboard.sys"
+[KeyReg_SF]
+HKEY_CURRENT_USER,"%KBD_1%",,,0000100C
+HKEY_USERS,".Default\%KBD_1%",,,0000100C
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com sf,,keyboard.sys"
+[KeyReg_FO]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000438
+HKEY_USERS,".Default\%KBD_1%",,,00000438
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+[KeyReg_SG]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000807
+HKEY_USERS,".Default\%KBD_1%",,,00000807
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com sg,,keyboard.sys"
+[KeyReg_US]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000409
+HKEY_USERS,".Default\%KBD_1%",,,00000409
+[KeyReg_DV]
+HKEY_CURRENT_USER,"%KBD_1%",,,00020409
+HKEY_USERS,".Default\%KBD_1%",,,00020409
+[KeyReg_DVL]
+HKEY_CURRENT_USER,"%KBD_1%",,,00030409
+HKEY_USERS,".Default\%KBD_1%",,,00030409
+[KeyReg_DVR]
+HKEY_CURRENT_USER,"%KBD_1%",,,00040409
+HKEY_USERS,".Default\%KBD_1%",,,00040409
+[KeyReg_USX]
+HKEY_CURRENT_USER,"%KBD_1%",,,00010409
+HKEY_USERS,".Default\%KBD_1%",,,00010409
+[KeyReg_CA]
+HKEY_CURRENT_USER,"%KBD_1%",,,00000C0C
+HKEY_USERS,".Default\%KBD_1%",,,00000C0C
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard2
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com cf,,keybrd2.sys"
+[KeyReg_IR]
+HKEY_CURRENT_USER,"%KBD_1%",,,00001809
+HKEY_USERS,".Default\%KBD_1%",,,00001809
+HKLM,%KEY_EBD%\EBDFilesKeyboard,multilng.inf,,EBD_Keyboard
+HKLM,%KEY_EBD%\EBDAutoexecBatKeyboard,10,,"keyb.com uk,,keyboard.sys"
+[DelEBD]
+HKLM, %KEY_EBD%
+[DelEBD_Keyboard]
+HKLM, %KEY_EBD%\EBDAutoexecBatKeyboard
+HKLM, %KEY_EBD%\EBDConfigSyKeyboard
+HKLM, %KEY_EBD%\EBDFilesBatKeyboard
+[KBD_GK220]
+system.cb,Keyboard,,"layout=kbdgk220.kbd"
+[KBD_GL220]
+system.cb,Keyboard,,"layout=kbdgl220.kbd"
+[KBD_GK319]
+system.cb,Keyboard,,"layout=kbdgk319.kbd"
+[KBD_GL319]
+system.cb,Keyboard,,"layout=kbdgl319.kbd"
+[KBD_GKL]
+system.cb,Keyboard,,"layout=kbdgkl.kbd"
+[KBD_ESIni]
+system.cb,Keyboard,,"layout=kbdes.kbd"
+[KBD_MKDIni]
+system.cb,Keyboard,,"layout=kbdmac.kbd"
+[KBD_LVIni]
+system.cb,Keyboard,,"layout=kbdlv.kbd"
+[KBD_LV1Ini]
+system.cb,Keyboard,,"layout=kbdlv1.kbd"
+[KBD_LTIni]
+system.cb,Keyboard,,"layout=kbdlt.kbd"
+[KBD_LT1Ini]
+system.cb,Keyboard,,"layout=kbdlt1.kbd"
+[KBD_RUIni]
+system.cb,Keyboard,,"layout=kbdru.kbd"
+[KBD_BULIni]
+system.cb,Keyboard,,"layout=kbdbul.kbd"
+[KBD_BLLIni]
+system.cb,Keyboard,,"layout=kbdus.kbd"
+[KBD_BLRIni]
+system.cb,Keyboard,,"layout=kbdblr.kbd"
+[KBD_CRIni]
+system.cb,Keyboard,,"layout=kbdcr.kbd"
+[KBD_CZIni]
+system.cb,Keyboard,,"layout=kbdcz.kbd"
+[KBD_CZ1Ini]
+system.cb,Keyboard,,"layout=kbdcz1.kbd"
+[KBD_CZ2Ini]
+system.cb,Keyboard,,"layout=kbdcz2.kbd"
+[KBD_GKIni]
+system.cb,Keyboard,,"layout=kbdgk.kbd"
+[KBD_HUIni]
+system.cb,Keyboard,,"layout=kbdhu.kbd"
+[KBD_HU1Ini]
+system.cb,Keyboard,,"layout=kbdhu1.kbd"
+[KBD_PLIni]
+system.cb,Keyboard,,"layout=kbdpl.kbd"
+[KBD_PL1Ini]
+system.cb,Keyboard,,"layout=kbdpl1.kbd"
+[KBD_ROIni]
+system.cb,Keyboard,,"layout=kbdro.kbd"
+[KBD_RU1Ini]
+system.cb,Keyboard,,"layout=kbdru1.kbd"
+[KBD_SLIni]
+system.cb,Keyboard,,"layout=kbdsl.kbd"
+[KBD_SL1Ini]
+system.cb,Keyboard,,"layout=kbdsl1.kbd"
+[KBD_SLVIni]
+system.cb,Keyboard,,"layout=kbdsv.kbd"
+[KBD_TUFIni]
+system.cb,Keyboard,,"layout=kbdtuf.kbd"
+[KBD_TUQIni]
+system.cb,Keyboard,,"layout=kbdtuq.kbd"
+[KBD_URIni]
+system.cb,Keyboard,,"layout=kbdur.kbd"
+[KBD_YCCIni]
+system.cb,Keyboard,,"layout=kbdycc.kbd"
+[KBD_YCLIni]
+system.cb,Keyboard,,"layout=kbdycl.kbd"
+[KBD_GR1Ini]
+system.cb,Keyboard,,"layout=kbdgr1.kbd"
+[KBD_ALIni]
+system.cb,Keyboard,,"layout=kbdal.kbd"
+[KBD_BEIni]
+system.cb,Keyboard,,"layout=kbdbe.kbd"
+[KBD_BENEIni]
+system.cb,Keyboard,,"layout=kbdbene.kbd"
+[KBD_UKIni]
+system.cb,Keyboard,,"layout=kbduk.kbd"
+[KBD_DAIni]
+system.cb,Keyboard,,"layout=kbdda.kbd"
+[KBD_FIIni]
+system.cb,Keyboard,,"layout=kbdfi.kbd"
+[KBD_FRIni]
+system.cb,Keyboard,,"layout=kbdfr.kbd"
+[KBD_FCIni]
+system.cb,Keyboard,,"layout=kbdfc.kbd"
+[KBD_CANIni]
+system.cb,Keyboard,,"layout=kbdcan.kbd"
+[KBD_GRIni]
+system.cb,Keyboard,,"layout=kbdgr.kbd"
+[KBD_ICIni]
+system.cb,Keyboard,,"layout=kbdic.kbd"
+[KBD_IT1Ini]
+system.cb,Keyboard,,"layout=kbdit1.kbd"
+[KBD_ITIni]
+system.cb,Keyboard,,"layout=kbdit.kbd"
+[KBD_LAIni]
+system.cb,Keyboard,,"layout=kbdla.kbd"
+[KBD_IRIni]
+system.cb,Keyboard,,"layout=kbdir.kbd"
+[KBD_NEIni]
+system.cb,Keyboard,,"layout=kbdne.kbd"
+[KBD_NOIni]
+system.cb,Keyboard,,"layout=kbdno.kbd"
+[KBD_POIni]
+system.cb,Keyboard,,"layout=kbdpo.kbd"
+[KBD_SPIni]
+system.cb,Keyboard,,"layout=kbdsp.kbd"
+[KBD_SWIni]
+system.cb,Keyboard,,"layout=kbdsw.kbd"
+[KBD_SFIni]
+system.cb,Keyboard,,"layout=kbdsf.kbd"
+[KBD_SGIni]
+system.cb,Keyboard,,"layout=kbdsg.kbd"
+[KBD_USIni]
+system.cb,Keyboard,,"layout=kbdus.kbd"
+[KBD_DVIni]
+system.cb,Keyboard,,"layout=kbddv.kbd"
+[KBD_DVLIni]
+system.cb,Keyboard,,"layout=kbddvl.kbd"
+[KBD_DVRIni]
+system.cb,Keyboard,,"layout=kbddvr.kbd"
+[KBD_USXIni]
+system.cb,Keyboard,,"layout=kbdusx.kbd"
+[KBD_CAIni]
+system.cb,Keyboard,,"layout=kbdca.kbd"
+[KBD_BRIni]
+system.cb,Keyboard,,"layout=kbdbr.kbd"
+[KBD_GR1Ini]
+system.cb,Keyboard,,"layout=kbdgr1.kbd"
+[KBD_BRUSXIni]
+system.cb,Keyboard,,"layout=kbdusx.kbd"
+[KeyboardCopyFiles]
+kbdus.kbd
+indicdll.dll
+internat.exe
+[KeyboardReg]
+HKEY_CURRENT_USER, "keyboard layout\LPK Dll's",,,"NONE"
+HKLM,"%KEY_KLayout%\00000402","layout file",,kbdbul.kbd
+HKLM,"%KEY_KLayout%\00000402","layout text",,%KBD_BUL%
+HKLM,"%KEY_KLayout%\00010402","layout file",,kbdbll.kbd
+HKLM,"%KEY_KLayout%\00010402","layout text",,%KBD_BLL%
+HKLM,"%KEY_KLayout%\00010402","layout id",,0004
+HKLM,"%KEY_KLayout%\00000405","layout file",,kbdcz.kbd
+HKLM,"%KEY_KLayout%\00000405","layout text",,%KBD_CZ%
+HKLM,"%KEY_KLayout%\00010405","layout file",,kbdcz1.kbd
+HKLM,"%KEY_KLayout%\00010405","layout text",,%KBD_CZ1%
+HKLM,"%KEY_KLayout%\00010405","layout id",,0005
+HKLM,"%KEY_KLayout%\00020405","layout file",,kbdcz2.kbd
+HKLM,"%KEY_KLayout%\00020405","layout text",,%KBD_CZ2%
+HKLM,"%KEY_KLayout%\00020405","layout id",,000A
+HKLM,"%KEY_KLayout%\00000408","layout file",,kbdgk.kbd
+HKLM,"%KEY_KLayout%\00000408","layout text",,%KBD_GK%
+HKLM,"%KEY_KLayout%\00010408","layout file",,kbdgk220.kbd
+HKLM,"%KEY_KLayout%\00010408","layout text",,%KBD_GK220%
+HKLM,"%KEY_KLayout%\00010408","layout id",,0016
+HKLM,"%KEY_KLayout%\00020408","layout file",,kbdgl220.kbd
+HKLM,"%KEY_KLayout%\00020408","layout text",,%KBD_GL220%
+HKLM,"%KEY_KLayout%\00020408","layout id",,0017
+HKLM,"%KEY_KLayout%\00030408","layout file",,kbdgk319.kbd
+HKLM,"%KEY_KLayout%\00030408","layout text",,%KBD_GK319%
+HKLM,"%KEY_KLayout%\00030408","layout id",,0018
+HKLM,"%KEY_KLayout%\00040408","layout file",,kbdgl319.kbd
+HKLM,"%KEY_KLayout%\00040408","layout text",,%KBD_GL319%
+HKLM,"%KEY_KLayout%\00040408","layout id",,0011
+HKLM,"%KEY_KLayout%\00050408","layout file",,kbdgkl.kbd
+HKLM,"%KEY_KLayout%\00050408","layout text",,%KBD_GKL%
+HKLM,"%KEY_KLayout%\00050408","layout id",,0019
+HKLM,"%KEY_KLayout%\0000040E","layout file",,kbdhu.kbd
+HKLM,"%KEY_KLayout%\0000040E","layout text",,%KBD_HU%
+HKLM,"%KEY_KLayout%\0001040E","layout file",,kbdhu1.kbd
+HKLM,"%KEY_KLayout%\0001040E","layout text",,%KBD_HU1%
+HKLM,"%KEY_KLayout%\0001040E","layout id",,0006
+HKLM,"%KEY_KLayout%\00000415","layout file",,kbdpl.kbd
+HKLM,"%KEY_KLayout%\00000415","layout text",,%KBD_PL%
+HKLM,"%KEY_KLayout%\00010415","layout file",,kbdpl1.kbd
+HKLM,"%KEY_KLayout%\00010415","layout text",,%KBD_PL1%
+HKLM,"%KEY_KLayout%\00010415","layout id",,0007
+HKLM,"%KEY_KLayout%\00000418","layout file",,kbdro.kbd
+HKLM,"%KEY_KLayout%\00000418","layout text",,%KBD_RO%
+HKLM,"%KEY_KLayout%\00000419","layout file",,kbdru.kbd
+HKLM,"%KEY_KLayout%\00000419","layout text",,%KBD_RU%
+HKLM,"%KEY_KLayout%\00010419","layout file",,kbdru1.kbd
+HKLM,"%KEY_KLayout%\00010419","layout text",,%KBD_RU1%
+HKLM,"%KEY_KLayout%\00010419","layout id",,0008
+HKLM,"%KEY_KLayout%\0000041A","layout file",,kbdcr.kbd
+HKLM,"%KEY_KLayout%\0000041A","layout text",,%KBD_CR%
+HKLM,"%KEY_KLayout%\0000041B","layout file",,kbdsl.kbd
+HKLM,"%KEY_KLayout%\0000041B","layout text",,%KBD_SL%
+HKLM,"%KEY_KLayout%\0001041B","layout file",,kbdsl1.kbd
+HKLM,"%KEY_KLayout%\0001041B","layout text",,%KBD_SL1%
+HKLM,"%KEY_KLayout%\0001041B","layout id",,0013
+HKLM,"%KEY_KLayout%\0000041C","layout file",,kbdal.kbd
+HKLM,"%KEY_KLayout%\0000041C","layout text",,%KBD_AL%
+HKLM,"%KEY_KLayout%\0000041F","layout file",,kbdtuq.kbd
+HKLM,"%KEY_KLayout%\0000041F","layout text",,%KBD_TUQ%
+HKLM,"%KEY_KLayout%\0001041F","layout file",,kbdtuf.kbd
+HKLM,"%KEY_KLayout%\0001041F","layout text",,%KBD_TUF%
+HKLM,"%KEY_KLayout%\0001041F","layout id",,0014
+HKLM,"%KEY_KLayout%\00000422","layout file",,kbdur.kbd
+HKLM,"%KEY_KLayout%\00000422","layout text",,%KBD_UR%
+HKLM,"%KEY_KLayout%\00000423","layout file",,kbdblr.kbd
+HKLM,"%KEY_KLayout%\00000423","layout text",,%KBD_BLR%
+HKLM,"%KEY_KLayout%\00000424","layout file",,kbdsv.kbd
+HKLM,"%KEY_KLayout%\00000424","layout text",,%KBD_SLV%
+HKLM,"%KEY_KLayout%\00000425","layout file",,kbdes.kbd
+HKLM,"%KEY_KLayout%\00000425","layout text",,%KBD_ES%
+HKLM,"%KEY_KLayout%\0000042F","layout file",,kbdmac.kbd
+HKLM,"%KEY_KLayout%\0000042F","layout text",,%KBD_MKD%
+HKLM,"%KEY_KLayout%\00000426","layout file",,kbdlv.kbd
+HKLM,"%KEY_KLayout%\00000426","layout text",,%KBD_LV%
+HKLM,"%KEY_KLayout%\00010426","layout file",,kbdlv1.kbd
+HKLM,"%KEY_KLayout%\00010426","layout text",,%KBD_LV1%
+HKLM,"%KEY_KLayout%\00010426","layout id",,0015
+HKLM,"%KEY_KLayout%\00000427","layout file",,kbdlt.kbd
+HKLM,"%KEY_KLayout%\00000427","layout text",,%KBD_LT%
+HKLM,"%KEY_KLayout%\00010427","layout file",,kbdlT1.kbd
+HKLM,"%KEY_KLayout%\00010427","layout text",,%KBD_LT1%
+HKLM,"%KEY_KLayout%\00010427","layout id",,0027
+HKLM,"%KEY_KLayout%\00000816","layout file",,kbdpo.kbd
+HKLM,"%KEY_KLayout%\00000816","layout text",,%KBD_PO%
+HKLM,"%KEY_KLayout%\00000C1A","layout file",,kbdycc.kbd
+HKLM,"%KEY_KLayout%\00000C1A","layout text",,%KBD_YCC%
+HKLM,"%KEY_KLayout%\00010C1A","layout file",,kbdycl.kbd
+HKLM,"%KEY_KLayout%\00010C1A","layout text",,%KBD_YCL%
+HKLM,"%KEY_KLayout%\00010C1A","layout id",,0009
+HKLM,"%KEY_KLayout%\00000816","layout file",,kbdpo.kbd
+HKLM,"%KEY_KLayout%\00000816","layout text",,%KBD_PO%
+HKLM,"%KEY_KLayout%\00000403","layout file",,kbdsp.kbd
+HKLM,"%KEY_KLayout%\00000403","layout text",,%KBD_SP%
+HKLM,"%KEY_KLayout%\00000416","layout file",,kbdusx.kbd
+HKLM,"%KEY_KLayout%\00000416","layout text",,%KBD_BRUSX%
+HKLM,"%KEY_KLayout%\00010416","layout file",,kbdbr.kbd
+HKLM,"%KEY_KLayout%\00010416","layout text",,%KBD_BR%
+HKLM,"%KEY_KLayout%\00010416","layout id",,0010
+HKLM,"%KEY_KLayout%\00000406","layout file",,kbdda.kbd
+HKLM,"%KEY_KLayout%\00000406","layout text",,%KBD_DA%
+HKLM,"%KEY_KLayout%\00000407","layout file",,kbdgr.kbd
+HKLM,"%KEY_KLayout%\00000407","layout text",,%KBD_GR%
+HKLM,"%KEY_KLayout%\00010407","layout file",,kbdgr1.kbd
+HKLM,"%KEY_KLayout%\00010407","layout text",,%KBD_GR1%
+HKLM,"%KEY_KLayout%\00010407","layout id",,0011
+HKLM,"%KEY_KLayout%\00000409","layout file",,kbdus.kbd
+HKLM,"%KEY_KLayout%\00000409","layout text",,%KBD_US%
+HKLM,"%KEY_KLayout%\0000040A","layout file",,kbdsp.kbd
+HKLM,"%KEY_KLayout%\0000040A","layout text",,%KBD_SP%
+HKLM,"%KEY_KLayout%\0000040B","layout file",,kbdfi.kbd
+HKLM,"%KEY_KLayout%\0000040B","layout text",,%KBD_FI%
+HKLM,"%KEY_KLayout%\0000040C","layout file",,kbdfr.kbd
+HKLM,"%KEY_KLayout%\0000040C","layout text",,%KBD_FR%
+HKLM,"%KEY_KLayout%\0000040F","layout file",,kbdic.kbd
+HKLM,"%KEY_KLayout%\0000040F","layout text",,%KBD_IC%
+HKLM,"%KEY_KLayout%\00000410","layout file",,kbdit.kbd
+HKLM,"%KEY_KLayout%\00000410","layout text",,%KBD_IT%
+HKLM,"%KEY_KLayout%\00010410","layout file",,kbdit1.kbd
+HKLM,"%KEY_KLayout%\00010410","layout text",,%KBD_IT1%
+HKLM,"%KEY_KLayout%\00010410","layout id",,0003
+HKLM,"%KEY_KLayout%\00000413","layout file",,kbdne.kbd
+HKLM,"%KEY_KLayout%\00000413","layout text",,%KBD_NE%
+HKLM,"%KEY_KLayout%\00000414","layout file",,kbdno.kbd
+HKLM,"%KEY_KLayout%\00000414","layout text",,%KBD_NO%
+HKLM,"%KEY_KLayout%\00000814","layout file",,kbdno.kbd
+HKLM,"%KEY_KLayout%\00000814","layout text",,%KBD_NO%
+HKLM,"%KEY_KLayout%\0000041D","layout file",,kbdsw.kbd
+HKLM,"%KEY_KLayout%\0000041D","layout text",,%KBD_SW%
+HKLM,"%KEY_KLayout%\0000042D","layout file",,kbdsp.kbd
+HKLM,"%KEY_KLayout%\0000042D","layout text",,%KBD_SP%
+HKLM,"%KEY_KLayout%\00000807","layout file",,kbdsg.kbd
+HKLM,"%KEY_KLayout%\00000807","layout text",,%KBD_SG%
+HKLM,"%KEY_KLayout%\00000809","layout file",,kbduk.kbd
+HKLM,"%KEY_KLayout%\00000809","layout text",,%KBD_UK%
+HKLM,"%KEY_KLayout%\0000080A","layout file",,kbdLa.kbd
+HKLM,"%KEY_KLayout%\0000080A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\0000080C","layout file",,kbdbe.kbd
+HKLM,"%KEY_KLayout%\0000080C","layout text",,%KBD_BE%
+HKLM,"%KEY_KLayout%\0001080C","layout file",,kbdbene.kbd
+HKLM,"%KEY_KLayout%\0001080C","layout text",,%KBD_BENE%
+HKLM,"%KEY_KLayout%\0001080C","layout id",,001E
+HKLM,"%KEY_KLayout%\00000813","layout file",,kbdne.kbd
+HKLM,"%KEY_KLayout%\00000813","layout text",,%KBD_NE%
+HKLM,"%KEY_KLayout%\00000C0A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\00000C0A","layout text",,%KBD_SP2%
+HKLM,"%KEY_KLayout%\00000C0C","layout file",,kbdca.kbd
+HKLM,"%KEY_KLayout%\00000C0C","layout text",,%KBD_CA%
+HKLM,"%KEY_KLayout%\00001009","layout file",,kbdfc.kbd
+HKLM,"%KEY_KLayout%\00001009","layout text",,%KBD_FC%
+HKLM,"%KEY_KLayout%\00011009","layout file",,kbdcan.kbd
+HKLM,"%KEY_KLayout%\00011009","layout text",,%KBD_CAN%
+HKLM,"%KEY_KLayout%\00011009","layout id",,0020
+HKLM,"%KEY_KLayout%\0000100C","layout file",,kbdsf.kbd
+HKLM,"%KEY_KLayout%\0000100C","layout text",,%KBD_SF%
+HKLM,"%KEY_KLayout%\00002009","layout file",,kbdus.kbd
+HKLM,"%KEY_KLayout%\00002009","layout text",,%KBD_US%
+HKLM,"%KEY_KLayout%\00002409","layout file",,kbdus.kbd
+HKLM,"%KEY_KLayout%\00002409","layout text",,%KBD_US%
+HKLM,"%KEY_KLayout%\00010409","layout file",,kbdusx.kbd
+HKLM,"%KEY_KLayout%\00010409","layout text",,%KBD_USX%
+HKLM,"%KEY_KLayout%\00010409","layout id",,0001
+HKLM,"%KEY_KLayout%\00020409","layout file",,kbddv.kbd
+HKLM,"%KEY_KLayout%\00020409","layout text",,%KBD_DV%
+HKLM,"%KEY_KLayout%\00020409","layout id",,0002
+HKLM,"%KEY_KLayout%\00030409","layout file",,kbddvl.kbd
+HKLM,"%KEY_KLayout%\00030409","layout text",,%KBD_DVL%
+HKLM,"%KEY_KLayout%\00030409","layout id",,001A
+HKLM,"%KEY_KLayout%\00040409","layout file",,kbddvr.kbd
+HKLM,"%KEY_KLayout%\00040409","layout text",,%KBD_DVR%
+HKLM,"%KEY_KLayout%\00040409","layout id",,001B
+HKLM,"%KEY_KLayout%\00001809","layout file",,kbdir.kbd
+HKLM,"%KEY_KLayout%\00001809","layout text",,%KBD_IR%
+HKLM,"%KEY_KLayout%\0000100A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\0000100A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\0000140A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\0000140A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\0000180A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\0000180A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\00001C0A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\00001C0A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\0000200A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\0000200A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\0000240A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\0000240A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\0000280A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\0000280A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\0000300A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\0000300A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\0000340A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\0000340A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\00003C0A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\00003C0A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\00002C0A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\00002C0A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\0000380A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\0000380A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\00000438","layout file",,kbdfo.kbd
+HKLM,"%KEY_KLayout%\00000438","layout text",,%KBD_FO%
+HKLM,"%KEY_KLayout%\0000440A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\0000440A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\0000480A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\0000480A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\00004C0A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\00004C0A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\0000500A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\0000500A","layout text",,%KBD_LA%
+HKLM,"%KEY_KLayout%\0000400A","layout file",,kbdla.kbd
+HKLM,"%KEY_KLayout%\0000400A","layout text",,%KBD_LA%
+[Strings]
+KEY_KLayout="system\currentcontrolset\control\keyboard layouts"
+KEY_EBD="Software\Microsoft\Windows\CurrentVersion\setup\EBD"
+KEY_Codepage="system\currentcontrolset\control\Nls\Codepage"
+KBD_1="keyboard layout\preload\1"
+KBD_2="keyboard layout\preload\2"
+KBD_SUB="keyboard layout\substitutes"
+Default_Keyboard="KEYBOARD_00000409"
+Msft = "Microsoft"
+DOSKFN  = "KYBFNAME"
+DOSKT   = "KYBTYPE"
+DOSKL   = "KYBLAYOUT"
+DOSLID  = "LANGID"
+KeyboardLayout="Keyboard Layout"
+KBD_RU="Russian"
+KBD_BUL="Bulgarian"
+KBD_BLL="Bulgarian (Latin)"
+KBD_BLR="Belarusian"
+KBD_CR="Croatian"
+KBD_CZ="Czech"
+KBD_CZ1="Czech (Qwerty)"
+KBD_CZ2="Czech (Programmers)"
+KBD_GK="Greek"
+KBD_GKL="Greek Latin"
+KBD_GK220="Greek IBM 220"
+KBD_GK319="Greek IBM 319"
+KBD_GL220="Greek Latin IBM 220"
+KBD_GL319="Greek Latin IBM 319"
+KBD_HU="Hungarian"
+KBD_HU1="Hungarian (101 keys)"
+KBD_PL="Polish"
+KBD_PL1="Polish (Programmers)"
+KBD_RO="Romanian"
+KBD_RU1="Russian (Typewriter)"
+KBD_SL="Slovak"
+KBD_SL1="Slovak (Qwerty)"
+KBD_SLV="Slovenian"
+KBD_TUF="Turkish (F type)"
+KBD_TUQ="Turkish (Q type)"
+KBD_UR="Ukrainian"
+KBD_YCC="Serbian"
+KBD_YCL="Serbian (Latin)"
+KBD_AL="Albanian"
+KBD_ES="Estonian"
+KBD_MKD="Macedonian (FYROM)"
+KBD_LV="Latvian"
+KBD_LV1="Latvian (Latin)"
+KBD_LT="Lithuanian (IBM)"
+KBD_LT1="Lithuanian"
+KBD_FO="Faeroe Islands"
+KBD_BE="Belgian (Period)"
+KBD_BENE="Belgian (Comma)"
+KBD_UK="British"
+KBD_DA="Danish"
+KBD_FI="Finnish"
+KBD_FR="French"
+KBD_FC="Canadian Multilingual"
+KBD_CAN="Canadian Standard"
+KBD_GR="German (Standard)"
+KBD_GR1="German (IBM)"
+KBD_IC="Icelandic"
+KBD_IT="Italian"
+KBD_LA="Latin American"
+KBD_LA1="Latin American (El Salvador)"
+KBD_LA2="Latin American (Honduras)"
+KBD_LA3="Latin American (Nicaragua)"
+KBD_LA4="Latin American (Puerto Rico)"
+KBD_LA5="Latin American (Bolivia)"
+KBD_NE="Dutch"
+KBD_NO="Norwegian"
+KBD_NO1="Norwegian (Nynorsk)"
+KBD_BRUSX="Portuguese (Brazilian standard)"
+KBD_BR="Portuguese (Brazilian ABNT2)"
+KBD_PO="Portuguese (Standard)"
+KBD_SW="Swedish"
+KBD_SF="Swiss French"
+KBD_SG="Swiss German"
+KBD_US="United States 101"
+KBD_DV="United States-Dvorak"
+KBD_DVL="United States-LH Dvorak"
+KBD_DVR="United States-RH Dvorak"
+KBD_USX="United States-International"
+KBD_CA="French Canadian"
+KBD_IT1="Italian 142"
+KBD_IR="Irish"
+KBD_SP="Spanish Traditional"
+KBD_SP2="Spanish Modern"

@@ -1,0 +1,443 @@
+[Version]
+SetupClass=Base
+signature="$CHICAGO$"
+LayoutFile=Layout.inf, layout1.inf, layout2.inf
+IEVersion="5.50.4029.2901"
+[CustomDestinationDirs]
+49600,49601,49602,49603=ProgramFilesDir,5
+49700,49701,49702,49703=AthenaDir,5
+[ProgramFilesDir]
+HKLM,"Software\Microsoft\Windows\CurrentVersion","ProgramFilesDir",,"%24%\%STR_PROGRAMF_DIR%"
+[AthenaDir]
+HKLM,"Software\Microsoft\Outlook Express","InstallRoot",,"%49601%\%STR_MAILNEWS_DIR%"
+[BaseWinOptions]
+RegisterWAB
+[RegisterWAB]
+AddReg=Register.AddReg
+CopyFiles=file.copy.inf,file.copy.migdll
+[Optional Components]
+AddressBook
+[Memphis.Uninstall]
+AddReg=Uninstalled.Reg
+DelReg=Common.Add.Reg,Machine.Add.Reg,UnRegDlls
+DelFiles=file.copy.help,file.copy.common,file.copy.imn,file.copy.sources,file.copy.sys
+[UnRegDlls]
+HKCR,CLSID\%CLSID_MSOEACCT_ImnAccountManager%,,,"CLSID_ImnAccountManager"
+HKCR,CLSID\%CLSID_MSOEACCT_ImnAccountManager%\InprocServer32,,131072,%SYS_MOD_PATH%
+HKCR,CLSID\%CLSID_MSOEACCT_ImnAccountManager%\InProcServer32,ThreadingModel,,"Both"
+HKCR,CLSID\%CLSID_MSOEACCT_ApprenticeAcctMgr%,,,"CLSID_ApprenticeAcctMgr"
+HKCR,CLSID\%CLSID_MSOEACCT_ApprenticeAcctMgr%\InprocServer32,,131072,%SYS_MOD_PATH%
+HKCR,CLSID\%CLSID_MSOEACCT_ApprenticeAcctMgr%\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,CLSID\%CLSID_MSOEACCT_CEudoraAcctImport%,,,"CLSID_CEudoraAcctImport"
+HKCR,CLSID\%CLSID_MSOEACCT_CEudoraAcctImport%\InprocServer32,,131072,%SYS_MOD_PATH%
+HKCR,CLSID\%CLSID_MSOEACCT_CEudoraAcctImport%\InProcServer32,ThreadingModel,,"Apartment"
+HKLM,"Software\Microsoft\Internet Account Manager\Import\%CLSID_MSOEACCT_CEudoraAcctImport%",,,"%STR_MSOEACCT_EUDORA_IMPORT%"
+HKCR,CLSID\%CLSID_MSOEACCT_CNscpAcctImport%,,,"CLSID_CNscpAcctImport"
+HKCR,CLSID\%CLSID_MSOEACCT_CNscpAcctImport%\InprocServer32,,131072,%SYS_MOD_PATH%
+HKCR,CLSID\%CLSID_MSOEACCT_CNscpAcctImport%\InProcServer32,ThreadingModel,,"Apartment"
+HKLM,"Software\Microsoft\Internet Account Manager\Import\%CLSID_MSOEACCT_CNscpAcctImport%",,,"%STR_MSOEACCT_NSCP_IMPORT%"
+HKCR,CLSID\%CLSID_MSOEACCT_CCommAcctImport%,,,"CLSID_CCommAcctImport"
+HKCR,CLSID\%CLSID_MSOEACCT_CCommAcctImport%\InprocServer32,,131072,%SYS_MOD_PATH%
+HKCR,CLSID\%CLSID_MSOEACCT_CCommAcctImport%\InProcServer32,ThreadingModel,,"Apartment"
+HKLM,"Software\Microsoft\Internet Account Manager\Import\%CLSID_MSOEACCT_CCommAcctImport%",,,"%STR_MSOEACCT_COMM_IMPORT%"
+HKCR,CLSID\%CLSID_MSOEACCT_CMAPIAcctImport%,,,"CLSID_CMAPIAcctImport"
+HKCR,CLSID\%CLSID_MSOEACCT_CMAPIAcctImport%\InprocServer32,,131072,%SYS_MOD_PATH%
+HKCR,CLSID\%CLSID_MSOEACCT_CMAPIAcctImport%\InProcServer32,ThreadingModel,,"Apartment"
+HKLM,"Software\Microsoft\Internet Account Manager\Import\%CLSID_MSOEACCT_CMAPIAcctImport%",,,"%STR_MSOEACCT_MAPI_IMPORT%"
+HKCR,CLSID\%CLSID_MSOEACCT_CCommNewsAcctImport%,,,"CLSID_CCommNewsAcctImport"
+HKCR,CLSID\%CLSID_MSOEACCT_CCommNewsAcctImport%\InprocServer32,,131072,%SYS_MOD_PATH%
+HKCR,CLSID\%CLSID_MSOEACCT_CCommNewsAcctImport%\InProcServer32,ThreadingModel,,"Apartment"
+HKLM,"Software\Microsoft\Internet Account Manager\Import\%CLSID_MSOEACCT_CCommNewsAcctImport%",,,"%STR_MSOEACCT_NSCP_NEWS%"
+HKLM,"Software\Microsoft\Internet Account Manager\Import\%CLSID_MSOEACCT_CCommNewsAcctImport%","Flags",0x10001,4
+HKCR,CLSID\%CLSID_MSOEACCT_CAgentAcctImport%,,,"CLSID_CAgentAcctImport"
+HKCR,CLSID\%CLSID_MSOEACCT_CAgentAcctImport%\InprocServer32,,131072,%SYS_MOD_PATH%
+HKCR,CLSID\%CLSID_MSOEACCT_CAgentAcctImport%\InProcServer32,ThreadingModel,,"Apartment"
+HKLM,"Software\Microsoft\Internet Account Manager\Import\%CLSID_MSOEACCT_CAgentAcctImport%",,,"%STR_MSOEACCT_FORTE_NEWS%"
+HKLM,"Software\Microsoft\Internet Account Manager\Import\%CLSID_MSOEACCT_CAgentAcctImport%","Flags",0x10001,4
+HKCR,CLSID\%CLSID_MSOEACCT_CNExpressAcctImport%,,,"CLSID_CNExpressAcctImport"
+HKCR,CLSID\%CLSID_MSOEACCT_CNExpressAcctImport%\InprocServer32,,131072,%SYS_MOD_PATH%
+HKCR,CLSID\%CLSID_MSOEACCT_CNExpressAcctImport%\InProcServer32,ThreadingModel,,"Apartment"
+HKLM,"Software\Microsoft\Internet Account Manager\Import\%CLSID_MSOEACCT_CNExpressAcctImport%",,,"%STR_MSOEACCT_NX_NEWS%"
+HKLM,"Software\Microsoft\Internet Account Manager\Import\%CLSID_MSOEACCT_CNExpressAcctImport%","Flags",0x10001,4
+HKCR,CLSID\%CLSID_MSOEACCT_CNavNewsAcctImport%,,,"CLSID_CNavNewsAcctImport"
+HKCR,CLSID\%CLSID_MSOEACCT_CNavNewsAcctImport%\InprocServer32,,131072,%SYS_MOD_PATH%
+HKCR,CLSID\%CLSID_MSOEACCT_CNavNewsAcctImport%\InProcServer32,ThreadingModel,,"Apartment"
+HKLM,"Software\Microsoft\Internet Account Manager\Import\%CLSID_MSOEACCT_CNavNewsAcctImport%",,,"%STR_MSOEACCT_NAV_NEWS%"
+HKLM,"Software\Microsoft\Internet Account Manager\Import\%CLSID_MSOEACCT_CNavNewsAcctImport%","Flags",0x10001,4
+HKLM,"Software\Microsoft\Internet Account Manager",DllPath,131072,%SYS_MOD_PATH%
+HKCR,CLSID\%CLSID_MSOEACCT_OEHotMailWizard%,,,"CLSID_OEHotMailWizard"
+HKCR,CLSID\%CLSID_MSOEACCT_OEHotMailWizard%\InprocServer32,,131072,%_SYS_MOD_PATH%
+HKCR,CLSID\%CLSID_MSOEACCT_OEHotMailWizard%\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,".wab",,,"wab_auto_file"
+HKCR,wab_auto_file,,,%STR_WAB32_WAB_FILE%
+HKCR,"wab_auto_file\shell\open\command",,,"""%WAB_EXE%"" %%1"
+HKCR,"wab_auto_file\DefaultIcon",,,"%WAB_EXE%,0"
+HKCR,certificate_wab_auto_file,,,%STR_WAB32_DIGITAL_ID_FILE%
+HKCR,"certificate_wab_auto_file\shell\open\command",,,"""%WAB_EXE%"" /certificate %%1"
+HKCR,"certificate_wab_auto_file\DefaultIcon",,,"%WAB_EXE%,1"
+HKCR,vcard_wab_auto_file,,,%STR_WAB32_VCARD_FILE%
+HKCR,"vcard_wab_auto_file\shell\open\command",,,"""%WAB_EXE%"" /vcard %%1"
+HKCR,"vcard_wab_auto_file\DefaultIcon",,,"%WAB_EXE%,1"
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%",,,%STR_WAB32_WAB%
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\shell\open\command",,,"""%WAB_EXE%"" /showexisting"
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\Protocols\ldap",,,"%STR_WAB32_LDAPURL%"
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\Protocols\ldap","EditFlags",1,02,00,00,00
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\Protocols\ldap","%KEY_WAB32_URLPROTOCOL%",,""
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\Protocols\ldap\DefaultIcon",,,"%WAB_EXE%,0"
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\Protocols\ldap\shell\open\command",,,"""%WAB_EXE%"" /ldap:%%1"
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\Protocols\.vcf",,,"vcard_wab_auto_file"
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\Protocols\.vcf","Content Type",,"text/x-vcard"
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\Protocols\vcard_wab_auto_file",,,%STR_WAB32_VCARD_FILE%
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\Protocols\vcard_wab_auto_file","EditFlags",1,02,00,00,00
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\Protocols\vcard_wab_auto_file\shell\open\command",,,"""%WAB_EXE%"" /vcard %%1"
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\Protocols\vcard_wab_auto_file\DefaultIcon",,,"%WAB_EXE%,1"
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\Protocols\MIME\Database\Content Type\text/x-vcard","Extension",2,".vcf"
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\Protocols\certificate_wab_auto_file",,,%STR_WAB32_DIGITAL_ID_FILE%
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\Protocols\certificate_wab_auto_file\shell\open\command",,,"""%WAB_EXE%"" /certificate %%1"
+HKLM,"%KEY_WAB32_CONTACTCLIENT%\%KEY_WAB32_WAB%\Protocols\certificate_wab_auto_file\DefaultIcon",,,"%WAB_EXE%,1"
+HKLM,"%KEY_WAB32_CONTACTCLIENT%",,2,%KEY_WAB32_WAB%
+HKCR,".vcf",,2,"vcard_wab_auto_file"
+HKCR,".vcf","Content Type",2,"text/x-vcard"
+HKCR,"MIME\Database\Content Type\text/x-vcard","Extension",2,".vcf"
+HKCR,".p7c",,2,"certificate_wab_auto_file"
+HKCR,".p7c","Content Type",2,"application/pkcs7-mime"
+HKCR,".p7b",,2,"certificate_wab_auto_file"
+HKCR,".p7b","Content Type",2,"application/pkcs7-mime"
+HKCR,"MIME\Database\Content Type\application/pkcs7-mime","Extension",2,".p7c"
+HKCR,"ldap",,2,"%STR_WAB32_LDAPURL%"
+HKCR,"ldap","EditFlags",3,02,00,00,00
+HKCR,"ldap","%KEY_WAB32_URLPROTOCOL%",2,""
+HKCR,"ldap\shell\open\command",,2,"""%WAB_EXE%"" /ldap:%%1"
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_PAB%,,,
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_PAB%,"DLL",,"%WABIMP%"
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_PAB%,"Entry",,"PABImport"
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_PAB%,"Description",,%STR_WABIMP_IMPORT_PAB_DESC%
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_CSV%,,,
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_CSV%,"DLL",,"%WABIMP%"
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_CSV%,"Entry",,"CSVImport"
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_CSV%,"Description",,%STR_WABIMP_IMPORT_CSV_DESC%
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_NETSCAPE%,,,
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_NETSCAPE%,"DLL",,"%WABIMP%"
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_NETSCAPE%,"Entry",,"NetscapeImport"
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_NETSCAPE%,"Description",,%STR_WABIMP_IMPORT_NETSCAPE_DESC%
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_EUDORA%,,,
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_EUDORA%,"DLL",,"%WABIMP%"
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_EUDORA%,"Entry",,"EudoraImport"
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_EUDORA%,"Description",,%STR_WABIMP_IMPORT_EUDORA_DESC%
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_ATHENA16%,,,
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_ATHENA16%,"DLL",,"%WABIMP%"
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_ATHENA16%,"Entry",,"Athena16Import"
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_ATHENA16%,"Description",,%STR_WABIMP_IMPORT_ATHENA16_DESC%
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_LDIF%,,,
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_LDIF%,"DLL",,"%WABIMP%"
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_LDIF%,"Entry",,"LDIFImport"
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_LDIF%,"Description",,%STR_WABIMP_IMPORT_LDIF_DESC%
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_NAB%,"DLL",,"%WABIMP%"
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_NAB%,"Entry",,"MessengerImport"
+HKLM,%WABIMP_IMPORT_KEY_ROOT%\%WABIMP_IMPORT_NAB%,"Description",,%STR_WABIMP_IMPORT_NAB_DESC%
+HKLM,%WABIMP_EXPORT_KEY_ROOT%\%WABIMP_EXPORT_PAB%,,,
+HKLM,%WABIMP_EXPORT_KEY_ROOT%\%WABIMP_EXPORT_PAB%,"DLL",,"%WABIMP%"
+HKLM,%WABIMP_EXPORT_KEY_ROOT%\%WABIMP_EXPORT_PAB%,"Entry",,"PABExport"
+HKLM,%WABIMP_EXPORT_KEY_ROOT%\%WABIMP_EXPORT_PAB%,"Description",,%STR_WABIMP_EXPORT_PAB_DESC%
+HKLM,%WABIMP_EXPORT_KEY_ROOT%\%WABIMP_EXPORT_CSV%,,,
+HKLM,%WABIMP_EXPORT_KEY_ROOT%\%WABIMP_EXPORT_CSV%,"DLL",,"%WABIMP%"
+HKLM,%WABIMP_EXPORT_KEY_ROOT%\%WABIMP_EXPORT_CSV%,"Entry",,"CSVExport"
+HKLM,%WABIMP_EXPORT_KEY_ROOT%\%WABIMP_EXPORT_CSV%,"Description",,%STR_WABIMP_EXPORT_CSV_DESC%
+HKCR,CLSID\{32714800-2E5F-11d0-8B85-00AA0044F941},,,%STR_WABFIND_FIND_PEOPLE%
+HKCR,CLSID\{32714800-2E5F-11d0-8B85-00AA0044F941}\InProcServer32,,,"%WABFIND%"
+HKCR,CLSID\{32714800-2E5F-11d0-8B85-00AA0044F941}\InProcServer32,"ThreadingModel",,"Apartment"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\explorer\FindExtensions\Static\WabFind,,,"{32714800-2E5F-11d0-8B85-00AA0044F941}"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\explorer\FindExtensions\Static\WabFind\0,,,%WAB_PEOPLE%
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\explorer\FindExtensions\Static\WabFind\0\DefaultIcon,,,"%WABFIND%, 0"
+HKCR,CLSID\{32714800-2E5F-11d0-8B85-00AA0044F941}
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\explorer\FindExtensions\Static\WabFind
+[Register.AddReg]
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents","%COMPONENT%",,"%COMPONENT%"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\%COMPONENT%",INF,,"%INFFILE%"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\%COMPONENT%",Section,,"%COMPONENT%"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\%COMPONENT%",Installed,,"0"
+HKLM,"Software\Microsoft\WAB\Version Info","LatestINF",,"%INFFILE%"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\Migration\600","WAB Migration",,"%30001%\9xmig.dll,Migration,WAB5.0"
+[Installed.Reg]
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\%COMPONENT%",Installed,,"1"
+[Uninstalled.Reg]
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\%COMPONENT%",Installed,,"0"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","WAB_Uninstall_01",,""%30001%\setup50.exe" %APP% %CALLER% /UNINSTALL"
+[file.copy.migdll]
+9xmig.dll,,,32
+[DestinationDirs]
+file.copy.help      = 18
+file.copy.sys       = 11
+file.del.old.help   = 18
+file.del.help       = 18
+file.del.win        = 25
+file.del.sys.roll   = 11
+file.copy.inf       = 17
+file.copy.imn       = 30000
+file.copy.permanent = 30000
+file.copy.migdll    = 30000
+file.copy.common    = 28730,%STR_SYSTEM_DIR%
+file.copy.sources   = 28730,%STR_SERVICES_DIR%
+[NoPrompt.AddReg]
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%GUID%","DontAsk",0x00010001,2
+[RegisterOCXSection]
+%11%\msoeacct.dll
+%28732%\%STR_SYSTEM_DIR%\wab32.dll
+%30001%\wabimp.dll
+%30001%\wabfind.dll
+[GenInstall]
+UpdateInis=del.links
+AddReg=NoPrompt.AddReg
+PerUserInstall=StubRemove
+DelFiles=file.del.help
+RequiredEngine=setupapi
+CustomDestination=CustomDestinationDirs
+[StubRemove]
+DisplayName=%STR_MS_WAB_5%
+GUID=%GUID%
+Locale=%STR_LANG%
+IsInstalled=0
+StubPath="""%49701%\setup50.exe"" %APP% %CALLER% /user /uninstall"
+[User.Stub.50]
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%GUID%",,,"%STR_MS_WAB_5%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%GUID%","IsInstalled",0x10001,01,00,00,00
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%GUID%","Locale",,"%STR_LANG%"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%GUID%","ComponentID",,"WAB"
+HKLM,"Software\Microsoft\Active Setup\Installed Components\%GUID%","StubPath",,"""%30001%\setup50.exe"" %APP% %CALLER% /user /install"
+[AddressBook]
+OptionDesc=%STR_WAB%
+Tip=%STR_WAB_TIP%
+InstallType=15
+IconIndex=101
+Uninstall=Memphis.Uninstall
+DelFiles=file.del.old.help, file.del.sys.roll, file.del.win
+CopyFiles=file.copy.help,file.copy.common,file.copy.imn,file.copy.sources,file.copy.sys,file.copy.permanent
+AddReg=Common.Add.Reg,No.Uninstall.Add.Reg,RunOnce.Reg,User.Stub.50,Machine.Add.Reg,Installed.Reg
+DelReg=reg.del.perm,reg.del.roll,machine.del.reg
+[User.Install]
+UpdateInis=del.links.old,Create.links.nt
+[file.del.win]
+wabmig.exe
+[file.del.old.help]
+wab.cnt
+wab.gid
+inetcomm.hlp
+inetcomm.cnt
+inetcomm.gid
+conn_oe.hlp
+conn_oe.cnt
+[file.copy.help]
+wab.hlp
+wab.chm
+msoeacct.hlp
+oe_msgr.chm
+[file.del.help]
+wab.gid
+[file.del.sys.roll]
+wabfind.dll
+wabimp.dll
+[file.copy.permanent]
+setup50.exe,,,33
+9xmig.dll,,,32
+[file.copy.common]
+wab32res.dll,,,33
+wab32.dll,,,33
+[file.copy.imn]
+wabimp.dll,,,32
+wabfind.dll,,,33
+wabmig.exe,,,32
+wab.exe,,,33
+[file.copy.sources]
+verisign.bmp
+bigfoot.bmp
+infospbz.bmp
+infospce.bmp
+whowhere.bmp
+[file.copy.sys]
+msoeacct.dll,,,33
+acctres.dll,,,33
+msoert2.dll,,,33
+[file.copy.inf]
+wab9x50.inf
+[reg.del.perm]
+HKLM,Software\Microsoft\Windows\CurrentVersion\shareddlls,"%11%\wab32.dll"
+[reg.del.roll]
+HKCR,CLSID\{32714800-2E5F-11d0-8B85-00AA0044F941},,,%STR_FIND_PEOPLE%
+HKCR,CLSID\{32714800-2E5F-11d0-8B85-00AA0044F941}\InProcServer32,,,"%11%\wabfind.dll"
+HKCR,CLSID\{32714800-2E5F-11d0-8B85-00AA0044F941}\InProcServer32,"ThreadingModel",,"Apartment"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\explorer\FindExtensions\Static\WabFind,,,"{32714800-2E5F-11d0-8B85-00AA0044F941}"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\explorer\FindExtensions\Static\WabFind\0,,,%STR_PEOPLE%
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\explorer\FindExtensions\Static\WabFind\0\DefaultIcon,,,"%11%\wabfind.dll, 0"
+[Common.Add.Reg]
+HKLM,"SOFTWARE\Microsoft\Outlook Express","MediaVer",,"%VERSION%"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\AddressBook"
+HKLM,"SOFTWARE\Microsoft\Outlook Express","Media",,"Win9X"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\%COMPONENT%",UninstallString,,"""%30001%\setup50.exe"" %APP% %CALLER% /UNINSTALL /PROMPT"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\%COMPONENT%",QuietUninstallString,,"""%30001%\setup50.exe"" %APP% %CALLER% /UNINSTALL"
+HKLM,"Software\Microsoft\Outlook Express","InstallRoot",,"%30001%"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\wab.exe",,,"%30001%\wab.exe"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\wab.exe",Path,,%30001%
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\wabmig.exe",,,"%30001%\wabmig.exe"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\App Paths\wabmig.exe",Path,,"%30001%"
+[No.Uninstall.Add.Reg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion","ProgramFilesDir",2,"%28701%"
+HKLM,"Software\Microsoft\Windows\CurrentVersion","CommonFilesDir",2,"%28730%"
+HKLM,SOFTWARE\Microsoft\WAB\DLLPath,,,"%28730%\%STR_SYSTEM_DIR%\wab32.dll"
+[Machine.Del.Reg]
+HKLM,"%FORCEFUL_KEY%\Switchboard"
+HKLM,"%FORCEFUL_KEY%\Yahoo!"
+HKLM,"%FORCEFUL_KEY%\InfoSpace","Shared"
+HKLM,"%FORCEFUL_KEY%\InfoSpace Business","Shared"
+HKLM,"%FORCEFUL_KEY%\Bigfoot","Shared"
+HKLM,"%FORCEFUL_KEY%\WhoWhere","Shared"
+HKLM,"%FORCEFUL_KEY%\VeriSign","Shared"
+[Machine.Add.Reg]
+HKLM,"%FORCEFUL_KEY%","PreConfigVer",0x10001,04,00,00,00
+HKLM,"%FORCEFUL_KEY%\InfoSpace","Account Name",,"%STR_INFOSPACE%"
+HKLM,"%FORCEFUL_KEY%\InfoSpace","LDAP Server",,"ldap.infospace.com"
+HKLM,"%FORCEFUL_KEY%\InfoSpace","LDAP URL",,"http://www.infospace.com"
+HKLM,"%FORCEFUL_KEY%\InfoSpace","LDAP Search Return",0x10001,0x64
+HKLM,"%FORCEFUL_KEY%\InfoSpace","LDAP Timeout",0x10001,0x3c
+HKLM,"%FORCEFUL_KEY%\InfoSpace","LDAP Authentication",0x10001,0
+HKLM,"%FORCEFUL_KEY%\InfoSpace","LDAP Simple Search",0x10001,1
+HKLM,"%FORCEFUL_KEY%\InfoSpace","LDAP Logo",,"%28730%\%STR_SERVICES_DIR%\infospce.bmp"
+HKLM,"%FORCEFUL_KEY%\InfoSpace Business","Account Name",,"%STR_INFOSPACE_BUSINESS%"
+HKLM,"%FORCEFUL_KEY%\InfoSpace Business","LDAP Server",,"ldapbiz.infospace.com"
+HKLM,"%FORCEFUL_KEY%\InfoSpace Business","LDAP URL",,"http://www.infospace.com"
+HKLM,"%FORCEFUL_KEY%\InfoSpace Business","LDAP Search Return",0x10001,0x64
+HKLM,"%FORCEFUL_KEY%\InfoSpace Business","LDAP Timeout",0x10001,0x3c
+HKLM,"%FORCEFUL_KEY%\InfoSpace Business","LDAP Authentication",0x10001,0
+HKLM,"%FORCEFUL_KEY%\InfoSpace Business","LDAP Simple Search",0x10001,1
+HKLM,"%FORCEFUL_KEY%\InfoSpace Business","LDAP Logo",,"%28730%\%STR_SERVICES_DIR%\infospbz.bmp"
+HKLM,"%FORCEFUL_KEY%\Bigfoot","Account Name",,"%STR_BIGFOOT%"
+HKLM,"%FORCEFUL_KEY%\Bigfoot","LDAP Server",,"ldap.bigfoot.com"
+HKLM,"%FORCEFUL_KEY%\Bigfoot","LDAP URL",,"http://www.bigfoot.com"
+HKLM,"%FORCEFUL_KEY%\Bigfoot","LDAP Search Return",0x10001,0x64
+HKLM,"%FORCEFUL_KEY%\Bigfoot","LDAP Timeout",0x10001,0x3c
+HKLM,"%FORCEFUL_KEY%\Bigfoot","LDAP Authentication",0x10001,0
+HKLM,"%FORCEFUL_KEY%\Bigfoot","LDAP Simple Search",0x10001,1
+HKLM,"%FORCEFUL_KEY%\Bigfoot","LDAP Logo",,"%28730%\%STR_SERVICES_DIR%\bigfoot.bmp"
+HKLM,"%FORCEFUL_KEY%\WhoWhere","Account Name",,"%STR_WHOWHERE%"
+HKLM,"%FORCEFUL_KEY%\WhoWhere","LDAP Server",,"ldap.whowhere.com"
+HKLM,"%FORCEFUL_KEY%\WhoWhere","LDAP URL",,"http://www.whowhere.com"
+HKLM,"%FORCEFUL_KEY%\WhoWhere","LDAP Search Return",0x10001,0x64
+HKLM,"%FORCEFUL_KEY%\WhoWhere","LDAP Timeout",0x10001,0x3c
+HKLM,"%FORCEFUL_KEY%\WhoWhere","LDAP Authentication",0x10001,0
+HKLM,"%FORCEFUL_KEY%\WhoWhere","LDAP Simple Search",0x10001,1
+HKLM,"%FORCEFUL_KEY%\WhoWhere","LDAP Logo",,"%28730%\%STR_SERVICES_DIR%\whowhere.bmp"
+HKLM,"%FORCEFUL_KEY%\VeriSign","Account Name",,"%STR_VERISIGN%"
+HKLM,"%FORCEFUL_KEY%\VeriSign","LDAP Server",,"directory.verisign.com"
+HKLM,"%FORCEFUL_KEY%\VeriSign","LDAP URL",,"http://www.verisign.com"
+HKLM,"%FORCEFUL_KEY%\VeriSign","LDAP Search Return",0x10001,0x64
+HKLM,"%FORCEFUL_KEY%\VeriSign","LDAP Timeout",0x10001,0x3c
+HKLM,"%FORCEFUL_KEY%\VeriSign","LDAP Authentication",0x10001,0
+HKLM,"%FORCEFUL_KEY%\VeriSign","LDAP Search Base",,"NULL"
+HKLM,"%FORCEFUL_KEY%\VeriSign","LDAP Simple Search",0x10001,1
+HKLM,"%FORCEFUL_KEY%\VeriSign","LDAP Logo",,"%28730%\%STR_SERVICES_DIR%\verisign.bmp"
+[RunOnce.Reg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnce","RunOnceEx",2,"rundll32.exe %11%\iernonce.dll,RunOnceExProcess"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\OEWAB OS Setup","WAB5_4",0,"%11%\msoeacct.dll|DllRegisterServer"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\OEWAB OS Setup","WAB5_1",0,"%28732%\%STR_SYSTEM_DIR%\wab32.dll|DllRegisterServer"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\OEWAB OS Setup","WAB5_2",0,"%30001%\wabimp.dll|DllRegisterServer"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\OEWAB OS Setup","WAB5_3",0,"%30001%\wabfind.dll|DllRegisterServer"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\RunOnceEx\OEWAB OS Setup","OEWABOS_1",0,"""%30001%\setup50.exe"" %APP% %CALLER% /INSTALL"
+[Create.links.nt]
+setup.ini, progman.groups,,"WAB_5_1="%STR_ACCESSORIES_GRP%""
+setup.ini, WAB_5_1,,"""%STR_WAB%"", """"""%30000%\wab.exe"""""",,,,,,""%STR_WAB_SM_TIP%"""
+[del.links.old]
+setup.ini, progman.groups,,"WAB_OLD_1="%BLANK%""
+setup.ini, WAB_OLD_1,,"""%STR_WAB%"""
+setup.ini, WAB_OLD_1,,"""%STR_WAB_OLD%"""
+setup.ini, progman.groups,,"WAB_OLD_2="%STR_INTERNET_GRP%""
+setup.ini, WAB_OLD_2,,"""%STR_WAB%"""
+setup.ini, progman.groups,,"WAB_OLD_3="%STR_ACCESSORIES_GRP%""
+setup.ini, WAB_OLD_3,,"""%STR_WAB_OLD%"""
+setup.ini, progman.groups,,"WAB_OLD_4="%STR_ACCESSORIES%""
+setup.ini, WAB_OLD_4,,"""%STR_WAB_OLD%"""
+[del.links]
+setup.ini, progman.groups,,"WAB_U5_1="%STR_ACCESSORIES_GRP%""
+setup.ini, WAB_U5_1,,"""%STR_WAB%"""
+[Strings]
+STR_COMMON_DIR          = "Common Files"
+STR_DESKTOP_DIR         = "Desktop"
+STR_MAILNEWS_DIR        = "Outlook Express"
+STR_PROGRAMF_DIR        = "Program Files"
+STR_SERVICES_DIR        = "Services"
+STR_SHARED_DIR          = "Microsoft Shared"
+STR_SYSTEM_DIR          = "System"
+STR_INTERNET_GRP        = "Internet Explorer"
+STR_ACCESSORIES_GRP     = "Accessories"
+STR_ACCESSORIES_NT5_GRP = "Accessories"
+STR_BIGFOOT             = "Bigfoot Internet Directory Service"
+STR_INFOSPACE           = "InfoSpace Internet Directory Service"
+STR_INFOSPACE_BUSINESS  = "InfoSpace Business Directory Service"
+STR_SWITCHBOARD         = "Switchboard Internet Directory Service"
+STR_VERISIGN            = "VeriSign Internet Directory Service"
+STR_WHOWHERE            = "WhoWhere Internet Directory Service"
+STR_FIND_PEOPLE         = "Find... People"
+STR_LANG                = "EN"
+STR_MS_WAB_5            = "Address Book 5"
+STR_PEOPLE              = "&People..."
+STR_WAB                 = "Address Book"
+STR_WAB_OLD             = "Windows Address Book"
+STR_WAB_TIP             = "Contact management and directory services."
+STR_WAB_SM_TIP          = "Manages your contacts and finds people and businesses using directory services."
+STR_ACCESSORIES         = "Accessories"
+APP                     = "/APP:WAB"
+BLANK                   = ""
+CALLER                  = "/CALLER:WIN9X"
+COMPONENT               = "AddressBook"
+FORCEFUL_KEY            = "Software\Microsoft\Internet Account Manager\Preconfigured"
+GUID                    = "{7790769C-0471-11d2-AF11-00C04FA35D02}"
+INFFILE                 = "wab9x50.inf"
+VERSION                 = "5,50,4029,2901"
+STR_MSOEACCT_EUDORA_IMPORT          = "Eudora Pro or Light"
+STR_MSOEACCT_NSCP_IMPORT            = "Netscape Mail"
+STR_MSOEACCT_COMM_IMPORT            = "Netscape Communicator"
+STR_MSOEACCT_MAPI_IMPORT            = "Microsoft Windows Messaging or Exchange or Outlook"
+STR_MSOEACCT_NSCP_NEWS              = "Netscape Collabra"
+STR_MSOEACCT_FORTE_NEWS             = "Forte Agent & Forte Free Agent"
+STR_MSOEACCT_NX_NEWS                = "News Xpress"
+STR_MSOEACCT_NAV_NEWS               = "Netscape Navigator News"
+STR_MSOEACCT_HOT_WIZ                = "Outlook Express HotMail Wizard"
+STR_MSOEACCT_HOTMAIL_LANG           = ""
+CLSID_MSOEACCT_ImnAccountManager    = "{8D4B04E1-1331-11d0-81B8-00C04FD85AB4}"
+CLSID_MSOEACCT_ApprenticeAcctMgr    = "{1438E821-B6D2-11D0-8D86-00C04FD6202B}"
+CLSID_MSOEACCT_CEudoraAcctImport    = "{39981125-C287-11D0-8D8C-00C04FD6202B}"
+CLSID_MSOEACCT_CNscpAcctImport      = "{39981127-C287-11D0-8D8C-00C04FD6202B}"
+CLSID_MSOEACCT_CCommAcctImport      = "{1AA06BA1-0E88-11d1-8391-00C04FBD7C09}"
+CLSID_MSOEACCT_CMAPIAcctImport      = "{39981129-C287-11D0-8D8C-00C04FD6202B}"
+CLSID_MSOEACCT_CCommNewsAcctImport  = "{0FF15AA1-2F93-11d1-83B0-00C04FBD7C09}"
+CLSID_MSOEACCT_CAgentAcctImport     = "{911685D1-350F-11d1-83B3-00C04FBD7C09}"
+CLSID_MSOEACCT_CNExpressAcctImport  = "{17869501-36C8-11d1-83B7-00C04FBD7C09}"
+CLSID_MSOEACCT_CNavNewsAcctImport   = "{33102459-4B30-11d2-A6DC-00C04F79E7C8}"
+CLSID_MSOEACCT_OEHotMailWizard      = "{E9C8B700-88B1-11d2-8C1F-00C04FA31009}"
+STR_WAB32_WAB              = "Address Book"
+STR_WAB32_LDAPURL          = "URL:LDAP Protocol"
+STR_WAB32_VCARD_FILE       = "vCard File"
+STR_WAB32_DIGITAL_ID_FILE  = "Digital ID File"
+STR_WAB32_WAB_FILE         = "Address Book File"
+KEY_WAB32_CONTACTCLIENT   = "Software\Clients\Contacts"
+KEY_WAB32_WAB             = "Address Book"
+KEY_WAB32_URLPROTOCOL     = "URL Protocol"
+STR_WABIMP_IMPORT_NETSCAPE_DESC = "Netscape Address Book (v2 or v3)"
+STR_WABIMP_IMPORT_EUDORA_DESC   = "Eudora Pro or Light Address Book (through v3.0)"
+STR_WABIMP_IMPORT_ATHENA16_DESC = "Microsoft Internet Mail for Windows 3.1 Address Book"
+STR_WABIMP_IMPORT_PAB_DESC      = "Microsoft Exchange Personal Address Book"
+STR_WABIMP_IMPORT_CSV_DESC      = "Text File (Comma Separated Values)"
+STR_WABIMP_IMPORT_LDIF_DESC     = "LDIF - LDAP Data Interchange Format"
+STR_WABIMP_IMPORT_NAB_DESC      = "Netscape Communicator Address Book (v4)"
+STR_WABIMP_EXPORT_PAB_DESC      = "Microsoft Exchange Personal Address Book"
+STR_WABIMP_EXPORT_CSV_DESC      = "Text File (Comma Separated Values)"
+WABIMP_IMPORT_KEY_ROOT          = "Software\Microsoft\WAB\Import"
+WABIMP_EXPORT_KEY_ROOT          = "Software\Microsoft\WAB\Export"
+WABIMP_IMPORT_PAB               = "PAB"
+WABIMP_IMPORT_CSV               = "CSV"
+WABIMP_IMPORT_LDIF              = "LDIF"
+WABIMP_IMPORT_NAB               = "NAB"
+WABIMP_IMPORT_NETSCAPE          = "Netscape"
+WABIMP_IMPORT_EUDORA            = "Eudora"
+WABIMP_IMPORT_ATHENA16          = "Athena16"
+WABIMP_EXPORT_PAB               = "PAB"
+WABIMP_EXPORT_CSV               = "CSV"
+STR_WABFIND_WAB_PEOPLE = "Find... People"

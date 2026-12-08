@@ -1,0 +1,165 @@
+*PPD-Adobe: "4.0"
+*% CPPRO518.spd: Simplified form of CPPRO518.ppd
+*PCFileName: "CPPRO518.PPD"
+*Product: "(Professional ColorPoint)"
+*PSVersion: "(51.8) 0"
+*ModelName: "Seiko Pro ColorPoint PSH"
+*NickName: "Seiko Pro ColorPoint PSH"
+*OpenGroup: InstallableOptions
+*OpenUI *Option1/Printer Memory: PickOne
+*DefaultOption1: None
+*Option1 None/16 Meg RAM: ""
+*Option1 20Meg/20 Meg RAM Upgrade: ""
+*Option1 24Meg/24 Meg RAM Upgrade: ""
+*Option1 32Meg/32 Meg RAM Upgrade: ""
+*Option1 32Meg/32 Meg RAM Upgrade: ""
+*Option1 36Meg/36 Meg RAM Upgrade: ""
+*Option1 40Meg/40 Meg RAM Upgrade: ""
+*Option1 48Meg/48 Meg RAM Upgrade: ""
+*Option1 64Meg/64 Meg RAM Upgrade: ""
+*CloseUI: *Option1
+*CloseGroup: InstallableOptions
+*LanguageLevel: "1"
+*FreeVM: "500000"
+*VMOption None/Standard: "500000"
+*VMOption 16Meg: "500000"
+*VMOption 20Meg: "500000"
+*VMOption 24Meg: "500000"
+*VMOption 32Meg: "500000"
+*VMOption 36Meg: "500000"
+*VMOption 40Meg: "500000"
+*VMOption 48Meg: "500000"
+*VMOption 64Meg: "2795000"
+*ColorDevice: True
+*Password: "0"
+*ExitServer: "
+count 0 eq
+        {
+        % password not on the stack
+        true
+        }
+        {
+        % check password for validity
+        dup
+        statusdict begin
+        checkpassword
+        end %statusdict
+        not
+        }ifelse
+        {
+        % password invalid or missing
+        (WARNING! Cannot perform exitserver.) print
+        (Invalid password.) print
+        (Please contact system support.) print flush
+        quit
+        }if
+serverdict begin exitserver"
+*End
+*DefaultResolution: 300dpi
+*?Resolution: "
+save
+initgraphics
+0 0 matrix defaultmatrix transform
+0 72 matrix defaultmatrix transform
+3 -1 roll sub dup mul
+3 1 roll exch sub dup mul
+add sqrt round cvi
+(          ) cvs print (dpi) print flush
+restore"
+*End
+*ScreenFreq: "60.0"
+*ScreenAngle: "45.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 50 AnySetup *PageSize
+*DefaultPageSize: Legal
+*PageSize Letter/US Letter:             "letter"
+*PageSize Legal/US Legal:                       "legal"
+*PageSize A4:                                           "a4"
+*PageSize B4:                                           "b4"
+*?PageSize: "
+save statusdict begin
+[(Letter) (Legal) (A4) (B4)] pagetype  get = flush
+end restore
+"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion:  PickOne
+*OrderDependency: 50 AnySetup *PageRegion
+*DefaultPageRegion: Legal
+*PageRegion Letter/US Letter:                   "letter"
+*PageRegion Legal/US Legal:                             "legal"
+*PageRegion A4:                                                 "a4"
+*PageRegion B4:                                                 "b4"
+*CloseUI: *PageRegion
+*DefaultImageableArea: Legal
+*ImageableArea Letter/US Letter:                "14.4 86.4 597.6 705.6"
+*ImageableArea Legal/US Legal:                  "14.4 122.4 597.6 885.6"
+*ImageableArea A4:                                              "14.4 84.96 581.04 756.72"
+*ImageableArea B4:                                              "57.24 86.4 671.4 945.36"
+*?ImageableArea: "
+save
+/cvp
+        {
+        cvi (            ) cvs print ( ) print
+        }bind def
+newpath clippath pathbbox
+4 -2 roll exch 2
+        {
+        ceiling cvp
+        }repeat exch 2
+        {
+        floor cvp
+        }repeat flush restore"
+*End
+*DefaultPaperDimension: Legal
+*PaperDimension Letter/US Letter:                       "612 792"
+*PaperDimension Legal/US Legal:                         "612 1008"
+*PaperDimension A4:                                                     "595.44 841.68"
+*PaperDimension B4:                                                     "728.64 1031.76"
+*RequiresPageRegion All: True
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 10 AnySetup *InputSlot
+*DefaultInputSlot: Cassette
+*InputSlot Cassette: ""
+*CloseUI: *InputSlot
+*DefaultOutputBin: Upper
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.000)"
+*Font AvantGarde-BookOblique: Standard "(001.000)"
+*Font AvantGarde-Demi: Standard "(001.000)"
+*Font AvantGarde-DemiOblique: Standard "(001.000)"
+*Font Bookman-Demi: Standard "(001.000)"
+*Font Bookman-DemiItalic: Standard "(001.000)"
+*Font Bookman-Light: Standard "(001.000)"
+*Font Bookman-LightItalic: Standard "(001.000)"
+*Font Courier: Standard "(001.000)"
+*Font Courier-Bold: Standard "(001.000)"
+*Font Courier-BoldOblique: Standard "(001.000)"
+*Font Courier-Oblique: Standard "(001.000)"
+*Font Helvetica: Standard "(001.000)"
+*Font Helvetica-Bold: Standard "(001.000)"
+*Font Helvetica-BoldOblique: Standard "(001.000)"
+*Font Helvetica-Condensed: Standard "(001.000)"
+*Font Helvetica-Condensed-Bold: Standard "(001.000)"
+*Font Helvetica-Condensed-BoldObl: Standard "(001.000)"
+*Font Helvetica-Condensed-Oblique: Standard "(001.000)"
+*Font Helvetica-Narrow: Standard "(001.001)"
+*Font Helvetica-Narrow-Bold: Standard "(001.002)"
+*Font Helvetica-Narrow-BoldObl: Standard "(001.002)"
+*Font Helvetica-Narrow-Oblique: Standard "(001.001)"
+*Font Helvetica-Oblique: Standard "(001.000)"
+*Font NewCenturySchlbk-Bold: Standard "(001.000)"
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.000)"
+*Font NewCenturySchlbk-Italic: Standard "(001.000)"
+*Font NewCenturySchlbk-Roman: Standard "(001.000)"
+*Font Palatino-Bold: Standard "(001.000)"
+*Font Palatino-BoldItalic: Standard "(001.000)"
+*Font Palatino-Italic: Standard "(001.000)"
+*Font Palatino-Roman: Standard "(001.000)"
+*Font Symbol: Special "(001.000)"
+*Font Times-Bold: Standard "(001.000)"
+*Font Times-BoldItalic: Standard "(001.000)"
+*Font Times-Italic: Standard "(001.000)"
+*Font Times-Roman: Standard "(001.000)"
+*Font ZapfChancery-MediumItalic: Standard "(001.000)"
+*Font ZapfDingbats: Special "(001.000)"

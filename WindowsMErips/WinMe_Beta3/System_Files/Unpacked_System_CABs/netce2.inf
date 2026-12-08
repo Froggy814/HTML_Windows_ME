@@ -1,0 +1,251 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature="$CHICAGO$"
+Provider=%MS%
+Class=Net
+DriverVer=03/29/2000
+[Manufacturer]
+%XIRCOM%=XIRCOM
+[ControlFlags]
+ExcludeFromSelect=*pnp82c4
+[XIRCOM]
+%XIRCOMCE2PS%=XIRCOMCE2PS.ndi,PCMCIA\XIRCOM-CREDITCARD_10BASE-T-5331    
+%XIRCOMCE2PS%=XIRCOMCE2PS.ndi,PCMCIA\XIRCOM-CREDITCARD_10BASE-T-64BA    
+[XIRCOMCE2PS.ndi]
+AddReg=ADDREG_CE2PS.ndi.reg,CE2PS.ndi.reg,ADDREG_XIRCOM_CE2PS.ndi.reg
+[ADDREG_CE2PS.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,XPSNDIS.VXD
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,XPSNDIS
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi,MatchAndMoveID,,"*pnp82c4"
+HKR,NDI,CardType,,"PCMCIA"
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,,IoBaseAddress,1,02,00,00,00
+HKR,,IRQLevel,1,04,00,00,00
+HKR,Ndi\params\EarlyTransmit,ParamDesc,,"EarlyTransmit"
+HKR,Ndi\params\EarlyTransmit,default,,0
+HKR,Ndi\params\EarlyTransmit,type,,enum
+HKR,Ndi\params\EarlyTransmit\enum,0,, "OFF"
+HKR,Ndi\params\EarlyTransmit\enum,1,, "ON"
+HKR,Ndi\params\EarlyTransmit,flag,1,20,00,00,00
+HKR,Ndi\params\LinkIntegrity,ParamDesc,,"LinkIntegrity"
+HKR,Ndi\params\LinkIntegrity,default,,1
+HKR,Ndi\params\LinkIntegrity,type,,enum
+HKR,Ndi\params\LinkIntegrity\enum,0,, "OFF"
+HKR,Ndi\params\LinkIntegrity\enum,1,, "ON"
+HKR,Ndi\params\LinkIntegrity,flag,1,20,00,00,00
+HKR,Ndi\params\FullDuplex,ParamDesc,,"FullDuplex"
+HKR,Ndi\params\FullDuplex,default,,0
+HKR,Ndi\params\FullDuplex,type,,enum
+HKR,Ndi\params\FullDuplex\enum,0,, "OFF"
+HKR,Ndi\params\FullDuplex\enum,1,, "ON"
+HKR,Ndi\params\FullDuplex,flag,1,20,00,00,00
+HKR,Ndi\params\CableType,ParamDesc,,"CableType"
+HKR,Ndi\params\CableType,default,,1
+HKR,Ndi\params\CableType,type,,enum
+HKR,Ndi\params\CableType\enum,0,, "AutoDetect"
+HKR,Ndi\params\CableType\enum,1,, "Twisted Pair"
+HKR,Ndi\params\CableType\enum,2,, "Coax 10b2"
+HKR,Ndi\params\CableType,flag,1,20,00,00,00
+[CE2PS.ndi.reg]
+HKR,Ndi\Install,ndis3,,"ce2ps.ndis3"
+HKR,Ndi,DeviceID,,"PCMCIA\XIRCOM-CREDITCARD_10BASE-T"
+[ADDREG_XIRCOM.ndi.reg]
+HKR,,AdapterType,,2
+HKR,,MemoryBaseAddress,1,01,00,00,00
+HKR,Override,0000,1, \
+00,04,00,00, \
+00,00,00,00, \
+24,00,00,00, \
+02,00,00,00, \
+01,00,0C,00, \
+00,00,00,00, \
+00,00,00,00, \
+F0,FF,10,00, \
+00,00,FF,FF, \
+00,00,00,00, \
+64,00,00,00, \
+14,00,00,00, \
+04,00,00,00, \
+00,00,00,00, \
+FF,FF,00,00, \
+20,00,00,00, \
+34,00,00,00, \
+01,00,00,00, \
+01,00,14,00, \
+00,00,00,00, \
+00,00,00,00, \
+00,00,00,00, \
+00,F0,FF,FF, \
+00,10,00,00, \
+00,00,00,00, \
+FF,FF,FF,FF, \
+00,00,00,00, \
+02,00,00,00, \
+00,00,00,00, \
+19,00,00,00, \
+7C,89,00,00, \
+00,00,02,00, \
+32,32,32,02, \
+00,08,00,00, \
+00,00,00,01, \
+03, \
+00,00,00,00
+[ADDREG_XIRCOM_CE2PS.ndi.reg]
+HKR,,AdapterType,,2
+HKR,,MemoryBaseAddress,1,01,00,00,00
+HKR,Override,0000,1, \
+00,04,00,00, \
+00,00,00,00, \
+24,00,00,00, \
+02,00,00,00, \
+01,00,0C,00, \
+00,00,00,00, \
+00,00,00,00, \
+F0,FF,10,00, \
+00,00,FF,FF, \
+00,00,00,00, \
+64,00,00,00, \
+14,00,00,00, \
+04,00,00,00, \
+00,00,00,00, \
+FF,FF,00,00, \
+20,00,00,00, \
+34,00,00,00, \  
+01,00,00,00, \  
+01,00, \        
+14,00, \        
+00,00,00,00, \  
+00,00,00,00, \  
+00,00, \        
+00,00, \        
+00,F0,FF,FF, \  
+00,10,00,00, \  
+00,00,00,00, \  
+FF,FF,FF,FF, \  
+00,00, \        
+00,00, \        
+02,00,00,00, \  
+00,00,00,00, \  
+34,00,00,00, \ 
+01,00,00,00, \ 
+01,00, \       
+14,00, \       
+00,00,00,00, \ 
+00,00,00,00, \ 
+00,00, \       
+00,00, \       
+00,F0,FF,FF, \ 
+00,08,00,00, \ 
+00,00,00,00, \ 
+FF,FF,FF,FF, \ 
+00,00, \       
+00,00, \       
+08,00,00,00, \ 
+00,00,02,00, \ 
+19,00,00,00, \
+7C,89,00,00, \
+00,00,02,00, \
+32,32,32,02, \
+00,08,00,00, \
+00,00,00,01, \
+03, \
+00,00,00,00
+[ce2ps.ndis3]
+CopyFiles=ce2ps.ndis3.CopyFiles
+[ce2ps.ndis3.CopyFiles]
+XPSNDIS.VXD
+[*pnp82c4.ndi]
+AddReg=*pnp82c4.ndi.reg,CE2.reg
+LogConfig=*pnp82c4.LogConfig
+[*pnp82c4.ndi.reg]
+HKR,Ndi,DeviceID,,"*pnp82c4"
+[*pnp82c4.LogConfig]
+IRQConfig=3,4,5,6,7,8,9,10,11,12,13,14,15
+IOConfig=20@240-39F%FFE0(3FF::)
+MemConfig=1000@C0000-E8FFF%FFFFF000
+ConfigPriority=HARDRECONFIG
+[CE2.reg]
+HKR,,DevLoader,,*ndis
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"CE2NDIS"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"XIRCOM$"
+HKR,NDIS\NDIS2,FileName,,"ce2cfg.exe,ce2ndis.exe"
+HKR,Ndi\Interfaces,DefUpper,,"ndis2"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis2"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis2,,"CE2.ndis2"
+HKR,Ndi\params\MODE,ParamDesc,,"MODE"
+HKR,Ndi\params\MODE,default,,IO
+HKR,Ndi\params\MODE,type,,enum
+HKR,Ndi\params\MODE\enum,MEMORY,,"MEMORY"
+HKR,Ndi\params\MODE\enum,IO,,"IO"
+HKR,NDI\params\MODE,flag,1,10,00,00,00
+HKR,Ndi,MatchAndMoveID,,"*pnp82c4"
+HKR,,INT,1,04,00,00,00
+HKR,,IOADDRESS,1,02,00,00,00
+HKR,,MEM,1,01,00,00,00
+HKR,NDI\params\INT,resc,1,04,00,00,00
+HKR,Ndi\params\INT,ParamDesc,,"INT"
+HKR,NDI\params\INT,flag,1,10,00,00,00
+HKR,NDI\params\IOADDRESS,resc,1,02,00,00,00
+HKR,NDI\params\IOADDRESS,ParamDesc,,"IOADDRESS"
+HKR,NDI\params\IOADDRESS,flag,1,10,00,00,00
+HKR,NDI\params\MEM,resc,1,01,00,00,00
+HKR,NDI\params\MEM,ParamDesc,,"MEM"
+HKR,NDI\params\MEM,flag,1,10,00,00,00
+HKR,NDI\params\MEM,paragraph,,1
+HKR,NDI\params\SOCKET,ParamDesc,,"SOCKET"
+HKR,NDI\params\SOCKET,type,,int
+HKR,Ndi\params\SOCKET,default,,1
+HKR,NDI\params\SOCKET,min,,1
+HKR,NDI\params\SOCKET,max,,2
+HKR,NDI\params\SOCKET,step,,1
+HKR,NDI\params\SOCKET,flag,1,10,00,00,00
+HKR,Ndi\params\SOCKET,optional,,1
+HKR,NDI\params\IOWORDSIZE,ParamDesc,,"IOWORDSIZE"
+HKR,NDI\params\IOWORDSIZE,type,,int
+HKR,Ndi\params\IOWORDSIZE,default,,8
+HKR,NDI\params\IOWORDSIZE,min,,8
+HKR,NDI\params\IOWORDSIZE,max,,16
+HKR,NDI\params\IOWORDSIZE,step,,8
+HKR,NDI\params\IOWORDSIZE,flag,1,10,00,00,00
+HKR,Ndi\params\IOWORDSIZE,optional,,1
+HKR,Ndi\params\SOCKETSERVICES,ParamDesc,,"SOCKETSERVICES"
+HKR,Ndi\params\SOCKETSERVICES,default,,Y
+HKR,Ndi\params\SOCKETSERVICES,type,,enum
+HKR,Ndi\params\SOCKETSERVICES\enum,Y,,"Y"
+HKR,Ndi\params\SOCKETSERVICES\enum,N,,"N"
+HKR,NDI\params\SOCKETSERVICES,flag,1,10,00,00,00
+HKR,Ndi\params\SOCKETSERVICES,optional,,1
+HKR,Ndi\params\CARDSERVICES,ParamDesc,,"CARDSERVICES"
+HKR,Ndi\params\CARDSERVICES,default,,Y
+HKR,Ndi\params\CARDSERVICES,type,,enum
+HKR,Ndi\params\CARDSERVICES\enum,Y,,"Y"
+HKR,Ndi\params\CARDSERVICES\enum,N,,"N"
+HKR,NDI\params\CARDSERVICES,flag,1,10,00,00,00
+HKR,Ndi\params\CARDSERVICES,optional,,1
+HKR,Ndi\params\LINKDISABLE,ParamDesc,,"LINKDISABLE"
+HKR,Ndi\params\LINKDISABLE,default,,""
+HKR,Ndi\params\LINKDISABLE,type,,enum
+HKR,Ndi\params\LINKDISABLE\enum,"",," "
+HKR,NDI\params\LINKDISABLE,flag,1,10,00,00,00
+HKR,Ndi\params\LINKDISABLE,optional,,1
+[DestinationDirs]
+DefaultDestDir              =11 
+ce2ps.ndis3.CopyFiles       =11 
+[Strings]
+MS="Microsoft"
+XIRCOM="Xircom"
+XIRCOMCE2PS="Xircom CE-IIps CreditCard Ethernet Adapter (XPS Driver)"
+*pnp82c4.DeviceDesc="Xircom CE2 Upgrade from WFW NDIS3 Driver Only"
+DSK_CE2= "Xircom CreditCard Ethernet Adapter IIps"

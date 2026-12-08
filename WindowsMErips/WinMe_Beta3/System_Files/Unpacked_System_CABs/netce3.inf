@@ -1,0 +1,146 @@
+[version]
+Signature   = "$Windows NT$"
+LayoutFile  = layout.inf, layout1.inf, layout2.inf
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %MSFT%
+LayoutFile  = layout.inf
+DriverVer=03/29/2000, 1.90.1.0
+[Manufacturer]
+%XIRCOM%    = XIRCOM
+[ControlFlags]
+ExcludeFromSelect = PCMCIA\XIRCOM-CREDITCARD_10/100-B548
+ExcludeFromSelect = PCMCIA\Xircom-RealPort2_Ethernet_10/100_Adapter-CDB0
+[XIRCOM]
+%CE3.DeviceDesc%  = CE3.ndi, PCMCIA\XIRCOM-CREDITCARD_10/100-B548 
+%XIRCOMRE%        = XIRCOMRE.ndi, PCMCIA\Xircom-RealPort2_Ethernet_10/100_Adapter-CDB0
+[CE3.ndi]
+AddReg          = CE3.params.reg, CE3.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = ce3.CopyFiles
+DriverVer=03/29/2000
+[XIRCOMRE.ndi]
+AddReg		= CE3.params.reg, CE3.reg
+Characteristics = 0x84
+BusType         = 8
+CopyFiles       = ce3.CopyFiles
+DriverVer=03/29/2000
+[CE3.ndi.Services]
+AddService      = ce3, 2, ce3.Service, common.EventLog
+[XIRCOMRE.ndi.Services]
+AddService      = ce3, 2, XIRCOMRE.Service, common.EventLog
+[CE3.params.reg]
+HKR,Ndi\params\CableType,ParamDesc,,"CableType"
+HKR,Ndi\params\CableType,default,,0
+HKR,Ndi\params\CableType,type,,enum
+HKR,Ndi\params\CableType\enum,0,, "AutoDetect"
+HKR,Ndi\params\CableType\enum,1,, "10BT/100BTX (TP)"
+HKR,Ndi\params\CableType\enum,2,, "10B2 (Coax)"
+HKR,Ndi\params\CableType,flag,1,20,00,00,00
+HKR,Ndi\Params\DynamicLinkDetect,ParamDesc,,"DynamicLinkDetect"
+HKR,Ndi\Params\DynamicLinkDetect,default,,1
+HKR,Ndi\Params\DynamicLinkDetect,type,,enum
+HKR,Ndi\Params\DynamicLinkDetect\enum,0,,"OFF"
+HKR,Ndi\Params\DynamicLinkDetect\enum,1,,"ON"
+HKR,NDI\Params\DynamicLinkDetect,flag,1,20,00,00,00
+HKR,Ndi\params\EarlyTransmit,ParamDesc,,"EarlyTransmit"
+HKR,Ndi\params\EarlyTransmit,default,,1
+HKR,Ndi\params\EarlyTransmit,type,,enum
+HKR,Ndi\params\EarlyTransmit\enum,0,, "OFF"
+HKR,Ndi\params\EarlyTransmit\enum,1,, "ON"
+HKR,Ndi\params\EarlyTransmit,flag,1,20,00,00,00
+HKR,Ndi\params\LineSpeed,ParamDesc,,"LineSpeed"
+HKR,Ndi\params\LineSpeed,default,,0
+HKR,Ndi\params\LineSpeed,type,,enum
+HKR,Ndi\params\LineSpeed\enum,0,, "AutoDetect"
+HKR,Ndi\params\LineSpeed\enum,1,, "10 Mbps"
+HKR,Ndi\params\LineSpeed\enum,2,, "100 Mbps"
+HKR,Ndi\params\LineSpeed,flag,1,20,00,00,00
+HKR,Ndi\params\LineMode,ParamDesc,,"LineMode"
+HKR,Ndi\params\LineMode,default,,0
+HKR,Ndi\params\LineMode,type,,enum
+HKR,Ndi\params\LineMode\enum,0,, "AutoDetect"
+HKR,Ndi\params\LineMode\enum,1,, "HalfDuplex"
+HKR,Ndi\params\LineMode\enum,2,, "FullDuplex"
+HKR,Ndi\params\LineMode,flag,1,20,00,00,00
+HKR,Ndi\params\LinkIntegrity,ParamDesc,,"LinkIntegrity"
+HKR,Ndi\params\LinkIntegrity,default,,1
+HKR,Ndi\params\LinkIntegrity,type,,enum
+HKR,Ndi\params\LinkIntegrity\enum,0,, "OFF"
+HKR,Ndi\params\LinkIntegrity\enum,1,, "ON"
+HKR,Ndi\params\LinkIntegrity,flag,1,20,00,00,00
+HKR,Ndi\params\Mode,ParamDesc,,"Mode"
+HKR,Ndi\params\Mode,default,,0
+HKR,Ndi\params\Mode,type,,enum
+HKR,Ndi\params\Mode\enum,0,, "I/O"
+HKR,Ndi\params\Mode\enum,1,, "Memory Mapped"
+HKR,Ndi\params\Mode,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,ParamDesc,,"NetworkAddress"
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,Ndi\params\NetworkAddress,type,,edit
+HKR,Ndi\params\NetworkAddress,LimitText,,12
+HKR,Ndi\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,optional,,1
+HKR,Ndi\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\TransmitBufferSize,ParamDesc,,"TransmitBufferSize"
+HKR,Ndi\params\TransmitBufferSize,default,,11264
+HKR,Ndi\params\TransmitBufferSize,type,,word
+HKR,Ndi\params\TransmitBufferSize,min,,1024
+HKR,Ndi\params\TransmitBufferSize,max,,29696
+HKR,Ndi\params\TransmitBufferSize,step,,1024
+HKR,Ndi\params\TransmitBufferSize,flag,1,20,00,00,00
+[CE3.reg]
+HKR, ,                              FullDuplex,         0, "0"
+HKR, Ndi\Interfaces,                UpperRange,         0, "ndis5"
+HKR, Ndi\Interfaces,                LowerRange,         0, "ethernet"
+HKR, Ndi,                           Service,            0, "CE3"
+[ce3.CopyFiles]
+ce3n5.sys,,,2
+[ce3.Service]
+DisplayName     = %ce3.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\ce3n5.sys
+LoadOrderGroup  = NDIS
+[XIRCOMRE.Service]
+DisplayName     = %re.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\ce3n5.sys
+LoadOrderGroup  = NDIS
+[common.EventLog]
+AddReg = common.AddEventLog.reg
+[common.AddEventLog.reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll,%%SystemRoot%%\System32\drivers\ce3n5.sys"
+HKR, , TypesSupported,   0x00010001, 7
+[DestinationDirs]
+ce3.CopyFiles                = 12
+[Strings]
+MSFT                      = "Microsoft"
+XIRCOM                    = "Xircom"
+CableType                 = "Cable Type"
+AutoDetect                = "Auto Detect"
+TP                        = "Twisted Pair - 10BT"
+Coax                      = "Coax - 10B2"
+DirectEnable              = "Direct Enable"
+OFF                       = "Off"
+ON                        = "On"
+EarlyTransmit             = "Early Transmit"
+LineMode                  = "Line Mode"
+HalfDuplex                = "HalfDuplex"
+FullDuplex                = "Full Duplex"
+LineSpeed                 = "Line Speed"
+10                        = "10 Mbps"
+100                       = "100 Mpbs"
+Mode                      = "Mode"
+IO                        = "I/O Mode"
+MemMap                    = "Memory Mapped Mode"
+NetworkAddress            = "Network Address"
+TxBuffSize                = "Transmit Buffer Size"
+CE3.DeviceDesc            = "Xircom CreditCard Ethernet Adapter 10/100"
+XIRCOMRE		  = "Xircom RealPort2 Ethernet 10/100 Adapter"
+ce3.Service.DispName      = "Xircom CreditCard Ethernet Adapter 10/100 Driver"
+re.Service.DispName	  = "Xircom RealPort2 Ethernet 10/100 Adapter"

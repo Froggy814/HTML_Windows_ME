@@ -1,0 +1,518 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Net
+ClassGUID={4d36e972-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=06/08/2000
+[Manufacturer]
+%V_CABLE%=CABLE
+[CABLE]
+%*pnp81ff.DeviceDesc%=*pnp81ff.ndi, *pnp81ff 
+%*pnp8200.DeviceDesc%=*pnp8200.ndi, *pnp8200 
+%*CSI2203.DeviceDesc%=*CSI2203.NDI, *CSI2203 
+%*CSI2201.DeviceDesc%=*CSI2201.NDI, *CSI2201 
+%*CSI2202.DeviceDesc%=*CSI2202.NDI, *CSI2202 
+%MCA_5600.DeviceDesc%=MCA_5600.ndi, MCA_5600 
+%MCA_5601.DeviceDesc%=MCA_5601.ndi, MCA_5601 
+%MCA_5602.DeviceDesc%=MCA_5602.ndi, MCA_5602 
+%MCA_5603.DeviceDesc%=MCA_5603.ndi, MCA_5603 
+%MCA_5604.DeviceDesc%=MCA_5604.ndi, MCA_5604 
+%MCA_5605.DeviceDesc%=MCA_5605.ndi, MCA_5605 
+%MCA_5606.DeviceDesc%=MCA_5606.ndi, MCA_5606 
+%MCA_5607.DeviceDesc%=MCA_5607.ndi, MCA_5607 
+%MCA_5608.DeviceDesc%=MCA_5608.ndi, MCA_5608 
+%MCA_5609.DeviceDesc%=MCA_5609.ndi, MCA_5609 
+%*pnp8201.DeviceDesc%=*pnp8201.ndi, *pnp8201 
+[*pnp8201.ndi]
+AddReg=*pnp8201.ndi.reg,T2015.reg
+LogConfig=*pnp8201.LogConfig
+DriverVer=06/08/2000
+[*pnp8201.ndi.reg]
+HKR,Ndi,DeviceID,,"*pnp8201"
+[*pnp8201.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=A20-A2F(3FF::),A80-A8F(3FF::),1A20-1A2F(3FF::),1A80-1A8F(3FF::)
+IRQConfig=3,4,5,6,7,9,10,11,12,14,15
+DMAConfig=5,6,7
+[MCA_0050.ndi]
+AddReg=MCA_0050.ndi.reg,T3015.reg,Slot
+[MCA_0050.ndi.reg]
+HKR,Ndi,DeviceID,,"MCA_0050"
+[MCA_5608.ndi]
+AddReg=MCA_5608.ndi.reg,e3100.reg,Slot
+DriverVer=06/08/2000
+[MCA_5608.ndi.reg]
+HKR,Ndi,DeviceID,,"MCA_5608"
+[MCA_5609.ndi]
+AddReg=MCA_5609.ndi.reg,e3100.reg,Slot
+DriverVer=06/08/2000
+[MCA_5609.ndi.reg]
+HKR,Ndi,DeviceID,,"MCA_5609"
+[MCA_5600.ndi]                   
+AddReg=MCA_5600.ndi.reg,e3000.reg,Slot
+DriverVer=06/08/2000
+[MCA_5600.ndi.reg]
+HKR,Ndi,DeviceID,,"MCA_5600"
+[MCA_5601.ndi]
+AddReg=MCA_5601.ndi.reg,e3000.reg,Slot
+DriverVer=06/08/2000
+[MCA_5601.ndi.reg]
+HKR,Ndi,DeviceID,,"MCA_5601"
+[MCA_5602.ndi]
+AddReg=MCA_5602.ndi.reg,e3000.reg,Slot
+DriverVer=06/08/2000
+[MCA_5602.ndi.reg]
+HKR,Ndi,DeviceID,,"MCA_5602"
+[MCA_5603.ndi]
+AddReg=MCA_5603.ndi.reg,e3000.reg,Slot
+DriverVer=06/08/2000
+[MCA_5603.ndi.reg]
+HKR,Ndi,DeviceID,,"MCA_5603"
+[MCA_5604.ndi]
+AddReg=MCA_5604.ndi.reg,e3000.reg,Slot
+DriverVer=06/08/2000
+[MCA_5604.ndi.reg]
+HKR,Ndi,DeviceID,,"MCA_5604"
+[MCA_5605.ndi]
+AddReg=MCA_5605.ndi.reg,e3000.reg,Slot
+DriverVer=06/08/2000
+[MCA_5605.ndi.reg]
+HKR,Ndi,DeviceID,,"MCA_5605"
+[MCA_5606.ndi]
+AddReg=MCA_5606.ndi.reg,e3000.reg,Slot
+DriverVer=06/08/2000
+[MCA_5606.ndi.reg]
+HKR,Ndi,DeviceID,,"MCA_5606"
+[MCA_5607.ndi]
+AddReg=MCA_5607.ndi.reg,e3000.reg,Slot
+DriverVer=06/08/2000
+[MCA_5607.ndi.reg]
+HKR,Ndi,DeviceID,,"MCA_5607"
+[*pnp8200.ndi]
+AddReg=*pnp8200.ndi.reg,e2100.reg
+LogConfig=*pnp8200.LogConfig
+DriverVer=06/08/2000
+[*pnp8200.ndi.reg]
+HKR,Ndi,DeviceID,,"*pnp8200"
+[*pnp8200.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=220-23F,280-29F,300-31F,380-39F
+IRQConfig=3,4,5,6,7,9,10,11,12,14,15
+MemConfig=4000@B0000-B7FFF%FFFFC000,4000@C8000-EFFFF%FFFFC000
+[*pnp81ff.ndi]
+AddReg=*pnp81ff.ndi.reg,e2000.reg
+LogConfig=*pnp81ff.LogConfig
+DriverVer=06/08/2000
+[*pnp81ff.ndi.reg]
+HKR,Ndi,DeviceID,,"*pnp81ff"
+[*pnp81ff.LogConfig]
+ConfigPriority=HARDRECONFIG
+IOConfig=220-22F(3FF::),280-28F(3FF::),300-30F(3FF::),380-38F(3FF::)
+IRQConfig=3,4,5,6,7,9,10,11,12,14,15
+[*CSI2203.NDI]
+AddReg=*CSI2203.NDI.REG,E2203.REG
+DriverVer=06/08/2000
+[*CSI2203.NDI.REG]
+HKR,Ndi,DeviceID,,"*CSI2203"
+[*CSI2201.NDI]
+AddReg=*CSI2201.NDI.REG,E2201.REG
+DriverVer=06/08/2000
+[*CSI2201.NDI.REG]
+HKR,Ndi,DeviceID,,"*CSI2201"
+[*CSI2202.NDI]
+AddReg=*CSI2202.NDI.REG,E2202.REG
+DriverVer=06/08/2000
+[*CSI2202.NDI.REG]
+HKR,Ndi,DeviceID,,"*CSI2202"
+[E2201.REG]
+HKR,,DevLoader,,ndis.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,,DeviceVxDs,,E22N3.SYS
+HKR,NDIS,LogDriverName,,"E22N3"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"E22ND$"
+HKR,NDIS\NDIS2,FileName,,"e22nd.dos"
+HKR,Ndi\Interfaces,DefUpper,,"ndis3,ndis2"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3,ndis2"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"E22ND.ndis3"
+HKR,Ndi\Install,ndis2,,"E22ND.ndis2"
+HKR,,IOADDRESS,1,02,00,00,00
+HKR,,DMAChannel,1,03,00,00,00
+[E2202.REG]
+HKR,,IOADDRESS,1,02,00,00,00
+[E2203.REG]
+HKR,,DevLoader,,ndis.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,,DeviceVxDs,,E22N3.sys
+HKR,NDIS,LogDriverName,,"E22N3"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"E22ND$"
+HKR,NDIS\NDIS2,FileName,,"e22nd.dos"
+HKR,Ndi\Interfaces,DefUpper,,"ndis3,ndis2"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3,ndis2"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"E22ND.ndis3"
+HKR,Ndi\Install,ndis2,,"E22ND.ndis2"
+HKR,,IoAddress,1,02,00,00,00
+HKR,,DMAChannel,1,03,00,00,00
+[E22ND.ndis3]
+CopyFiles=E22ND.ndis3.CopyFiles
+[E22ND.ndis3.CopyFiles]
+e22n3.sys
+[E22ND.ndis2]
+CopyFiles=E22ND.ndis2.CopyFiles
+[E22ND.ndis2.CopyFiles]
+e22nd.dos
+[T2015.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,T20N3.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"T20N3"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"T20ND$"
+HKR,NDIS\NDIS2,FileName,,"T20ND.dos"
+HKR,Ndi\Interfaces,DefUpper,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,DefLower,,"tokenring"
+HKR,Ndi\Interfaces,UpperRange,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"tokenring"
+HKR,Ndi\Install,ndis3,,"T20ND.ndis3"
+HKR,Ndi\Install,ndis2,,"T20ND.ndis2"
+HKR,,INTERRUPT,1,04,00,00,00
+HKR,,IOADDRESS,1,02,00,00,00
+HKR,,DMAChannel,1,03,00,00,00
+HKR,NDI\params\INTERRUPT,resc,1,04,00,00,00
+HKR,NDI\params\INTERRUPT,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\INTERRUPT,flag,1,30,00,00,00
+HKR,NDI\params\IOADDRESS,resc,1,02,00,00,00
+HKR,NDI\params\IOADDRESS,ParamDesc,,"I/O Base Address"
+HKR,NDI\params\IOADDRESS,flag,1,30,00,00,00
+HKR,NDI\params\DMAChannel,resc,1,03,00,00,00
+HKR,NDI\params\DMAChannel,ParamDesc,,"DMA Channel"
+HKR,NDI\params\DMAChannel,flag,1,30,00,00,00
+HKR,NDI\params\BANDWIDTH,ParamDesc,,"0-16Mbps, 1-4Mbps"
+HKR,NDI\params\BANDWIDTH,flag,1,30,00,00,00
+HKR,NDI\params\BANDWIDTH,default,,0
+HKR,NDI\params\BANDWIDTH,type,,enum
+HKR,NDI\params\BANDWIDTH\enum,0,,0
+HKR,NDI\params\BANDWIDTH\enum,1,,1
+HKR,NDI\params\MEDIA,ParamDesc,,"PRI - Shielded TP, SEC - Unshielded TP"
+HKR,NDI\params\MEDIA,flag,1,30,00,00,00
+HKR,NDI\params\MEDIA,default,,"PRI"
+HKR,NDI\params\MEDIA,type,,enum
+HKR,NDI\params\MEDIA\enum,"PRI",,"PRI"
+HKR,NDI\params\MEDIA\enum,"SEC",,"SEC"
+HKR,NDI\params\TIMING,ParamDesc,,"DEF - Default Timing, ALT - IBM PS/2 Model 30"
+HKR,NDI\params\TIMING,flag,1,30,00,00,00
+HKR,NDI\params\TIMING,default,,"DEF"
+HKR,NDI\params\TIMING,type,,enum
+HKR,NDI\params\TIMING\enum,"DEF",,"DEF"
+HKR,NDI\params\TIMING\enum,"ALT",,"ALT"
+HKR,NDI\params\MaxTransmits,ParamDesc,,"Maximum Transmits"
+HKR,NDI\params\MaxTransmits,flag,1,10,00,00,00
+HKR,NDI\params\MaxTransmits,type,,int
+HKR,Ndi\params\Maxtransmits,default,,6
+HKR,NDI\params\MaxTransmits,min,,2
+HKR,NDI\params\MaxTransmits,max,,6
+HKR,NDI\params\MaxTransmits,step,,1
+HKR,NDI\params\RECEIVEBUFSIZE,ParamDesc,,"Receive Buffer Size"
+HKR,NDI\params\RECEIVEBUFSIZE,flag,1,10,00,00,00
+HKR,NDI\params\RECEIVEBUFSIZE,type,,int
+HKR,Ndi\params\RECEIVEBUFSIZE,default,,4096
+HKR,NDI\params\RECEIVEBUFSIZE,min,,256
+HKR,NDI\params\RECEIVEBUFSIZE,max,,5000
+HKR,NDI\params\RECEIVEBUFSIZE,step,,1
+HKR,NDI\params\RECEIVEBUFFERS,ParamDesc,,"Receive Buffers"
+HKR,NDI\params\RECEIVEBUFFERS,flag,1,10,00,00,00
+HKR,NDI\params\RECEIVEBUFFERS,type,,int
+HKR,Ndi\params\RECEIVEBUFFERS,default,,6
+HKR,NDI\params\RECEIVEBUFFERS,min,,4
+HKR,NDI\params\RECEIVEBUFFERS,max,,10
+HKR,NDI\params\RECEIVEBUFFERS,step,,1
+HKR,NDI\params\MAXREQUESTS,ParamDesc,,"Maximum General Requests"
+HKR,NDI\params\MAXREQUESTS,flag,1,10,00,00,00
+HKR,NDI\params\MAXREQUESTS,type,,int
+HKR,Ndi\params\MAXREQUESTS,default,,6
+HKR,NDI\params\MAXREQUESTS,min,,1
+HKR,NDI\params\MAXREQUESTS,max,,10
+HKR,NDI\params\MAXREQUESTS,step,,1
+HKR,NDI\params\MAXMULTICAST,ParamDesc,,"MAXIMUM MULTICAST"
+HKR,NDI\params\MAXMULTICAST,flag,1,10,00,00,00
+HKR,NDI\params\MAXMULTICAST,type,,int
+HKR,Ndi\params\MAXMULTICAST,default,,10
+HKR,NDI\params\MAXMULTICAST,min,,6
+HKR,NDI\params\MAXMULTICAST,max,,12
+HKR,NDI\params\MAXMULTICAST,step,,1
+HKR,NDI\params\RECEIVECHAINS,ParamDesc,,"MAXIMUM MULTICAST"
+HKR,NDI\params\RECEIVECHAINS,flag,1,10,00,00,00
+HKR,NDI\params\RECEIVECHAINS,type,,int
+HKR,Ndi\params\RECEIVECHAINS,default,,6
+HKR,NDI\params\RECEIVECHAINS,min,,4
+HKR,NDI\params\RECEIVECHAINS,max,,10
+HKR,NDI\params\RECEIVECHAINS,step,,1
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+[T20ND.ndis3]
+CopyFiles=T20ND.ndis3.CopyFiles
+[T20ND.ndis3.CopyFiles]
+t20n3.vxd
+[T20ND.ndis2]
+CopyFiles=T20ND.ndis2.CopyFiles
+[T20ND.ndis2.CopyFiles]
+T20ND.dos
+[T3015.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,T30N3.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"T30N3"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"T30ND$"
+HKR,NDIS\NDIS2,FileName,,"T30ND.dos"
+HKR,Ndi\Interfaces,DefUpper,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,DefLower,,"tokenring"
+HKR,Ndi\Interfaces,UpperRange,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"tokenring"
+HKR,Ndi\Install,ndis3,,"T30ND.ndis3"
+HKR,Ndi\Install,ndis2,,"T30ND.ndis2"
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+[T30ND.ndis3]
+CopyFiles=T30ND.ndis3.CopyFiles
+[T30ND.ndis3.CopyFiles]
+T30n3.vxd
+[T30ND.ndis2]
+CopyFiles=T30ND.ndis2.CopyFiles
+[T30ND.ndis2.CopyFiles]
+T30ND.dos
+[e3100.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,E31N3.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"E31N3"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"E31ND$"
+HKR,NDIS\NDIS2,FileName,,"E31ND.dos"
+HKR,NDIS\ODI,DriverName,,"E31ODI"
+HKR,NDIS\ODI,FileName,,"e31odi.com"
+HKR,Ndi\Interfaces,DefUpper,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis2,ndis3,odi"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"E31ND.ndis3"
+HKR,Ndi\Install,ndis2,,"E31ND.ndis2"
+HKR,Ndi\Install,odi,,"E31ND.odi"
+[E31ND.ndis3]
+CopyFiles=E31ND.ndis3.CopyFiles
+[E31ND.ndis3.CopyFiles]
+e31n3.vxd
+[E31ND.ndis2]
+CopyFiles=E31ND.ndis2.CopyFiles
+[E31ND.ndis2.CopyFiles]
+E31ND.dos
+[E31ND.odi]
+CopyFiles=e31nd.odi.CopyFiles
+[e31nd.odi.CopyFiles]
+e31odi.com
+[e3000.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,E30N3.vxd
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"E30N3"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"E30ND$"
+HKR,NDIS\NDIS2,FileName,,"E30ND.dos"
+HKR,NDIS\ODI,DriverName,,"E30ODI"
+HKR,NDIS\ODI,FileName,,"e30odi.com"
+HKR,Ndi\Interfaces,DefUpper,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis2,ndis3,odi"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"E30ND.ndis3"
+HKR,Ndi\Install,ndis2,,"E30ND.ndis2"
+HKR,Ndi\Install,odi,,"E30ND.odi"
+[E30ND.ndis3]
+CopyFiles=E30ND.ndis3.CopyFiles
+[E30ND.ndis3.CopyFiles]
+e30n3.vxd
+[E30ND.ndis2]
+CopyFiles=E30ND.ndis2.CopyFiles
+[E30ND.ndis2.CopyFiles]
+E30ND.dos
+[E30ND.odi]
+CopyFiles=e30nd.odi.CopyFiles
+[e30nd.odi.CopyFiles]
+e30odi.com
+[e2100.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,E21N3.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"E21N3"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"E21ND$"
+HKR,NDIS\NDIS2,FileName,,"E21ND.dos"
+HKR,NDIS\ODI,DriverName,,"e21odi"
+HKR,NDIS\ODI,FileName,,"e21odi.com"
+HKR,Ndi\Interfaces,DefUpper,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis2,ndis3,odi"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"E21ND.ndis3"
+HKR,Ndi\Install,ndis2,,"E21ND.ndis2"
+HKR,,InterruptNumber,1,04,00,00,00
+HKR,,IObaseAddress,1,02,00,00,00
+HKR,,MemoryMappedBaseAddress,1,01,00,00,00
+HKR,NDI\params\InterruptNumber,resc,1,04,00,00,00
+HKR,NDI\params\InterruptNumber,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\InterruptNumber,flag,1,20,00,00,00
+HKR,NDI\params\IObaseAddress,resc,1,02,00,00,00
+HKR,NDI\params\IObaseAddress,ParamDesc,,"I/O Base Address"
+HKR,NDI\params\IObaseAddress,flag,1,20,00,00,00
+HKR,Ndi\params\MemoryMappedBaseAddress,resc,1,01,00,00,00
+HKR,Ndi\params\MemoryMappedBaseAddress,ParamDesc,,"Memory Base Address"
+HKR,NDI\params\MemoryMappedBaseAddress,flag,1,20,00,00,00
+HKR,NDI\params\Transceiver,ParamDesc,,"Transceiver"
+HKR,NDI\params\Transceiver,flag,1,20,00,00,00
+HKR,NDI\params\Transceiver,default,,0
+HKR,NDI\params\Transceiver,type,,enum
+HKR,NDI\params\Transceiver\enum,0,,"Twisted-Pair"
+HKR,NDI\params\Transceiver\enum,1,,"Coax"
+HKR,NDI\params\INTERRUPT,resc,1,04,00,00,00
+HKR,NDI\params\INTERRUPT,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\INTERRUPT,flag,1,10,00,00,00
+HKR,NDI\params\IOADDRESS,resc,1,02,00,00,00
+HKR,NDI\params\IOADDRESS,ParamDesc,,"I/O Base Address"
+HKR,NDI\params\IOADDRESS,flag,1,10,00,00,00
+HKR,Ndi\params\SHAREDRAM,resc,1,01,00,00,00
+HKR,Ndi\params\SHAREDRAM,ParamDesc,,"Memory Base Address"
+HKR,NDI\params\SHAREDRAM,flag,1,10,00,00,00
+HKR,NDI\params\SHAREDRAM,paragraph,,1
+HKR,NDI\params\MEDIA,ParamDesc,,"Primary or Secondary Media"
+HKR,NDI\params\MEDIA,flag,1,30,00,00,00
+HKR,NDI\params\MEDIA,default,,"PRI"
+HKR,NDI\params\MEDIA,type,,enum
+HKR,NDI\params\MEDIA\enum,"PRI",,"PRI"
+HKR,NDI\params\MEDIA\enum,"SEC",,"SEC"
+[E21ND.ndis3]
+CopyFiles=E21ND.ndis3.CopyFiles
+[E21ND.ndis3.CopyFiles]
+e21n3.sys
+[E21ND.ndis2]
+CopyFiles=E21ND.ndis2.CopyFiles
+[E21ND.ndis2.CopyFiles]
+E21ND.dos
+[E21ND.odi]
+CopyFiles=E21ND.odi.CopyFiles
+[E21ND.odi.CopyFiles]
+e21odi.com
+[e2000.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,E20N3.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"E20N3"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,NDIS\NDIS2,DriverName,,"E20ND$"
+HKR,NDIS\NDIS2,FileName,,"E20ND.dos"
+HKR,NDIS\ODI,DriverName,,"e20odi"
+HKR,NDIS\ODI,FileName,,"e20odi.com"
+HKR,Ndi\Interfaces,DefUpper,,"ndis2,ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis2,ndis3,odi"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"E20ND.ndis3"
+HKR,Ndi\Install,ndis2,,"E20ND.ndis2"
+HKR,,InterruptNumber,1,04,00,00,00
+HKR,,IObaseAddress,1,02,00,00,00
+HKR,NDI\params\InterruptNumber,resc,1,04,00,00,00
+HKR,NDI\params\InterruptNumber,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\InterruptNumber,flag,1,20,00,00,00
+HKR,NDI\params\IObaseAddress,resc,1,02,00,00,00
+HKR,NDI\params\IObaseAddress,ParamDesc,,"I/O Base Address"
+HKR,NDI\params\IObaseAddress,flag,1,20,00,00,00
+HKR,NDI\params\INTERRUPT,resc,1,04,00,00,00
+HKR,NDI\params\INTERRUPT,ParamDesc,,"Interrupt Level"
+HKR,NDI\params\INTERRUPT,flag,1,10,00,00,00
+HKR,NDI\params\IOADDRESS,resc,1,02,00,00,00
+HKR,NDI\params\IOADDRESS,ParamDesc,,"I/O Base Address"
+HKR,NDI\params\IOADDRESS,flag,1,10,00,00,00
+[E20ND.ndis3]
+CopyFiles=E20ND.ndis3.CopyFiles
+[E20ND.ndis3.CopyFiles]
+e20n3.sys
+[E20ND.ndis2]
+CopyFiles=E20ND.ndis2.CopyFiles
+[E20ND.ndis2.CopyFiles]
+E20ND.dos
+[E20ND.odi]
+CopyFiles=E20ND.odi.CopyFiles
+[E20ND.odi.CopyFiles]
+e20odi.com
+[Slot]
+HKR,Ndi\params\slotnumber,ParamDesc,,"Adapter Slot Number"
+HKR,Ndi\params\slotnumber,type,,int
+HKR,Ndi\params\slotnumber,default,,1
+HKR,Ndi\params\slotnumber,min,,1
+HKR,Ndi\params\slotnumber,max,,8
+HKR,Ndi\params\slotnumber,step,,1
+HKR,Ndi\params\slotnumber,optional,,1
+HKR,NDI\params\slotnumber,flag,1,20,00,00,00
+[DestinationDirs]
+DefaultDestDir              =11 
+E20ND.ndis3.CopyFiles       =11 
+E20ND.odi.CopyFiles         =26 
+E20ND.ndis2.CopyFiles       =26 
+E21ND.ndis3.CopyFiles       =11 
+E21ND.odi.CopyFiles         =26 
+E21ND.ndis2.CopyFiles       =26 
+E30ND.ndis3.CopyFiles       =11 
+E30ND.ndis2.CopyFiles       =26 
+E30ND.odi.CopyFiles         =26 
+E31ND.ndis3.CopyFiles       =11 
+E31ND.ndis2.CopyFiles       =26 
+E31ND.odi.CopyFiles         =26 
+T30ND.ndis3.CopyFiles       =11 
+T30ND.ndis2.CopyFiles       =26 
+T20ND.ndis3.CopyFiles       =11 
+T20ND.ndis2.CopyFiles       =26 
+E22ND.ndis3.CopyFiles       =11 
+E22ND.ndis2.CopyFiles       =26 
+[strings]
+V_MS="Microsoft"
+V_CABLE="Cabletron"
+*pnp81ff.DeviceDesc="Cabletron E2000 Series DNI"
+*pnp8200.DeviceDesc="Cabletron E2100 Series DNI"
+MCA_5600.DeviceDesc="Cabletron E3000 Series DNI"
+MCA_5601.DeviceDesc="Cabletron E3000 Series DNI"
+MCA_5602.DeviceDesc="Cabletron E3000 Series DNI"
+MCA_5603.DeviceDesc="Cabletron E3000 Series DNI"
+MCA_5604.DeviceDesc="Cabletron E3000 Series DNI"
+MCA_5605.DeviceDesc="Cabletron E3000 Series DNI"
+MCA_5606.DeviceDesc="Cabletron E3000 Series DNI"
+MCA_5607.DeviceDesc="Cabletron E3000 Series DNI"
+MCA_5608.DeviceDesc="Cabletron E3100 Series DNI"
+MCA_5609.DeviceDesc="Cabletron E3100 Series DNI"
+*pnp8201.DeviceDesc="Cabletron T2015 4/16 Mbps DNI"
+MCA_0050.DeviceDesc="Cabletron T3015 4/16 Mbps DNI"
+*CSI2203.DeviceDesc="Cabletron E2200 Series DNI "
+*CSI2201.DeviceDesc="Cabletron E2200 Series DNI / Primary"
+*CSI2202.DeviceDesc="Cabletron E2200 Series DNI / Secondary"

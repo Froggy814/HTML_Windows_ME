@@ -1,0 +1,92 @@
+[Version]
+Signature=$CHICAGO$
+Class=WDM_MODEM
+ClassGuid={5740B2FA-6888-445b-8820-1845CEA717B2}
+Provider=%String0%
+LayoutFile=layout.inf,layout1.inf,layout2.inf
+DriverVer=03/29/2000
+[ClassInstall]
+Addreg=WDMClassAddreg
+[WDMClassAddreg]
+HKR,,Installer,,"modem.cpl, WdmEnum_ClassInstall"
+HKR,,,,%Enumerator%
+HKR,,Icon,,-25
+[ControlFlags]
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0420&SUBSYS_001D115D
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0420&SUBSYS_003F115D
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0420&SUBSYS_0027115D
+ExcludeFromSelect=PCI\VEN_11C1&DEV_0420&SUBSYS_0040115D
+ExcludeFromSelect=PCI\VEN_115D&DEV_0104&SUBSYS_003C115D
+ExcludeFromSelect=PCI\VEN_115D&DEV_0104&SUBSYS_0041115D
+ExcludeFromSelect=PCI\VEN_115D&DEV_0104&SUBSYS_003D115D
+ExcludeFromSelect=PCI\VEN_115D&DEV_0104&SUBSYS_0042115D
+ExcludeFromSelect=PCMCIA\LT_WIN_MODEM-A3C4
+ExcludeFromSelect=PCMCIA\LT_WIN_MODEM_GLOBAL-5B8F
+[Manufacturer]
+%String0%=Microsoft
+%String0%=Xircom
+%String0%=Lucent
+[Xircom]
+%String1% = MPCImod_WDM, PCI\VEN_11C1&DEV_0420&SUBSYS_001D115D
+%String1% = MPCImod_WDM, PCI\VEN_11C1&DEV_0420&SUBSYS_003F115D
+%String1% = MPCImod_WDM, PCI\VEN_11C1&DEV_0420&SUBSYS_0027115D
+%String1% = MPCImod_WDM, PCI\VEN_11C1&DEV_0420&SUBSYS_0040115D
+%String1% = MPCImod1_WDM, PCI\VEN_115D&DEV_0104&SUBSYS_003C115D
+%String1% = MPCImod1_WDM, PCI\VEN_115D&DEV_0104&SUBSYS_0041115D
+%String1% = MPCImod1_WDM, PCI\VEN_115D&DEV_0104&SUBSYS_003D115D
+%String1% = MPCImod1_WDM, PCI\VEN_115D&DEV_0104&SUBSYS_0042115D
+[Lucent]
+%String1%  = Lucent_WDM_DF , PCMCIA\LT_WIN_MODEM-A3C4
+%String1%  = Lucent_WDM_DF , PCMCIA\LT_WIN_MODEM_GLOBAL-5B8F
+[MPCImod_WDM]
+AddReg=MPCImod_WDM.AddReg
+CopyFiles=WDM1.Drvrs,WDM.vxd
+DriverVer=03/29/2000
+[MPCImod_WDM.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"cbmdmkxx.sys,ccport.sys"
+[MPCImod_WDM.HW]
+AddReg=MPCImod_WDMAddReg.HW
+[MPCImod_WDMAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\WDM11C10420001D115D"
+[MPCImod1_WDM]
+AddReg=MPCImod1_WDM.AddReg
+CopyFiles=WDM2.Drvrs,WDM.vxd
+DriverVer=03/29/2000
+[MPCImod1_WDM.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"r2mdmkxx.sys,ccport.sys"
+[MPCImod1_WDM.HW]
+AddReg=MPCImod1_WDMAddReg.HW
+[MPCImod1_WDMAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\WDM11C10420003C115D"
+[Lucent_WDM_DF]
+CopyFiles=WDM3.Drvrs,WDM.vxd
+AddReg=Lucent_WDM_DF.AddReg
+DriverVer=03/29/2000
+[Lucent_WDM_DF.AddReg]
+HKR,,DevLoader,0,*ntkern
+HKR,,NTMPDriver,,"ltmdmnt.sys,ccport.sys"
+[Lucent_WDM_DF.HW]
+AddReg=Lucent_WDM_DFAddReg.HW
+[Lucent_WDM_DFAddReg.HW]
+HKR,,ChildID,2,"WDM_MODEM\Lucent_WDM_DF"
+[WDM1.Drvrs]
+cbmdmkxx.sys
+[WDM2.Drvrs]
+r2mdmkxx.sys
+[WDM3.Drvrs]
+ltmdmnt.sys
+[WDM.vxd]
+wdmmdmld.vxd
+[DestinationDirs]
+DefaultDestDir=10
+WDM1.Drvrs=10,SYSTEM32\DRIVERS
+WDM2.Drvrs=10,SYSTEM32\DRIVERS
+WDM3.Drvrs=10,SYSTEM32\DRIVERS
+WDM.VXD=11
+[Strings]
+mfg="Microsoft"
+String0="Microsoft"
+String1="WDM Communication Device"
+Enumerator = "WDM Modem Enumerator"

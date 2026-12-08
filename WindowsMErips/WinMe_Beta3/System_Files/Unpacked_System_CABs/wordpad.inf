@@ -1,0 +1,167 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+[DestinationDirs]
+WordPadCopyFiles       = 28710             
+WordPadDelFiles        = 28710             
+WordPadCopyConverters  = 28740,%TEXTCONV%  
+WordPadCopyFiles_HELP  = 18                      
+mfcdllsx.files         = 11                      
+WordPad.Win.Del        = 25                      
+Register_WordPad.Copy  = 17                      
+Write.copy             = 25                      
+[BaseWinOptions]
+MSWordPad
+[MSWordPad]
+CopyFiles      = WordPadCopyFiles, WordPadCopyConverters, WordPadCopyFiles_HELP, mfcdllsx.files, Write.copy, Register_WordPad.Copy
+UpdateInis     = WordPadInis
+AddReg         = WordPadReg, mfcdllsx.register, Register_WordPad.AddReg
+DelReg         = WordPadDelReg
+Delfiles       = WordPad.Win.Del,WordPadDelFiles
+PerUserInstall = MSWordPad.pui
+[test]
+AddReg         = WordPadReg
+[WordPadCopyFiles]
+wordpad.exe
+[WordPadCopyConverters]
+msconv97.dll
+mswrd632.wpc
+mswrd832.cnv
+write32.wpc
+[WordPadDelFiles]
+mswd6_32.wpc
+write32.wpc
+msconv97.dll
+mswrd632.wpc
+mswrd832.cnv
+[WordPadCopyFiles_HELP]
+WORDPAD.HLP
+WORDPAD.CNT
+[Register_WordPad.Copy]
+wordpad.inf
+[mfcdllsx.files]
+mfc30.dll
+mfcans32.dll,,,32       
+mfco30.dll,,,32
+mfcd30.dll,,,32
+mfcn30.dll,,,32         
+mfcuia32.dll
+mfc42.dll,,,32
+riched32.dll,,,32
+riched20.dll,,,32
+riched.dll,,,32
+[Register_WordPad.AddReg]
+HKLM,"Software\Microsoft\Shared Tools Location","%TEXTCONV%",2,"%24%\%TEXTCONV_DIR%"
+[mfcdllsx.register]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%11%\mfc30.dll,1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%11%\mfcans32.dll,1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%11%\mfco30.dll,1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%11%\mfcd30.dll,1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%11%\mfcn30.dll,1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%11%\mfcuia32.dll,1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%11%\mfc42.dll,1,01,00,00,00
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs,%11%\riched32.dll,1,01,00,00,00
+[WordPad.Win.Del]
+writwin.wpc     
+msword6.wpc     
+mfcoleui.dll    
+mswd6_32.wpc    
+wordpad.exe     
+write32.wpc     
+[Write.copy]
+write.exe
+[MSWordPad.pui]
+GUID = "PerUser_MSWordPad_Inis"
+DisplayName = %PUI_DESC_WORDPAD%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection PerUser_MSWordPad_Inis 64 %17%\wordpad.inf"
+DontAsk = 2
+[PerUser_MSWordPad_Inis]
+UpdateInis  = WordPadInis
+[WordPadInis]
+setup.ini, progman.groups,, "group4=%APPS_DESC%"                
+setup.ini, group4,, """%WORDPAD_LINK%"", """"""%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE"""""",,,,,,""%WORDPAD_TOOLTIP%"""   
+[WordPadReg]
+HKCR,Wordpad.Document.1,,,%WORDPAD_DOC%
+HKCR,Wordpad.Document.1\Insertable,,,""
+HKCR,Wordpad.Document.1\Protocol,,,
+HKCR,Wordpad.Document.1\Protocol\StdFileEditing,,,
+HKCR,Wordpad.Document.1\Protocol\StdFileEditing\Server,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE"
+HKCR,Wordpad.Document.1\Protocol\StdFileEditing\Verb,,,
+HKCR,Wordpad.Document.1\Protocol\StdFileEditing\Verb\0,,,"%EDIT%"
+HKCR,Wordpad.Document.1\DefaultIcon,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE,1"
+HKCR,Wordpad.Document.1\shell\open\command,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE ""%%1"""
+HKCR,Wordpad.Document.1\shell\print\command,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE /p ""%%1"""
+HKCR,Wordpad.Document.1\shell\printto\command,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE /pt ""%%1"" ""%%2"" ""%%3"" ""%%4"" "
+HKCR,Wordpad.Document.1\CLSID,,,{73FDDC80-AEA9-101A-98A7-00AA00374959}
+HKCR,rtffile,,,%RTF_DOC%
+HKCR,rtffile\DefaultIcon,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE,1"
+HKCR,rtffile\shell\open\command,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE ""%%1"""
+HKCR,rtffile\shell\print\command,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE /p ""%%1"""
+HKCR,rtffile\shell\printto\command,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE /pt ""%%1"" ""%%2"" ""%%3"" ""%%4"" "
+HKCR,rtffile\CLSID,,,{73FDDC80-AEA9-101A-98A7-00AA00374959}
+HKCR,CLSID\{73FDDC80-AEA9-101A-98A7-00AA00374959}\DefaultIcon,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE,0"
+HKCR,.wri,,,wrifile
+HKCR,wrifile,,,%WRITE_DOC%
+HKCR,wrifile\DefaultIcon,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE,2"
+HKCR,wrifile\CLSID,,,{73FDDC80-AEA9-101A-98A7-00AA00374959}
+HKCR,wrifile\shell\open\command,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE ""%%1"""
+HKCR,wrifile\shell\print\command,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE /p ""%%1"""
+HKCR,wrifile\shell\printto\command,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE /pt ""%%1"" ""%%2"" ""%%3"" ""%%4"" "
+HKCR,CLSID\{73FDDC80-AEA9-101A-98A7-00AA00374959},,,%WORDPAD_DOC%
+HKCR,CLSID\{73FDDC80-AEA9-101A-98A7-00AA00374959}\DefaultIcon,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE,1"
+HKCR,CLSID\{73FDDC80-AEA9-101A-98A7-00AA00374959}\LocalServer32,,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE"
+HKCR,CLSID\{73FDDC80-AEA9-101A-98A7-00AA00374959}\ProgId,,,WordPad.Document.1
+HKCR,CLSID\{73FDDC80-AEA9-101A-98A7-00AA00374959}\MiscStatus,,,0
+HKCR,CLSID\{73FDDC80-AEA9-101A-98A7-00AA00374959}\AuxUserType\3,,,"%WORDPAD_LINK%"
+HKCR,CLSID\{73FDDC80-AEA9-101A-98A7-00AA00374959}\AuxUserType\2,,,"%WORDPAD_DOC%"
+HKCR,CLSID\{73FDDC80-AEA9-101A-98A7-00AA00374959}\Insertable,,,
+HKCR,CLSID\{73FDDC80-AEA9-101A-98A7-00AA00374959}\verb\1,,,"%OPEN%,0,2"
+HKCR,CLSID\{73FDDC80-AEA9-101A-98A7-00AA00374959}\verb\0,,,"%EDIT%,0,2"
+HKCR,CLSID\{73FDDC80-AEA9-101A-98A7-00AA00374959}\InprocHandler32,,,ole32.dll
+HKCR,CLSID\{73FDDC80-AEA9-101A-98A7-00AA00374959}\DataFormats\PriorityCacheFormats,"Rich Text Format",,""
+HKLM,"SOFTWARE\Microsoft\Shared Tools\Text Converters\Import\MSWord6.wpc","Name",,"%CNV_WORD6_DESC%"
+HKLM,"SOFTWARE\Microsoft\Shared Tools\Text Converters\Import\MSWord6.wpc","Path",,"%24%\%Program_Files%\%COMMON_FILES_LFN%\%MS_SHARED_LFN%\%TEXTCONV%\mswrd632.wpc"
+HKLM,"SOFTWARE\Microsoft\Shared Tools\Text Converters\Import\MSWord6.wpc","Extensions",,"doc"
+HKLM,"SOFTWARE\Microsoft\Shared Tools\Text Converters\Import\MSWord8","Name",,"%CNV_WORD8_DESC%"
+HKLM,"SOFTWARE\Microsoft\Shared Tools\Text Converters\Import\MSWord8","Path",,"%24%\%Program_Files%\%COMMON_FILES_LFN%\%MS_SHARED_LFN%\%TEXTCONV%\mswrd832.cnv"
+HKLM,"SOFTWARE\Microsoft\Shared Tools\Text Converters\Import\MSWord8","Extensions",,"doc"
+HKLM,"SOFTWARE\Microsoft\Shared Tools\Text Converters\Import\MSWord8\NoDialogs",,,""
+HKLM,"SOFTWARE\Microsoft\Shared Tools\Text Converters\Import\MSWinWrite.wpc","Name",,"%CNV_WRITE_DESC%"
+HKLM,"SOFTWARE\Microsoft\Shared Tools\Text Converters\Import\MSWinWrite.wpc","Path",,"%24%\%Program_Files%\%COMMON_FILES_LFN%\%MS_SHARED_LFN%\%TEXTCONV%\write32.wpc"
+HKLM,"SOFTWARE\Microsoft\Shared Tools\Text Converters\Import\MSWinWrite.wpc","Extensions",,"wri"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\WORDPAD.EXE",,,"%24%\%PROGRAMF%\%ACCESSOR%\WORDPAD.EXE"
+[WordPadDelReg]
+HKCR,Write.Document,,,%WRITE_DOC%
+HKCR,CLSID\{73FDDC80-AEA9-101A-98A7-00AA00374959}\LocalServer
+HKCR,CLSID\{73FDDC80-AEA9-101A-98A7-00AA00374959}\InprocHandler
+HKCR,Wordpad.Document
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\Wordpad
+[Strings]
+APPS_DESC       = "Accessories"
+WORDPAD_LINK    = "WordPad"
+WORDPAD_DOC     = "WordPad Document"
+WORD_DOC        = "Microsoft Word Document"
+RTF_DOC         = "Rich Text Document"
+WRITE_DOC       = "Write Document"
+MSWORDPADOPT_DESC = "WordPad"
+MSWORDPADOPT_TIP  = "Edits short memos and documents."
+EDIT            = "&Edit"
+OPEN            = "&Open"
+CNV_WRITE_DESC  = "Windows Write"
+CNV_WORD8_DESC  = "Word 97"
+CNV_WORD6_DESC  = "Word 6.0/95 for Windows&Macintosh"
+Program_Files    = "Program Files"
+PROGRAMF         = "Progra~1"          
+ACCESSOR         = "Access~1"          
+COMMON_FILES     = "Common~1"
+COMMON_FILES_LFN = "Common Files"
+MS_SHARED        = "Micros~1"
+MS_SHARED_LFN    = "Microsoft Shared"
+TEXTCONV         = "TextConv"
+TEXTCONV_DIR     = "Program Files\Common Files\Microsoft Shared\Textconv"
+PUI_VERSION      = "4,90,1,1"
+PUI_DESC_WORDPAD = "Windows Setup - Wordpad"
+WORDPAD_TOOLTIP	 = "Creates and edits text documents with complex formatting."

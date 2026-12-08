@@ -1,0 +1,53 @@
+;*** BEGIN **********************************************************
+;**                                                                **
+;** Automatically generated on: Tue Dec 07 10:12:43 1999           **
+;**                                                                **
+;** Diamond Version: (32) 1.00.0602 (07/14/97)                     **
+;**                                                                **
+;*** BEGIN **********************************************************
+[Source Media Descriptions]
+; <disk number>, <disk label>, <file>, <path>
+ "1","Terminal Services Client Setup DISK1","mstsc1.id","."
+ "2","Terminal Services Client Setup DISK2","mstsc2.id","..\DISK2"
+
+[Default File Settings]
+"STF_BACKUP" = ""
+"STF_COPY" = "YES"
+"STF_DATE" = "1997-10-29"
+"STF_DECOMPRESS" = ""
+"STF_OVERWRITE" = "OLDER"
+"STF_READONLY" = ""
+"STF_ROOT" = "YES"
+"STF_SETTIME" = "YES"
+"STF_TIME" = "0"
+"STF_VITAL" = ""
+
+;************* INF File list *****************
+
+[General Files]
+"acmsetup.exe" = 1,acmsetup.exe,,,,1999-07-08,,,ALWAYS,,,setup.exe,!ROOT,,,352768,SYSTEM,,,3.1.0.1918,
+"acmsetup.hlp" = 1,acmsetup.hlp,,,,1998-07-01,,,ALWAYS,,,,,,,14490,,,,,
+"common98.dll" = 1,common98.dll,,,,1999-12-04,,,ALWAYS,,,,,,,57616,SYSTEM,,,5.0.2194.1,
+"mssetup.dll" = 1,mssetup.dll,,,,1998-07-01,,,ALWAYS,,,,,,,264704,SYSTEM,,,3.1.0.1918,
+"mstsc.inf" = 1,mstsc.inf,,,,1999-12-07,,,ALWAYS,,,,,,,2432,,,,,
+
+[MSTSC Remove]
+"mstsc.exe" = 2,mstsc.exe,,,,1999-12-07,,,,,,,,,,257808,,,,5.0.2195.1,
+
+[MSTSC Files]
+"eula.txt" = 1,eula.txt,,,,1999-11-18,,,,,,,,,,1457,,,,,
+"mstsc.exe" = 2,mstsc.exe,,,,1999-12-07,,,,,,,,,,257808,,,,5.0.2195.1,
+"mstsc.cnt" = 1,mstsc.cnt,,,,1999-09-21,,,,,,,,,,647,,,,,
+"mstsc.hlp" = 2,mstsc.hlp,,,,1999-10-07,,,,,,,,,,18352,,,,,
+"cconman.cnt" = 2,cconman.cnt,,,,1999-06-02,,,,,,,,,,905,,,,,
+"cconman.hlp" = 2,cconman.hlp,,,,1999-10-07,,,,,,,,,,20188,,,,,
+"conman.exe" = 1,conman.exe,,,,1999-12-07,,,,,,,,,,252176,,,,5.0.2195.1,
+"rdpdr.dll" = 2,rdpdr.dll,,,,1999-10-08,,,,,,,,,,69904,,,,5.0.2146.1,
+
+[DEBUG Files]
+"tsctrc.dll" = 2,tsctrc.dll,,,,1999-10-08,,,,,,,,,,61712,,,,5.0.2146.1,
+;*** END ************************************************************
+;**                                                                **
+;** Automatically generated on: Tue Dec 07 10:12:43 1999           **
+;**                                                                **
+;*** END ************************************************************

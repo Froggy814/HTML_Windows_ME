@@ -1,0 +1,88 @@
+
+; KSPRE.inf
+; Purpose of this inf is to base install potential QFE and redistributed
+; components.  Doing this so (1) those requiring KS/WebTV support components
+; can include inf this without having to install all of WebTV, as well
+; as enabling SFP protection for these default installed files.
+;
+; since these are being installed by default and included in device infs,
+; need to use ,,,32 flags on all files included in this inf to prevent
+; blind downgrades.
+
+[Version]
+signature="$CHICAGO$"
+LayoutFile=layout.inf,layout1.inf,layout2.inf
+SetupClass=BASE
+
+[DestinationDirs]
+Copy.SysDir=11
+Copy.DrvDir=10,system32\drivers
+Copy.InfDir=17
+
+[BaseWinOptions]
+PreInst
+
+[PreInst]
+CopyFiles = Copy.SysDir, Copy.InfDir, Copy.DrvDir
+AddReg    = kspre.add
+
+[Copy.SysDir]
+wstdecod.dll,,,32
+vbisurf.ax,,,32
+kstvtune.ax,,,32
+kswdmcap.ax,,,32
+ksxbar.ax,,,32
+vfwwdm32.dll,,,32
+vfwwdm.drv,,,32
+kstvtune.ax,,,32
+ksxbar.ax,,,32
+kswdmcap.ax,,,32
+msyuv.dll,,,32
+nabtsip.sys,,,32
+;added for other redists
+hotplug.dll,,,32
+hidserv.exe,,,32
+kbdhid.vxd,,,32
+hidci.dll,,,32
+usbui.dll,,,32
+
+[Copy.DrvDir]
+ccdecode.sys,,,32
+nabtsfec.sys,,,32
+wstcodec.sys,,,32
+usbcamd2.sys,,,32
+usbhub.sys,,,32
+ksolay.ax,,,32
+mstee.sys,,,32
+swenum.sys,,,32
+mskssrv.sys,,,32
+mspclock.sys,,,32
+mspqm.sys,,,32
+;added for other redists
+1394bus.sys,,,32
+msdv.sys,,,32
+ohci1394.sys,,,32
+openhci.sys,,,32
+sbp2port.sys,,,32
+uhcd.sys,,,32
+hidusb.sys,,,32
+usbd.sys,,,32
+usbprint.sys,,,32
+hidclass.sys,,,32
+hidparse.sys,,,32
+usbccgp.sys,,,32
+hidvkd.sys,,,32
+
+[kspre.add]
+HKLM,%RunOnce%,"vbisurf.ax",,"%11%\regsvr32.exe /s %11%\vbisurf.ax"
+HKLM,%RunOnce%,"wstdecod.dll",,"%11%\regsvr32.exe /s %11%\wstdecod.dll"
+
+[Copy.InfDir]
+kspre.inf
+
+[Strings]
+Msft    = "Microsoft"
+RunOnce = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+
+
+

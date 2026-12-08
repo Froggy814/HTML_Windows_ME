@@ -1,0 +1,251 @@
+*PPD-Adobe: "4.0"
+*% DPL12602.spd: Simplified form of DPL12602.ppd
+*PCFileName: "DPL12602.PPD"
+*Product: "(Dataproducts LZR 1260)"
+*PSVersion: "(47.0) 0"
+*ModelName: "Dataproducts LZR 1260"
+*NickName: "Dataproducts LZR 1260 v47.0"
+*ShortNickName: "Dataproducts LZR 1260 v47.0"
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *Option1/Lower Tray: Boolean
+*DefaultOption1: False
+*Option1 True/Installed: ""
+*Option1 False/Not Installed: ""
+*CloseUI: *Option1
+*OpenUI *Option2/Envelope Feeder: Boolean
+*DefaultOption2: False
+*Option2 True/Installed: ""
+*Option2 False/Not Installed: ""
+*CloseUI: *Option2
+*CloseGroup: InstallableOptions
+*UIConstraints: *Option1 False *InputSlot Lower
+*UIConstraints: *Option2 False *InputSlot Envelope
+*ColorDevice: False
+*FreeVM: "2396132"
+*LanguageLevel: "1"
+*Password: "0"
+*ExitServer: "
+  count 0 eq {  % is the password on the stack?
+    true
+  }{
+    dup    % potential password
+    statusdict /checkpassword get exec not
+  } ifelse
+  {  %  if no password or not valid
+    (WARNING : Cannot perform the exitserver command.) =
+    (Password supplied is not valid.) =
+    (Please contact the author of this software.) = flush
+    quit
+  } if
+  serverdict /exitserver get exec
+"
+*End
+*DefaultResolution: 300dpi
+*Resolution 300dpi: "300 statusdict /setresolution get exec"
+*?Resolution: "
+save
+  initgraphics
+  0 0 moveto currentpoint matrix defaultmatrix transform
+  0 72 lineto currentpoint matrix defaultmatrix transform
+  3 -1 roll sub dup mul
+  3 1 roll exch sub dup mul
+  add sqrt round cvi
+  (          ) cvs print (dpi) = flush
+restore
+"
+*End
+*ScreenFreq: "60.0"
+*ScreenAngle: "45.0"
+*OpenUI *PageSize: PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter: "statusdict /lettertray get exec"
+*PageSize Legal: "statusdict /legaltray get exec"
+*PageSize Statement: "statusdict /statementtray get exec"
+*PageSize A4: "statusdict /a4tray get exec"
+*PageSize A5: "statusdict /a5tray get exec"
+*PageSize B5: "statusdict /b5tray get exec"
+*PageSize Folio: "folio"
+*PageSize Envelope.612.792/Letter Envelope: "3 statusdict /setpapertray get exec letterenvelope "
+*PageSize Envelope.612.1008/Legal Envelope: "3 statusdict /setpapertray get exec legalenvelope "
+*PageSize Envelope.396.612/Statement Envelope: "3 statusdict /setpapertray get exec statementenvelope "
+*PageSize Envelope.595.842/A4 Envelope: "3 statusdict /setpapertray get exec a4envelope "
+*PageSize Envelope.420.595/A5 Envelope: "3 statusdict /setpapertray get exec a5envelope "
+*PageSize Envelope.516.729/B5 Envelope: "3 statusdict /setpapertray get exec b5envelope "
+*PageSize Envelope.567.903/Folio Envelope: "3 statusdict /setpapertray get exec folioenvelope "
+*PageSize Envelope.279.639/3 7/8 Inch x 8 7/8 Inch Envelope: "3 statusdict /setpapertray get exec 3.875x8.875envelope "
+*PageSize Comm10/4 1/8 Inch x 9 1/2 Inch Envelope: "3 statusdict /setpapertray get exec 4.125x9.5envelope "
+*PageSize Envelope.324.747/4 1/2 Inch x 10 3/8 Inch Envelope: "3 statusdict /setpapertray get exec 4.5x10.375envelope "
+*PageSize Envelope.342.792/4 3/4 Inch x 11 Inch Envelope: "3 statusdict /setpapertray get exec 4.75x11envelope "
+*PageSize Envelope.360.828/5 Inch x 11 1/2 Inch Envelope: "3 statusdict /setpapertray get exec 5x11.5envelope "
+*PageSize Envelope.468.684/6 1/2 Inch x 9 1/2 Inch Envelope: "3 statusdict /setpapertray get exec 6.5x9.5envelope "
+*PageSize Envelope.540.756/7 1/2 Inch x 10 1/2 Inch Envelope: "3 statusdict /setpapertray get exec 7.5x10.5envelope "
+*PageSize Envelope.630.810/8 3/4 Inch x 11 1/4 Inch Envelope: "3 statusdict /setpapertray get exec 8.75x11.25envelope "
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion Legal: "legal"
+*PageRegion Statement: "statement"
+*PageRegion A4: "a4"
+*PageRegion A5: "a5"
+*PageRegion B5: "b5"
+*PageRegion Folio: "folio"
+*PageRegion Envelope.612.792/Letter Envelope: "3 statusdict /setpapertray get exec letterenvelope "
+*PageRegion Envelope.612.1008/Legal Envelope: "3 statusdict /setpapertray get exec legalenvelope "
+*PageRegion Envelope.396.612/Statement Envelope: "3 statusdict /setpapertray get exec statementenvelope "
+*PageRegion Envelope.595.842/A4 Envelope: "3 statusdict /setpapertray get exec a4envelope "
+*PageRegion Envelope.420.595/A5 Envelope: "3 statusdict /setpapertray get exec a5envelope "
+*PageRegion Envelope.516.729/B5 Envelope: "3 statusdict /setpapertray get exec b5envelope "
+*PageRegion Envelope.567.903/Folio Envelope: "3 statusdict /setpapertray get exec folioenvelope "
+*PageRegion Envelope.279.639/3 7/8 Inch x 8 7/8 Inch Envelope: "3 statusdict /setpapertray get exec 3.875x8.875envelope "
+*PageRegion Comm10/4 1/8 Inch x 9 1/2 Inch Envelope: "3 statusdict /setpapertray get exec 4.125x9.5envelope "
+*PageRegion Envelope.324.747/4 1/2 Inch x 10 3/8 Inch Envelope: "3 statusdict /setpapertray get exec 4.5x10.375envelope "
+*PageRegion Envelope.342.792/4 3/4 Inch x 11 Inch Envelope: "3 statusdict /setpapertray get exec 4.75x11envelope "
+*PageRegion Envelope.360.828/5 Inch x 11 1/2 Inch Envelope: "3 statusdict /setpapertray get exec 5x11.5envelope "
+*PageRegion Envelope.468.684/6 1/2 Inch x 9 1/2 Inch Envelope: "3 statusdict /setpapertray get exec 6.5x9.5envelope "
+*PageRegion Envelope.540.756/7 1/2 Inch x 10 1/2 Inch Envelope: "3 statusdict /setpapertray get exec 7.5x10.5envelope "
+*PageRegion Envelope.630.810/8 3/4 Inch x 11 1/4 Inch Envelope: "3 statusdict /setpapertray get exec 8.75x11.25envelope "
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "15 8 597 784"
+*ImageableArea Legal: "15 15 597 993"
+*ImageableArea Statement: "14 8 382 604"
+*ImageableArea A4: "14 8 581 834"
+*ImageableArea A5: "15 8 405 588"
+*ImageableArea B5: "13 8 503 721"
+*ImageableArea Folio: "14 8 581 928"
+*ImageableArea Envelope.612.792/Letter Envelope: "15 8 597 784"
+*ImageableArea Envelope.612.1008/Legal Envelope: "15 15 597 993"
+*ImageableArea Envelope.396.612/Statement Envelope: "14 8 382 604"
+*ImageableArea Envelope.595.842/A4 Envelope: "14 8 581 834"
+*ImageableArea Envelope.420.595/A5 Envelope: "15 8 405 588"
+*ImageableArea Envelope.516.729/B5 Envelope: "13 8 503 721"
+*ImageableArea Envelope.567.903/Folio Envelope: "14 8 581 928"
+*ImageableArea Envelope.279.639/3 7/8 Inch x 8 7/8 Inch Envelope: "13 15 266 624"
+*ImageableArea Comm10/4 1/8 Inch x 9 1/2 Inch Envelope: "15 15 282 669"
+*ImageableArea Envelope.324.747/4 1/2 Inch x 10 3/8 Inch Envelope: "17 15 307 732"
+*ImageableArea Envelope.342.792/4 3/4 Inch x 11 Inch Envelope: "14 15 328 777"
+*ImageableArea Envelope.360.828/5 Inch x 11 1/2 Inch Envelope: "15 15 344 813"
+*ImageableArea Envelope.468.684/6 1/2 Inch x 9 1/2 Inch Envelope: "16 15 452 669"
+*ImageableArea Envelope.540.756/7 1/2 Inch x 10 1/2 Inch Envelope: "13 15 527 741"
+*ImageableArea Envelope.630.810/8 3/4 Inch x 11 1/4 Inch Envelope: "16 15 614 795"
+*?ImageableArea: "
+save
+  /cvp {(                ) cvs print ( ) print } bind def
+  /upperright {10000 mul floor 10000 div} bind def
+  /lowerleft {10000 mul ceiling 10000 div} bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {lowerleft cvp} repeat
+  exch 2 {upperright cvp} repeat flush
+restore
+"
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension Statement: "396 612"
+*PaperDimension A4: "595 842"
+*PaperDimension A5: "420 595"
+*PaperDimension B5: "516 729"
+*PaperDimension Folio: "567 903.5"
+*PaperDimension Envelope.612.792/Letter Envelope: "612 792"
+*PaperDimension Envelope.612.1008/Legal Envelope: "612 1008"
+*PaperDimension Envelope.396.612/Statement Envelope: "396 612"
+*PaperDimension Envelope.595.842/A4 Envelope: "595 842"
+*PaperDimension Envelope.420.595/A5 Envelope: "420 595"
+*PaperDimension Envelope.516.729/B5 Envelope: "516 729"
+*PaperDimension Envelope.567.903/Folio Envelope: "567 903"
+*PaperDimension Envelope.279.639/3 7/8 Inch x 8 7/8 Inch Envelope: "279 639"
+*PaperDimension Comm10/4 1/8 Inch x 9 1/2 Inch Envelope: "297 684"
+*PaperDimension Envelope.324.747/4 1/2 Inch x 10 3/8 Inch Envelope: "324 747"
+*PaperDimension Envelope.342.792/4 3/4 Inch x 11 Inch Envelope: "342 792"
+*PaperDimension Envelope.360.828/5 Inch x 11 1/2 Inch Envelope: "360 828"
+*PaperDimension Envelope.468.684/6 1/2 Inch x 9 1/2 Inch Envelope: "468 684"
+*PaperDimension Envelope.540.756/7 1/2 Inch x 10 1/2 Inch Envelope: "540 756"
+*PaperDimension Envelope.630.810/8 3/4 Inch x 11 1/4 Inch Envelope: "630 810"
+*OpenUI *OutputBin: PickOne
+*OrderDependency: 40 AnySetup *OutputBin
+*DefaultOutputBin: Upper
+*OutputBin Upper: "0 statusdict /setoutputtray get exec"
+*OutputBin Lower: "1 statusdict /setoutputtray get exec"
+*CloseUI: *OutputBin
+*RequiresPageRegion All: True
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Upper
+*InputSlot Upper: "0 statusdict /setpapertray get exec"
+*InputSlot Middle: "1 statusdict /setpapertray get exec"
+*InputSlot Lower: "2 statusdict /setpapertray get exec"
+*InputSlot Envelope: "3 statusdict /setpapertray get exec"
+*?InputSlot: "
+save
+  [ (Upper) (Middle) (Lower) (Envelope) ]
+  statusdict /papertray get exec
+  {get exec} stopped { pop pop (Unknown)} if = flush
+restore
+"
+*End
+*CloseUI: *InputSlot
+*OpenUI *ManualFeed: Boolean
+*OrderDependency: 20 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*ManualFeed True: "statusdict /manualfeed true put"
+*ManualFeed False: "statusdict /manualfeed false put"
+*?ManualFeed: "
+save
+  statusdict /manualfeed get {(True)}{(False)}ifelse = flush
+restore
+"
+*End
+*CloseUI: *ManualFeed
+*OpenUI *OutputOrder: PickOne
+*OrderDependency: 50 AnySetup *OutputOrder
+*DefaultOutputOrder: Normal
+*OutputOrder Normal: "0 statusdict /setoutputtray get exec"
+*OutputOrder Reverse: "1 statusdict /setoutputtray get exec"
+*?OutputOrder: "
+save
+  [ (Normal) (Reverse) ] statusdict /outputtray get exec
+  {get exec} stopped {pop pop (Unknown)} if = flush
+restore
+"
+*End
+*CloseUI: *OutputOrder
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.001)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.001)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.001)" Standard ROM
+*Font Bookman-Demi: Standard "(001.001)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.001)" Standard ROM
+*Font Bookman-Light: Standard "(001.001)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.001)" Standard ROM
+*Font Courier: Standard "(001.004)" Standard ROM
+*Font Courier-Bold: Standard "(001.004)" Standard ROM
+*Font Courier-BoldOblique: Standard "(001.004)" Standard ROM
+*Font Courier-Oblique: Standard "(001.004)" Standard ROM
+*Font Helvetica: Standard "(001.001)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.001)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.001)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.000)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.000)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.000)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.000)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.001)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.002)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.001)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.001)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.002)" Standard ROM
+*Font Palatino-Bold: Standard "(001.001)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.001)" Standard ROM
+*Font Palatino-Italic: Standard "(001.002)" Standard ROM
+*Font Palatino-Roman: Standard "(001.001)" Standard ROM
+*Font Symbol: Special "(001.001)" Special ROM
+*Font Times-Bold: Standard "(001.001)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.001)" Standard ROM
+*Font Times-Italic: Standard "(001.001)" Standard ROM
+*Font Times-Roman: Standard "(001.001)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.002)" Standard ROM
+*Font ZapfDingbats: Special "(001.000)" Special ROM

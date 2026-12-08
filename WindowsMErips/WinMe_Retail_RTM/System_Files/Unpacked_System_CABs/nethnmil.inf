@@ -1,0 +1,95 @@
+[version]
+	Signature	= "$Chicago$"		
+	Class=Net
+	ClassGUID	= {4d36e972-e325-11ce-bfc1-08002be10318}
+	Provider	= %V_Intel%
+	Layoutfile      = Layout.inf, Layout1.inf, Layout2.inf
+DriverVer=06/08/2000, 2.26.0.0
+[Manufacturer]
+	%V_Intel% = INTEL
+[INTEL]
+	%HNBCP.DeviceDesc%=HNBCPR, PCI\VEN_FEDA&DEV_A0FA&SUBSYS_70548086	
+	%HNBCPOEM.DeviceDesc%=HNBCPO, PCI\VEN_FEDA&DEV_A0FA&SUBSYS_70558086	
+[HNBCPR]
+	DeviceID	= "PCI\VEN_FEDA&DEV_A0FA&SUBSYS_70548086"
+	AddReg		= HNBCP.ret.reg, HNBCP.win.reg, common.addreg
+	CopyFiles	= HNBCP.sys.files
+DriverVer=06/08/2000, 2.26.0.0
+[HNBCP.ret.reg]
+	HKR,	Ndi,	DeviceID,		,	"PCI\VEN_FEDA&DEV_A0FA&SUBSYS_70548086"
+[HNBCPO]
+	DeviceID	= "PCI\VEN_FEDA&DEV_A0FA&SUBSYS_70558086"
+	AddReg		= HNBCP.oem.reg, HNBCP.win.reg, common.addreg
+	CopyFiles	= HNBCP.sys.files
+DriverVer=06/08/2000, 2.26.0.0
+[HNBCP.oem.reg]
+	HKR,	Ndi,	DeviceID,		,	"PCI\VEN_FEDA&DEV_A0FA&SUBSYS_70558086"
+[HNBCPB]
+	DeviceID	= "PCI\VEN_FEDA&DEV_A0FA"
+	AddReg		= HNBCP.bcm.reg, HNBCP.win.reg, common.addreg
+	CopyFiles	= HNBCP.sys.files
+DriverVer=04/10/2000, 2.26.0.0
+[HNBCP.bcm.reg]
+	HKR,	Ndi,	DeviceID,		,	"PCI\VEN_14E4&DEV_1072"
+[HNBCP.win.reg]
+	HKR,	Ndi,	NdiInstaller,		,	"HNBCPNDI.dll,NdiProc"
+	HKR,	,		EnumPropPages,		0,	"netdi.dll,EnumPropPages"
+	HKR,	NDIS,	MajorNdisVersion,	1,	03
+	HKR,	NDIS,	MinorNdisVersion,	1,	0A
+	HKR,	NDIS,	LogDriverName,		,	"HNBCP"
+	HKR,	NDIS,	MajorDriverVersion,	1,	1
+	HKR,	NDIS,	MinorDriverVersion,	1,	0
+	HKR,	Ndi\Install,	,		,	"HNBCP.install"
+	HKR,	Ndi\Interfaces,	DefUpper,	0,	"ndis3"
+	HKR,	Ndi\Interfaces,	DefLower,	0,	"ethernet"
+	HKR,	Ndi\Interfaces,	UpperRange,	0,	"ndis3"
+	HKR,	Ndi\Interfaces,	LowerRange,	0,	"ethernet"
+	HKR,	Ndi,	HelpText,		,	%HNBCP_HELP%
+[HNBCP.install]
+	AddReg		= HNBCP.addreg
+[HNBCP.addreg]
+	HKR,	,	DevLoader,		0,	"*ndis"
+	HKR,	,	DeviceVxDs,		0,	"HNBCP_3.SYS"
+[HNBCP.sys.files]
+	HNBCPNDI.DLL,,,2
+	HNBCP_5.SYS,,,2
+[common.addreg]
+	HKR,,	MaxParamIndex, 0, "3"
+	HKR,	Ndi\params\0, ParamDesc,	0,		"MAC Address"
+	HKR,	Ndi\params\0, offset,		0x00010001,	0a,00,00,00
+	HKR,	Ndi\params\0, format,		0,		"%02x-%02x-%02x-%02x-%02x-%02x"
+	HKR,	Ndi\params\0, ReverseByteOrder,0x00010001,	01,00,00,00
+	HKR,	Ndi\params\0, type,			0,		"enum"
+	HKR,	Ndi\params\0\enum, 0,		0,		"(value not set)"
+	HKR,	Ndi\params\1, ParamDesc,	0,		"SubVendor ID"
+	HKR,	Ndi\params\1, offset,		0x00010001,	06,00,00,00
+	HKR,	Ndi\params\1, format,		0,		"%02x%02x"
+	HKR,	Ndi\params\1, ReverseByteOrder,0x00010001,	01,00,00,00
+	HKR,	Ndi\params\1, type,			0,		"enum"
+	HKR,	Ndi\params\1\enum, 0,		0,		"(value not set)"
+	HKR,	Ndi\params\2, ParamDesc,	0,		"SubSystem ID"
+	HKR,	Ndi\params\2, offset,		0x00010001,	04,00,00,00
+	HKR,	Ndi\params\2, format,		0,		"%02x%02x"
+	HKR,	Ndi\params\2, ReverseByteOrder,0x00010001,	01,00,00,00
+	HKR,	Ndi\params\2, type,			0,		"enum"
+	HKR,	Ndi\params\2\enum, 0,		0,		"(value not set)"
+	HKR,	Ndi\params\3, ParamDesc,	0,		"Serial Number"
+	HKR,	Ndi\params\3, offset,		0x00010001,	40,00,00,00
+	HKR,	Ndi\params\3, format,		0,		"%02X%02X%02X%02X%02X%02X %c%c%c%c%c"
+	HKR,	Ndi\params\3, type,			0,		"enum"
+	HKR,	Ndi\params\3\enum, 0,		0,		"(value not set)"
+	HKR,	Ndi\params\ConfigV1M2, ParamDesc,	0,	"Mixed Mode Environment"
+	HKR,	Ndi\params\ConfigV1M2, type,		0,	"enum"
+	HKR,	Ndi\params\ConfigV1M2\enum, 0,		0,	"No"
+	HKR,	Ndi\params\ConfigV1M2\enum, 1,		0,	"Yes"
+	HKR,				, AdapterDesc,	0,		"BCM4210 PCI Network Adapter"
+[DestinationDirs]
+	DefaultDestDir=11
+	HNBCP.sys.files=11
+[strings]
+V_Intel = "Intel"
+HNBCP.DeviceDesc = "Intel(R) AnyPoint(TM) PCI 10 Mbps Phoneline Adapter"
+HNBCPOEM.DeviceDesc = "Home Network PCI 10 Mbps Phoneline Adapter"
+HNBCP_HELP = "The Home Network 10 Mbps Phoneline Adapter provides local area networking over existing phone wiring."
+HNBCP.Service.DispName = "Intel(R) AnyPoint(TM) PCI 10 Mbps Network Adapter Driver"
+HNBCP.DiskName = "Home Network Setup Disk"

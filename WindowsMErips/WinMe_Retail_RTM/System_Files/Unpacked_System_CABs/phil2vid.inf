@@ -1,0 +1,128 @@
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider=%PName%
+DriverVer=06/08/2000, 5.00.2103.1
+[ControlFlags]
+ExcludeFromSelect=*
+[Manufacturer]
+%philips%=Philips
+[DestinationDirs]
+DefaultDestDir=11               
+Phil1Cam.DelDrivers=10,system
+Phil1Cam.CopyDrivers=10,system32\drivers
+Phil1Cam.CopyExtDll=10,system
+Phil2Cam.DelDrivers=10,system
+Phil2Cam.CopyDrivers=10,system32\drivers
+Phil2Cam.CopyExtDll=10,system
+Phil3Cam.DelDrivers=10,system
+Phil3Cam.CopyDrivers=10,system32\drivers
+Phil3Cam.CopyExtDll=10,system
+Phil4Cam.DelDrivers=10,system
+Phil4Cam.CopyDrivers=10,system32\drivers
+Phil4Cam.CopyExtDll=10,system
+DfltDS.CopyFiles        = 10,TWAIN_32
+[Philips]
+%Phil3Cam.DeviceDesc%=Phil3Cam,USB\VID_0471&PID_0307&MI_00
+%Phil4Cam.DeviceDesc%=Phil4Cam,USB\VID_0471&PID_0308&MI_00
+[Phil3Cam]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf, phdsext.inf
+Needs=      KS.Registration,KSCAPTUR.Registration, phdsext.Registration.675
+AddReg=     Phil3Cam.AddReg
+CopyFiles=  Phil3Cam.CopyDrivers, Phil3Cam.CopyExtDll, Phil3Cam.CopyCodec, DfltDS.CopyFiles
+UpdateInis= Codec.UpdateIni
+SubClass=StillImage
+DeviceType=3
+DeviceSubType=0x1
+Capabilities=0x00000001
+DeviceData=Phil3Cam.DeviceData
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[Phil4Cam]
+Include=    ks.inf, kscaptur.inf, ksfilter.inf, phdsext.inf
+Needs=      KS.Registration,KSCAPTUR.Registration, phdsext.Registration.680
+AddReg=     Phil3Cam.AddReg
+CopyFiles=  Phil3Cam.CopyDrivers, Phil3Cam.CopyExtDll, Phil3Cam.CopyCodec, DfltDS.CopyFiles
+UpdateInis= Codec.UpdateIni
+SubClass=StillImage
+DeviceType=3
+DeviceSubType=0x1
+Capabilities=0x00000001
+DeviceData=Phil3Cam.DeviceData
+ICMProfiles="sRGB Color Space Profile.icm"
+DriverVer=06/08/2000
+[Phil3Cam.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,philcam2.sys
+HKR,,DontSuspendIfStreamsAreRunning,3,01
+HKR,,HardwareConfig,1,1
+HKR,,USDClass,,"{0527d1d0-88c2-11d2-82c7-00c04f8ec183}"
+[Phil3Cam.DelDrivers]
+ks.sys,,,1
+stream.sys,,,1
+usbcamd2.sys,,,1
+philcam2.sys,,,1
+[Phil3Cam.CopyDrivers]
+stream.sys
+philcam2.sys
+usbcamd2.sys
+[Phil3Cam.CopyExtDll]
+phvfwext.dll
+[Phil3Cam.CopyCodec]
+msh263.drv
+[DfltDS.CopyFiles]
+[Phil3Cam.DeviceData] 
+Server=local
+UI DLL=sti.dll
+UI Class ID={5d8ef5a3-ac13-11d2-a093-00c04f72dc3c}"
+[Phil3Cam.Interfaces]
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,Phil3Cam.Interface
+[Phil3Cam.Interface]
+AddReg=Phil3Cam.Intf.AddReg
+[Phil3Cam.Intf.AddReg]
+HKR,,CLSID,,%ProxyVCap.CLSID%
+HKR,,FriendlyName,,%Phil3Cam.DeviceDesc%
+HKR,,ExtensionDLL,,%CAM2.ExtensionDLL%
+HKR,PageAliases,"{71F96464-78F3-11d0-A18C-00A0C9118956}",1,21,E8,C2,3D, 13,47, d2,11, 0xba, 0x41, 0x0, 0xa0, 0xc9, 0xd, 0x2b, 0x5
+HKR,PinFactory\1\Interfaces\{5BB95400-52BB-11d2-BA41-00A0C90D2B05},,,
+[Phil3Cam.NT.Services]
+AddService = Philipscam3,0x00000002,Phil3Cam.ServiceInstall
+[Phil3Cam.ServiceInstall]
+DisplayName   = %Phil3Cam.ServDeviceDesc%
+ServiceType   = %SERVICE_KERNEL_DRIVER%
+StartType     = %SERVICE_DEMAND_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %12%\philcam2.sys
+[Phil4Cam.Interfaces]
+AddInterface=%KSCATEGORY_CAPTURE%,GLOBAL,Phil4Cam.Interface
+[Phil4Cam.Interface]
+AddReg=Phil4Cam.Intf.AddReg
+[Phil4Cam.Intf.AddReg]
+HKR,,CLSID,,%ProxyVCap.CLSID%
+HKR,,FriendlyName,,%Phil4Cam.DeviceDesc%
+HKR,,ExtensionDLL,,%CAM2.ExtensionDLL%
+HKR,PageAliases,"{71F96464-78F3-11d0-A18C-00A0C9118956}",1,21,E8,C2,3D, 13,47, d2,11, 0xba, 0x41, 0x0, 0xa0, 0xc9, 0xd, 0x2b, 0x5
+HKR,PinFactory\1\Interfaces\{5BB95400-52BB-11d2-BA41-00A0C90D2B05},,,
+[Phil4Cam.NT.Services]
+AddService = Philipscam4,0x00000002,Phil4Cam.ServiceInstall
+[Phil4Cam.ServiceInstall]
+DisplayName   = %Phil4Cam.ServDeviceDesc%
+ServiceType   = %SERVICE_KERNEL_DRIVER%
+StartType     = %SERVICE_DEMAND_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %12%\philcam2.sys
+[Strings]
+ProxyVCap.CLSID="{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+KSCATEGORY_CAPTURE="{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+SERVICE_KERNEL_DRIVER=1
+SERVICE_DEMAND_START=3
+SERVICE_ERROR_NORMAL=1
+CAM2.ExtensionDLL="phvfwext.dll"
+philips="Philips CE"
+PName="Philips I&C"
+Phil3Cam.DeviceDesc="Philips PCVC675 USB VGA Camera; Video"
+Phil3Cam.ServDeviceDesc="Philips PCVC675 USB VGA Camera"
+Phil4Cam.DeviceDesc="Philips PCVC680 USB VGA Camera; Video"
+Phil4Cam.ServDeviceDesc="Philips PCVC680 USB VGA Camera"

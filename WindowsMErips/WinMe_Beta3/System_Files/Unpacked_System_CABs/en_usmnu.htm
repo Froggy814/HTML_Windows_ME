@@ -1,0 +1,297 @@
+<HTML>
+<HEAD>	
+<!--
+Copyright (c) 2000 Microsoft Corporation
+-->
+<TITLE>Entertainment and Multimedia</TITLE>
+
+<META NAME="KEYWORDS" CONTENT="tour; Tour; Windows Millennium Edition tour; tour of Windows Millennium Edition;">
+<META NAME="DESCRIPTION" CONTENT="Take a brief tour of Windows Millennium Edition">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+
+<LINK HREF="css/tour.css" REL="stylesheet" TYPE="text/css"> 
+
+<SCRIPT ID=clientEventHandlersJS LANGUAGE=javascript>
+<!--
+
+function document_onkeypress() {
+top.HandleKeys(window.event.keyCode,window.event.shiftKey,window.event.altKey,window.event.ctrlKey)
+
+}
+
+//-->
+</SCRIPT>
+
+<SCRIPT LANGUAGE=javascript FOR=document EVENT=onkeypress>
+<!--
+ document_onkeypress()
+//-->
+</SCRIPT>
+
+
+<SCRIPT LANGUAGE="JavaScript">
+
+function enintro(){
+
+var frm = parent.frames
+frm.content.location="en_infra.htm";
+fnfocus(1);
+
+}
+
+
+function pict(){
+
+var frm = parent.frames
+frm.content.location="en_cwfra.htm";
+fnfocus(2);
+
+}
+
+function mypict(){
+
+var frm = parent.frames
+frm.content.location="en_myfra.htm";
+fnfocus(3);
+
+}
+
+function video(){
+
+var frm = parent.frames
+frm.content.location="en_vifra.htm";
+fnfocus(4);
+
+}
+
+function games(){
+
+var frm = parent.frames
+frm.content.location="en_gafra.htm";
+fnfocus(5);
+
+}
+
+function fnkey(i)
+{
+	switch(i)
+	{
+		case 1:
+				if(event.keyCode==13)
+				{
+					enintro();
+					break;
+				}
+						
+		case 2:
+				if(event.keyCode==13)
+				{
+					pict();
+					break;
+				}
+				
+		case 3:
+				if(event.keyCode==13)
+				{
+					mypict();					
+					break;
+				}
+				
+		case 4:
+				if(event.keyCode==13)
+				{
+					video();
+					break;
+				}
+				
+		case 5:			
+				if(event.keyCode==13)
+				{
+					games();
+					break;
+				}				
+	 					
+	}			
+	
+}	
+
+function fnfocus(i)
+{
+	document.all("ENMN1").style.backgroundColor="#ff9966";
+	document.all("ENMN1").style.color="#000000";
+	document.all("ENMN1").style.fontWeight="normal";
+
+	document.all("ENMN2").style.backgroundColor="#ff9966";
+	document.all("ENMN2").style.color="#000000";
+	document.all("ENMN2").style.fontWeight="normal";
+
+	document.all("ENMN3").style.backgroundColor="#ff9966";
+	document.all("ENMN3").style.color="#000000";
+	document.all("ENMN3").style.fontWeight="normal";
+	
+	document.all("ENMN4").style.backgroundColor="#ff9966";
+	document.all("ENMN4").style.color="#000000";
+	document.all("ENMN4").style.fontWeight="normal";
+	
+	document.all("ENMN5").style.backgroundColor="#ff9966";
+	document.all("ENMN5").style.color="#000000";
+	document.all("ENMN5").style.fontWeight="normal";
+	
+		
+	switch(i)
+	{
+	case 1:
+		document.all("ENMN1").style.backgroundColor="white";
+		document.all("ENMN1").style.color="#FF6600";
+		document.all("ENMN1").style.fontWeight="bold";
+		break;
+		
+	case 2:
+		document.all("ENMN2").style.backgroundColor="white";
+		document.all("ENMN2").style.color="#FF6600";
+		document.all("ENMN2").style.fontWeight="bold";
+		break;
+		
+	case 3:
+		document.all("ENMN3").style.backgroundColor="white";
+		document.all("ENMN3").style.color="#FF6600";
+		document.all("ENMN3").style.fontWeight="bold";
+		break;
+	
+	case 4:
+		document.all("ENMN4").style.backgroundColor="white";
+		document.all("ENMN4").style.color="#FF6600";
+		document.all("ENMN4").style.fontWeight="bold";
+		break;	
+	
+	case 5:
+		document.all("ENMN5").style.backgroundColor="white";
+		document.all("ENMN5").style.color="#FF6600";
+		document.all("ENMN5").style.fontWeight="bold";
+		break;			
+			
+	}
+}
+
+//-->
+
+</SCRIPT>
+<BASE TARGET="right_frame">
+</HEAD>
+
+<BODY onLoad="fnfocus(2)" CLASS="en-MenuBackground">
+<TABLE CELLPADDING="1" CELLSPACING="0" BORDER="0" WIDTH="100%" CLASS="indent">
+
+<TR>
+	<TD WIDTH="50%" VALIGN="BOTTOM" HEIGHT="62px">         
+	</TD>  
+</TR>
+
+
+<TR ID="tocM_1">
+<TD ID="ENMN1" WIDTH="100%" HEIGHT="25px" onClick="enintro();" onfocus="fnfocus(1)" TABINDEX="5" onkeypress="fnkey(1)"> 
+
+<DIV CLASS="tocM">
+Introduction
+</DIV>
+
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+
+<TR ID="tocM_2">
+<TD ID="ENMN2" WIDTH="100%" HEIGHT="25px" onclick="pict();" onfocus="fnfocus(2)" TABINDEX="1" onkeypress="fnkey(2)"> 
+
+<DIV CLASS="tocM">
+Scanners and <BR>Cameras
+</DIV>
+
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+<TR ID="tocM_3">
+<TD ID="ENMN3" WIDTH="100%" HEIGHT="25px" onclick="mypict();" onfocus="fnfocus(3)" TABINDEX="2" onkeypress="fnkey(3)"> 
+
+<DIV CLASS="tocM">
+My Pictures<BR>folder
+</DIV>
+
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+
+<TR ID="tocM_4">
+<TD ID="ENMN4" WIDTH="100%" HEIGHT="25px" onclick="video();" onfocus="fnfocus(4)" TABINDEX="3" onkeypress="fnkey(4)"> 
+
+<DIV CLASS="tocM">
+Windows Movie <BR>Maker
+</DIV>
+
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+<TR ID="tocM_5">
+<TD ID="ENMN5" WIDTH="100%" HEIGHT="25px" onclick="games();" onfocus="fnfocus(5)" TABINDEX="4" onkeypress="fnkey(5)"> 
+
+<DIV CLASS="tocM">
+Games
+</DIV>
+
+</TD>
+</TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+<TR></TR>
+
+</TABLE>
+
+</BODY>
+</HTML>

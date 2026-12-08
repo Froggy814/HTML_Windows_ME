@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+    <title>out of box experience</title>
+    <LINK REL="stylesheet" TYPE="text/css" HREF="oobestyl.css">
+
+</head>
+
+<body
+      onload="window.parent.EulaLoadMe(); window.parent.Agent_Activate('Eula');"
+      onunload="window.parent.Agent_Deactivate();"
+      TABINDEX=-1
+  style="background-image: url(../images/watermrk.gif);background-color:white; background-position: bottom center;  background-repeat: no-repeat;">
+
+
+<table border=0 cellpadding=0 cellspacing=0 width=100% height=100%><tr><td ID=leftmargincell width=7%></td>
+<td ID=maincell valign=middle class="text-primary">
+<br><br>
+
+<span class="title"><ID id=NewEulaTitle>End User License Agreement</ID></span>
+
+<br><br>
+
+<span ID="MSEulaSpan" style="DISPLAY:NONE">
+<span class="text-primary">
+<ID id=NewEulaIntro>
+Please read the following agreement. You must accept this agreement to continue to use Windows Millennium Edition.
+</ID></span>
+
+<br><br>
+
+<textarea id=txtEULA cols=60 rows=8 name="eula" READONLY TABINDEX=1 onfocus="window.parent.HandleTextAreaFocus();window.parent.OnFocus();" onblur="window.parent.HandleTextAreaBlur();">
+</textarea>
+
+<br>
+<br>
+        <SPAN TABINDEX=-1 CLASS="contents">
+            <input TABINDEX=2 ID="radioAgree" name="Agreement" type="radio" onClick="window.parent.EulaRadioClicked(); window.parent.OnClick();" onfocus="window.parent.OnFocus();">
+            <LABEL TABINDEX=-1 ACCESSKEY="A" id="EULA_Agree" for="radioAgree">  <span class="text-primary"><ID id=NewEulaOption1>Yes. I <u>a</u>ccept this agreement.</ID></span></LABEL>
+            <br>
+            <input TABINDEX=2 ID="radioDisAgree" name="Agreement" type="radio" value=false onClick="window.parent.EulaRadioClicked(); window.parent.OnClick();" onfocus="window.parent.OnFocus();">
+            <LABEL TABINDEX=-1 ACCESSKEY="D" id="EULA_DisAgree" for="radioDisAgree">  <span class="text-primary"><ID id=NewEulaOption2>No, I <u>d</u>o not accept the agreement.</ID></span></LABEL>
+        </SPAN>
+<br><br>
+</SPAN>
+
+<span ID="OEMEulaSpan" style="DISPLAY:NONE">
+<ID id=NewEulaIntro2>
+You must also accept this agreement to continue to use Windows.
+</ID>
+<br><br>
+
+<textarea id=txtEULA2 cols=60 rows=5 name="eula2" READONLY TABINDEX=3 onfocus="window.parent.HandleTextAreaFocus();window.parent.OnFocus();" onblur="window.parent.HandleTextAreaBlur();">
+</textarea>
+<br>
+<br>
+        <SPAN TABINDEX=-1 CLASS="contents">
+            <input TABINDEX=4 ID="radioAgree2" name="Agreement2" type="radio" onClick="window.parent.EulaRadioClicked(); window.parent.OnClick();" onfocus="window.parent.OnFocus();">
+            <LABEL TABINDEX=-1 ACCESSKEY="C" id="EULA_Agree2" for="radioAgree2">  <span class="text-primary"><ID id=NewEulaOption3>Yes. I a<u>c</u>cept this agreement.</ID></span></LABEL>
+            <br>
+            <input TABINDEX=4 ID="radioDisAgree2" name="Agreement2" type="radio" value=false onClick="window.parent.EulaRadioClicked(); window.parent.OnClick();" onfocus="window.parent.OnFocus();">
+            <LABEL TABINDEX=-1 ACCESSKEY="O" id="EULA_DisAgree2" for="radioDisAgree2">  <span class="text-primary"><ID id=NewEulaOption4>N<u>o</u>, I do not accept the agreement.</ID></span></LABEL>
+        </SPAN>
+
+</span>
+
+<span ID="ToContinueNextSpn" style="display:none">
+<script>
+ document.write(window.parent.g_ClickNextStr);
+</script>
+</span>
+
+<span ID="ToContinueFinishSpn" style="display:none">
+<table ID=tabl2 tabindex=-1 border=0 style="position:absolute; left:2%; top:window.parent.L_ClickNextStrTopPercent1024_Text"><tr><td class=EulaMsgWidth></td>
+       <td class="text-primary" ID=NextText> <ID id="neweulacnt">To continue, click <b>Finish</b></id></td></tr></table>
+</span>
+
+<table border=0 class="buttonposition4">
+    <tr>
+  <td width=99%>
+  </td>
+  <td>
+   <BUTTON ID=placeholder1 class="buttons" TABINDEX=-1 style="visibility:hidden"> S<u>k</u>ip </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnBack" class="buttons" TABINDEX=6 ACCESSKEY="B"> <u>B</u>ack </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID="btnNext" style="display:none" class="buttons" TABINDEX=7 ACCESSKEY="N"> <u>N</u>ext </BUTTON>
+   <BUTTON ID="btnFinish" style="display:none" class="buttons" TABINDEX=7 ACCESSKEY="F"> <u>F</u>inish </BUTTON>
+  </td>
+    </tr>
+</table>
+
+<td ID=rightmargincell width=7%>
+</td></tr>
+</table>
+
+
+</body>
+</html>
+

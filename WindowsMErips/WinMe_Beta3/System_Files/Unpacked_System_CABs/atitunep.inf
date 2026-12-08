@@ -1,0 +1,42 @@
+[Version]
+signature="$CHICAGO$"
+Class=MEDIA
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider=%Msft%
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+DriverVer=03/29/2000
+[DestinationDirs]
+ATITUNEP.CopyDrivers=10,system32\drivers  
+[Manufacturer]
+%MS%=MS
+[MS]
+%ATITUNEP.DeviceDesc%=ATITUNEP.Device,DISPLAY\ATITUNEP
+[ATITUNEP.Device]
+Include  =  ks.inf, kscaptur.inf
+Needs    =  KS.Registration,KSCAPTUR.Registration
+AddReg   =  atitunep.addreg
+CopyFiles=  ATITUNEP.CopyDrivers
+KnownFiles= ATITUNEP.KnownFiles
+DriverVer=03/29/2000
+[ATITUNEP.CopyDrivers]
+atitunep.sys,,,32
+[ATITUNEP.KnownFiles]
+atitunep.sys=safe
+ativtuxx.sys = Keep
+[ATITUNEP.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,atitunep.sys
+HKR,,PageOutWhenUnopened,3,01
+[ATITUNEP.Device.Interfaces]
+AddInterface={a799a800-a46d-11d0-a18c-00a02401dcd4},"GLOBAL",TvTuner,
+[TvTuner]
+AddReg=TvTuner.AddReg
+[TvTuner.AddReg]
+HKR,,CLSID,,{266EEE40-6C63-11cf-8A03-00AA006ECB65}
+HKR,,FriendlyName,,%ATITUNEP.TUNER%
+[Strings]
+Msft="ATI"
+MS="ATI"
+captureClassName="Sound, video and game controllers"
+ATITUNEP.DeviceDesc="ATITuneP, WDM TVTuner"
+ATITUNEP.Tuner="ATI TVTuner"

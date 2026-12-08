@@ -1,0 +1,103 @@
+----------------------------------------------
+     Microsoft Windows Millennium Edition
+       README for Microsoft Backup
+		June 2000            
+----------------------------------------------
+
+(c) Copyright Microsoft Corporation, 2000
+
+This document provides complementary or late-breaking 
+information to supplement the Microsoft Windows 
+Millennium Edition documentation.
+
+------------------------
+How to Use This Document
+------------------------
+
+To view Readme.txt on-screen in Notepad, maximize 
+the Notepad window.
+
+To print Readme.txt, open it in Notepad or another 
+word processor, and then on the File menu, click Print.
+
+--------
+CONTENTS
+--------
+
+INSTALLATION AND SETUP OF MICROSOFT BACKUP
+
+IDENTIFYING THE VERSION OF MICROSOFT BACKUP 
+
+REMOVING MICROSOFT BACKUP
+
+---------------------------------------
+
+INSTALLION AND SETUP OF MICROSOFT BACKUP 
+========================================
+
+In previous editions of Microsoft Windows, Backup was
+available as an optional component located in System
+Tools. Microsoft Backup is now available as an iexpress
+package (named msbexp.exe, installed from the Add-on
+folder on the Windows Millennium CD-ROM. Backup requires
+at least 5.1 megabytes of free disk space on the hard
+drive for installation.
+
+To install Microsoft Backup on your system, browse to 
+the Add-ons\Msbackup folder in the Windows Millennium Edition
+CD-ROM. Locate the Backup Iexpress installation package
+(msbexp.exe). Double click on msbexp.exe. The package
+will open and provide instructions for completing
+the installation.
+
+The start menu icon for launching Backup will be located
+in the System Tools folder on the Start Menu. Click the
+Start button and choose Programs, Accessories, then
+System Tools. Click on the Backup icon to launch backup. 
+
+The first time you launch the backup applet, Backup will
+attempt to locate any backup devices that may be attached
+to your machine. If Backup does not detect a device, you 
+will see the following message:
+
+	No backup devices were found on your computer.
+	If you have a backup device installed choose
+	"Yes" to run the 'Add New Hardware Wizard'.
+	If not choose "No".
+
+If you have a backup device and have not installed it,
+you should do so now. Refer to the backup device 
+manufacturer's instruction for detailed installation
+procedures.
+
+IDENTIFYING THE VERSION OF MICROSOFT BACKUP 
+===========================================
+
+If you installed Windows Millennium Edition over a previous
+version of Windows and you had backup installed, backup 
+will not be upgraded. The version on your Millennium Edition
+machine will the version that you previously had installed.
+
+If you have backup installed and are unsure whether you 
+previously installed this package, you can verify the
+installation in control panel.
+
+1) Open Control Panel (Start Menu, Settings).
+2) In control panel open Add/Remove Programs.
+3) Check for "Microsoft Backup" the first tab of 
+   Add/Remove Programs (Install/Uninstall tab)
+
+If you see "Microsoft Backup" listed on this tab, then this
+package has been installed on the machine.
+
+REMOVING MICROSOFT BACKUP
+=========================
+
+Follow these steps to remove Microsoft Backup from your
+system:
+
+1) Open Control Panel (Start Menu, Settings).
+2) In control panel open Add/Remove Programs.
+3) Highlight the entry for "Microsoft Backup" on the
+   Install/Uninstall tab. Press the Add/Remove... 
+   button to begin the uninstall.

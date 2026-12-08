@@ -1,0 +1,47 @@
+[version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+signature="$CHICAGO$"
+Class=Net
+provider=%V_MS%
+DriverVer=06/08/2000
+[Manufacturer]
+%V_HP%=HP
+[HP]
+%hpj3242a.DeviceDesc%=hpj3242a.ndi, PCI\VEN_103C&DEV_104D
+[hpj3242a.ndi]
+AddReg=hpj3242a.ndi.reg,ne2000.ndi.reg,Clone.params.reg
+DriverVer=06/08/2000
+[hpj3242a.ndi.reg]
+HKR,Ndi,DeviceID,,"PCI\VEN_103C&DEV_104D"
+[ne2000.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,hpepnd.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,NDIS,LogDriverName,,"HPJ3242A"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"ne2000.ndis3"
+[ne2000.ndis3]
+CopyFiles=ne2000.ndis3.CopyFiles
+[ne2000.ndis3.CopyFiles]
+HPEPND.sys
+[NE2000.params.reg]
+[Clone.params.reg]
+HKR,Ndi\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,Ndi\params\NetworkAddress,type,,edit
+HKR,Ndi\params\NetworkAddress,LimitText,,18
+HKR,Ndi\params\NetworkAddress,UpperCase,, 1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,Ndi\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+[DestinationDirs]
+DefaultDestDir              =11 
+ne2000.ndis3.CopyFiles      =11
+[strings]
+V_MS="Microsoft"
+V_HP="Hewlett Packard"
+hpj3242a.DeviceDesc="HP J3242A EL-10 PCI Adapter"

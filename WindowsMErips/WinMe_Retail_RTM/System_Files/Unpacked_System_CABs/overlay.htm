@@ -1,0 +1,32 @@
+<HTML>
+<HEAD>
+<!-- (c) 1998 Microsoft. All rights reserved. -->
+<STYLE>
+body 		{ font-family:arial; font-weight:bold; font-size:26 px; color:white; margin:0 } 
+</STYLE>
+<SCRIPT LANGUAGE="JScript">
+
+function Reset() {
+	icon.alt=parent.sName;
+	sIcon = "<IMG ID='icon' SRC='overlay.gif' ALT='" + parent.sName + "' WIDTH=48 HEIGHT=48 ALIGN=RIGHT HSPACE=20 STYLE='cursor:hand' onclick='GoToWeb()'>";
+	Icon_Div.innerHTML = sIcon;
+	Icon_Div.style.visibility = "visible";
+}
+
+function GoToWeb() {
+	parent.KeepVisible = 0;
+	parent.hideOverlay();
+	window.clearTimeout(parent.Overlay_TimeOut_ID);
+	window.open(parent.sUrl);
+}
+
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="magenta" TOPMARGIN=0 RIGHTMARGIN=0>
+
+<DIV ID="Icon_Div" STYLE="position:absolute; top:20; left:auto;">
+	<IMG ID="icon" SRC="overlay.gif" ALT="" WIDTH=48 HEIGHT=48 ALIGN=RIGHT HSPACE=20 STYLE="cursor:hand" onclick="GoToWeb()">
+</DIV>
+
+</BODY>
+</HTML>

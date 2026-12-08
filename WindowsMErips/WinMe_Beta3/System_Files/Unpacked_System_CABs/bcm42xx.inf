@@ -1,0 +1,84 @@
+[version]
+	Signature	= "$Chicago$"		
+	Class=Net
+	ClassGUID	= {4d36e972-e325-11ce-bfc1-08002be10318}
+	Provider	= %V_BCM%
+	Compatible	= 1
+	LayoutFile	= layout.inf, layout1.inf, layout2.inf
+DriverVer=03/29/2000
+[Manufacturer]
+	%V_BCM% = BROADCOM
+[BROADCOM]
+	%BCM42XX.DeviceDesc% = BCM42XX, PCI\VEN_FEDA&DEV_A0FA
+[BCM42XX]
+	DeviceID	= "PCI\VEN_FEDA&DEV_A0FA"
+	AddReg		= BCM42XX.bcm.reg, BCM42XX.win.reg
+	CopyFiles	= BCM42XX.sys.files
+DriverVer=03/29/2000
+[BCM42XX.bcm.reg]
+	HKR,	Ndi,	DeviceID,		,	"PCI\VEN_14E4&DEV_1072"
+[BCM42XX.win.reg]
+	HKR,	Ndi,	NdiInstaller,		,	"bcm42ndi.dll,NdiProc"
+	HKR,	,		EnumPropPages,		0,	"netdi.dll,EnumPropPages"
+	HKR,	NDIS,	MajorNdisVersion,	1,	03
+	HKR,	NDIS,	MinorNdisVersion,	1,	0A
+	HKR,	NDIS,	LogDriverName,		,	"BCM42XX"
+	HKR,	NDIS,	MajorDriverVersion,	1,	1
+	HKR,	NDIS,	MinorDriverVersion,	1,	0
+	HKR,	Ndi\Install,	,		,	"BCM42XX.install"
+	HKR,	Ndi\Interfaces,	DefUpper,	0,	"ndis3"
+	HKR,	Ndi\Interfaces,	DefLower,	0,	"ethernet"
+	HKR,	Ndi\Interfaces,	UpperRange,	0,	"ndis3"
+	HKR,	Ndi\Interfaces,	LowerRange,	0,	"ethernet"
+	HKR,	Ndi,	HelpText,		,	%BCM42XX_HELP%
+[BCM42XX.install]
+	AddReg		= BCM42XX.addreg
+[BCM42XX.addreg]
+	HKR,	,	DevLoader,		0,	"*ndis"
+	HKR,	,	DeviceVxDs,		0,	"BCM42XX3.SYS"
+[BCM42XX.sys.files]
+	BCM42XX5.SYS,,,2
+[BCM42XX.NT]
+	Characteristics	= 0x4			
+	BusType		= 5			
+	AddReg		= BCM42XX.reg
+	CopyFiles	= BCM42XX.files.NT
+DriverVer=03/29/2000
+[BCM42XX.NT.CoInstallers]
+	AddReg=BCM42XX.NT.CoInstallers_AddReg
+[BCM42XX.NT.CoInstallers_AddReg]
+	HKR,,CoInstallers32,0x00010000,"bcm42coi.dll,EpiCoInstall"
+[BCM42XX.NT.Services]
+	AddService = BCM42XX, 2, BCM42XX.Service, common.EventLog
+[BCM42XX.reg]
+	HKR,	Ndi,	Service,		0,	"BCM42XX"
+	HKR,	,	InstanceNumber,		0,	"1"
+	HKR,	Ndi\Interfaces,	UpperRange,	,	"ndis5"
+	HKR,	Ndi\Interfaces,	LowerRange,	,	"ethernet"
+	HKR,	Ndi,	HelpText,		,	%BCM42XX_HELP%
+[BCM42XX.Service]
+	DisplayName	= %BCM42XX.Service.DispName%
+	ServiceType	= 1			
+	StartType	= 2			
+	ErrorControl	= 1			
+	ServiceBinary	= %12%\bcm42xx5.sys
+	LoadOrderGroup	= NDIS
+[common.EventLog]
+	AddReg = common.AddEventLog.reg
+[common.AddEventLog.reg]
+	HKR,	,	EventMessageFile,	0x00020000,	"%%SystemRoot%%\System32\netevent.dll"
+	HKR,	,	TypesSupported,		0x00010001,	7
+[TextModeFlags.reg]
+	HKR,	,	TextModeFlags,		0x00010001,	0x0001
+[BCM42XX.files.NT]
+	BCM42XX5.SYS
+[DestinationDirs]
+	BCM42XX.sys.files=10,system
+	BCM42XX.files.NT = 10,system32\drivers
+	BCM42XX.sys.files.NT=10,system32
+[strings]
+	V_BCM = "Broadcom"
+	BCM42XX.DeviceDesc = "Broadcom iLine10(tm) Network Adapter"
+	BCM42XX_HELP = "The Broadcom iLine10(tm) Network Adapter provides local area networking over existing phone wiring."
+	BCM42XX.Service.DispName = "Broadcom iLine10(tm) Network Adapter Driver"
+	BCM42XX.DiskName = "Broadcom iLine10(tm) Network Adapter Install Disk"

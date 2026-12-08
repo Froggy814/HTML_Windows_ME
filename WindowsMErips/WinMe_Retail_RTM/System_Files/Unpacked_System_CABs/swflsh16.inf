@@ -1,0 +1,73 @@
+[Version]
+Signature="$Chicago$"
+SetupClass  = BASE      
+LayoutFile  = layout.inf, layout1.inf, layout2.inf      
+[BaseWinOptions]
+SwFlash.Base
+[SwFlash.Base]
+AddReg    = Register_SwFlash.AddReg
+DelReg    = Register_SwFlash.DelReg
+CopyFiles = Register_SwFlash.CopyInf
+[Register_SwFlash.CopyInf]
+swflsh16.inf
+[Register_SwFlash.AddReg]
+HKLM,%KEY_OPTIONAL%,%OCsection%,,%OCsection%
+HKLM,%KEY_OPTIONAL%\%OCsection%,INF,,"SWFlsh16.inf"
+HKLM,%KEY_OPTIONAL%\%OCsection%,Section,,%OCsection%
+HKLM,%KEY_OPTIONAL%\%OCsection%,Installed,,"0"
+[Register_SwFlash.DelReg]
+HKLM,%KEY_UNINSTALL%\Shockwave\Flash
+[Optional Components]
+SwFlash
+[SwFlash]
+OptionDesc  = %SWFLASH_DESC%
+Tip         = %SWFLASH_TIP%
+Parent      = MultiM   
+CopyFiles   = SWFiles
+AddReg      = SW.AddReg, RegisterOCXSection.addreg, SwFlash.OCinstalled.addreg
+InstallType = 15
+IconIndex   = 35            
+Uninstall   = SwFlash.Uninstall
+[SwFlash.OCinstalled.addreg]
+HKLM,%KEY_OPTIONAL%\%OCsection%,Installed,,"1"
+[SwFlash.OCuninstalled.addreg]
+HKLM,%KEY_OPTIONAL%\%OCsection%,Installed,,"0"
+[RegisterOCXSection.addreg]
+HKLM,%KEY_RUNONCE%,"Register_SwFlash_OCX",,"%11%\regsvr32.exe /s %11%\macromed\Flash\swflash.OCX"
+[SwFlash.Uninstall]
+Delreg   = SW.DelReg
+AddReg   = UnRegisterOCXSection.addreg, SwFlash.OCuninstalled.addreg
+[UnRegisterOCXSection.addreg]
+HKLM,%KEY_RUNONCE%,"UnRegister_SwFlash_OCX",,"%11%\regsvr32.exe /s /u %11%\macromed\flash\swflash.OCX"
+[strings]
+KEY_OPTIONAL   = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_RUNONCE    = "SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce"
+KEY_UNINSTALL  = "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"
+OCsection      = "SwFlash"
+SWFLASH_DESC     = "Macromedia Shockwave Flash"
+SWFLASH_TIP      = "Macromedia Shockwave plays Flash files."
+productname="Shockwave Flash"
+GUID = "{D27CDB6E-AE6D-11cf-96B8-444553540000}"
+DefaultName = "Macromedia Shockwave Flash"
+ComponentID = "Flash"
+VersionNumber = "4,0,28,0"
+LocaleID = "EN"
+[SW.AddReg]
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\%GUID%",,,"%DefaultName%"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\%GUID%","ComponentID",,"%ComponentID%"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\%GUID%","IsInstalled",1,01,00,00,00
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\%GUID%","Version",,"%VersionNumber%"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\%GUID%","Locale",,"%LocaleID%"
+HKLM, "Software\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\SwFlash","Installed",,1
+[SW.DelReg]
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\%GUID%",,,"%DefaultName%"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\%GUID%","ComponentID",,"%ComponentID%"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\%GUID%","IsInstalled",1,01,00,00,00
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\%GUID%","Version",,"%VersionNumber%"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\%GUID%","Locale",,"%LocaleID%"
+HKLM, "Software\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents\SwDir","Installed",,0
+[SWFiles]
+swflash.ocx,,,33
+[DestinationDirs]
+SWFiles=11, Macromed\Flash
+Register_SwFlash.CopyInf = 17   

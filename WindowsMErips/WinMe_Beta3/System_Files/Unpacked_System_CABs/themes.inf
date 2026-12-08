@@ -1,0 +1,1041 @@
+[Version]
+Signature="$CHICAGO$"
+SetupClass=BASE
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+[BaseWinOptions]
+Register_Themes
+[DefaultInstall]
+CopyFiles = Register.Themes.copy.inf
+AddReg    = Register.Themes.reg
+[Register_Themes]
+CopyFiles = Register.Themes.copy.inf
+AddReg    = Register.Themes.reg
+[DestinationDirs]
+Register.Themes.copy.inf    = 17  
+Themes.Base.copy.sys        = 11  
+Themes.Base.copy.fonts      = 20  
+Themes.Base.copy.help       = 18  
+Themes.Base.copy.MsAppsGrph = 25,%OEM_MSAPPSL%\%OEM_GRPHFLTL%
+Themes.Base.copy.Plus       = 24,%OEM_PROGRAMF%\%OEM_PLUSL%
+Theme_Windows.copy.sys      = 11  
+Theme_Windows.del.sys       = 11  
+Theme_Windows.copy.themes   = 24,%OEM_PROGRAMF%\%OEM_PLUSL%\%OEM_THEMESL%
+Theme_Windows.del.themes    = 24,%OEM_PROGRAMF%\%OEM_PLUSL%\%OEM_THEMESL%
+Theme_MoreWin.copy.sys      = 11  
+Theme_MoreWin.del.sys       = 11  
+Theme_MoreWin.copy.themes   = 24,%OEM_PROGRAMF%\%OEM_PLUSL%\%OEM_THEMESL%
+Theme_MoreWin.del.themes    = 24,%OEM_PROGRAMF%\%OEM_PLUSL%\%OEM_THEMESL%
+Theme_Computer.copy.sys     = 11  
+Theme_Computer.del.sys      = 11  
+Theme_Computer.copy.themes  = 24,%OEM_PROGRAMF%\%OEM_PLUSL%\%OEM_THEMESL%
+Theme_Computer.del.themes   = 24,%OEM_PROGRAMF%\%OEM_PLUSL%\%OEM_THEMESL%
+Theme_Science.copy.sys      = 11  
+Theme_Science.del.sys       = 11  
+Theme_Science.copy.themes   = 24,%OEM_PROGRAMF%\%OEM_PLUSL%\%OEM_THEMESL%
+Theme_Science.del.themes    = 24,%OEM_PROGRAMF%\%OEM_PLUSL%\%OEM_THEMESL%
+Theme_Space.copy.sys        = 11  
+Theme_Space.del.sys         = 11  
+Theme_Space.copy.themes     = 24,%OEM_PROGRAMF%\%OEM_PLUSL%\%OEM_THEMESL%
+Theme_Space.del.themes      = 24,%OEM_PROGRAMF%\%OEM_PLUSL%\%OEM_THEMESL%
+[Register.Themes.copy.inf]
+themes.inf
+[Register.Themes.reg]
+HKLM,%KEY_OPTIONAL%,"ThemesTop",,"ThemesTop"
+HKLM,%KEY_OPTIONAL%\ThemesTop,INF,,"themes.inf"
+HKLM,%KEY_OPTIONAL%\ThemesTop,Section,,"ThemesTop"
+HKLM,%KEY_OPTIONAL%\ThemesTop,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"ThemesEngine",,"ThemesEngine"
+HKLM,%KEY_OPTIONAL%\ThemesEngine,INF,,"themes.inf"
+HKLM,%KEY_OPTIONAL%\ThemesEngine,Section,,"ThemesEngine"
+HKLM,%KEY_OPTIONAL%\ThemesEngine,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"Theme_MoreWin",,"Theme_MoreWin"
+HKLM,%KEY_OPTIONAL%\Theme_MoreWin,INF,,"themes.inf"
+HKLM,%KEY_OPTIONAL%\Theme_MoreWin,Section,,"Theme_MoreWin"
+HKLM,%KEY_OPTIONAL%\Theme_MoreWin,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"Theme_Computer",,"Theme_Computer"
+HKLM,%KEY_OPTIONAL%\Theme_Computer,INF,,"themes.inf"
+HKLM,%KEY_OPTIONAL%\Theme_Computer,Section,,"Theme_Computer"
+HKLM,%KEY_OPTIONAL%\Theme_Computer,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"Theme_Science",,"Theme_Science"
+HKLM,%KEY_OPTIONAL%\Theme_Science,INF,,"themes.inf"
+HKLM,%KEY_OPTIONAL%\Theme_Science,Section,,"Theme_Science"
+HKLM,%KEY_OPTIONAL%\Theme_Science,Installed,,"0"
+HKLM,%KEY_OPTIONAL%,"Theme_Space",,"Theme_Space"
+HKLM,%KEY_OPTIONAL%\Theme_Space,INF,,"themes.inf"
+HKLM,%KEY_OPTIONAL%\Theme_Space,Section,,"Theme_Space"
+HKLM,%KEY_OPTIONAL%\Theme_Space,Installed,,"0"
+[Optional Components]
+ThemesTop
+ThemesEngine
+Theme_MoreWin
+Theme_Computer
+Theme_Science
+Theme_Space
+[ThemesTop]
+OptionDesc  = %ThemesTop_DESC%
+Tip         = %ThemesTop_TIP%
+IconIndex   = 77
+[ThemesEngine]
+OptionDesc  = %ThemesEngine_DESC%
+Tip         = %ThemesEngine_TIP%
+Parent      = ThemesTop
+CopyFiles   = Themes.Base.copy.sys, Themes.Base.copy.fonts, Themes.Base.copy.MsAppsGrph, Themes.Base.copy.help, Themes.Base.copy.Plus
+AddReg      = ThemesEngine.install.reg, Themes.Base.reg, Themes.Base.reg.fonts
+InstallType = 0       
+IconIndex   = 77
+Uninstall   = ThemesEngine_uninstall
+ValidateProc= SETUPX.DLL, P_THEMESOC
+[ThemesEngine.install.reg]
+HKLM,%KEY_OPTIONAL%\ThemesEngine,Installed,,"1"
+[ThemesEngine.uninstall.reg]
+HKLM,%KEY_OPTIONAL%\ThemesEngine,Installed,,"0"
+[Themes.Base.copy.sys]
+DSKAPI16.DLL,,,33
+DSKAPI32.DLL,,,33
+THEMES.CPL,,,33
+WILDLB32.DLL,,,33
+WL32DLL.DLL,,,33
+[Themes.Base.copy.fonts]
+NWGTHC.TTF
+NWGTHCB.TTF
+NWGTHCI.TTF
+LHANDW.TTF
+LSANSI.TTF
+LSANSUNI.TTF
+BKANT.TTF
+ANTQUAB.TTF
+ANTQUABI.TTF
+ANTQUAI.TTF
+GOTHIC.TTF
+GOTHICB.TTF
+GOTHICBI.TTF
+GOTHICI.TTF
+OCRAEXT.TTF
+CALIST.TTF
+ABALC.TTF
+COPRGTB.TTF
+COPRGTL.TTF
+MATISSE_.TTF
+TEMPSITC.TTF
+WESTM.TTF
+[Themes.Base.copy.MsAppsGrph]
+JPEGIM32.FLT
+MSJPEG32.DLL
+[Themes.Base.copy.help]
+[Themes.Base.copy.Plus]
+PLUS!.DLL,,,33
+THEMES.EXE,,,33
+[Themes.Base.reg]
+HKLM,SOFTWARE\Classes\.theme,,0,"ThemeFile"
+HKLM,SOFTWARE\Classes\ThemeFile,,0,"%DESC_THEME%"
+HKLM,SOFTWARE\Classes\ThemeFile\Shell\"%APPLY_SETTINGS%"\command,,0,"%24%\"%OEM_PROGRAMFL%"\%OEM_PLUSL%\THEMES.EXE /s %%1"
+HKLM,SOFTWARE\Classes\ThemeFile\Shell\Open\Command,,0,"%24%\"%OEM_PROGRAMFL%"\%OEM_PLUSL%\THEMES.EXE %%1"
+HKLM,SOFTWARE\Classes\ThemeFile\DefaultIcon,,0,"%24%\"%OEM_PROGRAMFL%"\%OEM_PLUSL%\THEMES.EXE,0"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\"App Paths"\THEMES.EXE,,0,"%24%\"%OEM_PROGRAMFL%"\%OEM_PLUSL%\THEMES.EXE"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\"App Paths"\THEMES.EXE,Path,0,"%24%\"%OEM_PROGRAMFL%"\%OEM_PLUSL%\%OEM_THEMESL%
+HKLM,SOFTWARE\Microsoft\"Shared Tools"\"Graphics Filters"\Import\JPEG,Name,0,"JPEG Filter"
+HKLM,SOFTWARE\Microsoft\"Shared Tools"\"Graphics Filters"\Import\JPEG,Path,0,"%25%\%OEM_MSAPPSL%\%OEM_GRPHFLTL%\JPEGIM32.FLT"
+HKLM,SOFTWARE\Microsoft\"Shared Tools"\"Graphics Filters"\Import\JPEG,Extensions,0,"jpg"
+HKLM,%REG_RENAME%\WINDOWS,,0,"%25%"
+HKLM,%REG_RENAME%\WINDOWS,%OEM_MSAPPS%,0,"%OEM_MSAPPSL%"
+HKLM,%REG_RENAME%\MSAPPS,,0,"%25%\%OEM_MSAPPS%"
+HKLM,%REG_RENAME%\MSAPPS,%OEM_GRPHFLT%,0,"%OEM_GRPHFLTL%"
+HKLM,%REG_RENAME%\PROGRAF,,0,"%24%\%OEM_PROGRAMF%"
+HKLM,%REG_RENAME%\PROGRAF,%OEM_PLUS%,0,"%OEM_PLUSL%"
+HKLM,%REG_RENAME%\PLUS,,0,"%24%\%OEM_PROGRAMF%\%OEM_PLUS%"
+HKLM,%REG_RENAME%\PLUS,%OEM_THEMES%,0,"%OEM_THEMESL%"
+[Themes.Base.delreg]
+HKLM,SOFTWARE\Classes\.theme
+HKLM,SOFTWARE\Classes\ThemeFile
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\"App Paths"\THEMES.EXE
+[Themes.Base.reg.fonts]
+HKLM,%REG_FONTS%,"%TTFDESC_WI1%",0,"NWGTHC.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_WI2%",0,"NWGTHCB.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_WI3%",0,"NWGTHCI.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_SX1%",0,"LHANDW.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_SX2%",0,"LSANSI.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_SC1%",0,"LSANSUNI.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_DV1%",0,"BKANT.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_DV2%",0,"ANTQUAB.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_DV3%",0,"ANTQUABI.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_DV4%",0,"ANTQUAI.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_MO1%",0,"GOTHIC.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_MO2%",0,"GOTHICB.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_MO3%",0,"GOTHICBI.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_MO4%",0,"GOTHICI.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_SP1%",0,"OCRAEXT.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_MY1%",0,"CALIST.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_PC1%",0,"ABALC.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_NA1%",0,"COPRGTB.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_NA2%",0,"COPRGTL.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_MAT%",0,"MATISSE_.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_TMP%",0,"TEMPSITC.TTF"
+HKLM,%REG_FONTS%,"%TTFDESC_WST%",0,"WESTM.TTF"
+[ThemesEngine_uninstall]
+AddReg      = ThemesEngine.uninstall.reg
+DelFiles    = Themes.Base.copy.sys, Themes.Base.copy.help, Themes.Base.copy.Plus
+DelReg      = Themes.Base.delreg
+[Theme_MoreWin]
+OptionDesc      = %Theme_MoreWin_DESC%
+Tip             = %Theme_MoreWin_TIP%
+Parent          = ThemesTop
+DelFiles        = Theme_MoreWin.copy.sys, Theme_MoreWin.copy.themes, Theme_MoreWin.del.sys, Theme_MoreWin.del.themes
+CopyFiles       = Theme_MoreWin.copy.sys, Theme_MoreWin.copy.themes
+AddReg          = Theme_MoreWin.install.reg, Theme_MoreWin.ren.reg
+InstallType     = 0       
+IconIndex       = 83
+Uninstall       = Theme_MoreWin_uninstall
+Needs           = ThemesEngine,Theme_Windows
+ValidateProc    = SETUPX.DLL, P_THEMESOC
+PerUserInstall  = Themes_MoreWindows_pui
+[Theme_MoreWin.install.reg]
+HKLM,%KEY_OPTIONAL%\Theme_MoreWin,Installed,,"1"
+[Theme_MoreWin.uninstall.reg]
+HKLM,%KEY_OPTIONAL%\Theme_MoreWin,Installed,,"0"
+[Theme_MoreWin.copy.sys]
+WINDOWS.SCR
+[Theme_MoreWin.copy.themes]
+WINDOW~1.THE
+MOREWI~1.JPG
+MOREWI~1.PAL
+MOREWI~1.ICO
+MOREWI~2.ICO
+MOREWI~3.ICO
+MOREWI~4.ICO
+MOREWI~1.ANI
+MOREWI~2.ANI
+MOREWI~1.CUR
+MOREWI~2.CUR
+MOREWI~3.CUR
+MOREWI~4.CUR
+MOREWI~5.CUR
+MOREWI~6.CUR
+MOREWI~7.CUR
+MOREWI~8.CUR
+MOREWI~9.CUR
+MOREW~10.CUR
+MOREW~11.CUR
+MOREW~12.CUR
+MOREWI~1.WAV
+MOREWI~2.WAV
+MOREWI~3.WAV
+MOREWI~4.WAV
+MOREWI~5.WAV
+MOREWI~6.WAV
+MOREWI~7.WAV
+MOREWI~8.WAV
+MOREWI~9.WAV
+MOREW~10.WAV
+MOREW~11.WAV
+MOREW~12.WAV
+MOREW~13.WAV
+MOREW~14.WAV
+MOREW~15.WAV
+[Theme_MoreWin.del.sys]
+[Theme_MoreWin.del.themes]
+WINDOW~1.THE
+MOREWI~1.THE
+MOREWI~2.THE
+MOREWI~2.JPG
+MOREWI~2.PAL
+MOREWI~5.ICO
+MOREWI~3.ANI
+MOREW~13.CUR
+[Theme_MoreWin.ren.reg]
+HKLM,%REG_RENTHM%,,0,"%24%\"%OEM_PROGRAMF%"\%OEM_PLUS%\%OEM_THEMES%"
+HKLM,%REG_RENTHM%,WINDOW~1.THE,0,"%LFN_WIN98HC_THM%"
+HKLM,%REG_RENTHM%,MOREWI~1.JPG,0,"%LFN_WH_WALL_JPG%"
+HKLM,%REG_RENTHM%,MOREWI~1.PAL,0,"%LFN_WH_WALL_PAL%"
+HKLM,%REG_RENTHM%,MOREWI~1.ICO,0,"%LFN_WH_COMP_ICO%"
+HKLM,%REG_RENTHM%,MOREWI~2.ICO,0,"%LFN_WH_NET_ICO%"
+HKLM,%REG_RENTHM%,MOREWI~3.ICO,0,"%LFN_WH_RECYE_ICO%"
+HKLM,%REG_RENTHM%,MOREWI~4.ICO,0,"%LFN_WH_RECYF_ICO%"
+HKLM,%REG_RENTHM%,MOREWI~1.ANI,0,"%LFN_WH_BUSY_ANI%"
+HKLM,%REG_RENTHM%,MOREWI~2.ANI,0,"%LFN_WH_WAIT_ANI%"
+HKLM,%REG_RENTHM%,MOREWI~1.CUR,0,"%LFN_WH_ARROW_CUR%"
+HKLM,%REG_RENTHM%,MOREWI~2.CUR,0,"%LFN_WH_BEAM_CUR%"
+HKLM,%REG_RENTHM%,MOREWI~3.CUR,0,"%LFN_WH_CROSS_CUR%"
+HKLM,%REG_RENTHM%,MOREWI~4.CUR,0,"%LFN_WH_HELP_CUR%"
+HKLM,%REG_RENTHM%,MOREWI~5.CUR,0,"%LFN_WH_MOVE_CUR%"
+HKLM,%REG_RENTHM%,MOREWI~6.CUR,0,"%LFN_WH_NESW_CUR%"
+HKLM,%REG_RENTHM%,MOREWI~7.CUR,0,"%LFN_WH_NO_CUR%"
+HKLM,%REG_RENTHM%,MOREWI~8.CUR,0,"%LFN_WH_NS_CUR%"
+HKLM,%REG_RENTHM%,MOREWI~9.CUR,0,"%LFN_WH_NWSE_CUR%"
+HKLM,%REG_RENTHM%,MOREW~10.CUR,0,"%LFN_WH_PEN_CUR%"
+HKLM,%REG_RENTHM%,MOREW~11.CUR,0,"%LFN_WH_UP_CUR%"
+HKLM,%REG_RENTHM%,MOREW~12.CUR,0,"%LFN_WH_WE_CUR%"
+HKLM,%REG_RENTHM%,MOREWI~1.WAV,0,"%LFN_WI_ASTRX_WAV%"
+HKLM,%REG_RENTHM%,MOREWI~2.WAV,0,"%LFN_WI_BEEP_WAV%"
+HKLM,%REG_RENTHM%,MOREWI~3.WAV,0,"%LFN_WI_DEFAU_WAV%"
+HKLM,%REG_RENTHM%,MOREWI~4.WAV,0,"%LFN_WI_EMPTY_WAV%"
+HKLM,%REG_RENTHM%,MOREWI~5.WAV,0,"%LFN_WI_ERROR_WAV%"
+HKLM,%REG_RENTHM%,MOREWI~6.WAV,0,"%LFN_WI_EXCLA_WAV%"
+HKLM,%REG_RENTHM%,MOREWI~7.WAV,0,"%LFN_WI_EXIT_WAV%"
+HKLM,%REG_RENTHM%,MOREWI~8.WAV,0,"%LFN_WI_MAX_WAV%"
+HKLM,%REG_RENTHM%,MOREWI~9.WAV,0,"%LFN_WI_MENU_WAV%"
+HKLM,%REG_RENTHM%,MOREW~10.WAV,0,"%LFN_WI_MENUC_WAV%"
+HKLM,%REG_RENTHM%,MOREW~11.WAV,0,"%LFN_WI_MIN_WAV%"
+HKLM,%REG_RENTHM%,MOREW~12.WAV,0,"%LFN_WI_QUEST_WAV%"
+HKLM,%REG_RENTHM%,MOREW~13.WAV,0,"%LFN_WI_RESTD_WAV%"
+HKLM,%REG_RENTHM%,MOREW~14.WAV,0,"%LFN_WI_RESTU_WAV%"
+HKLM,%REG_RENTHM%,MOREW~15.WAV,0,"%LFN_WI_STOP_WAV%"
+[Theme_MoreWin.del.reg]
+HKLM,%REG_DELTHM%,,0,"%24%\"%OEM_PROGRAMF%"\%OEM_PLUS%\%OEM_THEMES%"
+HKLM,%REG_DELTHM%,WINDOW~1.THE,0,"%LFN_WIN98HC_THM%"
+HKLM,%REG_DELTHM%,MOREWI~1.JPG,0,"%LFN_WH_WALL_JPG%"
+HKLM,%REG_DELTHM%,MOREWI~1.PAL,0,"%LFN_WH_WALL_PAL%"
+HKLM,%REG_DELTHM%,MOREWI~1.ICO,0,"%LFN_WH_COMP_ICO%"
+HKLM,%REG_DELTHM%,MOREWI~2.ICO,0,"%LFN_WH_NET_ICO%"
+HKLM,%REG_DELTHM%,MOREWI~3.ICO,0,"%LFN_WH_RECYE_ICO%"
+HKLM,%REG_DELTHM%,MOREWI~4.ICO,0,"%LFN_WH_RECYF_ICO%"
+HKLM,%REG_DELTHM%,MOREWI~1.ANI,0,"%LFN_WH_BUSY_ANI%"
+HKLM,%REG_DELTHM%,MOREWI~2.ANI,0,"%LFN_WH_WAIT_ANI%"
+HKLM,%REG_DELTHM%,MOREWI~1.CUR,0,"%LFN_WH_ARROW_CUR%"
+HKLM,%REG_DELTHM%,MOREWI~2.CUR,0,"%LFN_WH_BEAM_CUR%"
+HKLM,%REG_DELTHM%,MOREWI~3.CUR,0,"%LFN_WH_CROSS_CUR%"
+HKLM,%REG_DELTHM%,MOREWI~4.CUR,0,"%LFN_WH_HELP_CUR%"
+HKLM,%REG_DELTHM%,MOREWI~5.CUR,0,"%LFN_WH_MOVE_CUR%"
+HKLM,%REG_DELTHM%,MOREWI~6.CUR,0,"%LFN_WH_NESW_CUR%"
+HKLM,%REG_DELTHM%,MOREWI~7.CUR,0,"%LFN_WH_NO_CUR%"
+HKLM,%REG_DELTHM%,MOREWI~8.CUR,0,"%LFN_WH_NS_CUR%"
+HKLM,%REG_DELTHM%,MOREWI~9.CUR,0,"%LFN_WH_NWSE_CUR%"
+HKLM,%REG_DELTHM%,MOREW~10.CUR,0,"%LFN_WH_PEN_CUR%"
+HKLM,%REG_DELTHM%,MOREW~11.CUR,0,"%LFN_WH_UP_CUR%"
+HKLM,%REG_DELTHM%,MOREW~12.CUR,0,"%LFN_WH_WE_CUR%"
+HKLM,%REG_DELTHM%,MOREWI~1.WAV,0,"%LFN_WI_ASTRX_WAV%"
+HKLM,%REG_DELTHM%,MOREWI~2.WAV,0,"%LFN_WI_BEEP_WAV%"
+HKLM,%REG_DELTHM%,MOREWI~3.WAV,0,"%LFN_WI_DEFAU_WAV%"
+HKLM,%REG_DELTHM%,MOREWI~4.WAV,0,"%LFN_WI_EMPTY_WAV%"
+HKLM,%REG_DELTHM%,MOREWI~5.WAV,0,"%LFN_WI_ERROR_WAV%"
+HKLM,%REG_DELTHM%,MOREWI~6.WAV,0,"%LFN_WI_EXCLA_WAV%"
+HKLM,%REG_DELTHM%,MOREWI~7.WAV,0,"%LFN_WI_EXIT_WAV%"
+HKLM,%REG_DELTHM%,MOREWI~8.WAV,0,"%LFN_WI_MAX_WAV%"
+HKLM,%REG_DELTHM%,MOREWI~9.WAV,0,"%LFN_WI_MENU_WAV%"
+HKLM,%REG_DELTHM%,MOREW~10.WAV,0,"%LFN_WI_MENUC_WAV%"
+HKLM,%REG_DELTHM%,MOREW~11.WAV,0,"%LFN_WI_MIN_WAV%"
+HKLM,%REG_DELTHM%,MOREW~12.WAV,0,"%LFN_WI_QUEST_WAV%"
+HKLM,%REG_DELTHM%,MOREW~13.WAV,0,"%LFN_WI_RESTD_WAV%"
+HKLM,%REG_DELTHM%,MOREW~14.WAV,0,"%LFN_WI_RESTU_WAV%"
+HKLM,%REG_DELTHM%,MOREW~15.WAV,0,"%LFN_WI_STOP_WAV%"
+[Themes_MoreWindows_PerUser]
+AddReg = Themes.Win95.AddReg.Wav.HKCU
+[Themes_MoreWindows_pui]
+GUID = "Theme_MoreWindows_PerUser"
+DisplayName = %PUI_DESC_THEME_MORE_WINDOWS%
+Version = %PUI_VERSION%
+IsInstalled = 1
+StubPath = "rundll.exe %11%\setupx.dll,InstallHinfSection Themes_MoreWindows_PerUser 0 %17%\themes.inf"
+DontAsk = 2
+[Theme_MoreWin_uninstall]
+AddReg      = Theme_MoreWin.uninstall.reg, Theme_MoreWin.del.reg
+DelFiles    = Theme_MoreWin.copy.sys, Theme_MoreWin.copy.themes, Theme_MoreWin.del.sys, Theme_MoreWin.del.themes
+[Theme_Computer]
+OptionDesc  = %Theme_Computer_DESC%
+Tip         = %Theme_Computer_TIP%
+Parent      = ThemesTop
+DelFiles    = Theme_Computer.copy.sys, Theme_Computer.copy.themes, Theme_Computer.del.sys, Theme_Computer.del.themes
+CopyFiles   = Theme_Computer.copy.sys, Theme_Computer.copy.themes
+AddReg      = Theme_Computer.install.reg, Theme_Computer.ren.reg
+InstallType = 0       
+IconIndex   = 80
+Uninstall   = Theme_Computer_uninstall
+Needs       = ThemesEngine
+ValidateProc= SETUPX.DLL, P_THEMESOC
+[Theme_Computer.install.reg]
+HKLM,%KEY_OPTIONAL%\Theme_Computer,Installed,,"1"
+[Theme_Computer.uninstall.reg]
+HKLM,%KEY_OPTIONAL%\Theme_Computer,Installed,,"0"
+[Theme_Computer.copy.sys]
+INSIDE~1.SCR
+INSIDE~1.DLL
+[Theme_Computer.copy.themes]
+INSIDE~1.THE
+INSIDE~1.JPG
+INSIDE~1.PAL
+INSIDE~1.ICO
+INSIDE~2.ICO
+INSIDE~3.ICO
+INSIDE~4.ICO
+INSIDE~1.ANI
+INSIDE~2.ANI
+INSIDE~1.CUR
+INSIDE~2.CUR
+INSIDE~3.CUR
+INSIDE~4.CUR
+INSIDE~5.CUR
+INSIDE~6.CUR
+INSIDE~7.CUR
+INSIDE~8.CUR
+INSIDE~9.CUR
+INSID~10.CUR
+INSID~11.CUR
+INSID~12.CUR
+INSIDE~1.WAV
+INSIDE~2.WAV
+INSIDE~3.WAV
+INSIDE~4.WAV
+INSIDE~5.WAV
+INSIDE~6.WAV
+INSIDE~7.WAV
+INSIDE~8.WAV
+INSIDE~9.WAV
+INSID~10.WAV
+INSID~11.WAV
+INSID~12.WAV
+INSID~13.WAV
+INSID~14.WAV
+INSID~15.WAV
+INSID~16.WAV
+[Theme_Computer.del.sys]
+INSIDE~2.SCR
+INSIDE~2.DLL
+[Theme_Computer.del.themes]
+INSIDE~2.THE
+INSIDE~2.JPG
+INSIDE~2.PAL
+INSIDE~5.ICO
+INSIDE~3.ANI
+INSID~13.CUR
+INSID~17.WAV
+[Theme_Computer.ren.reg]
+HKLM,%REG_RENAME%\SYSTEM,,0,"%11%"
+HKLM,%REG_RENAME%\SYSTEM,INSIDE~1.DLL,0,"%LFN_PCINSIDE_DLL%"
+HKLM,%REG_RENAME%\SYSTEM,INSIDE~1.SCR,0,"%LFN_PCINSIDE_SCR%"
+HKLM,%REG_RENTHM%,,0,"%24%\"%OEM_PROGRAMF%"\%OEM_PLUS%\%OEM_THEMES%"
+HKLM,%REG_RENTHM%,INSIDE~1.THE,0,"%LFN_PCINSIDE_THM%"
+HKLM,%REG_RENTHM%,INSIDE~1.JPG,0,"%LFN_PC_WALL_JPG%"
+HKLM,%REG_RENTHM%,INSIDE~1.PAL,0,"%LFN_PC_WALL_PAL%"
+HKLM,%REG_RENTHM%,INSIDE~1.ICO,0,"%LFN_PC_COMP_ICO%"
+HKLM,%REG_RENTHM%,INSIDE~2.ICO,0,"%LFN_PC_NET_ICO%"
+HKLM,%REG_RENTHM%,INSIDE~3.ICO,0,"%LFN_PC_RECYE_ICO%"
+HKLM,%REG_RENTHM%,INSIDE~4.ICO,0,"%LFN_PC_RECYF_ICO%"
+HKLM,%REG_RENTHM%,INSIDE~1.ANI,0,"%LFN_PC_BUSY_ANI%"
+HKLM,%REG_RENTHM%,INSIDE~2.ANI,0,"%LFN_PC_WAIT_ANI%"
+HKLM,%REG_RENTHM%,INSIDE~1.CUR,0,"%LFN_PC_ARROW_CUR%"
+HKLM,%REG_RENTHM%,INSIDE~2.CUR,0,"%LFN_PC_BEAM_CUR%"
+HKLM,%REG_RENTHM%,INSIDE~3.CUR,0,"%LFN_PC_CROSS_CUR%"
+HKLM,%REG_RENTHM%,INSIDE~4.CUR,0,"%LFN_PC_HELP_CUR%"
+HKLM,%REG_RENTHM%,INSIDE~5.CUR,0,"%LFN_PC_MOVE_CUR%"
+HKLM,%REG_RENTHM%,INSIDE~6.CUR,0,"%LFN_PC_NESW_CUR%"
+HKLM,%REG_RENTHM%,INSIDE~7.CUR,0,"%LFN_PC_NO_CUR%"
+HKLM,%REG_RENTHM%,INSIDE~8.CUR,0,"%LFN_PC_NS_CUR%"
+HKLM,%REG_RENTHM%,INSIDE~9.CUR,0,"%LFN_PC_NWSE_CUR%"
+HKLM,%REG_RENTHM%,INSID~10.CUR,0,"%LFN_PC_PEN_CUR%"
+HKLM,%REG_RENTHM%,INSID~11.CUR,0,"%LFN_PC_UP_CUR%"
+HKLM,%REG_RENTHM%,INSID~12.CUR,0,"%LFN_PC_WE_CUR%"
+HKLM,%REG_RENTHM%,INSIDE~1.WAV,0,"%LFN_PC_ASTRX_WAV%"
+HKLM,%REG_RENTHM%,INSIDE~2.WAV,0,"%LFN_PC_BEEP_WAV%"
+HKLM,%REG_RENTHM%,INSIDE~3.WAV,0,"%LFN_PC_DEFAU_WAV%"
+HKLM,%REG_RENTHM%,INSIDE~4.WAV,0,"%LFN_PC_EMPTY_WAV%"
+HKLM,%REG_RENTHM%,INSIDE~5.WAV,0,"%LFN_PC_ERROR_WAV%"
+HKLM,%REG_RENTHM%,INSIDE~6.WAV,0,"%LFN_PC_EXCLA_WAV%"
+HKLM,%REG_RENTHM%,INSIDE~7.WAV,0,"%LFN_PC_EXIT_WAV%"
+HKLM,%REG_RENTHM%,INSIDE~8.WAV,0,"%LFN_PC_MAX_WAV%"
+HKLM,%REG_RENTHM%,INSIDE~9.WAV,0,"%LFN_PC_MENU_WAV%"
+HKLM,%REG_RENTHM%,INSID~10.WAV,0,"%LFN_PC_MENUC_WAV%"
+HKLM,%REG_RENTHM%,INSID~11.WAV,0,"%LFN_PC_MIN_WAV%"
+HKLM,%REG_RENTHM%,INSID~12.WAV,0,"%LFN_PC_QUEST_WAV%"
+HKLM,%REG_RENTHM%,INSID~13.WAV,0,"%LFN_PC_RESTD_WAV%"
+HKLM,%REG_RENTHM%,INSID~14.WAV,0,"%LFN_PC_RESTU_WAV%"
+HKLM,%REG_RENTHM%,INSID~15.WAV,0,"%LFN_PC_START_WAV%"
+HKLM,%REG_RENTHM%,INSID~16.WAV,0,"%LFN_PC_STOP_WAV%"
+[Theme_Computer.del.reg]
+HKLM,%REG_DELETE%\SYSTEM,,0,"%11%"
+HKLM,%REG_DELETE%\SYSTEM,INSIDE~1.DLL,0,"%LFN_PCINSIDE_DLL%"
+HKLM,%REG_DELETE%\SYSTEM,INSIDE~1.SCR,0,"%LFN_PCINSIDE_SCR%"
+HKLM,%REG_DELTHM%,,0,"%24%\"%OEM_PROGRAMF%"\%OEM_PLUS%\%OEM_THEMES%"
+HKLM,%REG_DELTHM%,INSIDE~1.THE,0,"%LFN_PCINSIDE_THM%"
+HKLM,%REG_DELTHM%,INSIDE~1.JPG,0,"%LFN_PC_WALL_JPG%"
+HKLM,%REG_DELTHM%,INSIDE~1.PAL,0,"%LFN_PC_WALL_PAL%"
+HKLM,%REG_DELTHM%,INSIDE~1.ICO,0,"%LFN_PC_COMP_ICO%"
+HKLM,%REG_DELTHM%,INSIDE~2.ICO,0,"%LFN_PC_NET_ICO%"
+HKLM,%REG_DELTHM%,INSIDE~3.ICO,0,"%LFN_PC_RECYE_ICO%"
+HKLM,%REG_DELTHM%,INSIDE~4.ICO,0,"%LFN_PC_RECYF_ICO%"
+HKLM,%REG_DELTHM%,INSIDE~1.ANI,0,"%LFN_PC_BUSY_ANI%"
+HKLM,%REG_DELTHM%,INSIDE~2.ANI,0,"%LFN_PC_WAIT_ANI%"
+HKLM,%REG_DELTHM%,INSIDE~1.CUR,0,"%LFN_PC_ARROW_CUR%"
+HKLM,%REG_DELTHM%,INSIDE~2.CUR,0,"%LFN_PC_BEAM_CUR%"
+HKLM,%REG_DELTHM%,INSIDE~3.CUR,0,"%LFN_PC_CROSS_CUR%"
+HKLM,%REG_DELTHM%,INSIDE~4.CUR,0,"%LFN_PC_HELP_CUR%"
+HKLM,%REG_DELTHM%,INSIDE~5.CUR,0,"%LFN_PC_MOVE_CUR%"
+HKLM,%REG_DELTHM%,INSIDE~6.CUR,0,"%LFN_PC_NESW_CUR%"
+HKLM,%REG_DELTHM%,INSIDE~7.CUR,0,"%LFN_PC_NO_CUR%"
+HKLM,%REG_DELTHM%,INSIDE~8.CUR,0,"%LFN_PC_NS_CUR%"
+HKLM,%REG_DELTHM%,INSIDE~9.CUR,0,"%LFN_PC_NWSE_CUR%"
+HKLM,%REG_DELTHM%,INSID~10.CUR,0,"%LFN_PC_PEN_CUR%"
+HKLM,%REG_DELTHM%,INSID~11.CUR,0,"%LFN_PC_UP_CUR%"
+HKLM,%REG_DELTHM%,INSID~12.CUR,0,"%LFN_PC_WE_CUR%"
+HKLM,%REG_DELTHM%,INSIDE~1.WAV,0,"%LFN_PC_ASTRX_WAV%"
+HKLM,%REG_DELTHM%,INSIDE~2.WAV,0,"%LFN_PC_BEEP_WAV%"
+HKLM,%REG_DELTHM%,INSIDE~3.WAV,0,"%LFN_PC_DEFAU_WAV%"
+HKLM,%REG_DELTHM%,INSIDE~4.WAV,0,"%LFN_PC_EMPTY_WAV%"
+HKLM,%REG_DELTHM%,INSIDE~5.WAV,0,"%LFN_PC_ERROR_WAV%"
+HKLM,%REG_DELTHM%,INSIDE~6.WAV,0,"%LFN_PC_EXCLA_WAV%"
+HKLM,%REG_DELTHM%,INSIDE~7.WAV,0,"%LFN_PC_EXIT_WAV%"
+HKLM,%REG_DELTHM%,INSIDE~8.WAV,0,"%LFN_PC_MAX_WAV%"
+HKLM,%REG_DELTHM%,INSIDE~9.WAV,0,"%LFN_PC_MENU_WAV%"
+HKLM,%REG_DELTHM%,INSID~10.WAV,0,"%LFN_PC_MENUC_WAV%"
+HKLM,%REG_DELTHM%,INSID~11.WAV,0,"%LFN_PC_MIN_WAV%"
+HKLM,%REG_DELTHM%,INSID~12.WAV,0,"%LFN_PC_QUEST_WAV%"
+HKLM,%REG_DELTHM%,INSID~13.WAV,0,"%LFN_PC_RESTD_WAV%"
+HKLM,%REG_DELTHM%,INSID~14.WAV,0,"%LFN_PC_RESTU_WAV%"
+HKLM,%REG_DELTHM%,INSID~15.WAV,0,"%LFN_PC_START_WAV%"
+HKLM,%REG_DELTHM%,INSID~16.WAV,0,"%LFN_PC_STOP_WAV%"
+[Theme_Computer_uninstall]
+AddReg      = Theme_Computer.uninstall.reg, Theme_Computer.del.reg
+DelFiles    = Theme_Computer.copy.sys, Theme_Computer.copy.themes, Theme_Computer.del.sys, Theme_Computer.del.themes
+[Theme_Science]
+OptionDesc  = %Theme_Science_DESC%
+Tip         = %Theme_Science_TIP%
+Parent      = ThemesTop
+DelFiles    = Theme_Science.copy.sys, Theme_Science.copy.themes, Theme_Science.del.sys, Theme_Science.del.themes
+CopyFiles   = Theme_Science.copy.sys, Theme_Science.copy.themes
+AddReg      = Theme_Science.install.reg, Theme_Science.ren.reg
+InstallType = 0       
+IconIndex   = 86
+Uninstall   = Theme_Science_uninstall
+Needs       = ThemesEngine
+ValidateProc= SETUPX.DLL, P_THEMESOC
+[Theme_Science.install.reg]
+HKLM,%KEY_OPTIONAL%\Theme_Science,Installed,,"1"
+[Theme_Science.uninstall.reg]
+HKLM,%KEY_OPTIONAL%\Theme_Science,Installed,,"0"
+[Theme_Science.copy.sys]
+SCIENCE.SCR
+[Theme_Science.copy.themes]
+SCIENC~1.THE
+SCIENC~1.JPG
+SCIENC~1.PAL
+SCIENC~1.ICO
+SCIENC~2.ICO
+SCIENC~3.ICO
+SCIENC~4.ICO
+SCIENC~1.ANI
+SCIENC~2.ANI
+SCIENC~1.CUR
+SCIENC~2.CUR
+SCIENC~3.CUR
+SCIENC~4.CUR
+SCIENC~5.CUR
+SCIENC~6.CUR
+SCIENC~7.CUR
+SCIENC~8.CUR
+SCIENC~9.CUR
+SCIEN~10.CUR
+SCIEN~11.CUR
+SCIEN~12.CUR
+SCIENC~1.WAV
+SCIENC~2.WAV 
+SCIENC~3.WAV
+SCIENC~4.WAV
+SCIENC~5.WAV
+SCIENC~6.WAV
+SCIENC~7.WAV
+SCIENC~8.WAV
+SCIENC~9.WAV
+SCIEN~10.WAV
+SCIEN~11.WAV
+SCIEN~12.WAV
+SCIEN~13.WAV
+SCIEN~14.WAV
+SCIEN~15.WAV
+SCIEN~16.WAV
+[Theme_Science.del.sys]
+SCIENCE.SCR
+[Theme_Science.del.themes]
+SCIENC~2.THE
+SCIENC~2.JPG
+SCIENC~2.PAL
+SCIENC~5.ICO
+SCIENC~3.ANI
+SCIEN~13.CUR
+SCIEN~17.WAV
+[Theme_Science.ren.reg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\"Screen Savers"\"%Theme_Science_DESC%",KindOfLens,0,"Dent"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\"Screen Savers"\"%Theme_Science_DESC%",DentParameter,2,"0.75"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\"Screen Savers"\"%Theme_Science_DESC%",DentSize,3,2c,01,00,00
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\"Screen Savers"\"%Theme_Science_DESC%",DentSpeed,3,03,00,00,00
+HKLM,%REG_RENAME%\SYSTEM,,0,"%11%"
+HKLM,%REG_RENAME%\SYSTEM,SCIENCE.SCR,0,"%LFN_SC_LENS_SCR%"
+HKLM,%REG_RENTHM%,,0,"%24%\"%OEM_PROGRAMF%"\%OEM_PLUS%\%OEM_THEMES%"
+HKLM,%REG_RENTHM%,SCIENC~1.THE,0,"%LFN_SCIENCE_THM%"
+HKLM,%REG_RENTHM%,SCIENC~1.JPG,0,"%LFN_SC_WALL_JPG%"
+HKLM,%REG_RENTHM%,SCIENC~1.PAL,0,"%LFN_SC_WALL_PAL%"
+HKLM,%REG_RENTHM%,SCIENC~1.ICO,0,"%LFN_SC_COMP_ICO%"
+HKLM,%REG_RENTHM%,SCIENC~2.ICO,0,"%LFN_SC_NET_ICO%"
+HKLM,%REG_RENTHM%,SCIENC~3.ICO,0,"%LFN_SC_RECYE_ICO%"
+HKLM,%REG_RENTHM%,SCIENC~4.ICO,0,"%LFN_SC_RECYF_ICO%"
+HKLM,%REG_RENTHM%,SCIENC~1.ANI,0,"%LFN_SC_BUSY_ANI%"
+HKLM,%REG_RENTHM%,SCIENC~2.ANI,0,"%LFN_SC_WAIT_ANI%"
+HKLM,%REG_RENTHM%,SCIENC~1.CUR,0,"%LFN_SC_ARROW_CUR%"
+HKLM,%REG_RENTHM%,SCIENC~2.CUR,0,"%LFN_SC_BEAM_CUR%"
+HKLM,%REG_RENTHM%,SCIENC~3.CUR,0,"%LFN_SC_CROSS_CUR%"
+HKLM,%REG_RENTHM%,SCIENC~4.CUR,0,"%LFN_SC_HELP_CUR%"
+HKLM,%REG_RENTHM%,SCIENC~5.CUR,0,"%LFN_SC_MOVE_CUR%"
+HKLM,%REG_RENTHM%,SCIENC~6.CUR,0,"%LFN_SC_NESW_CUR%"
+HKLM,%REG_RENTHM%,SCIENC~7.CUR,0,"%LFN_SC_NO_CUR%"
+HKLM,%REG_RENTHM%,SCIENC~8.CUR,0,"%LFN_SC_NS_CUR%"
+HKLM,%REG_RENTHM%,SCIENC~9.CUR,0,"%LFN_SC_NWSE_CUR%"
+HKLM,%REG_RENTHM%,SCIEN~10.CUR,0,"%LFN_SC_PEN_CUR%"
+HKLM,%REG_RENTHM%,SCIEN~11.CUR,0,"%LFN_SC_UP_CUR%"
+HKLM,%REG_RENTHM%,SCIEN~12.CUR,0,"%LFN_SC_WE_CUR%"
+HKLM,%REG_RENTHM%,SCIENC~1.WAV,0,"%LFN_SC_ASTRX_WAV%"
+HKLM,%REG_RENTHM%,SCIENC~2.WAV,0,"%LFN_SC_BEEP_WAV%"
+HKLM,%REG_RENTHM%,SCIENC~3.WAV,0,"%LFN_SC_DEFAU_WAV%"
+HKLM,%REG_RENTHM%,SCIENC~4.WAV,0,"%LFN_SC_EMPTY_WAV%"
+HKLM,%REG_RENTHM%,SCIENC~5.WAV,0,"%LFN_SC_ERROR_WAV%"
+HKLM,%REG_RENTHM%,SCIENC~6.WAV,0,"%LFN_SC_EXCLA_WAV%"
+HKLM,%REG_RENTHM%,SCIENC~7.WAV,0,"%LFN_SC_EXIT_WAV%"
+HKLM,%REG_RENTHM%,SCIENC~8.WAV,0,"%LFN_SC_MAX_WAV%"
+HKLM,%REG_RENTHM%,SCIENC~9.WAV,0,"%LFN_SC_MENU_WAV%"
+HKLM,%REG_RENTHM%,SCIEN~10.WAV,0,"%LFN_SC_MENUC_WAV%"
+HKLM,%REG_RENTHM%,SCIEN~11.WAV,0,"%LFN_SC_MIN_WAV%"
+HKLM,%REG_RENTHM%,SCIEN~12.WAV,0,"%LFN_SC_QUEST_WAV%"
+HKLM,%REG_RENTHM%,SCIEN~13.WAV,0,"%LFN_SC_RESTD_WAV%"
+HKLM,%REG_RENTHM%,SCIEN~14.WAV,0,"%LFN_SC_RESTU_WAV%"
+HKLM,%REG_RENTHM%,SCIEN~15.WAV,0,"%LFN_SC_START_WAV%"
+HKLM,%REG_RENTHM%,SCIEN~16.WAV,0,"%LFN_SC_STOP_WAV%"
+[Theme_Science.del.reg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\"Screen Savers"\%"Theme_Science_DESC%"
+HKLM,%REG_DELETE%\SYSTEM,,0,"%11%"
+HKLM,%REG_DELETE%\SYSTEM,SCIENCE.SCR,0,"%LFN_SC_LENS_SCR%"
+HKLM,%REG_DELTHM%,,0,"%24%\"%OEM_PROGRAMF%"\%OEM_PLUS%\%OEM_THEMES%"
+HKLM,%REG_DELTHM%,SCIENC~1.THE,0,"%LFN_SCIENCE_THM%"
+HKLM,%REG_DELTHM%,SCIENC~1.JPG,0,"%LFN_SC_WALL_JPG%"
+HKLM,%REG_DELTHM%,SCIENC~1.PAL,0,"%LFN_SC_WALL_PAL%"
+HKLM,%REG_DELTHM%,SCIENC~1.ICO,0,"%LFN_SC_COMP_ICO%"
+HKLM,%REG_DELTHM%,SCIENC~2.ICO,0,"%LFN_SC_NET_ICO%"
+HKLM,%REG_DELTHM%,SCIENC~3.ICO,0,"%LFN_SC_RECYE_ICO%"
+HKLM,%REG_DELTHM%,SCIENC~4.ICO,0,"%LFN_SC_RECYF_ICO%"
+HKLM,%REG_DELTHM%,SCIENC~1.ANI,0,"%LFN_SC_BUSY_ANI%"
+HKLM,%REG_DELTHM%,SCIENC~2.ANI,0,"%LFN_SC_WAIT_ANI%"
+HKLM,%REG_DELTHM%,SCIENC~1.CUR,0,"%LFN_SC_ARROW_CUR%"
+HKLM,%REG_DELTHM%,SCIENC~2.CUR,0,"%LFN_SC_BEAM_CUR%"
+HKLM,%REG_DELTHM%,SCIENC~3.CUR,0,"%LFN_SC_CROSS_CUR%"
+HKLM,%REG_DELTHM%,SCIENC~4.CUR,0,"%LFN_SC_HELP_CUR%"
+HKLM,%REG_DELTHM%,SCIENC~5.CUR,0,"%LFN_SC_MOVE_CUR%"
+HKLM,%REG_DELTHM%,SCIENC~6.CUR,0,"%LFN_SC_NESW_CUR%"
+HKLM,%REG_DELTHM%,SCIENC~7.CUR,0,"%LFN_SC_NO_CUR%"
+HKLM,%REG_DELTHM%,SCIENC~8.CUR,0,"%LFN_SC_NS_CUR%"
+HKLM,%REG_DELTHM%,SCIENC~9.CUR,0,"%LFN_SC_NWSE_CUR%"
+HKLM,%REG_DELTHM%,SCIEN~10.CUR,0,"%LFN_SC_PEN_CUR%"
+HKLM,%REG_DELTHM%,SCIEN~11.CUR,0,"%LFN_SC_UP_CUR%"
+HKLM,%REG_DELTHM%,SCIEN~12.CUR,0,"%LFN_SC_WE_CUR%"
+HKLM,%REG_DELTHM%,SCIENC~1.WAV,0,"%LFN_SC_ASTRX_WAV%"
+HKLM,%REG_DELTHM%,SCIENC~2.WAV,0,"%LFN_SC_BEEP_WAV%"
+HKLM,%REG_DELTHM%,SCIENC~3.WAV,0,"%LFN_SC_DEFAU_WAV%"
+HKLM,%REG_DELTHM%,SCIENC~4.WAV,0,"%LFN_SC_EMPTY_WAV%"
+HKLM,%REG_DELTHM%,SCIENC~5.WAV,0,"%LFN_SC_ERROR_WAV%"
+HKLM,%REG_DELTHM%,SCIENC~6.WAV,0,"%LFN_SC_EXCLA_WAV%"
+HKLM,%REG_DELTHM%,SCIENC~7.WAV,0,"%LFN_SC_EXIT_WAV%"
+HKLM,%REG_DELTHM%,SCIENC~8.WAV,0,"%LFN_SC_MAX_WAV%"
+HKLM,%REG_DELTHM%,SCIENC~9.WAV,0,"%LFN_SC_MENU_WAV%"
+HKLM,%REG_DELTHM%,SCIEN~10.WAV,0,"%LFN_SC_MENUC_WAV%"
+HKLM,%REG_DELTHM%,SCIEN~11.WAV,0,"%LFN_SC_MIN_WAV%"
+HKLM,%REG_DELTHM%,SCIEN~12.WAV,0,"%LFN_SC_QUEST_WAV%"
+HKLM,%REG_DELTHM%,SCIEN~13.WAV,0,"%LFN_SC_RESTD_WAV%"
+HKLM,%REG_DELTHM%,SCIEN~14.WAV,0,"%LFN_SC_RESTU_WAV%"
+HKLM,%REG_DELTHM%,SCIEN~15.WAV,0,"%LFN_SC_START_WAV%"
+HKLM,%REG_DELTHM%,SCIEN~16.WAV,0,"%LFN_SC_STOP_WAV%"
+[Theme_Science_uninstall]
+AddReg      = Theme_Science.uninstall.reg, Theme_Science.del.reg
+DelFiles    = Theme_Science.copy.sys, Theme_Science.copy.themes, Theme_Science.del.sys, Theme_Science.del.themes
+[Theme_Space]
+OptionDesc  = %Theme_Space_DESC%
+Tip         = %Theme_Space_TIP%
+Parent      = ThemesTop
+DelFiles    = Theme_Space.copy.sys, Theme_Space.copy.themes, Theme_Space.del.sys, Theme_Space.del.themes
+CopyFiles   = Theme_Space.copy.sys, Theme_Space.copy.themes
+AddReg      = Theme_Space.install.reg, Theme_Space.ren.reg
+InstallType = 0       
+IconIndex   = 87
+Uninstall   = Theme_Space_uninstall
+Needs       = ThemesEngine
+ValidateProc= SETUPX.DLL, P_THEMESOC
+[Theme_Space.install.reg]
+HKLM,%KEY_OPTIONAL%\Theme_Space,Installed,,"1"
+[Theme_Space.uninstall.reg]
+HKLM,%KEY_OPTIONAL%\Theme_Space,Installed,,"0"
+[Theme_Space.copy.sys]
+SPACE.SCR
+SPACE.DLL
+[Theme_Space.copy.themes]
+SPACE(~1.THE
+SPACEW~1.JPG
+SPACEW~1.ANI
+SPACEB~1.ANI
+SPACER~1.ICO
+SPACER~2.ICO
+SPACEM~1.ICO
+SPACEN~1.ICO
+SPACEA~1.CUR
+SPACED~1.CUR
+SPACED~2.CUR
+SPACEH~1.CUR
+SPACEH~2.CUR
+SPACEH~3.CUR
+SPACEM~1.CUR
+SPACEN~1.CUR
+SPACEP~1.CUR
+SPACET~1.CUR
+SPACEU~1.CUR
+SPACEV~1.CUR
+SPACEA~1.WAV
+SPACEB~1.WAV
+SPACEC~1.WAV
+SPACEC~2.WAV
+SPACED~1.WAV
+SPACEE~1.WAV
+SPACEE~2.WAV
+SPACEE~3.WAV
+SPACEM~1.WAV
+SPACEM~2.WAV
+SPACEM~3.WAV
+SPACEM~4.WAV
+SPACEO~1.WAV
+SPACEP~1.WAV
+SPACEQ~1.WAV
+SPACER~1.WAV
+SPACER~2.WAV
+SPACES~1.WAV
+[Theme_Space.del.sys]
+SPACE.SCR
+SPACE.DLL
+[Theme_Space.del.themes]
+SPACE(~2.THE
+SPACEW~2.JPG
+SPACEW~2.ANI
+SPACEB~2.ANI
+SPACER~3.ICO
+SPACEM~2.ICO
+SPACEN~2.ICO
+SPACEA~2.CUR
+SPACED~3.CUR
+SPACEH~4.CUR
+SPACEM~2.CUR
+SPACEN~2.CUR
+SPACEP~2.CUR
+SPACET~2.CUR
+SPACEU~2.CUR
+SPACEV~2.CUR
+SPACEA~2.WAV
+SPACEB~2.WAV
+SPACEC~3.WAV
+SPACED~2.WAV
+SPACEE~4.WAV
+SPACEM~5.WAV
+SPACEO~2.WAV
+SPACEP~2.WAV
+SPACEQ~2.WAV
+SPACER~3.WAV
+SPACES~2.WAV
+[Theme_Space.ren.reg]
+HKLM,%REG_RENAME%\SYSTEM,,0,"%11%"
+HKLM,%REG_RENAME%\SYSTEM,SPACE.DLL,0,"%LFN_SPACE_DLL%"
+HKLM,%REG_RENAME%\SYSTEM,SPACE.SCR,0,"%LFN_SPACE_SCR%"
+HKLM,%REG_RENTHM%,,0,"%24%\"%OEM_PROGRAMF%"\%OEM_PLUS%\%OEM_THEMES%"
+HKLM,%REG_RENTHM%,SPACE(~1.THE,0,"%LFN_SPACE_THM%"
+HKLM,%REG_RENTHM%,SPACEW~1.JPG,0,"%LFN_SPACE_WALL_JPG%"
+HKLM,%REG_RENTHM%,SPACEM~1.ICO,0,"%LFN_SPACE_COMP_ICO%"
+HKLM,%REG_RENTHM%,SPACEN~1.ICO,0,"%LFN_SPACE_NET_ICO%"
+HKLM,%REG_RENTHM%,SPACER~2.ICO,0,"%LFN_SPACE_RECYE_ICO%"
+HKLM,%REG_RENTHM%,SPACER~1.ICO,0,"%LFN_SPACE_RECYF_ICO%"
+HKLM,%REG_RENTHM%,SPACEB~1.ANI,0,"%LFN_SPACE_BUSY_ANI%"
+HKLM,%REG_RENTHM%,SPACEW~1.ANI,0,"%LFN_SPACE_WAIT_ANI%"
+HKLM,%REG_RENTHM%,SPACEN~1.CUR,0,"%LFN_SPACE_ARROW_CUR%"
+HKLM,%REG_RENTHM%,SPACET~1.CUR,0,"%LFN_SPACE_BEAM_CUR%"
+HKLM,%REG_RENTHM%,SPACEP~1.CUR,0,"%LFN_SPACE_CROSS_CUR%"
+HKLM,%REG_RENTHM%,SPACEH~2.CUR,0,"%LFN_SPACE_HELP_CUR%"
+HKLM,%REG_RENTHM%,SPACEM~1.CUR,0,"%LFN_SPACE_MOVE_CUR%"
+HKLM,%REG_RENTHM%,SPACED~2.CUR,0,"%LFN_SPACE_NESW_CUR%"
+HKLM,%REG_RENTHM%,SPACEU~1.CUR,0,"%LFN_SPACE_NO_CUR%"
+HKLM,%REG_RENTHM%,SPACEH~3.CUR,0,"%LFN_SPACE_WE_CUR%"
+HKLM,%REG_RENTHM%,SPACED~1.CUR,0,"%LFN_SPACE_NWSE_CUR%"
+HKLM,%REG_RENTHM%,SPACEH~1.CUR,0,"%LFN_SPACE_PEN_CUR%"
+HKLM,%REG_RENTHM%,SPACEA~1.CUR,0,"%LFN_SPACE_UP_CUR%"
+HKLM,%REG_RENTHM%,SPACEV~1.CUR,0,"%LFN_SPACE_NS_CUR%"
+HKLM,%REG_RENTHM%,SPACEA~1.WAV,0,"%LFN_SPACE_ASTRX_WAV%"
+HKLM,%REG_RENTHM%,SPACEB~1.WAV,0,"%LFN_SPACE_BEEP_WAV%"
+HKLM,%REG_RENTHM%,SPACED~1.WAV,0,"%LFN_SPACE_DEFAU_WAV%"
+HKLM,%REG_RENTHM%,SPACEE~1.WAV,0,"%LFN_SPACE_EMPTY_WAV%"
+HKLM,%REG_RENTHM%,SPACEP~1.WAV,0,"%LFN_SPACE_ERROR_WAV%"
+HKLM,%REG_RENTHM%,SPACEE~2.WAV,0,"%LFN_SPACE_EXCLA_WAV%"
+HKLM,%REG_RENTHM%,SPACEE~3.WAV,0,"%LFN_SPACE_EXIT_WAV%"
+HKLM,%REG_RENTHM%,SPACEM~1.WAV,0,"%LFN_SPACE_MAX_WAV%"
+HKLM,%REG_RENTHM%,SPACEM~3.WAV,0,"%LFN_SPACE_MENU_WAV%"
+HKLM,%REG_RENTHM%,SPACEM~2.WAV,0,"%LFN_SPACE_MENUC_WAV%"
+HKLM,%REG_RENTHM%,SPACEM~4.WAV,0,"%LFN_SPACE_MIN_WAV%"
+HKLM,%REG_RENTHM%,SPACEQ~1.WAV,0,"%LFN_SPACE_QUEST_WAV%"
+HKLM,%REG_RENTHM%,SPACER~1.WAV,0,"%LFN_SPACE_RESTD_WAV%"
+HKLM,%REG_RENTHM%,SPACER~2.WAV,0,"%LFN_SPACE_RESTU_WAV%"
+HKLM,%REG_RENTHM%,SPACES~1.WAV,0,"%LFN_SPACE_START_WAV%"
+HKLM,%REG_RENTHM%,SPACEC~2.WAV,0,"%LFN_SPACE_STOP_WAV%"
+HKLM,%REG_RENTHM%,SPACEO~1.WAV,0,"%LFN_SPACE_OPENP_WAV%"
+HKLM,%REG_RENTHM%,SPACEC~1.WAV,0,"%LFN_SPACE_CLOSP_WAV%"
+[Theme_Space.del.reg]
+HKLM,%REG_DELETE%\SYSTEM,,0,"%11%"
+HKLM,%REG_DELETE%\SYSTEM,SPACE.DLL,0,"%LFN_SPACE_DLL%"
+HKLM,%REG_DELETE%\SYSTEM,SPACE.SCR,0,"%LFN_SPACE_SCR%"
+HKLM,%REG_DELTHM%,,0,"%24%\"%OEM_PROGRAMF%"\%OEM_PLUS%\%OEM_THEMES%"
+HKLM,%REG_DELTHM%,SPACE(~1.THE,0,"%LFN_SPACE_THM%"
+HKLM,%REG_DELTHM%,SPACEW~1.JPG,0,"%LFN_SPACE_WALL_JPG%"
+HKLM,%REG_DELTHM%,SPACEM~1.ICO,0,"%LFN_SPACE_COMP_ICO%"
+HKLM,%REG_DELTHM%,SPACEN~1.ICO,0,"%LFN_SPACE_NET_ICO%"
+HKLM,%REG_DELTHM%,SPACER~2.ICO,0,"%LFN_SPACE_RECYE_ICO%"
+HKLM,%REG_DELTHM%,SPACER~1.ICO,0,"%LFN_SPACE_RECYF_ICO%"
+HKLM,%REG_DELTHM%,SPACEB~1.ANI,0,"%LFN_SPACE_BUSY_ANI%"
+HKLM,%REG_DELTHM%,SPACEW~1.ANI,0,"%LFN_SPACE_WAIT_ANI%"
+HKLM,%REG_DELTHM%,SPACEN~1.CUR,0,"%LFN_SPACE_ARROW_CUR%"
+HKLM,%REG_DELTHM%,SPACET~1.CUR,0,"%LFN_SPACE_BEAM_CUR%"
+HKLM,%REG_DELTHM%,SPACEP~1.CUR,0,"%LFN_SPACE_CROSS_CUR%"
+HKLM,%REG_DELTHM%,SPACEH~2.CUR,0,"%LFN_SPACE_HELP_CUR%"
+HKLM,%REG_DELTHM%,SPACEM~1.CUR,0,"%LFN_SPACE_MOVE_CUR%"
+HKLM,%REG_DELTHM%,SPACED~2.CUR,0,"%LFN_SPACE_NESW_CUR%"
+HKLM,%REG_DELTHM%,SPACEU~1.CUR,0,"%LFN_SPACE_NO_CUR%"
+HKLM,%REG_DELTHM%,SPACEH~3.CUR,0,"%LFN_SPACE_WE_CUR%"
+HKLM,%REG_DELTHM%,SPACED~1.CUR,0,"%LFN_SPACE_NWSE_CUR%"
+HKLM,%REG_DELTHM%,SPACEH~1.CUR,0,"%LFN_SPACE_PEN_CUR%"
+HKLM,%REG_DELTHM%,SPACEA~1.CUR,0,"%LFN_SPACE_UP_CUR%"
+HKLM,%REG_DELTHM%,SPACEV~1.CUR,0,"%LFN_SPACE_NS_CUR%"
+HKLM,%REG_DELTHM%,SPACEA~1.WAV,0,"%LFN_SPACE_ASTRX_WAV%"
+HKLM,%REG_DELTHM%,SPACEB~1.WAV,0,"%LFN_SPACE_BEEP_WAV%"
+HKLM,%REG_DELTHM%,SPACED~1.WAV,0,"%LFN_SPACE_DEFAU_WAV%"
+HKLM,%REG_DELTHM%,SPACEE~1.WAV,0,"%LFN_SPACE_EMPTY_WAV%"
+HKLM,%REG_DELTHM%,SPACEP~1.WAV,0,"%LFN_SPACE_ERROR_WAV%"
+HKLM,%REG_DELTHM%,SPACEE~2.WAV,0,"%LFN_SPACE_EXCLA_WAV%"
+HKLM,%REG_DELTHM%,SPACEE~3.WAV,0,"%LFN_SPACE_EXIT_WAV%"
+HKLM,%REG_DELTHM%,SPACEM~1.WAV,0,"%LFN_SPACE_MAX_WAV%"
+HKLM,%REG_DELTHM%,SPACEM~3.WAV,0,"%LFN_SPACE_MENU_WAV%"
+HKLM,%REG_DELTHM%,SPACEM~2.WAV,0,"%LFN_SPACE_MENUC_WAV%"
+HKLM,%REG_DELTHM%,SPACEM~4.WAV,0,"%LFN_SPACE_MIN_WAV%"
+HKLM,%REG_DELTHM%,SPACEQ~1.WAV,0,"%LFN_SPACE_QUEST_WAV%"
+HKLM,%REG_DELTHM%,SPACER~1.WAV,0,"%LFN_SPACE_RESTD_WAV%"
+HKLM,%REG_DELTHM%,SPACER~2.WAV,0,"%LFN_SPACE_RESTU_WAV%"
+HKLM,%REG_DELTHM%,SPACES~1.WAV,0,"%LFN_SPACE_START_WAV%"
+HKLM,%REG_DELTHM%,SPACEC~2.WAV,0,"%LFN_SPACE_STOP_WAV%"
+HKLM,%REG_DELTHM%,SPACEO~1.WAV,0,"%LFN_SPACE_OPENP_WAV%"
+HKLM,%REG_DELTHM%,SPACEC~1.WAV,0,"%LFN_SPACE_CLOSP_WAV%"
+[Theme_Space_uninstall]
+AddReg      = Theme_Space.uninstall.reg, Theme_Space.del.reg
+DelFiles    = Theme_Space.copy.sys, Theme_Space.copy.themes, Theme_Space.del.sys, Theme_Space.del.themes
+[Strings]
+REG_FONTS           = "SOFTWARE\Microsoft\Windows\CurrentVersion\Fonts"
+REG_RENAME          = "SOFTWARE\Microsoft\Windows\CurrentVersion\RenameFiles"
+REG_DELETE          = "SOFTWARE\Microsoft\Windows\CurrentVersion\DeleteFiles"
+REG_RENTHM          = "SOFTWARE\Microsoft\Windows\CurrentVersion\RenameFiles\THEMES"
+REG_DELTHM          = "SOFTWARE\Microsoft\Windows\CurrentVersion\DeleteFiles\THEMES"
+KEY_OPTIONAL        = "SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\OptionalComponents"
+KEY_DEFAULT         = "AppEvents\Schemes\Apps\.Default"
+KEY_RECYCLE_SOUND   = "AppEvents\Schemes\Apps\Explorer\EmptyRecycleBin\.Current"
+OEM_PROGRAMF  = "Progra~1"
+OEM_PROGRAMFL = "Program Files"
+OEM_PLUS      = "PLUS!"
+OEM_PLUSL     = "Plus!"
+OEM_THEMES    = "THEMES"
+OEM_THEMESL   = "Themes"
+OEM_GRPHFLT   = "GRPHFLT"
+OEM_GRPHFLTL  = "Grphflt"
+OEM_MSAPPS    = "MSAPPS"
+OEM_MSAPPSL   = "MsApps"
+DESC_THEME    = "Desktop Theme File"
+APPLY_SETTINGS= "Apply Settings"
+ThemesTop_DESC      = "Desktop Themes"
+ThemesTop_TIP       = "Installs a variety of themes you can use to customize your wallpaper, sounds, mouse pointers, and other desktop features."
+ThemesEngine_DESC   = "Desktop Themes Support"
+ThemesEngine_TIP    = "Installs the program files you need to use desktop themes."
+Theme_Windows_DESC  = "Windows 98"
+Theme_Windows_TIP   = "Includes wallpaper, sounds, mouse pointers, icons, and other features for the Windows 98 theme."
+Theme_MoreWin_DESC  = "Windows Millennium"
+Theme_MoreWin_TIP   = "Includes wallpaper, sounds, mouse pointers, icons, and other features for the Windows Millennium theme."
+Theme_Computer_DESC = "Inside your Computer"
+Theme_Computer_TIP  = "Includes wallpaper, sounds, mouse pointers, icons, and other features for the Inside Your Computer theme."
+Theme_Science_DESC  = "Science"
+Theme_Science_TIP   = "Includes wallpaper, sounds, mouse pointers, icons, and other features for the Science theme."
+Theme_Space_DESC    = "Space"
+Theme_Space_TIP     = "Includes wallpaper, sounds, mouse pointers, icons, and other features for the Space theme."
+TTFDESC_WI1="News Gothic MT (TrueType)"
+TTFDESC_WI2="News Gothic MT Bold (TrueType)"
+TTFDESC_WI3="News Gothic MT Italic (TrueType)"
+TTFDESC_SX1="Lucida Handwriting Italic (TrueType)"
+TTFDESC_SX2="Lucida Sans Italic (TrueType)"
+TTFDESC_SC1="Lucida Sans Unicode (TrueType)"
+TTFDESC_DV1="Book Antiqua (TrueType)"
+TTFDESC_DV2="Book Antiqua Bold (TrueType)"
+TTFDESC_DV3="Book Antiqua Bold Italic (TrueType)"
+TTFDESC_DV4="Book Antiqua Italic (TrueType)"
+TTFDESC_MO1="Century Gothic (TrueType)"
+TTFDESC_MO2="Century Gothic Bold (TrueType)"
+TTFDESC_MO3="Century Gothic Bold Italic (TrueType)"
+TTFDESC_MO4="Century Gothic Italic (TrueType)"
+TTFDESC_SP1="OCR A Extended (TrueType)"
+TTFDESC_MY1="Calisto MT (TrueType)"
+TTFDESC_PC1="Abadi MT Condensed Light (TrueType)"
+TTFDESC_NA1="Copperplate Gothic Bold (TrueType)"
+TTFDESC_NA2="Copperplate Gothic Light (TrueType)"
+TTFDESC_TR1="Comic Sans MS (TrueType)"
+TTFDESC_LUC="Lucida Console Regular (TrueType)"
+TTFDESC_MAT="Matisse ITC (TrueType)"
+TTFDESC_TMP="Tempus Sans ITC (TrueType)"
+TTFDESC_WST="Westminster (TrueType)"
+LFN_DEFAULT_THM           = "Windows Default.theme"
+LFN_COOL_DLL              = "Cool.dll"
+UNQUOTED_LFN_DING_WAV     = "Ding.wav"
+UNQUOTED_LFN_TADA_WAV     = "Tada.wav"
+UNQUOTED_LFN_CHORD_WAV    = "Chord.wav"
+UNQUOTED_LFN_MS_SOUND_WAV = "The Microsoft Sound.wav"
+LFN_WIN98HC_THM  = "Windows Millennium (high color).theme"
+LFN_WH_WALL_JPG  = "More Windows wallpaper.jpg"
+LFN_WH_WALL_PAL  = "More Windows wallpaper.pal"
+LFN_WH_COMP_ICO  = "More Windows My Computer.ico"
+LFN_WH_NET_ICO   = "More Windows Network Neighborhood.ico"
+LFN_WH_RECYE_ICO = "More Windows Recycle Empty.ico"
+LFN_WH_RECYF_ICO = "More Windows Recycle Full.ico"
+LFN_WH_BUSY_ANI  = "More Windows busy.ani"
+LFN_WH_WAIT_ANI  = "More Windows wait.ani"
+LFN_WH_ARROW_CUR = "More Windows arrow.cur"
+LFN_WH_BEAM_CUR  = "More Windows beam.cur"
+LFN_WH_CROSS_CUR = "More Windows cross.cur"
+LFN_WH_HELP_CUR  = "More Windows help.cur"
+LFN_WH_MOVE_CUR  = "More Windows move.cur"
+LFN_WH_NESW_CUR  = "More Windows Size NESW.cur"
+LFN_WH_NO_CUR    = "More Windows no.cur"
+LFN_WH_NS_CUR    = "More Windows Size NS.cur"
+LFN_WH_NWSE_CUR  = "More Windows Size NWSE.cur"
+LFN_WH_PEN_CUR   = "More Windows pen.cur"
+LFN_WH_UP_CUR    = "More Windows up.cur"
+LFN_WH_WE_CUR    = "More Windows Size WE.cur"
+LFN_PCINSIDE_DLL = "Inside your Computer.dll"
+LFN_PCINSIDE_SCR = "Inside your Computer.scr"
+LFN_PCINSIDE_THM = "Inside your Computer (high color).theme"
+LFN_PC_WALL_JPG  = "Inside your Computer wallpaper.jpg"
+LFN_PC_WALL_PAL  = "Inside your Computer wallpaper.pal"
+LFN_PC_COMP_ICO  = "Inside your Computer My Computer.ico"
+LFN_PC_NET_ICO   = "Inside your Computer Network Neighborhood.ico"
+LFN_PC_RECYE_ICO = "Inside your Computer Recycle Empty.ico"
+LFN_PC_RECYF_ICO = "Inside your Computer Recycle Full.ico"
+LFN_PC_BUSY_ANI  = "Inside your Computer busy.ani"
+LFN_PC_WAIT_ANI  = "Inside your Computer wait.ani"
+LFN_PC_ARROW_CUR = "Inside your Computer arrow.cur"
+LFN_PC_BEAM_CUR  = "Inside your Computer beam.cur"
+LFN_PC_CROSS_CUR = "Inside your Computer cross.cur"
+LFN_PC_HELP_CUR  = "Inside your Computer help.cur"
+LFN_PC_MOVE_CUR  = "Inside your Computer move.cur"
+LFN_PC_NESW_CUR  = "Inside your Computer Size NESW.cur"
+LFN_PC_NO_CUR    = "Inside your Computer no.cur"
+LFN_PC_NS_CUR    = "Inside your Computer Size NS.cur"
+LFN_PC_NWSE_CUR  = "Inside your Computer Size NWSE.cur"
+LFN_PC_PEN_CUR   = "Inside your Computer pen.cur"
+LFN_PC_UP_CUR    = "Inside your Computer up.cur"
+LFN_PC_WE_CUR    = "Inside your Computer Size WE.cur"
+LFN_PC_ASTRX_WAV = "Inside your Computer asterisk.wav"
+LFN_PC_BEEP_WAV  = "Inside your Computer beep.wav"
+LFN_PC_DEFAU_WAV = "Inside your Computer default sound.wav"
+LFN_PC_EMPTY_WAV = "Inside your Computer empty recycle bin.wav"
+LFN_PC_ERROR_WAV = "Inside your Computer program error.wav"
+LFN_PC_EXCLA_WAV = "Inside your Computer exclamation.wav"
+LFN_PC_EXIT_WAV  = "Inside your Computer exit windows.wav"
+LFN_PC_MAX_WAV   = "Inside your Computer maximize.wav"
+LFN_PC_MENU_WAV  = "Inside your Computer menu popup.wav"
+LFN_PC_MENUC_WAV = "Inside your Computer menu command.wav"
+LFN_PC_MIN_WAV   = "Inside your Computer minimize.wav"
+LFN_PC_QUEST_WAV = "Inside your Computer question.wav"
+LFN_PC_RESTD_WAV = "Inside your Computer restore down.wav"
+LFN_PC_RESTU_WAV = "Inside your Computer restore up.wav"
+LFN_PC_START_WAV = "Inside your Computer startup.wav"
+LFN_PC_STOP_WAV  = "Inside your Computer critical stop.wav"
+LFN_SC_LENS_SCR  = "Science.scr"
+LFN_SCIENCE_THM  = "Science (256 color).theme"
+LFN_SC_WALL_JPG  = "Science wallpaper.jpg"
+LFN_SC_WALL_PAL  = "Science wallpaper.pal"
+LFN_SC_COMP_ICO  = "Science My Computer.ico"
+LFN_SC_NET_ICO   = "Science Network Neighborhood.ico"
+LFN_SC_RECYE_ICO = "Science Recycle Empty.ico"
+LFN_SC_RECYF_ICO = "Science Recycle Full.ico"
+LFN_SC_BUSY_ANI  = "Science busy.ani"
+LFN_SC_WAIT_ANI  = "Science wait.ani"
+LFN_SC_ARROW_CUR = "Science arrow.cur"
+LFN_SC_BEAM_CUR  = "Science beam.cur"
+LFN_SC_CROSS_CUR = "Science cross.cur"
+LFN_SC_HELP_CUR  = "Science help.cur"
+LFN_SC_MOVE_CUR  = "Science move.cur"
+LFN_SC_NESW_CUR  = "Science Size NESW.cur"
+LFN_SC_NO_CUR    = "Science no.cur"
+LFN_SC_NS_CUR    = "Science Size NS.cur"
+LFN_SC_NWSE_CUR  = "Science Size NWSE.cur"
+LFN_SC_PEN_CUR   = "Science pen.cur"
+LFN_SC_UP_CUR    = "Science up.cur"
+LFN_SC_WE_CUR    = "Science Size WE.cur"
+LFN_SC_ASTRX_WAV = "Science asterisk.wav"
+LFN_SC_BEEP_WAV  = "Science beep.wav"
+LFN_SC_DEFAU_WAV = "Science default sound.wav"
+LFN_SC_EMPTY_WAV = "Science empty recycle bin.wav"
+LFN_SC_ERROR_WAV = "Science program error.wav"
+LFN_SC_EXCLA_WAV = "Science exclamation.wav"
+LFN_SC_EXIT_WAV  = "Science exit windows.wav"
+LFN_SC_MAX_WAV   = "Science maximize.wav"
+LFN_SC_MENU_WAV  = "Science menu popup.wav"
+LFN_SC_MENUC_WAV = "Science menu command.wav"
+LFN_SC_MIN_WAV   = "Science minimize.wav"
+LFN_SC_QUEST_WAV = "Science question.wav"
+LFN_SC_RESTD_WAV = "Science restore down.wav"
+LFN_SC_RESTU_WAV = "Science restore up.wav"
+LFN_SC_START_WAV = "Science startup.wav"
+LFN_SC_STOP_WAV  = "Science critical stop.wav"
+LFN_SPACE_DLL       = "Space.dll"
+LFN_SPACE_SCR       = "Space.scr"
+LFN_SPACE_THM       = "Space (256 color).theme"
+LFN_SPACE_WALL_JPG  = "Space wallpaper.jpg"
+LFN_SPACE_COMP_ICO  = "Space My Computer.ico"
+LFN_SPACE_NET_ICO   = "Space Network Neighborhood.ico"
+LFN_SPACE_RECYE_ICO = "Space Recycle Empty.ico"
+LFN_SPACE_RECYF_ICO = "Space Recycle Full.ico"
+LFN_SPACE_BUSY_ANI  = "Space Busy.ani"
+LFN_SPACE_WAIT_ANI  = "Space Working in Background.ani"
+LFN_SPACE_ARROW_CUR = "Space Normal Select.cur"
+LFN_SPACE_BEAM_CUR  = "Space Text Select.cur"
+LFN_SPACE_CROSS_CUR = "Space Precision Select.cur"
+LFN_SPACE_HELP_CUR  = "Space Help Select.cur"
+LFN_SPACE_MOVE_CUR  = "Space Move.cur"
+LFN_SPACE_NESW_CUR  = "Space Diagonal Resize 2.cur"
+LFN_SPACE_NO_CUR    = "Space Unavailable.cur"
+LFN_SPACE_NS_CUR    = "Space Vertical Resize.cur"
+LFN_SPACE_NWSE_CUR  = "Space Diagonal Resize 1.cur"
+LFN_SPACE_PEN_CUR   = "Space Handwriting.cur"
+LFN_SPACE_UP_CUR    = "Space Alternate Select.cur"
+LFN_SPACE_WE_CUR    = "Space Horizontal Resize.cur"
+LFN_SPACE_ASTRX_WAV = "Space asterisk.wav"
+LFN_SPACE_BEEP_WAV  = "Space beep.wav"
+LFN_SPACE_DEFAU_WAV = "Space default sound.wav"
+LFN_SPACE_EMPTY_WAV = "Space empty recycle bin.wav"
+LFN_SPACE_ERROR_WAV = "Space program error.wav"
+LFN_SPACE_EXCLA_WAV = "Space exclamation.wav"
+LFN_SPACE_EXIT_WAV  = "Space exit windows.wav"
+LFN_SPACE_MAX_WAV   = "Space maximize.wav"
+LFN_SPACE_MENU_WAV  = "Space menu popup.wav"
+LFN_SPACE_MENUC_WAV = "Space menu command.wav"
+LFN_SPACE_MIN_WAV   = "Space minimize.wav"
+LFN_SPACE_QUEST_WAV = "Space question.wav"
+LFN_SPACE_RESTD_WAV = "Space restore down.wav"
+LFN_SPACE_RESTU_WAV = "Space restore up.wav"
+LFN_SPACE_START_WAV = "Space startup.wav"
+LFN_SPACE_STOP_WAV  = "Space critical stop.wav"
+LFN_SPACE_OPENP_WAV = "Space open program.wav"
+LFN_SPACE_CLOSP_WAV = "Space close program.wav"
+LFN_WI_ASTRX_WAV    = "More Windows asterisk.wav"
+LFN_WI_BEEP_WAV     = "More Windows beep.wav"
+LFN_WI_DEFAU_WAV    = "More Windows default sound.wav"
+LFN_WI_EMPTY_WAV    = "More Windows empty recycle bin.wav"
+LFN_WI_ERROR_WAV    = "More Windows program error.wav"
+LFN_WI_EXCLA_WAV    = "More Windows exclamation.wav"
+LFN_WI_EXIT_WAV     = "More Windows exit Windows.wav"
+LFN_WI_MAX_WAV      = "More Windows maximize.wav"
+LFN_WI_MENU_WAV     = "More Windows menu popup.wav"
+LFN_WI_MENUC_WAV    = "More Windows menu command.wav"
+LFN_WI_MIN_WAV      = "More Windows minimize.wav"
+LFN_WI_QUEST_WAV    = "More Windows question.wav"
+LFN_WI_RESTD_WAV    = "More Windows restore down.wav"
+LFN_WI_RESTU_WAV    = "More Windows restore up.wav"
+LFN_WI_STOP_WAV     = "More Windows critical stop.wav"
+PUI_VERSION                 = "4,90,0,1"
+PUI_DESC_THEME_WINDOWS      = "Windows Setup -- Themes"
+PUI_DESC_THEME_MORE_WINDOWS = "Windows Setup -- Themes"

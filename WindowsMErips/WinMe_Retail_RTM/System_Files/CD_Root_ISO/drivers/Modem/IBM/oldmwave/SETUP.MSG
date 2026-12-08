@@ -1,0 +1,98 @@
+//*****************************************************************************
+//                                                                            *
+//                           Script NLS Support                               *
+//                                                                            *
+//                      Modem INSTALLATION SCRIPT NLS                         *
+//                 Copyright (C) 1992-1997  IBM Corporation.                  *
+//                            All Rights Reserved                             *
+//                                                                            *
+// The double slash mark starts a comment in this file.                       *
+//                                                                            *
+// All variable numbers must begin in column 1 and end BEFORE column 8        *
+// All message text must begin at column 10 and be enclosed in double quotes  *
+// All messages must be less than 255 characters and be contained on ONE line *
+//                                                                            *
+//*****************************************************************************
+
+//Msg#   Message text
+
+1000     "Copying MIDI .WAV files"
+1001     "Error on Copy Files from %s to %s.\n Decompress Error # %d.\nRerun excluding MIDI Synth."
+1002     "Target Directory is read only.  Error #%d"
+1003     "Please insert correct disk.  Error #%d"
+1004     "Can't locate SETUP.PKG file.  Please insert Disk 1.  Error #%d"
+1005     "FileSetPerform Failed. Error #%d"
+1006     "Are you sure you want to CANCEL installation ?"
+1007     "Not enough room to load %s %s files\nin the %s directory on drive %s.\n\nYou have %ld bytes and %ld bytes\nare required for the selected features."
+1008     "Please enter the desired location for the %s files."
+1009     "The target location must be different than the source.\nPlease specify a different location."
+1010     "%s is an invalid disk, press Ok to return to the path selection"
+1011     "Could not create root directory on %s.  Please press OK to select another target disk."
+1012     "Could not decompress %s to the %s directory.  Make sure no %s features ( i.e. Modem, Sound, MIDI ) are operating."
+1013     "Please insert diskette labeled "
+1014     "Please insert the diskette with %s on it."
+1015     "Decompressing"
+1016     "Error!  The MIDI Synthesizer may not function properly.  Some or all the of the .WAV samples were not installed on your system."
+1017     "Copying MIDI Synthesizer .WAV files"
+1018     "*** %s Installation *** "
+1019     "Install needs to restart Windows now.  Please remove the diskette and be sure all your important Windows applications and DOS sessions are closed."
+1020     "Can't seem to find a system drive with enough space to load software on.  Install will exit so you can make some more disk space available for installation"
+1021     "Our software is removed from your system"
+1022     "Uninstall did not find our software loaded on this machine."
+1023     "You are about to remove our software from your system.  This will delete the entire directory that our software is loaded in.  Do you really want to do this?"
+1024     "Any personal files in the our directory will be lost unless you move them now.  Are you sure you want to continue deleting software from your system?"
+1025     "No room in the directory for new options.  Press 'Enter' or Click on 'OK' to exit SETUP.  Make room on your drive and retry the installation."
+1026     "While running Windows drive %s has %ld bytes available.  You need %ld bytes available to install the selected features."
+1027     "View Connectors"
+1028     "Modem Command Reference"
+1029     "Country Selection"
+1030     "Image Viewer"
+1031     "Copyright"
+1032     "Internal Install Error. Message not found."
+1033     "The path length in your AUTOEXEC.BAT has been exceeded. Please shorten it, add %s to it and reboot your machine."
+1034     "Read Me"
+1035     "Modem"
+1036     "General Help"
+1037     "Installation will not continue.  Your diskette is missing files."
+1038     "Please remove diskette."
+1039     "This is not a valid CID input file. The install will exit."
+1040     "The CID file %s can not be found. The install will exit."
+1041     "REM The following is used by DOS games to recognize Sound Blaster hardware."
+1042     "REM If hardware settings are changed, please change this line as well."
+1043     "REM See the README file for instructions."
+1044     "REM Please read README.TXT in C:\MWD subdirectory before changing the DOS= statement."
+1045     "REM The CALL MWAVE START statement needs to be the last line in the autoexec.bat"
+1046     "REM Please read README.TXT in C:\MWW subdirectory before changing the DOS= statement."
+1047     "If you cancel now you will need to restart Windows to restart the install.  Do you want to cancel?"
+1048     "Quick Tests"
+1049     "Audio Effects"
+1050     "Installation completed successfully."
+1051     "Do you want your Windows Midi Synthesizer ( %s ) to use this set of Midi Samples?"
+1052     "Are you removing the adapter from your system?"
+1053     "Shutdown Windows, power off your system and remove your adapter."
+1054     "This is a Plug and Play adapter.  Please review the README.TXT file on the first diskette for installation directions."
+1055     "This version of software does not support Windows long directory names."
+1056     "If you have not closed the Windows Operator Agent, you will get a dialog box asking if you want the next available modem. Click NO to that box."
+1057     "Drive %s doesn't have enough hard disk space."
+1058     "To continue your upgrade/installation, Windows needs to be restarted. Click OK to restart Windows now."
+1059     "Call Restriction Viewer"
+1060     "The modem speed has been set to 28.8K bps. See the README file for instructions to select 33.6K bps."
+1061     "Modem Country Restrictions"
+1062     "Modem & Audio"
+1063     "ThinkPad Modem"
+1064     "Voice Modem"
+1065     "Modem"
+1066     "English"
+1067     "1"
+1068     "Mwave Copyright"
+1069     "Do you wish to continue your software upgrade now?"
+1070     "Our software has been removed from your system.  The internal MODEM and MIDI will not function until after reboot and reinstall."
+1071     "This code was not intended to be installed on this system.  "
+1072     "Do you wish to continue anyway?"
+1073     "Setup could not locate this Plug and Play device. You must use the Add New Hardware Wizard to install non Plug and Play devices."
+//        This next line will become the WTTLanguage entry in Mwave.INI
+1074     "0"
+//        This next line is the Country entry in Mwave.ini for TigerShark
+1075     "1"
+//        This next line is the Country entry in Mwave.ini for Shark
+1076     "1" 

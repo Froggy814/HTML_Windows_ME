@@ -1,0 +1,767 @@
+*PPD-Adobe: "4.3"
+*% CN2460E1.spd: Simplified form of CN2460E1.ppd
+*LanguageEncoding: ISOLatin1
+*PCFileName: "CN2460E1.PPD"
+*Product: "(Canon LBP-2460PS)"
+*PSVersion: "(2015.105) 204"
+*ModelName: "Canon LBP-2460PS v2015"
+*ShortNickName: "Canon LBP-2460PS"
+*NickName: "Canon LBP-2460PS"
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *Option1/Paper Deck: Boolean
+*DefaultOption1: False
+*Option1 True/Installed: ""
+*Option1 False/Not Installed: ""
+*CloseUI: *Option1
+*OpenUI *Option2/Envelope Feeder: Boolean
+*DefaultOption2: False
+*Option2 True/Installed: ""
+*Option2 False/Not Installed: ""
+*CloseUI: *Option2
+*OpenUI *Option3/Duplex Unit: Boolean
+*DefaultOption3: False
+*Option3 True/Installed: ""
+*Option3 False/Not Installed: ""
+*?Option3: "save
+ currentpagedevice /Duplex known {(True)}{(False)} ifelse = flush
+restore"
+*End
+*CloseUI: *Option3
+*OpenUI *InstalledMemory/Total Printer Memory: PickOne
+*DefaultInstalledMemory: 4Meg
+*InstalledMemory 4Meg/4 MB RAM: ""
+*InstalledMemory 6Meg/6 MB RAM: ""
+*InstalledMemory 8Meg/8 MB RAM: ""
+*InstalledMemory 10Meg/10 MB RAM: ""
+*InstalledMemory 12Meg/12 MB RAM: ""
+*InstalledMemory 14Meg/14 MB RAM: ""
+*InstalledMemory 16Meg/16 MB RAM: ""
+*InstalledMemory 20Meg/20 MB RAM: ""
+*InstalledMemory 22Meg/22 MB RAM: ""
+*InstalledMemory 24Meg/24 MB RAM: ""
+*InstalledMemory 28Meg/28 MB RAM: ""
+*InstalledMemory 36Meg/36 MB RAM: ""
+*InstalledMemory 38Meg/38 MB RAM: ""
+*InstalledMemory 40Meg/40 MB RAM: ""
+*InstalledMemory 44Meg/44 MB RAM: ""
+*InstalledMemory 52Meg/52 MB RAM: ""
+*InstalledMemory 68Meg/68 MB RAM: ""
+*?InstalledMemory: "save
+ currentsystemparams /RamSize get
+ 1048576 div round cvi dup 0 lt {pop 0} if
+ [
+  [(68Meg) 68]
+  [(52Meg) 52]
+  [(44Meg) 44]
+  [(40Meg) 40]
+  [(38Meg) 38]
+  [(36Meg) 36]
+  [(28Meg) 28]
+  [(24Meg) 24]
+  [(22Meg) 22]
+  [(20Meg) 20]
+  [(16Meg) 16]
+  [(14Meg) 14]
+  [(12Meg) 12]
+  [(10Meg) 10]
+  [(8Meg)   8]
+  [(6Meg)   6]
+  [(4Meg)   4]
+ ]
+ {aload pop 2 index le {exit}{pop} ifelse} forall
+ = flush pop
+restore"
+*End
+*CloseUI: *InstalledMemory
+*CloseGroup: InstallableOptions
+*UIConstraints: *Option1 False *InputSlot Tray3
+*UIConstraints: *Option2 False *InputSlot Envelope
+*UIConstraints: *Option3 False *Duplex
+*UIConstraints: *InputSlot Tray3 *Option1 False
+*UIConstraints: *InputSlot Envelope *Option2 False
+*UIConstraints: *Duplex *Option3 False
+*UIConstraints: *PageSize A3 *InputSlot Tray1
+*UIConstraints: *InputSlot Tray1 *PageSize A3
+*UIConstraints: *PageRegion A3 *InputSlot Tray1
+*UIConstraints: *InputSlot Tray1 *PageRegion A3
+*UIConstraints: *PageSize Tabloid *InputSlot Tray1
+*UIConstraints: *InputSlot Tray1 *PageSize Tabloid
+*UIConstraints: *PageRegion Tabloid *InputSlot Tray1
+*UIConstraints: *InputSlot Tray1 *PageRegion Tabloid
+*UIConstraints: *PageSize Executive *InputSlot Tray1
+*UIConstraints: *PageSize Executive *InputSlot Tray2
+*UIConstraints: *PageSize Executive *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageSize Executive
+*UIConstraints: *InputSlot Tray2 *PageSize Executive
+*UIConstraints: *InputSlot Tray3 *PageSize Executive
+*UIConstraints: *PageRegion Executive *InputSlot Tray1
+*UIConstraints: *PageRegion Executive *InputSlot Tray2
+*UIConstraints: *PageRegion Executive *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageRegion Executive
+*UIConstraints: *InputSlot Tray2 *PageRegion Executive
+*UIConstraints: *InputSlot Tray3 *PageRegion Executive
+*UIConstraints: *PageSize ISOB5 *InputSlot Tray1
+*UIConstraints: *PageSize ISOB5 *InputSlot Tray2
+*UIConstraints: *PageSize ISOB5 *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageSize ISOB5
+*UIConstraints: *InputSlot Tray2 *PageSize ISOB5
+*UIConstraints: *InputSlot Tray3 *PageSize ISOB5
+*UIConstraints: *PageRegion ISOB5 *InputSlot Tray1
+*UIConstraints: *PageRegion ISOB5 *InputSlot Tray2
+*UIConstraints: *PageRegion ISOB5 *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageRegion ISOB5
+*UIConstraints: *InputSlot Tray2 *PageRegion ISOB5
+*UIConstraints: *InputSlot Tray3 *PageRegion ISOB5
+*UIConstraints: *PageSize A5 *InputSlot Tray1
+*UIConstraints: *PageSize A5 *InputSlot Tray2
+*UIConstraints: *PageSize A5 *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageSize A5
+*UIConstraints: *InputSlot Tray2 *PageSize A5
+*UIConstraints: *InputSlot Tray3 *PageSize A5
+*UIConstraints: *PageRegion A5 *InputSlot Tray1
+*UIConstraints: *PageRegion A5 *InputSlot Tray2
+*UIConstraints: *PageRegion A5 *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageRegion A5
+*UIConstraints: *InputSlot Tray2 *PageRegion A5
+*UIConstraints: *InputSlot Tray3 *PageRegion A5
+*UIConstraints: *PageSize B5 *InputSlot Tray1
+*UIConstraints: *PageSize B5 *InputSlot Tray2
+*UIConstraints: *PageSize B5 *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageSize B5
+*UIConstraints: *InputSlot Tray2 *PageSize B5
+*UIConstraints: *InputSlot Tray3 *PageSize B5
+*UIConstraints: *PageRegion B5 *InputSlot Tray1
+*UIConstraints: *PageRegion B5 *InputSlot Tray2
+*UIConstraints: *PageRegion B5 *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageRegion B5
+*UIConstraints: *InputSlot Tray2 *PageRegion B5
+*UIConstraints: *InputSlot Tray3 *PageRegion B5
+*UIConstraints: *PageSize Env10 *InputSlot Tray1
+*UIConstraints: *PageSize Env10 *InputSlot Tray2
+*UIConstraints: *PageSize Env10 *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageSize Env10
+*UIConstraints: *InputSlot Tray2 *PageSize Env10
+*UIConstraints: *InputSlot Tray3 *PageSize Env10
+*UIConstraints: *PageRegion Env10 *InputSlot Tray1
+*UIConstraints: *PageRegion Env10 *InputSlot Tray2
+*UIConstraints: *PageRegion Env10 *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageRegion Env10
+*UIConstraints: *InputSlot Tray2 *PageRegion Env10
+*UIConstraints: *InputSlot Tray3 *PageRegion Env10
+*UIConstraints: *PageSize EnvC5 *InputSlot Tray1
+*UIConstraints: *PageSize EnvC5 *InputSlot Tray2
+*UIConstraints: *PageSize EnvC5 *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageSize EnvC5
+*UIConstraints: *InputSlot Tray2 *PageSize EnvC5
+*UIConstraints: *InputSlot Tray3 *PageSize EnvC5
+*UIConstraints: *PageRegion EnvC5 *InputSlot Tray1
+*UIConstraints: *PageRegion EnvC5 *InputSlot Tray2
+*UIConstraints: *PageRegion EnvC5 *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageRegion EnvC5
+*UIConstraints: *InputSlot Tray2 *PageRegion EnvC5
+*UIConstraints: *InputSlot Tray3 *PageRegion EnvC5
+*UIConstraints: *PageSize EnvDL *InputSlot Tray1
+*UIConstraints: *PageSize EnvDL *InputSlot Tray2
+*UIConstraints: *PageSize EnvDL *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageSize EnvDL
+*UIConstraints: *InputSlot Tray2 *PageSize EnvDL
+*UIConstraints: *InputSlot Tray3 *PageSize EnvDL
+*UIConstraints: *PageRegion EnvDL *InputSlot Tray1
+*UIConstraints: *PageRegion EnvDL *InputSlot Tray2
+*UIConstraints: *PageRegion EnvDL *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageRegion EnvDL
+*UIConstraints: *InputSlot Tray2 *PageRegion EnvDL
+*UIConstraints: *InputSlot Tray3 *PageRegion EnvDL
+*UIConstraints: *PageSize EnvMonarch *InputSlot Tray1
+*UIConstraints: *PageSize EnvMonarch *InputSlot Tray2
+*UIConstraints: *PageSize EnvMonarch *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageSize EnvMonarch
+*UIConstraints: *InputSlot Tray2 *PageSize EnvMonarch
+*UIConstraints: *InputSlot Tray3 *PageSize EnvMonarch
+*UIConstraints: *PageRegion EnvMonarch *InputSlot Tray1
+*UIConstraints: *PageRegion EnvMonarch *InputSlot Tray2
+*UIConstraints: *PageRegion EnvMonarch *InputSlot Tray3
+*UIConstraints: *InputSlot Tray1 *PageRegion EnvMonarch
+*UIConstraints: *InputSlot Tray2 *PageRegion EnvMonarch
+*UIConstraints: *InputSlot Tray3 *PageRegion EnvMonarch
+*UIConstraints: *InputSlot Envelope *PageSize Letter
+*UIConstraints: *InputSlot Envelope *PageSize Legal
+*UIConstraints: *InputSlot Envelope *PageSize A3
+*UIConstraints: *InputSlot Envelope *PageSize A4
+*UIConstraints: *InputSlot Envelope *PageSize A5
+*UIConstraints: *InputSlot Envelope *PageSize B4
+*UIConstraints: *InputSlot Envelope *PageSize B5
+*UIConstraints: *InputSlot Envelope *PageSize Executive
+*UIConstraints: *InputSlot Envelope *PageSize Tabloid
+*UIConstraints: *PageSize Letter *InputSlot Envelope
+*UIConstraints: *PageSize Legal *InputSlot Envelope
+*UIConstraints: *PageSize A3 *InputSlot Envelope
+*UIConstraints: *PageSize A4 *InputSlot Envelope
+*UIConstraints: *PageSize A5 *InputSlot Envelope
+*UIConstraints: *PageSize B4 *InputSlot Envelope
+*UIConstraints: *PageSize B5 *InputSlot Envelope
+*UIConstraints: *PageSize Executive *InputSlot Envelope
+*UIConstraints: *PageSize Tabloid *InputSlot Envelope
+*UIConstraints: *InputSlot Envelope *PageRegion Letter
+*UIConstraints: *InputSlot Envelope *PageRegion Legal
+*UIConstraints: *InputSlot Envelope *PageRegion A3
+*UIConstraints: *InputSlot Envelope *PageRegion A4
+*UIConstraints: *InputSlot Envelope *PageRegion A5
+*UIConstraints: *InputSlot Envelope *PageRegion B4
+*UIConstraints: *InputSlot Envelope *PageRegion B5
+*UIConstraints: *InputSlot Envelope *PageRegion Executive
+*UIConstraints: *InputSlot Envelope *PageRegion Tabloid
+*UIConstraints: *PageRegion Letter *InputSlot Envelope
+*UIConstraints: *PageRegion Legal *InputSlot Envelope
+*UIConstraints: *PageRegion A3 *InputSlot Envelope
+*UIConstraints: *PageRegion A4 *InputSlot Envelope
+*UIConstraints: *PageRegion A5 *InputSlot Envelope
+*UIConstraints: *PageRegion B4 *InputSlot Envelope
+*UIConstraints: *PageRegion B5 *InputSlot Envelope
+*UIConstraints: *PageRegion Executive *InputSlot Envelope
+*UIConstraints: *PageRegion Tabloid *InputSlot Envelope
+*UIConstraints: *Duplex *PageSize Env10
+*UIConstraints: *Duplex *PageSize EnvC5
+*UIConstraints: *Duplex *PageSize EnvDL
+*UIConstraints: *Duplex *PageSize EnvMonarch
+*UIConstraints: *Duplex *PageSize ISOB5
+*UIConstraints: *PageSize Env10 *Duplex
+*UIConstraints: *PageSize EnvC5 *Duplex
+*UIConstraints: *PageSize EnvDL *Duplex
+*UIConstraints: *PageSize EnvMonarch *Duplex
+*UIConstraints: *PageSize ISOB5 *Duplex
+*UIConstraints: *Duplex *PageRegion Env10
+*UIConstraints: *Duplex *PageRegion EnvC5
+*UIConstraints: *Duplex *PageRegion EnvDL
+*UIConstraints: *Duplex *PageRegion EnvMonarch
+*UIConstraints: *Duplex *PageRegion ISOB5
+*UIConstraints: *PageRegion Env10 *Duplex
+*UIConstraints: *PageRegion EnvC5 *Duplex
+*UIConstraints: *PageRegion EnvDL *Duplex
+*UIConstraints: *PageRegion EnvMonarch *Duplex
+*UIConstraints: *PageRegion ISOB5 *Duplex
+*LanguageLevel: "2"
+*Protocols: PJL TBCP
+*JCLBegin: "<1B>%-12345X@PJL ENTER LANGUAGE=POSTSCRIPT"
+*JCLToPSInterpreter: "<0A>"
+*JCLEnd: "<1B>%-12345X@PJL EOJ<0A><1B>%-12345X"
+*FreeVM: "1127000"
+*VMOption 4Meg/4 MB RAM: "1127000"
+*VMOption 6Meg/6 MB RAM: "1127000"
+*VMOption 8Meg/8 MB RAM: "2306000"
+*VMOption 10Meg/10 MB RAM: "2306000"
+*VMOption 12Meg/12 MB RAM: "2306000"
+*VMOption 14Meg/14 MB RAM: "2306000"
+*VMOption 16Meg/16 MB RAM: "2814000"
+*VMOption 20Meg/20 MB RAM: "3838000"
+*VMOption 22Meg/22 MB RAM: "3838000"
+*VMOption 24Meg/24 MB RAM: "5886000"
+*VMOption 28Meg/28 MB RAM: "5886000"
+*VMOption 36Meg/36 MB RAM: "6894000"
+*VMOption 38Meg/38 MB RAM: "6894000"
+*VMOption 40Meg/40 MB RAM: "7918000"
+*VMOption 44Meg/44 MB RAM: "7918000"
+*VMOption 52Meg/52 MB RAM: "7918000"
+*VMOption 68Meg/68 MB RAM: "9975000"
+*ColorDevice: False
+*TTRasterizer: Type42
+*?TTRasterizer: "save
+ 42 /FontType resourcestatus
+ {pop pop (Type42)} {(No Type42)} ifelse = flush
+restore"
+*End
+*Password: "()"
+*ExitServer: "
+  count 0 eq
+  {false}
+  {true exch startjob}
+  ifelse
+  not
+  {
+    (WARNING: Cannot modify initial VM.) =
+    (Missing or invalid password.) =
+    (Please contact the author of this software.) = flush quit
+  } if"
+*End
+*DefaultResolution: 600x600dpi/600x600dpi
+*OpenUI *Duplex/Duplex: PickOne
+*OrderDependency: 50.0 AnySetup *Duplex
+*DefaultDuplex: None
+*Duplex None/Off: "
+ (<<) cvx exec /Duplex false /Tumble false
+   /Policies (<<) cvx exec /Duplex 2(>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*Duplex DuplexNoTumble/Long edge: "
+ (<<) cvx exec /Duplex true /Tumble false
+   /Policies (<<) cvx exec /Duplex 2(>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*Duplex DuplexTumble/Short edge: "
+ (<<) cvx exec /Duplex true /Tumble true
+   /Policies (<<) cvx exec /Duplex 2(>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*?Duplex: "save
+ currentpagedevice dup /Duplex known
+ {
+  dup /Duplex get
+  {/Tumble get {(DuplexTumble)} {(DuplexNoTumble)} ifelse}
+  {pop (None)}
+  ifelse
+ } {pop (None)}
+ ifelse = flush
+restore"
+*End
+*CloseUI: *Duplex
+*RequiresPageRegion MPT: True
+*RequiresPageRegion Envelope: True
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 20.0 AnySetup *InputSlot
+*DefaultInputSlot: Tray3
+*InputSlot Tray1/Upper Cassette: "
+ currentpagedevice /InputAttributes get 0 get dup null eq {pop}
+ {dup /InputAttributes (<<) cvx exec /Priority [0 3 2 1 4] (>>) cvx exec put
+ setpagedevice} ifelse"
+*End
+*InputSlot MPT/Multi-purpose Tray: "
+ currentpagedevice /InputAttributes get 1 get dup null eq {pop}
+ {dup /InputAttributes (<<) cvx exec /Priority [1 3 0 2 4] (>>) cvx exec put
+ setpagedevice} ifelse"
+*End
+*InputSlot Tray2/Lower Cassette: "
+ currentpagedevice /InputAttributes get 2 get dup null eq {pop}
+ {dup /InputAttributes (<<) cvx exec /Priority [2 3 0 1 4] (>>) cvx exec put
+ setpagedevice} ifelse"
+*End 
+*InputSlot Tray3/Paper Deck: "
+ currentpagedevice /InputAttributes get 3 get dup null eq {pop}
+ {dup /InputAttributes (<<) cvx exec /Priority [3 0 2 1 4] (>>) cvx exec put
+ setpagedevice} ifelse"
+*End 
+*InputSlot Envelope/Envelope Feeder: "
+ currentpagedevice /InputAttributes get 4 get dup null eq {pop}
+ {dup /InputAttributes (<<) cvx exec /Priority [4 3 0 2 1] (>>) cvx exec put
+ setpagedevice} ifelse"
+*End
+*?InputSlot: "save
+ (<<) cvx exec
+   /0 (Tray1)
+   /1 (MPT)
+   /2 (Tray2)
+   /3 (Tray3)
+   /4 (Envelope)
+ (>>) cvx exec
+ currentpagedevice /InputAttributes get dup /Priority known
+ {/Priority get 0 get (  ) cvs cvn get}
+ {dup length 1 eq
+   {{pop} forall (       ) cvs cvn get}
+   {pop pop (Unknown)}
+   ifelse
+ }
+ ifelse = flush
+restore"
+*End
+*CloseUI: *InputSlot
+*OpenUI *ManualFeed/Manual Feed: Boolean
+*OrderDependency: 20.0 AnySetup *ManualFeed
+*DefaultManualFeed: False
+*ManualFeed True/True:  "(<<) cvx exec /ManualFeed true (>>) cvx exec setpagedevice"
+*ManualFeed False/False: "(<<) cvx exec /ManualFeed false (>>) cvx exec setpagedevice"
+*?ManualFeed: "save
+ currentpagedevice /ManualFeed get
+ {(True)} {(False)} ifelse = flush
+restore"
+*End
+*CloseUI: *ManualFeed
+*OpenUI *TraySwitch/Automatic Tray Switch: Boolean
+*OrderDependency: 40.0 AnySetup *TraySwitch
+*DefaultTraySwitch: True
+*TraySwitch True/On:  "(<<) cvx exec /TraySwitch true (>>) cvx exec setpagedevice"
+*TraySwitch False/Off: "(<<) cvx exec /TraySwitch false (>>) cvx exec setpagedevice"
+*?TraySwitch: "save
+ currentpagedevice /TraySwitch get
+ {(True)} {(False)} ifelse = flush
+ restore"
+*End
+*CloseUI: *TraySwitch
+*OpenUI *OutputBin/Output Bin: PickOne
+*OrderDependency: 25.0 AnySetup *OutputBin
+*DefaultOutputBin: Main
+*OutputBin Main/Main: "
+  (<<) cvx exec /OutputType (STD) (>>) cvx exec setpagedevice"
+*End
+*OutputBin Face-Up: "
+  (<<) cvx exec /OutputType (FACE-UP) (>>) cvx exec setpagedevice"
+*End
+*?OutputBin: "save
+ currentpagedevice dup /OutputType known
+ {/OutputType get
+ [
+ [ (Main)	    (STD) ]
+ [ (Face-Up)	    (FACE-UP) ]
+ ]
+ {aload pop 2 index eq {(0) exit}{pop} ifelse} forall
+ (0) eq {exch pop} {(Unknown)} ifelse
+ }
+ {pop (Unknown)} ifelse
+ = flush
+restore"
+*End
+*CloseUI: *OutputBin
+*OpenUI *OutputMode/Print Quality: PickOne
+*OrderDependency: 50.0 AnySetup *OutputMode
+*DefaultOutputMode: TruRes
+*OutputMode None/Normal: "
+ (<<) cvx exec/PostRenderingEnhance false
+   /PostRenderingEnhanceDetails
+     (<<) cvx exec /Type 18 /REValue 0 /TonerSaver 0(>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*OutputMode TruRes/Resolution Enhancement: "
+ (<<) cvx exec/PostRenderingEnhance true
+   /PostRenderingEnhanceDetails
+     (<<) cvx exec /Type 18 /REValue 1 /TonerSaver 0(>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*OutputMode TonerSaver/Toner Saver Mode: "
+ (<<) cvx exec/PostRenderingEnhance true
+   /PostRenderingEnhanceDetails
+     (<<) cvx exec /Type 18 /REValue 0 /TonerSaver 1(>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*?OutputMode: "save
+ currentpagedevice dup /PostRenderingEnhance known
+ {dup /PostRenderingEnhance get
+  {
+   /PostRenderingEnhanceDetails get
+   dup /Type get 18 eq
+   {
+    dup /REValue get 8 mul exch
+    /TonerSaver get add dup 8 eq
+    {pop (TruRes)}
+    {1 eq {(TonerSaver)} {(None)}ifelse}
+    ifelse
+   }
+   {pop (None)} ifelse
+  }
+  {pop (None)}
+  ifelse}
+ {pop (None)}
+ ifelse = flush
+restore"
+*End
+*CloseUI: *OutputMode
+*OpenUI *CNJamRecovery/Jam Recovery: Boolean
+*OrderDependency: 50.0 AnySetup *CNJamRecovery
+*DefaultCNJamRecovery: False
+*CNJamRecovery False/Off: "
+  (<<) cvx exec /ExitJamRecovery false(>>) cvx exec setpagedevice"
+*End
+*CNJamRecovery True/On: "
+  (<<) cvx exec /ExitJamRecovery true(>>) cvx exec setpagedevice"
+*End
+*?CNJamRecovery: "save
+ currentpagedevice dup /ExitJamRecovery known
+ {/ExitJamRecovery get {(True)}{(False)} ifelse}
+ {pop (None)}
+ ifelse = flush
+restore"
+*End
+*CloseUI: *CNJamRecovery
+*ScreenFreq: "85.0"
+*ScreenAngle: "45.0"
+*LandscapeOrientation:  Plus90
+*OpenUI *PageSize: PickOne
+*OrderDependency: 55.0 AnySetup *PageSize
+*DefaultPageSize: A4
+*PageSize Letter/Letter: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [612 792] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageSize Legal/Legal: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [612 1008] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageSize A3/A3: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [842 1191] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageSize A4/A4: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [595 842] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageSize A5/A5: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [420 595] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageSize B4/B4: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [729 1032] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageSize B5/B5-JIS: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [516 729] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageSize Executive/Executive: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [522 756] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageSize Tabloid/11x17: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [792 1224] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageSize ISOB5/B5-ISO: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [499 709] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageSize Env10/Comm10 Envelope: "
+ userdict /setpagedevice
+ [systemdict /setpagedevice get 297 684 /translate load 180 /rotate load] cvx put
+ (<<) cvx exec /PageSize [297 684] /ImagingBBox null
+   /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageSize EnvC5/C5 Envelope: "
+ userdict /setpagedevice
+ [systemdict /setpagedevice get 459 649 /translate load 180 /rotate load] cvx put
+ (<<) cvx exec /PageSize [459 649] /ImagingBBox null
+   /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageSize EnvDL/DL Envelope: "
+ userdict /setpagedevice
+ [systemdict /setpagedevice get 312 624 /translate load 180 /rotate load] cvx put
+ (<<) cvx exec /PageSize [312 624] /ImagingBBox null
+   /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageSize EnvMonarch/Monarch Envelope: "
+ userdict /setpagedevice
+ [systemdict /setpagedevice get 279 540 /translate load 180 /rotate load] cvx put
+ (<<) cvx exec /PageSize [279 540] /ImagingBBox null
+   /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*?PageSize: "
+  save
+  currentpagedevice /PageSize get aload pop
+  2 copy gt {exch} if
+  (Unknown)
+  (<<) cvx exec
+     [612 792]  (Letter)
+     [612 1008] (Legal)
+     [842 1191] (A3)
+     [595 842]  (A4)
+     [420 595]  (A5)
+     [729 1032] (B4)
+     [516 729]  (B5)
+     [522 756]  (Executive)
+     [792 1224] (Tabloid)
+     [499 709]  (ISOB5)
+     [297 684]  (Env10)
+     [459 649]  (EnvC5)
+     [312 624]  (EnvDL)
+     [279 540]  (EnvMonarch)
+  (>>) cvx exec
+  { exch aload pop
+    4 index sub abs 5 le exch 5 index sub abs 5 le and
+    {exch pop exit}
+    {pop}
+    ifelse
+  } bind forall
+  = flush pop pop
+  restore"
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion:  PickOne
+*OrderDependency: 55.0 AnySetup *PageRegion
+*DefaultPageRegion: A4
+*PageRegion Letter/Letter: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [612 792] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageRegion Legal/Legal: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [612 1008] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageRegion A3/A3: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [842 1191] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageRegion A4/A4: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [595 842] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageRegion A5/A5: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [420 595] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageRegion B4/B4: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [729 1032] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageRegion B5/B5-JIS: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [516 729] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageRegion Executive/Executive: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [522 756] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageRegion Tabloid/11x17: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [792 1224] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageRegion ISOB5/B5-ISO: "
+ userdict /setpagedevice systemdict /setpagedevice get put
+ (<<) cvx exec /PageSize [499 709] /ImagingBBox null
+ /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageRegion Env10/Comm10 Envelope: "
+ userdict /setpagedevice
+ [systemdict /setpagedevice get 297 684 /translate load 180 /rotate load] cvx put
+ (<<) cvx exec /PageSize [297 684] /ImagingBBox null
+   /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageRegion EnvC5/C5 Envelope: "
+ userdict /setpagedevice
+ [systemdict /setpagedevice get 459 649 /translate load 180 /rotate load] cvx put
+ (<<) cvx exec /PageSize [459 649] /ImagingBBox null
+   /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageRegion EnvDL/DL Envelope: "
+ userdict /setpagedevice
+ [systemdict /setpagedevice get 312 624 /translate load 180 /rotate load] cvx put
+ (<<) cvx exec /PageSize [312 624] /ImagingBBox null
+   /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*PageRegion EnvMonarch/Monarch Envelope: "
+ userdict /setpagedevice
+ [systemdict /setpagedevice get 279 540 /translate load 180 /rotate load] cvx put
+ (<<) cvx exec /PageSize [279 540] /ImagingBBox null
+   /Policies (<<) cvx exec /PageSize 2 (>>) cvx exec
+ (>>) cvx exec setpagedevice"
+*End
+*CloseUI: *PageRegion
+*DefaultImageableArea: A4
+*ImageableArea Letter/Letter: "12.06 12.0 600.06 780.0"
+*ImageableArea Legal/Legal: "12.76 17.07 596.44 990.99"
+*ImageableArea A3/A3: "12.76 17.01 826.84 1173.45"
+*ImageableArea A4/A4: "12.76 17.01 582.40 823.41"
+*ImageableArea A5/A5: "12.76 17.01 404.44 578.25"
+*ImageableArea B4/B4: "12.76 17.01 715.48 1014.75"
+*ImageableArea B5/B5-JIS: "12.76 17.01 500.44 711.45"
+*ImageableArea Executive/Executive: "12.76 17.07 508.12 738.99"
+*ImageableArea Tabloid/11x17: "12.76 17.07 776.92 1206.99"
+*ImageableArea ISOB5/B5-ISO: "12.76 17.07 485.08 691.71"
+*ImageableArea Env10/Comm10 Envelope: "12.76 17.07 281.56 666.99"
+*ImageableArea EnvC5/C5 Envelope: "12.76 17.01 442.84 632.01"
+*ImageableArea EnvDL/DL Envelope: "12.76 17.01 296.92 606.57"
+*ImageableArea EnvMonarch/Monarch Envelope: "12.76 17.07 262.36 522.99"
+*?ImageableArea: "save
+ /cvp {(                ) cvs print ( )print} bind def
+ /upperright {10000 mul floor 10000 div} bind def
+ /lowerleft {10000 mul ceiling 10000 div} bind def
+ newpath clippath pathbbox
+ 4 -2 roll exch 2 {lowerleft cvp} repeat
+ exch 2 {upperright cvp} repeat ( ) = flush
+restore"
+*End
+*DefaultPaperDimension: A4
+*PaperDimension Letter/Letter: "612 792"
+*PaperDimension Legal/Legal: "612 1008"
+*PaperDimension A3/A3: "842 1191"
+*PaperDimension A4/A4: "595 842"
+*PaperDimension A5/A5: "420 595"
+*PaperDimension B4/B4: "729 1032"
+*PaperDimension B5/B5-JIS: "516 729"
+*PaperDimension Executive/Executive: "522 756"
+*PaperDimension Tabloid/11x17: "792 1224"
+*PaperDimension ISOB5/B5-ISO: "499 709"
+*PaperDimension Env10/Comm10 Envelope: "297 684"
+*PaperDimension EnvC5/C5 Envelope: "459 649"
+*PaperDimension EnvDL/DL Envelope: "312 624"
+*PaperDimension EnvMonarch/Monarch Envelope: "279 540"
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.006S)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.006S)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.007S)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.007S)" Standard ROM
+*Font Bookman-Demi: Standard "(001.004S)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.004S)" Standard ROM
+*Font Bookman-Light: Standard "(001.004S)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.004S)" Standard ROM
+*Font Courier: Standard "(002.004S)" Standard ROM
+*Font Courier-Bold: Standard "(002.004S)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002.004S)" Standard ROM
+*Font Courier-Oblique: Standard "(002.004S)" Standard ROM
+*Font Helvetica-Condensed: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Condensed-Bold: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Condensed-Oblique: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Condensed-BoldObl: Standard "(001.006S)" Standard ROM
+*Font Helvetica: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.007S)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.006S)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.007S)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.007S)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007S)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.009S)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.007S)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.006S)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.007S)" Standard ROM
+*Font Palatino-Bold: Standard "(001.005S)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.005S)" Standard ROM
+*Font Palatino-Italic: Standard "(001.005S)" Standard ROM
+*Font Palatino-Roman: Standard "(001.005S)" Standard ROM
+*Font Symbol: Special "(001.007S)" Special ROM
+*Font Times-Bold: Standard "(001.007S)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.009S)" Standard ROM
+*Font Times-Italic: Standard "(001.007S)" Standard ROM
+*Font Times-Roman: Standard "(001.007S)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.007S)" Standard ROM
+*Font ZapfDingbats: Special "(001.004S)" Special ROM

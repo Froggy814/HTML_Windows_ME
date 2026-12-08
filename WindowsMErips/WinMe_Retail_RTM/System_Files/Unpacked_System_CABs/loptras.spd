@@ -1,0 +1,842 @@
+*PPD-Adobe: "4.2"
+*% LOPTRAS.spd: Simplified form of LOPTRAS.ppd
+*LanguageEncoding: WindowsANSI
+*PCFileName: "LOPTRAS.PPD"
+*Product: "(Lexmark Optra S Laser Printer)"
+*PSVersion: "( )"
+*ModelName: "Lexmark Optra S Laser Printer"
+*ShortNickName: "Lexmark Optra S PS"
+*NickName: "Lexmark Optra S PS"
+*OpenGroup: InstallableOptions/Options Installed
+*OpenUI *Option1/Tray 2: Boolean
+*DefaultOption1: False
+*Option1 True/Installed: ""
+*Option1 False/Not Installed: ""
+*CloseUI: *Option1
+*OpenUI *Option2/Tray 3: Boolean
+*DefaultOption2: False
+*Option2 True/Installed: ""
+*Option2 False/Not Installed: ""
+*CloseUI: *Option2
+*OpenUI *Option3/Tray 4: Boolean
+*DefaultOption3: False
+*Option3 True/Installed: ""
+*Option3 False/Not Installed: ""
+*CloseUI: *Option3
+*OpenUI *Option4/Tray 5: Boolean
+*DefaultOption4: False
+*Option4 True/Installed: ""
+*Option4 False/Not Installed: ""
+*CloseUI: *Option4
+*OpenUI *Option5/MP Feeder: Boolean
+*DefaultOption5: False
+*Option5 True/Installed: ""
+*Option5 False/Not Installed: ""
+*CloseUI: *Option5
+*OpenUI *Option6/Envelope Feeder: Boolean
+*DefaultOption6: False
+*Option6 True/Installed: ""
+*Option6 False/Not Installed: ""
+*CloseUI: *Option6
+*OpenUI *Option7/Number of Output Bins: Boolean
+*DefaultOption7: False
+*Option7 False/Standard Bin Only: ""
+*Option7 1Bin/1 Extra Bin: ""
+*Option7 2Bin/2 Extra Bins: ""
+*Option7 3Bin/3 Extra Bins: ""
+*Option7 4Bin/4 Extra Bins: ""
+*Option7 5Bin/5 Extra Bins: ""
+*Option7 6Bin/6 Extra Bins: ""
+*Option7 7Bin/7 Extra Bins: ""
+*Option7 8Bin/8 Extra Bins: ""
+*Option7 9Bin/9 Extra Bins: ""
+*Option7 10Bin/10 Extra Bins: ""
+*Option7 11Bin/11 Extra Bins: ""
+*Option7 12Bin/12 Extra Bins: ""
+*Option7 13Bin/13 Extra Bins: ""
+*Option7 14Bin/14 Extra Bins: ""
+*Option7 15Bin/15 Extra Bins: ""
+*CloseUI: *Option7
+*OpenUI *Option8/Duplexer: Boolean
+*DefaultOption8: False
+*Option8 True/Installed: ""
+*Option8 False/Not Installed: ""
+*CloseUI: *Option8
+*OpenUI *Option9/Flash Memory Card: PickOne
+*DefaultOption9: False
+*Option9 False/Not Installed: ""
+*Option9 True/Installed: ""
+*CloseUI: *Option9
+*OpenUI *Option10/Printer Hard Disk: Boolean
+*DefaultOption10: False
+*Option10 False/Not Installed: ""
+*Option10 True/Installed: ""
+*CloseUI: *Option10
+*OpenUI *InstalledMemory/Printer Memory: PickOne
+*DefaultInstalledMemory: 2Meg
+*InstalledMemory 2Meg/2 Mb Printer Memory: ""
+*InstalledMemory 4Meg/4 Mb Printer Memory: ""
+*InstalledMemory 6Meg/6 Mb Printer Memory: ""
+*InstalledMemory 8Meg/8 Mb Printer Memory: ""
+*InstalledMemory 10Meg/10 Mb Printer Memory: ""
+*InstalledMemory 12Meg/12 Mb Printer Memory: ""
+*InstalledMemory 14Meg/14 Mb Printer Memory: ""
+*InstalledMemory 16Meg/16 Mb Printer Memory: ""
+*InstalledMemory 18Meg/18 Mb Printer Memory: ""
+*InstalledMemory 20Meg/20 Mb Printer Memory: ""
+*InstalledMemory 22Meg/22 Mb Printer Memory: ""
+*InstalledMemory 24Meg/24 Mb Printer Memory: ""
+*InstalledMemory 28Meg/28 Mb Printer Memory: ""
+*InstalledMemory 34Meg/34 Mb Printer Memory: ""
+*InstalledMemory 36Meg/36 Mb Printer Memory: ""
+*InstalledMemory 38Meg/38 Mb Printer Memory: ""
+*InstalledMemory 40Meg/40 Mb Printer Memory: ""
+*InstalledMemory 44Meg/44 Mb Printer Memory: ""
+*InstalledMemory 52Meg/52 Mb Printer Memory: ""
+*InstalledMemory 68Meg/68 Mb Printer Memory: ""
+*CloseUI: *InstalledMemory
+*CloseGroup: InstallableOptions
+*UIConstraints: *Option1 False *InputSlot Tray2
+*UIConstraints: *Option2 False *InputSlot Tray3
+*UIConstraints: *Option3 False *InputSlot Tray4
+*UIConstraints: *Option4 False *InputSlot Tray5
+*UIConstraints: *Option5 False *InputSlot MultiPurpose
+*UIConstraints: *Option6 False *InputSlot Feeder
+*UIConstraints: *Option7 False *OutputBin
+*UIConstraints: *Option7 False *StapleLocation
+*UIConstraints: *OutputBin False *StapleLocation
+*UIConstraints: *Option7 1Bin  *OutputBin Bin2
+*UIConstraints: *Option7 1Bin  *OutputBin Bin3
+*UIConstraints: *Option7 1Bin  *OutputBin Bin4
+*UIConstraints: *Option7 1Bin  *OutputBin Bin5
+*UIConstraints: *Option7 1Bin  *OutputBin Bin6
+*UIConstraints: *Option7 1Bin  *OutputBin Bin7
+*UIConstraints: *Option7 1Bin  *OutputBin Bin8
+*UIConstraints: *Option7 1Bin  *OutputBin Bin9
+*UIConstraints: *Option7 1Bin  *OutputBin Bin10
+*UIConstraints: *Option7 1Bin  *OutputBin Bin11
+*UIConstraints: *Option7 1Bin  *OutputBin Bin12
+*UIConstraints: *Option7 1Bin  *OutputBin Bin13
+*UIConstraints: *Option7 1Bin  *OutputBin Bin14
+*UIConstraints: *Option7 1Bin  *OutputBin Bin15
+*UIConstraints: *Option7 2Bin  *OutputBin Bin3
+*UIConstraints: *Option7 2Bin  *OutputBin Bin4
+*UIConstraints: *Option7 2Bin  *OutputBin Bin5
+*UIConstraints: *Option7 2Bin  *OutputBin Bin6
+*UIConstraints: *Option7 2Bin  *OutputBin Bin7
+*UIConstraints: *Option7 2Bin  *OutputBin Bin8
+*UIConstraints: *Option7 2Bin  *OutputBin Bin9
+*UIConstraints: *Option7 2Bin  *OutputBin Bin10
+*UIConstraints: *Option7 2Bin  *OutputBin Bin11
+*UIConstraints: *Option7 2Bin  *OutputBin Bin12
+*UIConstraints: *Option7 2Bin  *OutputBin Bin13
+*UIConstraints: *Option7 2Bin  *OutputBin Bin14
+*UIConstraints: *Option7 2Bin  *OutputBin Bin15
+*UIConstraints: *Option7 3Bin  *OutputBin Bin4
+*UIConstraints: *Option7 3Bin  *OutputBin Bin5
+*UIConstraints: *Option7 3Bin  *OutputBin Bin6
+*UIConstraints: *Option7 3Bin  *OutputBin Bin7
+*UIConstraints: *Option7 3Bin  *OutputBin Bin8
+*UIConstraints: *Option7 3Bin  *OutputBin Bin9
+*UIConstraints: *Option7 3Bin  *OutputBin Bin10
+*UIConstraints: *Option7 3Bin  *OutputBin Bin11
+*UIConstraints: *Option7 3Bin  *OutputBin Bin12
+*UIConstraints: *Option7 3Bin  *OutputBin Bin13
+*UIConstraints: *Option7 3Bin  *OutputBin Bin14
+*UIConstraints: *Option7 3Bin  *OutputBin Bin15
+*UIConstraints: *Option7 4Bin  *OutputBin Bin5
+*UIConstraints: *Option7 4Bin  *OutputBin Bin6
+*UIConstraints: *Option7 4Bin  *OutputBin Bin7
+*UIConstraints: *Option7 4Bin  *OutputBin Bin8
+*UIConstraints: *Option7 4Bin  *OutputBin Bin9
+*UIConstraints: *Option7 4Bin  *OutputBin Bin10
+*UIConstraints: *Option7 4Bin  *OutputBin Bin11
+*UIConstraints: *Option7 4Bin  *OutputBin Bin12
+*UIConstraints: *Option7 4Bin  *OutputBin Bin13
+*UIConstraints: *Option7 4Bin  *OutputBin Bin14
+*UIConstraints: *Option7 4Bin  *OutputBin Bin15
+*UIConstraints: *Option7 5Bin  *OutputBin Bin6
+*UIConstraints: *Option7 5Bin  *OutputBin Bin7
+*UIConstraints: *Option7 5Bin  *OutputBin Bin8
+*UIConstraints: *Option7 5Bin  *OutputBin Bin9
+*UIConstraints: *Option7 5Bin  *OutputBin Bin10
+*UIConstraints: *Option7 5Bin  *OutputBin Bin11
+*UIConstraints: *Option7 5Bin  *OutputBin Bin12
+*UIConstraints: *Option7 5Bin  *OutputBin Bin13
+*UIConstraints: *Option7 5Bin  *OutputBin Bin14
+*UIConstraints: *Option7 5Bin  *OutputBin Bin15
+*UIConstraints: *Option7 6Bin  *OutputBin Bin7
+*UIConstraints: *Option7 6Bin  *OutputBin Bin8
+*UIConstraints: *Option7 6Bin  *OutputBin Bin9
+*UIConstraints: *Option7 6Bin  *OutputBin Bin10
+*UIConstraints: *Option7 6Bin  *OutputBin Bin11
+*UIConstraints: *Option7 6Bin  *OutputBin Bin12
+*UIConstraints: *Option7 6Bin  *OutputBin Bin13
+*UIConstraints: *Option7 6Bin  *OutputBin Bin14
+*UIConstraints: *Option7 6Bin  *OutputBin Bin15
+*UIConstraints: *Option7 7Bin  *OutputBin Bin8
+*UIConstraints: *Option7 7Bin  *OutputBin Bin9
+*UIConstraints: *Option7 7Bin  *OutputBin Bin10
+*UIConstraints: *Option7 7Bin  *OutputBin Bin11
+*UIConstraints: *Option7 7Bin  *OutputBin Bin12
+*UIConstraints: *Option7 7Bin  *OutputBin Bin13
+*UIConstraints: *Option7 7Bin  *OutputBin Bin14
+*UIConstraints: *Option7 7Bin  *OutputBin Bin15
+*UIConstraints: *Option7 8Bin  *OutputBin Bin9
+*UIConstraints: *Option7 8Bin  *OutputBin Bin10
+*UIConstraints: *Option7 8Bin  *OutputBin Bin11
+*UIConstraints: *Option7 8Bin  *OutputBin Bin12
+*UIConstraints: *Option7 8Bin  *OutputBin Bin13
+*UIConstraints: *Option7 8Bin  *OutputBin Bin14
+*UIConstraints: *Option7 8Bin  *OutputBin Bin15
+*UIConstraints: *Option7 9Bin  *OutputBin Bin10
+*UIConstraints: *Option7 9Bin  *OutputBin Bin11
+*UIConstraints: *Option7 9Bin  *OutputBin Bin12
+*UIConstraints: *Option7 9Bin  *OutputBin Bin13
+*UIConstraints: *Option7 9Bin  *OutputBin Bin14
+*UIConstraints: *Option7 9Bin  *OutputBin Bin15
+*UIConstraints: *Option7 10Bin *OutputBin Bin11
+*UIConstraints: *Option7 10Bin *OutputBin Bin12
+*UIConstraints: *Option7 10Bin *OutputBin Bin13
+*UIConstraints: *Option7 10Bin *OutputBin Bin14
+*UIConstraints: *Option7 10Bin *OutputBin Bin15
+*UIConstraints: *Option7 11Bin *OutputBin Bin12
+*UIConstraints: *Option7 11Bin *OutputBin Bin13
+*UIConstraints: *Option7 11Bin *OutputBin Bin14
+*UIConstraints: *Option7 11Bin *OutputBin Bin15
+*UIConstraints: *Option7 12Bin *OutputBin Bin13
+*UIConstraints: *Option7 12Bin *OutputBin Bin14
+*UIConstraints: *Option7 12Bin *OutputBin Bin15
+*UIConstraints: *Option7 13Bin *OutputBin Bin14
+*UIConstraints: *Option7 13Bin *OutputBin Bin15
+*UIConstraints: *Option7 14Bin *OutputBin Bin15
+*UIConstraints: *Option8 False *Duplex
+*UIConstraints: *Resolution 300dpi *ImageEnhance
+*UIConstraints: *Resolution 1200dpi *ImageEnhance
+*UIConstraints: *Resolution 1200dpi *JCLPictureGrade
+*UIConstraints: *ImageEnhance True *Smoothing
+*UIConstraints: *JCLEconomode True *JCLDensity
+*UIConstraints: *JCLEconomode True *ImageEnhance
+*UIConstraints: *Resolution 1200dpi *Smoothing
+*UIConstraints: *PageSize Monarch     *InputSlot Tray1
+*UIConstraints: *PageSize C9          *InputSlot Tray1
+*UIConstraints: *PageSize Comm10      *InputSlot Tray1
+*UIConstraints: *PageSize DL          *InputSlot Tray1
+*UIConstraints: *PageSize C5          *InputSlot Tray1
+*UIConstraints: *PageSize ISOB5       *InputSlot Tray1
+*UIConstraints: *PageSize Other       *InputSlot Tray1
+*UIConstraints: *PageSize Monarch     *InputSlot Tray2
+*UIConstraints: *PageSize C9          *InputSlot Tray2
+*UIConstraints: *PageSize Comm10      *InputSlot Tray2
+*UIConstraints: *PageSize DL          *InputSlot Tray2
+*UIConstraints: *PageSize C5          *InputSlot Tray2
+*UIConstraints: *PageSize ISOB5       *InputSlot Tray2
+*UIConstraints: *PageSize Other       *InputSlot Tray2
+*UIConstraints: *PageSize Monarch     *InputSlot Tray3
+*UIConstraints: *PageSize C9          *InputSlot Tray3
+*UIConstraints: *PageSize Comm10      *InputSlot Tray3
+*UIConstraints: *PageSize DL          *InputSlot Tray3
+*UIConstraints: *PageSize C5          *InputSlot Tray3
+*UIConstraints: *PageSize ISOB5       *InputSlot Tray3
+*UIConstraints: *PageSize Other       *InputSlot Tray3
+*UIConstraints: *PageSize Monarch     *InputSlot Tray4
+*UIConstraints: *PageSize C9          *InputSlot Tray4
+*UIConstraints: *PageSize Comm10      *InputSlot Tray4
+*UIConstraints: *PageSize DL          *InputSlot Tray4
+*UIConstraints: *PageSize C5          *InputSlot Tray4
+*UIConstraints: *PageSize ISOB5       *InputSlot Tray4
+*UIConstraints: *PageSize Other       *InputSlot Tray4
+*UIConstraints: *PageSize Monarch     *InputSlot Tray5
+*UIConstraints: *PageSize C9          *InputSlot Tray5
+*UIConstraints: *PageSize Comm10      *InputSlot Tray5
+*UIConstraints: *PageSize DL          *InputSlot Tray5
+*UIConstraints: *PageSize C5          *InputSlot Tray5
+*UIConstraints: *PageSize ISOB5       *InputSlot Tray5
+*UIConstraints: *PageSize Other       *InputSlot Tray5
+*UIConstraints: *PageSize Monarch     *InputSlot Manual
+*UIConstraints: *PageSize C9          *InputSlot Manual
+*UIConstraints: *PageSize Comm10      *InputSlot Manual
+*UIConstraints: *PageSize DL          *InputSlot Manual
+*UIConstraints: *PageSize C5          *InputSlot Manual
+*UIConstraints: *PageSize ISOB5       *InputSlot Manual
+*UIConstraints: *PageSize Other       *InputSlot Manual
+*UIConstraints: *InputSlot Tray1      *MediaType Env
+*UIConstraints: *InputSlot Tray2      *MediaType Env
+*UIConstraints: *InputSlot Tray3      *MediaType Env
+*UIConstraints: *InputSlot Tray4      *MediaType Env
+*UIConstraints: *InputSlot Tray5      *MediaType Env
+*UIConstraints: *InputSlot Manual     *MediaType Env
+*UIConstraints: *PageSize Letter       *InputSlot Feeder
+*UIConstraints: *PageSize Legal        *InputSlot Feeder
+*UIConstraints: *PageSize B5           *InputSlot Feeder
+*UIConstraints: *PageSize A4           *InputSlot Feeder
+*UIConstraints: *PageSize Executive    *InputSlot Feeder
+*UIConstraints: *PageSize A5           *InputSlot Feeder
+*UIConstraints: *PageSize Universal    *InputSlot Feeder
+*UIConstraints: *PageSize Letter       *InputSlot ManualEnvelope
+*UIConstraints: *PageSize Legal        *InputSlot ManualEnvelope
+*UIConstraints: *PageSize B5           *InputSlot ManualEnvelope
+*UIConstraints: *PageSize A4           *InputSlot ManualEnvelope
+*UIConstraints: *PageSize Executive    *InputSlot ManualEnvelope
+*UIConstraints: *PageSize A5           *InputSlot ManualEnvelope
+*UIConstraints: *PageSize Universal    *InputSlot ManualEnvelope
+*UIConstraints: *InputSlot Feeder              *MediaType Plain
+*UIConstraints: *InputSlot Feeder              *MediaType Card
+*UIConstraints: *InputSlot Feeder              *MediaType Transparency
+*UIConstraints: *InputSlot Feeder              *MediaType Labels
+*UIConstraints: *InputSlot Feeder              *MediaType Bond
+*UIConstraints: *InputSlot Feeder              *MediaType Letterhead
+*UIConstraints: *InputSlot Feeder              *MediaType Preprint
+*UIConstraints: *InputSlot Feeder              *MediaType Color
+*UIConstraints: *InputSlot ManualEnvelope      *MediaType Plain
+*UIConstraints: *InputSlot ManualEnvelope      *MediaType Card
+*UIConstraints: *InputSlot ManualEnvelope      *MediaType Transparency
+*UIConstraints: *InputSlot ManualEnvelope      *MediaType Labels
+*UIConstraints: *InputSlot ManualEnvelope      *MediaType Bond
+*UIConstraints: *InputSlot ManualEnvelope      *MediaType Letterhead
+*UIConstraints: *InputSlot ManualEnvelope      *MediaType Preprint
+*UIConstraints: *InputSlot ManualEnvelope      *MediaType Color
+*LanguageLevel: "2"
+*Protocols: PJL TBCP
+*TTRasterizer: Type42
+*ColorDevice: False
+*FreeVM:            "376000"
+*VMOption 2Meg:     "376000"
+*VMOption 4Meg:     "910000"
+*VMOption 6Meg:     "1034000"
+*VMOption 8Meg:     "1290000"
+*VMOption 10Meg:    "1290000"
+*VMOption 12Meg:    "1546000"
+*VMOption 14Meg:    "1546000"
+*VMOption 16Meg:    "2058000"
+*VMOption 18Meg:    "2058000"
+*VMOption 20Meg:    "2058000"
+*VMOption 22Meg:    "2058000"
+*VMOption 24Meg:    "2058000"
+*VMOption 28Meg:    "2058000"
+*VMOption 34Meg:    "2058000"
+*VMOption 36Meg:    "2058000"
+*VMOption 38Meg:    "2058000"
+*VMOption 40Meg:    "2058000"
+*VMOption 44Meg:    "2058000"
+*VMOption 52Meg:    "2058000"
+*VMOption 68Meg:    "2058000"
+*Password: "0"
+*ExitServer: "
+ count 0 eq   % is the password on the stack?
+ { true }
+ { dup        % potential password
+   statusdict /checkpassword get exec not
+ } ifelse
+ {  %  if no password or not valid
+   (WARNING : Cannot perform the exitserver command.) =
+   (Password supplied is not valid.) =
+   (Please contact the author of this software.) = flush
+   quit
+ } if
+ serverdict /exitserver get exec
+ "
+*End
+*JCLBegin: "<1B>%-12345X@PJL JOB<0A>"
+*JCLToPSInterpreter: "@PJL ENTER LANGUAGE = Postscript <0A>"
+*JCLEnd: "<1B>%-12345X@PJL EOJ <0A><1B>%-12345X"
+*JCLOpenUI *JCLDensity/Print Darkness: PickOne
+*DefaultJCLDensity: None
+*OrderDependency: 20 JCLSetup  *JCLDensity
+*JCLDensity None/Printer Setting: ""
+*JCLDensity VLIGHT/Lightest: "@PJL SET DENSITY = 1<0A>"
+*JCLDensity LIGHT/Lighter:   "@PJL SET DENSITY = 2<0A>"
+*JCLDensity NORMAL/Normal:   "@PJL SET DENSITY = 3<0A>"
+*JCLDensity DARK/Darker:     "@PJL SET DENSITY = 4<0A>"
+*JCLDensity VDARK/Darkest:   "@PJL SET DENSITY = 5<0A>"
+*JCLCloseUI: *JCLDensity
+*JCLOpenUI *JCLEconomode/Toner Saver: PickOne
+*DefaultJCLEconomode: None
+*OrderDependency: 10 JCLSetup  *JCLEconomode
+*JCLEconomode None/Printer Setting: ""
+*JCLEconomode True/On: "@PJL SET ECONOMODE = ON<0A>"
+*JCLEconomode False/Off: "@PJL SET ECONOMODE = OFF<0A>"
+*JCLCloseUI: *JCLEconomode
+*OpenUI *Resolution/Resolution:  PickOne
+*DefaultResolution: 600dpi
+*OrderDependency: 10 AnySetup *Resolution
+*Resolution 300dpi/300 dpi: "1 dict dup /HWResolution [300 300] put setpagedevice"
+*Resolution 600dpi/600 dpi: "1 dict dup /HWResolution [600 600] put setpagedevice"
+*Resolution 1200dpi/1200 dpi: "1 dict dup /HWResolution [1200 1200] put setpagedevice"
+*?Resolution: "
+ save
+ currentpagedevice /HWResolution get 0 get
+ (     ) cvs print (dpi) = flush
+ restore
+ "
+*End
+*CloseUI: *Resolution
+*OpenUI *Smoothing/Smoothing: PickOne
+*DefaultSmoothing: None
+*OrderDependency: 40 AnySetup *Smoothing
+*Smoothing None/Printer Setting: ""
+*Smoothing True/On:  "
+ 1 dict dup /PostRenderingEnhanceDetails 1 dict dup /REValue 2 put put setpagedevice"
+*End
+*Smoothing False/Off: "
+ 1 dict dup /PostRenderingEnhanceDetails 1 dict dup /REValue 0 put put setpagedevice"
+*End
+*?Smoothing: "
+ save
+ currentpagedevice /PostRenderingEnhanceDetails get /REValue get
+ dup 3 gt{pop 4}if [(False)(True)(True)(True)(Unknown)] exch get = flush
+ restore
+ "
+*End
+*CloseUI: *Smoothing
+*OpenUI *ImageEnhance/Image Enhancement: PickOne
+*DefaultImageEnhance: None
+*OrderDependency: 40 AnySetup *ImageEnhance
+*ImageEnhance None/Printer Setting: ""
+*ImageEnhance True/On:  "
+ 1 dict dup /DeviceRenderingInfo 1 dict dup /ImageEnhancement 1 put put setpagedevice"
+*End
+*ImageEnhance False/Off: "
+ 1 dict dup /DeviceRenderingInfo 1 dict dup /ImageEnhancement 0 put put setpagedevice"
+*End
+*CloseUI: *ImageEnhance
+*JCLOpenUI *JCLPictureGrade/PictureGrade: PickOne
+*DefaultJCLPictureGrade: None
+*OrderDependency: 10 JCLSetup *JCLPictureGrade
+*JCLPictureGrade None/Printer Setting:""
+*JCLPictureGrade True/On:         "@PJL SET LPARM:POSTSCRIPT LPICTUREGRADE = ON<0A>"
+*JCLPictureGrade False/Off:       "@PJL SET LPARM:POSTSCRIPT LPICTUREGRADE = OFF<0A>"
+*JCLCloseUI: *JCLPictureGrade
+*ScreenFreq: "60.0"
+*ScreenAngle: "45.0"
+*ResScreenFreq   300dpi: "60.0"
+*ResScreenAngle  300dpi: "45.0"
+*ResScreenFreq   600dpi: "60.0"
+*ResScreenAngle  600dpi: "45.0"
+*ResScreenFreq  1200dpi: "106.0"
+*ResScreenAngle 1200dpi: "45.0"
+*OpenUI *MediaType/Media Type: PickOne
+*DefaultMediaType: None
+*OrderDependency: 140 AnySetup *MediaType
+*MediaType None/Printer Setting: ""
+*MediaType Plain/Plain Paper:           "<< /MediaType (Plain) >> setpagedevice"
+*MediaType Card/Card Stock:             "<< /MediaType (Card Stock) >> setpagedevice"
+*MediaType Transparency/Transparency:   "<< /MediaType (Transparency) >> setpagedevice"
+*MediaType Labels/Labels:               "<< /MediaType (Labels) >> setpagedevice"
+*MediaType Bond/Bond:                   "<< /MediaType (Bond) >> setpagedevice"
+*MediaType Letterhead/Letterhead:       "<< /MediaType (Letterhead) >> setpagedevice"
+*MediaType Preprint/Preprinted:         "<< /MediaType (Preprinted) >> setpagedevice"
+*MediaType Color/Colored Paper:         "<< /MediaType (Colored) >> setpagedevice"
+*MediaType Env/Envelope:                "<< /MediaType (Envelope) >> setpagedevice"
+*MediaType Custom1/Custom Type 1:       "<< /MediaType (Custom Type 1) >> setpagedevice"
+*MediaType Custom2/Custom Type 2:       "<< /MediaType (Custom Type 2) >> setpagedevice"
+*MediaType Custom3/Custom Type 3:       "<< /MediaType (Custom Type 3) >> setpagedevice"
+*MediaType Custom4/Custom Type 4:       "<< /MediaType (Custom Type 4) >> setpagedevice"
+*MediaType Custom5/Custom Type 5:       "<< /MediaType (Custom Type 5) >> setpagedevice"
+*MediaType Custom6/Custom Type 6:       "<< /MediaType (Custom Type 6) >> setpagedevice"
+*CloseUI: *MediaType
+*LandscapeOrientation: Plus90
+*OpenUI *PageSize:  PickOne
+*OrderDependency: 30 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter/Letter: "
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [612 792]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Legal/Legal: "
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize B5/B5: "
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [516 729]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize A4/A4: "
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [595 842]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Executive/Executive: "
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [522 756]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize A5/A5: "
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [420 595]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Custom/Universal: "
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [612 1020]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Monarch/Monarch Envelope: "
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [279 540]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize C9/C9 Envelope: "
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [279 639]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Comm10/C10 Envelope: "
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [297 684]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize DL/DL Envelope: "
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [312 624]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize C5/C5 Envelope: "
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [459 649]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize ISOB5/B5 Envelope: "
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [499 709]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageSize Other/Other Envelope: "
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice
+ 2 dict dup /PageSize [612 996] put dup /ImagingBBox null put setpagedevice"
+*End
+*?PageSize: "
+ save
+ 14 dict
+   dup /letter (Letter) put
+   dup /legal (Legal) put
+   dup /executivepage (Executive) put
+   dup /a4 (A4) put
+   dup /a5 (A5) put
+   dup /b5 (B5) put
+   dup /universal (Universal) put
+   dup /3.875x7.5envelope (Monarch) put
+   dup /3.875x8.875envelope (C9) put
+   dup /4.125x9.5envelope (Comm10) put
+   dup /110x220envelope (DL) put
+   dup /162x229envelope (C5) put
+   dup /176x250envelope (Envelope.499.709) put
+   dup /otherenvelope (Envelope.612.996) put
+ statusdict /papersize get exec
+ 3 1 roll  {get} stopped {(Unknown)}if
+ exch  not { print (.Transverse) }if
+ = flush
+ restore
+ "
+*End
+*CloseUI: *PageSize
+*OpenUI *PageRegion:  PickOne
+*OrderDependency: 40 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter: "
+ 2 dict dup /PageSize [612 792]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Legal: "
+ 2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion B5: "
+ 2 dict dup /PageSize [516 729]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A4: "
+ 2 dict dup /PageSize [595 842]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Executive: "
+ 2 dict dup /PageSize [522 756]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion A5: "
+ 2 dict dup /PageSize [420 595]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Custom: "
+ 2 dict dup /PageSize [612 1020]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Monarch: "
+ 2 dict dup /PageSize [279 540]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion C9: "
+ 2 dict dup /PageSize [279 639]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Comm10: "
+ 2 dict dup /PageSize [297 684]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion DL: "
+ 2 dict dup /PageSize [312 624]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion C5: "
+ 2 dict dup /PageSize [459 649]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion ISOB5: "
+ 2 dict dup /PageSize [499 709]  put dup /ImagingBBox null put setpagedevice"
+*End
+*PageRegion Other: "
+ 2 dict dup /PageSize [612 996] put dup /ImagingBBox null put setpagedevice"
+*End
+*CloseUI: *PageRegion
+*DefaultImageableArea: Letter
+*ImageableArea Letter:                  "12 12 600 780"
+*ImageableArea Legal:                   "12 12 600 996"
+*ImageableArea B5:                      "12 12 505 716"
+*ImageableArea A4:                      "10 12 588 829"
+*ImageableArea Executive:               "12 12 510 744"
+*ImageableArea A5:                      "12 12 407 583"
+*ImageableArea Custom:                  "12 12 600 996"
+*ImageableArea Monarch:                 "12 12 278 528"
+*ImageableArea C9:                      "12 12 278 626"
+*ImageableArea Comm10:                  "12 12 294 672"
+*ImageableArea DL:                      "12 12 309 611"
+*ImageableArea C5:                      "12 12 455 636"
+*ImageableArea ISOB5:                   "12 12 497 696"
+*ImageableArea Other:                   "12 12 600 996"
+*?ImageableArea: "
+ save
+ /cvp { cvi (            ) cvs print ( ) print } bind def
+ newpath clippath pathbbox
+ 4 -2 roll exch 2 {ceiling cvp} repeat
+ exch 2 {floor cvp} repeat flush
+ restore
+ "
+*End
+*DefaultPaperDimension: Letter
+*PaperDimension Letter:    "612 792"
+*PaperDimension Legal:     "612 1008"
+*PaperDimension B5:        "516 729"
+*PaperDimension A4:        "595 842"
+*PaperDimension Executive: "522 756"
+*PaperDimension A5:        "420 595"
+*PaperDimension Custom:    "612 1020"
+*PaperDimension Monarch:   "279 540"
+*PaperDimension C9:        "279 639"
+*PaperDimension Comm10:    "297 684"
+*PaperDimension DL:        "312 624"
+*PaperDimension C5:        "459 649"
+*PaperDimension ISOB5:     "499 709"
+*PaperDimension Other:     "612 996"
+*RequiresPageRegion All: True
+*CustomPageSize True:  "
+     pop pop pop
+     2 dict begin
+     /PageSize [
+         4 -2 roll
+     ] def
+     /ImagingBBox null def
+ currentdict end setpagedevice
+"
+*End
+*ParamCustomPageSize   Width:           1 points 216 612
+*ParamCustomPageSize   Height:          2 points 360 1020
+*ParamCustomPageSize   WidthOffset:     3 points 0   0
+*ParamCustomPageSize   HeightOffset:    4 points 0   0
+*ParamCustomPageSize   Orientation:     5 int    0   0
+*MaxMediaWidth: "612"
+*HWMargins: 12 12 12 12
+*OpenUI *InputSlot:  PickOne
+*OrderDependency: 20 AnySetup *InputSlot
+*DefaultInputSlot: Tray1
+*InputSlot Tray1/Tray 1: "
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /MediaPosition null put setpagedevice
+ currentpagedevice /InputAttributes get 0 get setpagedevice
+ 1 dict dup /InputAttributes 1 dict dup /Priority [0] put put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 7 put put setpagedevice"
+*End
+*InputSlot Tray2/Tray 2: "
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /MediaPosition null put setpagedevice
+ userdict /lms
+ currentpagedevice /InputAttributes get 1 known { 1 }{ 0 }ifelse put
+ currentpagedevice /InputAttributes get lms get setpagedevice
+ 1 dict dup /InputAttributes 1 dict dup /Priority [lms] put put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 7 put put setpagedevice"
+*End
+*InputSlot Tray3/Tray 3: "
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /MediaPosition null put setpagedevice
+ userdict /lms
+ currentpagedevice /InputAttributes get 3 known { 3 }{ 0 }ifelse put
+ currentpagedevice /InputAttributes get lms get setpagedevice
+ 1 dict dup /InputAttributes 1 dict dup /Priority [lms] put put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 7 put put setpagedevice"
+*End
+*InputSlot Tray4/Tray 4: "
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /MediaPosition null put setpagedevice
+ userdict /lms
+ currentpagedevice /InputAttributes get 5 known { 5 }{ 0 }ifelse put
+ currentpagedevice /InputAttributes get lms get setpagedevice
+ 1 dict dup /InputAttributes 1 dict dup /Priority [lms] put put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 7 put put setpagedevice"
+*End
+*InputSlot Tray5/Tray 5: "
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /MediaPosition null put setpagedevice
+ userdict /lms
+ currentpagedevice /InputAttributes get 6 known { 6 }{ 0 }ifelse put
+ currentpagedevice /InputAttributes get lms get setpagedevice
+ 1 dict dup /InputAttributes 1 dict dup /Priority [lms] put put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 7 put put setpagedevice"
+*End
+*InputSlot MultiPurpose/MP Feeder: "
+ 1 dict dup /ManualFeed false put setpagedevice
+ 1 dict dup /MediaPosition null put setpagedevice
+ userdict /lms
+ currentpagedevice /InputAttributes get 4 known { 4 }{ 0 }ifelse put
+ currentpagedevice /InputAttributes get lms get setpagedevice
+ 1 dict dup /InputAttributes 1 dict dup /Priority [lms] put put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 7 put put setpagedevice"
+*End
+*InputSlot Feeder/Envelope Feeder: "
+ 1 dict dup /MediaPosition null put setpagedevice
+ currentpagedevice /InputAttributes get 2 known
+ { 1 dict dup /ManualFeed false put setpagedevice
+   1 dict dup /Policies 1 dict dup /PageSize 7 put put setpagedevice
+   1 dict dup/InputAttributes 1 dict dup /Priority [2] put put setpagedevice }
+ { 1 dict dup /ManualFeed true put setpagedevice }ifelse"
+*End
+*InputSlot ManualEnvelope/Manual Envelope: "
+ 1 dict dup /ManualFeed true  put setpagedevice
+ 1 dict dup /MediaPosition null put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice"
+*End
+*InputSlot Manual/Manual Paper: "
+ 1 dict dup /ManualFeed true  put setpagedevice
+ 1 dict dup /MediaPosition null put setpagedevice
+ 1 dict dup /Policies 1 dict dup /PageSize 2 put put setpagedevice"
+*End
+*?InputSlot: "
+ save
+ [ (Tray1) (Tray2) (Multipurpose) (Manual) (ManualEnvelope) (Tray3) (Tray4) (Tray5) (Feeder)  ]
+ statusdict /papertray get exec
+ {get exec} stopped { pop pop (Unknown) } if = flush
+ restore
+ "
+*End
+*CloseUI: *InputSlot
+*OpenUI *Duplex/Duplex: PickOne
+*DefaultDuplex: None
+*OrderDependency: 40 AnySetup *Duplex
+*Duplex None/Printer Setting: ""
+*Duplex False/Simplex: "1 dict dup /Duplex false put setpagedevice"
+*Duplex DuplexNoTumble/Duplex - Long Edge: "
+ statusdict /duplexer get exec
+  { 2 dict dup /Duplex true put dup /Tumble false put setpagedevice }
+  { 1 dict dup /Duplex false put setpagedevice }
+  ifelse
+ "
+*End
+*Duplex DuplexTumble/Duplex - Short Edge: "
+ statusdict /duplexer get exec
+ { 2 dict dup /Duplex true put dup /Tumble true put setpagedevice }
+ { 1 dict dup /Duplex false put setpagedevice }
+ ifelse
+ "
+*End
+*?Duplex: "
+ save
+ currentpagedevice /Duplex get {(True)}{(False)}ifelse = flush
+ restore
+ "
+*End
+*CloseUI: *Duplex
+*OpenUI *Collate/Collate Copies: Boolean
+*DefaultCollate: False
+*OrderDependency: 44 AnySetup *Collate
+*Collate True/On: "1 dict dup /Collate true put setpagedevice"
+*Collate False/Off: "1 dict dup /Collate false put setpagedevice"
+*CloseUI: *Collate
+*OpenUI *OutputBin/Output Bin: PickOne
+*DefaultOutputBin: None
+*OrderDependency:  45 AnySetup *OutputBin
+*OutputBin None/Printer Setting:""
+*OutputBin False/Standard Bin: "
+ << /OutputAttributes << /Priority [0] >> >> setpagedevice"
+*End
+*OutputBin  Bin1/Bin 1:   "
+ << /OutputAttributes << /Priority [1] >> >> setpagedevice"
+*End
+*OutputBin  Bin2/Bin 2:   "
+ << /OutputAttributes << /Priority [2] >> >> setpagedevice"
+*End
+*OutputBin  Bin3/Bin 3:   "
+ << /OutputAttributes << /Priority [3] >> >> setpagedevice"
+*End
+*OutputBin  Bin4/Bin 4:   "
+ << /OutputAttributes << /Priority [4] >> >> setpagedevice"
+*End
+*OutputBin  Bin5/Bin 5:   "
+ << /OutputAttributes << /Priority [5] >> >> setpagedevice"
+*End
+*OutputBin  Bin6/Bin 6:   "
+ << /OutputAttributes << /Priority [6] >> >> setpagedevice"
+*End
+*OutputBin  Bin7/Bin 7:   "
+ << /OutputAttributes << /Priority [7] >> >> setpagedevice"
+*End
+*OutputBin  Bin8/Bin 8:   "
+ << /OutputAttributes << /Priority [8] >> >> setpagedevice"
+*End
+*OutputBin  Bin9/Bin 9:   "
+ << /OutputAttributes << /Priority [9] >> >> setpagedevice"
+*End
+*OutputBin  Bin10/Bin 10:   "
+ << /OutputAttributes << /Priority [10] >> >> setpagedevice"
+*End
+*OutputBin  Bin11/Bin 11:   "
+ << /OutputAttributes << /Priority [11] >> >> setpagedevice"
+*End
+*OutputBin  Bin12/Bin 12:   "
+ << /OutputAttributes << /Priority [12] >> >> setpagedevice"
+*End
+*OutputBin  Bin13/Bin 13:   "
+ << /OutputAttributes << /Priority [13] >> >> setpagedevice"
+*End
+*OutputBin  Bin14/Bin 14:   "
+ << /OutputAttributes << /Priority [14] >> >> setpagedevice"
+*End
+*OutputBin  Bin15/Bin 15:   "
+ << /OutputAttributes << /Priority [15] >> >> setpagedevice"
+*End
+*CloseUI: *OutputBin
+*OpenUI *StapleLocation/Staple: PickOne
+*DefaultStapleLocation: None
+*OrderDependency: 170 AnySetup *StapleLocation
+*StapleLocation None/Printer Setting: ""
+*StapleLocation False/Off: "
+ 1 dict dup /Staple 0 put setpagedevice"
+*StapleLocation True/On: "
+ 1 dict dup /Staple 3 put setpagedevice"
+*End
+*CloseUI: *StapleLocation
+*DefaultFont: Courier
+*Font Courier: Standard "(001.000)" Standard ROM
+*Font Courier-Bold: Standard "(001.000)" Standard ROM
+*Font Courier-Oblique: Standard "(001.000)" Standard ROM
+*Font Courier-BoldOblique: Standard "(001.000)" Standard ROM
+*Font Times-Roman: Standard "(001.000)" Standard ROM
+*Font Times-Bold: Standard "(001.000)" Standard ROM
+*Font Times-Italic: Standard "(001.000)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.000)" Standard ROM
+*Font Helvetica: Standard "(001.000)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.000)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.000)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.000)" Standard ROM
+*Font Helvetica-Narrow: Standard "(001.000)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(001.000)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.000)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(001.000)" Standard ROM
+*Font Symbol: Special "(001.000)" Standard ROM
+*Font AvantGarde-Book: Standard "(001.000)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(001.000)" Standard ROM
+*Font AvantGarde-Demi: Standard "(001.000)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(001.000)" Standard ROM
+*Font Bookman-Demi: Standard "(001.000)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(001.000)" Standard ROM
+*Font Bookman-Light: Standard "(001.000)" Standard ROM
+*Font Bookman-LightItalic: Standard "(001.000)" Standard ROM
+*Font Helvetica-Light: Standard "(001.000)" Standard ROM
+*Font Helvetica-LightOblique: Standard "(001.000)" Standard ROM
+*Font Helvetica-Black: Standard "(001.000)" Standard ROM
+*Font Helvetica-BlackOblique: Standard "(001.000)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(001.000)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(001.000)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(001.000)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.000)" Standard ROM
+*Font Palatino-Roman: Standard "(001.000)" Standard ROM
+*Font Palatino-Bold: Standard "(001.000)" Standard ROM
+*Font Palatino-Italic: Standard "(001.000)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(001.000)" Standard ROM
+*Font ZapfChancery-MediumItalic: Standard "(001.000)" Standard ROM
+*Font ZapfDingbats: Special "(001.000)" Special ROM

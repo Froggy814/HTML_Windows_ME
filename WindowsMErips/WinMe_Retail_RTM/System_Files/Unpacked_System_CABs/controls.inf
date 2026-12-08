@@ -1,0 +1,161 @@
+[Version]
+Signature="$CHICAGO$"
+AdvancedINF=2.0
+
+[SourceDisksNames]                      
+1="MSN Controls",,1
+
+[SourceDisksFiles]
+CHATSOCK.DLL=1
+MSCHAT.OCX=1
+MSNReg.ocx=1
+msninst.ocx=1
+msnver.ocx=1
+ratoc.ocx=1
+MsnSrt.dll=1
+MSNForIE.dll=1
+logo.ico=1
+
+[DefaultInstall.NT]
+cleanup=1
+Copyfiles=Install.CopyFiles,Install.CopyFiles.System,Install.CopyFiles.INF
+AddReg=Install.AddReg
+CustomDestination=MyCustomDestination
+DelFiles=Remove.ObsoleteFiles
+RunPostSetupCommands=Register.Custom
+
+[Remove]
+CustomDestination=UnCustomDestination
+DelFiles=Remove.DelFiles
+DelReg=Remove.DelReg
+RunPreSetupCommands=Unregister.Custom
+
+[Install.CopyFiles]
+MSCHAT.OCX,,,32
+MSNReg.ocx,,,32
+msninst.ocx,,,32
+msnver.ocx,,,32
+ratoc.ocx,,,32
+MsnSrt.dll,,,32
+MSNForIE.dll,,,32
+logo.ico,,,32
+
+[Remove.DelFiles]
+capreld.ocx
+SWFLASH.OCX
+ieanbtn.ocx
+ielabel.ocx
+iepreld.ocx
+MSCHAT.OCX
+MSNReg.ocx
+NatFeed.ocx
+wbwrap.dll
+ietimer.ocx
+msninst.ocx
+msnver.ocx
+postman.exe
+ratoc.ocx
+MsnSrt.dll
+MSNForIE.dll
+logo.ico
+
+[Remove.ObsoleteFiles]
+insmsn.dll
+
+[Install.CopyFiles.System]
+CHATSOCK.DLL,,,32
+
+[Install.CopyFiles.INF]
+controls.inf
+
+[Register.OCX]
+%49110%\%MsnDir%\%OcxDir%\MSCHAT.OCX
+%49110%\%MsnDir%\%OcxDir%\MSNReg.ocx
+%49110%\%MsnDir%\%OcxDir%\msninst.ocx
+%49110%\%MsnDir%\%OcxDir%\msnver.ocx
+%49110%\%MsnDir%\%OcxDir%\ratoc.ocx
+%49110%\%MsnDir%\%OcxDir%\MsnSrt.dll
+%49110%\%MsnDir%\%OcxDir%\MSNForIE.dll
+
+[Register.Custom]
+%11%\regsvr32.exe /s %49110%\%MsnDir%\%OcxDir%\MSCHAT.OCX
+%11%\regsvr32.exe /s %49110%\%MsnDir%\%OcxDir%\MSNReg.ocx
+%11%\regsvr32.exe /s %49110%\%MsnDir%\%OcxDir%\msninst.ocx
+%11%\regsvr32.exe /s %49110%\%MsnDir%\%OcxDir%\msnver.ocx
+%11%\regsvr32.exe /s %49110%\%MsnDir%\%OcxDir%\ratoc.ocx
+%11%\regsvr32.exe /s %49110%\%MsnDir%\%OcxDir%\MsnSrt.dll
+%11%\regsvr32.exe /s %49110%\%MsnDir%\%OcxDir%\MSNForIE.dll
+
+%11%\regsvr32.exe /s %11%\oleaut32.dll
+
+;-- second set of regsvr commands, with extra quotes for NT
+%11%\regsvr32.exe /s """%49110%\%MsnDir%\%OcxDir%\MSCHAT.OCX"""
+%11%\regsvr32.exe /s """%49110%\%MsnDir%\%OcxDir%\MSNReg.ocx"""
+%11%\regsvr32.exe /s """%49110%\%MsnDir%\%OcxDir%\msninst.ocx"""
+%11%\regsvr32.exe /s """%49110%\%MsnDir%\%OcxDir%\msnver.ocx"""
+%11%\regsvr32.exe /s """%49110%\%MsnDir%\%OcxDir%\ratoc.ocx"""
+%11%\regsvr32.exe /s """%49110%\%MsnDir%\%OcxDir%\MsnSrt.dll"""
+%11%\regsvr32.exe /s """%49110%\%MsnDir%\%OcxDir%\MSNForIE.dll"""
+
+%11%\regsvr32.exe /s """%11%\oleaut32.dll"""
+
+; Note: we don't define LDID 49000, currently voxplay.inf does (which is
+; called prior to us.  If voxplay.inf changes it could screw us up.
+[Unregister.Custom]
+%11%\regsvr32.exe /s /u %49000%\MSCHAT.OCX
+%11%\regsvr32.exe /s /u %49000%\MSNReg.ocx
+%11%\regsvr32.exe /s /u %49000%\msninst.ocx
+%11%\regsvr32.exe /s /u %49000%\msnver.ocx
+%11%\regsvr32.exe /s /u %49000%\ratoc.ocx
+%11%\regsvr32.exe /s /u %49000%\MsnSrt.dll
+%11%\regsvr32.exe /s /u %49000%\MSNForIE.dll
+
+[Install.AddReg]
+HKLM,%MSNOCXKEY%,InstallDir,,"%24%\Progra~1\%MSNDir%\Ocx\"
+;HKCU,Software\Microsoft\MSN,MakeExchangeDefaultMail,,"TRUE"
+;---Adding Section For MSN Helper
+HKCU,"Software\Microsoft\Internet Explorer\Extensions\{E19D474D-B5FD-11D2-AE0E-00C04FAEA83F}",CLSID,,"{1FBA04EE-3024-11d2-8F1F-0000F87ABD16}"
+HKCU,"Software\Microsoft\Internet Explorer\Extensions\{E19D474D-B5FD-11D2-AE0E-00C04FAEA83F}",ClsidExtension,,{E19D474D-B5FD-11D2-AE0E-00C04FAEA83F}
+HKCU,"Software\Microsoft\Internet Explorer\Extensions\{E19D474D-B5FD-11D2-AE0E-00C04FAEA83F}",HotIcon,,"%24%\Progra~1\%MSNDir%\Ocx\logo.ico"
+HKCU,"Software\Microsoft\Internet Explorer\Extensions\{E19D474D-B5FD-11D2-AE0E-00C04FAEA83F}",Icon,,"%24%\Progra~1\%MSNDir%\Ocx\logo.ico"
+HKCU,"Software\Microsoft\Internet Explorer\Extensions\{E19D474D-B5FD-11D2-AE0E-00C04FAEA83F}",ButtonText,,"%ButtonText%"
+HKCU,"Software\Microsoft\Internet Explorer\Extensions\{E19D474D-B5FD-11D2-AE0E-00C04FAEA83F}",ToolTip,,"%ButtonText%"
+HKCU,"Software\Microsoft\Internet Explorer\Extensions\{E19D474D-B5FD-11D2-AE0E-00C04FAEA83F}","Default Visible",,"yes"
+
+[Remove.DelReg]
+HKLM,%MSNOCXKEY%,InstallDir
+HKLM,"Software\Microsoft\Active Setup\Installed Components\{041EB1E3-EF47-11CF-9DE5-00C04FD7BF41}"
+HKCU,"Software\Microsoft\Internet Explorer\Extensions\{E19D474D-B5FD-11D2-AE0E-00C04FAEA83F}"
+
+[DestinationDirs]
+Install.CopyFiles=49110,%MSNDir%\Ocx
+Install.CopyFiles.INF=49110,%MSNDir%\Ocx
+Install.CopyFiles.System=11
+Remove.DelFiles=49110,%MSNDir%\Ocx
+Remove.ObsoleteFiles=49110,%MSNDir%\Ocx
+
+[MyCustomDestination]
+49110=PackageDestination49110,5
+
+[UnCustomDestination]
+49110=PackageDestination49110,5
+
+[PackageDestination49110]
+HKLM,"Software\Microsoft\Windows\CurrentVersion",'ProgramFilesDir',%DirPrompt%,"%24%\Progra~1\"
+"","","",%DirPrompt%,"%24%\Progra~1\"
+
+[Strings]
+MSNOCXKEY        = "SOFTWARE\Microsoft\MSN\OCX"
+PROGRAMF         = "Progra~1"          ; first 6 chars of Program_Files, + "~1"
+MSNDir = "Online~1\MSN50"
+OcxDir = "Ocx"
+; ************************************************************************
+; LOCALIZATION BORDER
+;
+; No strings above this line should be localized.
+; All strings below this line should be localized.
+; ************************************************************************
+
+APPTITLE         = "MSN Controls"
+DirPrompt        = "Where do you want to install the MSN Controls?"
+ButtonText	 = "MSN"

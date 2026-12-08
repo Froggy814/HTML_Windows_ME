@@ -1,0 +1,181 @@
+[version]
+LayoutFile=LAYOUT.INF, LAYOUT1.INF, layout2.inf
+signature="$CHICAGO$"
+Class=Net
+provider=%V_MS%
+DriverVer=06/08/2000
+[Manufacturer]
+%M_Olicom%=Olicom
+[OLICOM]
+%*OLC94A5.DeviceDesc%=*OLC94A5.ndi, *OLC94A5 
+%OC2220A.DeviceDesc%=OC2220A.ndi, PCMCIA\OLICOM-ETHERCOM-1018 
+%OC2220B.DeviceDesc%=OC2220B.ndi, PCMCIA\OLICOM-ETHERNET-0C79 
+%OC223X.DeviceDesc%=OC223X.ndi, MF\OLICOMOCE2X_DEV1 
+%OC2231.DeviceDesc%=OC2231.ndi, MF\OC2231_DEV1 
+%OC2232.DeviceDesc%=OC2232.ndi, MF\OC2232_DEV1 
+[*OLC94A5.ndi]
+AddReg=*OLC94A5.ndi.reg,Oce2x.ndi.reg
+DriverVer=06/08/2000
+[*OLC94A5.ndi.reg]
+HKR,Ndi,DeviceID,,"*OLC94A5"
+[OC2220A.ndi]
+AddReg=OC2220A.ndi.reg,OC2220.ndi.reg,OCPCMCIA.ndi.reg, OCPCMCIAI.ndi.reg
+DriverVer=06/08/2000
+[OC2220A.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\OLICOM-ETHERCOM-1018"
+HKR,,PCMCIAType,,1
+[OC2220B.ndi]
+AddReg=OC2220B.ndi.reg,OC2220.ndi.reg,OCPCMCIA.ndi.reg, OCPCMCIAI.ndi.reg
+DriverVer=06/08/2000
+[OC2220B.ndi.reg]
+HKR,Ndi,DeviceID,,"PCMCIA\OLICOM-ETHERNET-0C79"
+HKR,,PCMCIAType,,1
+[OC223X.ndi]
+AddReg=OC223X.ndi.reg,OCPCMCIA.ndi.reg, OCPCMCIAIM.ndi.reg
+DriverVer=06/08/2000
+[OC223X.ndi.reg]
+HKR,Ndi,DeviceID,,"MF\OLICOMOCE2X_DEV1"
+HKR,,PCMCIAType,,2
+[OC2231.ndi]
+AddReg=OC2231.ndi.reg,OCPCMCIA.ndi.reg, OCPCMCIAIM.ndi.reg
+DriverVer=06/08/2000
+[OC2231.ndi.reg]
+HKR,Ndi,DeviceID,,"MF\OC2231_DEV1"
+HKR,,PCMCIAType,,2
+[OC2232.ndi]
+AddReg=OC2232.ndi.reg,OCPCMCIA.ndi.reg, OCPCMCIAIM.ndi.reg
+DriverVer=06/08/2000
+[OC2232.ndi.reg]
+HKR,Ndi,DeviceID,,"MF\OC2232_DEV1"
+HKR,,PCMCIAType,,3
+[OC2220.ndi.reg]
+HKR,Override,0000,1,\
+00,04,00,00, \
+00,20,00,00, \
+24,00,00,00, \ 
+02,00,00,00, \ 
+01,00, \       
+0c,00, \       
+00,00, \       
+00,00, \       
+00,00, \       
+00, \	       
+00, \	       
+e0,ff, \       
+20,00, \       
+00,00, \       
+ff,ff, \       
+00,00, \       
+00, \	       
+00, \	       
+c4,00,00,00, \ 
+14,00,00,00, \ 
+04,00,00,00, \ 
+00,00, \       
+00,00, \       
+ff,ff, \       
+00,00, \       
+30,00,00,00, \ 
+34,00,00,00, \ 
+01,00,00,00, \ 
+01,00, \       
+14,00, \       
+00,00,00,00, \ 
+00,00,00,00, \ 
+00,00, \       
+00,00, \       
+00,F0,FF,FF, \ 
+00,10,00,00, \ 
+00,00,00,00, \ 
+FF,FF,FF,FF, \ 
+00,00, \       
+00,00, \       
+02,00,00,00, \ 
+00,00,00,00, \ 
+19,00,00,00, \ 
+7c,89,00,00, \ 
+00,00, \       
+02,00, \       
+32, \	       
+32, \	       
+32, \	       
+02, \	       
+f8,03,00,00, \ 
+00, \	       
+00, \	       
+00, \	       
+01, \	       
+03, \	       
+00,00,00,00
+[Oce2x.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,Oce2xmp4.sys
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,,Windows95,,yes
+HKR,NDIS,LogDriverName,,"OCE2XMP4"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces\,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces\,DefLower,,"ethernet"
+HKR,Ndi\Interfaces\,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces\,LowerRange,,"ethernet"
+HKR,Ndi\Install,ndis3,,"oce2x.ndis3"
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+[OCPCMCIA.ndi.reg]
+HKR,,DevLoader,,*ndis
+HKR,,DeviceVxDs,,OCE2XMP4.SYS
+HKR,,EnumPropPages,,"netdi.dll,EnumPropPages"
+HKR,,Windows95,,yes
+HKR,NDIS,LogDriverName,,"OCE2XMP4"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0A
+HKR,Ndi\Interfaces\,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces\,DefLower,,"ethernet"
+HKR,Ndi\Interfaces\,UpperRange,,"ndis3"
+HKR,Ndi\Interfaces\,LowerRange,,"ethernet"
+HKR,NDI\params\NetworkAddress,ParamDesc,,"Network Address"
+HKR,NDI\params\NetworkAddress,type,,edit
+HKR,NDI\params\NetworkAddress,LimitText,,18
+HKR,NDI\params\NetworkAddress,UpperCase,,1
+HKR,Ndi\params\NetworkAddress,default,,""
+HKR,NDI\params\NetworkAddress,flag,1,20,00,00,00
+HKR,Ndi\params\NetworkAddress,optional,,1
+[OCPCMCIAI.ndi.reg]
+HKR,Ndi\Install,ndis3,,"OCPCMCIA.ndis3"
+[OCPCMCIAIM.ndi.reg]
+HKR,Ndi\Install,ndis3,,"OCPCMCIAM.ndis3"
+[Oce2x.ndis3]
+AddReg=Oce2x.ndis3.AddReg
+CopyFiles=oce2x.ndis3.CopyFiles
+[Oce2x.ndis3.AddReg]
+HKR,,IoBase,1,02,00,00,00
+HKR,,Interrupt,1,04,00,00,00
+[OCPCMCIA.ndis3]
+AddReg=OCPCMCIA.ndis3.AddReg
+CopyFiles=oce2x.ndis3.CopyFiles
+[OCPCMCIAM.ndis3]
+AddReg=OCPCMCIA.ndis3.AddReg
+[OCPCMCIA.ndis3.AddReg]
+HKR,,IoBase,1,02,00,00,00
+HKR,,Interrupt,1,04,00,00,00
+HKR,,MemoryBaseAddress,1,01,00,00,00
+[oce2x.ndis3.CopyFiles]
+oce2xmp4.sys
+[DestinationDirs]
+oce2x.ndis3.CopyFiles=11 
+[strings]
+V_MS="Microsoft"
+P_Olicom="Olicom"
+M_Olicom="Olicom"
+*OLC94A5.DeviceDesc="Olicom Ethernet ISA/IV Adapter (OC-217x)"
+OC2220A.DeviceDesc="Olicom GoCard Ethernet PC Card (OC-2220)"
+OC2220B.DeviceDesc="Olicom GoCard Ethernet PC Card (OC-2220)"
+OC223X.DeviceDesc="Olicom GoCard Ethernet (MF)"
+OC2231.DeviceDesc="Olicom GoCard Ethernet (MF)"
+OC2232.DeviceDesc="Olicom GoCard Ethernet (MF)"

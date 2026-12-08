@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+    <title>out of box experience</title>
+    <LINK REL="stylesheet" TYPE="text/css" HREF="oobestyl.css">
+
+<script>
+function SetThanksImg() {
+  if(window.top.screen.width>800) {
+      ThanksImg.src="../images/thanks10.png";
+      ThanksImg.style.top="415px";
+      ThanksImg.style.left="282px";
+  }
+  ThanksImg.style.display="inline";
+}
+</script>
+</head>
+
+<body  tabindex=-1
+      onload="SetThanksImg(); window.parent.FinishPage_LoadMe(); window.parent.Agent_Activate('Finish');"
+      onunload="window.parent.Agent_Deactivate();"
+  style="background-image: url(../images/watermrk.gif);background-color:white; background-position: bottom center;  background-repeat: no-repeat;">
+
+<table border=0 cellpadding=0 cellspacing=0 width=100% height=100%><tr><td ID=leftmargincell width=7%></td>
+<td ID=maincell valign=middle class="text-primary">
+<br><br>
+
+<span class="title"><ID id=fini_str1>
+Thank You!</ID>
+</span>
+
+<IMG ID=ThanksImg src="../images/thanks8.png" style="display:none;position:absolute;top:312px;left:200px;">
+
+<br><br>
+
+<span ID=FiniSummaryIntro1 class="text-primary"><ID id="FiniSummaryTitle1">
+Congratulations! &nbsp;You are now ready to use Microsoft Windows Millennium Edition. </id></span>
+
+<span ID=FiniSummaryIntro2 style="display:none" class="text-primary"><ID id="FiniSummaryTitle2">Here is a summary of your activity:</ID></span>
+<span ID=FiniSummaryWrapper style="display:none">
+<br><br>
+<span ID=FiniSummary1 class="text-primary"></span>
+<span ID=FiniSummaryBreak style="display:none" class="text-primary"><br></span>
+<span ID=FiniSummary2 class="text-primary"></span><br>
+<span ID=FiniSummary3 class="text-primary"></span><br><br>
+</span>
+
+<br>
+
+<span ID=msgspan class="text-primary" style="display:none;">
+<span ID=finishmsg  style="display:inline;"><ID id=fini_str3>
+When you are ready, click </ID><span class="emphasis-lesser"><ID id=fini_str4>Finish </ID></span><ID id=fini_str5>to begin working with Windows Millennium Edition.</ID>
+</span>
+<br>
+<span ID=rebootfinishmsg style="display:none"><ID id=fstr54>
+Windows Welcome must restart your computer to finalize your configuration.<br>Click </ID><span class="emphasis-lesser"><ID id=fini_str4a>Finish </ID></span><ID id=fini_str65>to restart your computer and begin working with Windows Millennium Edition.</ID>
+</span>
+</span>
+
+
+<table border=0 class="buttonposition4">
+    <tr>
+  <td width=99%>
+  </td>
+  <td>
+   <BUTTON ID=placeholder1 class="buttons" TABINDEX=-1 style="visibility:hidden"> S<u>k</u>ip </BUTTON>
+  </td>
+  <td>
+   <BUTTON ID=placeholder2 class="buttons" TABINDEX=-1 style="visibility:hidden"> <u>B</u>ack </BUTTON>
+  </td>
+  <td>
+  <BUTTON ID="btnNext" class="buttons" TABINDEX=4 ACCESSKEY="F"> <u>F</u>inish </BUTTON>
+  </td>
+    </tr>
+</table>
+
+<td ID=rightmargincell width=7%>
+</td></tr>
+</table>
+
+
+</body>
+</html>
+

@@ -1,0 +1,138 @@
+[version]
+Signature   = "$Windows NT$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %Msft%
+LayoutFile  = layout.inf, layout1.inf, layout2.inf
+DriverVer=03/29/2000, 2.50.50.33
+[Manufacturer]
+%3COM%    = 3COM
+[ControlFlags]
+ExcludeFromSelect = PCMCIA\3Com_Corporation-3C589-75D5, \
+                    PCMCIA\3Com_Corporation-3C589-3971, \
+                    PCMCIA\3Com_Corporation-3C589-1090, \
+                    PCMCIA\3Com_Corporation-3C589-ADF2, \
+                    PCMCIA\3Com_Corporation-3C589D-9CA6,\
+                    PCMCIA\3Com-Megahertz_589E-4910
+[3COM]
+%3C589.DeviceDesc%  = 3C589.ndi,  PCMCIA\3Com_Corporation-3C589-75D5    
+%3C589.DeviceDesc%  = 3C589a.ndi, PCMCIA\3Com_Corporation-3C589-3971    
+%3C589.DeviceDesc%  = 3C589b.ndi, PCMCIA\3Com_Corporation-3C589-1090    
+%3C589B.DeviceDesc% = 3C589c.ndi, PCMCIA\3Com_Corporation-3C589-ADF2    
+%3C589D.DeviceDesc% = 3C589d.ndi, PCMCIA\3Com_Corporation-3C589D-9CA6   
+%3C589E.DeviceDesc% = 3C589e.ndi, PCMCIA\3Com-Megahertz_589E-4910	
+[3C589.ndi]
+Characteristics = 0x84
+BusType         = 8
+AddReg          = 3C589.reg, elnk3c589.reg
+CopyFiles       = elnk3c589.CopyFiles
+DriverVer=03/29/2000
+[3C589.ndi.Services]
+AddService      = EL3C589, 2, el3c589.Service, el3c589.EventLog
+[3C589.reg]
+HKR, , AdapterType, 0, "0100"
+[3C589a.ndi]
+Characteristics = 0x84
+BusType         = 8
+AddReg          = 3C589a.reg, elnk3c589.reg
+CopyFiles       = elnk3c589.CopyFiles
+DriverVer=03/29/2000
+[3C589a.ndi.Services]
+AddService      = EL3C589, 2, el3c589.Service, el3c589.EventLog
+[3C589a.reg]
+HKR, , AdapterType, 0, "0100"
+[3C589b.ndi]
+Characteristics = 0x84
+BusType         = 8
+AddReg          = 3C589b.reg, elnk3c589.reg
+CopyFiles       = elnk3c589.CopyFiles
+DriverVer=03/29/2000
+[3C589b.ndi.Services]
+AddService      = EL3C589, 2, el3c589.Service, el3c589.EventLog
+[3C589b.reg]
+HKR, , AdapterType, 0, "0100"
+[3C589c.ndi]
+Characteristics = 0x84
+BusType         = 8
+AddReg          = 3C589c.reg, elnk3c589.reg
+CopyFiles       = elnk3c589.CopyFiles
+DriverVer=03/29/2000
+[3C589c.ndi.Services]
+AddService      = EL3C589, 2, el3c589.Service, el3c589.EventLog
+[3C589c.reg]
+HKR, , AdapterType, 0, "0101"
+[3C589d.ndi]
+Characteristics = 0x84
+BusType         = 8
+AddReg          = 3C589d.reg, elnk3c589.reg
+CopyFiles       = elnk3c589.CopyFiles
+DriverVer=03/29/2000
+[3C589d.ndi.Services]
+AddService      = EL3C589, 2, el3c589.Service, el3c589.EventLog
+[3C589d.reg]
+HKR, , AdapterType, 0, "0103"
+[3C589e.ndi]
+Characteristics = 0x84
+BusType         = 8
+AddReg          = 3C589e.reg, elnk3c589.reg
+CopyFiles       = elnk3c589.CopyFiles
+DriverVer=03/29/2000
+[3C589e.ndi.Services]
+AddService      = EL3C589, 2, el3c589.Service, el3c589.EventLog
+[3C589e.reg]
+HKR, , AdapterType, 0, "0104"
+[elnk3c589.reg]
+HKR, Ndi,               Service,    	0, "EL3C589"
+HKR, Ndi\Interfaces,    UpperRange, 	0, "ndis5"
+HKR, Ndi\Interfaces,    LowerRange, 	0, "ethernet"
+HKR, ,                  OSType,     	0, "0"
+HKR,Ndi\params\DuplexMode,ParamDesc,	0, %DuplexMode%
+HKR,Ndi\params\DuplexMode,default,	0, "0"
+HKR,Ndi\params\DuplexMode,type,		0, "enum"
+HKR,Ndi\params\DuplexMode\enum,0,	0, %Disabled%
+HKR,Ndi\params\DuplexMode\enum,1,	0, %Enabled%
+HKR,NDI\params\TransType,ParamDesc,	0, %TransType%
+HKR,Ndi\params\TransType,default,	0, "1"
+HKR,NDI\params\TransType,type,		0, "enum"
+HKR,Ndi\params\TransType\enum,1,	0, %TP%
+HKR,Ndi\params\TransType\enum,2,	0, %Coax%
+HKR,NDI\params\RamPartition,ParamDesc,	0, %RamPartition%
+HKR,Ndi\params\RamPartition,default,	0, "0020"
+HKR,NDI\params\RamPartition,type,	0, "enum"
+HKR,Ndi\params\RamPartition\enum,0010,	0, %DOS%
+HKR,Ndi\params\RamPartition\enum,0020,	0, %Windows%
+HKR,Ndi\params\RamPartition\enum,0030,	0, %Server%
+[elnk3c589.CopyFiles]
+el589nd5.sys,,,2
+[el3c589.Service]
+DisplayName     = %el3c589.Service.DispName%
+ServiceType     = 1 
+StartType       = 3 
+ErrorControl    = 1 
+ServiceBinary   = %12%\el589nd5.sys
+LoadOrderGroup  = NDIS
+[el3c589.EventLog]
+AddReg = el3c589.AddEventLog.reg
+[el3c589.AddEventLog.reg]
+HKR,, EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll"
+HKR,, TypesSupported,   0x00010001, 7
+[DestinationDirs]
+elnk3c589.CopyFiles = 12
+[Strings]
+Msft        		 = "Microsoft"
+3COM                     = "3Com"
+DuplexMode		 = "FullDuplex"
+Disabled		 = "Disabled"
+Enabled			 = "Enabled"
+TransType                = "TransceiverType"
+TP			 = "TP (RJ-45)"
+Coax			 = "Coax (BNC)"
+RamPartition		 = "Buffer Ratio(Tx:Rx)"
+DOS			 = "3:5"
+Windows			 = "2:6"
+Server			 = "4:4"
+3C589.DeviceDesc         = "3Com EtherLink III LAN PC Card (3C589) (Ethernet)"
+3C589B.DeviceDesc	 = "3Com EtherLink III LAN PC Card (3C589B/3C589C) (Ethernet)"
+3C589D.DeviceDesc	 = "3Com EtherLink III LAN PC Card (3C589D) (Ethernet)"
+3C589E.DeviceDesc	 = "3Com Megahertz LAN PC Card (589E) (Ethernet)"
+el3c589.Service.DispName = "3Com Megahertz LAN PC Card Driver"

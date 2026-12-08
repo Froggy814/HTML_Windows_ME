@@ -1,0 +1,145 @@
+
+; Windows Update INF
+; Installation of Windows Update Mgr, Critical Notification Mgr
+; Copyright Microsoft (R) 1999
+
+[version]
+LayoutFile=Layout.inf,Layout1.inf,Layout2.inf
+signature="$CHICAGO$"
+SetupClass=BASE
+
+; Base options only happen during Windows Setup
+; Setting up the registry settings and INF file locations
+
+[DestinationDirs]
+WU.Win          = 25     ; LDID_Shared
+WU.Sys          = 11     ; LDID_System
+WU.Web          = 25,WEB 
+
+[BaseWinOptions]
+Register.WU
+
+[Register.WU]
+CopyFiles       =WU.Win, WU.Sys, WU.Web
+AddReg          =WU.Inst.Reg, ActiveSetup.Reg, CUN.Reg
+UpdateInis      =WU.Update.Ini
+
+
+[WU.Sys]
+cdm.dll
+wupdinfo.dll
+wuaupd98.dll
+wuv3is.dll
+AUHook.dll
+wuaucpl.cpl
+
+[WU.Win]
+wupdmgr.exe
+wuauboot.exe
+wuauclt.exe
+;AUSens.exe
+;wuauhtml.dll
+wuaures.dll
+
+[WU.Web]
+wum.htm
+wuicon1.gif
+wuicon2.gif
+wulogo.gif
+
+[WU.Update.Ini]
+;create start menu link for windows update
+setup.ini,progman.groups,,"groupWinUpdate=.."   ;goto start menu
+setup.ini,groupWinUpdate,,"""%Win_Update_Desc%"",""%25%\wupdmgr.exe"",,,WinUpdate"
+
+[WU.Inst.Reg]
+; register WUW dlls
+HKLM,"%KEY_RUNONCE%","AU1_RegSvr",0,"%11%\regsvr32.exe /s %11%\WUPDINFO.DLL"
+HKLM,"%KEY_RUNONCE%","AU2_RegSvr",0,"%11%\regsvr32.exe /s %11%\WUAUPD98.DLL"
+HKLM,"%KEY_RUNONCE%","AU4_RegSvr",0,"%11%\regsvr32.exe /s %11%\WUV3IS.DLL"
+HKLM,"%KEY_RUNONCE%","AU5_RegSvr",0,"%11%\regsvr32.exe /s %11%\AUHook.dll"
+; run once key
+;HKLM,"%KEY_RUNONCE%","AU6_RegSvr",,"%25%\wuauclt.exe -RegServer"
+;HKLM,"%KEY_RUNONCE%","AU7_RegSvr",,"%25%\ausens.exe -i"
+;Set Start/settings/WUM
+HKLM,%KEY_CURRENT%\Explorer\WindowsUpdate,UpdateURL,,"wupdmgr.exe"
+
+[ActiveSetup.Reg]
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\"{2FD2FACA-4071-11d3-8CD1-00C04F8ED9EB}"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{2FD2FACA-4071-11d3-8CD1-00C04F8ED9EB}",,,"AutoUpdate Self-Update Bootstrap"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{2FD2FACA-4071-11d3-8CD1-00C04F8ED9EB}","ComponentID",,"WUAUBOOT"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{2FD2FACA-4071-11d3-8CD1-00C04F8ED9EB}","IsInstalled",1,01,00,00,00
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{2FD2FACA-4071-11d3-8CD1-00C04F8ED9EB}","Locale",,"EN"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{2FD2FACA-4071-11d3-8CD1-00C04F8ED9EB}","Version",,"5,4,1083,3"
+
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{48B5862A-4071-11d3-8CD1-00C04F8ED9EB}"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{48B5862A-4071-11d3-8CD1-00C04F8ED9EB}",,,"AutoUpdate Client"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{48B5862A-4071-11d3-8CD1-00C04F8ED9EB}","ComponentID",,"WUAUCLT"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{48B5862A-4071-11d3-8CD1-00C04F8ED9EB}","IsInstalled",1,01,00,00,00
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{48B5862A-4071-11d3-8CD1-00C04F8ED9EB}","Locale",,"EN"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{48B5862A-4071-11d3-8CD1-00C04F8ED9EB}","Version",,"5,4,1083,3"
+
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{0B9C698E-3029-11D3-91A5-00C04F68105C}"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{0B9C698E-3029-11D3-91A5-00C04F68105C}",,,"AutoUpdate Downloader"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{0B9C698E-3029-11D3-91A5-00C04F68105C}","ComponentID",,"WUAUPD"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{0B9C698E-3029-11D3-91A5-00C04F68105C}","IsInstalled",1,01,00,00,00
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{0B9C698E-3029-11D3-91A5-00C04F68105C}","Locale",,"EN"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{0B9C698E-3029-11D3-91A5-00C04F68105C}","Version",,"5,4,1083,3"
+
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{CEBC955E-58AF-11D2-A30A-00A0C903492B}"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{CEBC955E-58AF-11D2-A30A-00A0C903492B}",,,"AutoUpdate Detection Engine"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{CEBC955E-58AF-11D2-A30A-00A0C903492B}","ComponentID",,"WUV3IS"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{CEBC955E-58AF-11D2-A30A-00A0C903492B}","IsInstalled",1,01,00,00,00
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{CEBC955E-58AF-11D2-A30A-00A0C903492B}","Locale",,"EN"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{CEBC955E-58AF-11D2-A30A-00A0C903492B}","Version",,"5,4,29,0"
+
+;HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{944B2F7B-49CD-11d3-8CD7-00C04F8ED9EB}"
+;HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{944B2F7B-49CD-11d3-8CD7-00C04F8ED9EB}",,,"AutoUpdate UI"
+;HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{944B2F7B-49CD-11d3-8CD7-00C04F8ED9EB}","ComponentID",,"WUAUHTML"
+;HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{944B2F7B-49CD-11d3-8CD7-00C04F8ED9EB}","IsInstalled",1,01,00,00,00
+;HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{944B2F7B-49CD-11d3-8CD7-00C04F8ED9EB}","Locale",,"EN"
+;HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{944B2F7B-49CD-11d3-8CD7-00C04F8ED9EB}","Version",,"TOK_WUAUHTML_VER"
+
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{DF893A39-485B-457F-8366-965C316A143E}"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{DF893A39-485B-457F-8366-965C316A143E}",,,"AutoUpdate UI"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{DF893A39-485B-457F-8366-965C316A143E}","ComponentID",,"WUAURES"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{DF893A39-485B-457F-8366-965C316A143E}","IsInstalled",1,01,00,00,00
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{DF893A39-485B-457F-8366-965C316A143E}","Locale",,"EN"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{DF893A39-485B-457F-8366-965C316A143E}","Version",,"5,4,1083,3"
+
+;HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{8A664FC1-2DBC-4522-8294-291598762d1a}"
+;HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{8A664FC1-2DBC-4522-8294-291598762d1a}",,,"AutoUpdate Sens Hook"
+;HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{8A664FC1-2DBC-4522-8294-291598762d1a}","ComponentID",,"WUAUSENS"
+;HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{8A664FC1-2DBC-4522-8294-291598762d1a}","IsInstalled",1,01,00,00,00
+;HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{8A664FC1-2DBC-4522-8294-291598762d1a}","Locale",,"EN"
+;HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{8A664FC1-2DBC-4522-8294-291598762d1a}","Version",,"TOK_WUAUSENS_VER"
+
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{BCBCD383-3E06-11D3-91A9-00C04F68105C}"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{BCBCD383-3E06-11D3-91A9-00C04F68105C}",,,"AutoUpdate Shell Hook"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{BCBCD383-3E06-11D3-91A9-00C04F68105C}","ComponentID",,"WUAUHOOK"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{BCBCD383-3E06-11D3-91A9-00C04F68105C}","IsInstalled",1,01,00,00,00
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{BCBCD383-3E06-11D3-91A9-00C04F68105C}","Locale",,"EN"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{BCBCD383-3E06-11D3-91A9-00C04F68105C}","Version",,"5,4,1083,3"
+
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{11566B38-955B-4549-930F-7B7482668782}"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{11566B38-955B-4549-930F-7B7482668782}",,,"AutoUpdate Control Panel"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{11566B38-955B-4549-930F-7B7482668782}","ComponentID",,"WUAUCPL"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{11566B38-955B-4549-930F-7B7482668782}","IsInstalled",1,01,00,00,00
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{11566B38-955B-4549-930F-7B7482668782}","Locale",,"EN"
+HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{11566B38-955B-4549-930F-7B7482668782}","Version",,"5,4,1083,3"
+
+[CUN.Reg]
+; remove CUN
+HKLM,"%KEY_RUNONCE%","CUN",,"RunDll32 advpack.dll,LaunchINFSection wucrtupd.inf, Uninstall, 1"
+
+[Strings]
+;Non-Localizable
+KEY_CURRENT      = "Software\Microsoft\Windows\CurrentVersion"
+KEY_SETUP        = "Software\Microsoft\Windows\CurrentVersion\Setup"
+KEY_RUNONCE      = "Software\Microsoft\Windows\CurrentVersion\RunOnce"
+KEY_RUNSVCS      = "Software\Microsoft\Windows\CurrentVersion\RunServices"
+Win_Update_Desc  = "Windows Update"
+;Non-Localizable strings for Critical Update:
+KEY_UNINSTALL   = "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Windows Critical Update Notification"
+CRITICAL_GUID   = "{73a41784-3241-11d2-aa16-00c04fb16f9e}"
+WULOADER_GUID	= "{7FD58812-D1B2-11d2-94A5-00C04F797DF4}"

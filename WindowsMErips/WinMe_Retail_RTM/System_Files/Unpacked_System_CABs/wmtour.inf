@@ -1,0 +1,107 @@
+[Version] 
+Signature   = "$Chicago$" 
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+SetupClass=BASE
+[BaseWinOptions]
+InstallWMPTour
+[InstallWMPTour] 
+CopyFiles  = CTour, CAudio, CAWav, CCnt, CCss, CImg, CIBtnC, CIBtnS, CIWMark, CScr, CVid, CINF
+[DestinationDirs] 
+CINF=17
+CTour  =18,Tour
+CAudio =18,Tour\Audio
+CAWav =18,Tour\Audio\Wav
+CCnt =18,Tour\Cnt
+CCss =18,Tour\Css
+CImg =18,Tour\Img
+CIBtnC =18,Tour\Img\BtnCtrl
+CIBtnS =18,Tour\Img\BtnScene
+CIWMark =18,Tour\Img\WMarks
+CScr =18,Tour\Scr
+CVid =18,Tour\Video
+[CINF]
+wmtour.inf
+[CTour]
+wmptour.hta
+[CAudio]
+snd.htm
+[CAWav]
+wmpaud1.wav
+wmpaud2.wav
+wmpaud3.wav
+wmpaud4.wav
+wmpaud5.wav
+wmpaud6.wav
+wmpaud7.wav
+wmpaud8.wav
+wmpaud9.wav
+[CCnt]
+contents.htm
+wmploc.js
+[CCss]
+controls.css
+wmptour.css
+[CImg]
+bkgrnd.gif
+wmptour.ico
+wmlogo.gif
+[CIBtnC]
+wmpaudio.gif
+audioovr.gif
+wmpexit.gif
+exitovr.gif
+wmpmute.gif
+wmppause.gif
+pauseovr.gif
+wmpplay.gif
+playovr.gif
+wmpshwme.gif
+shwmeovr.gif
+[CIBtnS]
+btn1.gif
+btn2.gif
+btn3.gif
+btn4.gif
+btn5.gif
+btn6.gif
+btn7.gif
+btn8.gif
+btn9.gif
+btndwn1.gif
+btndwn2.gif
+btndwn3.gif
+btndwn4.gif
+btndwn5.gif
+btndwn6.gif
+btndwn7.gif
+btndwn8.gif
+btndwn9.gif
+btnovr1.gif
+btnovr2.gif
+btnovr3.gif
+btnovr4.gif
+btnovr5.gif
+btnovr6.gif
+btnovr7.gif
+btnovr8.gif
+btnovr9.gif
+[CIWMark]
+wm1.gif
+wm2.gif
+wm3.gif
+wm4.gif
+wm5.gif
+wm6.gif
+wm7.gif
+wm8.gif
+wm9.gif
+[CScr]
+controls.js
+events.js
+tour.js
+[CVid]
+copycd.wmv
+mdlib.wmv
+nuskin.wmv
+rtuner.wmv
+[Strings] 

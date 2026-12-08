@@ -1,0 +1,122 @@
+[Version]
+LayoutFile=layout.inf, layout1.inf, layout2.inf
+Signature=$CHICAGO$
+Class=Net
+ClassGUID={4d36e972-e325-11ce-bfc1-08002be10318}
+Provider=%String0%
+DriverVer=06/08/2000
+[ClassInstall]
+[DestinationDirs]
+DefaultDestDir=11
+[Manufacturer]
+%String1%=DIGI
+[DIGI]
+%String2%=DatafireGOU.ndi,MF\DIGIGOU_DEV2
+%String3%=DatafireGOST.ndi,MF\DIGIGOST_DEV2
+[DatafireGOST.ndi]
+AddReg=NDI.reg,DataFireGOST.Params,Line0.Params,DigiSTLine0.Params
+DriverVer=06/08/2000
+[DatafireGOU.ndi]
+AddReg=NDI.reg,DataFireGOU.Params,Line0.Params,DigiULine0.Params
+DriverVer=06/08/2000
+[NDI.reg]
+HKR,,DevLoader,0,*ndis
+HKR,,DeviceVxDs,0,digicbri.sys
+HKR,,EnumPropPages,0,netdi.dll
+HKR,NDIS,LogDriverName,0,digicbri
+HKR,NDIS,MajorNdisVersion,0,03
+HKR,NDIS,MinorNdisVersion,0,0A
+HKR,Ndi\Interfaces,DefUpper,0,ndiswan
+HKR,Ndi\Interfaces,DefLower,0,isdn
+HKR,Ndi\Interfaces,UpperRange,0,ndiswan
+HKR,Ndi\Interfaces,LowerRange,0,isdn
+HKR,Ndi\Compatibility,RequireAll,0,NDISWAN
+HKR,Ndi\params\CheckAddress1,ParamDesc,,%PARAM_CHECKADDRESS1%
+HKR,Ndi\params\CheckAddress1,default,,1
+HKR,Ndi\params\CheckAddress1,type,,enum
+HKR,Ndi\params\CheckAddress1\enum,"0",,%PARM_NO%
+HKR,Ndi\params\CheckAddress1\enum,"1",,%PARM_YES%
+HKR,Ndi\params\CheckSubAddress1,ParamDesc,,%PARAM_CHECKSUBADDRESS1%
+HKR,Ndi\params\CheckSubAddress1,default,,1
+HKR,Ndi\params\CheckSubAddress1,type,,enum
+HKR,Ndi\params\CheckSubAddress1\enum,"0",,%PARM_NO%
+HKR,Ndi\params\CheckSubAddress1\enum,"1",,%PARM_YES%
+HKR,Ndi\params\CheckAddress2,ParamDesc,,%PARAM_CHECKADDRESS2%
+HKR,Ndi\params\CheckAddress2,default,,1
+HKR,Ndi\params\CheckAddress2,type,,enum
+HKR,Ndi\params\CheckAddress2\enum,"0",,%PARM_NO%
+HKR,Ndi\params\CheckAddress2\enum,"1",,%PARM_YES%
+HKR,Ndi\params\CheckSubAddress2,ParamDesc,,%PARAM_CHECKSUBADDRESS2%
+HKR,Ndi\params\CheckSubAddress2,default,,1
+HKR,Ndi\params\CheckSubAddress2,type,,enum
+HKR,Ndi\params\CheckSubAddress2\enum,"0",,%PARM_NO%
+HKR,Ndi\params\CheckSubAddress2\enum,"1",,%PARM_YES%
+[DataFireGOST.Params]
+HKR,,BoardType,,"DATAFIRE - GO ST"
+HKR,,BoardName,,"DATAFIRE - GO ST"
+HKR,,PnPID,,"DIGI_INTERNATIONAL-DATAFIRE_GO!_SERIES_ST_ISDN_V.34-60C0"
+HKR,Ndi,DeviceID,0,MF\DIGIGOST_DEV2
+HKR,,NumberOfLines,0,1
+HKR,TAPI,Properties,1,00,00,00,00
+HKR,TAPI,DeviceCaps,1,14,00,00,00,00,00,00,00,00,00,00,00,01,00,00,00,00,00,00,00
+HKR,TAPI\Line0,LineCaps,1,1c,00,00,00,01,00,00,00,03,00,00,00,80,00,00,00,07,00,00,00,02,00,00,00,00,00,00,00
+HKR,,CxpAdapterName,,"DATAFIRE - GO ST"
+HKR,,AdapterName,,"DATAFIRE - GO ST"
+[DataFireGOU.Params]
+HKR,,BoardType,,"DATAFIRE - GO U"
+HKR,,BoardName,,"DATAFIRE - GO U"
+HKR,,PnPID,,"DIGI_INTERNATIONAL-DATAFIRE_GO!_SERIES_U_ISDN_V.34-8431"
+HKR,Ndi,DeviceID,0,MF\DIGIGOU_DEV2
+HKR,,NumberOfLines,0,1
+HKR,TAPI,Properties,1,00,00,00,00
+HKR,TAPI,DeviceCaps,1,14,00,00,00,00,00,00,00,00,00,00,00,01,00,00,00,00,00,00,00
+HKR,TAPI\Line0,LineCaps,1,1c,00,00,00,01,00,00,00,03,00,00,00,0e,00,00,00,07,00,00,00,02,00,00,00,00,00,00,00
+HKR,,CxpAdapterName,,"DATAFIRE - GO U"
+HKR,,AdapterName,,"DATAFIRE - GO U"
+[Line0.Params]
+HKR,TAPI\Line0,SwitchType,1,00,00,00,00
+HKR,TAPI\Line0,Properties,1,00,00,00,00
+HKR,TAPI\Line0\Channel0,Phone,0,
+HKR,TAPI\Line0\Channel0,SPID,0,
+HKR,TAPI\Line0\Channel0,Properties,1,00,00,00,00
+HKR,TAPI\Line0\Channel0,ChannelCaps,1,03,00,00,00
+HKR,TAPI\Line0\Channel1,Phone,0,
+HKR,TAPI\Line0\Channel1,SPID,0,
+HKR,TAPI\Line0\Channel1,Properties,1,00,00,00,00
+HKR,TAPI\Line0\Channel1,ChannelCaps,1,03,00,00,00
+[DigiULine0.Params]
+HKR,,Line0.SwitchStyle,,"5"
+HKR,,Line0.LogicalTerminals,,"2"
+HKR,,Line0.TerminalManagement,0,0
+HKR,,Line0.LTerm0.TEI,,"127"
+HKR,,Line0.LTerm0.SPID,,""
+HKR,,Line0.LTerm0.DN,,""
+HKR,,Line0.LTerm0.SubAddress,,""
+HKR,,Line0.LTerm1.TEI,,"127"
+HKR,,Line0.LTerm1.SPID,,""
+HKR,,Line0.LTerm1.DN,,""
+HKR,,Line0.LTerm1.SubAddress,,""
+[DigiSTLine0.Params]
+HKR,,Line0.SwitchStyle,,"2"
+HKR,,Line0.LogicalTerminals,,"2"
+HKR,,Line0.TerminalManagement,0,0
+HKR,,Line0.LTerm0.TEI,,"127"
+HKR,,Line0.LTerm0.SPID,,""
+HKR,,Line0.LTerm0.DN,,""
+HKR,,Line0.LTerm0.SubAddress,,""
+HKR,,Line0.LTerm1.TEI,,"127"
+HKR,,Line0.LTerm1.SPID,,""
+HKR,,Line0.LTerm1.DN,,""
+HKR,,Line0.LTerm1.SubAddress,,""
+[ControlFlags]
+[Strings]
+String0="Digi International"
+String1="Digi International"
+String2="Digi DataFire GO! Series U ISDN V.34 (Net)"
+String3="Digi DataFire GO! Series ST ISDN V.34 (Net)"
+PARAM_CHECKADDRESS1="Check Address (1)"
+PARAM_CHECKADDRESS2="Check Address (2)"
+PARAM_CHECKSUBADDRESS1="Check Sub-Address (1)"
+PARAM_CHECKSUBADDRESS2="Check Sub-Address (2)"
+PARM_YES="On"
+PARM_No="Off"

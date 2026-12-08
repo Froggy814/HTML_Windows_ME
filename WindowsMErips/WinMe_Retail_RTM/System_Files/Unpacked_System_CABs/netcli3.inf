@@ -1,0 +1,555 @@
+[version]
+LayoutFile= Layout.inf, Layout1.inf, Layout2.inf
+signature="$CHICAGO$"
+Class=NetClient
+ClassGUID={4d36e973-e325-11ce-bfc1-08002be10318}
+provider=%V_MS%
+DriverVer=06/08/2000
+[Manufacturer]
+%V_ARTISOFT%=ARTISOFT
+%V_BANYAN%=BANYAN
+%V_IBM%=IBM
+%V_NOVELL%=NOVELL
+[ARTISOFT]
+%LANT5.DeviceDesc%=     LANT5.ndi,      LANT5
+[BANYAN]
+%VINES552.DeviceDesc%=  VINES552.ndi,   VINES552
+[IBM]
+[NOVELL]
+%NETWARE3.DeviceDesc%=  NETWARE3.ndi,   NETWARE3
+%NETWARE4.DeviceDesc%=  NETWARE4.ndi,   NETWARE4
+[ControlFlags]
+ExcludeFromSelect=LANT5
+ExcludeFromSelect=PCNFS50
+ExcludeFromSelect=MSNET
+ExcludeFromSelect=NETWARE3
+ExcludeFromSelect=NETWARE4
+ExcludeFromSelect=LANT5
+ExcludeFromSelect=DLR12
+ExcludeFromSelect=DLR13
+ExcludeFromSelect=DLR13CSD
+ExcludeFromSelect=DLR20
+ExcludeFromSelect=VINES552
+[3OPEN.ndi]
+warning=1
+[3SHARE.ndi]
+warning=1
+[LANT.ndi]
+warning=1
+[LANT5.ndi]
+AddReg=LANT5.ndi.reg
+DeviceID=LANT5
+DriverVer=06/08/2000
+[LANT5.ndi.reg]
+HKR,Ndi,DeviceID,,LANT5
+HKR,Ndi\Interfaces,DefUpper,,"winnet31"
+HKR,Ndi\Interfaces,UpperRange,,"winnet31"
+HKR,Ndi\Interfaces,ExcludeAny,,"winnet31, winnet4, multinet31"
+HKR,Ndi\Install,winnet31,,"LANT5.inst"
+HKR,Ndi\Remove ,winnet31,,"LANT5.rmv"
+[LANT5.inst]
+AddReg=LANTNET.addreg,LANTASTI.addreg,WNPP32.addreg,RMNET.Addreg,PrimaryNet.AddReg
+CopyFiles=LANTNET.copyfiles,LANTASTI.copyfiles,WNPP32.copyfiles
+UpdateInis=LANT5.inis
+UpdateIniFields=LANT5.Rmv.Fields
+[LANT5.rmv]
+DelReg=LANTNET.delreg,LANTASTI.delreg,WNPP32.delreg,RMNET.Delreg,PrimaryNet.DelReg
+[LANT5.Rmv.Fields]
+system.ini,386enh,Network,*vnetbios
+[LANT5.inis]
+system.ini,386Enh,,"NetAsynchFallback=true"
+system.ini,386Enh,,"NetAsynchTimeout=50"
+system.ini,386Enh,,"NetHeapSize=64"
+system.ini,386Enh,,"PerVMFiles=0"
+system.ini,LANtastic,"Network_IRQ="
+[LANTNET.addreg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",LANTNET
+HKLM,"SYSTEM\CurrentControlSet\Services\LANTNET\NetworkProvider",Name,,"LANtastic"
+HKLM,"SYSTEM\CurrentControlSet\Services\LANTNET\NetworkProvider",ProviderPath,,"lantnet.drv"
+HKLM,"SYSTEM\CurrentControlSet\Services\LANTNET\NetworkProvider",Description,,"Artisoft LANtastic"
+HKLM,"SYSTEM\CurrentControlSet\Services\LANTNET\NetworkProvider",NetID,1,00,00,0A,00
+HKLM,"SYSTEM\CurrentControlSet\Services\LANTNET\NetworkProvider",Windows31DLL,1,01,00,00,00
+[LANTNET.delreg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",LANTNET
+HKLM,"SYSTEM\CurrentControlSet\Services\LANTNET"
+[LANTNET.copyfiles]
+lantnet.drv,,,16
+[LANTASTI.addreg]
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\LANTASTI",StaticVxD,,"lantasti.386"
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\LANTASTI",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\LANTASTI",NetClean,1,1
+[LANTASTI.delreg]
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\LANTASTI"
+[LANTASTI.copyfiles]
+lantasti.386,,,16
+[VINES552.ndi]
+AddReg=VINES552.ndi.reg
+DeviceID=VINES552
+DriverVer=06/08/2000
+[VINES552.ndi.reg]
+HKR,Ndi,NetworkProvider3,,"VINES"
+HKR,Ndi,DeviceID,,VINES552
+HKR,Ndi,LANG,,%VINES552.LANG%
+HKR,Ndi,NdiInstaller,,"netdi.dll,ThirdPartyClientNdiProc"
+HKR,Ndi\Interfaces,DefUpper,,"winnet31"
+HKR,Ndi\Interfaces,UpperRange,,"winnet31,multinet31"
+HKR,Ndi\Interfaces,DefLower,,"vines"
+HKR,Ndi\Interfaces,LowerRange,,"vines"
+HKR,Ndi\Interfaces,ExcludeAny,,"winnet31,multinet31"
+HKR,Ndi\Compatibility,Multinet31,,"NDISBAN"
+HKR,Ndi\Install,winnet31,,"VINES552.inst"
+HKR,Ndi\Remove ,winnet31,,"VINES552.rmv"
+HKR,Ndi\Install,multinet31,,"VINES552_m.inst"
+HKR,Ndi\Remove ,multinet31,,"VINES552_m.rmv"
+[VINES552.inst]
+AddReg=VINES.addreg,VVINESD.addreg,WNPP32.addreg,RMNET.Addreg,PrimaryNet.AddReg
+CopyFiles=WNPP32.copyfiles
+UpdateInis=VINES.inis
+RenFiles=VINES.renfiles
+[VINES552.rmv]
+DelReg=VINES.delreg,DOSNET.delreg,VVINESD.delreg,WNPP32.delreg,RMNET.Delreg,PrimaryNet.DelReg
+[VINES552_m.inst]
+AddReg=VINES.addreg,VVINESD.addreg,WNPP32.addreg,RMNET.Addreg
+CopyFiles=WNPP32.copyfiles,NET_EXE.copyfiles
+UpdateInis=VINES.inis,VINES_m.inis
+DelReg=PrimaryNet.DelReg
+RenFiles=VINES.renfiles
+UpdateAutoBat=BANCOM.multi.autobat
+[BANCOM.multi.autobat]
+CmdDelete=3C503ban 
+CmdDelete=3C507ban 
+CmdDelete=3C523ban
+CmdDelete=3C603ban
+CmdDelete=6510ban 
+CmdDelete=8023ban 
+CmdDelete=acinfo
+CmdDelete=arcban
+CmdDelete=arcmcban
+CmdDelete=asyncban
+CmdDelete=attstban
+CmdDelete=csiban
+CmdDelete=diag5210
+CmdDelete=diag9210
+CmdDelete=diagarc
+CmdDelete=diage503
+CmdDelete=diage523
+CmdDelete=diage603
+CmdDelete=diagethr
+CmdDelete=diagintr
+CmdDelete=diagipa
+CmdDelete=diagiso
+CmdDelete=diagomni
+CmdDelete=diagpcnt
+CmdDelete=diagpro4
+CmdDelete=diagtokn
+CmdDelete=diagungr
+CmdDelete=diagvlan
+CmdDelete=diagwd
+CmdDelete=etherban
+CmdDelete=expban
+CmdDelete=hughsban
+CmdDelete=i92ban
+CmdDelete=intelban
+CmdDelete=interban
+CmdDelete=intr2ban
+CmdDelete=ipaban
+CmdDelete=irmban
+CmdDelete=isoban
+CmdDelete=ndarcban
+CmdDelete=nddgban
+CmdDelete=neban
+CmdDelete=nicmcban
+CmdDelete=oliban
+CmdDelete=omniban
+CmdDelete=pcnetban
+CmdDelete=pro16ban
+CmdDelete=pro4ban
+CmdDelete=proban
+CmdDelete=probanmc
+CmdDelete=script
+CmdDelete=snban
+CmdDelete=tokbanmc
+CmdDelete=toknban
+CmdDelete=tokuiban
+CmdDelete=trban
+CmdDelete=ubniuban
+CmdDelete=ungerban
+CmdDelete=vlanban
+CmdDelete=wdban
+[VINES.renfiles]
+vines.bak,vines.drv
+vvinesd.bak,vvinesd.386
+[VINES552_m.rmv]
+DelReg=VINES.delreg,DOSNET.delreg,VVINESD.delreg,WNPP32.delreg,RMNET.Delreg
+[Z_VINES.addreg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",VINES
+HKLM,"SYSTEM\CurrentControlSet\Services\VINES\NetworkProvider",Name,,"VINES"
+HKLM,"SYSTEM\CurrentControlSet\Services\VINES\NetworkProvider",ProviderPath,,"z:vines.drv"
+HKLM,"SYSTEM\CurrentControlSet\Services\VINES\NetworkProvider",Description,,"Banyan VINES"
+HKLM,"SYSTEM\CurrentControlSet\Services\VINES\NetworkProvider",NetID,1,00,00,04,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VINES\NetworkProvider",Windows31DLL,1,01,00,00,00
+[VINES.addreg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",VINES
+HKLM,"SYSTEM\CurrentControlSet\Services\VINES\NetworkProvider",Name,,"VINES"
+HKLM,"SYSTEM\CurrentControlSet\Services\VINES\NetworkProvider",ProviderPath,,"z:vines.drv"
+HKLM,"SYSTEM\CurrentControlSet\Services\VINES\NetworkProvider",Description,,"Banyan VINES"
+HKLM,"SYSTEM\CurrentControlSet\Services\VINES\NetworkProvider",NetID,1,00,00,04,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VINES\NetworkProvider",Windows31DLL,1,01,00,00,00
+[VINES.delreg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",VINES
+HKLM,"SYSTEM\CurrentControlSet\Services\VINES"
+[Z_VVINESD.addreg]
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\VVINESD",StaticVxD,,"z:vvinesd.386"
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\VVINESD",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\VVINESD",NetClean,1,1
+[VVINESD.addreg]
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\VVINESD",StaticVxD,,"z:vvinesd.386"
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\VVINESD",Start,1,00
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\VVINESD",NetClean,1,1
+[VVINESD.delreg]
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\VVINESD"
+[VINES.inis]
+system.ini,386Enh,,"TimerCriticalSection=5000"
+system.ini,386Enh,,"UniqueDOSPSP=TRUE"
+system.ini,386Enh,,"PSPIncrement=5"
+vines.ini,newrev,,"windows.version=3.95"
+[VINES_m.inis]
+system.ini,"Network Drivers",,"Dynamic=Yes"
+[DLR.ndi]
+warning=1
+[DLR13.ndi]
+AddReg=DLR13.ndi.reg
+DeviceID=DLR13
+[DLR13.ndi.reg]
+HKR,Ndi,DeviceID,,DLR13
+HKR,Ndi\Interfaces,DefUpper,,"winnet31"
+HKR,Ndi\Interfaces,UpperRange,,"winnet31"
+HKR,Ndi\Interfaces,ExcludeAny,,"winnet31, winnet4, multinet31"
+HKR,Ndi\Compatibility,ExcludeAll,,"VREDIR"
+HKR,Ndi\Install,winnet31,,"DLR13.inst"
+HKR,Ndi\Remove ,winnet31,,"DLR13.rmv"
+[DLR13.inst]
+AddReg=MSNET.addreg,WNPP32.addreg,RMNET.Addreg,PrimaryNet.AddReg
+CopyFiles=MSNET.copyfiles,WNPP32.copyfiles
+[DLR13.rmv]
+DelReg=MSNET.delreg,DOSNET.delreg,WNPP32.delreg,RMNET.Delreg,PrimaryNet.DelReg
+[DLR13CSD.ndi]
+AddReg=DLR13CSD.ndi.reg
+DeviceID=DLR13CSD
+[DLR13CSD.ndi.reg]
+HKR,Ndi,DeviceID,,DLR13CSD
+HKR,Ndi\Interfaces,DefUpper,,"winnet31"
+HKR,Ndi\Interfaces,UpperRange,,"winnet31"
+HKR,Ndi\Interfaces,ExcludeAny,,"winnet31, winnet4, multinet31"
+HKR,Ndi\Compatibility,ExcludeAll,,"VREDIR"
+HKR,Ndi\Install,winnet31,,"DLR13CSD.inst"
+HKR,Ndi\Remove ,winnet31,,"DLR13CSD.rmv"
+[DLR13CSD.inst]
+AddReg=LANMAN.addreg,WNPP32.addreg,RMNET.Addreg,PrimaryNet.AddReg
+CopyFiles=LANMAN.copyfiles,WNPP32.copyfiles
+[DLR13CSD.rmv]
+DelReg=LANMAN.delreg,DOSNET.delreg,WNPP32.delreg,RMNET.Delreg,PrimaryNet.DelReg
+[DLR20.ndi]
+AddReg=DLR20.ndi.reg
+DeviceID=DLR20
+[DLR20.ndi.reg]
+HKR,Ndi,DeviceID,,DLR20
+HKR,Ndi\Interfaces,DefUpper,,"winnet31"
+HKR,Ndi\Interfaces,UpperRange,,"winnet31"
+HKR,Ndi\Interfaces,ExcludeAny,,"winnet31, winnet4, multinet31"
+HKR,Ndi\Compatibility,ExcludeAll,,"VREDIR"
+HKR,Ndi\Install,winnet31,,"DLR20.inst"
+HKR,Ndi\Remove ,winnet31,,"DLR20.rmv"
+[DLR20.inst]
+AddReg=LANSRV.addreg,WNPP32.addreg,RMNET.Addreg,PrimaryNet.AddReg
+CopyFiles=LANSRV.copyfiles,WNPP32.copyfiles
+[DLR20.rmv]
+DelReg=LANSRV.delreg,DOSNET.delreg,WNPP32.delreg,RMNET.Delreg,PrimaryNet.DelReg
+[LANMAN.addreg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",LANMAN
+HKLM,"SYSTEM\CurrentControlSet\Services\LANMAN\NetworkProvider",Name,,"LAN Manager"
+HKLM,"SYSTEM\CurrentControlSet\Services\LANMAN\NetworkProvider",ProviderPath,,"lanman.drv"
+HKLM,"SYSTEM\CurrentControlSet\Services\LANMAN\NetworkProvider",Description,,"Microsoft LAN Manager"
+HKLM,"SYSTEM\CurrentControlSet\Services\LANMAN\NetworkProvider",NetID,1,00,00,02,00
+HKLM,"SYSTEM\CurrentControlSet\Services\LANMAN\NetworkProvider",Windows31DLL,1,01,00,00,00
+[LANMAN.delreg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",LANMAN
+HKLM,"SYSTEM\CurrentControlSet\Services\LANMAN"
+[LANMAN.copyfiles]
+lanman.drv,,,16
+netapi30.dll,,,16
+pmspl20.dll,,,16
+[LANSRV.addreg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",LANSRV
+HKLM,"SYSTEM\CurrentControlSet\Services\LANSRV\NetworkProvider",Name,,"LAN Server"
+HKLM,"SYSTEM\CurrentControlSet\Services\LANSRV\NetworkProvider",ProviderPath,,"lansrv.drv"
+HKLM,"SYSTEM\CurrentControlSet\Services\LANSRV\NetworkProvider",Description,,"IBM OS/2 LAN Server"
+HKLM,"SYSTEM\CurrentControlSet\Services\LANSRV\NetworkProvider",NetID,1,00,00,02,00
+HKLM,"SYSTEM\CurrentControlSet\Services\LANSRV\NetworkProvider",Windows31DLL,1,01,00,00,00
+[LANSRV.delreg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",LANSRV
+HKLM,"SYSTEM\CurrentControlSet\Services\LANSRV"
+[LANSRV.copyfiles]
+lansrv.drv,,,16
+[PCLP.ndi]
+warning=1
+[MSNET.ndi]
+AddReg=MSNET.ndi.reg
+DeviceID=MSNET
+[MSNET.ndi.reg]
+HKR,Ndi,DeviceID,,MSNET
+HKR,Ndi\Interfaces,DefUpper,,"winnet31"
+HKR,Ndi\Interfaces,UpperRange,,"winnet31"
+HKR,Ndi\Interfaces,ExcludeAny,,"winnet31, winnet4, multinet31"
+HKR,Ndi\Install,winnet31,,"MSNET.inst"
+HKR,Ndi\Remove ,winnet31,,"MSNET.rmv"
+[MSNET.inst]
+AddReg=MSNET.addreg,WNPP32.addreg,RMNET.Addreg,PrimaryNet.AddReg
+CopyFiles=MSNET.copyfiles,WNPP32.copyfiles
+UpdatesInis=MSNET.inis
+[MSNET.rmv]
+DelReg=MSNET.delreg,DOSNET.delreg,WNPP32.delreg,RMNET.Delreg,PrimaryNet.DelReg
+[MSNET.addreg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",MSNET,,
+HKLM,"SYSTEM\CurrentControlSet\Services\MSNET\NetworkProvider",Name,,"MS-Net"
+HKLM,"SYSTEM\CurrentControlSet\Services\MSNET\NetworkProvider",ProviderPath,,"msnet.drv"
+HKLM,"SYSTEM\CurrentControlSet\Services\MSNET\NetworkProvider",Description,,"100% MS-Net Compatible"
+HKLM,"SYSTEM\CurrentControlSet\Services\MSNET\NetworkProvider",NetID,1,00,00,01,00
+HKLM,"SYSTEM\CurrentControlSet\Services\MSNET\NetworkProvider",Windows31DLL,1,01,00,00,00
+[MSNET.delreg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",MSNET
+HKLM,"SYSTEM\CurrentControlSet\Services\MSNET"
+[MSNET.copyfiles]
+msnet.drv
+[DOSNET.delreg]
+HKLM,"SYSTEM\CurrentControlSet\Services\VxD\DOSNET"
+[MSNET.inis]
+system.ini,386Enh,,"TimerCriticalSection=10000"
+system.ini,386Enh,,"UniqueDOSPSP=TRUE"
+system.ini,386Enh,,"PSPIncrement=5"
+[LANMAN.ndi]
+warning=1
+[NETWARE3.ndi]
+AddReg=NETWARE3.ndi.reg
+DeviceID=NETWARE3
+DriverVer=06/08/2000
+[NETWARE3.ndi.reg]
+HKR,Ndi,DeviceID,,NETWARE3
+HKR,Ndi,NdiInstaller,,"netdi.dll,ThirdPartyClientNdiProc"
+HKR,Ndi\Interfaces,DefUpper,,"winnet31"
+HKR,Ndi\Interfaces,UpperRange,,"winnet31,multinet31"
+HKR,Ndi\Interfaces,DefLower,,"nwipxodi"
+HKR,Ndi\Interfaces,LowerRange,,"nwipxodi,nwipxmono"
+HKR,Ndi\Interfaces,ExcludeAny,,"winnet31,multinet31"
+HKR,Ndi\Compatibility,ExcludeAll,,"NWREDIR"
+HKR,Ndi\Install,winnet31,,"NETWARE3.inst"
+HKR,Ndi\Remove ,winnet31,,"NETWARE3.rmv"
+HKR,Ndi\Install,multinet31,,"NETWARE3.inst" 
+HKR,Ndi\Remove ,multinet31,,"NETWARE3.rmv"  
+[NETWARE3.inst]
+AddReg=NWNP32.addreg,NETWARE.addreg,RMNET.Addreg
+CopyFiles=NWNP32.copyfiles,NETWARE.copyfiles
+UpdateInis=NETWARE3.inis
+[NETWARE3.rmv]
+DelReg=NWNP32.delreg,NETWARE.delreg,RMNET.Delreg
+[NETWARE3.inis]
+system.ini,386Enh,,"OverlappedIO=off"
+system.ini,386Enh,,"FileSysChange=off"
+%31%\msdos.sys,Options,,"LoadTop=0"
+[NETWARE4.ndi]
+AddReg=NETWARE4.ndi.reg
+DeviceID=NETWARE4
+DriverVer=06/08/2000
+[NETWARE4.ndi.reg]
+HKR,Ndi,DeviceID,,NETWARE4
+HKR,Ndi,NdiInstaller,,"netdi.dll,ThirdPartyClientNdiProc"
+HKR,Ndi\Interfaces,DefUpper,,"winnet31"
+HKR,Ndi\Interfaces,UpperRange,,"winnet31,multinet31"
+HKR,Ndi\Interfaces,DefLower,,"nwipxodi"
+HKR,Ndi\Interfaces,LowerRange,,"nwipxodi"
+HKR,Ndi\Interfaces,ExcludeAny,,"winnet31,multinet31"
+HKR,Ndi\Compatibility,ExcludeAll,,"NWREDIR"
+HKR,Ndi\Install,winnet31,,"NETWARE4.inst"
+HKR,Ndi\Remove ,winnet31,,"NETWARE4.rmv"
+HKR,Ndi\Install,multinet31,,"NETWARE4.inst" 
+HKR,Ndi\Remove ,multinet31,,"NETWARE4.rmv"  
+[NETWARE4.inst]
+AddReg=NWNP32.addreg,NETWARE.addreg,RMNET.Addreg
+CopyFiles=NWNP32.copyfiles,NETWARE.copyfiles
+UpdateInis=NETWARE4.inis
+UpdateIniFields=NETWARE4.Rmv.Fields
+[NETWARE4.rmv]
+DelReg=NWNP32.delreg,NETWARE.delreg,RMNET.Delreg
+UpdateIniFields=NETWARE4.Rmv.nwpopup
+[NETWARE4.Rmv.Fields]
+system.ini,boot,Network.drv,netware.drv
+system.ini,boot,SecondNet.drv,netware.drv
+system.ini,386enh,Network,vipx.386
+system.ini,386enh,Network,vnetware.386
+system.ini,386enh,Network,*vnetbios
+[NETWARE4.Rmv.nwpopup]
+win.ini,windows,load,nwpopup.exe
+[NETWARE4.inis]
+system.ini,386Enh,,"OverlappedIO=off"
+system.ini,386Enh,,"TimerCriticalSection=10000"
+system.ini,386Enh,,"ReflectDOSInt2A=0"
+system.ini,386Enh,,"UniqueDOSPSP=TRUE"
+system.ini,386Enh,,"PSPIncrement=5"
+system.ini,386Enh,,"FileSysChange=off"
+system.ini,386Enh,,"ModifyDosInt2A=1"
+system.ini,386Enh,,"InDosPolling=0"
+%31%\msdos.sys,Options,,"LoadTop=0"
+[NWNP32.addreg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",NWNP32,,
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",Name,,"NetWare"
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",ProviderPath,,"nwnp32.dll"
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",Description,,"Microsoft Provider for Netware"
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",NetID,1,00,00,03,00
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",CallOrder,1,00,00,00,20
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32\NetworkProvider",ValidPrinters,1,07,00,00,00
+HKLM,"System\CurrentControlSet\Control\Print\Providers\Microsoft Print Provider for Netware",Name,,"nwpp32.dll"
+HKCR,Netware\shellex\ContextMenuHandlers\NWAdminMenus,,,"{9C358B60-02A2-101B-9A16-00AA0033819A}"
+HKCR,CLSID\{9C358B60-02A2-101B-9A16-00AA0033819A},,,"Netware objects"
+HKCR,CLSID\{9C358B60-02A2-101B-9A16-00AA0033819A}\InProcServer32,,,"nwpp32.dll"
+HKCR,CLSID\{9C358B60-02A2-101B-9A16-00AA0033819A}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Printers\shellex\PropertySheetHandlers\CaptureConfig,,,"{971A71A0-449B-101B-A9B9-4AF3EEDDA3E3}"
+HKCR,CLSID\{971A71A0-449B-101B-A9B9-4AF3EEDDA3E3},,,"Capture Settings"
+HKCR,CLSID\{971A71A0-449B-101B-A9B9-4AF3EEDDA3E3}\InProcServer32,,,"nwpp32.dll"
+HKCR,CLSID\{971A71A0-449B-101B-A9B9-4AF3EEDDA3E3}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Netware\shellex\ContextMenuHandlers\NetWareMenus,,,"{4E046421-F7BC-101A-8A87-00AA000C4F5D}"
+HKCR,CLSID\{4E046421-F7BC-101A-8A87-00AA000C4F5D},,,"Netware Objects"
+HKCR,CLSID\{4E046421-F7BC-101A-8A87-00AA000C4F5D}\InProcServer32,,,"nwnp32.dll"
+HKCR,CLSID\{4E046421-F7BC-101A-8A87-00AA000C4F5D}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,CLSID\{208D2C60-3AEA-1069-A2D7-08002B30309D}\shellex\ContextMenuHandlers\NetWareMenus,,,"{D824F840-ABCB-101B-9B38-00AA000C4F5D}"
+HKCR,CLSID\{D824F840-ABCB-101B-9B38-00AA000C4F5D},,,"Netware hood verbs"
+HKCR,CLSID\{D824F840-ABCB-101B-9B38-00AA000C4F5D}\InProcServer32,,,"nwnp32.dll"
+HKCR,CLSID\{D824F840-ABCB-101B-9B38-00AA000C4F5D}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Folder\shellex\ContextMenuHandlers\NetwareUNCMenu,,,"{B91C21C0-0050-101B-8A87-00AA000C4F5D}"
+HKCR,CLSID\{B91C21C0-0050-101B-8A87-00AA000C4F5D},,,"Netware UNC Folder Menu"
+HKCR,CLSID\{B91C21C0-0050-101B-8A87-00AA000C4F5D}\InProcServer32,,,"mpr.dll"
+HKCR,CLSID\{B91C21C0-0050-101B-8A87-00AA000C4F5D}\InProcServer32,ThreadingModel,,"Apartment"
+HKCR,Netware\shellex\PropertySheetHandlers\NetwarePage,,,"{AB2662E1-083B-101B-B4C7-00AA000C4F5D}"
+HKCR,CLSID\{AB2662E1-083B-101B-B4C7-00AA000C4F5D},,,"Netware Pages"
+HKCR,CLSID\{AB2662E1-083B-101B-B4C7-00AA000C4F5D}\InProcServer32,,,"nwnp32.dll"
+HKCR,CLSID\{AB2662E1-083B-101B-B4C7-00AA000C4F5D}\InProcServer32,ThreadingModel,,"Apartment"
+[NWNP32.delreg]
+HKLM,"SYSTEM\CurrentControlSet\Control\NetworkProvider\Order",NWNP32
+HKLM,"SYSTEM\CurrentControlSet\Services\NWNP32"
+HKLM,"System\CurrentControlSet\Control\Print\Providers\Microsoft Print Provider for Netware"
+HKCR,Netware\shellex
+HKCR,CLSID\{4E046421-F7BC-101A-8A87-00AA000C4F5D}
+HKCR,CLSID\{AB2662E1-083B-101B-B4C7-00AA000C4F5D}
+HKCR,Folder\shellex\ContextMenuHandlers\NetwareUNCMenu
+HKCR,CLSID\{B91C21C0-0050-101B-8A87-00AA000C4F5D}
+HKCR,CLSID\{208D2C60-3AEA-1069-A2D7-08002B30309D}\shellex\ContextMenuHandlers\NetWareMenus
+HKCR,CLSID\{D824F840-ABCB-101B-9B38-00AA000C4F5D}
+[NWNP32.copyfiles]
+nwnp32.dll
+nwpp32.dll
+nw16.dll
+nwnet32.dll
+nwapi32.dll
+[NETWARE.addreg]
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VNETWARE,StaticVxD,,"vnetware.386"
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VNETWARE,Start,1,00
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VNETWARE,NetClean,1,1
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VIPX,StaticVxD,,"vipx.386"
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VIPX,Start,1,00
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VIPX,NetClean,1,1
+[NETWARE.delreg]
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VNETWARE
+HKLM,SYSTEM\CurrentControlSet\Services\VxD\VIPX
+[NETWARE.copyfiles]
+vnetware.386,,,16
+vipx.386,,,16
+netware.hlp,,,16
+nwpopup.exe,,,16
+[WNPP32]
+AddReg=WNPP32.addreg
+CopyFiles=WNPP32.copyfiles
+[WNPP32.addreg]
+HKLM,"System\CurrentControlSet\Control\Print\Providers\WinNet Print Provider",Name,,"wnpp32.dll"
+[WNPP32.copyfiles]
+wnpp32.dll
+[NET_EXE.copyfiles]
+net.exe
+net.msg
+neth.msg
+[RMNET.Addreg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Setup",KeepRMDrivers,1,01
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Network,RealModeNet,,"1"
+[RMNET.Delreg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Setup",KeepRMDrivers
+HKLM,"System\CurrentControlSet\Control\Print\Providers\WinNet Print Provider"
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Network,RealModeNet
+[PrimaryNet.AddReg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Network,PrimaryNet,,"1"
+[PrimaryNet.DelReg]
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Network,PrimaryNet
+[DestinationDirs]
+LANMAN.copyfiles    = 11    
+LANTASTI.copyfiles  = 11    
+LANTNET.copyfiles   = 11    
+MSNET.copyfiles     = 11    
+PATHWKS.copyfiles   = 11    
+PCNFS.copyfiles     = 11    
+WTNET.copyfiles     = 11    
+WTNET.copyfiles.ini = 10    
+WNPP32.copyfiles    = 11    
+NWNP32.copyfiles    = 11    
+Netware.copyfiles   = 11    
+NETWARE.Ren.Files   = 11    
+VINES.renfiles      = 11    
+NET_EXE.copyfiles   = 26    
+[SourceDisksNames]
+31=%DKS_ARTISOFT%, "", 0001
+33=%DSK_DEC%,      "", 0001
+34=%DSK_LANMAN%,   "", 0001
+35=%DSK_DLR%,      "", 0001
+36=%DSK_PCNFS%,    "", 0001
+38=%DSK_NOVELL%,   "", 0001
+[SourceDisksFiles]
+lantnet.drv     =31,,1024
+lantasti.386    =31,,1024
+lanman.drv      =34,,1024
+netapi30.dll    =34,,1024
+pmspl20.dll     =34,,1024
+lansrv.drv      =35,,1024
+pcnfs.drv       =36,,1024
+pcnfs.386       =36,,1024
+vnetware.386    =38,,1024
+vipx.386        =38,,1024
+netware.hlp     =38,,1024
+nwpopup.exe     =38,,1024
+netware.drv     =38,,1024
+[strings]
+V_MS="Microsoft"
+V_3COM="3Com"
+V_ARTISOFT="Artisoft"
+V_BANYAN="Banyan"
+V_DEC="Digital Equipment (DEC)"
+V_IBM="IBM"
+V_NOVELL="Novell"
+DKS_ARTISOFT=           "Artisoft LANtastic Windows driver disk"
+DSK_DEC=                "DEC PATHWORKS Windows driver disk"
+DSK_LANMAN=             "IBM OS/2 LAN Server Windows driver disk"
+DSK_DLR=                "IBM OS/2 LAN Server Windows driver disk"
+DSK_NOVELL=             "Novell NetWare Windows driver disk"
+3OPEN.DeviceDesc=       "3Com 3+Open (all versions)"
+3SHARE.DeviceDesc=      "3Com 3+Share (all versions)"
+LANT5.DeviceDesc=       "Artisoft LANtastic (version 5.X and above)"
+VINES552.DeviceDesc=    "Banyan DOS/Windows 3.1 client"
+PATHWKS.DeviceDesc=     "DEC PATHWORKS (versions below 4.0)"
+PATHWKS40.DeviceDesc=   "DEC PATHWORKS (version 4.x)"
+DLR.DeviceDesc=         "IBM OS/2 LAN Server (versions below 1.2)"
+DLR12.DeviceDesc=       "IBM OS/2 LAN Server (version 1.2)"
+DLR13.DeviceDesc=       "IBM OS/2 LAN Server (versions 1.2, 1.3, and 1.2 without /API)"
+DLR13CSD.DeviceDesc=    "IBM OS/2 LAN Server (version 1.3 CSD 5015/5050)"
+DLR20.DeviceDesc=       "IBM OS/2 LAN Server (version 2.0)"
+PCLP.DeviceDesc=        "IBM PC LAN Program (all versions)"
+MSNET.DeviceDesc=       "Real mode MS-Net Compatible"
+LANMAN.DeviceDesc=      "Microsoft Real Mode LAN Manager"
+NETWARE3.DeviceDesc=    "Novell NetWare (Workstation Shell 3.X [NETX])"
+NETWARE4.DeviceDesc=    "Novell NetWare (Workstation Shell 4.0 and above [VLM])"
+PCNFS50.DeviceDesc=     "SunSoft PC-NFS (version 5.0)"
+VINES552.LANG="USA"

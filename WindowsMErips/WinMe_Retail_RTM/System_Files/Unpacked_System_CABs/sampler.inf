@@ -1,0 +1,40 @@
+[version]
+Signature="$CHICAGO$"
+LayoutFile = layout.inf, layout1.inf, layout2.inf
+SetupClass = BASE
+[BaseWinOptions]
+Sampler_Base
+[Sampler_Base]
+Delfiles   = Sampler.Del
+UpdateInis = SamplerInis
+PerUserInstall = Sampler.pui
+[DestinationDirs]
+Sampler.Del      = 11    
+[Sampler.Del]
+imgstart.exe
+imgstart.ini
+imgst_tr.exe
+imgst_tr.ini
+[SamplerInis]
+setup.ini, progman.groups,, "Entertainment=%ENTER_DESC%"            
+setup.ini, progman.groups,, "samplergroup=%SAMPLER_GROUP_NAME%"     
+setup.ini, samplergroup,, """%IMGSTART_NAME%"""
+setup.ini, samplergroup,, """%IMGTRIAL_NAME%"""
+setup.ini, Entertainment,, """%IMGSTART_NAME%""
+setup.ini, Entertainment,, """%IMGTRIAL_NAME%"""
+[Sampler.pui]
+GUID        = "SamplerPerUser"
+DisplayName = %PUI_DESC_SAMP%
+Version     = %PUI_VERSION%
+IsInstalled = 1
+StubPath    = "rundll.exe %11%\setupx.dll,InstallHinfSection SamplerPerUser 64 %17%\sampler.inf
+DontAsk     = 2
+[SamplerPerUser]
+UpdateInis  = SamplerInis
+[Strings]
+SAMPLER_GROUP_NAME = "Microsoft CD Sampler"
+ENTER_DESC         = "Accessories\Entertainment"
+IMGSTART_NAME      = "Interactive CD Sampler"
+IMGTRIAL_NAME      = "Trial Programs"
+PUI_DESC_SAMP      = "CDSAMPLE"
+PUI_VERSION        = "4,10,1,1"
