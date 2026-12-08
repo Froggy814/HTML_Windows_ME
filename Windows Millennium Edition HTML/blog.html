@@ -20,9 +20,9 @@ overflow-x: auto;
   <span style="font-family: 'windowsregular'; font-size: 17.2px; color: white;">My Documents</span>
 <!- My Computer -->
 <button class="mycomp"
-        ondblclick="document.getElementById('window').classList.add('is-open'); document.getElementById('taskbar1').classList.add('is-open');"
+        ondblclick="openMyComputer()"
         style="display: flex; flex-direction: column; align-items: center; width: 95px; text-align: center;">
-  <img src="mycompdesktop.png" alt="This is MY compooter" style="width: 48px; height: 48px; margin-top: 30px;">
+  <img id="mycomp-icon" src="mycompdesktop.png" alt="This is MY compooter" style="width: 48px; height: 48px; margin-top: 30px;">
   <span style="font-family: 'windowsregular'; font-size: 17.2px; color: white;">My Computer</span>
 </button>
 
@@ -82,7 +82,7 @@ overflow-x: auto;
   <div class="pen" style="position: relative; display: flex; height: 600px; width: 900px; background-color: white; border: 1.5mm ridge rgb(169 169 169 / 0.6);">
   <!- this is the top blue bar! -->
 <div style="position:absolute; width: 900px; height: 31px;  background: linear-gradient(90deg, #000080 0%, #82ccf5 100%);">
-<img src="mycompfile.png" alt="My Computer, AGAIN!" style="height: 28px; width: 28px; padding: 2px;">
+<img src="mycompdesktop.png" alt="My Computer, AGAIN!" style="height: 28px; width: 28px; padding: 2px;">
 <span style="position: fixed; padding: 3.5px; font-family: 'windowsregular'; font-size: 19px; color: white; font-weight: 900;">My Computer</span>
 <button class="button2 close" style="position: absolute; top: 3.5px; right: 3.5px; height: 24px; width: 24px; z-index: 10; border-left: 2px solid white; border-right: 2px solid gray; border-top: 2px solid white; border-bottom: 3px solid gray;">
   <img src="close.png" alt="Close ME! Insider joke..." style="position: absolute; right: -1px; top: 0px; height: 20px; width: 20px;">
@@ -166,7 +166,7 @@ overflow-x: auto;
     <span style="position: absolute; left: 15px; top: 3.5px; font-family: windowsregular; font-size: 18px;">Address</span>
 <div style="position:absolute; top: 1; left: 76px; width:744px; height: 26px; background-color: white; border-left: 2px inset black; border-right: 2px inset rgb(148 148 148); border-top: 2px inset black; border-bottom: 2px inset rgb(148 148 148);">
 
-<img src="mycompfile.png" alt="My Computer, AGAIN!" style="height: 22.5px; width: 22.5px; padding: 2px;">
+<img src="mycompdesktop.png" alt="My Computer, AGAIN!" style="height: 22.5px; width: 22.5px; padding: 2px;">
     <span style="position: absolute; left: 34px; top: 1px; font-family: windowsregular; font-size: 18px;">My Computer</span>
 <div style="position:absolute; top: 0; left: 720.5px; width:20px; height: 22.5px; background-color: #d6cfc6; border-left: 2px outset darkgray; border-right: 2px outset black; border-top: 2px outset darkgray; border-bottom: 2px outset black;">
 </div>
@@ -184,8 +184,8 @@ overflow-x: auto;
 <!- the file system itself!!! -->
 <div style="position:absolute; top: 152px; width:896.1px; height: 446px; background-color: white; border-left: 2px inset black; border-right: 2px inset darkgray; border-bottom: 2px inset darkgray;">
     <img src="filebanner.png" alt="His banna over me is love" style="position: absolute; top: 0px; left: 0px; height: 100px; width: auto;">
-    <img src="mycompfile.png" alt="This again? I thought we were over this." style="position: absolute; top: 22px; left: 22px; height: 48px; width: 48px;">
-    <span style="position: absolute; left: 22px; top: 86px; font-family: windowsregular; font-size: 30px; font-weight: 900;">My Computer</span>
+    <img src="mycompdesktop.png" alt="This again? I thought we were over this." style="position: absolute; top: 22px; left: 22px; height: 48px; width: 48px;">
+    <span style="position: absolute; left: 22px; top: 86px; font-family: 'verdanabold', Verdana, sans-serif; font-size: 26px; font-weight: bold;">My Computer</span>
     <img src="filebar.png" alt="Rusted Oaks bar" style="position: absolute; top: 126px; left: 0px; height: 4px; width: 340px;">
     <span style="position: absolute; left: 22px; top: 156px; font-family: windowsregular; font-size: 20px;">Select an item to view its description.</span>
 <div style="position:absolute; left: 22px; top: 190px; width:314px; height: 20px; background-color: LightYellow; border-left: 2px solid lightgray; border-right: 2px solid lightgray; border-top: 2px solid lightgray; border-bottom: 2px solid lightgray; ">
@@ -216,7 +216,7 @@ overflow-x: auto;
     border-right: 2px solid gray;
     display: flex;"></div>
 
-      <img src="mycompfile.png" alt="I can't believe there is another nother one!" style="height: 28px; width: 28px; position: absolute; top: 7; right: 164px;">
+      <img src="mycompdesktop.png" alt="I can't believe there is another nother one!" style="height: 28px; width: 28px; position: absolute; top: 7; right: 164px;">
       <span style="font-family: 'windowsregular'; font-size: 19px; font-weight: 900; position: absolute; top: 7px; right: 64px;">My Computer</span>
       <img src="resizegrip.png" alt="RESIZE ME!" style="height: 28px; width: 28px; position: absolute; top: 8; right: -3px;">
 
@@ -437,7 +437,7 @@ margin-left:3px;
     border-right: 2px inset white;
     border-bottom: 2px inset white;
     display: flex; align-items: center; padding-left: 4px;">
-  <img src="mycompfile.png" alt="I can't believe there is another one!" style="height: 20px; width: 20px; margin-right: 6px;">
+  <img src="mycompdesktop.png" alt="I can't believe there is another one!" style="height: 20px; width: 20px; margin-right: 6px;">
   <span style="font-family: 'windowsregular'; font-size: 19px; font-weight: 900;">My Computer</span>
 </div>
 
@@ -467,6 +467,11 @@ margin-left:3px;
     @font-face {
       font-family: 'windowsregular';
       src: url('WindowsRegular.ttf');
+    }
+    @font-face {
+      font-family: 'verdanabold';
+      src: url('verdanab.ttf') format('truetype'), local('Verdana Bold'), local('Verdana-Bold');
+      font-weight: bold;
     }
 
 /*button settings */
@@ -545,15 +550,12 @@ margin-left:3px;
   z-index: 9999;
   opacity: 0;
   visibility: hidden;
-  transform: scale(0.95);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
   pointer-events: none;
 }
 
 .window.is-open {
   opacity: 1;
   visibility: visible;
-  transform: scale(1);
   pointer-events: auto;
 }
 
@@ -569,6 +571,18 @@ margin-left:3px;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+}
+
+/* Classic Windows zoom outline: a frame that grows from the icon to the
+   window on open and shrinks back to the icon on close. White with
+   mix-blend-mode: difference inverts what is under it, like the original. */
+.zoom-outline {
+  position: fixed;
+  z-index: 10000;
+  box-sizing: border-box;
+  border: 3px solid white;
+  mix-blend-mode: difference;
+  pointer-events: none;
 }
 
 /* folders */
@@ -654,13 +668,51 @@ margin-left:3px;
       }
     });
 // this is the mycomp button script
-  document.addEventListener('click', function(event) {
-    if (event.target.closest('.close')) {
-      const win = document.getElementById('window');
-      const tab = document.getElementById('taskbar1');
-      if (win) win.classList.remove('is-open');
-      if (tab) tab.classList.remove('is-open');
+  /* Open / close My Computer with the classic zoom outline */
+  var ZOOM_MS = 450;
+  var myCompBusy = false;
+
+  function zoomOutline(from, to, done) {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !document.body.animate) { done(); return; }
+    var o = document.createElement('div');
+    o.className = 'zoom-outline';
+    document.body.appendChild(o);
+    function frame(r) {
+      return { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' };
     }
+    var a = o.animate([frame(from), frame(to)], { duration: ZOOM_MS, easing: 'ease-out', fill: 'forwards' });
+    a.onfinish = function () { o.remove(); done(); };
+  }
+
+  function openMyComputer() {
+    var win = document.getElementById('window');
+    var tab = document.getElementById('taskbar1');
+    if (myCompBusy || win.classList.contains('is-open')) return;
+    myCompBusy = true;
+    var from = document.getElementById('mycomp-icon').getBoundingClientRect();
+    var to = win.getBoundingClientRect();
+    tab.classList.add('is-open');
+    zoomOutline(from, to, function () {
+      win.classList.add('is-open');
+      myCompBusy = false;
+    });
+  }
+
+  function closeMyComputer() {
+    var win = document.getElementById('window');
+    var tab = document.getElementById('taskbar1');
+    if (myCompBusy || !win.classList.contains('is-open')) return;
+    myCompBusy = true;
+    var from = win.getBoundingClientRect();
+    var to = document.getElementById('mycomp-icon').getBoundingClientRect();
+    win.classList.remove('is-open');
+    tab.classList.remove('is-open');
+    zoomOutline(from, to, function () { myCompBusy = false; });
+  }
+
+  document.addEventListener('click', function(event) {
+    if (event.target.closest('.close')) closeMyComputer();
   });
 
   </script>
