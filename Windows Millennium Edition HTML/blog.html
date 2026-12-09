@@ -10,8 +10,15 @@ width: 98%;
 overflow: auto;
 overflow-x: auto;
  ">
-  <!- cursors -->
 
+<!- this is the logout window -->
+<div id="logout-yn" class="logout-yn" style="z-index: 9999; position: absolute; top: 0; left: 0; height: 99.99vh; width: 99.99vw;">
+<div style="position: fixed; background-image: radial-gradient(black 1px, transparent 0); background-size: 4px 4px; height: 99.99vh; width: 99.99vw;">
+<div style="position: absolute; top: 50vh; left: 50vw; height: 100px; background-color: #d6cfc6; border-left: 2px solid #cac3b9; border-right: 2.5px solid darkgray; border-top: 2px solid white; border-bottom: 2px solid darkgray;">
+<img src="logoff.png" alt="Key" style="height: 32px; width: 32px;">
+</div>
+</div>
+</div>
 
 <!-- This is where we do the icons for the desktop! -->
 <div style="display: flex; flex-direction: column; align-items: center; width: 95px; text-align: center;">
@@ -84,7 +91,7 @@ overflow-x: auto;
 <div style="position:absolute; width: 900px; height: 31px;  background: linear-gradient(90deg, #000080 0%, #82ccf5 100%);">
 <img src="mycompfile.png" alt="My Computer, AGAIN!" style="height: 28px; width: 28px; padding: 2px;">
 <span style="position: fixed; padding: 3.5px; font-family: 'windowsregular'; font-size: 19px; color: white; font-weight: 900;">My Computer</span>
-<button class="button2 close" style="position: absolute; top: 3.5px; right: 3.5px; height: 24px; width: 24px; z-index: 10; border-left: 2px solid white; border-right: 2px solid gray; border-top: 2px solid white; border-bottom: 3px solid gray;">
+<button class="button2 close" style="position: absolute; top: 3.5px; right: 3.5px; height: 24px; width: 24px; border-left: 2px solid white; border-right: 2px solid gray; border-top: 2px solid white; border-bottom: 3px solid gray;">
   <img src="close.png" alt="Close ME! Insider joke..." style="position: absolute; right: -1px; top: 0px; height: 20px; width: 20px;">
   <img src="close.png" alt="Close ME! Insider joke..." style="position: absolute; right: -1px; top: 0px; height: 20px; width: 20px;">
   <!-- Powerbook G3 Lover or Vancaneu shoutout -->
@@ -184,7 +191,7 @@ overflow-x: auto;
 <!- the file system itself!!! -->
 <div style="position:absolute; top: 152px; width:896.1px; height: 446px; background-color: white; border-left: 2px inset black; border-right: 2px inset darkgray; border-bottom: 2px inset darkgray;">
     <img src="filebanner.png" alt="His banna over me is love" style="position: absolute; top: 0px; left: 0px; height: 100px; width: auto;">
-    <img src="mycompfile.png" alt="This again? I thought we were over this." style="position: absolute; top: 22px; left: 22px; height: 48px; width: 48px;">
+    <img src="mycompdesktop.png" alt="This again? I thought we were over this." style="position: absolute; top: 22px; left: 22px; height: 48px; width: 48px;">
     <span style="position: absolute; left: 22px; top: 86px; font-family: windowsregular; font-size: 30px; font-weight: 900;">My Computer</span>
     <img src="filebar.png" alt="Rusted Oaks bar" style="position: absolute; top: 126px; left: 0px; height: 4px; width: 340px;">
     <span style="position: absolute; left: 22px; top: 156px; font-family: windowsregular; font-size: 20px;">Select an item to view its description.</span>
@@ -357,7 +364,8 @@ margin-left:3px;
     <hr style="position: absolute; top: 309.5px; left: 0; width: 204px; border: none; border-top: 2px inset #eee4d8; margin-left: 33px; border-bottom: 2px inset #dfd8cf;">
 
     <!- this is the Log off button -->
-    <button class="button" style="
+    <button class="button"
+  onclick="document.getElementById('logout-yn').classList.add('is-open'); document.getElementById('start-menu').classList.remove('is-open'); document.querySelector('.button1').classList.remove('is-white');" style="
   position: absolute;
   top: 324.5px;
   left: 32px;
@@ -372,8 +380,11 @@ margin-left:3px;
   <span style="text-decoration: underline;">L</span>og Off me...
 </span>
 </button>
+
 <!-- This is the Shutdown button -->
-    <button class="button" style="
+    <button class="button" type="button"
+        onclick="self.close();"
+        style="
   position: absolute;
   top: 368.5px;
   left: 32px;
@@ -542,11 +553,8 @@ margin-left:3px;
   top: 100px;
   width: 900px;
   height: 600px;
-  z-index: 9999;
   opacity: 0;
   visibility: hidden;
-  transform: scale(0.95);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
   pointer-events: none;
 }
 
@@ -562,13 +570,20 @@ margin-left:3px;
   align-items: center;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0.2s;
 }
 
 .taskbar1.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+}
+
+.logout-yn {
+  visibility: hidden;
+}
+
+.logout-yn.is-open {
+  visibility: visible;
 }
 
 /* folders */
@@ -663,5 +678,15 @@ margin-left:3px;
     }
   });
 
+
+  // this is the logout script
+    document.addEventListener('click', function(event) {
+    if (event.target.closest('.close')) {
+      const log = document.getElementById('logout');
+      const out = document.getElementById('logouty/n');
+      if (log) log.classList.remove('is-open');
+      if (out) out.classList.remove('is-open');
+    }
+  });
   </script>
 </html>
